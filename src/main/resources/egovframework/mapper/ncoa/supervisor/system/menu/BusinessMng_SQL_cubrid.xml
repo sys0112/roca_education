@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+<mapper namespace="supervisor.system.menu.businessMng">
+
+	<!-- 업무리스트 가져오기 -->
+	<select id="selectBusinessList" parameterType="map" resultType="egovMap">
+		select	A.EOPMU_CD,
+				A.EOPMU_NM,
+				A.EOPMU_GB,
+				A.EOPMU_ECD,
+				A.SORT,
+				A.SAYONG_YN,
+				B.CODE_NM as EOPMU_GB_NM
+		from CS_EOPMU_M A
+		left outer join CS_COMMON_C B on B.DAE_CD = 'CS210' and B.SO_CD = A.EOPMU_GB and B.SAYONG_YN = 'Y'
+		where 1 = 1
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_eopmuNm)">
+			and A.EOPMU_NM like '%'||#{s_eopmuNm}||'%'
+		</if>
+		order BY EOPMU_GB_NM, A.Sort
+	</select>
+	
+	<!-- 업무코드 사용중인 메뉴 개수 가져오기 -->
+	<select id="selectBusinessUsedCnt" parameterType="map" resultType="int">
+		select	count(*) as CNT
+		from CS_MENU_M
+		where 1 = 1
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(eopmuCd)">
+			and EOPMU_CD = #{eopmuCd}
+		</if>
+	</select>
+	
+	<!-- 업무코드 중복 체크 -->
+	<select id="dupCheck" parameterType="map" resultType="int">
+		select	count(*) as CNT
+		from CS_EOPMU_M
+		where 1 = 1
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(eopmuCd)">
+			and EOPMU_CD = #{eopmuCd}
+		</if>
+	</select>
+
+	<!-- 업무코드 삭제 -->
+	<delete id="deleteBusiness" parameterType="map">
+		delete from CS_EOPMU_M
+		where EOPMU_CD = #{eopmuCd}
+	</delete>	
+
+	<!-- 업무코드 저장 -->
+	<update id="saveBusiness" parameterType="map">
+		<foreach collection="dataList" item="item" separator=" ">
+			<if test='item.stat == "C"'>
+				insert into CS_EOPMU_M(EOPMU_CD,
+				                       EOPMU_NM,
+				                       EOPMU_GB,
+				                       EOPMU_ECD,
+				                       Sort,
+				                       SAYONG_YN,
+				                       UPDATE_ID,
+				                       UPDATE_DT,
+				                       UPDATE_PG,
+				                       UPDATE_IP,
+				                       INPUT_ID,
+				                       INPUT_DT)
+				                values (#{item.eopmuCd},
+					                   #{item.eopmuNm},
+					                   #{item.eopmuGb},
+					                   #{item.eopmuEcd},
+									   #{item.sort},
+									   #{item.sayongYn},
+									   #{item.updateId},
+									   SYSTIMESTAMP,
+									   #{item.updatePg},
+									   #{item.updateIp},
+									   #{item.inputId},
+									   SYSTIMESTAMP);
+			</if>
+			<if test='item.stat == "U"'>
+				update CS_EOPMU_M set
+									EOPMU_NM = #{item.eopmuNm},
+									EOPMU_GB = #{item.eopmuGb},
+									EOPMU_ECD = #{item.eopmuEcd},
+									Sort = #{item.sort},
+									SAYONG_YN = #{item.sayongYn},
+									UPDATE_ID = #{item.updateId},
+									UPDATE_DT = SYSTIMESTAMP,
+									UPDATE_PG = #{item.updatePg},
+									UPDATE_IP = #{item.updateIp}
+				where EOPMU_CD = #{item.eopmuCd};
+			</if>
+		</foreach>
+	</update>	
+
+</mapper>

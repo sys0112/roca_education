@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="member.login">
+
+	<!-- 사용자 정보 가져오기 -->
+	<select id="selectMemberLoginInfo" parameterType="map" resultType="egovMap">
+		select A.USER_ID
+		      ,A.USER_NM
+		      ,nvl(A.USER_GB, '10') as USER_GB
+		      ,A.GUNBEON
+		      ,A.BUSEO_CD
+		      ,C.BUSEO_NM
+		      ,A.GYEGEUP_CD
+		      ,A.JIKCHAEK_CD
+		      ,(select Z.CODE_NM
+		          from CS_COMMON_C Z
+		         where Z.DAE_CD = 'CS020'
+		           and Z.SO_CD = A.GYEGEUP_CD) as GYEGEUP_NM
+		      ,(select Z.BOJIK_NM
+		          from CS_BOJIK_C Z
+		         where Z.BOJIK_CD = A.JIKCHAEK_CD) as JIKCHAEK_NM
+		      ,A.BIRTH_DT
+		      ,A.HTEL
+		      ,A.SEX_CD
+		      ,'' as SAGWAN_NO
+		      ,nvl((select LOG_INPUT_GB from CS_LOG_M where LOG_GB = '01'), '99') as LOG_CONN
+		      ,nvl((select LOG_INPUT_GB from CS_LOG_M where LOG_GB = '02'), '99') as LOG_EXPORT
+		      ,nvl((select LOG_INPUT_GB from CS_LOG_M where LOG_GB = '03'), '99') as LOG_PRINT
+		      ,nvl((select LOG_INPUT_GB from CS_LOG_M where LOG_GB = '04'), '99') as LOG_MENU
+		      ,decode( nvl(C.GYOJEONG_GB,' '), ' ', 'N', 'Y') as HAKGUN_CHK_YN
+		  from CS_USER_M A left outer join CS_PASSWORD_M B on A.USER_ID = B.USER_ID
+		                   left outer join CS_BUSEO_M C on A.BUSEO_CD = C.BUSEO_CD
+		 where 1 = 1
+		   and A.JAEJIK_GB='11' /* 재직중인 사람만 로그인가능 */
+		   and A.USER_ID = #{id}
+		   and ( B.BIMIL_NO = SHA2(#{password}, 256) or (select SHA2(CODE_NM, 256) from CS_COMMON_C where DAE_CD='CS998' and SO_CD='03' and SAYONG_YN='Y') = SHA2(#{password}, 256) )
+		union all
+		select A.USER_ID
+		      ,A.USER_NM
+		      ,nvl(USER_GB, '90') as USER_GB
+		      ,'' as GUNBEON
+		      ,A.BUSEO_CD
+		      ,C.BUSEO_NM
+		      ,'' as GYEGEUP_CD
+		      ,'' as JIKCHAEK_CD
+		      ,'민간인' as GYEGEUP_NM
+		      ,'민간인' as JIKCHAEK_NM
+		      ,A.BIRTH_DT
+		      ,A.HTEL
+		      ,A.SEX_CD
+		      ,'' as SAGWAN_NO
+		      ,nvl((select LOG_INPUT_GB from CS_LOG_M where LOG_GB = '01'), '99') as LOG_CONN
+		      ,nvl((select LOG_INPUT_GB from CS_LOG_M where LOG_GB = '02'), '99') as LOG_EXPORT
+		      ,nvl((select LOG_INPUT_GB from CS_LOG_M where LOG_GB = '03'), '99') as LOG_PRINT
+		      ,nvl((select LOG_INPUT_GB from CS_LOG_M where LOG_GB = '04'), '99') as LOG_MENU
+		      ,decode( nvl(C.GYOJEONG_GB,' '), ' ', 'N', 'Y') as HAKGUN_CHK_YN
+		  from CS_OEBUIN_M A left outer join CS_PASSWORD_M B on A.USER_ID = B.USER_ID
+		                     left outer join CS_BUSEO_M C on A.BUSEO_CD = C.BUSEO_CD
+		 where 1 = 1
+		   and A.USER_ID = #{id}
+		   and ( B.BIMIL_NO = SHA2(#{password}, 256) or (select SHA2(CODE_NM, 256) from CS_COMMON_C where DAE_CD='CS998' and SO_CD='03' and SAYONG_YN='Y') = SHA2(#{password}, 256) )
+		union all
+		select A.HAKBEON as USER_ID
+		      ,A.KNAME as USER_NM
+		      ,'20' as USER_GB
+		      ,'' as GUNBEON
+		      ,A.HAKGUNDAN_CD as BUSEO_CD
+		      ,C.HAKGUNDAN_NM as BUSEO_NM
+		      ,'' as GYEGEUP_CD
+		      ,'' as JIKCHAEK_CD
+		      ,'사관후보생' as GYEGEUP_NM
+		      ,'사관후보생' as JIKCHAEK_NM
+		      ,A.BIRTH_DT
+		      ,D.HTEL
+		      ,A.SEX_CD
+		      ,A.SAGWAN_NO
+		      ,nvl((select LOG_INPUT_GB from CS_LOG_M where LOG_GB = '01'), '99') as LOG_CONN
+		      ,nvl((select LOG_INPUT_GB from CS_LOG_M where LOG_GB = '02'), '99') as LOG_EXPORT
+		      ,nvl((select LOG_INPUT_GB from CS_LOG_M where LOG_GB = '03'), '99') as LOG_PRINT
+		      ,nvl((select LOG_INPUT_GB from CS_LOG_M where LOG_GB = '04'), '99') as LOG_MENU
+		      ,'N'  as HAKGUN_CHK_YN
+		  from DC_HAKJEOK_M A left outer join CS_PASSWORD_M B on A.HAKBEON = B.USER_ID
+		       left outer join RA_HAKGUNDAN_M C on A.HAKGUNDAN_CD = C.HAKGUNDAN_CD
+		       left outer join DC_SINSANG_M D on A.HAKBEON = D.HAKBEON
+		 where 1 = 1
+		   and A.SAGWAN_NO = #{id}
+		   and ( B.BIMIL_NO = SHA2(#{password}, 256) or (select SHA2(CODE_NM, 256) from CS_COMMON_C where DAE_CD='CS998' and SO_CD='03' and SAYONG_YN='Y') = SHA2(#{password}, 256) )
+		union all
+		select A.HAKBEON as USER_ID
+		      ,A.KNAME as USER_NM
+		      ,'30' as USER_GB
+		      ,A.GUNBEON as GUNBEON
+		      ,'' as BUSEO_CD
+		      ,'' as BUSEO_NM
+		      ,'' as GYEGEUP_CD
+		      ,'' as JIKCHAEK_CD
+		      ,'예비전력교육생' as GYEGEUP_NM
+		      ,'예비전력교육생' as JIKCHAEK_NM
+		      ,A.BIRTH_DT
+		      ,D.HTEL
+		      ,A.SEX_CD
+		      ,A.GUNBEON as SAGWAN_NO
+		      ,nvl((select LOG_INPUT_GB from CS_LOG_M where LOG_GB = '01'), '99') as LOG_CONN
+		      ,nvl((select LOG_INPUT_GB from CS_LOG_M where LOG_GB = '02'), '99') as LOG_EXPORT
+		      ,nvl((select LOG_INPUT_GB from CS_LOG_M where LOG_GB = '03'), '99') as LOG_PRINT
+		      ,nvl((select LOG_INPUT_GB from CS_LOG_M where LOG_GB = '04'), '99') as LOG_MENU
+		      ,'N'  as HAKGUN_CHK_YN
+		  from MA_HAKJEOK_M A left outer join CS_PASSWORD_M B on A.HAKBEON = B.USER_ID
+		       left outer join MA_SINSANG_M D on A.HAKBEON = D.HAKBEON
+		 where 1 = 1
+		   and Replace(A.GUNBEON, '-', '') = Replace(#{id}, '-', '')
+		   and ( B.BIMIL_NO = SHA2(#{password}, 256) or (select SHA2(CODE_NM, 256) from CS_COMMON_C where DAE_CD='CS998' and SO_CD='03' and SAYONG_YN='Y') = SHA2(#{password}, 256) )
+	</select>
+
+	<!-- 로그인인증제한 조회 -->
+	<select id="selectLoginIncorrect" resultType="egovMap">
+		select A.USER_ID
+		      ,A.USER_NM
+		      ,B.BIMIL_NO
+		      ,nvl(C.IS_LOCK_YN, 'N') AS IS_LOCK_YN
+		      ,nvl(C.LOGIN_FAIL_CNT, 0) AS LOGIN_FAIL_CNT
+		  from CS_USER_M A left outer join CS_PASSWORD_M B on A.USER_ID = B.USER_ID
+		                   left outer join CS_LOGIN_JEEO_M C on A.USER_ID = C.USER_ID
+		 where 1 = 1
+		   and A.USER_ID = #{id}
+		union all
+		select A.USER_ID
+		      ,A.USER_NM
+		      ,B.BIMIL_NO
+		      ,nvl(C.IS_LOCK_YN, 'N') AS IS_LOCK_YN
+		      ,nvl(C.LOGIN_FAIL_CNT, 0) AS LOGIN_FAIL_CNT
+		  from CS_OEBUIN_M A left outer join CS_PASSWORD_M B on A.USER_ID = B.USER_ID
+		                     left outer join CS_LOGIN_JEEO_M C on A.USER_ID = C.USER_ID
+		 where 1 = 1
+		   and A.USER_ID = #{id}
+		union all
+		select A.HAKBEON as USER_ID
+		      ,A.KNAME as USER_NM
+		      ,B.BIMIL_NO
+		      ,nvl(C.IS_LOCK_YN, 'N') AS IS_LOCK_YN
+		      ,nvl(C.LOGIN_FAIL_CNT, 0) AS LOGIN_FAIL_CNT
+		  from DC_HAKJEOK_M A left outer join CS_PASSWORD_M B on A.HAKBEON = B.USER_ID
+		                      left outer join CS_LOGIN_JEEO_M C on A.HAKBEON = C.USER_ID
+		 where 1 = 1
+		   and A.SAGWAN_NO = #{id}
+	</select>
+
+	<!-- 로그인인증제한 변경 -->
+	<update id="updateLoginIncorrect">
+		<!-- LOCK 해제 -->
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isEquals(updateAt,'E')">
+			MERGE INTO CS_LOGIN_JEEO_M a
+			using db_root
+			ON (
+				a.USER_ID = #{id}
+			)
+			WHEN MATCHED THEN
+			UPDATE 
+			   SET UPDATE_ID = #{id}
+			     , UPDATE_DT = SYSTIMESTAMP
+			     , UPDATE_PG = 'login'
+			     , UPDATE_IP = #{ip}
+			     , LOGIN_FAIL_CNT  = 0
+			     , IS_LOCK_YN = 'N'
+			     , LAST_LOGIN_DT = SYSTIMESTAMP
+			WHEN NOT MATCHED THEN
+			INSERT (
+				   USER_ID
+				 , INPUT_ID
+				 , INPUT_DT
+				 , UPDATE_PG
+				 , INPUT_IP
+				 , LOGIN_FAIL_CNT
+				 , IS_LOCK_YN
+				 , LAST_LOGIN_DT
+			) VALUES (
+				   #{id}
+				 , #{id}
+				 , SYSTIMESTAMP
+				 , 'login'
+				 , #{ip}
+				 , 0
+				 , 'N'
+				 , SYSTIMESTAMP
+			)
+		</if>
+		<!-- LOCK 설정 -->
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isEquals(updateAt,'L')">
+			UPDATE CS_LOGIN_JEEO_M
+			   SET UPDATE_ID = #{id}
+			     , UPDATE_DT = SYSTIMESTAMP
+			     , UPDATE_PG = 'login'
+			     , UPDATE_IP = #{ip}
+			     , LOGIN_FAIL_CNT  = LOGIN_FAIL_CNT + 1
+			     , IS_LOCK_YN = 'Y'
+			 WHERE USER_ID = #{id}
+		</if>
+		<!-- LOCK 카운트 설정 -->
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isEquals(updateAt,'C')">
+			MERGE INTO CS_LOGIN_JEEO_M a
+			using db_root
+			ON (
+				a.USER_ID = #{id}
+			)
+			WHEN MATCHED THEN
+			UPDATE 
+			   SET UPDATE_ID = #{id}
+			     , UPDATE_DT = SYSTIMESTAMP
+			     , UPDATE_PG = 'login'
+			     , UPDATE_IP = #{ip}
+			     , LOGIN_FAIL_CNT  = LOGIN_FAIL_CNT + 1
+			     , IS_LOCK_YN = 'N'
+			WHEN NOT MATCHED THEN
+			INSERT (
+				   USER_ID
+				 , INPUT_ID
+				 , INPUT_DT
+				 , UPDATE_PG
+				 , INPUT_IP
+				 , LOGIN_FAIL_CNT
+				 , IS_LOCK_YN
+			) VALUES (
+				   #{id}
+				 , #{id}
+				 , SYSTIMESTAMP
+				 , 'login'
+				 , #{ip}
+				 , 1
+				 , 'N'
+			)
+
+		</if>
+	</update>
+
+</mapper>

@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+<mapper namespace="supervisor.system.auth.authProgramMng">
+
+	<!-- 권한 부여된 프로그램 리스트 가져오기 -->
+	<select id="selectAuthProgramList" parameterType="map" resultType="egovMap">
+		select
+				ROWNUM as SUNBEON,
+				A.EOPMU_CD,
+				MENU_CD,
+				HIGH_CD,
+				case
+					when MENU_LEVEL = 0 then MENU_NM
+					when MENU_LEVEL = 1 then MENU_NM
+					when MENU_LEVEL = 2 then '   ' || MENU_NM
+					else MENU_NM
+				end as MENU_NM,
+				decode(MENU_LEVEL, 2, MENU_PATH, '') as MENU_PATH,
+			    MENU_LEVEL,
+			    ROLE_LEVEL,
+			    Sort,
+			    PRIVACY_YN,
+			    SAYONG_YN,
+			    'N' AS M_SELECT
+			FROM
+			    (
+			        select distinct
+			            A.EOPMU_CD,
+			            A.MENU_CD,
+			            A.HIGH_CD,
+			            A.MENU_NM,
+			            A.MENU_PATH,
+			            A.MENU_LEVEL,
+			            A.ROLE_LEVEL,
+			            A.SAYONG_YN,
+			            A.Sort,
+			            A.PRIVACY_YN
+			        from
+			            CS_MENU_M A
+			        where
+			            1 = 1
+			            and EOPMU_CD = #{s_eopmuGb}
+			            and MENU_LEVEL = '2'
+			            and exists (select *
+		            					from CS_ROLEMENU_M Z1
+		            				   where A.EOPMU_CD = Z1.EOPMU_CD
+			            				     and A.MENU_CD = Z1.MENU_CD
+			            				     and Z1.ROLE_CD = #{s_roleCd}
+			            				     and Z1.EOPMU_CD = #{s_eopmuGb})
+				    union all
+			        select distinct
+			            A.EOPMU_CD,
+			            A.MENU_CD,
+			            A.HIGH_CD,
+			            A.MENU_NM,
+			            A.MENU_PATH,
+			            A.MENU_LEVEL,
+			            A.ROLE_LEVEL,
+			            A.SAYONG_YN,
+			            A.Sort,
+			            A.PRIVACY_YN
+			        from
+			            CS_MENU_M A
+			        where
+			            1 = 1
+			            and EOPMU_CD = #{s_eopmuGb}
+			            and MENU_LEVEL = '1'
+			            and a.MENU_CD in (select distinct substr(Z1.MENU_CD, 1, 5) || '00'
+											from
+												CS_ROLEMENU_M Z1,
+												CS_MENU_M Z2
+										  where Z1.EOPMU_CD = Z2.EOPMU_CD
+										    and Z1.MENU_CD = Z2.MENU_CD
+										    and Z1.ROLE_CD = #{s_roleCd}
+										    and Z1.EOPMU_CD = #{s_eopmuGb}
+										    and Z2.SAYONG_YN = 'Y')
+			    ) A
+			where
+			    1 = 1
+			    and SAYONG_YN = 'Y'
+			START with
+			    HIGH_CD = #{s_eopmuGb} || '0000'
+			CONNECT by
+			    PRIOR A.MENU_CD = A.HIGH_CD
+			order SIBLINGS by
+			    A.Sort
+	</select>
+	
+	<!-- 권한 미부여된 프로그램 리스트 가져오기 -->
+	<select id="selectUnauthProgramList" parameterType="map" resultType="egovMap">
+		select
+				ROWNUM as SUNBEON,
+				A.EOPMU_CD,
+				MENU_CD,
+				HIGH_CD,
+				case
+					when MENU_LEVEL = 0 then MENU_NM
+					when MENU_LEVEL = 1 then MENU_NM
+					when MENU_LEVEL = 2 then '   ' || MENU_NM
+					else MENU_NM
+				end as MENU_NM,
+				decode(MENU_LEVEL, 2, MENU_PATH, '') as MENU_PATH,
+			    MENU_LEVEL,
+			    ROLE_LEVEL,
+			    Sort,
+			    PRIVACY_YN,
+			    SAYONG_YN,
+			    'N' AS M_SELECT
+			FROM
+			    (
+			        select distinct
+			            A.EOPMU_CD,
+			            A.MENU_CD,
+			            A.HIGH_CD,
+			            A.MENU_NM,
+			            A.MENU_PATH,
+			            A.MENU_LEVEL,
+			            A.ROLE_LEVEL,
+			            A.SAYONG_YN,
+			            A.Sort,
+			            A.PRIVACY_YN
+			        from
+			            CS_MENU_M A
+			        where
+			            1 = 1
+			            and EOPMU_CD = #{s_eopmuGb}
+			            and MENU_LEVEL = '2'
+			            and not exists (select *
+			            					from CS_ROLEMENU_M Z1
+			            				   where A.EOPMU_CD = Z1.EOPMU_CD
+		  	            				     and A.MENU_CD = Z1.MENU_CD
+		  	            				     and Z1.ROLE_CD = #{s_roleCd}
+		  	            				     and Z1.EOPMU_CD = #{s_eopmuGb})
+				    union all
+			        select distinct
+			            A.EOPMU_CD,
+			            A.MENU_CD,
+			            A.HIGH_CD,
+			            A.MENU_NM,
+			            A.MENU_PATH,
+			            A.MENU_LEVEL,
+			            A.ROLE_LEVEL,
+			            A.SAYONG_YN,
+			            A.Sort,
+			            A.PRIVACY_YN
+			        from
+			            CS_MENU_M A
+			        where
+			            1 = 1
+			            and EOPMU_CD = #{s_eopmuGb}
+			            and MENU_LEVEL = '1'
+			            and a.MENU_CD in (select distinct
+									            substr(MENU_CD, 1, 5) || '00'
+									        from
+									            CS_MENU_M Z2
+									        where
+									            1 = 1
+									            and Z2.EOPMU_CD = #{s_eopmuGb}
+									            and Z2.MENU_LEVEL = '2'
+									            and not exists (select *
+									            					from CS_ROLEMENU_M Z1
+									            				   where Z2.EOPMU_CD = Z1.EOPMU_CD
+								  	            				     and Z2.MENU_CD = Z1.MENU_CD
+								  	            				     and Z1.ROLE_CD = #{s_roleCd}
+								  	            				     and Z1.EOPMU_CD = #{s_eopmuGb}))
+			    ) A
+			where
+			    1 = 1
+			    and SAYONG_YN = 'Y'
+			START with
+			    HIGH_CD = #{s_eopmuGb} || '0000'
+			CONNECT by
+			    PRIOR A.MENU_CD = A.HIGH_CD
+			order SIBLINGS by
+			    A.Sort
+	</select>
+
+	<!-- 권한코드 저장 -->
+	<update id="saveAuthProgram" parameterType="map">
+		<foreach collection="dataList" item="item" separator=" ">
+			<if test='item.stat == "C"'>
+				insert into CS_ROLEMENU_M
+				(
+				  ROLE_CD,
+				  MENU_CD,
+				  EOPMU_CD,
+				  INPUT_ID,
+				  INPUT_DT,
+				  UPDATE_ID,
+				  UPDATE_IP,
+				  UPDATE_PG,
+				  UPDATE_DT
+				)
+				values
+				(
+				  #{item.s_roleCd},
+				  #{item.menuCd},
+				  #{item.eopmuCd},
+				  #{item.inputId},
+				  SYSTIMESTAMP,
+				  #{item.updateId},
+				  #{item.updateIp},
+				  #{item.updatePg},
+				  SYSTIMESTAMP
+				);
+			</if>
+			<if test='item.stat == "D"'>
+				delete from CS_ROLEMENU_M
+				where ROLE_CD = #{item.s_roleCd} and MENU_CD = #{item.menuCd};
+			</if>
+		</foreach>
+	</update>	
+
+</mapper>

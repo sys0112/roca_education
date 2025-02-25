@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+<mapper namespace="supervisor.system.basicinfo.changeOrganizationMng">
+
+	<!-- 부서리스트 가져오기 -->
+	<select id="selectBuseoList" parameterType="map" resultType="egovMap">
+		select BUSEO_CD
+		      ,SANGWI_BUSEO
+		      ,BUSEO_NM
+		      ,GYOJEONG_GB
+		      ,to_char(to_date(decode(SEOLCHI_DT, '00000000', null, '', null, SEOLCHI_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as SEOLCHI_DT
+		      ,to_char(to_date(decode(PYEJI_DT, '00000000', null, '', null, PYEJI_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as PYEJI_DT
+		      ,SAYONG_YN
+		      ,Sort
+		      ,CODE_LVL
+		    from (select distinct BUSEO_CD
+								 ,SANGWI_BUSEO
+								 ,BUSEO_NM
+								 ,GYOJEONG_GB
+								 ,SEOLCHI_DT
+								 ,PYEJI_DT
+								 ,SAYONG_YN
+								 ,Sort
+								 ,CODE_LVL
+				  from CS_BUSEO_M
+				  where 1 = 1 
+				  START with ((BUSEO_NM like '%'||#{s_buseoNm}||'%' or BUSEO_CD like '%'||#{s_buseoNm}||'%'))
+				  CONNECT by BUSEO_CD = PRIOR SANGWI_BUSEO)
+		START with BUSEO_CD = '000000'
+		CONNECT by PRIOR BUSEO_CD = SANGWI_BUSEO
+		order SIBLINGS by SAYONG_YN desc, SORT, BUSEO_CD
+	</select>
+	
+	<!-- 부서상세리스트 가져오기 -->
+	<select id="selectBuseoDetailList" parameterType="map" resultType="egovMap">
+		select BUSEO_CD
+		      ,BUSEO_NM
+		      ,BUSEO_ENM
+		      ,BUSEO_YAKEO_NM
+		      ,BUSEO_YAKEO_ENM
+		      ,BUSEO_GB
+		      ,GYOJEONG_GB
+		      ,SANGWI_BUSEO
+		      ,SANGWI_BUSEO as ORG_SANGWI_BUSEO
+		      ,SAYONG_YN
+		      ,to_char(to_date(decode(SEOLCHI_DT, '00000000', null, '', null, SEOLCHI_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as SEOLCHI_DT
+		      ,to_char(to_date(decode(PYEJI_DT, '00000000', null, '', null, PYEJI_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as PYEJI_DT
+		      ,CODE_LVL
+		      ,Sort
+		      ,GYOJEONG_GB
+		      ,BIGO
+		      ,SANGWI_BUSEO_NM
+		      ,'1' || LPAD(ROWNUM, 5, '0') as SORT_BY
+		      ,to_char(UPDATE_DT, 'YYYY-MM-DD') as UPDATE_DT
+		      ,UPDATE_ID
+		  from (
+		  		select A.*, B.BUSEO_NM as SANGWI_BUSEO_NM
+		  		from CS_BUSEO_M A
+		  		left outer join CS_BUSEO_M B on B.BUSEO_CD = A.SANGWI_BUSEO
+		  	   )
+		  where 1 = 1
+		  and (BUSEO_CD = #{buseoCd} or SANGWI_BUSEO = #{buseoCd})
+		START with BUSEO_CD = '000000'
+		CONNECT by PRIOR BUSEO_CD = SANGWI_BUSEO
+		order SIBLINGS by SAYONG_YN desc, Sort, BUSEO_CD
+	</select>
+	
+	<!-- 부서 변경이력 가져오기 -->
+	<select id="selectChangeBuseoList" parameterType="map" resultType="egovMap">
+		select A.BUSEO_CD
+			  ,A.SUNBEON
+		      ,A.BUSEO_NM
+		      ,A.BUSEO_ENM
+		      ,A.BUSEO_YAKEO_NM
+		      ,A.BUSEO_YAKEO_ENM
+		      ,A.BUSEO_GB
+		      ,A.SANGWI_BUSEO
+		      ,A.SANGWI_BUSEO_NM
+			  ,to_char(A.UPDATE_DT, 'YYYY-MM-DD') as UPDATE_DT
+		      ,A.UPDATE_ID
+		      ,AFTER_SANGWI_BUSEO
+		      ,B.BUSEO_NM as AFTER_SANGWI_BUSEO_NM
+		from 
+			(
+				select A.BUSEO_CD
+					  ,A.SUNBEON
+				      ,A.BUSEO_NM
+				      ,A.BUSEO_ENM
+				      ,A.BUSEO_YAKEO_NM
+				      ,A.BUSEO_YAKEO_ENM
+				      ,A.BUSEO_GB
+				      ,A.SANGWI_BUSEO
+				      ,B.BUSEO_NM as SANGWI_BUSEO_NM
+					  ,A.UPDATE_DT
+				      ,A.UPDATE_ID
+				      ,case when LEAD(A.SANGWI_BUSEO) OVER (order by A.BUSEO_CD, A.SUNBEON) is null
+				      		   then (select SANGWI_BUSEO from CS_BUSEO_M S where S.BUSEO_CD = A.BUSEO_CD)
+				      		   else LEAD(A.SANGWI_BUSEO) OVER (order by A.BUSEO_CD, A.SUNBEON) end as AFTER_SANGWI_BUSEO
+				from CS_BUSEO_H A
+				left outer join CS_BUSEO_M B on B.BUSEO_CD = A.SANGWI_BUSEO
+				order by A.BUSEO_CD, A.SUNBEON
+			) A 
+		left outer join CS_BUSEO_M B on B.BUSEO_CD = A.AFTER_SANGWI_BUSEO
+		where A.BUSEO_CD = #{buseoCd}
+		order by A.BUSEO_CD, A.SUNBEON
+	</select>
+</mapper>

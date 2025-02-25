@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+<mapper namespace="supervisor.system.menu.programMng">
+
+	<!-- 프로그램 리스트 가져오기 -->
+	<select id="selectProgramList" parameterType="map" resultType="egovMap">
+		select EOPMU_CD
+		      ,MENU_CD
+		      ,MENU_CD as BEFORE_MENU_CD
+		      ,MENU_LEVEL
+		      ,Sort AS SORT
+		      ,SAYONG_YN
+		      ,EOPMU_GB
+		      ,MENU_NM
+		      ,case when LEVEL > 2 THEN('  ' || MENU_NM)
+		            else MENU_NM
+		       END AS MENU_NM_VIEW
+		      ,MENU_PATH
+		      ,FILEIMG
+		      ,FILEIMG_C
+		      ,ROLE_LEVEL
+		      ,SEBUEOPMU_GB
+		      ,PRIVACY_YN
+		      ,PRIVACY_POP_YN
+		      ,MENU_COMMENT
+		      ,BIGO
+			  ,LEVEL
+		  FROM CS_MENU_M
+		 where 1 = 1
+		   and EOPMU_GB = #{s_sysGb}
+		   and EOPMU_CD = #{s_eopmuGb}
+		START WITH MENU_CD = #{s_eopmuGb} ||'0000'
+		CONNECT BY PRIOR MENU_CD = HIGH_CD
+		ORDER SIBLINGS BY SORT, MENU_CD
+	</select>
+
+	<!-- 상세업무 리스트 가져오기 -->
+	<select id="selectEopmuGbList" parameterType="map" resultType="egovMap">
+		select EOPMU_CD, EOPMU_NM
+		from CS_EOPMU_M
+		where 1=1
+		and EOPMU_GB = #{s_sysGb}
+		and SAYONG_YN = 'Y'
+		order by SORT, EOPMU_CD
+	</select>
+
+	<!-- 역할 리스트 가져오기 -->
+	<select id="selectRoleList" parameterType="map" resultType="egovMap">
+		select distinct A.ROLE_CD, B.ROLE_NM
+		  from CS_MENU_M Z
+		      ,CS_ROLEMENU_M A
+		      ,CS_ROLE_C B
+		 where A.ROLE_CD = B.ROLE_CD
+		 and Z.MENU_CD = A.MENU_CD
+		 and Z.MENU_PATH = #{menuPath}
+		order by B.ROLE_NM
+	</select>
+
+	<!-- 프로그램ID 상위(0레벨) 메뉴 개수  -->
+	<select id="selectProgramLevel0" parameterType="map" resultType="int">
+		select count(1) as CNT
+		  from CS_MENU_M
+		 where MENU_CD = #{eopmuCd}||'0000'
+	</select>
+	
+	<!-- 프로그램ID 상위(1레벨) 메뉴 개수  -->
+	<select id="selectProgramLevel1" parameterType="map" resultType="int">
+		select count(1) as CNT
+		  from CS_MENU_M
+		 where substr(MENU_CD, 1, 5) = substr(#{menuCd}, 1, 5)
+	</select>
+
+	<!-- 프로그램ID 중복 체크 -->
+	<select id="dupCheck" parameterType="map" resultType="int">
+		select count(*) as CNT
+		  from CS_MENU_M
+		 where MENU_CD = #{menuCd}
+		   and EOPMU_CD = #{eopmuCd}
+	</select>
+
+	<!-- 프로그램 삭제 -->
+	<delete id="deleteProgram" parameterType="map">
+		/* 권한삭제 */
+		delete from cs_usermenu_m
+		where EOPMU_CD = #{eopmuCd} and MENU_CD = #{menuCd};
+
+		/* 권한삭제 */
+		delete from cs_rolemenu_m
+		where EOPMU_CD = #{eopmuCd} and MENU_CD = #{menuCd};
+
+		/* 메뉴삭제 */
+		delete from CS_MENU_M
+		where EOPMU_CD = #{eopmuCd} and MENU_CD = #{menuCd};
+	</delete>	
+
+	<!-- 프로그램 저장 -->
+	<update id="saveProgram" parameterType="map">
+		<foreach collection="dataList" item="item" separator=" ">
+			<if test='item.stat == "C"'>
+				insert into CS_MENU_M
+	       					(
+	       						EOPMU_CD,
+				              	MENU_CD,
+				              	HIGH_CD,
+				              	EOPMU_GB,
+				              	MENU_LEVEL,
+				              	MENU_NM,
+				              	MENU_PATH,
+				              	FILEIMG,
+				              	FILEIMG_C,
+				              	SEBUEOPMU_GB,
+				              	ROLE_LEVEL,
+				              	Sort,
+				              	PRIVACY_YN,
+				              	SAYONG_YN,
+				              	MENU_COMMENT,
+				              	UPDATE_ID,
+				              	UPDATE_DT,
+				              	UPDATE_PG,
+				              	UPDATE_IP,
+				              	INPUT_ID,
+				              	INPUT_DT
+		       				)
+		      				values
+		       				(
+				              	#{item.eopmuCd},
+				              	#{item.menuCd},
+				              	case
+				                     when #{item.menuLevel} = 0
+				                     then ''
+				                     when #{item.menuLevel} = 1
+				                     then #{item.eopmuCd}||'0000'
+				                     when #{item.menuLevel} = 2
+				                     then substr(#{item.menuCd}, 1, 5)||'00'
+				              	end,
+				              	#{item.eopmuGb},
+				              	#{item.menuLevel},
+				              	#{item.menuNm},
+				              	#{item.menuPath},
+				              	#{item.fileimg},
+				              	#{item.fileimgC},
+				              	#{item.sebueopmuGb},
+				              	#{item.roleLevel},
+				              	#{item.sort},
+				              	#{item.privacyYn},
+				              	#{item.sayongYn},
+				              	#{item.menuComment},
+							    #{item.updateId},
+							    SYSTIMESTAMP,
+							    #{item.updatePg},
+							    #{item.updateIp},
+							    #{item.inputId},
+							    SYSTIMESTAMP
+		       				);
+			</if>
+			<if test='item.stat == "U"'>
+				update CS_MENU_M set
+									MENU_NM = #{item.menuNm},
+									MENU_PATH = #{item.menuPath},
+									FILEIMG = #{item.fileimg},
+									FILEIMG_C = #{item.fileimgC},
+									SEBUEOPMU_GB = #{item.sebueopmuGb},
+									PRIVACY_YN = #{item.privacyYn},
+									ROLE_LEVEL = #{item.roleLevel},
+									MENU_LEVEL = #{item.menuLevel},
+									Sort = #{item.sort},
+									SAYONG_YN = #{item.sayongYn},
+									MENU_COMMENT = #{item.menuComment},
+									EOPMU_CD = #{item.eopmuCd},
+									MENU_CD = #{item.menuCd},
+									UPDATE_ID = #{item.updateId},
+									UPDATE_DT = SYSTIMESTAMP,
+									UPDATE_PG = #{item.updatePg},
+									UPDATE_IP = #{item.updateIp}
+				where EOPMU_CD = #{item.eopmuCd} and MENU_CD = #{item.menuCd};
+			</if>
+		</foreach>
+	</update>	
+
+</mapper>

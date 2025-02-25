@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+<mapper namespace="common">
+
+	<!-- 공통코드리스트 가져오기 -->
+	<select id="selectCommonCodeList" parameterType="map" resultType="egovMap">
+		select
+				SO_CD as code, CODE_NM as name
+		from CS_COMMON_C
+		where 1 = 1 
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(daeCd)">
+			and DAE_CD = #{daeCd}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(sayongYn)">
+			and SAYONG_YN = #{sayongYn}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(codeLvl)">
+			and CODE_LVL = #{codeLvl}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(item01)">
+			and ITEM01 = #{item01}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(item02)">
+			and ITEM02 = #{item02}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(item03)">
+			and ITEM03 = #{item03}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(item04)">
+			and ITEM04 = #{item04}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(item05)">
+			and ITEM05 = #{item05}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(item06)">
+			and ITEM06 = #{item06}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(item07)">
+			and ITEM07 = #{item07}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(item08)">
+			and ITEM08 = #{item08}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(item09)">
+			and ITEM09 = #{item09}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(item10)">
+			and ITEM10 = #{item10}
+		</if>
+		order by SORT, SO_CD
+	</select>
+
+	<!-- 사용자 리스트 가져오기 -->
+	<select id="selectUserList" parameterType="map" resultType="egovMap">
+		select *
+		from (select  	CS.USER_ID 														 as USER_ID
+				       ,CS.USER_GB 														 as USER_GB
+				       ,CS.USER_NM 														 as USER_NM
+				       ,CS.GUNBEON 														 as GUNBEON
+				       ,CS.JUMIN_NO 													 as JUMIN_NO
+				       ,CS.BIRTH_DT 													 as BIRTH_DT
+				       , CS.SEX_CD														 as SEX_CD
+				       ,(select CODE_NM from CS_COMMON_C where DAE_CD='CS180' and SO_CD=CS.SEX_CD) as SEX_NM
+				       ,CS.HTEL  				 										 as HTEL
+				       ,CS.EMAIL 														 as EMAIL
+				       ,CS.BUSEO_CD 													 as BUSEO_CD
+				       ,( select BUSEO_NM
+				            from CS_BUSEO_M
+				           where 1=1
+				             and BUSEO_CD = CS.BUSEO_CD ) 								 as BUSEO_NM
+				       ,CS.GYEGEUP_CD 													 as GYEGEUP_CD
+				       ,(select X.BOJIK_NM
+					       from CS_BOJIK_C X
+					      where 1=1
+					        and X.BOJIK_CD = CS.JIKCHAEK_CD) 						     as JIKCHAEK_NM
+					   ,(select X.CODE_NM
+					       from CS_COMMON_C X
+					      where 1=1
+					        and X.DAE_CD = 'CS020'
+					        and X.SO_CD = CS.GYEGEUP_CD) 								 as GYEGEUP_NM
+				       ,CS.JIKCHAEK_CD 													 as JIKCHAEK_CD
+				       ,CS.JAEJIK_GB 													 as JAEJIK_GB
+				       ,(select CODE_NM from CS_COMMON_C where DAE_CD='CS080' and SO_CD=CS.JAEJIK_GB) as JAEJIK_NM
+				       ,CS.PRIVACY_YN 													 as PRIVACY_YN
+				       ,CS.PRIVACY_DT 													 as PRIVACY_DT
+				       ,CS.JIKJANG_TEL 													 as JIKJANG_TEL
+				       ,CS.POST_NO 														 as POST_NO
+				       ,CS.JUSO1 														 as JUSO1
+				       ,CS.JUSO2 														 as JUSO2
+				       ,CS.BIGO 														 as BIGO
+				  from  CS_USER_M CS
+				 union all
+				 select  CO.USER_ID 													 as USER_ID
+				        ,CO.USER_GB 													 as USER_GB
+				        ,CO.USER_NM 													 as USER_NM
+				        ,'' 														 	 as GUNBEON
+				        ,'' 													 	 	 as JUMIN_NO
+				        ,CO.BIRTH_DT 													 as BIRTH_DT
+				        ,CO.SEX_CD 														 as SEX_CD
+				        ,(select CODE_NM from CS_COMMON_C where DAE_CD='CS180' and SO_CD=CO.SEX_CD) as SEX_NM
+				        ,HTEL										 					 as HTEL
+				        ,CO.EMAIL 														 as EMAIL
+				        ,CO.BUSEO_CD 													 as BUSEO_CD
+				        ,( select BUSEO_NM
+		 		           from CS_BUSEO_M
+		 		           where 1=1
+		 		           and BUSEO_CD = CO.BUSEO_CD ) 								 as BUSEO_NM
+		  		        ,'' 													 		 as GYEGEUP_CD
+				        ,'' 						     								 as JIKCHAEK_NM
+					    ,'' 								 							 as GYEGEUP_NM
+				        ,'' 													 		 as JIKCHAEK_CD
+				        ,CO.JAEJIK_GB											 		 as JAEJIK_GB
+				        ,(select CODE_NM from CS_COMMON_C where DAE_CD='CS080' and SO_CD=CO.JAEJIK_GB) as JAEJIK_NM
+				        ,CO.PRIVACY_YN 													 as PRIVACY_YN
+				        ,CO.PRIVACY_DT 													 as PRIVACY_DT
+				        ,'' 													 		 as JIKJANG_TEL
+				        ,'' 														 	 as POST_NO
+				        ,'' 														 	 as JUSO1
+				        ,'' 														 	 as JUSO2
+				        ,CO.BIGO 														 as BIGO
+				  from  CS_OEBUIN_M CO) U
+		 where 1=1
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jaejikGb)">
+			and U.JAEJIK_GB = #{s_jaejikGb}
+		</if>
+		   and (trim(Replace(U.USER_NM,' ','')) like  '%' || trim(Replace(#{s_userNm},' ',''))|| '%'
+		    or  Replace(U.GUNBEON, '-', '') like  '%' || trim(Replace(#{s_userNm},' ',''))|| '%')
+	</select>
+
+	<!-- 엑셀 내려받기 용도 저장 -->
+	<insert id="saveExcelPurpose" parameterType="map">
+		insert into cs_log_export_m
+		(
+		    log_no, user_id, sayong_dt,
+		    user_ip, sayong_pg, eopmu_cd, menu_cd,
+		    privacy_yn, yongdo, input_ip
+		)
+		values
+		(
+			TO_CHAR(SYS_DATETIME, 'YYYYMMDDHH24MISSFF'), #{inputId}, SYSTIMESTAMP,
+			#{updateIp}, #{menuPath}, #{eopmuCd}, #{menuCd},
+			#{privacyYn}, #{purpose}, #{updateIp}
+		);
+	</insert>
+
+	<!-- 메뉴 접속로그 저장 -->
+	<insert id="insertLogMenu" parameterType="map">
+		insert into CS_LOG_MENU_M
+		(
+		    LOG_NO, USER_ID, SAYONG_DT,
+		    USER_IP, EOPMU_CD, MENU_CD,
+		    PRIVACY_YN, SAYONG_PG
+		)
+		values
+		(
+			TO_CHAR(SYS_DATETIME, 'YYYYMMDDHH24MISSFF'), #{inputId}, SYSTIMESTAMP,
+			#{updateIp}, #{eopmuCd}, #{menuCd},
+			#{privacyYn}, #{menuPath}
+		);
+	</insert>
+
+</mapper>

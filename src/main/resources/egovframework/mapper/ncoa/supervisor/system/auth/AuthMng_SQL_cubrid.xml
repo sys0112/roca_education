@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+<mapper namespace="supervisor.system.auth.authMng">
+
+	<!-- 권한 리스트 가져오기 -->
+	<select id="selectAuthList" parameterType="map" resultType="egovMap">
+		select   ROLE_CD
+		        ,ROLE_NM
+		        ,ROLE_NAEYONG
+		        ,SAYONG_YN
+		        ,BIGO
+		        ,SORT_NO
+		    from CS_ROLE_C
+		   where 1 = 1
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_roleNm)">
+			and ROLE_NM like ''%'||#{s_roleNm}||'%'
+		</if>
+		order by SORT_NO, ROLE_CD
+	</select>
+	
+	<!-- 권한코드 사용중인 개수 가져오기 -->
+	<select id="selectAuthUsedCnt" parameterType="map" resultType="int">
+		select	count(*) as CNT
+		from CS_USERROLE_M
+		where 1 = 1
+		and ROLE_CD = #{roleCd}
+	</select>
+	
+	<!-- 권한코드 중복 체크 -->
+	<select id="dupCheck" parameterType="map" resultType="int">
+		select	count(*) as CNT
+		from CS_ROLE_C
+		where 1 = 1
+		and ROLE_CD = #{roleCd}
+	</select>
+
+	<!-- 권한코드 삭제 -->
+	<delete id="deleteAuth" parameterType="map">
+		delete from CS_ROLE_C
+		where ROLE_CD = #{roleCd}
+	</delete>	
+
+	<!-- 권한코드 저장 -->
+	<update id="saveAuth" parameterType="map">
+		<foreach collection="dataList" item="item" separator=" ">
+			<if test='item.stat == "C"'>
+				insert into CS_ROLE_C (ROLE_CD,
+									   ROLE_NM,
+									   ROLE_NAEYONG,
+									   SAYONG_YN,
+									   BIGO,
+									   SORT_NO,
+									   INPUT_ID,
+									   INPUT_DT,
+									   UPDATE_ID,
+									   UPDATE_IP,
+									   UPDATE_PG,
+									   UPDATE_DT)
+							    values(#{item.roleCd},
+							    	   #{item.roleNm},
+							    	   #{item.roleNaeyong},
+							    	   #{item.sayongYn},
+							    	   #{item.bigo},
+									   #{item.sortNo},
+									   #{item.inputId},
+									   SYSTIMESTAMP,
+									   #{item.updateId},
+									   #{item.updateIp},
+									   #{item.updatePg},
+									   SYSTIMESTAMP);
+			</if>
+			<if test='item.stat == "U"'>
+				update CS_ROLE_C set
+									ROLE_CD = #{item.roleCd},
+									ROLE_NM = #{item.roleNm},
+									ROLE_NAEYONG = #{item.roleNaeyong},
+									SAYONG_YN = #{item.sayongYn},
+									BIGO = #{item.bigo},
+									SORT_NO = #{item.sortNo},
+									UPDATE_ID = #{item.updateId},
+									UPDATE_IP = #{item.updateIp},
+									UPDATE_PG = #{item.updatePg},
+									UPDATE_DT = SYSTIMESTAMP
+				where ROLE_CD = #{item.roleCd};
+			</if>
+		</foreach>
+	</update>	
+
+</mapper>

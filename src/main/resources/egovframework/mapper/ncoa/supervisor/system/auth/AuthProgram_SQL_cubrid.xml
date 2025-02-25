@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+<mapper namespace="supervisor.system.auth.authProgram">
+
+	<!-- 권한 부여된 프로그램 리스트 가져오기 -->
+	<select id="selectAuthProgramList" parameterType="map" resultType="egovMap">
+		select *
+		from (
+				select  A.ROLE_CD, B.ROLE_NM
+				      ,CM.MENU_CD
+				      ,CM.MENU_CD as BEFORE_MENU_CD
+				      ,MENU_LEVEL
+				      ,CM.EOPMU_GB
+				      , CM.EOPMU_CD
+				      ,(select  CODE_NM from CS_COMMON_C where DAE_CD = 'CS210'    and SO_CD=CM.EOPMU_GB) as EOPMU_GB_NM
+				      ,(   select  EOPMU_NM from CS_EOPMU_M where 1=1 and EOPMU_GB = CM.EOPMU_GB and EOPMU_CD = CM.EOPMU_CD ) as EOPMU_NM
+				      ,(select MENU_NM from CS_MENU_M where MENU_CD= CM.HIGH_CD and EOPMU_GB = CM.EOPMU_GB and EOPMU_CD=CM.EOPMU_CD ) as MENU_NM_LEVEL1
+				      ,CM.MENU_NM
+				      ,CM.MENU_PATH
+				      ,CM.SAYONG_YN
+				      ,CM.HIGH_CD
+				      ,CM.SORT
+				  from CS_MENU_M CM
+				      ,CS_ROLE_C B
+				      ,CS_ROLEMENU_M A
+				 where 1=1
+				 and CM.EOPMU_GB = #{s_eopmuGb}
+				 and CM.EOPMU_CD = #{s_eopmuCd}
+				 and CM.SAYONG_YN = #{s_sayongYn}
+				 and CM.MENU_CD = A.MENU_CD
+				 and A.ROLE_CD= #{s_roleCd}
+				 and A.ROLE_CD = B.ROLE_CD
+		     )
+		CONNECT by PRIOR MENU_CD = HIGH_CD
+		order SIBLINGS by EOPMU_GB, EOPMU_CD, HIGH_CD, SORT, MENU_CD
+	</select>
+
+</mapper>

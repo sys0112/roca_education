@@ -1,0 +1,28 @@
+@charset "UTF-8";
+
+#menuGrid .slick-header-columns {
+	display: none;
+}
+
+#menuGrid .slick-cell {
+	border-style: none;
+	background-color: #fff;
+}
+
+#menuGrid .slick-cell:hover{
+	background-color: #daefff;
+}
+
+.cell-title {
+	font-weight: 400;
+	display: inline-flex;
+  	align-items: center;
+}
+
+.toggleMenu {
+  	cursor: pointer;
+  	height: 1em;
+  	width: 1em;
+  	display: inline-block;
+  	font-size: 15px;
+}

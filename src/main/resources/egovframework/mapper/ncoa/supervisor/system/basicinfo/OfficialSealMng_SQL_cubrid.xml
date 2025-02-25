@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+<mapper namespace="supervisor.system.basicinfo.officialSealMng">
+
+	<!-- 직인리스트 가져오기 -->
+	<select id="selectJikinList" parameterType="map" resultType="egovMap">
+		select 	A.JIKIN_CD,
+				A.JIKIN_YONGDO,
+				A.BUSEO_CD,
+				B.BUSEO_NM,
+				A.JIKIN_FILE_ID,
+				A.EJIKIN_FILE_ID,
+				A.SAYONG_YN,
+				A.BIGO,
+				A.JIKIN_FILE_ID  as ORG_JIKIN_FILE_ID,
+				A.EJIKIN_FILE_ID as ORG_EJIKIN_FILE_ID
+		from CS_JIKIN_M A
+		left outer join CS_BUSEO_M B on B.BUSEO_CD = A.BUSEO_CD
+		where 1=1
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_yongdo)">
+			and A.JIKIN_YONGDO like #{s_yongdo}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_sayongYn)">
+			and A.SAYONG_YN = #{s_sayongYn}
+		</if>
+		order by A.JIKIN_CD
+	</select>
+	
+	<!-- 직인코드 사용부서 중복 체크 -->
+	<select id="dupCheck" parameterType="map" resultType="int">
+		select	count(*) as CNT
+		from CS_JIKIN_M
+		where 1 = 1
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(buseoCd)">
+			and BUSEO_CD = #{buseoCd}
+		</if>
+	</select>
+
+	<!-- 직인코드 삭제 -->
+	<delete id="deleteJikin" parameterType="map">
+		delete from CS_JIKIN_M
+		where JIKIN_CD = #{jikinCd}
+	</delete>	
+
+	<!-- 직인코드 저장 -->
+	<update id="saveJikin" parameterType="map">
+		<foreach collection="dataList" item="item" separator=" ">
+			<if test='item.stat == "C"'>
+				insert into CS_JIKIN_M
+						(
+							JIKIN_CD,
+							JIKIN_YONGDO,
+							JIKIN_FILE_ID,
+							EJIKIN_FILE_ID,
+							BUSEO_CD,
+							SAYONG_YN,
+							BIGO,
+							INPUT_ID,
+							INPUT_DT,
+							UPDATE_ID,
+							UPDATE_DT,
+							UPDATE_PG,
+							UPDATE_IP
+						)
+				values
+						(
+							( select LPAD(IFNULL(max(TO_NUMBER(JIKIN_CD)),0)+1,5,'0') from CS_JIKIN_M ),
+							#{item.jikinYongdo},
+							#{item.jikinFileId},
+							#{item.ejikinFileId},
+							#{item.buseoCd},
+							#{item.sayongYn},
+							#{item.bigo},
+							#{item.inputId},
+							SYSTIMESTAMP,
+							#{item.updateId},
+							SYSTIMESTAMP,
+							#{item.updatePg},
+							#{item.updateIp}
+						);
+				
+				<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(item.jikinFileId)">
+					/* 직인 파일ID 있으면 임시 폴더 정보 수정 */
+					update COMTNFILEDETAIL
+					   set FILE_STRE_COURS = replace(FILE_STRE_COURS, '/temp/', '/')
+					 where ATCH_FILE_ID = #{item.jikinFileId};					
+				</if>		
+				<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(item.ejikinFileId)">
+					/* 영문직인 파일ID 있으면 임시 폴더 정보 수정 */
+					update COMTNFILEDETAIL
+					   set FILE_STRE_COURS = replace(FILE_STRE_COURS, '/temp/', '/')
+					 where ATCH_FILE_ID = #{item.ejikinFileId};					
+				</if>		
+			</if>
+			<if test='item.stat == "U"'>
+				update CS_JIKIN_M
+				   set JIKIN_YONGDO = #{item.jikinYongdo},
+					   JIKIN_FILE_ID = #{item.jikinFileId},
+					   EJIKIN_FILE_ID = #{item.ejikinFileId},
+					   BUSEO_CD = #{item.buseoCd},
+					   SAYONG_YN = #{item.sayongYn},
+					   BIGO = #{item.bigo},
+					   UPDATE_ID = #{item.updateId},
+					   UPDATE_DT = SYSTIMESTAMP,
+					   UPDATE_PG = #{item.updatePg},
+					   UPDATE_IP = #{item.updateIp}
+				 where JIKIN_CD = #{item.jikinCd};
+				 
+				<if test='item.jikinFileId != item.orgJikinFileId'>
+					/* 직인 파일ID 변경되었으면 임시 폴더 정보 수정 */
+					update COMTNFILEDETAIL
+					   set FILE_STRE_COURS = replace(FILE_STRE_COURS, '/temp/', '/')
+					 where ATCH_FILE_ID = #{item.jikinFileId};					
+				</if>
+				<if test='item.ejikinFileId != item.orgEjikinFileId'>
+					/* 영문직인 파일ID 변경되었으면 임시 폴더 정보 수정 */
+					update COMTNFILEDETAIL
+					   set FILE_STRE_COURS = replace(FILE_STRE_COURS, '/temp/', '/')
+					 where ATCH_FILE_ID = #{item.ejikinFileId};					
+				</if>
+			</if>
+		</foreach>
+	</update>	
+
+</mapper>

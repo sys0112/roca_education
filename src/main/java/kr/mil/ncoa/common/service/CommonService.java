@@ -1,0 +1,121 @@
+package kr.mil.ncoa.common.service;
+
+import java.util.List;
+
+import javax.annotation.Resource;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
+
+import egovframework.com.cmm.service.EgovFileMngUtil;
+import egovframework.com.cmm.util.EgovHttpRequestHelper;
+import egovframework.rte.psl.dataaccess.util.EgovMap;
+import kr.mil.ncoa.common.dao.CommonDao;
+import kr.mil.ncoa.common.util.SessionUtil;
+import kr.mil.ncoa.common.vo.ParamMap;
+import kr.mil.ncoa.common.vo.ReturnHashMap;
+import lombok.extern.slf4j.Slf4j;
+
+@Slf4j
+@Service("CommonService")
+public class CommonService {
+
+	@Autowired
+	private CommonDao commonDao;
+	
+	@Resource(name = "EgovFileMngUtil")
+	private EgovFileMngUtil fileUtil;
+
+	private final String SQLNAMESPACE = "common.";
+
+	// 공통코드 리스트 가져오기
+	public ReturnHashMap selectCommonCodeList(ParamMap paramMap) {
+
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectCommonCodeList", paramMap);
+
+		resultMap.put("resultList", resultList);
+
+		return resultMap;
+	}
+
+	// 사용자 리스트 가져오기
+	public ReturnHashMap selectUserList(ParamMap paramMap) {
+
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectUserList", paramMap);
+
+		resultMap.put("resultList", resultList);
+
+		return resultMap;
+	}
+
+	// 엑셀 내려받기 용도 저장
+	public ReturnHashMap saveExcelPurpose(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		
+		int resultCount = 0;
+
+		try {
+			// 사용자 IP
+			paramMap.put("updateIp", EgovHttpRequestHelper.getRequestIp());
+			// 사용자 ID
+			paramMap.put("inputId", SessionUtil.getUserId());
+			paramMap.put("updateId", SessionUtil.getUserId());
+			// 수정 URI
+			paramMap.put("updatePg", paramMap.get("menuPath").toString());
+
+			resultCount = commonDao.insert(SQLNAMESPACE, "saveExcelPurpose", paramMap);
+			if (resultCount > 0) {
+				resultMap.put("resultCode", "0");
+				resultMap.put("resultMsg" , "저장 되었습니다.");
+			} else {
+				resultMap.put("resultCode", "-1");
+				resultMap.put("resultMsg" , "엑셀 사용용도 저장에 실패하였습니다.");
+			}
+		} catch (Exception e) {
+			log.info("saveExcelPurpose error!");
+		}
+			
+		return resultMap;
+	}
+	
+	// 메뉴 접속로그 저장
+	public ReturnHashMap insertLogMenu(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		
+		int resultCount = 0;
+
+		try {
+			// 사용자 IP
+			paramMap.put("updateIp", EgovHttpRequestHelper.getRequestIp());
+			// 사용자 ID
+			paramMap.put("inputId", SessionUtil.getUserId());
+			paramMap.put("updateId", SessionUtil.getUserId());
+			// 수정 URI
+			paramMap.put("updatePg", paramMap.get("menuPath").toString());
+
+			resultCount = commonDao.insert(SQLNAMESPACE, "insertLogMenu", paramMap);
+		} catch (Exception e) {
+			log.info("insertLogMenu error!");
+		}
+			
+		return resultMap;
+	}
+
+	// 파일 업로드
+	public ReturnHashMap uploadFile(MultipartFile[] files, String subPath) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+	
+		try {
+			resultMap = fileUtil.uploadFile(files, subPath);
+		} catch (Exception e) {
+			log.info("uploadFile error!");
+		}
+				
+		return resultMap;
+	}
+}

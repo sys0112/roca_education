@@ -1,0 +1,379 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+<mapper namespace="supervisor.system.auth.userProgramMng">
+
+	<!-- 사용자 프로그램 리스트 가져오기 -->
+	<select id="selectUserProgramList" parameterType="map" resultType="egovMap">
+		select   B.USER_ID
+		        ,A.MENU_CD
+		        ,A.EOPMU_GB
+		        ,A.EOPMU_NM
+		        ,(select CODE_NM from CS_COMMON_C where DAE_CD = 'CS210' and SO_CD  = A.EOPMU_GB) || ' - ' || A.EOPMU_NM as MENU_NM
+		        ,'' as SEARCH_YN
+		        ,'' as INSERT_YN
+		        ,'' as UPDATE_YN
+		        ,'' as DELETE_YN
+		        ,'' as PRINT_YN
+		        ,'' as EXCEL_YN
+		        ,0 as PERMISSION
+		        ,0 as BEF_PERMISSION
+		        ,A.MENU_LEVEL
+		        ,A.Sort
+		        ,A.HIGH_CD
+		        ,A.EOPMU_CD
+		        ,A.SAYONG_YN
+		        ,'' as START_DT
+		        ,'' as START_TIME
+		        ,'' as END_DT
+		        ,'' as END_TIME
+		        ,'' as ALL_YN
+		        ,'' as M_SELECT
+		from (select    #{s_userId} as USER_ID
+		                ,A.EOPMU_CD
+		                ,A.MENU_CD
+		                ,A.EOPMU_GB
+		                ,A.MENU_LEVEL
+		                ,A.Sort
+		                ,A.SAYONG_YN
+		                ,B.EOPMU_NM
+		                ,A.MENU_NM
+		                ,A.MENU_PATH
+		                ,A.FILEIMG
+		                ,A.FILEIMG_C
+		                ,A.HIGH_CD
+		       from CS_MENU_M A ,CS_EOPMU_M B
+		       where 1 = 1
+		         and A.EOPMU_CD = B.EOPMU_CD
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_eopmuGb)">
+		         and A.MENU_CD like #{s_eopmuGb}||'%'
+		</if>
+		         and A.MENU_LEVEL = '0'
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_sysGb)">
+		         and A.EOPMU_GB = #{s_sysGb}
+		</if>
+		       --start with HIGH_CD is null or HIGH_CD = ''
+		       --connect by PRIOR A.MENU_CD = A.HIGH_CD
+		       --order SIBLINGS by A.SORT
+		       ) A,(select distinct USER_ID
+   			 		     ,substr(MENU_CD,1,3) || '0000' as MENU_CD
+         			  from CS_USERMENU_M
+        			  where 1=1
+          			    and substr(MENU_CD, -2) <![CDATA[<>]]> '00') B
+		where 1 = 1
+		  and A.USER_ID = B.USER_ID
+		  and A.MENU_CD = B.MENU_CD
+		union all
+		select   B.USER_ID
+		        ,A.MENU_CD
+		        ,A.EOPMU_GB
+		        ,A.EOPMU_NM
+		        ,A.MENU_NM
+		        ,'' as SEARCH_YN
+		        ,'' as INSERT_YN
+		        ,'' as UPDATE_YN
+		        ,'' as DELETE_YN
+		        ,'' as PRINT_YN
+		        ,'' as EXCEL_YN
+		        ,0 as PERMISSION
+		        ,0 as BEF_PERMISSION
+		        ,A.MENU_LEVEL
+		        ,A.Sort
+		        ,A.HIGH_CD
+		        ,A.EOPMU_CD
+		        ,A.SAYONG_YN
+		        ,'' as START_DT
+		        ,'' as START_TIME
+		        ,'' as END_DT
+		        ,'' as END_TIME
+		        ,'' as ALL_YN
+		        ,'' as M_SELECT
+		from (select    #{s_userId} as USER_ID
+		                ,A.EOPMU_CD
+		                ,A.MENU_CD
+		                ,A.EOPMU_GB
+		                ,A.MENU_LEVEL
+		                ,A.Sort
+		                ,A.SAYONG_YN
+		                ,B.EOPMU_NM
+		                ,A.MENU_NM
+		                ,A.MENU_PATH
+		                ,A.FILEIMG
+		                ,A.FILEIMG_C
+		                ,A.HIGH_CD
+		      from CS_MENU_M A, CS_EOPMU_M B
+		      where 1 = 1
+		        and A.EOPMU_CD = B.EOPMU_CD
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_eopmuGb)">
+		        and A.EOPMU_CD = #{s_eopmuGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_sysGb)">
+		        and A.EOPMU_GB = #{s_sysGb}
+		</if>
+		        and A.MENU_LEVEL = '1'
+		      --start with HIGH_CD is null or HIGH_CD = ''
+		      --connect by PRIOR A.MENU_CD = A.HIGH_CD
+		      --order SIBLINGS by A.SORT
+		      ) A,(select distinct USER_ID
+   					   , substr(MENU_CD,1,5) || '00' as MENU_CD
+          			 from CS_USERMENU_M
+         			 where 1 = 1
+           			   and substr(MENU_CD, -2) <![CDATA[<>]]> '00') B
+		where 1 = 1
+		  and A.USER_ID = B.USER_ID
+		  and A.MENU_CD = B.MENU_CD
+		union all
+		select   B.USER_ID
+		        ,A.MENU_CD
+		        ,A.EOPMU_GB
+		        ,A.EOPMU_NM
+		        ,A.MENU_NM
+		        ,B.SEARCH_YN
+		        ,B.INSERT_YN
+		        ,B.UPDATE_YN
+		        ,B.DELETE_YN
+		        ,B.PRINT_YN
+		        ,B.EXCEL_YN
+		        ,B.PERMISSION
+		        ,B.PERMISSION as BEF_PERMISSION
+		        ,A.MENU_LEVEL
+		        ,A.Sort
+		        ,A.HIGH_CD
+		        ,A.EOPMU_CD
+		        ,A.SAYONG_YN
+		        ,to_char(to_date(decode(START_DT, '00000000', null, '', null, START_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as START_DT
+		        ,left(START_TIME,2)||':'||right(START_TIME,2) as START_TIME
+		        ,to_char(to_date(decode(END_DT, '00000000', null, '', null, END_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as END_DT
+		        ,left(END_TIME,2)||':'||right(END_TIME,2) as END_TIME
+		        ,case when B.PERMISSION = 63 then 'Y' else 'N' end ALL_YN
+		        ,'' as M_SELECT
+		from (select     #{s_userId} as USER_ID
+		                 ,A.EOPMU_CD
+		                 ,A.MENU_CD
+		                 ,A.EOPMU_GB
+		                 ,A.MENU_LEVEL
+		                 ,A.Sort
+		                 ,A.SAYONG_YN
+		                 ,B.EOPMU_NM
+		                 , '  ' || A.MENU_NM as MENU_NM
+		                 ,A.MENU_PATH
+		                 ,A.FILEIMG
+		                 ,A.FILEIMG_C
+		                 ,A.HIGH_CD
+		       from CS_MENU_M A,CS_EOPMU_M B
+		       where 1 = 1
+		         and A.EOPMU_CD = B.EOPMU_CD
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_eopmuGb)">
+			     and A.EOPMU_CD = #{s_eopmuGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_sysGb)">
+		         and A.EOPMU_GB = #{s_sysGb}
+		</if>
+		         and A.MENU_LEVEL = 2
+		       --start with HIGH_CD is null or HIGH_CD = ''
+		       --connect by PRIOR A.MENU_CD = A.HIGH_CD
+		       --order SIBLINGS by A.SORT
+		       ) A ,CS_USERMENU_M B
+		where 1 = 1
+		and A.USER_ID = B.USER_ID
+		and A.MENU_CD = B.MENU_CD
+		order by A.MENU_CD, A.Sort
+	</select>
+	
+	<!-- 프로그램 리스트 가져오기 -->
+	<select id="selectProgramList" parameterType="map" resultType="egovMap">
+		select AA.MENU_CD
+		      ,AA.EOPMU_GB
+		      ,MENU_SEBU_NM
+		      ,'N' as SEARCH_YN
+		      ,'N' as INSERT_YN
+		      ,'N' as UPDATE_YN
+		      ,'N' as DELETE_YN
+		      ,'N' as PRINT_YN
+		      ,'N' as EXCEL_YN
+		      ,0 as PERMISSION
+		      ,0 BEF_PERMISSION
+		      ,AA.MENU_LEVEL
+		      ,AA.Sort
+		      ,AA.HIGH_CD
+		      ,AA.EOPMU_CD
+		      ,'' as M_SELECT
+		  from (
+		        select *,
+		               case when A.MENU_LEVEL = '0' then (select CODE_NM from CS_COMMON_C where DAE_CD = 'CS210' and SO_CD  = A.EOPMU_GB) || ' - ' ||
+		                                             (select EOPMU_NM from CS_EOPMU_M Z where Z.EOPMU_CD = A.EOPMU_CD)
+		                    else case when A.MENU_LEVEL = '1' then '' else '  ' end || A.MENU_NM
+		               end as MENU_SEBU_NM
+		        from (
+		              select EOPMU_CD, MENU_CD, HIGH_CD, EOPMU_GB, MENU_LEVEL, MENU_NM, SORT
+		                  from CS_MENU_M
+		                 where 1 = 1
+		                   and MENU_LEVEL = '0'
+		                   and MENU_CD in (select HIGH_CD from (select EOPMU_CD, MENU_CD, HIGH_CD, EOPMU_GB, MENU_LEVEL, MENU_NM, SORT
+		                                                          from CS_MENU_M
+		                                                         where 1 = 1
+		                                                           and MENU_LEVEL = '1'
+		                                                           and MENU_CD in (select HIGH_CD from ( select EOPMU_CD, MENU_CD, HIGH_CD, EOPMU_GB, MENU_LEVEL, MENU_NM, SORT
+		                                                                                                                      from CS_MENU_M
+		                                                                                                                      where 1 = 1
+		                                                                                                                       and MENU_LEVEL = '2'
+		                                                                                                                       and MENU_CD not in (select MENU_CD
+		                                                                                                                                                         from CS_USERMENU_M
+		                                                                                                                                                        where 1 = 1
+		                                                                                                                                                          and USER_ID = #{s_userId}
+		                                                                                                                                                          and substr(MENU_CD, -2) <![CDATA[<>]]> '00')
+		                                                                                               )
+		                                                                           )
+		                                                        )
+		                                  )
+		                union all
+		                select EOPMU_CD, MENU_CD, HIGH_CD, EOPMU_GB, MENU_LEVEL, MENU_NM, SORT
+		                  from (select EOPMU_CD, MENU_CD, HIGH_CD, EOPMU_GB, MENU_LEVEL, MENU_NM, SORT
+		                              from CS_MENU_M
+		                             where 1 = 1
+		                               and MENU_LEVEL = '1'
+		                               and MENU_CD in (select HIGH_CD from ( select EOPMU_CD, MENU_CD, HIGH_CD, EOPMU_GB, MENU_LEVEL, MENU_NM, SORT
+		                                                                      from CS_MENU_M
+		                                                                      where 1 = 1
+		                                                                       and MENU_LEVEL = '2'
+		                                                                       and MENU_CD not in (select MENU_CD
+		                                                                                                         from CS_USERMENU_M
+		                                                                                                        where 1 = 1
+		                                                                                                          and USER_ID = #{s_userId}
+		                                                                                                          and substr(MENU_CD, -2) <![CDATA[<>]]> '00')
+		                                                                    )
+		                                              )
+		                        )
+		                union all
+		                select EOPMU_CD, MENU_CD, HIGH_CD, EOPMU_GB, MENU_LEVEL, MENU_NM, SORT
+		                  from (    select EOPMU_CD, MENU_CD, HIGH_CD, EOPMU_GB, MENU_LEVEL, MENU_NM, SORT
+		                              from CS_MENU_M
+		                             where 1 = 1
+		                               and MENU_LEVEL = '2'
+		                               and MENU_CD not in (select MENU_CD
+		                                                     from CS_USERMENU_M
+		                                                    where 1 = 1
+		                                                      and USER_ID = #{s_userId}
+		                                                      and substr(MENU_CD, -2) <![CDATA[<>]]> '00')
+		                       )
+		            ) A
+		    order by SORT, MENU_CD
+		  ) AA
+		where 1 = 1
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_sysGb)">
+		  and AA.EOPMU_GB = #{s_sysGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_eopmuGb)">
+		  and AA.EOPMU_CD = #{s_eopmuGb}
+		</if>
+		start with AA.HIGH_CD is null or AA.HIGH_CD = ''
+		connect by PRIOR AA.MENU_CD = AA.HIGH_CD
+		order SIBLINGS by AA.SORT
+	</select>
+	
+	<!-- 사용자별 권한 삭제 -->
+	<delete id="deleteUserAuth" parameterType="map">
+		delete from CS_USERROLE_M
+		 where ROLE_CD = #{roleCd}
+		   and USER_ID = #{userId};
+		   
+		insert into CS_LOG_ROLE_M
+		(
+		    LOG_NO,
+		    UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
+		    INPUT_ID, INPUT_DT,
+		    USER_ID, ROLE_CD, CHEORI_GB,
+		    ROLE_LEVEL, SAYU
+		)
+		values
+		(
+		    TO_CHAR(SYS_DATETIME, 'YYYYMMDDHH24MISSFF'),
+		    #{updateId}, SYSTIMESTAMP, #{updatePg}, #{updateIp},
+		    #{inputId}, SYSTIMESTAMP,
+		    #{userId}, #{roleCd}, 'D',
+		    #{roleLevel}, #{sayu}
+		);
+	</delete>	
+	
+	<!-- 사용자별 권한 정보 저장 -->
+	<update id="saveUserProgram" parameterType="map">
+		<foreach collection="dataList" item="item" separator=" ">
+			<if test='item.stat == "C"'>
+				insert into CS_USERMENU_M
+				(
+					USER_ID,
+					EOPMU_CD,
+					MENU_CD,
+					SUNBEON,
+					START_DT,
+					START_TIME,
+					END_DT,
+					END_TIME,
+					SEARCH_YN,
+					INSERT_YN,
+					UPDATE_YN,
+					DELETE_YN,
+					PRINT_YN,
+					EXCEL_YN,
+					PERMISSION,
+					INPUT_DT,
+					INPUT_ID,
+					UPDATE_DT,
+					UPDATE_ID,
+					UPDATE_IP,
+					UPDATE_PG
+				)
+				values
+				(
+					#{item.s_userId},
+					#{item.eopmuCd},
+					#{item.menuCd},
+					(select IFNULL(max(SUNBEON),0)+1 from CS_USERMENU_M where USER_ID = #{item.s_userId}),
+					replace(#{item.s_sdate}, '-', ''),
+					'0000',
+					replace(#{item.s_edate}, '-', ''),
+					'2359',
+					'Y',
+					'Y',
+					'Y',
+					'Y',
+					'Y',
+					'Y',
+					'63',
+					SYSTIMESTAMP,
+					#{item.inputId},
+					SYSTIMESTAMP,
+					#{item.updateId},
+					#{item.updateIp},
+					#{item.updatePg}
+				);
+			</if>
+			<if test='item.stat == "U"'>
+				update CS_USERMENU_M set
+										START_DT = replace(#{item.startDt}, '-', ''),
+										START_TIME = '0000',
+										END_DT = replace(#{item.endDt}, '-', ''),
+										END_TIME = '2359',
+										SEARCH_YN = #{item.searchYn},
+										INSERT_YN = #{item.insertYn},
+										UPDATE_YN = #{item.updateYn},
+										DELETE_YN = #{item.deleteYn},
+										PRINT_YN = #{item.printYn},
+										EXCEL_YN = #{item.excelYn},
+										PERMISSION = #{item.permission},
+										INPUT_DT = SYSTIMESTAMP,
+										INPUT_ID = #{item.inputId},
+										UPDATE_DT = SYSTIMESTAMP,
+										UPDATE_ID = #{item.updateId},
+										UPDATE_IP = #{item.updateIp},
+										UPDATE_PG = #{item.updatePg}
+				where USER_ID = #{item.userId} and MENU_CD = #{item.menuCd};
+			</if>
+			<if test='item.stat == "D"'>
+				delete from CS_USERMENU_M
+				where USER_ID = #{item.s_userId} and MENU_CD = #{item.menuCd};
+			</if>
+		</foreach>
+	</update>	
+
+</mapper>

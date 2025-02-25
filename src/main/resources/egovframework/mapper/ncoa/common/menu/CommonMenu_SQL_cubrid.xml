@@ -1,0 +1,538 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="common.menu">
+
+	<!-- 사용가능 Top Menu 가져오기 -->
+	<select id="selectMenuTop" parameterType="map" resultType="egovMap">
+		<!-- 즐겨찾기 메뉴 아닌 경우 -->
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isEquals(favorite,'N')">
+			<choose>
+				<when test="@egovframework.com.cmm.util.EgovMybaitsUtil@isEquals(userGb,'20')">
+					select A.MENU_CD
+					      ,A.EOPMU_CD
+					      ,A.MENU_LEVEL
+					      ,B.SORT as SORT1
+					      ,A.SORT as SORT2
+					      ,A.SAYONG_YN
+					      ,A.EOPMU_GB
+					      ,A.MENU_NM
+					  FROM CS_MENU_M A
+					       inner join CS_COMMON_C B on B.DAE_CD = 'CS210' and B.SO_CD = A.EOPMU_GB and B.SAYONG_YN = 'Y'
+					 where 1 = 1
+					   and MENU_LEVEL = '0'
+					   and EXISTS(
+					         select distinct EOPMU_CD
+					                    from CS_ROLEMENU_M Z1
+					                   where 1 = 1
+					                     and Z1.ROLE_CD = 'PC0000'
+					                     and A.EOPMU_CD = Z1.EOPMU_CD)
+					union all
+					select ''
+					      ,0
+					      ,-1
+					      ,SORT as SORT1
+					      ,0 as SORT2
+					      ,'Y'
+					      ,SO_CD
+					      ,CODE_NM
+					  FROM CS_COMMON_C A
+					 where DAE_CD = 'CS210'
+					   and SAYONG_YN = 'Y'
+					   and SO_CD in (SELECT distinct EOPMU_GB
+					                   from CS_ROLEMENU_M Z2
+					                       ,CS_MENU_M Z3
+					                  where Z2.EOPMU_CD = Z3.EOPMU_CD
+					                    and Z2.MENU_CD = Z3.MENU_CD
+					                    and Z2.ROLE_CD in ('PC0000'))
+					order by SORT1, SORT2
+				</when>
+				<when test="@egovframework.com.cmm.util.EgovMybaitsUtil@isEquals(userGb,'30')">
+					select A.MENU_CD
+					      ,A.EOPMU_CD
+					      ,A.MENU_LEVEL
+					      ,B.SORT as SORT1
+					      ,A.SORT as SORT2
+					      ,A.SAYONG_YN
+					      ,A.EOPMU_GB
+					      ,A.MENU_NM
+					  FROM CS_MENU_M A
+					       inner join CS_COMMON_C B on B.DAE_CD = 'CS210' and B.SO_CD = A.EOPMU_GB and B.SAYONG_YN = 'Y'
+					 where 1 = 1
+					   and MENU_LEVEL = '0'
+					   and EXISTS(
+					         select distinct EOPMU_CD
+					                    from CS_ROLEMENU_M Z1
+					                   where 1 = 1
+					                     and Z1.ROLE_CD = 'PC0001'
+					                     and A.EOPMU_CD = Z1.EOPMU_CD)
+					union all
+					select ''
+					      ,0
+					      ,-1
+					      ,SORT as SORT1
+					      ,0 as SORT2
+					      ,'Y'
+					      ,SO_CD
+					      ,CODE_NM
+					  FROM CS_COMMON_C A
+					 where DAE_CD = 'CS210'
+					   and SAYONG_YN = 'Y'
+					   and SO_CD in (SELECT distinct EOPMU_GB
+					                   from CS_ROLEMENU_M Z2
+					                       ,CS_MENU_M Z3
+					                  where Z2.EOPMU_CD = Z3.EOPMU_CD
+					                    and Z2.MENU_CD = Z3.MENU_CD
+					                    and Z2.ROLE_CD in ('PC0001'))
+					order by SORT1, SORT2
+				</when>
+	            <otherwise>
+					select A.MENU_CD
+					      ,A.EOPMU_CD
+					      ,A.MENU_LEVEL
+					      ,B.SORT as SORT1
+					      ,A.SORT as SORT2
+					      ,A.SAYONG_YN
+					      ,A.EOPMU_GB
+					      ,A.MENU_NM
+					  FROM CS_MENU_M A
+					       inner join CS_COMMON_C B on B.DAE_CD = 'CS210' and B.SO_CD = A.EOPMU_GB and B.SAYONG_YN = 'Y'
+					 where 1 = 1
+					   and MENU_LEVEL = '0'
+					   and EXISTS(
+					         select distinct EOPMU_CD
+					                    from CS_ROLEMENU_M Z1
+					                        ,CS_USERROLE_M Z2
+					                   where 1 = 1
+					                     and Z1.ROLE_CD = Z2.ROLE_CD
+					                     and Z2.USER_ID = #{userId}
+					                     and A.EOPMU_CD = Z1.EOPMU_CD
+										 and Z1.ROLE_CD  not in ( select SO_CD from CS_COMMON_C where DAE_CD  = 'CS995') /* 입영(교관/훈육관)은 훈련일정기간에만 접속가능 */
+					                  union
+					                 select distinct EOPMU_CD
+					                   from CS_USERMENU_M Z2
+					                  where 1 = 1
+					                    and A.EOPMU_CD = Z2.EOPMU_CD
+					                    and Z2.USER_ID = #{userId}
+					                    and TO_CHAR(SYSTIMESTAMP, 'YYYYMMDDHH24MI') between START_DT || START_TIME and END_DT || END_TIME
+							    )
+					union all
+					select ''
+					      ,0
+					      ,-1
+					      ,SORT as SORT1
+					      ,0 as SORT2
+					      ,'Y'
+					      ,SO_CD
+					      ,CODE_NM
+					  FROM CS_COMMON_C A
+					 where DAE_CD = 'CS210'
+					   and SAYONG_YN = 'Y'
+					   and SO_CD in (SELECT distinct EOPMU_GB
+					                   FROM CS_USERROLE_M Z1
+					                       ,CS_ROLEMENU_M Z2
+					                       ,CS_MENU_M Z3
+					                  where Z1.ROLE_CD = Z2.ROLE_CD
+					                    and Z2.EOPMU_CD = Z3.EOPMU_CD
+					                    and Z2.MENU_CD = Z3.MENU_CD
+					                    and Z1.USER_ID = #{userId}
+					                    and Z1.ROLE_CD  not in ( select SO_CD from CS_COMMON_C where DAE_CD  = 'CS995') /* 입영(교관/훈육관)은 훈련일정기간에만 접속가능 */
+					                  union
+					                 select distinct EOPMU_GB
+					                   from CS_USERMENU_M Z2
+					                       ,CS_MENU_M Z3
+					                  where Z2.EOPMU_CD = Z3.EOPMU_CD
+					                    and Z2.MENU_CD = Z3.MENU_CD
+					                    and Z2.USER_ID = #{userId}
+					                    and TO_CHAR(SYSTIMESTAMP, 'YYYYMMDDHH24MI') between START_DT || START_TIME and END_DT || END_TIME)
+					order by SORT1, SORT2
+	            </otherwise>
+			</choose>
+		</if>
+		<!-- 즐겨찾기 메뉴인 경우 -->
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isEquals(favorite,'Y')">
+			select A.MENU_CD
+			      ,A.EOPMU_CD
+			      ,A.MENU_LEVEL
+			      ,B.SORT as SORT1
+			      ,A.SORT as SORT2
+			      ,A.SAYONG_YN
+			      ,A.EOPMU_GB
+			      ,A.MENU_NM
+			  FROM CS_MENU_M A
+			       inner join CS_COMMON_C B on B.DAE_CD = 'CS210' and B.SO_CD = A.EOPMU_GB and B.SAYONG_YN = 'Y'
+			 where 1 = 1
+			   and MENU_LEVEL = '0'
+			   and EXISTS(
+			         select distinct EOPMU_CD
+			                    from CS_ROLEMENU_M Z1
+			                        ,CS_USERROLE_M Z2
+			                   where 1 = 1
+			                     and Z1.ROLE_CD = Z2.ROLE_CD
+			                     and Z2.USER_ID = #{userId}
+			                     and A.EOPMU_CD = Z1.EOPMU_CD
+			                     and Z1.ROLE_CD  not in ( select SO_CD from CS_COMMON_C where DAE_CD  = 'CS995') /* 입영(교관/훈육관)은 훈련일정기간에만 접속가능 */
+			                  union
+			                 select distinct EOPMU_CD
+			                   from CS_USERMENU_M Z2
+			                  where 1 = 1
+			                    and A.EOPMU_CD = Z2.EOPMU_CD
+			                    and Z2.USER_ID = #{userId}
+			                    and TO_CHAR(SYSTIMESTAMP, 'YYYYMMDDHH24MI') between START_DT || START_TIME and END_DT || END_TIME
+							)
+				and exists (
+					select distinct EOPMU_CD
+					from CS_FAVORITES_M F
+					where USER_ID = #{userId}
+					and A.EOPMU_CD = F.EOPMU_CD
+				)
+			union all
+			select ''
+			      ,0
+			      ,-1
+			      ,SORT as SORT1
+			      ,0 as SORT2
+			      ,'Y'
+			      ,SO_CD
+			      ,CODE_NM
+			  FROM CS_COMMON_C A
+			 where DAE_CD = 'CS210'
+			   and SAYONG_YN = 'Y'
+			   and SO_CD in (SELECT distinct EOPMU_GB
+			                   FROM CS_USERROLE_M Z1
+			                       ,CS_ROLEMENU_M Z2
+			                       ,CS_FAVORITES_M F inner join CS_MENU_M Z3 on F.MENU_CD = Z3.MENU_CD and F.EOPMU_CD = Z3.EOPMU_CD
+			                  where Z1.ROLE_CD = Z2.ROLE_CD
+			                    and Z2.EOPMU_CD = Z3.EOPMU_CD
+			                    and Z2.MENU_CD = Z3.MENU_CD
+			                    and Z1.USER_ID = #{userId}
+			                    and Z1.ROLE_CD  not in ( select SO_CD from CS_COMMON_C where DAE_CD  = 'CS995') /* 입영(교관/훈육관)은 훈련일정기간에만 접속가능 */
+			                  union
+			                 select distinct EOPMU_GB
+			                   from CS_USERMENU_M Z2
+			                       ,CS_MENU_M Z3
+			                  where Z2.EOPMU_CD = Z3.EOPMU_CD
+			                    and Z2.MENU_CD = Z3.MENU_CD
+			                    and Z2.USER_ID = #{userId}
+			                    and TO_CHAR(SYSTIMESTAMP, 'YYYYMMDDHH24MI') between START_DT || START_TIME and END_DT || END_TIME)
+			order by SORT1, SORT2
+		</if>
+	</select>
+
+	<!-- Left Menu 가져오기 -->
+	<select id="selectMenuLeft" parameterType="map" resultType="egovMap">
+		select id - 1 as id
+		     , EOPMU_CD
+		     , MENU_CD
+		     , HIGH_CD
+		     , title
+		     , MENU_PATH
+		     , MENU_LEVEL
+		     , PRIVACY_YN
+			 , decode(right(MENU_CD, 3), '000', -1,
+						FIRST_VALUE(rownum) OVER(PARTITION BY left(MENU_CD, 4) order by id) - 1 ) as parent
+		  from (
+		<!-- 즐겨찾기 메뉴 아닌 경우 -->
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isEquals(favorite,'N')">
+			<choose>
+				<when test="@egovframework.com.cmm.util.EgovMybaitsUtil@isEquals(userGb,'20')">
+					select
+						ROWNUM as id,
+						A.EOPMU_CD,
+						MENU_CD,
+						HIGH_CD,
+						MENU_NM as title,
+						decode(MENU_LEVEL, 2, MENU_PATH, '') as MENU_PATH,
+					    MENU_LEVEL,
+					    ROLE_LEVEL,
+					    Sort,
+					    PRIVACY_YN
+					FROM
+					    (
+					        select distinct
+					            A.EOPMU_CD,
+					            A.MENU_CD,
+					            A.HIGH_CD,
+					            A.MENU_NM,
+					            A.MENU_PATH,
+					            A.MENU_LEVEL,
+					            A.ROLE_LEVEL,
+					            A.SAYONG_YN,
+					            A.Sort,
+					            A.PRIVACY_YN
+					        from
+					            CS_MENU_M A,
+					            (
+					                select
+					                    Z1.ROLE_CD,
+					                    Z1.EOPMU_CD,
+					                    Z1.MENU_CD,
+					                    substr(Z1.MENU_CD, 1, 3) || '0000' as MENU_1,
+					                    substr(Z1.MENU_CD, 1, 5) || '00' as MENU_2,
+					                    Z1.PERMISSION
+					                from
+					                    CS_ROLEMENU_M Z1
+					                where
+					                    1 = 1
+					                    and Z1.EOPMU_CD = #{eopmuCd}
+					                    and Z1.ROLE_CD in ('PC0000')
+					            ) B
+					        where
+					            1 = 1
+					            and A.MENU_CD = B.MENU_CD
+					            or (
+					                (substr(A.MENU_CD, 1, 3) || '0000') = B.MENU_1
+					                and A.MENU_LEVEL = '0'
+					            )
+					            or (
+					                (substr(A.MENU_CD, 1, 5) || '00') = B.MENU_2
+					                and A.MENU_LEVEL = '1'
+					            )
+					    ) A
+					where
+					    1 = 1
+					    and SAYONG_YN = 'Y'
+					START with
+					    HIGH_CD = #{eopmuCd} || '0000'
+					CONNECT by
+					    PRIOR A.MENU_CD = A.HIGH_CD
+					order SIBLINGS by
+					    A.Sort
+				</when>
+				<when test="@egovframework.com.cmm.util.EgovMybaitsUtil@isEquals(userGb,'30')">
+					select
+						ROWNUM as id,
+						A.EOPMU_CD,
+						MENU_CD,
+						HIGH_CD,
+						MENU_NM as title,
+						decode(MENU_LEVEL, 2, MENU_PATH, '') as MENU_PATH,
+					    MENU_LEVEL,
+					    ROLE_LEVEL,
+					    Sort,
+					    PRIVACY_YN
+					FROM
+					    (
+					        select distinct
+					            A.EOPMU_CD,
+					            A.MENU_CD,
+					            A.HIGH_CD,
+					            A.MENU_NM,
+					            A.MENU_PATH,
+					            A.MENU_LEVEL,
+					            A.ROLE_LEVEL,
+					            A.SAYONG_YN,
+					            A.Sort,
+					            A.PRIVACY_YN
+					        from
+					            CS_MENU_M A,
+					            (
+					                select
+					                    Z1.ROLE_CD,
+					                    Z1.EOPMU_CD,
+					                    Z1.MENU_CD,
+					                    substr(Z1.MENU_CD, 1, 3) || '0000' as MENU_1,
+					                    substr(Z1.MENU_CD, 1, 5) || '00' as MENU_2,
+					                    Z1.PERMISSION
+					                from
+					                    CS_ROLEMENU_M Z1
+					                where
+					                    1 = 1
+					                    and Z1.EOPMU_CD = #{eopmuCd}
+					                    and Z1.ROLE_CD in ('PC0001')
+					            ) B
+					        where
+					            1 = 1
+					            and A.MENU_CD = B.MENU_CD
+					            or (
+					                (substr(A.MENU_CD, 1, 3) || '0000') = B.MENU_1
+					                and A.MENU_LEVEL = '0'
+					            )
+					            or (
+					                (substr(A.MENU_CD, 1, 5) || '00') = B.MENU_2
+					                and A.MENU_LEVEL = '1'
+					            )
+					    ) A
+					where
+					    1 = 1
+					    and SAYONG_YN = 'Y'
+					START with
+					    HIGH_CD = #{eopmuCd} || '0000'
+					CONNECT by
+					    PRIOR A.MENU_CD = A.HIGH_CD
+					order SIBLINGS by
+					    A.Sort
+				</when>
+	            <otherwise>
+					select
+						ROWNUM as id,
+						A.EOPMU_CD,
+						MENU_CD,
+						HIGH_CD,
+						MENU_NM as title,
+						decode(MENU_LEVEL, 2, MENU_PATH, '') as MENU_PATH,
+					    MENU_LEVEL,
+					    ROLE_LEVEL,
+					    Sort,
+					    PRIVACY_YN
+					FROM
+					    (
+					        select distinct
+					            A.EOPMU_CD,
+					            A.MENU_CD,
+					            A.HIGH_CD,
+					            A.MENU_NM,
+					            A.MENU_PATH,
+					            A.MENU_LEVEL,
+					            A.ROLE_LEVEL,
+					            A.SAYONG_YN,
+					            A.Sort,
+					            A.PRIVACY_YN
+					        from
+					            CS_MENU_M A,
+					            (
+					                select
+					                    Z1.EOPMU_CD,
+					                    Z1.MENU_CD,
+					                    substr(Z1.MENU_CD, 1, 3) || '0000' as MENU_1,
+					                    substr(Z1.MENU_CD, 1, 5) || '00' as MENU_2,
+					                    Z1.PERMISSION
+					                from
+					                    CS_ROLEMENU_M Z1,
+					                    CS_USERROLE_M Z2
+					                where
+					                    1 = 1
+					                    and Z1.ROLE_CD = Z2.ROLE_CD
+					                    and Z2.USER_ID = #{userId}
+					                    and Z1.EOPMU_CD = #{eopmuCd}
+					                    and Z1.ROLE_CD  not in ( select SO_CD from CS_COMMON_C where DAE_CD  = 'CS995') /* 입영(교관/훈육관)은 훈련일정기간에만 접속가능 */
+					                union all
+					                select
+					                    Z1.EOPMU_CD,
+					                    Z1.MENU_CD,
+					                    substr(Z1.MENU_CD, 1, 3) || '0000' as MENU_1,
+					                    substr(Z1.MENU_CD, 1, 5) || '00' as MENU_2,
+					                    Z1.PERMISSION
+					                from
+					                    CS_USERMENU_M Z1
+					                where
+					                    1 = 1
+					                    and TO_CHAR(SYSTIMESTAMP, 'YYYYMMDDHH24MI') between START_DT || START_TIME and END_DT || END_TIME
+					                    and Z1.USER_ID = #{userId}
+					                    and Z1.EOPMU_CD = #{eopmuCd}
+					            ) B
+					        where
+					            1 = 1
+					            and A.MENU_CD = B.MENU_CD
+					            or (
+					                (substr(A.MENU_CD, 1, 3) || '0000') = B.MENU_1
+					                and A.MENU_LEVEL = '0'
+					            )
+					            or (
+					                (substr(A.MENU_CD, 1, 5) || '00') = B.MENU_2
+					                and A.MENU_LEVEL = '1'
+					            )
+					    ) A
+					where
+					    1 = 1
+					    and SAYONG_YN = 'Y'
+					START with
+					    HIGH_CD = #{eopmuCd} || '0000'
+					CONNECT by
+					    PRIOR A.MENU_CD = A.HIGH_CD
+					order SIBLINGS by
+					    A.Sort
+	            </otherwise>
+			</choose>
+		</if>
+		<!-- 즐겨찾기 메뉴인 경우 -->
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isEquals(favorite,'Y')">
+			select
+			ROWNUM as id,
+			A.EOPMU_CD,
+			MENU_CD,
+			HIGH_CD,
+			MENU_NM as title,
+			decode(MENU_LEVEL, 2, MENU_PATH, '') as MENU_PATH,
+			  MENU_LEVEL,
+			  ROLE_LEVEL,
+			  Sort,
+			  PRIVACY_YN
+			FROM
+			  (
+			      select distinct
+			          A.EOPMU_CD,
+			          A.MENU_CD,
+			          A.HIGH_CD,
+			          A.MENU_NM,
+			          A.MENU_PATH,
+			          A.MENU_LEVEL,
+			          A.ROLE_LEVEL,
+			          A.SAYONG_YN,
+			          case when A.MENU_LEVEL <![CDATA[ < ]]> '2' then A.Sort else F.Sort END Sort,
+			          A.PRIVACY_YN
+			      from
+			      	  CS_MENU_M A,
+			          (
+			              select
+			                  Z1.ROLE_CD,
+			                  Z1.EOPMU_CD,
+			                  Z1.MENU_CD,
+			                  substr(Z1.MENU_CD, 1, 3) || '0000' as MENU_1,
+			                  substr(Z1.MENU_CD, 1, 5) || '00' as MENU_2,
+			                  Z1.PERMISSION
+			              from
+			                  CS_ROLEMENU_M Z1,
+			                  CS_USERROLE_M Z2
+			              where
+			                  1 = 1
+			                  and Z1.ROLE_CD = Z2.ROLE_CD
+			                  and Z2.USER_ID = #{userId}
+			                  and Z1.EOPMU_CD = #{eopmuCd}
+			                  and Z1.ROLE_CD  not in ( select SO_CD from CS_COMMON_C where DAE_CD  = 'CS995') /* 입영(교관/훈육관)은 훈련일정기간에만 접속가능 */
+			          ) B,
+					  (
+						  select
+						  	  F.MENU_NM,
+							  F.MENU_CD,
+							  substr(F.MENU_CD, 1, 3) || '0000' as MENU_1,
+							  substr(F.MENU_CD, 1, 5) || '00' as MENU_2,
+							  F.Sort
+						  from CS_FAVORITES_M F
+						  where F.USER_ID = #{userId}
+						  and F.EOPMU_CD = #{eopmuCd}
+					  ) F
+			      where
+			          1 = 1
+			          and (A.MENU_CD = B.MENU_CD
+					          or (
+					              (substr(A.MENU_CD, 1, 3) || '0000') = B.MENU_1 and A.MENU_LEVEL = '0'
+					          )
+					          or (
+					              (substr(A.MENU_CD, 1, 5) || '00') = B.MENU_2 and A.MENU_LEVEL = '1'
+					          )
+			          	  )
+			          and (A.MENU_CD = F.MENU_CD
+							  or (
+								 (substr(A.MENU_CD, 1, 3) || '0000') = F.MENU_1 and A.MENU_LEVEL = '0'
+							  )
+							  or (
+								 (substr(A.MENU_CD, 1, 5) || '00') = F.MENU_2 and A.MENU_LEVEL = '1'
+							  )
+						  )
+			  ) A
+			where
+			  1 = 1
+			  and SAYONG_YN = 'Y'
+			START with
+			  HIGH_CD = #{eopmuCd} || '0000'
+			CONNECT by
+			  PRIOR A.MENU_CD = A.HIGH_CD
+			order SIBLINGS by
+			  A.Sort
+		</if>
+		)
+		order by id
+	</select>
+
+</mapper>

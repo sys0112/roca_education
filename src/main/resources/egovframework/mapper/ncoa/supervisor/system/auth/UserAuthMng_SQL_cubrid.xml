@@ -1,0 +1,315 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+<mapper namespace="supervisor.system.auth.userAuthMng">
+
+	<!-- 사용자 리스트 가져오기 -->
+	<select id="selectUserList" parameterType="map" resultType="egovMap">
+		select CS.USER_ID
+		      ,CS.USER_GB
+		      ,CS.USER_NM
+		      ,(select BUSEO_NM from CS_BUSEO_M Z where CS.BUSEO_CD = Z.BUSEO_CD) as BUSEO_NM
+		  from CS_USER_M CS
+		 where 1 = 1
+		   and USER_GB = #{s_userGb}
+		   and trim(Replace(USER_NM,' ','')) like  '%' || trim(Replace(#{s_userNm},' ',''))|| '%'
+		union all
+		select CS.USER_ID
+		      ,CS.USER_GB
+		      ,CS.USER_NM
+		      ,CS.SOSOK_NM
+		  from CS_OEBUIN_M CS
+		 where 1 = 1
+		   and USER_GB = #{s_userGb}
+		   and trim(Replace(USER_NM,' ','')) like  '%' || trim(Replace(#{s_userNm},' ',''))|| '%'
+		order by CS.USER_NM
+	</select>
+	
+	<!-- 사용자별 권한 리스트 가져오기 -->
+	<select id="selectUserAuthList" parameterType="map" resultType="egovMap">
+		select A.USER_ID
+		      ,A.ROLE_CD
+		      ,A.ROLE_CD as BEFORE_ROLE_CD
+		      ,B.ROLE_NM
+		      ,to_char(A.INPUT_DT, 'yyyy-mm-dd hh24:mi:ss') as INPUT_DT
+		      ,A.ROLE_LEVEL
+		      ,A.SAYU
+		  from CS_USERROLE_M A
+		      ,CS_ROLE_C B
+		 where 1 = 1
+		   and A.ROLE_CD = B.ROLE_CD
+		   and A.USER_ID = #{userId}
+		order by B.ROLE_NM
+	</select>
+
+	<!-- 사용자별 프로그램 리스트 가져오기 -->
+	<select id="selectUserProgramList" parameterType="map" resultType="egovMap">
+		select   B.ROLE_CD
+		        ,A.MENU_CD
+		        ,A.EOPMU_GB
+		        ,A.EOPMU_NM
+		        ,(select CODE_NM from CS_COMMON_C where DAE_CD = 'CS210' and SO_CD  = A.EOPMU_GB) || ' - ' || A.EOPMU_NM as MENU_NM
+		        ,'' as SEARCH_YN
+		        ,'' as INSERT_YN
+		        ,'' as UPDATE_YN
+		        ,'' as DELETE_YN
+		        ,'' as PRINT_YN
+		        ,'' as EXCEL_YN
+		        ,0 as PERMISSION
+		        ,0 as BEF_PERMISSION
+		        ,A.MENU_LEVEL
+		        ,A.Sort
+		        ,A.HIGH_CD
+		        ,A.EOPMU_CD
+		        ,A.SAYONG_YN
+		        ,'' as ALL_YN
+		from (select    #{roleCd} as ROLE_CD
+		                ,A.EOPMU_CD
+		                ,A.MENU_CD
+		                ,A.EOPMU_GB
+		                ,A.MENU_LEVEL
+		                ,A.Sort
+		                ,A.SAYONG_YN
+		                ,B.EOPMU_NM
+		                ,A.MENU_NM
+		                ,A.MENU_PATH
+		                ,A.FILEIMG
+		                ,A.FILEIMG_C
+		                ,A.HIGH_CD
+		       from CS_MENU_M A ,CS_EOPMU_M B
+		       where 1 = 1
+		         and A.EOPMU_CD = B.EOPMU_CD
+		         and A.MENU_LEVEL = '0'
+		       start with HIGH_CD is null or HIGH_CD = ''
+		       connect by PRIOR A.MENU_CD = A.HIGH_CD
+		       order SIBLINGS by A.SORT) A,(select distinct ROLE_CD
+		                         			 		     ,substr(MENU_CD,1,3) || '0000' as MENU_CD
+		                         						 ,EOPMU_GB
+		                     			  from CS_ROLEMENU_M
+		                    			  where ROLE_CD = #{roleCd}
+		                      			    and substr(MENU_CD, -2) <![CDATA[<>]]> '00') B
+		where 1 = 1
+		  and A.ROLE_CD = B.ROLE_CD
+		  and A.MENU_CD = B.MENU_CD
+		union all
+		select   B.ROLE_CD
+		        ,A.MENU_CD
+		        ,A.EOPMU_GB
+		        ,A.EOPMU_NM
+		        ,A.MENU_NM
+		        ,'' as SEARCH_YN
+		        ,'' as INSERT_YN
+		        ,'' as UPDATE_YN
+		        ,'' as DELETE_YN
+		        ,'' as PRINT_YN
+		        ,'' as EXCEL_YN
+		        ,0 as PERMISSION
+		        ,0 as BEF_PERMISSION
+		        ,A.MENU_LEVEL
+		        ,A.Sort
+		        ,A.HIGH_CD
+		        ,A.EOPMU_CD
+		        ,A.SAYONG_YN
+		        ,'' as ALL_YN
+		from (select    #{roleCd} as ROLE_CD
+		                ,A.EOPMU_CD
+		                ,A.MENU_CD
+		                ,A.EOPMU_GB
+		                ,A.MENU_LEVEL
+		                ,A.Sort
+		                ,A.SAYONG_YN
+		                ,B.EOPMU_NM
+		                ,A.MENU_NM
+		                ,A.MENU_PATH
+		                ,A.FILEIMG
+		                ,A.FILEIMG_C
+		                ,A.HIGH_CD
+		      from CS_MENU_M A, CS_EOPMU_M B
+		      where 1 = 1
+		        and A.EOPMU_CD = B.EOPMU_CD
+		        and A.MENU_LEVEL = '1'
+		      start with HIGH_CD is null or HIGH_CD = ''
+		      connect by PRIOR A.MENU_CD = A.HIGH_CD
+		      order SIBLINGS by A.SORT) A,(select distinct ROLE_CD
+		                         					   , substr(MENU_CD,1,5) || '00' as MENU_CD
+		                         				  	   , EOPMU_CD
+		                     			 from CS_ROLEMENU_M
+		                    			 where ROLE_CD = #{roleCd}
+		                      			   and substr(MENU_CD, -2) <![CDATA[<>]]> '00') B
+		where 1 = 1
+		  and A.ROLE_CD = B.ROLE_CD
+		  and A.MENU_CD = B.MENU_CD
+		union all
+		select   B.ROLE_CD
+		        ,A.MENU_CD
+		        ,A.EOPMU_GB
+		        ,A.EOPMU_NM
+		        ,A.MENU_NM
+		        ,B.SEARCH_YN
+		        ,B.INSERT_YN
+		        ,B.UPDATE_YN
+		        ,B.DELETE_YN
+		        ,B.PRINT_YN
+		        ,B.EXCEL_YN
+		        ,B.PERMISSION
+		        ,B.PERMISSION as BEF_PERMISSION
+		        ,A.MENU_LEVEL
+		        ,A.Sort
+		        ,A.HIGH_CD
+		        ,A.EOPMU_CD
+		        ,A.SAYONG_YN
+		        ,case when B.PERMISSION = 63 then 'Y' else 'N' end ALL_YN
+		from (select     #{roleCd} as ROLE_CD
+		                 ,A.EOPMU_CD
+		                 ,A.MENU_CD
+		                 ,A.EOPMU_GB
+		                 ,A.MENU_LEVEL
+		                 ,A.Sort
+		                 ,A.SAYONG_YN
+		                 ,B.EOPMU_NM
+		                 , '  ' || A.MENU_NM as MENU_NM
+		                 ,A.MENU_PATH
+		                 ,A.FILEIMG
+		                 ,A.FILEIMG_C
+		                 ,A.HIGH_CD
+		       from CS_MENU_M A,CS_EOPMU_M B
+		       where 1 = 1
+		         and A.EOPMU_CD = B.EOPMU_CD
+		         and A.MENU_LEVEL = 2
+		       start with HIGH_CD is null or HIGH_CD = ''
+		       connect by PRIOR A.MENU_CD = A.HIGH_CD
+		       order SIBLINGS by A.SORT) A ,CS_ROLEMENU_M B
+		where 1 = 1
+		and A.ROLE_CD = B.ROLE_CD
+		and A.MENU_CD = B.MENU_CD
+		order by A.MENU_CD, A.Sort
+	</select>
+	
+	<!-- 사용자별 권한 삭제 -->
+	<delete id="deleteUserAuth" parameterType="map">
+		delete from CS_USERROLE_M
+		 where ROLE_CD = #{roleCd}
+		   and USER_ID = #{userId};
+		   
+		insert into CS_LOG_ROLE_M
+		(
+		    LOG_NO,
+		    UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
+		    INPUT_ID, INPUT_DT,
+		    USER_ID, ROLE_CD, CHEORI_GB,
+		    ROLE_LEVEL, SAYU
+		)
+		values
+		(
+		    TO_CHAR(SYS_DATETIME, 'YYYYMMDDHH24MISSFF'),
+		    #{updateId}, SYSTIMESTAMP, #{updatePg}, #{updateIp},
+		    #{inputId}, SYSTIMESTAMP,
+		    #{userId}, #{roleCd}, 'D',
+		    #{roleLevel}, #{sayu}
+		);
+	</delete>	
+	
+	<!-- 사용자별 권한 정보 저장 -->
+	<update id="saveUserAuth" parameterType="map">
+		<foreach collection="dataList" item="item" separator=" ">
+			<if test='item.stat == "C"'>
+				insert into CS_USERROLE_M (
+											ROLE_CD,
+											USER_ID,
+											ROLE_LEVEL,
+											SAYU,
+											INPUT_GB,
+											INPUT_ID,
+											INPUT_DT,
+											UPDATE_ID,
+											UPDATE_DT,
+											UPDATE_PG,
+											UPDATE_IP
+										  )
+								   values (
+								   			#{item.roleCd},
+								    	    #{item.userId},
+								    	    #{item.roleLevel},
+								    	    #{item.sayu},
+								    	    '',
+										    #{item.inputId},
+										    SYSTIMESTAMP,
+										    #{item.updateId},
+										    SYSTIMESTAMP,
+										    #{item.updatePg},
+										    #{item.updateIp}
+										   );
+			
+				insert into CS_LOG_ROLE_M
+				(
+				    LOG_NO,
+				    UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
+				    INPUT_ID, INPUT_DT,
+				    USER_ID, ROLE_CD, CHEORI_GB,
+				    ROLE_LEVEL, SAYU
+				)
+				values
+				(
+				    TO_CHAR(SYS_DATETIME, 'YYYYMMDDHH24MISSFF'),
+				    #{item.updateId}, SYSTIMESTAMP, #{item.updatePg}, #{item.updateIp},
+				    #{item.inputId}, SYSTIMESTAMP,
+				    #{item.userId}, #{item.roleCd}, 'I',
+				    #{item.roleLevel}, #{item.sayu}
+				);
+			</if>
+			<if test='item.stat == "U"'>
+				update CS_USERROLE_M
+				   set ROLE_LEVEL = #{item.roleLevel}
+				      ,USER_ID = #{item.userId}
+				      ,SAYU = #{item.sayu}
+				      ,INPUT_GB = ''
+				      ,UPDATE_ID = #{item.updateId}
+				      ,UPDATE_DT = SYSTIMESTAMP
+				      ,UPDATE_PG = #{item.updatePg}
+				      ,UPDATE_IP = #{item.updateIp}
+				 where ROLE_CD = #{item.roleCd}
+				   and USER_ID = #{item.userId};
+				
+				insert into CS_LOG_ROLE_M
+				(
+				    LOG_NO,
+				    UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
+				    INPUT_ID, INPUT_DT,
+				    USER_ID, ROLE_CD, CHEORI_GB,
+				    ROLE_LEVEL, SAYU
+				)
+				values
+				(
+				    TO_CHAR(SYS_DATETIME, 'YYYYMMDDHH24MISSFF'),
+				    #{item.updateId}, SYSTIMESTAMP, #{item.updatePg}, #{item.updateIp},
+				    #{item.inputId}, SYSTIMESTAMP,
+				    #{item.userId}, #{item.roleCd}, 'U',
+				    #{item.roleLevel}, #{item.sayu}
+				);
+			</if>
+			<if test='item.stat == "D"'>
+				delete from CS_USERROLE_M
+				 where ROLE_CD = #{item.roleCd}
+				 and USER_ID = #{item.userId};
+				
+				insert into CS_LOG_ROLE_M
+				(
+				    LOG_NO,
+				    UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
+				    INPUT_ID, INPUT_DT,
+				    USER_ID, ROLE_CD, CHEORI_GB,
+				    ROLE_LEVEL, SAYU
+				)
+				values
+				(
+				    TO_CHAR(SYS_DATETIME, 'YYYYMMDDHH24MISSFF'),
+				    #{item.updateId}, SYSTIMESTAMP, #{item.updatePg}, #{item.updateIp},
+				    #{item.inputId}, SYSTIMESTAMP,
+				    #{item.userId}, #{item.roleCd}, 'D',
+				    #{item.roleLevel}, #{item.sayu}
+				);
+			</if>
+		</foreach>
+	</update>	
+
+</mapper>

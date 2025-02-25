@@ -1,0 +1,384 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+<mapper namespace="supervisor.system.user.userMng">
+
+	<!-- 사용자 리스트 가져오기 -->
+	<select id="selectUserList" parameterType="map" resultType="egovMap">
+		select CS.USER_ID
+		      ,CS.USER_GB
+		      ,CS.USER_NM
+		      ,CS.GUNBEON
+		      ,CS.JUMIN_NO
+		      ,to_char(to_date(decode(CS.BIRTH_DT, '00000000', null, '', null, CS.BIRTH_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as BIRTH_DT
+		      ,CS.SEX_CD
+		      ,CS.HTEL
+		      ,CS.EMAIL
+		      ,CS.BUSEO_CD
+		      ,CS.BUSEO_NM
+		      ,CS.GYEGEUP_CD
+		      ,CS.JIKCHAEK_CD
+		      ,(select BOJIK_NM from CS_BOJIK_C where BOJIK_CD =CS.JIKCHAEK_CD  ) as JIKCHAEK_NM
+		      ,CS.JAEJIK_GB
+		      ,CS.PRIVACY_YN
+		      ,CS.PRIVACY_DT
+		      ,CS.JIKJANG_TEL
+		      ,CS.POST_NO
+		      ,CS.JUSO1
+		      ,CS.JUSO2
+		      ,CS.BIGO
+		      ,CS.USER_SIGN_FILE_ID
+		      ,CS.USER_SIGN_FILE_ID as ORG_USER_SIGN_FILE_ID
+		      ,B.BIMIL_NO
+		      ,B.BIMIL_NO as ORG_BIMIL_NO
+		      ,'' as TXT, '' as ROOT
+		      , to_char(CS.LAST_CONN_DT, 'yyyy-mm-dd hh24:mi:ss') as LAST_CONN_DT
+		      , DATEDIFF(SYSDATETIME, CS.LAST_CONN_DT ) as DIFF_LAST_CONN_DT
+		  from (select CS.USER_ID
+		              ,CS.USER_GB
+		              ,CS.USER_NM
+		              ,CS.GUNBEON
+		              ,CS.JUMIN_NO
+		              ,CS.BIRTH_DT
+		              ,CS.SEX_CD
+		              ,CS.HTEL
+		              ,CS.EMAIL
+		              ,CS.BUSEO_CD
+		              ,(select BUSEO_NM
+		                  from CS_BUSEO_M
+		                 where BUSEO_CD = CS.BUSEO_CD) as BUSEO_NM
+		              ,CS.GYEGEUP_CD
+		              ,CS.JIKCHAEK_CD
+		              ,CS.JAEJIK_GB
+		              ,CS.PRIVACY_YN
+		              ,CS.PRIVACY_DT
+		              ,CS.JIKJANG_TEL
+		              ,CS.POST_NO
+		              ,CS.JUSO1
+		              ,CS.JUSO2
+		              ,CS.BIGO
+		              ,CS.USER_SIGN_FILE_ID
+		              ,( select    max(START_DT)     from CS_LOG_CONN_M where user_id = CS.USER_ID ) as LAST_CONN_DT
+		          from CS_USER_M CS
+		         where 1 = 1
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_userGb)">
+		           and USER_GB = #{s_userGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_userNm)">
+		           and (trim(Replace(USER_ID,' ','')) like  '%' || trim(Replace(#{s_userNm},' ',''))|| '%'
+		            or  trim(Replace(USER_NM,' ','')) like  '%' || trim(Replace(#{s_userNm},' ',''))|| '%')
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_buseoCd)">
+		           and CS.BUSEO_CD 	  = #{s_buseoCd}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jikchaekCd)">
+		           and CS.JIKCHAEK_CD = #{s_jikchaekCd}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gyegeupCd)">
+		           and CS.GYEGEUP_CD  = #{s_gyegeupCd}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jaejikGb)">
+		           and CS.JAEJIK_GB = #{s_jaejikGb}
+		</if>
+				) CS
+		       left outer join CS_PASSWORD_M B on CS.USER_ID = B.USER_ID
+		 where 1 = 1
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_diffDt)">
+		 and  DATEDIFF(SYSDATETIME, nvl(CS.LAST_CONN_DT, SYSDATETIME) ) >= #{s_diffDt}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_mijeopsok)">
+		 and decode( nvl(CS.LAST_CONN_DT, ' '), ' ', 'N', 'Y') = #{s_mijeopsok}
+		</if>
+		order by CS.USER_NM
+	</select>
+
+	<!-- 비밀번호 초기화 -->
+	<update id="initPassword" parameterType="map">
+		/* 비밀번호 히스토리 저장 */
+		insert into CS_PASSWORD_H
+		(
+		    LOG_NO,
+		    UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
+		    INPUT_ID, INPUT_DT,
+		    USER_ID, CHEORI_GB
+		)
+		values
+		(
+			TO_CHAR(SYS_DATETIME, 'YYYYMMDDHH24MISSFF'),
+			#{updateId}, SYSTIMESTAMP, #{updatePg}, #{updateIp},
+			#{inputId}, SYSTIMESTAMP,
+			#{userId}, 'R'
+		);
+
+		update CS_PASSWORD_M
+		   set BIMIL_NO = (select SHA2(CODE_NM, 256)
+		   					 from CS_COMMON_C
+		   					where DAE_CD = 'CS998'
+		   					  and SO_CD = '02'),
+			   CHOGI_YN= 'Y',
+			   CHOGI_DT = TO_CHAR(SYSTIMESTAMP, 'YYYYMMDD'),
+			   CHG_WOLSU = (select TO_NUMBER(CODE_NM)
+		   					 from CS_COMMON_C
+		   					where DAE_CD = 'CS998'
+		   					  and SO_CD = '01'),
+			   CHG_YEJEONG_DT = (select TO_CHAR(ADD_MONTHS(SYSTIMESTAMP, TO_NUMBER(CODE_NM)), 'YYYYMMDD')
+			   					   from CS_COMMON_C
+			   					  where DAE_CD = 'CS998'
+	  		   					    and SO_CD = '01')
+		 where 1 = 1
+		   and USER_ID = #{userId};
+	</update>	
+
+	<!-- 사용자 삭제 -->
+	<delete id="deleteUser" parameterType="map">
+		delete from CS_USER_M
+		 where USER_ID = #{userId};
+		 
+		delete from CS_PASSWORD_M
+		 where USER_ID = ::List1.USER_ID;
+		 
+		delete from cs_usermenu_m where user_id=#{userId};
+		delete from cs_userrole_m where user_id=#{userId};
+	</delete>	
+
+	<!-- 사용자 저장 -->
+	<update id="saveUser" parameterType="map">
+		<foreach collection="dataList" item="item" separator=" ">
+			<if test='item.stat == "C"'>
+				insert into CS_USER_M
+				(	USER_ID,
+					UPDATE_ID,
+					UPDATE_DT,
+					UPDATE_PG,
+					UPDATE_IP,
+					INPUT_ID,
+					INPUT_DT,
+					USER_GB,
+					USER_NM,
+					GUNBEON,
+					JUMIN_NO,
+					BIRTH_DT,
+					SEX_CD,
+					HTEL,
+					EMAIL,
+					BUSEO_CD,
+					GYEGEUP_CD,
+					JIKCHAEK_CD,
+					JAEJIK_GB,
+					PRIVACY_YN,
+					PRIVACY_DT,
+					JIKJANG_TEL,
+					POST_NO,
+					JUSO1,
+					JUSO2,
+					BIGO,
+					USER_SIGN_FILE_ID
+					)
+				values
+					(
+					#{item.userId},
+					#{item.updateId}, SYSTIMESTAMP, #{item.updatePg}, #{item.updateIp},
+				    #{item.inputId}, SYSTIMESTAMP,
+					#{item.userGb},
+					#{item.userNm},
+					#{item.gunbeon},
+					#{item.juminNo},
+					replace(#{item.birthDt}, '-', ''),
+					#{item.sexCd},
+					#{item.htel},
+					#{item.email},
+					#{item.buseoCd},
+					#{item.gyegeupCd},
+					#{item.jikchaekCd},
+					#{item.jaejikGb},
+					#{item.privacyYn},
+					#{item.privacyDt},
+					#{item.jikjangTel},
+					#{item.postNo},
+					#{item.juso1},
+					#{item.juso2},
+					#{item.bigo},
+					#{item.userSignFileId}
+					);
+			
+				/* 비밀번호 저장 */
+				insert into CS_PASSWORD_M
+				(
+				    USER_ID,
+				    UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
+				    INPUT_ID, INPUT_DT, INPUT_IP,
+				    BIMIL_NO, CHOGI_YN, CHOGI_DT, CHG_DT,
+				    CHG_WOLSU, CHG_YEJEONG_DT
+				)
+				select #{item.userId},
+				       #{item.updateId}, SYSTIMESTAMP, #{item.updatePg}, #{item.updateIp},
+				       #{item.inputId}, SYSTIMESTAMP, #{item.updateIp},
+				       SHA2(#{item.bimilNo}, 256), 'Y', TO_CHAR(SYSTIMESTAMP, 'YYYYMMDD'),
+				       SYSTIMESTAMP,
+				       CHG_MONTH,
+				       TO_CHAR(ADD_MONTHS(SYSTIMESTAMP, CHG_MONTH), 'YYYYMMDD')
+				  from (select TO_NUMBER(CODE_NM) as CHG_MONTH
+						  from CS_COMMON_C
+						 where DAE_CD = 'CS998'
+						   and SO_CD = '01')
+				 where 1 = 1;
+				 
+				/* 공통권한 부여 */
+				insert into cs_userrole_m (
+						user_id,
+						role_cd,
+						update_id,
+						update_dt,
+						update_pg,
+						update_ip,
+						input_id,
+						input_dt,
+						role_level,
+						input_gb,
+						sayu,
+						input_ip
+					)
+				values( #{item.userId},
+						'ZZ9999',
+						#{item.updateId},
+						SYSTIMESTAMP,
+						#{item.updatePg},
+						#{item.updateIp},
+						#{item.inputId},
+						SYSTIMESTAMP,
+						'' 			  ,
+						'' 			   ,
+						'사용자관리입력'  ,
+						#{item.updateIp}
+					 );
+					 
+				<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(item.userSignFileId)">
+					/* 사인 파일ID 있으면 임시 폴더 정보 수정 */
+					update COMTNFILEDETAIL
+					   set FILE_STRE_COURS = replace(FILE_STRE_COURS, '/temp/', '/')
+					 where ATCH_FILE_ID = #{item.userSignFileId};					
+				</if>		
+			</if>
+			<if test='item.stat == "U"'>
+				update CS_USER_M
+				   set UPDATE_ID   = #{item.updateId}
+				      ,UPDATE_DT   = SYSTIMESTAMP
+				      ,UPDATE_PG   = #{item.updatePg}
+				      ,UPDATE_IP   = #{item.updateIp}
+				      ,USER_GB	   = #{item.userGb}
+				      ,USER_NM     = #{item.userNm}
+				      ,GUNBEON     = #{item.gunbeon}
+				      ,JUMIN_NO    = #{item.juminNo}
+				      ,BIRTH_DT    = replace(#{item.birthDt}, '-', '')
+				      ,SEX_CD      = #{item.sexCd}
+				      ,HTEL        = Replace(Replace( #{item.htel},'-',''),' ','')
+				      ,EMAIL       = #{item.email}
+				      ,BUSEO_CD    = #{item.buseoCd}
+				      ,GYEGEUP_CD  = #{item.gyegeupCd}
+				      ,JIKCHAEK_CD = #{item.jikchaekCd}
+				      ,JAEJIK_GB   = #{item.jaejikGb}
+				      ,PRIVACY_YN  = #{item.privacyYn}
+				      ,PRIVACY_DT  = #{item.privacyDt}
+				      ,JIKJANG_TEL = #{item.jikjangTel}
+				      ,POST_NO     = #{item.postNo}
+				      ,JUSO1       = #{item.juso1}
+				      ,JUSO2       = #{item.juso2}
+				      ,BIGO        = #{item.bigo}
+				      ,USER_SIGN_FILE_ID =  #{item.userSignFileId}
+				 where USER_ID =  #{item.userId};			
+				 
+				<if test='item.userSignFileId != item.orgUserSignFileId'>
+					/* 사인 파일ID 변경되었으면 임시 폴더 정보 수정 */
+					update COMTNFILEDETAIL
+					   set FILE_STRE_COURS = replace(FILE_STRE_COURS, '/temp/', '/')
+					 where ATCH_FILE_ID = #{item.userSignFileId};					
+				</if>
+			</if>
+		</foreach>
+	</update>	
+
+	<!-- 사용자 권한취소 -->
+	<update id="revokeUser" parameterType="map">
+		/* 삭제 로그 남기기 */
+		insert into CS_LOG_ROLE_M
+		(
+		    LOG_NO,
+		    UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
+		    INPUT_ID, INPUT_DT,
+		    USER_ID, ROLE_CD, CHEORI_GB,
+		    ROLE_LEVEL, SAYU
+		)
+		select
+		    TO_CHAR(SYS_DATETIME, 'YYYYMMDDHH24MISSFF') ||'_'||  ROWNUM ,
+			#{updateId}, SYSTIMESTAMP, #{updatePg}, #{updateIp},
+			#{inputId}, SYSTIMESTAMP,
+		    USER_ID, ROLE_CD, 'D',
+		    ROLE_LEVEL, '권한일괄삭제'
+		from cs_userrole_m
+		where USER_ID = #{userId};
+		
+		delete from cs_usermenu_m where user_id = #{userId};
+		delete from cs_userrole_m where user_id = #{userId};
+		
+		/* 재직상태 전출로 변경 */
+		update CS_USER_M  set JAEJIK_GB = '99' where user_id = #{userId};
+	</update>	
+
+	<!-- 사용자 휴면해제 -->
+	<update id="clearUser" parameterType="map">
+		/* 접속일자를 오늘날짜로 변경 */
+		update CS_LOG_CONN_M
+		set  START_DT = SYSTIMESTAMP
+		where 1=1
+		and  user_id = #{userId}
+		and START_DT = ( select max(START_DT)
+							from CS_LOG_CONN_M
+							where user_id = #{userId}
+							);
+	</update>
+	
+	<!-- 사인 삭제 -->
+	<delete id="deleteUserSign" parameterType="map">
+		update CS_USER_M
+		   set UPDATE_ID   = #{updateId}
+		      ,UPDATE_DT   = SYSTIMESTAMP
+		      ,UPDATE_PG   = #{updatePg}
+		      ,UPDATE_IP   = #{updateIp}
+		      ,USER_SIGN_FILE_ID =  null
+		 where USER_ID =  #{userId};			
+	</delete>	
+
+	<!-- 비밀번호 변경 -->
+	<update id="changePassword" parameterType="map">
+		/* 비밀번호 이력 저장 */
+		insert into CS_PASSWORD_H
+		(
+		    LOG_NO,
+		    UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
+		    INPUT_ID, INPUT_DT,
+		    USER_ID, CHEORI_GB
+		)
+		values
+		(
+			TO_CHAR(SYS_DATETIME, 'YYYYMMDDHH24MISSFF'),
+			#{updateId}, SYSTIMESTAMP, #{updatePg}, #{updateIp},
+			#{inputId}, SYSTIMESTAMP,
+			#{userId}, 'U'
+		);
+		
+	update CS_PASSWORD_M
+	   set BIMIL_NO = SHA2(#{bimilNo}, 256),
+		   CHOGI_YN = 'N',
+		   CHOGI_DT = '',
+		   CHG_WOLSU = (select TO_NUMBER(CODE_NM)
+	   					 from CS_COMMON_C
+	   					where DAE_CD = 'CS998'
+	   					  and SO_CD = '01'),
+		   CHG_YEJEONG_DT = (select TO_CHAR(ADD_MONTHS(SYSTIMESTAMP, TO_NUMBER(CODE_NM)), 'YYYYMMDD')
+		   					   from CS_COMMON_C
+		   					  where DAE_CD = 'CS998'
+  		   					    and SO_CD = '01')
+	 where 1 = 1
+	   and USER_ID = #{userId};
+	</update>
+</mapper>

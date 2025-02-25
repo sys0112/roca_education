@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+<mapper namespace="supervisor.system.basicinfo.organizationMng">
+
+	<!-- 부서리스트 가져오기 -->
+	<select id="selectBuseoList" parameterType="map" resultType="egovMap">
+		select BUSEO_CD
+		      ,SANGWI_BUSEO
+		      ,BUSEO_NM
+		      ,GYOJEONG_GB
+		      ,to_char(to_date(decode(SEOLCHI_DT, '00000000', null, '', null, SEOLCHI_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as SEOLCHI_DT
+		      ,to_char(to_date(decode(PYEJI_DT, '00000000', null, '', null, PYEJI_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as PYEJI_DT
+		      ,SAYONG_YN
+		      ,Sort
+		      ,CODE_LVL
+		    from (select distinct BUSEO_CD
+								 ,SANGWI_BUSEO
+								 ,BUSEO_NM
+								 ,GYOJEONG_GB
+								 ,SEOLCHI_DT
+								 ,PYEJI_DT
+								 ,SAYONG_YN
+								 ,Sort
+								 ,CODE_LVL
+				  from CS_BUSEO_M
+				  where 1 = 1 
+				  START with ((BUSEO_NM like '%'||#{s_buseoNm}||'%' or BUSEO_CD like '%'||#{s_buseoNm}||'%'))
+				  CONNECT by BUSEO_CD = PRIOR SANGWI_BUSEO)
+		START with BUSEO_CD = '000000'
+		CONNECT by PRIOR BUSEO_CD = SANGWI_BUSEO
+		order SIBLINGS by SAYONG_YN desc, SORT, BUSEO_CD
+	</select>
+	
+	<!-- 부서상세리스트 가져오기 -->
+	<select id="selectBuseoDetailList" parameterType="map" resultType="egovMap">
+		select BUSEO_CD
+		      ,BUSEO_NM
+		      ,BUSEO_ENM
+		      ,BUSEO_YAKEO_NM
+		      ,BUSEO_YAKEO_ENM
+		      ,BUSEO_GB
+		      ,GYOJEONG_GB
+		      ,SANGWI_BUSEO
+		      ,SANGWI_BUSEO as ORG_SANGWI_BUSEO
+		      ,SAYONG_YN
+		      ,to_char(to_date(decode(SEOLCHI_DT, '00000000', null, '', null, SEOLCHI_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as SEOLCHI_DT
+		      ,to_char(to_date(decode(PYEJI_DT, '00000000', null, '', null, PYEJI_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as PYEJI_DT
+		      ,CODE_LVL
+		      ,Sort
+		      ,GYOJEONG_GB
+		      ,BIGO
+		      ,SANGWI_BUSEO_NM
+		      ,'1' || LPAD(ROWNUM, 5, '0') as SORT_BY
+		      ,to_char(UPDATE_DT, 'YYYY-MM-DD') as UPDATE_DT
+		      ,UPDATE_ID
+		  from (
+		  		select A.*, B.BUSEO_NM as SANGWI_BUSEO_NM
+		  		from CS_BUSEO_M A
+		  		left outer join CS_BUSEO_M B on B.BUSEO_CD = A.SANGWI_BUSEO
+		  	   )
+		  where 1 = 1
+		  and (BUSEO_CD = #{buseoCd} or SANGWI_BUSEO = #{buseoCd})
+		START with BUSEO_CD = '000000'
+		CONNECT by PRIOR BUSEO_CD = SANGWI_BUSEO
+		order SIBLINGS by SAYONG_YN desc, Sort, BUSEO_CD
+	</select>
+	
+	<!-- 부서코드 하위부서 개수 가져오기 -->
+	<select id="selectSubCnt" parameterType="map" resultType="int">
+		select count(*) as CNT
+		from CS_BUSEO_M
+		where 1 = 1
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(buseoCd)">
+			and SANGWI_BUSEO = #{buseoCd}
+		</if>
+	</select>
+
+	<!-- 부서코드 중복 체크 -->
+	<select id="dupCheck" parameterType="map" resultType="int">
+		select	count(*) as CNT
+		from CS_BUSEO_M
+		where 1 = 1
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(buseoCd)">
+			and BUSEO_CD = #{buseoCd}
+		</if>
+	</select>
+
+	<!-- 부서코드 삭제 -->
+	<delete id="deleteOrganization" parameterType="map">
+		delete from CS_BUSEO_M
+		where BUSEO_CD = #{buseoCd}
+	</delete>	
+
+	<!-- 부서코드 저장 -->
+	<update id="saveOrganization" parameterType="map">
+		<foreach collection="dataList" item="item" separator=" ">
+			<if test='item.stat == "C"'>
+				insert into CS_BUSEO_M (
+										BUSEO_CD,
+										BUSEO_NM,
+										BUSEO_ENM,
+										BUSEO_YAKEO_NM,
+										BUSEO_YAKEO_ENM,
+										BUSEO_GB,
+										GYOJEONG_GB,
+										SANGWI_BUSEO,
+										SAYONG_YN,
+										SEOLCHI_DT,
+										PYEJI_DT,
+										CODE_LVL,
+										Sort,
+										BIGO,
+										UPDATE_ID,
+										UPDATE_DT,
+										UPDATE_PG,
+										UPDATE_IP,
+										INPUT_ID,
+										INPUT_DT
+								)
+				                values (
+										#{item.buseoCd},
+										#{item.buseoNm},
+										#{item.buseoEnm},
+										#{item.buseoYakeoNm},
+										#{item.buseoYakeoEnm},
+										#{item.buseoGb},
+										#{item.gyojeongGb},
+										#{item.sangwiBuseo},
+										#{item.sayongYn},
+										replace(#{item.seolchiDt}, '-', ''),
+										replace(#{item.pyejiDt}, '-', ''),
+										#{item.codeLvl},
+										#{item.sort},
+										#{item.bigo},
+										#{item.updateId},
+										SYSTIMESTAMP,
+										#{item.updatePg},
+										#{item.updateIp},
+										#{item.inputId},
+										SYSTIMESTAMP
+				                );
+			</if>
+			<if test='item.stat == "U"'>
+				update CS_BUSEO_M set
+									BUSEO_CD = #{item.buseoCd},
+									BUSEO_NM = #{item.buseoNm},
+									BUSEO_ENM = #{item.buseoEnm},
+									BUSEO_YAKEO_NM = #{item.buseoYakeoNm},
+									BUSEO_YAKEO_ENM = #{item.buseoYakeoEnm},
+									BUSEO_GB = #{item.buseoGb},
+									GYOJEONG_GB = #{item.gyojeongGb},
+									SANGWI_BUSEO = #{item.sangwiBuseo},
+									SAYONG_YN = #{item.sayongYn},
+									SEOLCHI_DT = replace(#{item.seolchiDt}, '-', ''),
+									PYEJI_DT = replace(#{item.pyejiDt}, '-', ''),
+									CODE_LVL = #{item.codeLvl},
+									Sort = #{item.sort},
+									BIGO = #{item.bigo},
+									UPDATE_ID = #{item.updateId},
+									UPDATE_DT = SYSTIMESTAMP,
+									UPDATE_PG = #{item.updatePg},
+									UPDATE_IP = #{item.updateIp},
+									INPUT_ID = #{item.inputId},
+									INPUT_DT = SYSTIMESTAMP
+				where BUSEO_CD = #{item.buseoCd};
+				
+				<if test='item.sangwiBuseo != item.orgSangwiBuseo'>
+					/* 상위부서 바귄 경우 부서히스토리 추가 */
+					insert into CS_BUSEO_H (
+										BUSEO_CD,
+										SUNBEON,
+										BUSEO_NM,
+										BUSEO_ENM,
+										BUSEO_YAKEO_NM,
+										BUSEO_YAKEO_ENM,
+										BUSEO_GB,
+										GYOJEONG_GB,
+										SANGWI_BUSEO,
+										SAYONG_YN,
+										SEOLCHI_DT,
+										PYEJI_DT,
+										CODE_LVL,
+										Sort,
+										BIGO,
+										UPDATE_ID,
+										UPDATE_DT,
+										UPDATE_PG,
+										UPDATE_IP,
+										INPUT_ID,
+										INPUT_DT
+								)
+				                values (
+										#{item.buseoCd},
+										(select nvl(max(SUNBEON), 0)+1 from cs_buseo_h where BUSEO_CD = #{item.buseoCd}),
+										#{item.buseoNm},
+										#{item.buseoEnm},
+										#{item.buseoYakeoNm},
+										#{item.buseoYakeoEnm},
+										#{item.buseoGb},
+										#{item.gyojeongGb},
+										#{item.orgSangwiBuseo},
+										#{item.sayongYn},
+										replace(#{item.seolchiDt}, '-', ''),
+										replace(#{item.pyejiDt}, '-', ''),
+										#{item.codeLvl},
+										#{item.sort},
+										#{item.bigo},
+										#{item.updateId},
+										SYSTIMESTAMP,
+										#{item.updatePg},
+										#{item.updateIp},
+										#{item.inputId},
+										SYSTIMESTAMP
+				                );
+				</if>
+			</if>
+		</foreach>
+	</update>	
+
+</mapper>
