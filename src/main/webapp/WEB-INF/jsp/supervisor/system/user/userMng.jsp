@@ -242,9 +242,8 @@ var supervisorUserMng = {
 		enableColumnReorder: false,
 		forceFitColumns: true,
 		rowHeight: 30,
-		createPreHeaderPanel: true,		// 헤더 grouping 사용하는 경우 true (default: false)
-	    //showPreHeaderPanel: true,		// 단일행 헤더 grouping 사용인 경우 false, 2개행 헤더인 경우 true (default: false)
-	    //preHeaderPanelHeight: 30,		// 2개행 헤더 사용하는 경우 상단 행 높이
+		headerHeight: headerHeight,		// 헤더 높이 (멀티라인 헤더인 경우 headerHeight*2)
+		createPreHeaderPanel: true,		// 헤더 grouping 사용하는 경우 사용되는 패널
 	},
 	// 그리드 SelectBox 목록 저장할 변수
 	userGbList : [],
@@ -297,7 +296,7 @@ var supervisorUserMng = {
 		            preHeaderPanelElm.appendChild(headerElm);
 		        }
 		        
-        		// 헤더 Merge 처리 시작 (단일행 헤더만 적용됨)
+        		// 헤더 Merge 처리 시작
 		        if (i>0 && m.headerColspan && lastColumnGroup != m.columnGroup) {
 		        	// 병합 대상 첫번째 컬럼 정보
 		        	var info = {"id": m.id, "left": $("#"+ supervisorUserMng.grid01.getHeaderColumn(m.id).id).position().left};
@@ -313,7 +312,13 @@ var supervisorUserMng = {
 		        	mergeCol.style.left = mergeStartInfo.pop().left + "px";
 		        	header.appendChild(mergeCol);
 		        }
-		        // 헤더 Merge 처리 끝 (단일행 헤더만 적용됨)
+		        
+		        if (m.headerColspan) {
+		        	// 헤더 Merge 대상 컬럼인 경우  height, top 조정
+		        	$("#"+ supervisorUserMng.grid01.getHeaderColumn(m.id).id)[0].style.height = headerHeight + "px";
+		        	$("#"+ supervisorUserMng.grid01.getHeaderColumn(m.id).id)[0].style.top = headerHeight + "px";
+		        }
+		        // 헤더 Merge 처리 끝
 
 		        lastColumnGroup = m.columnGroup;
     		}

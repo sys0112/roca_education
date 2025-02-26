@@ -134,9 +134,8 @@ var supervisorPublicHolidayMng = {
 		enableColumnReorder: false,
 		forceFitColumns: true,
 		rowHeight: 30,
-		//createPreHeaderPanel: true,	// 헤더 grouping 사용하는 경우 true (default: false)
-	    //showPreHeaderPanel: true,		// 단일행 헤더 grouping 사용인 경우 false, 2개행 헤더인 경우 true (default: false)
-	    //preHeaderPanelHeight: 30,		// 2개행 헤더 사용하는 경우 상단 행 높이
+		headerHeight: headerHeight,		// 헤더 높이 (멀티라인 헤더인 경우 headerHeight*2)
+		createPreHeaderPanel: true,		// 헤더 grouping 사용하는 경우 사용되는 패널
 	},
 	
 	//---------------------------------------------------

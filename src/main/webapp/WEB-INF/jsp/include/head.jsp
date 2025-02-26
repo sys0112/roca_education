@@ -76,7 +76,7 @@
 	<script src="${contextRoot}/resources/ncoa/js/slickgrid/slick.formatters-custom.js" type="text/javascript"></script>
 	<script src="${contextRoot}/resources/ncoa/js/slickgrid/plugins/slick.checkboxselectcolumn.js" type="text/javascript"></script>
 	<script src="${contextRoot}/resources/ncoa/js/slickgrid/plugins/slick.rowselectionmodel.js" type="text/javascript"></script>
-	<script src="${contextRoot}/resources/ncoa/js/slickgrid/slick.grid.js" type="text/javascript"></script>
+	<script src="${contextRoot}/resources/ncoa/js/slickgrid/slick.grid-custom.js" type="text/javascript"></script>
 	<script src="${contextRoot}/resources/ncoa/js/slickgrid/slick.dataview.js" type="text/javascript"></script>
 	<script src="${contextRoot}/resources/ncoa/js/slickgrid/lib/select2.js" type="text/javascript"></script>
 	<script src="${contextRoot}/resources/ncoa/js/slickgrid/controls/slick.columnpicker.js" type="text/javascript"></script>

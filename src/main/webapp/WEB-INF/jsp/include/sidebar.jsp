@@ -41,9 +41,9 @@
 	//==================================================
 	// 전역변수
 	//==================================================
-	gFavorite = "N";	// 즐겨찾기 메뉴 여부
-	var gMenuNm1 = "";	// 대분류
-	var gMenuNm2 = "";	// 중분류
+	var gFavorite = "N";	// 즐겨찾기 메뉴 여부
+	var gMenuNm1 = "";		// 대분류
+	var gMenuNm2 = "";		// 중분류
 	
 	// Left Menu 가져오기
 	function selectMenuLeft(eopmuCd, nm1, nm2) {

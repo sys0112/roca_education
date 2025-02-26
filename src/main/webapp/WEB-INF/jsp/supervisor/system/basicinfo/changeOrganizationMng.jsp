@@ -85,19 +85,17 @@
 							</div>
 						</div>
 					</div>
-					<div class="row align-items-center" id="detailArea" style="padding-right: 0px;">
-						<div class="row"  style="padding-right: 0px;">
+					<div class="row align-items-center mb-2" id="detailArea">
+						<div class="row mb-2">
 							<div class="col-sm-6 d-flex">
 								<div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
 								<div class="ms-1">부서 변경이력</div>
 							</div>
 							<div class="col-sm text-end" id="rowCnt03">총 0 건</div>
 						</div>
-						<div class="row align-items-center"  style="padding-right: 0px;">
-							<div class="row">
-								<div class="col-sm-12" id="supervisorChangeOrganizationMng-myContainer03">
-									<div id="supervisorChangeOrganizationMng-myGrid03" class="slick-container alpine-theme"></div>
-								</div>
+						<div class="row">
+							<div class="col-sm-12" id="supervisorChangeOrganizationMng-myContainer03">
+								<div id="supervisorChangeOrganizationMng-myGrid03" class="slick-container alpine-theme"></div>
 							</div>
 						</div>
 					</div>
@@ -177,9 +175,8 @@ var supervisorChangeOrganizationMng = {
 		enableColumnReorder: false,
 		forceFitColumns: true,
 		rowHeight: 30,
-		//createPreHeaderPanel: true,	// 헤더 grouping 사용하는 경우 true (default: false)
-	    //showPreHeaderPanel: true,		// 단일행 헤더 grouping 사용인 경우 false, 2개행 헤더인 경우 true (default: false)
-	    //preHeaderPanelHeight: 30,		// 2개행 헤더 사용하는 경우 상단 행 높이
+		headerHeight: headerHeight,		// 헤더 높이 (멀티라인 헤더인 경우 headerHeight*2)
+		createPreHeaderPanel: true,		// 헤더 grouping 사용하는 경우 사용되는 패널
 	},
 	options02 : {
 		editable: false,
@@ -188,9 +185,8 @@ var supervisorChangeOrganizationMng = {
 		enableColumnReorder: false,
 		forceFitColumns: true,
 		rowHeight: 30,
-		//createPreHeaderPanel: true,	// 헤더 grouping 사용하는 경우 true (default: false)
-	    //showPreHeaderPanel: true,		// 단일행 헤더 grouping 사용인 경우 false, 2개행 헤더인 경우 true (default: false)
-	    //preHeaderPanelHeight: 30,		// 2개행 헤더 사용하는 경우 상단 행 높이
+		headerHeight: headerHeight,		// 헤더 높이 (멀티라인 헤더인 경우 headerHeight*2)
+		createPreHeaderPanel: true,		// 헤더 grouping 사용하는 경우 사용되는 패널
 	},
 	options03 : {
 		editable: false,
@@ -199,9 +195,8 @@ var supervisorChangeOrganizationMng = {
 		enableColumnReorder: false,
 		forceFitColumns: true,
 		rowHeight: 30,
-		createPreHeaderPanel: true,		// 헤더 grouping 사용하는 경우 true (default: false)
-	    showPreHeaderPanel: true,		// 단일행 헤더 grouping 사용인 경우 false, 2개행 헤더인 경우 true (default: false)
-	    preHeaderPanelHeight: 30,		// 2개행 헤더 사용하는 경우 상단 행 높이
+		headerHeight: headerHeight*2,	// 헤더 높이 (멀티라인 헤더인 경우 headerHeight*2)
+		createPreHeaderPanel: true,		// 헤더 grouping 사용하는 경우 사용되는 패널
 	},
 
 	//---------------------------------------------------
@@ -249,7 +244,7 @@ var supervisorChangeOrganizationMng = {
 		            preHeaderPanelElm.appendChild(headerElm);
 		        }
 		        
-        		// 헤더 Merge 처리 시작 (단일행 헤더만 적용됨)
+        		// 헤더 Merge 처리 시작
 		        if (i>0 && m.headerColspan && lastColumnGroup != m.columnGroup) {
 		        	// 병합 대상 첫번째 컬럼 정보
 		        	var info = {"id": m.id, "left": $("#"+ supervisorChangeOrganizationMng.grid03.getHeaderColumn(m.id).id).position().left};
@@ -265,7 +260,13 @@ var supervisorChangeOrganizationMng = {
 		        	mergeCol.style.left = mergeStartInfo.pop().left + "px";
 		        	header.appendChild(mergeCol);
 		        }
-		        // 헤더 Merge 처리 끝 (단일행 헤더만 적용됨)
+		        
+		        if (m.headerColspan) {
+		        	// 헤더 Merge 대상 컬럼인 경우  height, top 조정
+		        	$("#"+ supervisorChangeOrganizationMng.grid03.getHeaderColumn(m.id).id)[0].style.height = headerHeight + "px";
+		        	$("#"+ supervisorChangeOrganizationMng.grid03.getHeaderColumn(m.id).id)[0].style.top = headerHeight + "px";
+		        }
+		        // 헤더 Merge 처리 끝
 
 		        lastColumnGroup = m.columnGroup;
     		}
@@ -543,10 +544,10 @@ var supervisorChangeOrganizationMng = {
 
 		supervisorChangeOrganizationMng.columns03 = [
 		  	{id: "updateDt"				,name: "변경일자"	,field: "updateDt"			,minWidth: 120	,cssClass: "text-center",resizable: true	,sortable: false	,columnGroup: "변경일자"	,columnGroupText: ""		},
-		  	{id: "sangwiBuseo"			,name: "상위부서"	,field: "sangwiBuseo"		,minWidth: 120	,cssClass: "text-center",resizable: true	,sortable: false	,columnGroup: "변경 전"	,columnGroupText: "변경 전"	},
-		  	{id: "sangwiBuseoNm"		,name: "부서명칭"	,field: "sangwiBuseoNm"		,minWidth: 200	,cssClass: ""			,resizable: true	,sortable: false	,columnGroup: "변경 전"	,columnGroupText: "변경 전"	},
-		  	{id: "afterSangwiBuseo"		,name: "상위부서"	,field: "afterSangwiBuseo"	,minWidth: 120	,cssClass: "text-center",resizable: true	,sortable: false	,columnGroup: "변경 후"	,columnGroupText: "변경 후"	},
-		  	{id: "afterSangwiBuseoNm"	,name: "부서명칭"	,field: "afterSangwiBuseoNm",minWidth: 200	,cssClass: ""			,resizable: true	,sortable: false	,columnGroup: "변경 후"	,columnGroupText: "변경 후"	},
+		  	{id: "sangwiBuseo"			,name: "상위부서"	,field: "sangwiBuseo"		,minWidth: 120	,cssClass: "text-center",resizable: true	,sortable: false	,columnGroup: "변경 전"	,columnGroupText: "변경 전"	,headerColspan: true},
+		  	{id: "sangwiBuseoNm"		,name: "부서명칭"	,field: "sangwiBuseoNm"		,minWidth: 200	,cssClass: ""			,resizable: true	,sortable: false	,columnGroup: "변경 전"	,columnGroupText: "변경 전"	,headerColspan: true},
+		  	{id: "afterSangwiBuseo"		,name: "상위부서"	,field: "afterSangwiBuseo"	,minWidth: 120	,cssClass: "text-center",resizable: true	,sortable: false	,columnGroup: "변경 후"	,columnGroupText: "변경 후"	,headerColspan: true},
+		  	{id: "afterSangwiBuseoNm"	,name: "부서명칭"	,field: "afterSangwiBuseoNm",minWidth: 200	,cssClass: ""			,resizable: true	,sortable: false	,columnGroup: "변경 후"	,columnGroupText: "변경 후"	,headerColspan: true},
 		  	{id: "updateId"				,name: "변경자"	,field: "updateId"			,minWidth: 120	,cssClass: "text-center",resizable: true	,sortable: false	,columnGroup: "변경자"	,columnGroupText: ""		},
 		];
 

@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+<mapper namespace="supervisor.system.user.loginLimitMng">
+
+	<!-- 로그인제한 사용자 리스트 가져오기 -->
+	<select id="selectLoginLimitList" parameterType="map" resultType="egovMap">
+		select A.USER_ID
+		      ,A.LOGIN_FAIL_CNT
+		      ,A.IS_LOCK_YN
+		      ,A.LAST_LOGIN_DT
+		      ,B.USER_GB
+		      ,B.USER_NM
+		      ,B.BUSEO_CD
+		      ,C.BUSEO_NM
+		      ,B.GYEGEUP_NM
+		      ,B.JIKCHAEK_NM
+		      ,B.HTEL 
+		  from CS_LOGIN_JEEO_M A left outer join CS_USERS_V B on A.USER_ID = B.USER_SUB_ID 
+		                         left outer join CS_BUSEO_M C on decode( B.USER_GB, '20', '99' || B.BUSEO_CD, B.BUSEO_CD ) = C.BUSEO_CD
+		 where 1 = 1
+		   and (A.LOGIN_FAIL_CNT > 0)
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_userGb)">
+		   and B.USER_GB = #{s_userGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_suerNm)">
+		   and (  B.USER_NM like '%'||#{s_suerNm}||'%'  or  B.USER_ID like '%'||||'%' ) 
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_cnt)">
+		   and A.LOGIN_FAIL_CNT >= #{s_cnt}
+		</if>
+		order by A.LOGIN_FAIL_CNT desc
+	</select>
+	
+	<!-- 외부사용자 삭제 -->
+	<delete id="deleteOutsideUser" parameterType="map">
+		delete from CS_OEBUIN_M
+		 where USER_ID = #{userId}
+	</delete>	
+
+	<!-- 외부사용자 저장 -->
+	<update id="saveOutsideUser" parameterType="map">
+		<foreach collection="dataList" item="item" separator=" ">
+			<if test='item.stat == "C"'>
+				insert into CS_OEBUIN_M
+						(
+							USER_ID,
+							USER_GB,
+							USER_NM,
+							BIRTH_DT,
+							SEX_CD,
+							HTEL,
+							EMAIL,
+							BUSEO_CD,
+							BIGO,
+							INPUT_ID,
+							INPUT_DT,
+							UPDATE_ID,
+							UPDATE_DT,
+							UPDATE_PG,
+							UPDATE_IP
+						)
+				values
+						(
+							#{item.userId},
+							#{item.userGb},
+							#{item.userNm},
+							replace(#{item.birthDt}, '-', ''),
+							#{item.sexCd},
+							Replace(Replace(#{item.htel},'-',''),' ',''),
+							#{item.email},
+							#{item.buseoCd},
+							#{item.bigo},
+							#{item.inputId},
+							SYSTIMESTAMP,
+							#{item.updateId},
+							SYSTIMESTAMP,
+							#{item.updatePg},
+							#{item.updateIp}
+						);
+			
+				// 비밀번호 저장
+				insert into CS_PASSWORD_M
+				(
+				    USER_ID,
+				    UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
+				    INPUT_ID, INPUT_DT,
+				    BIMIL_NO, CHOGI_YN, CHOGI_DT
+				)
+				values
+				(
+				    #{item.userId},
+				    #{item.updateId}, SYSTIMESTAMP, #{item.updatePg}, #{item.updateIp},
+				    #{item.inputId}, SYSTIMESTAMP,
+				    SHA2(#{item.bimilNo}, 256), 'Y', TO_CHAR(SYSTIMESTAMP, 'YYYYMMDD')
+				);
+			</if>
+			<if test='item.stat == "U"'>
+				update CS_OEBUIN_M
+				   set USER_GB = #{item.userGb},
+					   USER_NM = #{item.userNm},
+					   BIRTH_DT = replace(#{item.birthDt}, '-', ''),
+					   SEX_CD = #{item.sexCd},
+					   HTEL = Replace(Replace(#{item.htel},'-',''),' ',''),
+					   EMAIL = #{item.email},
+					   BUSEO_CD = #{item.buseoCd},
+					   BIGO = #{item.bigo},
+					   INPUT_ID = #{item.inputId},
+					   INPUT_DT = SYSTIMESTAMP,
+					   UPDATE_ID = #{item.updateId},
+					   UPDATE_DT = SYSTIMESTAMP,
+					   UPDATE_PG = #{item.updatePg},
+					   UPDATE_IP = #{item.updateIp}
+				 where USER_ID = #{item.userId};
+				 
+				<if test='item.bimilNo != item.orgBimilNo'>
+					/* 비밀번호 변경되었으면 비밀번호 변경 히스토리 추가 */
+					insert into CS_PASSWORD_H
+					(
+					    USER_ID, SUNBEON,
+					    UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
+					    INPUT_ID, INPUT_DT,
+					    BEF_BIMIL_NO, AFT_BIMIL_NO
+					)
+					values
+					(
+					    #{item.userId},
+					    (select nvl(max(SUNBEON), 0)
+					       from CS_PASSWORD_H
+					      where USER_ID = #{item.userId}),
+					    #{item.updateId}, SYSTIMESTAMP, #{item.updatePg}, #{item.updateIp},
+					    #{item.inputId}, SYSTIMESTAMP,
+					    (#{item.orgBimilNo}, SHA2(#{item.bimilNo}, 256)
+					);
+
+					update CS_PASSWORD_M
+					   set BIMIL_NO = SHA2(#{item.bimilNo}, 256),
+					   	   CHG_DT = TO_CHAR(SYSTIMESTAMP, 'YYYYMMDD'),
+						   UPDATE_ID = #{item.updateId},
+						   UPDATE_DT = SYSTIMESTAMP,
+						   UPDATE_PG = #{item.updatePg},
+						   UPDATE_IP = #{item.updateIp}
+					 where USER_ID = #{item.userId};
+				</if>
+			</if>
+		</foreach>
+	</update>	
+
+</mapper>
