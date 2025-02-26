@@ -447,7 +447,7 @@ var supervisorLoginLimitMng = {
 	clearSelectedUserCallback : function(responseData) {
 		if (responseData.resultCode == "0") {
 			alertModal.show("확인", responseData.resultMsg);
-			// 삭제 성공이므로 재조회
+			// 성공이므로 재조회
 			supervisorLoginLimitMng.selectList01();
 		} else {
 			dangerModal.show("확인", responseData.resultMsg);
@@ -484,7 +484,7 @@ var supervisorLoginLimitMng = {
 	clearUserCallback : function(responseData) {
 		if (responseData.resultCode == "0") {
 			alertModal.show("확인", responseData.resultMsg);
-			// 삭제 성공이므로 재조회
+			// 성공이므로 재조회
 			supervisorLoginLimitMng.selectList01();
 		} else {
 			dangerModal.show("확인", responseData.resultMsg);
