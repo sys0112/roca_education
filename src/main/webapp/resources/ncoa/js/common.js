@@ -301,7 +301,8 @@ $.fn.setCommonCodeList = function(params) {
     var ajaxOption = {
 		url : url,
 		data : { codeLvl : params.codeLvl
-				,daeCd : params.daeCd
+				,daeCd  : params.daeCd
+				,soCd   : params.soCd
 				,sayongYn : params.sayongYn
 				,item01 : params.item01 
 				,item02 : params.item02 

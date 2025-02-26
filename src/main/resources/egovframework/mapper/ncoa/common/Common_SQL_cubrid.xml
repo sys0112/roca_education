@@ -12,6 +12,9 @@
 		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(daeCd)">
 			and DAE_CD = #{daeCd}
 		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(daeCd)">
+			and SO_CD = #{soCd}
+		</if>
 		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(sayongYn)">
 			and SAYONG_YN = #{sayongYn}
 		</if>
