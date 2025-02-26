@@ -315,7 +315,7 @@ $.fn.setCommonCodeList = function(params) {
 				,item09 : params.item09 
 				,item10 : params.item10
 				,s_sysGb: params.s_sysGb
-				},
+			},
 		showsLoadingImage : false,
 		success : function (responseData, resultList) {
 			var labelField = params.labelField || 'name';
