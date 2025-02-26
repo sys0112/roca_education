@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+<mapper namespace="supervisor.system.log.loginHistory">
+
+	<!-- 로그인 이력 리스트 가져오기 -->
+	<select id="selectLoginHistoryList" parameterType="map" resultType="egovMap">
+		select A.LOG_NO
+		      ,A.USER_ID
+		      ,B.USER_NM
+		      ,B.USER_GB
+		      ,(select CODE_NM
+		          from CS_COMMON_C
+		         where DAE_CD = 'CS130'
+		           and SO_CD = B.USER_GB) as USER_GB_NM
+		      ,B.BUSEO_NM
+		      ,to_char(A.START_DT, 'yyyy-mm-dd hh24:mi:ss') as START_DT
+		      ,to_char(A.END_DT, 'yyyy-mm-dd hh24:mi:ss') as END_DT
+		      ,A.USER_IP
+		  from CS_LOG_CONN_M A left outer join CS_USERS_V B on A.USER_ID = B.USER_ID
+		 where 1 = 1
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_name)">
+		   and B.USER_NM like '%'||#{s_name}||'%'
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_userGb)">
+		   and B.USER_GB = #{s_userGb}
+		</if>
+		   and TO_CHAR(A.START_DT, 'YYYYMMDD') between replace(#{s_startDt}, '-', '') and replace(#{s_endDt}, '-', '')
+		order by A.LOG_NO
+	</select>
+
+</mapper>

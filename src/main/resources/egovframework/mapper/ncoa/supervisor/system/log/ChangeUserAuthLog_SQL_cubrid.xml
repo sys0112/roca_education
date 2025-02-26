@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+<mapper namespace="supervisor.system.log.changeUserAuthLog">
+
+	<!-- 사용자권한변경 이력 리스트 가져오기 -->
+	<select id="selectChangeUserAuthLogList" parameterType="map" resultType="egovMap">
+		select A.LOG_NO
+		      ,to_char(A.INPUT_DT, 'yyyy-mm-dd hh24:mi:ss') as INPUT_DT
+		      ,A.USER_ID
+		      ,B.USER_NM
+		      ,B.USER_GB
+		      ,(select CODE_NM
+		          from CS_COMMON_C
+		         where DAE_CD = 'CS130'
+		           and SO_CD = B.USER_GB) as USER_GB_NM
+		      ,A.ROLE_CD
+		      ,A.CHEORI_GB
+		      ,decode(A.CHEORI_GB, 'I', '부여', 'D', '해제', 'U', '수정') as CHEORI_GB_NM
+		      ,A.ROLE_LEVEL
+		      ,A.SAYU
+		      ,C.ROLE_NM
+		  from CS_LOG_ROLE_M A left outer join CS_USERS_V B on A.USER_ID = B.USER_ID
+		                       left outer join CS_ROLE_C C on A.ROLE_CD = C.ROLE_CD
+		 where 1 = 1
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_name)">
+		   and B.USER_NM like '%'||#{s_name}||'%'
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_userGb)">
+		   and B.USER_GB = #{s_userGb}
+		</if>
+		   and TO_CHAR(A.INPUT_DT, 'YYYYMMDD') between replace(#{s_startDt}, '-', '') and replace(#{s_endDt}, '-', '')
+		order by A.LOG_NO
+	</select>
+
+	<!-- 사용자 프로그램 리스트 가져오기 -->
+	<select id="selectUserProgramList" parameterType="map" resultType="egovMap">
+		select   B.ROLE_CD
+		        ,A.MENU_CD
+		        ,A.EOPMU_GB
+		        ,A.EOPMU_NM
+		        ,(select  CODE_NM from CS_COMMON_C where DAE_CD = 'CS210' and SO_CD=A.EOPMU_GB) || ' - ' || A.EOPMU_NM as MENU_NM
+		        ,'' as SEARCH_YN
+		        ,'' as INSERT_YN
+		        ,'' as UPDATE_YN
+		        ,'' as DELETE_YN
+		        ,'' as PRINT_YN
+		        ,'' as EXCEL_YN
+		        ,0 as PERMISSION
+		        ,0 as BEF_PERMISSION
+		        ,A.MENU_LEVEL
+		        ,A.Sort
+		        ,A.HIGH_CD
+		        ,A.EOPMU_CD
+		        ,A.SAYONG_YN
+		        ,'' as ALL_YN
+		from (select    #{roleCd} as ROLE_CD
+		                ,A.EOPMU_CD
+		                ,A.MENU_CD
+		                ,A.EOPMU_GB
+		                ,A.MENU_LEVEL
+		                ,A.Sort
+		                ,A.SAYONG_YN
+		                ,B.EOPMU_NM
+		                ,A.MENU_NM
+		                ,A.MENU_PATH
+		                ,A.FILEIMG
+		                ,A.FILEIMG_C
+		                ,A.HIGH_CD
+		       from CS_MENU_M A ,CS_EOPMU_M B
+		       where 1 = 1
+		         and A.EOPMU_CD = B.EOPMU_CD
+		         and A.MENU_LEVEL = '0'
+		         and A.SAYONG_YN = 'Y'
+		       --start with HIGH_CD is null or HIGH_CD = ''
+		       --connect by PRIOR A.MENU_CD = A.HIGH_CD
+		       --order SIBLINGS by A.SORT
+		       ) A,(select distinct ROLE_CD
+		                         			 		     ,substr(MENU_CD,1,3) || '0000' as MENU_CD
+		                         						 ,EOPMU_GB
+		                     			  from CS_ROLEMENU_M
+		                    			  where ROLE_CD = #{roleCd}
+		                      			    and substr(MENU_CD, -2) <![CDATA[<>]]> '00') B
+		where 1 = 1
+		  and A.ROLE_CD = B.ROLE_CD
+		  and A.MENU_CD = B.MENU_CD
+		union all
+		select   B.ROLE_CD
+		        ,A.MENU_CD
+		        ,A.EOPMU_GB
+		        ,A.EOPMU_NM
+		        ,A.MENU_NM
+		        ,'' as SEARCH_YN
+		        ,'' as INSERT_YN
+		        ,'' as UPDATE_YN
+		        ,'' as DELETE_YN
+		        ,'' as PRINT_YN
+		        ,'' as EXCEL_YN
+		        ,0 as PERMISSION
+		        ,0 as BEF_PERMISSION
+		        ,A.MENU_LEVEL
+		        ,A.Sort
+		        ,A.HIGH_CD
+		        ,A.EOPMU_CD
+		        ,A.SAYONG_YN
+		        ,'' as ALL_YN
+		from (select    #{roleCd} as ROLE_CD
+		                ,A.EOPMU_CD
+		                ,A.MENU_CD
+		                ,A.EOPMU_GB
+		                ,A.MENU_LEVEL
+		                ,A.Sort
+		                ,A.SAYONG_YN
+		                ,B.EOPMU_NM
+		                ,A.MENU_NM
+		                ,A.MENU_PATH
+		                ,A.FILEIMG
+		                ,A.FILEIMG_C
+		                ,A.HIGH_CD
+		      from CS_MENU_M A, CS_EOPMU_M B
+		      where 1 = 1
+		        and A.EOPMU_CD = B.EOPMU_CD
+		        and A.MENU_LEVEL = '1'
+		         and A.SAYONG_YN = 'Y'
+		      --start with HIGH_CD is null or HIGH_CD = ''
+		      --connect by PRIOR A.MENU_CD = A.HIGH_CD
+		      --order SIBLINGS by A.SORT
+		      ) A,(select distinct ROLE_CD
+		                         					   , substr(MENU_CD,1,5) || '00' as MENU_CD
+		                         				  	   , EOPMU_CD
+		                     			 from CS_ROLEMENU_M
+		                    			 where ROLE_CD = #{roleCd}
+		                      			   and substr(MENU_CD, -2) <![CDATA[<>]]> '00') B
+		where 1 = 1
+		  and A.ROLE_CD = B.ROLE_CD
+		  and A.MENU_CD = B.MENU_CD
+		union all
+		select   B.ROLE_CD
+		        ,A.MENU_CD
+		        ,A.EOPMU_GB
+		        ,A.EOPMU_NM
+		        ,A.MENU_NM
+		        ,B.SEARCH_YN
+		        ,B.INSERT_YN
+		        ,B.UPDATE_YN
+		        ,B.DELETE_YN
+		        ,B.PRINT_YN
+		        ,B.EXCEL_YN
+		        ,B.PERMISSION
+		        ,B.PERMISSION as BEF_PERMISSION
+		        ,A.MENU_LEVEL
+		        ,A.Sort
+		        ,A.HIGH_CD
+		        ,A.EOPMU_CD
+		        ,A.SAYONG_YN
+		        ,case when B.PERMISSION = 63 then 'Y' else 'N' end ALL_YN
+		from (select     #{roleCd} as ROLE_CD
+		                 ,A.EOPMU_CD
+		                 ,A.MENU_CD
+		                 ,A.EOPMU_GB
+		                 ,A.MENU_LEVEL
+		                 ,A.Sort
+		                 ,A.SAYONG_YN
+		                 ,B.EOPMU_NM
+		                 , '  ' || A.MENU_NM as MENU_NM
+		                 ,A.MENU_PATH
+		                 ,A.FILEIMG
+		                 ,A.FILEIMG_C
+		                 ,A.HIGH_CD
+		       from CS_MENU_M A,CS_EOPMU_M B
+		       where 1 = 1
+		         and A.EOPMU_CD = B.EOPMU_CD
+		         and A.MENU_LEVEL = 2
+		         and A.SAYONG_YN = 'Y'
+		       --start with HIGH_CD is null or HIGH_CD = ''
+		       --connect by PRIOR A.MENU_CD = A.HIGH_CD
+		       --order SIBLINGS by A.SORT
+		       ) A ,CS_ROLEMENU_M B
+		where 1 = 1
+		and A.ROLE_CD = B.ROLE_CD
+		and A.MENU_CD = B.MENU_CD
+		order by A.MENU_CD, A.Sort
+	</select>
+
+</mapper>

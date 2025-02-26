@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+<mapper namespace="supervisor.system.log.printLog">
+
+	<!-- 출력 내역 리스트 가져오기 -->
+	<select id="selectPrintLogList" parameterType="map" resultType="egovMap">
+		select A.LOG_NO
+		      ,A.USER_ID
+		      ,B.USER_NM
+		      ,B.USER_GB
+		      ,(select CODE_NM
+		          from CS_COMMON_C
+		         where DAE_CD = 'CS130'
+		           and SO_CD = B.USER_GB) as USER_GB_NM
+		      ,to_char(A.PRINT_DT, 'yyyy-mm-dd hh24:mi:ss') as PRINT_DT
+		      ,A.USER_IP
+		      ,A.EOPMU_CD
+		      ,A.REPORT_CD
+		      ,A.MENU_CD
+		      ,A.SAYONG_PG
+		      ,A.PRIVACY_YN
+		      ,A.YONGDO
+		      ,D.REPORT_NM
+		      ,(select EOPMU_NM from CS_EOPMU_M Z where Z.EOPMU_CD = A.EOPMU_CD) || ' > ' ||
+		       (select MENU_NM from CS_MENU_M Z where Z.EOPMU_CD = A.EOPMU_CD and Z.MENU_CD = C.HIGH_CD) || ' > ' ||
+		       C.MENU_NM as MENU_NM
+		  from CS_LOG_PRINT_M A left outer join CS_USERS_V B on A.USER_ID = B.USER_ID
+		                        left outer join CS_MENU_M C on A.EOPMU_CD = C.EOPMU_CD and A.MENU_CD = C.MENU_CD
+		                        left outer join CS_REPORT_M D on A.EOPMU_CD = D.EOPMU_CD and A.REPORT_CD = D.REPORT_CD
+		 where 1 = 1
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_name)">
+		   and B.USER_NM like '%'||#{s_name}||'%'
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_userGb)">
+		   and B.USER_GB = #{s_userGb}
+		</if>
+		   and TO_CHAR(A.PRINT_DT, 'YYYYMMDD') between replace(#{s_startDt}, '-', '') and replace(#{s_endDt}, '-', '')
+		order by A.LOG_NO
+	</select>
+
+</mapper>
