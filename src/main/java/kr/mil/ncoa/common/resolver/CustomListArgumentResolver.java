@@ -29,7 +29,7 @@ public class CustomListArgumentResolver implements HandlerMethodArgumentResolver
 			WebDataBinderFactory binderFactory) throws Exception {
 
 		HttpServletRequest request = (HttpServletRequest) webRequest.getNativeRequest();
-		String json = request.getParameter("dataList").toString().replaceAll("&quot;", "\"").replaceAll(":null", "\"\"");
+		String json = request.getParameter("dataList").toString().replaceAll("&quot;", "\"").replaceAll(":null", ":\"\"");
 		ObjectMapper mapper = new ObjectMapper();
 
 		List<Map<String, Object>> paramList = mapper.readValue(json, new TypeReference<ArrayList<Map<String, Object>>>(){});
