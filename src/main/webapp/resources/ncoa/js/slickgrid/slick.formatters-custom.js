@@ -8,7 +8,7 @@
     return value < 30 ? color = "red" : value < 70 ? color = "silver" : color = "green", `<span class="percent-complete-bar" style="background:${color};width:${value}%" title="${value}%"></span>`;
   }
   var YesNoFormatter = (_row, _cell, value) => value ? "Yes" : "No";
-  var CheckboxFormatter = (_row, _cell, value) => `<span class="sgi sgi-checkbox-${(value == "Y") ? "marked-outline" : "blank-outline"}"></span>`;
+  var CheckboxFormatter = (_row, _cell, value) => `<span class="sgi sgi-checkbox-${(value == "Y") ? "marked-outline" : "blank-outline"}" style="margin-top: 3px;"></span>`;
   var CheckmarkFormatter = (_row, _cell, value) => (value == "Y") ? '<span class="sgi sgi-check"></span>' : "";
   var ButtonSearchFormatter = (_row, _cell, value) => `<button type="button" class="font-14 btn btn-outline-info px-1 btnSearch" style="padding-top: 2px; padding-bottom: 2px;">${value}</button>`;
   var ButtonFileSearchFormatter = (_row, _cell, value) => `<button type="button" class="font-14 btn btn-outline-info px-1 btnFileSearch" style="padding-top: 2px; padding-bottom: 2px;">파일선택</button>`;
