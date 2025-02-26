@@ -56,8 +56,7 @@
 					<div class="ms-1">사용자 리스트</div>
 				</div>
 				<div class="col-sm-5 text-end">
-					<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnDelete01"><i class="bx bx-eraser"></i>삭제</button>
-					<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnClear">차단해제</button>
+					<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnClearSelected">차단해제</button>
 				</div>
 				<div class="col-sm text-end" id="rowCnt01">총 0 건</div>
 			</div>
@@ -113,8 +112,8 @@ $(document).ready(function() {
 		supervisorLoginLimitMng.rowDelete01();
 	});
 	// 차단해제
-	$("#supervisorLoginLimitMng").find("#btnClear").on("click", function() {
-		supervisorUserMng.clearUser();
+	$("#supervisorLoginLimitMng").find("#btnClearSelected").on("click", function() {
+		supervisorLoginLimitMng.clearSelectedUser();
 	});
 	
 	//---------------------------------------------------
@@ -252,7 +251,9 @@ var supervisorLoginLimitMng = {
 		  	{id: "gyegeupNm"		,name: "계급"			,field: "gyegeupNm"			,minWidth:  80	,cssClass: ""			,resizable: false	,sortable: false},
 		  	supervisorLoginLimitMng.checkboxSelector01.getColumnDefinition(),
 		  	{id: "loginFailCnt"		,name: "로그인 실패횟수"	,field: "loginFailCnt"		,minWidth: 120	,cssClass: "text-center",resizable: true	,sortable: false	,columnGroup: "로그인 접속정보"	,columnGroupText: "로그인 접속정보"	,headerColspan: true},
-		  	{id: "isLockYn"			,name: "로그인 차단"	,field: "isLockYn"			,minWidth:  80	,cssClass: "text-center",resizable: true	,sortable: false	,columnGroup: "로그인 접속정보"	,columnGroupText: "로그인 접속정보"	,headerColspan: true},
+		  	{id: "isLockYn"			,name: "로그인 차단"	,field: "isLockYn"			,minWidth:  80	,cssClass: "text-center",resizable: true	,sortable: false	,columnGroup: "로그인 접속정보"	,columnGroupText: "로그인 접속정보"	,headerColspan: true	,editor: Slick.Editors.Checkbox	,formatter: Slick.Formatters.Checkbox	},
+		  	{id: "btnClear"			,name: "차단해제"		,field: "btnClear"			,minWidth:  80	,cssClass: "text-center",resizable: true	,sortable: false	,columnGroup: "로그인 접속정보"	,columnGroupText: "로그인 접속정보"	,headerColspan: true									,formatter: Slick.Formatters.ButtonSearch},
+		  	{id: "lastLoginDt"		,name: "최종 접속일시"	,field: "lastLoginDt"		,minWidth: 120	,cssClass: "text-center",resizable: true	,sortable: false	,columnGroup: "로그인 접속정보"	,columnGroupText: "로그인 접속정보"	,headerColspan: true},
 		];
 
 		// instantiate SlickGrid and SlickDataView
@@ -340,14 +341,6 @@ var supervisorLoginLimitMng = {
 
 		// KeyDown 이벤트 처리
 		supervisorLoginLimitMng.grid01.onKeyDown.subscribe(function (e, args) {
-			if (e.keyCode == 13) {
-				// 변경사항 반영
-				supervisorLoginLimitMng.grid01.getEditController().commitCurrentEdit();
-				var item = supervisorLoginLimitMng.dataView01.getItem(args.row);
-				
-				// 소속 검색 실행
-				if (args.cell == 7) supervisorLoginLimitMng.searchOrganization01(item);
-			}
 		});
 		
 		// 클릭 이벤트 처리
@@ -357,10 +350,10 @@ var supervisorLoginLimitMng = {
 
 			var item = supervisorLoginLimitMng.dataView01.getItem(args.row);
 	    	    	
-	    	// 소속 검색 버튼
-	    	if (args.cell == 8) {
+	    	// 차단해제 버튼
+	    	if (args.cell == 9) {
 			  	if (e.getNativeEvent().target.classList.contains("btnSearch")) {
-			  		supervisorLoginLimitMng.searchOrganization01(item);
+			  		supervisorLoginLimitMng.clearUser(item);
 			  	}
 	    	}
 		});
@@ -370,8 +363,8 @@ var supervisorLoginLimitMng = {
 	    	var item = supervisorLoginLimitMng.dataView01.getItem(args.row);
 
 	    	if (item.stat != "C") {
-	    		if (args.column.field == "userId") return false;	// 아이디
-	    		if (args.column.field == "bimilNo") return false;	// 비밀번호
+	    		if (args.column.field == "userGb") return false;	// 사용자구분
+	    		if (args.column.field == "isLockYn") return false;	// 로그인차단
 	    	}
 		});
 	},
@@ -381,10 +374,10 @@ var supervisorLoginLimitMng = {
 	//---------------------------------------------------
 	selectList01 : function() {
 		var ajaxOption = {
-			url : contextRoot + "/supervisor/system/user/outsideUserMng/selectOutsideUserList.do",
+			url : contextRoot + "/supervisor/system/user/loginLimitMng/selectLoginLimitList.do",
 			data : {
-				s_gubun	: $("#supervisorLoginLimitMng").find("#s_gubun").val(),
-				s_name	: $("#supervisorLoginLimitMng").find("#s_name").val(),
+				s_userGb	: $("#supervisorLoginLimitMng").find("#s_userGb").val(),
+				s_userNm	: $("#supervisorLoginLimitMng").find("#s_userNm").val(),
 			},
 			success : supervisorLoginLimitMng.selectListCallback01
 		};
@@ -398,11 +391,11 @@ var supervisorLoginLimitMng = {
 		
 		// stat, id, No. 설정
 		for (var i = 0; i < supervisorLoginLimitMng.data01.length; i++){
-			supervisorLoginLimitMng.data01[i].stat 			= "R";
-			supervisorLoginLimitMng.data01[i].id 				= "id_" + i;
-			supervisorLoginLimitMng.data01[i].no 				= i + 1;
-			supervisorLoginLimitMng.data01[i].sort 			= (supervisorLoginLimitMng.data01[i].sort) ? supervisorLoginLimitMng.data01[i].sort + "" : "";	// 숫자형 컬럼값 문자형으로 변환
-			supervisorLoginLimitMng.data01[i].btnSearchBuseo	= "검색";		// 버튼의 텍스트로 사용할 문구 설정
+			supervisorLoginLimitMng.data01[i].stat 		= "R";
+			supervisorLoginLimitMng.data01[i].id 		= "id_" + i;
+			supervisorLoginLimitMng.data01[i].no 		= i + 1;
+			supervisorLoginLimitMng.data01[i].sort 		= (supervisorLoginLimitMng.data01[i].sort) ? supervisorLoginLimitMng.data01[i].sort + "" : "";	// 숫자형 컬럼값 문자형으로 변환
+			supervisorLoginLimitMng.data01[i].btnClear	= "차단해제";		// 버튼의 텍스트로 사용할 문구 설정
 		}
 		supervisorLoginLimitMng.dataView01.beginUpdate();
 		supervisorLoginLimitMng.dataView01.setItems(supervisorLoginLimitMng.data01);
@@ -413,69 +406,45 @@ var supervisorLoginLimitMng = {
 	},
 	
 	//---------------------------------------------------
-	// Row 추가
+	// 선택한 사용자 차단해제
 	//---------------------------------------------------
-	rowAdd01 : function() {
+	clearSelectedUser : function() {
 		// 변경사항 반영
 		supervisorLoginLimitMng.grid01.getEditController().commitCurrentEdit();
 
-		var item = {
-			stat			: "C",
-			id				: "id_" + (new Date()).getTime(),
-			sayongYn		: "Y",
-			btnSearchBuseo	: "검색",		// 버튼의 텍스트로 사용할 문구 설정
-		};
-		supervisorLoginLimitMng.dataView01.beginUpdate();
-		supervisorLoginLimitMng.dataView01.addItem(item);
-		supervisorLoginLimitMng.dataView01.endUpdate();
+		var data = [];
+		var items = supervisorLoginLimitMng.grid01.data.items;
 		
-		supervisorLoginLimitMng.grid01.setFocus();
-		supervisorLoginLimitMng.grid01.invalidate();
+		var selctedIdx = supervisorLoginLimitMng.grid01.getSelectedRows();
 		
-		// 마지막 페이지로 이동
-		supervisorLoginLimitMng.pagination01.reset(supervisorLoginLimitMng.dataView01.items.length);
-		supervisorLoginLimitMng.dataView01.setPagingOptions({ pageNum: supervisorLoginLimitMng.pagination01._getLastPage() - 1 });
-		supervisorLoginLimitMng.pagination01.movePageTo(supervisorLoginLimitMng.pagination01._getLastPage());
-		supervisorLoginLimitMng.grid01.scrollRowIntoView((supervisorLoginLimitMng.dataView01.items.length - (supervisorLoginLimitMng.pagination01._options.itemsPerPage * (supervisorLoginLimitMng.pagination01._getLastPage() - 1))) - 1);
-		supervisorLoginLimitMng.grid01.setActiveCell((supervisorLoginLimitMng.dataView01.items.length - (supervisorLoginLimitMng.pagination01._options.itemsPerPage * (supervisorLoginLimitMng.pagination01._getLastPage() - 1))) - 1, 1);
-	},
-	
-	//---------------------------------------------------
-	// Row 삭제
-	//---------------------------------------------------
-	rowDelete01 : function() {
-		if (supervisorLoginLimitMng.grid01.data.items.length == 0) {
-			warningModal.show("확인", "삭제할 데이터가 없습니다.");
-		} else if (supervisorLoginLimitMng.grid01.activeRow === undefined || supervisorLoginLimitMng.grid01.activeRow === null) {
-			warningModal.show("확인", "삭제할 데이터를 선택하십시오.");
-		} else {
-			// 변경사항 반영
-			supervisorLoginLimitMng.grid01.getEditController().commitCurrentEdit();
-			
-			var activePage = supervisorLoginLimitMng.pagination01.getCurrentPage();
-			var activeRow = supervisorLoginLimitMng.grid01.activeRow + (supervisorLoginLimitMng.pagination01._options.itemsPerPage * (supervisorLoginLimitMng.pagination01.getCurrentPage() - 1));
-			
-			// 신규  Row이면 바로 삭제
-			if (supervisorLoginLimitMng.grid01.data.items[activeRow].stat == "C") {
-				supervisorLoginLimitMng.dataView01.deleteItem(supervisorLoginLimitMng.grid01.data.items[activeRow].id);
-				supervisorLoginLimitMng.grid01.invalidate();
-				supervisorLoginLimitMng.pagination01.reset(supervisorLoginLimitMng.grid01.data.items.length);
-				supervisorLoginLimitMng.pagination01.movePageTo(activePage);
+		// 선택한 데이터 담기
+		for (var i = 0; i < selctedIdx.length; i++) {
+			// 차단 상태인지 확인
+			if (items[selctedIdx[i]].isLockYn != "Y") {
+				warningModal.show("확인", "[" + items[selctedIdx[i]].userNm + "] 로그인 차단되지 않은 계정입니다.");
 				return;
 			}
 			
-			confirmModal.show("삭제확인", "[" + supervisorLoginLimitMng.grid01.data.items[activeRow].userNm + "] 삭제 하시겠습니까?");
-			$("#confirmModal").find(".confirm").off("click").on("click", function() {
-				var ajaxOption = {
-					url : contextRoot + "/supervisor/system/user/outsideUserMng/deleteOutsideUser.do",
-					data : supervisorLoginLimitMng.grid01.data.items[activeRow],
-					success : supervisorLoginLimitMng.deleteCallback01
-				};
-				ajaxRequest(ajaxOption);
-			});
+			items[selctedIdx[i]].stat = "U";
+			data.push(items[selctedIdx[i]]);
 		}
+		
+		if (data.length == 0) {
+			warningModal.show("확인", "선택된 내역이 없습니다.");
+			return;
+		}
+		
+		confirmModal.show("확인", "선택하신 " + data.length + "명의 로그인 차단을 해제하시겠습니까?");
+		$("#confirmModal").find(".confirm").off("click").on("click", function() {
+			var ajaxOption = {
+				url : contextRoot + "/supervisor/system/user/loginLimitMng/clearUser.do",
+				data : {"dataList": JSON.stringify(data)},
+				success : supervisorLoginLimitMng.clearSelectedUserCallback
+			};
+			ajaxRequest(ajaxOption);
+		});
 	},
-	deleteCallback01 : function(responseData) {
+	clearSelectedUserCallback : function(responseData) {
 		if (responseData.resultCode == "0") {
 			alertModal.show("확인", responseData.resultMsg);
 			// 삭제 성공이므로 재조회
@@ -486,99 +455,41 @@ var supervisorLoginLimitMng = {
 	},
 	
 	//---------------------------------------------------
-	// Data 저장
+	// 개별 사용자 차단해제
 	//---------------------------------------------------
-	dataSave01 : function() {
+	clearUser : function(item) {
 		// 변경사항 반영
 		supervisorLoginLimitMng.grid01.getEditController().commitCurrentEdit();
 
 		var data = [];
-		if (!supervisorLoginLimitMng.checkValid01(data)) return;
 		
-		if (data.length == 0) {
-			warningModal.show("확인", "저장할 데이터가 없습니다.");
+		// 차단 상태인지 확인
+		if (item.isLockYn != "Y") {
+			warningModal.show("확인", "[" + item.userNm + "] 로그인 차단되지 않은 계정입니다.");
 			return;
 		}
-
-		confirmModal.show("저장확인", "변경사항을 저장 하시겠습니까?");
+		
+		data.push(item);
+		
+		confirmModal.show("확인", "[" + item.userNm + "] 로그인 차단을 해제하시겠습니까?");
 		$("#confirmModal").find(".confirm").off("click").on("click", function() {
 			var ajaxOption = {
-				url : contextRoot + "/supervisor/system/user/outsideUserMng/saveOutsideUser.do",
+				url : contextRoot + "/supervisor/system/user/loginLimitMng/clearUser.do",
 				data : {"dataList": JSON.stringify(data)},
-				success : supervisorLoginLimitMng.saveCallback01
+				success : supervisorLoginLimitMng.clearUserCallback
 			};
 			ajaxRequest(ajaxOption);
 		});
 	},
-	saveCallback01 : function(responseData) {
+	clearUserCallback : function(responseData) {
 		if (responseData.resultCode == "0") {
 			alertModal.show("확인", responseData.resultMsg);
-			// 저장 성공이므로 재조회
+			// 삭제 성공이므로 재조회
 			supervisorLoginLimitMng.selectList01();
 		} else {
 			dangerModal.show("확인", responseData.resultMsg);
 		}
 	},
 	
-	//---------------------------------------------------
-	// 데이터 유효성 체크
-	//---------------------------------------------------
-	checkValid01 : function(data) {
-		var items = supervisorLoginLimitMng.grid01.data.items;
-		for (var i = 0; i < items.length; i++) {
-			supervisorLoginLimitMng.grid01.scrollRowIntoView((items.length - (supervisorLoginLimitMng.pagination01._options.itemsPerPage * (supervisorLoginLimitMng.pagination01._getLastPage() - 1))) - 1);
-			supervisorLoginLimitMng.grid01.setActiveCell((supervisorLoginLimitMng.dataView01.items.length - (supervisorLoginLimitMng.pagination01._options.itemsPerPage * (supervisorLoginLimitMng.pagination01._getLastPage() - 1))) - 1, 1);
-
-			var activePage = parseInt(i / supervisorLoginLimitMng.pagination01._options.itemsPerPage) + 1;
-			var activeRow = i % supervisorLoginLimitMng.pagination01._options.itemsPerPage;
-			
-			if (items[i].stat == "C" || items[i].stat == "U") {
-				supervisorLoginLimitMng.pagination01.movePageTo(activePage);
-				
-				// 사용자구분
-				if (items[i].userGb == null || items[i].userGb === "") {
-					warningModal.show("확인", "사용자구분을 선택 하십시오.");
-					supervisorLoginLimitMng.grid01.scrollRowIntoView(activeRow);
-					supervisorLoginLimitMng.grid01.setActiveCell(activeRow, 1);
-					return false;
-				}
-				// 아이디
-				if (items[i].userId == null || items[i].userId.trim() === "") {
-					warningModal.show("확인", "아이디를 입력 하십시오.");
-					supervisorLoginLimitMng.grid01.scrollRowIntoView(activeRow);
-					supervisorLoginLimitMng.grid01.setActiveCell(activeRow, 2);
-					return false;
-				}
-				// 비밀번호는 신규인 경우만 체크
-				if (items[i].stat == "C") {
-					// 비밀번호
-					if (items[i].bimilNo == null || items[i].bimilNo.trim() === "") {
-						warningModal.show("확인", "비밀번호를 입력 하십시오.");
-						supervisorLoginLimitMng.grid01.scrollRowIntoView(activeRow);
-						supervisorLoginLimitMng.grid01.setActiveCell(activeRow, 3);
-						return false;
-					}
-					// 비밀번호 형식 체크
-					if (!passwordRegex.test(items[i].bimilNo)) {
-						warningModal.show("확인", "비밀번호는 영문자+숫자+특수문자 조합으로 8~16자리 사용해야 합니다.");
-						supervisorLoginLimitMng.grid01.scrollRowIntoView(activeRow);
-						supervisorLoginLimitMng.grid01.setActiveCell(activeRow, 3);
-						return false;
-					}
-				}
-				// 성명
-				if (items[i].userNm == null || items[i].userNm.trim() === "") {
-					warningModal.show("확인", "성명을 입력 하십시오.");
-					supervisorLoginLimitMng.grid01.scrollRowIntoView(activeRow);
-					supervisorLoginLimitMng.grid01.setActiveCell(activeRow, 4);
-					return false;
-				}
-				data.push(items[i]);
-			}
-		}
-		
-		return true;
-	},
-
 };
 </script>

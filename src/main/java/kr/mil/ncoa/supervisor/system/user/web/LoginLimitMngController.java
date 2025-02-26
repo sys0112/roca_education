@@ -75,12 +75,9 @@ public class LoginLimitMngController {
 		return resultMap;
 	}
 
-	
-	
-	
-	// 외부사용자 삭제
-	@RequestMapping(value ="/supervisor/system/user/loginLimitMng/deleteLoginLimit.do")
-	public @ResponseBody ReturnHashMap deleteOutsideUser(ParamMap paramMap) {
+	// 차단해제
+	@RequestMapping(value ="/supervisor/system/user/loginLimitMng/clearUser.do")
+	public @ResponseBody ReturnHashMap clearUser(List<Map<String, Object>> paramMapList) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
 		// 사용자권한 처리
@@ -91,25 +88,7 @@ public class LoginLimitMngController {
 			return resultMap;
 		}
 		
-//		resultMap = outsideUserMngService.deleteOutsideUser(paramMap);
-		
-		return resultMap;
-	}
-
-	// 외부사용자 저장
-	@RequestMapping(value ="/supervisor/system/user/loginLimitMng/saveLoginLimit.do")
-	public @ResponseBody ReturnHashMap saveOutsideUser(List<Map<String, Object>> paramMapList) {
-		ReturnHashMap resultMap = new ReturnHashMap();
-
-		// 사용자권한 처리
-		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
-		if (!isAuthenticated) {
-			resultMap.put("resultCode", "-9999");
-			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
-			return resultMap;
-		}
-		
-//		resultMap = outsideUserMngService.saveOutsideUser(paramMapList);
+		resultMap = loginLimitMngService.clearUser(paramMapList);
 
 		return resultMap;
 	}

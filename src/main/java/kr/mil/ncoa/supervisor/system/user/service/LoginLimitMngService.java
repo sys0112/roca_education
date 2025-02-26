@@ -35,42 +35,8 @@ public class LoginLimitMngService {
 		return resultMap;
 	}
 
-	
-	
-	
-	// 외부사용자 삭제
-	public ReturnHashMap deleteOutsideUser(ParamMap paramMap) {
-		ReturnHashMap resultMap = new ReturnHashMap();
-		
-		int resultCount = 0;
-		
-		try {
-			// 사용자 IP
-			paramMap.put("updateIp", EgovHttpRequestHelper.getRequestIp());
-			// 사용자 ID
-			paramMap.put("inputId", SessionUtil.getUserId());
-			paramMap.put("updateId", SessionUtil.getUserId());
-			// 수정 URI
-			paramMap.put("updatePg", EgovHttpRequestHelper.getRequestURI());
-			
-			// 삭제 처리
-			resultCount = commonDao.delete(SQLNAMESPACE, "deleteOutsideUser", paramMap);
-			if (resultCount > -1) {
-				resultMap.put("resultCode", "0");
-				resultMap.put("resultMsg" , "삭제 되었습니다.");
-			} else {
-				resultMap.put("resultCode", "-1");
-				resultMap.put("resultMsg" , "삭제에 실패하였습니다.");
-			}
-		} catch (Exception e) {
-			log.info("deleteOutsideUser error!");
-		}
-
-		return resultMap;
-	}
-
-	// 외부사용자 저장
-	public ReturnHashMap saveOutsideUser(List<Map<String, Object>> paramMapList) {
+	// 차단해제
+	public ReturnHashMap clearUser(List<Map<String, Object>> paramMapList) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 		
 		int resultCount = 0;
@@ -89,16 +55,16 @@ public class LoginLimitMngService {
 			// 저장 처리
 			Map<String, Object> paramMap = new HashMap<String, Object>();
 			paramMap.put("dataList", paramMapList);
-			resultCount = commonDao.update(SQLNAMESPACE, "saveOutsideUser", paramMap);
+			resultCount = commonDao.update(SQLNAMESPACE, "clearUser", paramMap);
 			if (resultCount > 0) {
 				resultMap.put("resultCode", "0");
-				resultMap.put("resultMsg" , "저장 되었습니다.");
+				resultMap.put("resultMsg" , "로그인 차단해제되었습니다.");
 			} else {
 				resultMap.put("resultCode", "-1");
-				resultMap.put("resultMsg" , "저장에 실패하였습니다.");
+				resultMap.put("resultMsg" , "로그인 차단에 실패하였습니다.");
 			}
 		} catch (Exception e) {
-			log.info("saveOutsideUser error!");
+			log.info("clearUser error!");
 		}
 
 		return resultMap;

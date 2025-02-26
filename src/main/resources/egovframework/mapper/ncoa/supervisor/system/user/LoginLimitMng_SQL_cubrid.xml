@@ -8,7 +8,7 @@
 		select A.USER_ID
 		      ,A.LOGIN_FAIL_CNT
 		      ,A.IS_LOCK_YN
-		      ,A.LAST_LOGIN_DT
+		      ,to_char(A.LAST_LOGIN_DT, 'yyyy-mm-dd hh24:mi:ss') as LAST_LOGIN_DT
 		      ,B.USER_GB
 		      ,B.USER_NM
 		      ,B.BUSEO_CD
@@ -32,117 +32,13 @@
 		order by A.LOGIN_FAIL_CNT desc
 	</select>
 	
-	<!-- 외부사용자 삭제 -->
-	<delete id="deleteOutsideUser" parameterType="map">
-		delete from CS_OEBUIN_M
-		 where USER_ID = #{userId}
-	</delete>	
-
-	<!-- 외부사용자 저장 -->
-	<update id="saveOutsideUser" parameterType="map">
+	<!-- 차단해제 -->
+	<update id="clearUser" parameterType="map">
 		<foreach collection="dataList" item="item" separator=" ">
-			<if test='item.stat == "C"'>
-				insert into CS_OEBUIN_M
-						(
-							USER_ID,
-							USER_GB,
-							USER_NM,
-							BIRTH_DT,
-							SEX_CD,
-							HTEL,
-							EMAIL,
-							BUSEO_CD,
-							BIGO,
-							INPUT_ID,
-							INPUT_DT,
-							UPDATE_ID,
-							UPDATE_DT,
-							UPDATE_PG,
-							UPDATE_IP
-						)
-				values
-						(
-							#{item.userId},
-							#{item.userGb},
-							#{item.userNm},
-							replace(#{item.birthDt}, '-', ''),
-							#{item.sexCd},
-							Replace(Replace(#{item.htel},'-',''),' ',''),
-							#{item.email},
-							#{item.buseoCd},
-							#{item.bigo},
-							#{item.inputId},
-							SYSTIMESTAMP,
-							#{item.updateId},
-							SYSTIMESTAMP,
-							#{item.updatePg},
-							#{item.updateIp}
-						);
-			
-				// 비밀번호 저장
-				insert into CS_PASSWORD_M
-				(
-				    USER_ID,
-				    UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
-				    INPUT_ID, INPUT_DT,
-				    BIMIL_NO, CHOGI_YN, CHOGI_DT
-				)
-				values
-				(
-				    #{item.userId},
-				    #{item.updateId}, SYSTIMESTAMP, #{item.updatePg}, #{item.updateIp},
-				    #{item.inputId}, SYSTIMESTAMP,
-				    SHA2(#{item.bimilNo}, 256), 'Y', TO_CHAR(SYSTIMESTAMP, 'YYYYMMDD')
-				);
-			</if>
-			<if test='item.stat == "U"'>
-				update CS_OEBUIN_M
-				   set USER_GB = #{item.userGb},
-					   USER_NM = #{item.userNm},
-					   BIRTH_DT = replace(#{item.birthDt}, '-', ''),
-					   SEX_CD = #{item.sexCd},
-					   HTEL = Replace(Replace(#{item.htel},'-',''),' ',''),
-					   EMAIL = #{item.email},
-					   BUSEO_CD = #{item.buseoCd},
-					   BIGO = #{item.bigo},
-					   INPUT_ID = #{item.inputId},
-					   INPUT_DT = SYSTIMESTAMP,
-					   UPDATE_ID = #{item.updateId},
-					   UPDATE_DT = SYSTIMESTAMP,
-					   UPDATE_PG = #{item.updatePg},
-					   UPDATE_IP = #{item.updateIp}
-				 where USER_ID = #{item.userId};
-				 
-				<if test='item.bimilNo != item.orgBimilNo'>
-					/* 비밀번호 변경되었으면 비밀번호 변경 히스토리 추가 */
-					insert into CS_PASSWORD_H
-					(
-					    USER_ID, SUNBEON,
-					    UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
-					    INPUT_ID, INPUT_DT,
-					    BEF_BIMIL_NO, AFT_BIMIL_NO
-					)
-					values
-					(
-					    #{item.userId},
-					    (select nvl(max(SUNBEON), 0)
-					       from CS_PASSWORD_H
-					      where USER_ID = #{item.userId}),
-					    #{item.updateId}, SYSTIMESTAMP, #{item.updatePg}, #{item.updateIp},
-					    #{item.inputId}, SYSTIMESTAMP,
-					    (#{item.orgBimilNo}, SHA2(#{item.bimilNo}, 256)
-					);
-
-					update CS_PASSWORD_M
-					   set BIMIL_NO = SHA2(#{item.bimilNo}, 256),
-					   	   CHG_DT = TO_CHAR(SYSTIMESTAMP, 'YYYYMMDD'),
-						   UPDATE_ID = #{item.updateId},
-						   UPDATE_DT = SYSTIMESTAMP,
-						   UPDATE_PG = #{item.updatePg},
-						   UPDATE_IP = #{item.updateIp}
-					 where USER_ID = #{item.userId};
-				</if>
-			</if>
+			update CS_LOGIN_JEEO_M
+			   set IS_LOCK_YN = 'N',
+			       LOGIN_FAIL_CNT = 0
+			 where USER_ID = #{item.userId};
 		</foreach>
 	</update>	
 
