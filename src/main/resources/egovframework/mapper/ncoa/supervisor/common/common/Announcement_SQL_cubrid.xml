@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+<mapper namespace="supervisor.common.common.announcement">
+
+	<!-- 공지리스트 가져오기 -->
+	<select id="selectAnnouncementList" parameterType="map" resultType="egovMap">
+		select
+			BOARD_GB,
+			BOARD_NO,
+			BOARD_LEVEL,
+			ORG_BOARD_NO,
+			JAKSEONG_DT,
+			JAKSEONG_ID,
+			coalesce (
+				(select USER_NM from cs_users_v1 where USER_ID = JAKSEONG_ID),
+				(select USER_NM from cs_users_v2 where USER_ID = JAKSEONG_ID),
+				(select USER_NM from cs_users_v3 where USER_ID = JAKSEONG_ID),
+				(select USER_NM from cs_users_v4 where USER_ID = JAKSEONG_ID)
+			) as JAKSEONG_NM,
+			JAKSEONG_BUSEO_CD,
+		    -- SF_CS_BUSEO_CODE(JAKSEONG_BUSEO_CD,'BUSEO_NM') as JAKSEONG_BUSEO_NM,
+			B.BUSEO_NM as JAKSEONG_BUSEO_NM,
+			JEMOK,
+			VIEW_CNT,
+			( select count(1) from CS_FILE_M where TABLE_ID = 'CS_BOARD_M' and PK_COL = BOARD_GB || '_' || BOARD_NO) as FILE_CNT, 
+			GONGJI_YN
+		from
+			CS_BOARD_M
+		inner join CS_BUSEO_M B on JAKSEONG_BUSEO_CD = b.BUSEO_CD 
+		where
+			1=1
+			<choose>
+				<when test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(boardGb)">
+				and BOARD_GB = ${boardGb}
+				</when>
+				<otherwise>
+				and BOARD_GB = 1
+				</otherwise>
+			</choose>
+			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(jemok)">
+			and JEMOK like '%'||#{jemok}||'%'
+			</if>
+		order by
+			JAKSEONG_DT desc
+	</select>
+	
+	<!-- 공지사항 삭제 -->
+	<delete id="deleteAnnouncement" parameterType="map">
+		delete from CS_BOARD_M
+		where BOARD_GB = #{boardGb} and BOARD_NO = #{boardNo} 
+	</delete>
+	
+	<!-- 공지리스트 가져오기 -->
+	<select id="selectAnnouncementDetail" parameterType="map" resultType="egovMap">
+		select  
+			BOARD_GB,
+			BOARD_NO,
+			JAKSEONG_ID,
+			coalesce (
+				(select USER_NM from cs_users_v1 where USER_ID = JAKSEONG_ID),
+				(select USER_NM from cs_users_v2 where USER_ID = JAKSEONG_ID),
+				(select USER_NM from cs_users_v3 where USER_ID = JAKSEONG_ID),
+				(select USER_NM from cs_users_v4 where USER_ID = JAKSEONG_ID)
+			) as JAKSEONG_NM,
+			coalesce (
+				(select HTEL from cs_users_v1 where USER_ID = JAKSEONG_ID),
+				(select HTEL from cs_users_v2 where USER_ID = JAKSEONG_ID),
+				(select HTEL from cs_users_v3 where USER_ID = JAKSEONG_ID),
+				(select HTEL from cs_users_v4 where USER_ID = JAKSEONG_ID)
+			) as JAKSEONG_TEL,
+			JAKSEONG_BUSEO_CD,
+			C.BUSEO_NM as JAKSEONG_BUSEO_NM,
+			JAKSEONG_DT,
+			JEMOK,
+			NAEYONG,
+			GONGJI_YN,
+			GONGJI_START_DT,
+			GONGJI_END_DT
+		from CS_BOARD_M B 
+		inner join CS_USER_M U on B.JAKSEONG_ID = U.USER_ID
+		inner join CS_BUSEO_M C on JAKSEONG_BUSEO_CD = C.BUSEO_CD 
+		where BOARD_GB = #{boardGb} and BOARD_NO = #{boardNo} 
+	</select>
+	
+	<!-- 공지사항 등록 -->
+	<insert id="insertAnnouncement" parameterType="map">
+		insert into CS_BOARD_M (
+			BOARD_GB,
+			BOARD_NO,
+			BOARD_LEVEL,
+			ORG_BOARD_NO,
+			JAKSEONG_DT,
+			JAKSEONG_ID,
+			JAKSEONG_BUSEO_CD,
+			JAKSEONG_EMAIL,
+			JAKSEONG_TEL,
+			GONGGAE_YN,
+			BIMIL_NO,
+			JEMOK,
+			NAEYONG,
+			CHEORI_GB,
+			HWAKIN_ID,
+			HWAKIN_DT,
+			VIEW_CNT,
+			GONGJI_YN,
+			GONGJI_START_DT,
+			GONGJI_END_DT,
+			UPDATE_ID,
+			UPDATE_DT,
+			UPDATE_PG,
+			UPDATE_IP,
+			INPUT_ID,
+			INPUT_DT
+		)
+		values (
+			1, --:S_BOARD_GB,
+			select nvl(max(BOARD_NO), 0) + 1 from CS_BOARD_M where BOARD_GB = 1, --:V_BOARD_NO,
+			1, --:S_BOARD_LEVEL,
+			'',		// 원글 게시글번호
+			to_char(now(), 'yyyymmdd'),
+			#{inputId},
+			coalesce (
+				(select BUSEO_CD from cs_users_v1 where USER_ID = #{inputId}),
+				(select BUSEO_CD from cs_users_v2 where USER_ID = #{inputId}),
+				(select BUSEO_CD from cs_users_v3 where USER_ID = #{inputId}),
+				(select BUSEO_CD from cs_users_v4 where USER_ID = #{inputId})
+			),
+			'',		// 이메일
+			coalesce (
+				(select HTEL from cs_users_v1 where USER_ID = #{inputId}),
+				(select HTEL from cs_users_v2 where USER_ID = #{inputId}),
+				(select HTEL from cs_users_v3 where USER_ID = #{inputId}),
+				(select HTEL from cs_users_v4 where USER_ID = #{inputId})
+			),
+			'', -- :Form1.GONGJI_YN,
+			'',		// 비밀번호
+			#{jemok},
+			#{naeyong},
+			'',		// 처리구분
+			'',		// 확인자
+			'',		// 확인일자
+			0,
+			'', --:Form1.GONGJI_YN,
+			'', --:Form1.GONGJI_START_DT,
+			'', --:Form1.GONGJI_END_DT,
+			#{inputId},
+			SYSTIMESTAMP,
+			#{updatePg},
+			#{updateIp},
+			#{inputId},
+			SYSTIMESTAMP
+		)
+	</insert>
+	
+</mapper>
