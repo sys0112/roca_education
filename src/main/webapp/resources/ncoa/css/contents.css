@@ -200,3 +200,7 @@
 
  .inp:focus { outline: none; background-color: #eee; } 
  */
+
+.form-control:disabled {
+	background-color: #fefefe !important;
+}
