@@ -11,6 +11,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.ModelMap;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestPart;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -191,7 +192,8 @@ public class UserMngController {
 
 	// 파일 업로드
 	@PostMapping(value ="/supervisor/system/user/userMng/uploadFile.do")
-	public @ResponseBody ReturnHashMap uploadFile(MultipartFile[] files) {
+	public @ResponseBody ReturnHashMap uploadFile(@RequestPart(value = "jsonData") Map<String, Object> paramMap,
+                                                  @RequestPart(value = "file", required = false) MultipartFile file) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
 		// 사용자권한 처리
@@ -202,7 +204,7 @@ public class UserMngController {
 			return resultMap;
 		}
 		
-		resultMap = commonService.uploadFile(files, FILE_PATH);
+		resultMap = commonService.uploadFile(file, FILE_PATH, paramMap.get("fileId").toString());
 
 		return resultMap;
 	}
