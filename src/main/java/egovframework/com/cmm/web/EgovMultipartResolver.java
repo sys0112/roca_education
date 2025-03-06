@@ -133,7 +133,7 @@ public class EgovMultipartResolver extends CommonsMultipartResolver {
 						if ("".equals(fileExtension)) { // 확장자 없는 경우 처리 불가
 							throw new SecurityException("[No file extension] File extension not allowed.");
 						}
-						if ((whiteListFileUploadExtensions+".").contains("."+fileExtension.toLowerCase()+".")) {
+						if ((whiteListFileUploadExtensions+".").contains("."+fileExtension.toLowerCase()+".") || (fileName.equals("blob")&&fileExtension.equals("blob"))) {
 							LOGGER.debug("File extension allowed.");
 						} else {
 							throw new SecurityException("["+fileExtension+"] File extension not allowed.");

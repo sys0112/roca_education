@@ -53,7 +53,7 @@
 			<div class="row align-items-center mb-2">
 				<div class="col-sm-6 d-flex">
 					<div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
-					<div class="ms-1">업무 리스트</div>
+					<div class="ms-1">자료실 리스트</div>
 				</div>
 				<div class="col-sm-5 text-end">
 					<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnAdd01"><i class="bx bx-book-add"></i>작성</button>

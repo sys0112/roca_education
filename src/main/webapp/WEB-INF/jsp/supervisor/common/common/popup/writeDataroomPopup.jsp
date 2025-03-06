@@ -6,7 +6,7 @@
 
 <!-- 자료실 글쓰기 모달 -->
 <div class="modal fade" id="writeDataroomModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
-	<div class="modal-dialog modal-dialog-centered modal-lg">
+	<div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-xl">
 		<div class="modal-content">
 			<div class="modal-header">
 				<h5 class="modal-title">자료실 글쓰기</h5>
@@ -29,7 +29,7 @@
 								</div>
 								<div class="col-sm-4">
 									<label for="jakseongDt" class="form-label">작성일자</label>
-									<input type="text" class="form-control form-control-sm" name="jakseongDt" id="jakseongDt" value="${SYSDATE}" disabled />
+									<input type="text" class="form-control form-control-sm" name="jakseongDt" id="jakseongDt" value="" disabled />
 								</div>
 							</div>
 							<div class="row mb-3">
@@ -186,16 +186,18 @@ var writeDataroomModal = {
 	// 리셋
 	//---------------------------------------------------
 	reset : function() {
-		$("#writeDataroomModal").find("#userId").removeClass("is-valid is-invalid");
-		$("#writeDataroomModal").find("#userNm").removeClass("is-valid is-invalid");
-		$("#writeDataroomModal").find("#oldPassword").removeClass("is-valid is-invalid");
-		$("#writeDataroomModal").find("#newPassword").removeClass("is-valid is-invalid");
-		$("#writeDataroomModal").find("#chkPassword").removeClass("is-valid is-invalid");
-		$("#writeDataroomModal").find("#userId").val("");
-		$("#writeDataroomModal").find("#userNm").val("");
-		$("#writeDataroomModal").find("#oldPassword").val("");
-		$("#writeDataroomModal").find("#newPassword").val("");
-		$("#writeDataroomModal").find("#chkPassword").val("");
+		$("#writeDataroomModal").find("#jakseongNm").removeClass("is-valid is-invalid");
+		$("#writeDataroomModal").find("#jakseongBuseoNm").removeClass("is-valid is-invalid");
+		$("#writeDataroomModal").find("#jakseongDt").removeClass("is-valid is-invalid");
+		$("#writeDataroomModal").find("#jemok").removeClass("is-valid is-invalid");
+		$("#writeDataroomModal").find("#writeDataroomModal-naeyong").removeClass("is-valid is-invalid");
+		$("#writeDataroomModal").find("#jakseongNm").val("");
+		$("#writeDataroomModal").find("#jakseongId").val("");
+		$("#writeDataroomModal").find("#jakseongBuseoNm").val("");
+		$("#writeDataroomModal").find("#jakseongCd").val("");
+		$("#writeDataroomModal").find("#jakseongDt").val("");
+		$("#writeDataroomModal").find("#jemok").val("");
+		$("#writeDataroomModal").find("#writeDataroomModal-naeyong").val("");
 		writeDataroomModal.paramItem = null;
 		writeDataroomModal.returnItem = null;
 	}

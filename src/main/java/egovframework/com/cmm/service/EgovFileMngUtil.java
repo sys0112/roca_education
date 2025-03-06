@@ -11,6 +11,7 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.sql.Timestamp;
 import java.text.SimpleDateFormat;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
@@ -527,14 +528,19 @@ public class EgovFileMngUtil {
 	 * @return
 	 * @throws Exception
 	 */
-	public List<FileVO> parseCustomFileInf(MultipartFile[] files, String keyPrefix, int fileKeyParam, String atchFileId, String subPath) throws Exception {
+	public FileVO parseCustomFileInf(MultipartFile file, String keyPrefix, int fileKeyParam, String atchFileId, String subPath) throws Exception {
 		int fileKey = fileKeyParam;
 
 		String storePath = EgovProperties.getProperty("Globals.fileStorePath");
 		String atchFileIdString = "";
 
+		// 년도, 월 폴더 생성하여 구분 저장
+		LocalDate date = LocalDate.now();
+		String year = String.valueOf(date.getYear());
+		String month = String.format("%02d", date.getMonthValue());
+		
 		if (StringUtil.isNotEmpty(subPath)) {
-			storePath += subPath;
+			storePath += subPath + year + "/" + month + "/";
 		}
 		
 		File saveFolder = new File(EgovWebUtil.filePathBlackList(storePath));
@@ -547,7 +553,7 @@ public class EgovFileMngUtil {
 			}
 		}
 
-		// 저장 확정 후 실제 저장될 폴더 없으면 생성
+		// 저장 확정 후에 실제 저장될 폴더 없으면 안되므로 미리 생성
 		File realSaveFolder = new File(EgovWebUtil.filePathBlackList(storePath.replace("/temp/", "/")));
 		if (!realSaveFolder.exists() || realSaveFolder.isFile()) {
 			//2017.03.03 	조성원 	시큐어코딩(ES)-부적절한 예외 처리[CWE-253, CWE-440, CWE-754]
@@ -558,64 +564,58 @@ public class EgovFileMngUtil {
 			}
 		}
 
-		atchFileIdString = idgenService.getNextStringId();
-		
+		//atchFileIdString = idgenService.getNextStringId();
+		if ("".equals(atchFileId) || atchFileId == null) {
+			atchFileIdString = idgenService.getNextStringId();
+		} else {
+			atchFileIdString = atchFileId;
+		}
+
 		String filePath = "";
-		List<FileVO> result = new ArrayList<FileVO>();
-		FileVO fvo;
+		FileVO fvo = new FileVO();
 
 		try {
-			for(MultipartFile file : files) {
-				String orginFileName = file.getOriginalFilename();
+			String orginFileName = file.getOriginalFilename();
 
-				//--------------------------------------
-				// 원 파일명이 없는 경우 처리
-				// (첨부가 되지 않은 input file type)
-				//--------------------------------------
-				if ("".equals(orginFileName)) {
-					continue;
-				}
-				////------------------------------------
-
-				int index = orginFileName.lastIndexOf(".");
-				//String fileName = orginFileName.substring(0, index);
-				String fileExt = orginFileName.substring(index + 1);
-				long size = file.getSize();
-				String newName = keyPrefix + getTimeStamp() + fileKey + String.valueOf(size);
-				
-				if (!"".equals(orginFileName)) {
-					filePath = storePath + newName;
-					file.transferTo(new File(EgovWebUtil.filePathBlackList(filePath)));
-				}
-				
-				fvo = new FileVO();
-				fvo.setFileExtsn(fileExt);
-				fvo.setFileStreCours(storePath);
-				fvo.setFileMg(Long.toString(size));
-				fvo.setOrignlFileNm(orginFileName);
-				fvo.setStreFileNm(newName);
-				fvo.setAtchFileId(atchFileIdString);
-				fvo.setFileSn(String.valueOf(fileKey));
-
-				result.add(fvo);
-				
-				fileKey++;
+			int index = orginFileName.lastIndexOf(".");
+			//String fileName = orginFileName.substring(0, index);
+			String fileExt = orginFileName.substring(index + 1);
+			long size = file.getSize();
+			String newName = keyPrefix + getTimeStamp() + fileKey + String.valueOf(size);
+			
+			if (!"".equals(orginFileName)) {
+				filePath = storePath + newName;
+				file.transferTo(new File(EgovWebUtil.filePathBlackList(filePath)));
 			}
+			
+			fvo.setFileExtsn(fileExt);
+			fvo.setFileStreCours(storePath);
+			fvo.setFileMg(Long.toString(size));
+			fvo.setOrignlFileNm(orginFileName);
+			fvo.setStreFileNm(newName);
+			fvo.setAtchFileId(atchFileIdString);
+			fvo.setFileSn(String.valueOf(fileKey));
 		} catch (Exception e) {
 			LOGGER.info("uploadFile error!");
 		}
 
-		return result;
+		return fvo;
 	}
 
 	// 임시 폴더에 파일 업로드
-	public ReturnHashMap uploadFile(MultipartFile[] files, String subPath) throws Exception {
+	public ReturnHashMap uploadFile(MultipartFile file, String subPath, String fileId) throws Exception {
 		ReturnHashMap resultMap = new ReturnHashMap();
 		
-    	List<FileVO> fileList = parseCustomFileInf(files, "", 0, "", "temp/" + subPath);
-    	String fileId = fileMngService.insertFileInfs(fileList);
+		// FileSn 가져오기
+		FileVO fvo = new FileVO();
+		fvo.setAtchFileId(fileId);
+		int fileSn = fileMngService.getMaxFileSN(fvo);
+		
+    	FileVO fileVO = parseCustomFileInf(file, "", fileSn, fileId, "temp/" + subPath);
+    	String atchFileId = fileMngService.insertFileInf(fileVO);
 
-    	resultMap.put("fileId", fileId);
+    	resultMap.put("fileId", atchFileId);
+    	resultMap.put("fileSn", fileSn);
     	
 		return resultMap;
 	}

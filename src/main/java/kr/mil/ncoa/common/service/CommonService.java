@@ -107,11 +107,11 @@ public class CommonService {
 	}
 
 	// 파일 업로드
-	public ReturnHashMap uploadFile(MultipartFile[] files, String subPath) {
+	public ReturnHashMap uploadFile(MultipartFile file, String subPath, String fileId) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 	
 		try {
-			resultMap = fileUtil.uploadFile(files, subPath);
+			resultMap = fileUtil.uploadFile(file, subPath, fileId);
 		} catch (Exception e) {
 			log.info("uploadFile error!");
 		}

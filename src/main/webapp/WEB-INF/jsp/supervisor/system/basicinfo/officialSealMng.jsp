@@ -576,23 +576,24 @@ var supervisorOfficialSealMng = {
 		var maxSize = 1048576; // 1MB
 		
 		var formData = new FormData();
+		var jsonData = { fileId: "" };
 		var inputFile = $("#supervisorOfficialSealMng").find("#uploadFile");
 		var files = inputFile[0].files;
 		
 		if (files.length == 0) return;
 		
 		// 확장자, 사이즈 검사
-		for(var i = 0; i < files.length; i++) {
-			if(!regexp.test(files[i].name)){
-				warningModal.show("확인", "해당 종류의 파일은 업로드할 수 없습니다.");
-				return;
-			}
-			if(files[i].size > maxSize){
-				warningModal.show("확인", "파일 용량이 1MB를 초과하였습니다.");
-				return;
-			}
-			formData.append("files", files[i]);
+		if(!regexp.test(files[0].name)){
+			warningModal.show("확인", "해당 종류의 파일은 업로드할 수 없습니다.");
+			return;
 		}
+		if(files[0].size > maxSize){
+			warningModal.show("확인", "파일 용량이 1MB를 초과하였습니다.");
+			return;
+		}
+		
+		formData.append("file", files[0]);
+		formData.append("jsonData", new Blob([JSON.stringify(jsonData)], {type: "application/json"}));
 		
 		$.ajax({
 			url : contextRoot + "/supervisor/system/basicinfo/officialSealMng/uploadFile.do",
