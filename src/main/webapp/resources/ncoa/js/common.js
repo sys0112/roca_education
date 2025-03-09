@@ -362,7 +362,7 @@ $.fn.serializeFormData = function() {
     return data;
 }
 
-// 데이터를 form 요소에 세팅
+// 데이터를 form 요소에 세팅(table 태그)
 $.fn.setDataToForm = function(data) {
 
 	if (data == null) {
@@ -386,6 +386,37 @@ $.fn.setDataToForm = function(data) {
 				 
 			 } else if (el.tagName == 'SPAN' || el.tagName == 'DIV') {
 				 $(el).html(value);
+			 } else {
+				 $(el).val(value);	 
+			 }
+		 }
+	 });
+}
+
+// 데이터를 form 요소에 세팅(부트스트랩 입력폽)
+$.fn.setDataToFormModal = function(data) {
+
+	if (data == null) {
+		return;
+	}
+	
+	var form = $(this);
+	
+	 $.each(form.find("input, textarea, select, span, div"), function(index, el) {
+		 var elementId = $(el).attr('id');
+		 var elementType = $(el).attr('type');
+		 var value = data[elementId];
+		 if (value == null) value = "";
+		 if (value != null) {
+			 if (elementType == 'checkbox' || elementType == 'radio') {
+				 if (value == true || value.toUpperCase() == 'Y' || value.toUpperCase() == 'ON' || value.toUpperCase() == 'CHECKED') {
+					 $(el).prop('checked', true);
+				 } else {
+					 $(el).prop('checked', false);
+				 }
+				 
+//			 } else if (el.tagName == 'SPAN' || el.tagName == 'DIV') {
+//				 $(el).html(value);
 			 } else {
 				 $(el).val(value);	 
 			 }

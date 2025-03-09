@@ -47,10 +47,11 @@ public class FileHelper {
 
 		File path = new File(dir);
 		File[] list = path.listFiles(); // 파일 리스트 가져오기
-
+		
 		int result = 0;
 		if (list != null) {
 			for (int j = 0; j < list.length; j++) {
+				
 				// 파일의 마지막 수정시간 가져오기
 				fileDate = new Date(list[j].lastModified());
 

@@ -57,6 +57,19 @@ public class EgovFileMngServiceImpl extends EgovAbstractServiceImpl implements E
 	}
 
 	/**
+	 * 하나의 파일에 대한  상세를 등록한다.
+	 *
+	 * @see egovframework.com.cmm.service.EgovFileMngService#insertFileInf(egovframework.com.cmm.service.FileVO)
+	 */
+	public String insertFileDetail(FileVO fvo) throws Exception {
+		String atchFileId = fvo.getAtchFileId();
+
+		fileMngDAO.insertFileDetail(fvo);
+
+		return atchFileId;
+	}
+
+	/**
 	 * 여러 개의 파일에 대한 정보(속성 및 상세)를 등록한다.
 	 *
 	 * @see egovframework.com.cmm.service.EgovFileMngService#insertFileInfs(java.util.List)

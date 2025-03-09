@@ -15,6 +15,7 @@ import org.springframework.ui.ModelMap;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseBody;
 
 /**
  * 파일 조회, 삭제, 다운로드 처리를 위한 컨트롤러 클래스
@@ -104,7 +105,7 @@ public class EgovFileMngController {
      * @throws Exception
      */
     @RequestMapping("/cmm/fms/deleteFileInfs.do")
-    public String deleteFileInf(@ModelAttribute("searchVO") FileVO fileVO,
+    public @ResponseBody String deleteFileInf(@ModelAttribute("searchVO") FileVO fileVO,
 	    //SessionVO sessionVO,
 	    HttpServletRequest request,
 	    ModelMap model) throws Exception {

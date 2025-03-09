@@ -400,7 +400,7 @@ var supervisorOrganizationMng = {
 
 		supervisorOrganizationMng.columns01 = [
 		  	{id: "buseoNm"	,name: "부서명"	,field: "buseoNm"	,minWidth: 250	,cssClass: ""			,resizable: true	,sortable: false	,editor: Slick.Editors.Text		,formatter: supervisorOrganizationMng.TaskNameFormatter01},
-		  	{id: "sayongYn"	,name: "사용여부"	,field: "sayongYn"	,minWidth:  80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Checkbox	,formatter: Slick.Formatters.Checkbox},
+		  	{id: "sayongYn"	,name: "사용여부"	,field: "sayongYn"	,minWidth:  80	,cssClass: "text-center",resizable: false	,sortable: false	,editor: Slick.Editors.Checkbox	,formatter: Slick.Formatters.Checkbox},
 		];
 
 		// instantiate SlickGrid and SlickDataView

@@ -228,7 +228,7 @@
 		     , title
 		     , MENU_PATH
 		     , MENU_LEVEL
-		     , PRIVACY_YN
+		     , nvl(PRIVACY_YN, 'N') as PRIVACY_YN
 			 , decode(right(MENU_CD, 3), '000', -1,
 						FIRST_VALUE(rownum) OVER(PARTITION BY left(MENU_CD, 4) order by id) - 1 ) as parent
 		  from (
@@ -454,10 +454,10 @@
 			HIGH_CD,
 			MENU_NM as title,
 			decode(MENU_LEVEL, 2, MENU_PATH, '') as MENU_PATH,
-			  MENU_LEVEL,
-			  ROLE_LEVEL,
-			  Sort,
-			  PRIVACY_YN
+			MENU_LEVEL,
+			ROLE_LEVEL,
+			Sort,
+			nvl(PRIVACY_YN, 'N') as PRIVACY_YN
 			FROM
 			  (
 			      select distinct

@@ -384,7 +384,7 @@ var supervisorDutyCodeMng = {
 			warningModal.show("확인", "저장할 데이터가 없습니다.");
 			return;
 		}
-
+		
 		confirmModal.show("저장확인", "변경사항을 저장 하시겠습니까?");
 		$("#confirmModal").find(".confirm").off("click").on("click", function() {
 			var ajaxOption = {

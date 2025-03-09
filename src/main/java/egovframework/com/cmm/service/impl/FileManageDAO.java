@@ -60,6 +60,16 @@ public class FileManageDAO extends EgovComAbstractDAO {
 	}
 
 	/**
+	 * 하나의 파일에 대한 상세를 등록한다.
+	 *
+	 * @param vo
+	 * @throws Exception
+	 */
+	public void insertFileDetail(FileVO vo) throws Exception {
+		insert("FileManageDAO.insertFileDetail", vo);
+	}
+
+	/**
 	 * 여러 개의 파일에 대한 정보(속성 및 상세)를 수정한다.
 	 *
 	 * @param fileList

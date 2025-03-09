@@ -612,7 +612,13 @@ public class EgovFileMngUtil {
 		int fileSn = fileMngService.getMaxFileSN(fvo);
 		
     	FileVO fileVO = parseCustomFileInf(file, "", fileSn, fileId, "temp/" + subPath);
-    	String atchFileId = fileMngService.insertFileInf(fileVO);
+    	String atchFileId = "";
+		if ("".equals(fileId) || fileId == null) {
+			atchFileId = fileMngService.insertFileInf(fileVO);
+		} else {
+			atchFileId = fileMngService.insertFileDetail(fileVO);
+		}
+
 
     	resultMap.put("fileId", atchFileId);
     	resultMap.put("fileSn", fileSn);

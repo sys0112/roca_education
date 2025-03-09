@@ -102,6 +102,34 @@
 /* 달력 버튼 */
 .button.is-rounded{border:1px solid green; border-radius:9999px;padding-left:calc(1em + .25em);padding-right:calc(1em + .25em);}
 
+ .progress {
+     position: relative;
+     width: 100%;
+     border: 1px solid #999;
+     height: 20px;
+     box-sizing: border-box;
+     
+     padding-left: 10px;
+     border-radius: 10px;
+ }
+
+ .bar {
+     background-color: #337ab7;
+     width: 0%;
+     height: 20px;
+     border-radius: 3px;
+ }
+
+/* 파일업르도 진행바 */
+ .percent {
+     position: absolute;
+     display: inline-block;
+     top: 1px;
+     left: 48%;
+     color: #c7c7c7;
+ }
+
+/* 창 출력시 제외할 요소 */
 @media print {
 	.noprint{display:none;}
 }

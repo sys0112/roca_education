@@ -1,12 +1,15 @@
 package kr.mil.ncoa.common.web;
 
+import java.util.List;
+
 import javax.annotation.Resource;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
-import org.springframework.web.multipart.MultipartFile;
 
+import egovframework.com.cmm.service.EgovFileMngService;
+import egovframework.com.cmm.service.FileVO;
 import egovframework.com.cmm.util.EgovUserDetailsHelper;
 import kr.mil.ncoa.common.service.CommonService;
 import kr.mil.ncoa.common.vo.ParamMap;
@@ -17,6 +20,9 @@ public class CommonController {
 
 	@Resource(name = "CommonService")
 	private CommonService commonService;
+
+    @Resource(name = "EgovFileMngService")
+    private EgovFileMngService fileService;
 
 	// 공통코드 리스트 가져오기
 	@RequestMapping(value ="/common/selectCommonCodeList.do")
@@ -71,4 +77,27 @@ public class CommonController {
 		
 		return resultMap;
 	}
+
+	// 첨부파일 리스트 가져오기
+	@RequestMapping(value ="/common/selectFileList.do")
+	public @ResponseBody ReturnHashMap selectFileList(ParamMap paramMap) throws Exception {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		FileVO fvo = new FileVO();
+		fvo.setAtchFileId(paramMap.get("fileId").toString());
+		List<FileVO> resultList = fileService.selectFileInfs(fvo);
+
+		resultMap.put("resultList", resultList);
+		
+		return resultMap;
+	}
+
 }

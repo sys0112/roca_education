@@ -13,6 +13,9 @@
 <!-- 글쓰기 모달 -->
 <jsp:include page="./popup/writeDataroomPopup.jsp" />
 
+<!-- 상세보기 모달 -->
+<jsp:include page="./popup/detailDataroomPopup.jsp" />
+
 <div class="page-content" id="supervisorDataroom" style="padding: 10px 3px 3px 3px">
 	<!--breadcrumb-->
 	<div class="page-breadcrumb d-none d-sm-flex align-items-center mb-1">
@@ -89,6 +92,10 @@ $(document).ready(function() {
     $('#supervisorDataroom').find('#s_boardGb').setCommonCodeList({
 	     daeCd  : 'CS110'
 	    ,soCd 	: "6"
+	    ,callbackFunc : function() {
+	    	// 리스트 조회
+	    	supervisorDataroom.selectList01();
+	    }
 	});
 
 	//---------------------------------------------------
@@ -152,15 +159,11 @@ var supervisorDataroom = {
 		// 제목 컬럼 링크표시
 		if (columnDef.field == "jemok") {
 			return `<a href="#">\${value}</a>`;
-		} else {
-			return "";
 		}
 
 		// 첨부파일 있으면 파일 아이콘 표시
 		if (columnDef.field == "fileicon" && value > 0) {
 			return `<i class="bx bx-save font-18">`;
-		} else {
-			return "";
 		}
 	},
 	
@@ -181,7 +184,7 @@ var supervisorDataroom = {
 		supervisorDataroom.columns01 = [
 		  	{id: "no"				,name: "No."	,field: "no"				,minWidth:  60	,cssClass: "text-center",resizable: false	,sortable: false},
 		  	{id: "jemok"			,name: "제 목"	,field: "jemok"				,minWidth: 500	,cssClass: ""			,resizable: true	,sortable: false	,formatter: supervisorDataroom.TaskNameFormatter01},
-		  	{id: "fileicon"			,name: "첨부파일"	,field: "fileicon"			,minWidth:  60	,cssClass: "text-center",resizable: false	,sortable: false	,formatter: supervisorDataroom.TaskNameFormatter01},
+		  	{id: "fileicon"			,name: "첨부파일"	,field: "fileicon"			,minWidth:  60	,cssClass: "text-center",resizable: true	,sortable: false	,formatter: supervisorDataroom.TaskNameFormatter01},
 		  	{id: "jakseongBuseoNm"	,name: "작성부서"	,field: "jakseongBuseoNm"	,minWidth: 100	,cssClass: ""			,resizable: true	,sortable: false},
 		  	{id: "jakseongNm"		,name: "작성자"	,field: "jakseongNm"		,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false},
 		  	{id: "jakseongDt"		,name: "작성일자"	,field: "jakseongDt"		,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false},
@@ -274,12 +277,14 @@ var supervisorDataroom = {
 	    	    	
 	    	// 제목
 	    	if (args.cell == 1) {
-	    		// 글보기 팝업
+	    		//---------------------------------------------------
+	    		// 자료실 상세보기 팝업
+	    		//---------------------------------------------------
 	    		// 파라미터 설정
-	    		//viewDataroomModal.paramItem = item;
+	    		detailDataroomModal.paramItem = item;
 
 	    		// 글보기 모달 열기
-	    		//openModalPopup("viewDataroomModal");
+	    		openModalPopup("detailDataroomModal");
 	    	}
 		});
 
@@ -326,10 +331,12 @@ var supervisorDataroom = {
 	//---------------------------------------------------
 	rowAdd01 : function() {
 		var item = {
+			stat			: "C",
 			jakseongId		: "${LoginUserVO.userId}",
 			jakseongNm		: "${LoginUserVO.userNm}",
 			jakseongBuseoCd	: "${LoginUserVO.buseoCd}",
 			jakseongBuseoNm	: "${LoginUserVO.buseoNm}",
+			jakseongTel		: "${LoginUserVO.htel}",
 			jakseongDt		: "${SYSDATE}",
 		};
 
@@ -367,6 +374,8 @@ var supervisorDataroom = {
 			alertModal.show("확인", responseData.resultMsg);
 			// 삭제 성공이므로 재조회
 			supervisorDataroom.selectList01();
+			// 모달에서 삭제할 경우 있으므로 모달창 닫기 실행
+			closeModalPopup('writeDataroomModal');
 		} else {
 			dangerModal.show("확인", responseData.resultMsg);
 		}

@@ -92,7 +92,7 @@
 			WHERE
 				ATCH_FILE_ID = #{atchFileId}
 			AND 
-				FILE_SN = #{fileSn}	
+				FILE_SN = #{fileSn}
  		
  	</select>
 

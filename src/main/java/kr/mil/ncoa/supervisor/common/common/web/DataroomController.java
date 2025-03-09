@@ -9,8 +9,11 @@ import javax.servlet.http.HttpSession;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.ModelMap;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestPart;
 import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.multipart.MultipartFile;
 
 import egovframework.com.cmm.util.EgovUserDetailsHelper;
 import kr.mil.ncoa.common.service.CommonService;
@@ -27,6 +30,8 @@ public class DataroomController {
 
 	@Resource(name = "CommonService")
 	private CommonService commonService;
+	
+	static final String FILE_PATH = "dataroom/";
 
 	// 자료실 화면
 	@RequestMapping(value = {"/supervisor/common/common/dataroom.do"})
@@ -65,6 +70,42 @@ public class DataroomController {
 		
 		return resultMap;
 	}
+	
+	// 자료실 상세내용 가져오기
+	@RequestMapping(value ="/supervisor/common/common/dataroom/selectDataroomDetail.do")
+	public @ResponseBody ReturnHashMap selectDataroomDetail(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = dataroomService.selectDataroomDetail(paramMap);
+		
+		return resultMap;
+	}
+	
+	// 자료실 게시글 저장
+	@RequestMapping(value ="/supervisor/common/common/dataroom/saveDataroom.do")
+	public @ResponseBody ReturnHashMap saveDataroom(List<Map<String, Object>> paramMapList) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = dataroomService.saveDataroom(paramMapList);
+
+		return resultMap;
+	}
 
 	// 자료실 게시글 삭제
 	@RequestMapping(value ="/supervisor/common/common/dataroom/deleteDataroom.do")
@@ -84,4 +125,23 @@ public class DataroomController {
 		return resultMap;
 	}
 
+	// 파일 업로드
+	@PostMapping(value ="/supervisor/common/common/dataroom/uploadFile.do")
+	public @ResponseBody ReturnHashMap uploadFile(@RequestPart(value = "jsonData") Map<String, Object> paramMap,
+			                                      @RequestPart(value = "file", required = false) MultipartFile file) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = commonService.uploadFile(file, FILE_PATH, paramMap.get("fileId").toString());
+
+		return resultMap;
+	}
+	
 }

@@ -38,6 +38,14 @@ public interface EgovFileMngService {
     public String insertFileInf(FileVO fvo) throws Exception;
 
     /**
+     * 하나의 파일에 대한 상세를 등록한다.
+     *
+     * @param fvo
+     * @throws Exception
+     */
+    public String insertFileDetail(FileVO fvo) throws Exception;
+
+    /**
      * 여러 개의 파일에 대한 정보(속성 및 상세)를 등록한다.
      *
      * @param fvoList
