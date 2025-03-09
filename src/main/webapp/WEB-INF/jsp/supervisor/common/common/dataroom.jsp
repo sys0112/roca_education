@@ -40,7 +40,7 @@
 				<div class="col-sm-auto">
 					<select class="form-select form-select-sm" name="s_boardGb" id="s_boardGb" title="게시판구분 선택"></select>
 				</div>
-				<div class="col-sm-auto">
+				<div class="col-sm-2">
 					<input type="text" class="form-control form-control-sm" placeholder="제목 입력..." name="s_jemok" id="s_jemok" title="제목 입력" />
 				</div>
 				<div class="col-sm-auto">
