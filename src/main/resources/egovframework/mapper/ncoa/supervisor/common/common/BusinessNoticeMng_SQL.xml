@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="supervisor.common.common.businessNoticeMng">
+
+    <!-- 업무공지 리스트 조회 -->
+    <select id="selectBusinessNoticeMngList" parameterType="map" resultType="egovMap">
+        select NYEONDO, SUNBEON, ILJEONG_NM, ILJEONG_NAEYONG, START_DT, START_TIME, END_DT, END_TIME,
+               JAKSEONG_ID, (select USER_NM from cs_users_v where USER_ID=CS.JAKSEONG_ID) as JAKSEONG_NM,
+               JAKSEONG_DT, JAKSEONG_BUSEO_CD,
+               (select BUSEO_NM from CS_BUSEO_M where BUSEO_CD =CS.JAKSEONG_BUSEO_CD) as JAKSEONG_BUSEO_NM
+        from CS_ILJEONG_GONGI_M CS
+        where (START_DT between #{S_START_DT} and #{S_END_DT} or END_DT between #{S_START_DT} and #{S_END_DT})
+          and (ILJEONG_NM like '%'||#{jemok}||'%' or ILJEONG_NAEYONG like '%'||#{jemok}||'%')
+        order by START_DT desc, ILJEONG_NM
+    </select>
+</mapper>
