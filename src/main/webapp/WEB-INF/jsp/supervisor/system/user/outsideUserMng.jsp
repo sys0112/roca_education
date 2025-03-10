@@ -367,7 +367,8 @@ var supervisorOutsideUserMng = {
 	    	// 소속 검색 버튼
 	    	if (args.cell == 8) {
 			  	if (e.getNativeEvent().target.classList.contains("btnSearch")) {
-			  		supervisorOutsideUserMng.searchOrganization01(item);
+			  		// 버튼 클릭인 경우는 전체 검색
+			  		supervisorOutsideUserMng.searchOrganization01(item, "all");
 			  	}
 	    	}
 		});
@@ -601,9 +602,9 @@ var supervisorOutsideUserMng = {
 	//---------------------------------------------------
 	// 그리드01 : 소속 검색
 	//---------------------------------------------------
-	searchOrganization01 : function(item) {
+	searchOrganization01 : function(item, all) {
 		// 소속 입력값 있으면 부서검색창 조회조건 설정
-		if (item.buseoCd) {
+		if (item.buseoCd && all != "all") {
 			$("#searchOrganizationModal").find("#s_buseoNm").val(item.buseoCd);
 		}
 

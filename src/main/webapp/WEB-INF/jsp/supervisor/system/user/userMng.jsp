@@ -487,13 +487,15 @@ var supervisorUserMng = {
 	    	// 소속 검색 버튼
 	    	if (args.cell == 11) {
 			  	if (e.getNativeEvent().target.classList.contains("btnSearch")) {
-			  		supervisorUserMng.searchOrganization01(item);
+			  		// 버튼 클릭인 경우는 전체 검색
+			  		supervisorUserMng.searchOrganization01(item, "all");
 			  	}
 	    	}
 	    	// 직책 검색 버튼
 	    	if (args.cell == 15) {
 			  	if (e.getNativeEvent().target.classList.contains("btnSearch")) {
-			  		supervisorUserMng.searchDuty01(item);
+			  		// 버튼 클릭인 경우는 전체 검색
+			  		supervisorUserMng.searchDuty01(item, "all");
 			  	}
 	    	}
 
@@ -860,9 +862,9 @@ var supervisorUserMng = {
 	//---------------------------------------------------
 	// 그리드01 : 소속 검색
 	//---------------------------------------------------
-	searchOrganization01 : function(item) {
+	searchOrganization01 : function(item, all) {
 		// 소속 입력값 있으면 부서검색창 조회조건 설정
-		if (item.buseoCd) {
+		if (item.buseoCd && all != "all") {
 			$("#searchOrganizationModal").find("#s_buseoNm").val(item.buseoCd);
 		}
 
@@ -890,9 +892,9 @@ var supervisorUserMng = {
 	//---------------------------------------------------
 	// 그리드01 : 직책 검색
 	//---------------------------------------------------
-	searchDuty01 : function(item) {
+	searchDuty01 : function(item, all) {
 		// 직책 입력값 있으면 직책검색창 조회조건 설정
-		if (item.jikchaekCd) {
+		if (item.jikchaekCd && all != "all") {
 			$("#searchDutyModal").find("#s_dutyNm").val(item.jikchaekCd);
 		}
 
