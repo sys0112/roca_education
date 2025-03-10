@@ -16,6 +16,10 @@
 		      ,BIGO
 		      ,GWAMOK_YUHYEONG
 		      ,JEOMGEOM_YN
+		      ,(select CODE_NM
+		      	from CS_COMMON_C
+		      	where DAE_CD = 'AA010'
+		      	and SO_CD = GWAMOK_GB)   as GWAMOK_GB_NM
 		  from AA_GWAMOK_C
 		 where 1 = 1
 		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwamokGb)">
@@ -23,6 +27,7 @@
 		</if>
 		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_name)">
 		   and (GWAMOK_NM like '%' || #{s_name} || '%'
+			 or GWAMOK_CD like '%' || #{s_name} || '%'
 			 or GWAMOK_ENM like '%' || #{s_name} || '%'
 			 or GWAMOK_YAKEO_NM like '%' || #{s_name} || '%')
 		</if>

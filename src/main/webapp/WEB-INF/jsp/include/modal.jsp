@@ -37,6 +37,9 @@
 	<!-- 작책검색 모달 -->
 	<jsp:include page="../common/popup/searchDutyPopup.jsp" />
 
+	<!-- 과목검색 모달 -->
+	<jsp:include page="../common/popup/searchSubjectPopup.jsp" />
+
 	<!-- 로딩중 모달 -->
 	<div class="modal fade show preLoader" id="preLoader" tabindex="-1" style="display: none;">
 	    <div class="modal-dialog modal-dialog-centered modal-lg justify-content-center align-items-center flex-column">
