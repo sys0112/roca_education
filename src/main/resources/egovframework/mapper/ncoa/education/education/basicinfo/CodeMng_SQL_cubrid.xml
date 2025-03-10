@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+<mapper namespace="education.education.basicinfo.codeMng">
+
+	<!-- 과목코드 리스트 가져오기 -->
+	<select id="selectCodeList" parameterType="map" resultType="egovMap">
+		select GWAMOK_CD
+		      ,GWAMOK_NM
+		      ,GWAMOK_ENM
+		      ,GWAMOK_YAKEO_NM
+		      ,GWAMOK_GB
+		      ,SAYONG_YN
+		      ,to_char(to_date(decode(SINSEOL_DT, '00000000', null, '', null, SINSEOL_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as SINSEOL_DT
+		      ,to_char(to_date(decode(PYEJI_DT, '00000000', null, '', null, PYEJI_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as PYEJI_DT
+		      ,BIGO
+		      ,GWAMOK_YUHYEONG
+		      ,JEOMGEOM_YN
+		  from AA_GWAMOK_C
+		 where 1 = 1
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwamokGb)">
+		   and GWAMOK_GB = #{s_gwamokGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_name)">
+		   and (GWAMOK_NM like '%' || #{s_name} || '%'
+			 or GWAMOK_ENM like '%' || #{s_name} || '%'
+			 or GWAMOK_YAKEO_NM like '%' || #{s_name} || '%')
+		</if>
+		order by GWAMOK_YUHYEONG, GWAMOK_GB, GWAMOK_CD
+	</select>
+	
+	<!-- 과목코드 삭제 -->
+	<delete id="deleteCode" parameterType="map">
+		delete from AA_GWAMOK_C
+		 where GWAMOK_CD = #{gwamokCd}
+	</delete>	
+
+	<!-- 과목코드 저장 -->
+	<update id="saveCode" parameterType="map">
+		<foreach collection="dataList" item="item" separator=" ">
+			<if test='item.stat == "C"'>
+				insert into AA_GWAMOK_C
+				(
+					GWAMOK_CD,
+				    UPDATE_ID,
+				    UPDATE_DT,
+				    UPDATE_PG,
+				    UPDATE_IP,
+				    INPUT_ID,
+				    INPUT_DT,
+					GWAMOK_NM,
+					GWAMOK_ENM,
+					GWAMOK_YAKEO_NM,
+					GWAMOK_GB,
+					SAYONG_YN,
+					SINSEOL_DT,
+					PYEJI_DT,
+					BIGO,
+					GWAMOK_YUHYEONG,
+					JEOMGEOM_YN
+				)
+				values
+				(
+				    (select LPAD(nvl(max(GWAMOK_CD), 0) + 1, 5, '0') from AA_GWAMOK_C),
+				    #{item.updateId},
+				    SYSTIMESTAMP,
+				    #{item.updatePg},
+				    #{item.updateIp},
+				    #{item.inputId},
+				    SYSTIMESTAMP,
+				    #{item.gwamokNm},
+				    #{item.gwamokEnm},
+				    #{item.gwamokYakeoNm},
+				    #{item.gwamokGb},
+				    #{item.sayongYn},
+				    replace(#{item.sinseolDt}, '-', ''),
+				    replace(#{item.pyejiDt}, '-', ''),
+				    #{item.bigo},
+				    #{item.gwamokYuhyeong},
+				    #{item.jeomgeomYn}
+				);
+			</if>
+			<if test='item.stat == "U"'>
+				update AA_GWAMOK_C
+				   set GWAMOK_NM = #{item.gwamokNm}
+				    , GWAMOK_YAKEO_NM = #{item.gwamokYakeoNm}
+				   	, GWAMOK_ENM = #{item.gwamokEnm}
+				   	, GWAMOK_GB = #{item.gwamokGb}
+				   	, SAYONG_YN = #{item.sayongYn}
+				   	, SINSEOL_DT = replace(#{item.sinseolDt}, '-', '')
+				   	, PYEJI_DT = replace(#{item.pyejiDt}, '-', '')
+				   	, BIGO = #{item.bigo}
+				   	, GWAMOK_YUHYEONG = #{item.gwamokYuhyeong}
+				   	, JEOMGEOM_YN = #{item.jeomgeomYn}
+				    , UPDATE_ID = #{item.updateId}
+				    , UPDATE_DT = SYSTIMESTAMP
+				    , UPDATE_PG = #{item.updatePg}
+				    , UPDATE_IP = #{item.updateIp}
+				 where GWAMOK_CD = #{item.gwamokCd};
+			</if>
+		</foreach>
+	</update>	
+
+</mapper>
