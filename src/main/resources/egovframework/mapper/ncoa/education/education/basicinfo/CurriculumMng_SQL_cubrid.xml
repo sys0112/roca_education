@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+<mapper namespace="education.education.basicinfo.curriculumMng">
+
+	<!-- 과정별 교육과목 및 배점 리스트 가져오기 -->
+	<select id="selectCurriculumList" parameterType="map" resultType="egovMap">
+		select 	  A.GWAJEONG_GB
+				, A.GISU
+				, A.HUNRYEON_GWAJEONG
+				, A.HUNRYEON_GB
+				, B.GWAMOK_CD
+				, B.GWAMOK_GB
+				, B.GWAMOK_NM
+				, A.ISU_TIME
+				, A.ISU_JEOMSU
+				, A.BIGO
+	    from AA_GYOYUKGWAJEONG_M A , AA_GWAMOK_C B
+	    where 1=1
+	    and A.GWAMOK_CD = B.GWAMOK_CD(+)
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+	    and GWAJEONG_GB = #{s_gwajeongGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gisu)">
+	    and GISU = #{s_gisu}
+		</if>
+	    order by A.INPUT_DT
+	</select>
+
+	<!-- 과정별 교육과목 및 배점 삭제 -->
+	<delete id="deleteCurriculum" parameterType="map">
+		delete from AA_GYOYUKGWAJEONG_M
+		 where GWAJEONG_GB = #{gwajeongGb}
+		 and GISU = #{gisu}
+		 and HUNRYEON_GWAJEONG = #{hunryeonGwajeong}
+		 and HUNRYEON_GB = #{hunryeonGb}
+		 and GWAMOK_CD = #{gwamokCd};
+		
+		/* 해당 기수 집계내역이 없을 경우 컬럼명 초기화 후 재설정 */
+		update AA_GYOYUKGWAJEONG_M
+		   set COL_NM = ''
+		 where 1 = 1
+		   and GWAJEONG_GB = #{gwajeongGb}
+		   and GISU = #{gisu}
+		   and 0 = (
+					select count(*)
+					  from AA_GWAJEONG_ISU_M
+					 where 1 = 1
+					   and GISU = #{gisu}
+					);
+	</delete>	
+
+	<!-- 과정별 교육과목 및 배점 저장 -->
+	<update id="saveCurriculum" parameterType="map">
+		<foreach collection="dataList" item="item" separator=" ">
+			<if test='item.stat == "C"'>
+				insert into AA_GYOYUKGWAJEONG_M
+				(
+				    GWAJEONG_GB, GISU, HUNRYEON_GWAJEONG, HUNRYEON_GB , GWAMOK_CD,
+				    UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
+				    INPUT_ID, INPUT_DT,
+				    ISU_TIME, ISU_JEOMSU, BIGO, COL_NM
+				)
+				values
+				(
+				    #{item.gwajeongGb}, #{item.gisu}, #{item.hunryeonGwajeong}, #{item.hunryeonGb}, #{item.gwamokCd},
+				    #{item.updateId}, SYSTIMESTAMP, #{item.updatePg}, #{item.updateIp},
+				    #{item.inputId}, SYSTIMESTAMP,
+				    #{item.isuTime}, #{item.isuJeomsu}, #{item.bigo},
+				    (select decode(#{item.hunryeonGwajeong}, '10', 'G', '31', 'J', '32', 'Y') ||
+				    		LPAD(nvl(max(substr(COL_NM, 2, 2)), 0) + 1, 2, 0)
+				       from AA_GYOYUKGWAJEONG_M
+				      where 1 = 1
+				        and GWAJEONG_GB = #{item.gwajeongGb}
+				        and GISU = #{item.gisu}
+				        and HUNRYEON_GWAJEONG = #{item.hunryeonGwajeong})
+				);
+			</if>
+			<if test='item.stat == "U"'>
+				update AA_GYOYUKGWAJEONG_M
+				   set ISU_TIME = #{item.isuTime}
+				      ,ISU_JEOMSU = #{item.isuJeomsu}
+				      ,BIGO = #{item.bigo}
+				      ,UPDATE_ID = #{item.updateId}
+				      ,UPDATE_DT = SYSTIMESTAMP
+				      ,UPDATE_PG = #{item.updatePg}
+				      ,UPDATE_IP = #{item.updateIp}
+				 where GWAJEONG_GB = #{item.gwajeongGb}
+				 and GISU = #{item.gisu}
+				 and HUNRYEON_GWAJEONG = #{item.hunryeonGwajeong}
+				 and HUNRYEON_GB = #{item.hunryeonGb}
+				 and GWAMOK_CD = #{item.gwamokCd};
+			</if>
+			
+			/* 해당 기수 집계내역이 없을 경우 컬럼명 초기화 후 재설정 */
+			update AA_GYOYUKGWAJEONG_M
+			   set COL_NM = ''
+			 where 1 = 1
+			   and GWAJEONG_GB = #{item.gwajeongGb}
+			   and GISU = #{item.gisu}
+			   and 0 = (
+						select count(*)
+						  from AA_GWAJEONG_ISU_M
+						 where 1 = 1
+						   and GISU = #{item.gisu}
+						);
+		</foreach>
+	</update>	
+
+	<!-- 복사원본 교육과목 및 배점 존재하는지 체크 -->
+	<select id="checkCopySource" parameterType="map" resultType="int">
+		select count(*)
+          from AA_GYOYUKGWAJEONG_M
+         where GWAJEONG_GB = #{s_gwajeongGb}
+           and GISU = #{s_gisu}
+	</select>
+	
+	<!-- 복사대상 교육과목 및 배점 존재하는지 체크 -->
+	<select id="checkCopyTarget" parameterType="map" resultType="int">
+		select count(*)
+          from AA_GYOYUKGWAJEONG_M
+         where GWAJEONG_GB = #{c_gwajeongGb}
+           and GISU = #{c_gisu}
+	</select>
+	
+	<!-- 과정별 교육과목 및 배점 복사 -->
+	<insert id="copyCurriculum" parameterType="map">
+		insert into AA_GYOYUKGWAJEONG_M
+		(
+		    GWAJEONG_GB, GISU, HUNRYEON_GWAJEONG, HUNRYEON_GB , GWAMOK_CD,
+		    UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
+		    INPUT_ID, INPUT_DT,
+		    ISU_TIME, ISU_JEOMSU, BIGO
+		)
+		select #{c_gwajeongGb} , #{c_gisu} , HUNRYEON_GWAJEONG, HUNRYEON_GB , GWAMOK_CD,
+		       #{updateIp}, SYSTIMESTAMP, #{updatePg}, #{updateIp},
+		       #{inputId}, SYSTIMESTAMP,
+		       ISU_TIME, ISU_JEOMSU, BIGO
+		from AA_GYOYUKGWAJEONG_M
+		where 1=1
+		and GWAJEONG_GB = #{s_gwajeongGb}
+		and GISU = #{s_gisu}
+	</insert>
+</mapper>
