@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+<mapper namespace="education.education.basicinfo.instructorMng">
+
+	<!-- 훈련년도 / 과목별 주교관 리스트 가져오기 -->
+	<select id="selectInstructorList" parameterType="map" resultType="egovMap">
+		select A.GWAMOK_CD
+		      ,A.GWAMOK_NM
+		      ,A.GWAMOK_GB
+		      ,(select CODE_NM from CS_COMMON_C where DAE_CD='AA010' and SAYONG_YN = 'Y' and SO_CD = A.GWAMOK_GB) as GWAMOK_GB_NM
+		      ,A.SAYONG_YN
+		      ,A.BIGO
+		      ,A.GWAMOK_YUHYEONG
+		      ,(select CODE_NM from CS_COMMON_C where DAE_CD='AA005' and SAYONG_YN = 'Y' and SO_CD = A.GWAMOK_YUHYEONG) as GWAMOK_YUHYEONG_NM
+		      ,B.USER_ID
+		      ,B.USER_NM
+		      ,B.BUSEO_CD
+		      ,(select BUSEO_NM from CS_BUSEO_M where BUSEO_CD = B.BUSEO_CD) as BUSEO_NM
+		      ,B.GYEGEUP_CD
+		      ,(select CODE_NM from CS_COMMON_C where DAE_CD='CS020' and SO_CD = B.GYEGEUP_CD) as GYEGEUP_NM
+		      ,to_char(B.UPDATE_DT, 'yyyy-mm-dd hh24:mi:ss') as UPDATE_DT
+		      ,B.UPDATE_ID
+		      ,(select USER_NM from CS_USER_M Z where Z.USER_ID = B.UPDATE_ID) as UPDATE_NM
+		      ,case when B.USER_ID is null then '+' else '*' end USER_STAT
+		      ,B.USER_ID as BEF_USER_ID
+		      ,B.NYEONDO
+		      ,'000' as GWAJEONG_GB
+		      ,'1' as CHASU
+		      ,'00' as GWAJE_CD
+		      ,'00000' as SEBU_GWAJE_CD
+		      ,'00000000' as SODAE_CD
+		      ,'01' as DAMDANG_GB
+		  from AA_GWAMOK_C A
+		      ,(select A.GWAMOK_CD
+		              ,A.USER_ID
+		              ,B.USER_NM
+		              ,B.BUSEO_CD
+		              ,B.GYEGEUP_CD
+		              ,A.UPDATE_DT
+		              ,A.UPDATE_ID
+		              ,A.NYEONDO
+		          from AA_GWAJE_GYOGWAN_M A, CS_USER_M B
+		         where 1 = 1
+		           and A.USER_ID = B.USER_ID(+)
+		           and A.NYEONDO = #{s_year}
+		           and A.GWAJEONG_GB = '000'
+		           and A.CHASU = '1') B
+		 where 1 = 1
+		   and A.GWAMOK_CD = B.GWAMOK_CD(+)
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwamokGb)">
+		   and A.GWAMOK_GB = #{s_gwamokGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_name)">
+		   and trim(A.GWAMOK_NM) like #{s_name}
+		</if>
+		order by GWAMOK_YUHYEONG, GWAMOK_GB, GWAMOK_NM
+	</select>
+	
+	<!-- 훈련년도 / 과목별 주교관 삭제 -->
+	<delete id="deleteInstructor" parameterType="map">
+		delete from AA_GWAJE_GYOGWAN_M
+		 where 1 = 1
+		   and NYEONDO = #{nyeondo}
+		   and GWAJEONG_GB = #{gwajeongGb}
+		   and CHASU = #{chasu}
+		   and GWAMOK_CD = #{gwamokCd}
+	</delete>	
+
+	<!-- 훈련년도 / 과목별 주교관 저장 -->
+	<update id="saveInstructor" parameterType="map">
+		<foreach collection="dataList" item="item" separator=" ">
+			<if test='item.stat == "C"'>
+				/* 상태값 신규(C)는 없음 */
+			</if>
+			<if test='item.stat == "U"'>
+				/* 무조건 기존값 삭제 후 Insert */
+				delete from AA_GWAJE_GYOGWAN_M
+				 where 1 = 1
+				   and NYEONDO = #{item.nyeondo}
+				   and GWAJEONG_GB = #{item.gwajeongGb}
+				   and CHASU = #{item.chasu}
+				   and GWAMOK_CD = #{item.gwamokCd};
+				   
+				insert into AA_GWAJE_GYOGWAN_M
+				(
+				    NYEONDO, GWAJEONG_GB, CHASU,
+				    GWAMOK_CD, GWAJE_CD, SEBU_GWAJE_CD,
+				    USER_ID, SODAE_CD,
+				    UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
+				    INPUT_ID, INPUT_DT,
+				    DAEPYO_YN, GYEGEUP_CD, DAMDANG_GB
+				)
+				values
+				(
+				    #{item.nyeondo}, #{item.gwajeongGb}, #{item.chasu},
+				    #{item.gwamokCd}, #{item.gwajeCd}, #{item.sebuGwajeCd},
+				    #{item.userId}, #{item.sodaeCd},
+				    #{item.updateId}, SYSTIMESTAMP, #{item.updatePg}, #{item.updateIp},
+				    #{item.inputId}, SYSTIMESTAMP,
+				    'Y', #{item.gyegeupCd}, #{item.damdangGb}
+				);
+			</if>
+		</foreach>
+	</update>	
+
+</mapper>
