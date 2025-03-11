@@ -27,8 +27,14 @@
         values (
             left(#{START_DT},4), (select nvl(max(SUNBEON),0)+1 from CS_ILJEONG_GONGI_M where NYEONDO = left(#{START_DT},4)),
             #{inputId}, SYSTIMESTAMP, #{updatePg}, #{updateIp}, #{inputId}, SYSTIMESTAMP,
-            #{iljeongNm}, #{iljeongNaeyong}, #{startDt}, #{START_TIME}, #{END_DT}, #{END_TIME},
-            #{JAKSEONG_ID}, #{JAKSEONG_DT}, #{JAKSEONG_BUSEO_CD}
+            #{iljeongNm}, #{iljeongNaeyong}, #{startDt}, "", #{endDt}, "",
+            #{inputId}, to_char(now(), 'yyyymmdd'),
+            coalesce (
+				(select BUSEO_CD from cs_users_v1 where USER_ID = #{inputId}),
+				(select BUSEO_CD from cs_users_v2 where USER_ID = #{inputId}),
+				(select BUSEO_CD from cs_users_v3 where USER_ID = #{inputId}),
+				(select BUSEO_CD from cs_users_v4 where USER_ID = #{inputId})
+			)
         )
     </insert>
 	
