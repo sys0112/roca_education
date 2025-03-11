@@ -496,7 +496,8 @@ var supervisorAuthUserMng = {
 	    	// 사용자검색 버튼
 	    	if (args.cell == 3) {
 			  	if (e.getNativeEvent().target.classList.contains("btnSearch")) {
-			  		supervisorAuthUserMng.searchUser02(item);
+			  		// 버튼 클릭인 경우는 전체 검색
+			  		supervisorAuthUserMng.searchUser02(item, "all");
 			  	}
 	    	}
 		});
@@ -852,7 +853,7 @@ var supervisorAuthUserMng = {
 	//---------------------------------------------------
 	// 사용자검색
 	//---------------------------------------------------
-	searchUser02 : function(item) {
+	searchUser02 : function(item, all) {
 		// 사용자검색 모달 열기
 		openModalPopup("searchUserModal");
 		

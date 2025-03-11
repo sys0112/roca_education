@@ -502,7 +502,7 @@ var supervisorUserAuthMng = {
 	    	// 권한검색 버튼
 	    	if (args.cell == 2) {
 			  	if (e.getNativeEvent().target.classList.contains("btnSearch")) {
-			  		supervisorUserAuthMng.searchRole02(item);
+			  		supervisorUserAuthMng.searchRole02(item, "all");
 			  	}
 	    	}
 		});
@@ -860,7 +860,7 @@ var supervisorUserAuthMng = {
 	//---------------------------------------------------
 	// 권한검색
 	//---------------------------------------------------
-	searchRole02 : function(item) {
+	searchRole02 : function(item, all) {
 		// 사용자검색 모달 열기
 		openModalPopup("searchRoleModal");
 		
