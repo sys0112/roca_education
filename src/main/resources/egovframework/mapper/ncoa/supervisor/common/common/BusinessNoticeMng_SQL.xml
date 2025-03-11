@@ -5,7 +5,12 @@
     <!-- 업무공지 리스트 조회 -->
     <select id="selectBusinessNoticeMngList" parameterType="map" resultType="egovMap">
         select NYEONDO, SUNBEON, ILJEONG_NM, ILJEONG_NAEYONG, START_DT, START_TIME, END_DT, END_TIME,
-               JAKSEONG_ID, (select USER_NM from cs_users_v where USER_ID=CS.JAKSEONG_ID) as JAKSEONG_NM,
+               JAKSEONG_ID, coalesce (
+				(select USER_NM from cs_users_v1 where USER_ID = JAKSEONG_ID),
+				(select USER_NM from cs_users_v2 where USER_ID = JAKSEONG_ID),
+				(select USER_NM from cs_users_v3 where USER_ID = JAKSEONG_ID),
+				(select USER_NM from cs_users_v4 where USER_ID = JAKSEONG_ID)
+			) as JAKSEONG_NM,
                JAKSEONG_DT, JAKSEONG_BUSEO_CD,
                (select BUSEO_NM from CS_BUSEO_M where BUSEO_CD =CS.JAKSEONG_BUSEO_CD) as JAKSEONG_BUSEO_NM
         from CS_ILJEONG_GONGI_M CS
@@ -21,8 +26,8 @@
         JAKSEONG_ID, JAKSEONG_DT, JAKSEONG_BUSEO_CD)
         values (
             left(#{START_DT},4), (select nvl(max(SUNBEON),0)+1 from CS_ILJEONG_GONGI_M where NYEONDO = left(#{START_DT},4)),
-            #{USER_ID}, SYSTIMESTAMP, #{updatePg}, #{USER_IP}, #{USER_ID}, SYSTIMESTAMP,
-            #{ILJEONG_NM}, #{ILJEONG_NAEYONG}, #{START_DT}, #{START_TIME}, #{END_DT}, #{END_TIME},
+            #{inputId}, SYSTIMESTAMP, #{updatePg}, #{updateIp}, #{inputId}, SYSTIMESTAMP,
+            #{iljeongNm}, #{iljeongNaeyong}, #{startDt}, #{START_TIME}, #{END_DT}, #{END_TIME},
             #{JAKSEONG_ID}, #{JAKSEONG_DT}, #{JAKSEONG_BUSEO_CD}
         )
     </insert>

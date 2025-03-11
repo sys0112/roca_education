@@ -77,15 +77,15 @@ $(document).ready(function() {
 	supervisorBusinessNoticeMng.initGridAll();
 
 	// 이벤트 핸들러
-	$("#businessNoticeMng").find("#btnSelect01").on("click", function() {
-		supervisorBusinessNoticeMng.selectBusinessNoticeMngList();
+	$("#supervisorBusinessNoticeMng").find("#btnSelect01").on("click", function() {
+		supervisorBusinessNoticeMng.selectList01();
 	});
 
-	$("#businessNoticeMng").find("#btnAdd01").on("click", function() {
-		openModalPopup("writeBusinessNoticeModal");
+	$("#supervisorBusinessNoticeMng").find("#btnAdd01").on("click", function() {
+		supervisorBusinessNoticeMng.rowAdd01();
 	});
 
-	$("#businessNoticeMng").find("#btnDelete01").on("click", function() {
+	$("#supervisorBusinessNoticeMng").find("#btnDelete01").on("click", function() {
 		supervisorBusinessNoticeMng.rowDelete01();
 	});
 
@@ -116,15 +116,15 @@ var supervisorBusinessNoticeMng = {
 		if (supervisorBusinessNoticeMng.grid01) supervisorBusinessNoticeMng.grid01.destroy();
 
 		this.columns01 = [
-			{id: "no", name: "No", field: "no", width: 60, cssClass: "text-center"},
-			{id: "iljeongNm", name: "일정제목", field: "iljeongNm", minWidth: 200},
-			{id: "iljeongNaeyong", name: "일정내용", field: "iljeongNaeyong", minWidth: 250},
-			{id: "startDt", name: "시작일자", field: "startDt", width: 100, cssClass: "text-center"},
-			{id: "endDt", name: "종료일자", field: "endDt", width: 100, cssClass: "text-center"},
-			{id: "jakseongBuseoNm", name: "작성부서", field: "jakseongBuseoNm", width: 100, cssClass: "text-center"},
-			{id: "jakseongNm", name: "작성자", field: "jakseongNm", width: 100, cssClass: "text-center"}
+			{id: "no", name: "No", field: "no", width: 60, cssClass: "text-center",resizable: false		,sortable: false},
+			{id: "iljeongNm", name: "일정제목", field: "iljeongNm", minWidth: 200,cssClass: ""			,resizable: true	,sortable: false	,editor: Slick.Editors.Text},
+			{id: "iljeongNaeyong", name: "일정내용", field: "iljeongNaeyong", minWidth: 250,cssClass: ""			,resizable: true	,sortable: false	,editor: Slick.Editors.Text},
+			{id: "startDt", name: "시작일자", field: "startDt", width: 100, cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Flatpickr},
+			{id: "endDt", name: "종료일자", field: "endDt", width: 100, cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Flatpickr},
+			{id: "jakseongBuseoNm", name: "작성부서", field: "jakseongBuseoNm", width: 100, cssClass: "text-center",resizable: true	,sortable: false},
+			{id: "jakseongNm", name: "작성자", field: "jakseongNm", width: 100, cssClass: "text-center",resizable: true	,sortable: false}
 		];
-
+		
 		supervisorBusinessNoticeMng.dataView01 = new Slick.Data.DataView({ inlineFilters: true });
 		supervisorBusinessNoticeMng.grid01 = new Slick.Grid("#supervisorBusinessNoticeMng-myGrid01", supervisorBusinessNoticeMng.dataView01, supervisorBusinessNoticeMng.columns01, supervisorBusinessNoticeMng.options01);
 		supervisorBusinessNoticeMng.grid01.setSelectionModel(new Slick.RowSelectionModel());
@@ -143,32 +143,123 @@ var supervisorBusinessNoticeMng = {
 	        // maxWidth: 2000
 	    });
 		supervisorBusinessNoticeMng.grid01.registerPlugin(supervisorBusinessNoticeMng.resizer01);
+		
+		// 페이징 처리
+	    supervisorBusinessNoticeMng.pagination01 = new tui.Pagination('#supervisorBusinessNoticeMng-pagination01', {
+	        totalItems: 0,
+	        itemsPerPage: 20,
+	        visiblePages: 10
+	    });
+	    supervisorBusinessNoticeMng.dataView01.setPagingOptions({ pageSize: 20 });
+	    supervisorBusinessNoticeMng.pagination01.on('beforeMove', function(eventData) {
+			// 변경사항 반영
+			supervisorBusinessNoticeMng.grid01.getEditController().commitCurrentEdit();
+			supervisorBusinessNoticeMng.dataView01.setPagingOptions({ pageNum: eventData.page - 1 });
+	    });
+	    
+	 	// 총 건수 초기화
+	    $('#supervisorBusinessNoticeMng').find('#rowCnt01').text("총 0 건");
+	 	
+	  	//---------------------------------------------------
+		// 그리드 이벤트 처리
+		//---------------------------------------------------
+		supervisorBusinessNoticeMng.dataView01.onRowsOrCountChanged.subscribe(function (e, args) {
+			supervisorBusinessNoticeMng.grid01.updateRowCount();
+			supervisorBusinessNoticeMng.grid01.render();
+			
+			// 총 건수 표시
+			$('#supervisorBusinessNoticeMng').find('#rowCnt01').text("총 " + args.itemCount + " 건");
+			supervisorBusinessNoticeMng.pagination01.reset(args.itemCount);
+		});
+	  	
+		supervisorBusinessNoticeMng.dataView01.onRowsChanged.subscribe(function (e, args) {
+			supervisorBusinessNoticeMng.grid01.invalidateRows(args.rows);
+			supervisorBusinessNoticeMng.grid01.render();
+		});
+		
+		supervisorBusinessNoticeMng.grid01.onSort.subscribe(function (e, args) {
+		    sortCol = args.sortCol.field;
+		    
+		 	// using native sort with comparer
+		    supervisorBusinessNoticeMng.dataView01.sort(comparer, args.sortAsc);
+		 	// 첫 페이지로 이동
+			supervisorBusinessNoticeMng.pagination01.movePageTo(1);
+		});
+
+		// 클릭 이벤트 처리
+		supervisorBusinessNoticeMng.grid01.onClick.subscribe(function (e, args) {
+			// 변경사항 반영
+			supervisorBusinessNoticeMng.grid01.getEditController().commitCurrentEdit();
+
+			var item = supervisorBusinessNoticeMng.dataView01.getItem(args.row);
+	    	    	
+	    	// 상세정보 팝업열기 버튼
+	    	if (args.cell == 6) {
+			  	if (e.getNativeEvent().target.classList.contains("btnSearch")) {
+			  		supervisorBusinessNoticeMng.viewDetail(item);
+			  	}
+	    	}
+		});
 	},
 
-	selectBusinessNoticeMngList : function() {
-		$.ajax({
+	selectList01 : function() {
+		var ajaxOption = {
 			url : contextRoot + "/supervisor/common/common/businessNoticeMng/selectBusinessNoticeMngList.do",
 			data : {
-				jemok: $('#businessNoticeMng').find("#s_jemok").val(),
-				S_START_DT: $('#businessNoticeMng').find("#s_start_dt").val(),
-				S_END_DT: $('#businessNoticeMng').find("#s_end_dt").val()
+				jemok: $('#supervisorBusinessNoticeMng').find("#s_jemok").val(),
+				S_START_DT: $('#supervisorBusinessNoticeMng').find("#s_start_dt").val(),
+				S_END_DT: $('#supervisorBusinessNoticeMng').find("#s_end_dt").val()
 			},
-			dataType: "json",
-			type: "post",
-			success: function(resultMap){
-				supervisorBusinessNoticeMng.initGrid();
-				supervisorBusinessNoticeMng.data01 = resultMap.resultList;
-				supervisorBusinessNoticeMng.dataView01.beginUpdate();
-				supervisorBusinessNoticeMng.dataView01.setItems(supervisorBusinessNoticeMng.data01);
-				supervisorBusinessNoticeMng.dataView01.endUpdate();
-			},
-			error: function(xhr, status, error) {
-				alert("오류가 발생했습니다: " + error);
-			}
-		});
-	}
+			success : supervisorBusinessNoticeMng.selectListCallback01
+		};
+		ajaxRequest(ajaxOption);
+	},
+	selectListCallback01 : function(responseData, resultList) {
+		// 그리드 초기화
+		supervisorBusinessNoticeMng.initGrid01();
+		
+		supervisorBusinessNoticeMng.data01 = resultList;
+		
+		for (var i = 0; i < supervisorBusinessNoticeMng.data01.length; i++){
+			supervisorBusinessNoticeMng.data01[i].stat = "R";
+			supervisorBusinessNoticeMng.data01[i].id = "id_" + i;
+			supervisorBusinessNoticeMng.data01[i].no = i + 1;
+			supervisorBusinessNoticeMng.data01[i].sort = (supervisorBusinessNoticeMng.data01[i].sort) ? supervisorBusinessNoticeMng.data01[i].sort + "" : "";	// 숫자형 컬럼값 문자형으로 변환
+			supervisorBusinessNoticeMng.data01[i].btnDetail = "조회"; // 버튼의 텍스트로 사용할 문구 설정
+		}
+		supervisorBusinessNoticeMng.dataView01.beginUpdate();
+		supervisorBusinessNoticeMng.dataView01.setItems(supervisorBusinessNoticeMng.data01);
+		supervisorBusinessNoticeMng.dataView01.endUpdate();
+		
+		supervisorBusinessNoticeMng.grid01.setFocus();
+		supervisorBusinessNoticeMng.grid01.invalidate();
+	},
 	
-	
+	//---------------------------------------------------
+	// Row 추가
+	//---------------------------------------------------
+	rowAdd01 : function() {
+		// 변경사항 반영
+		supervisorBusinessNoticeMng.grid01.getEditController().commitCurrentEdit();
+
+		var item = {
+				stat		: "C",
+				id			: "id_" + (new Date()).getTime(),
+				};
+		supervisorBusinessNoticeMng.dataView01.beginUpdate();
+		supervisorBusinessNoticeMng.dataView01.addItem(item);
+		supervisorBusinessNoticeMng.dataView01.endUpdate();
+		
+		supervisorBusinessNoticeMng.grid01.setFocus();
+		supervisorBusinessNoticeMng.grid01.invalidate();
+		
+		// 마지막 페이지로 이동
+		supervisorBusinessNoticeMng.pagination01.reset(supervisorBusinessNoticeMng.dataView01.items.length);
+		supervisorBusinessNoticeMng.dataView01.setPagingOptions({ pageNum: supervisorBusinessNoticeMng.pagination01._getLastPage() - 1 });
+		supervisorBusinessNoticeMng.pagination01.movePageTo(supervisorBusinessNoticeMng.pagination01._getLastPage());
+		supervisorBusinessNoticeMng.grid01.scrollRowIntoView((supervisorBusinessNoticeMng.dataView01.items.length - (supervisorBusinessNoticeMng.pagination01._options.itemsPerPage * (supervisorBusinessNoticeMng.pagination01._getLastPage() - 1))) - 1);
+		supervisorBusinessNoticeMng.grid01.setActiveCell((supervisorBusinessNoticeMng.dataView01.items.length - (supervisorBusinessNoticeMng.pagination01._options.itemsPerPage * (supervisorBusinessNoticeMng.pagination01._getLastPage() - 1))) - 1, 1);
+	},
 };
 
 </script>
