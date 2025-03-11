@@ -231,6 +231,10 @@ $(document).ready(function() {
 	$('#supervisorProgramMng').find("#btnSelect01").on("click", function() {
 		supervisorProgramMng.selectList01();
 	});
+	// 엑셀
+	$("#supervisorProgramMng").find("#btnExcel01").on("click", function() {
+		supervisorProgramMng.excel01();
+	});
 	// 신규
 	$('#supervisorProgramMng').find("#btnAdd01").on("click", function() {
 		supervisorProgramMng.rowAdd01();
