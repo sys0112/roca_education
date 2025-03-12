@@ -35,7 +35,7 @@
 		<div class="card-body" style="padding: 8px;">
 			<div class="row align-items-center">
 				<div class="col-sm-auto">
-					<select class="form-select form-select-sm" name="s_gwajeongGb" id="s_gwajeongGb" title="과정구분 선택"></select>
+					<select class="form-select form-select-sm" name="s_gwajeongGb" id="s_gwajeongGb" title="과정구분 선택"></select> 
 				</div>
 				<div class="col-sm-auto">
 					<input type="text" class="form-control form-control-sm text-center only-num" placeholder="기수 입력..." name="s_gisu" id="s_gisu" title="기수 입력" />
