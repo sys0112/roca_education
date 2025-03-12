@@ -426,16 +426,16 @@ var educationCodeMng = {
 				// 과목유형
 				if (items[i].gwamokYuhyeong == null || items[i].gwamokYuhyeong === "") {
 					warningModal.show("확인", "과목유형을 선택 하십시오.");
-					businessMng.grid01.scrollRowIntoView(activeRow);
-					businessMng.grid01.setActiveCell(activeRow, 1);
+					educationCodeMng.grid01.scrollRowIntoView(activeRow);
+					educationCodeMng.grid01.setActiveCell(activeRow, 1);
 					return false;
 				}
 				
 				// 과목구분
 				if (items[i].gwamokGb == null || items[i].gwamokGb === "") {
 					warningModal.show("확인", "과목구분을 선택 하십시오.");
-					businessMng.grid01.scrollRowIntoView(activeRow);
-					businessMng.grid01.setActiveCell(activeRow, 2);
+					educationCodeMng.grid01.scrollRowIntoView(activeRow);
+					educationCodeMng.grid01.setActiveCell(activeRow, 2);
 					return false;
 				}
 				

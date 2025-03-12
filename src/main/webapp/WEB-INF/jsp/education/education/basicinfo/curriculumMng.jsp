@@ -611,8 +611,8 @@ var educationCurriculumMng = {
 				if (count > 1) {
 					warningModal.show("확인", "이미 입력된 교육과목입니다.");
 					$("#warningModal").find(".confirm").off("click").on("click", function() {
-						supervisorUserAuthMng.grid02.scrollRowIntoView(i);
-						supervisorUserAuthMng.grid02.setActiveCell(i, 5);
+						educationCurriculumMng.grid01.scrollRowIntoView(i);
+						educationCurriculumMng.grid01.setActiveCell(i, 5);
 					});
 					return false;
 				}
