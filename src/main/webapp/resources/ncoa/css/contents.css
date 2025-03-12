@@ -102,6 +102,7 @@
 /* 달력 버튼 */
 .button.is-rounded{border:1px solid green; border-radius:9999px;padding-left:calc(1em + .25em);padding-right:calc(1em + .25em);}
 
+/* 파일업르도 진행바 */
  .progress {
      position: relative;
      width: 100%;
@@ -120,7 +121,6 @@
      border-radius: 3px;
  }
 
-/* 파일업르도 진행바 */
  .percent {
      position: absolute;
      display: inline-block;

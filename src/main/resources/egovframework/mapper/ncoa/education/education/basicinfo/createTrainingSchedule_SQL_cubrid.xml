@@ -1,0 +1,330 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+<mapper namespace="education.education.basicinfo.createTrainingSchedule">
+
+	<!-- 훈련일정 리스트 가져오기 -->
+	<select id="selectTrainingScheduleList" parameterType="map" resultType="egovMap">
+		select NYEONDO
+		      ,GWAJEONG_GB
+		      ,(select CODE_NM from CS_COMMON_C where DAE_CD='DC010' and SAYONG_YN = 'Y' and ITEM02 = 'Y' and SO_CD = GWAJEONG_GB) as GWAJEONG_GB_NM
+		      ,CHASU
+		      ,JO_GB
+		      ,HUNRYEON_GWAJEONG
+		      ,HUNRYEON_GB
+		      ,HUNRYEON_NM
+		      ,to_char(to_date(decode(START_DT, '00000000', null, '', null, START_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as START_DT
+		      ,to_char(to_date(decode(END_DT, '00000000', null, '', null, END_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as END_DT
+		      ,JUSU
+		      ,BIGO
+		      ,to_char(to_date(decode(INPUT_START_DT, '00000000', null, '', null, INPUT_START_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as INPUT_START_DT
+		      ,to_char(to_date(decode(INPUT_END_DT, '00000000', null, '', null, INPUT_END_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as INPUT_END_DT
+		      ,CHONG_INPUT_YN
+		      ,to_char(to_date(decode(CHONG_START_DT, '00000000', null, '', null, CHONG_START_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as CHONG_START_DT
+		      ,to_char(to_date(decode(CHONG_END_DT, '00000000', null, '', null, CHONG_END_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as CHONG_END_DT
+		      ,HAKNYEON
+		      ,W_DAEDAE_YN
+		  from AA_HUNRYEON_ILJEONG_M
+		 where 1 = 1
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
+		   and NYEONDO = #{s_year}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+		   and GWAJEONG_GB = #{s_gwajeongGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonGb)">
+		   and HUNRYEON_GB = #{s_hunryeonGb}
+		</if>
+		order by START_DT, HUNRYEON_GB, HUNRYEON_GWAJEONG, CHASU
+	</select>
+
+	<!-- 교관/훈육관 권한 리스트 가져오기 -->
+	<select id="selectInstructorAuthList" parameterType="map" resultType="egovMap">
+		select  SO_CD, (select ROLE_NM from CS_ROLE_C where ROLE_CD = CS.SO_CD ) as CODE_NM
+		  from  CS_COMMON_C CS
+		 where 1=1
+		   and DAE_CD='CS995'
+		   order by SO_CD
+	</select>
+	
+	<!-- 훈련일정에 등록된 교육대상자 체크 -->
+	<select id="checkCount" parameterType="map" resultType="int">
+		select count(*)
+		  from AA_HUNRYEON_DAESANG_M
+		 where 1 = 1
+		   and NYEONDO = #{nyeondo}
+		   and GWAJEONG_GB = #{gwajeongGb}
+		   and CHASU = #{chasu}
+	</select>
+	
+	<!-- 훈련일정 삭제 -->
+	<delete id="deleteTrainingSchedule" parameterType="map">
+		delete from AA_HUNRYEON_ILJEONG_M
+		 where NYEONDO = #{nyeondo}
+		 and GWAJEONG_GB = #{gwajeongGb}
+		 and CHASU = #{chasu}
+	</delete>	
+
+	<!-- 훈련일정 저장 -->
+	<update id="saveTrainingSchedule" parameterType="map">
+		<foreach collection="dataList" item="item" separator=" ">
+			<if test='item.stat == "C"'>
+				insert into AA_HUNRYEON_ILJEONG_M
+				(
+					NYEONDO,
+					GWAJEONG_GB,
+					CHASU,
+				    UPDATE_ID,
+				    UPDATE_DT,
+				    UPDATE_PG,
+				    UPDATE_IP,
+				    INPUT_ID,
+				    INPUT_DT,
+					JO_GB,
+					HUNRYEON_GWAJEONG,
+					HUNRYEON_GB,
+					HUNRYEON_NM,
+					START_DT,
+					END_DT,
+					JUSU,
+					BIGO,
+					INPUT_START_DT,
+					INPUT_END_DT,
+					CHONG_INPUT_YN,
+					CHONG_START_DT,
+					CHONG_END_DT,
+					HAKNYEON,
+					W_DAEDAE_YN
+				)
+				values
+				(
+				    #{item.nyeondo},
+				    #{item.gwajeongGb},
+				    (select nvl(max(CHASU), 0) + 1 from AA_HUNRYEON_ILJEONG_M where NYEONDO = #{item.nyeondo} and GWAJEONG_GB = #{item.gwajeongGb}),
+				    #{item.updateId},
+				    SYSTIMESTAMP,
+				    #{item.updatePg},
+				    #{item.updateIp},
+				    #{item.inputId},
+				    SYSTIMESTAMP,
+				    #{item.joGb},
+				    #{item.hunryeonGwajeong},
+				    #{item.hunryeonGb},
+				    #{item.hunryeonNm},
+				    replace(#{item.startDt}, '-', ''),
+				    replace(#{item.endDt}, '-', ''),
+				    #{item.jusu},
+				    #{item.bigo},
+				    replace(#{item.inputStartDt}, '-', ''),
+				    replace(#{item.inputEndDt}, '-', ''),
+					#{item.chongInputYn},
+					replace(#{item.chongStartDt}, '-', ''),
+					replace(#{item.chongEndDt}, '-', ''),
+					#{item.haknyeon},
+					#{item.wDaedaeYn}
+				);
+			</if>
+			<if test='item.stat == "U"'>
+				update AA_HUNRYEON_ILJEONG_M
+				   set JO_GB = #{item.joGb}
+				    , HUNRYEON_GWAJEONG = #{item.hunryeonGwajeong}
+				   	, HUNRYEON_GB = #{item.hunryeonGb}
+				   	, HUNRYEON_NM = #{item.hunryeonNm}
+				   	, START_DT = replace(#{item.startDt}, '-', '')
+				   	, END_DT = replace(#{item.endDt}, '-', '')
+				   	, JUSU = #{item.jusu}
+				   	, BIGO = #{item.bigo}
+				    , UPDATE_ID = #{item.updateId}
+				    , UPDATE_DT = SYSTIMESTAMP
+				    , UPDATE_PG = #{item.updatePg}
+				    , UPDATE_IP = #{item.updateIp}
+				    , INPUT_START_DT = replace(#{item.inputStartDt}, '-', '')
+				    , INPUT_END_DT = replace(#{item.inputEndDt}, '-', '')
+				    , CHONG_INPUT_YN = #{item.chongInputYn}
+					, CHONG_START_DT = replace(#{item.chongStartDt}, '-', '')
+					, CHONG_END_DT = replace(#{item.chongEndDt}, '-', '')
+					, HAKNYEON = #{item.haknyeon}
+					, W_DAEDAE_YN = #{item.wDaedaeYn}
+				 where NYEONDO = #{item.nyeondo}
+				 and GWAJEONG_GB = #{item.gwajeongGb}
+				 and CHASU = #{item.chasu};
+			</if>
+		</foreach>
+	</update>	
+
+	<!-- 교관/훈육관 권한 부여 -->
+	<update id="grantInstructorAuth" parameterType="map">
+		/* 해당 훈련 차수로 부여된 권한 회수 */
+		delete from CS_USERMENU_M X where BIGO = #{nyeondo} || #{gwajeongGb} || #{chasu};
+		
+		/* 이미 기간이 초과된 권한 회수 */
+		delete from CS_USERMENU_M X where TO_CHAR(SYSDATE, 'YYYYMMDD') > END_DT;
+		
+		/* 권한부여 : 입영훈련 훈육관 */
+		insert into CS_USERMENU_M
+		(
+			USER_ID, EOPMU_CD, MENU_CD, SUNBEON,
+			UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
+			INPUT_ID, INPUT_DT,
+			START_DT, START_TIME, END_DT, END_TIME,
+			SEARCH_YN, INSERT_YN, UPDATE_YN,
+			DELETE_YN, PRINT_YN, EXCEL_YN,
+			PERMISSION, BIGO
+		)
+		select distinct U.USER_ID
+		      ,R.EOPMU_CD
+		      ,R.MENU_CD
+		      ,(select nvl(max(SUNBEON), 0) + 1
+		          from CS_USERMENU_M
+		         where USER_ID = U.USER_ID
+		           and EOPMU_CD = R.EOPMU_CD
+		           and MENU_CD = R.MENU_CD) as SUNBEON
+		      ,#{updateId}
+		      ,SYSTIMESTAMP as UPDATE_DT
+		      ,#{updatePg}
+		      ,#{updateIp}
+		      ,#{inputId}
+		      ,SYSTIMESTAMP as INPUT_DT
+		      ,replace(#{startDt}, '-', '')
+		      ,replace(#{startTime}, ':', '')
+		      ,replace(#{endDt}, '-', '')
+		      ,replace(#{endTime}, ':', '')
+		      ,'Y' as SEARCH_YN
+		      ,'Y' as INSERT_YN
+		      ,'Y' as UPDATE_YN
+		      ,'Y' as DELETE_YN
+		      ,'Y' as PRINT_YN
+		      ,'Y' as EXCEL_YN
+		      ,'63' as PERMISSION
+		      ,U.CHASU_ILJEONG as BIGO
+		  from CS_ROLEMENU_M R
+		      ,(select distinct NYEONDO || GWAJEONG_GB || CHASU as CHASU_ILJEONG
+		                       ,USER_ID
+		                   from AA_DAEDAE_USER_M A
+		                  where 1 = 1
+		                    and A.DAEDAE_CD not in ('ZZ000000')
+		                    and A.NYEONDO = #{nyeondo}
+		                    and A.GWAJEONG_GB = #{gwajeongGb}
+		                    and A.CHASU = #{chasu}
+		                    and not exists(
+		                          select *
+		                            from CS_USERROLE_M Z
+		                           where Z.USER_ID = A.USER_ID
+		                             and Z.ROLE_CD in('PI0001'))) U
+		 where 1 = 1
+		   and R.ROLE_CD = 'PI0002';
+
+		/* 권한부여 : 입영훈련 여훈육관 */
+		insert into CS_USERMENU_M
+		(
+			USER_ID, EOPMU_CD, MENU_CD, SUNBEON,
+			UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
+			INPUT_ID, INPUT_DT,
+			START_DT, START_TIME, END_DT, END_TIME,
+			SEARCH_YN, INSERT_YN, UPDATE_YN,
+			DELETE_YN, PRINT_YN, EXCEL_YN,
+			PERMISSION, BIGO
+		)
+		select distinct U.USER_ID
+		      ,R.EOPMU_CD
+		      ,R.MENU_CD
+		      ,(select nvl(max(SUNBEON), 0) + 1
+		          from CS_USERMENU_M
+		         where USER_ID = U.USER_ID
+		           and EOPMU_CD = R.EOPMU_CD
+		           and MENU_CD = R.MENU_CD) as SUNBEON
+		      ,#{updateId}
+		      ,SYSTIMESTAMP as UPDATE_DT
+		      ,#{updatePg}
+		      ,#{updateIp}
+		      ,#{inputId}
+		      ,SYSTIMESTAMP as INPUT_DT
+		      ,replace(#{startDt}, '-', '')
+		      ,replace(#{startTime}, ':', '')
+		      ,replace(#{endDt}, '-', '')
+		      ,replace(#{endTime}, ':', '')
+		      ,'Y' as SEARCH_YN
+		      ,'Y' as INSERT_YN
+		      ,'Y' as UPDATE_YN
+		      ,'Y' as DELETE_YN
+		      ,'Y' as PRINT_YN
+		      ,'Y' as EXCEL_YN
+		      ,'63' as PERMISSION
+		      ,U.CHASU_ILJEONG as BIGO
+		  from CS_ROLEMENU_M R
+		      ,(select distinct NYEONDO || GWAJEONG_GB || CHASU as CHASU_ILJEONG
+		                       ,USER_ID
+		                   from AA_DAEDAE_USER_M A
+		                  where 1 = 1
+		                    and A.DAEDAE_CD in ('ZZ000000')
+		                    and A.NYEONDO = #{nyeondo}
+		                    and A.GWAJEONG_GB = #{gwajeongGb}
+		                    and A.CHASU = #{chasu}
+		                    and not exists(
+		                          select *
+		                            from CS_USERROLE_M Z
+		                           where Z.USER_ID = A.USER_ID
+		                             and Z.ROLE_CD in('PI0004'))) U
+		 where 1 = 1
+		   and R.ROLE_CD = 'PI0003';
+		   
+		/* 권한부여 : 입영훈련 교관 */
+		insert into CS_USERMENU_M
+		(
+			USER_ID, EOPMU_CD, MENU_CD, SUNBEON,
+			UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
+			INPUT_ID, INPUT_DT,
+			START_DT, START_TIME, END_DT, END_TIME,
+			SEARCH_YN, INSERT_YN, UPDATE_YN,
+			DELETE_YN, PRINT_YN, EXCEL_YN,
+			PERMISSION, BIGO
+		)
+		select distinct U.USER_ID
+		      ,R.EOPMU_CD
+		      ,R.MENU_CD
+		      ,(select nvl(max(SUNBEON), 0) + 1
+		          from CS_USERMENU_M
+		         where USER_ID = U.USER_ID
+		           and EOPMU_CD = R.EOPMU_CD
+		           and MENU_CD = R.MENU_CD) as SUNBEON
+		      ,#{updateId}
+		      ,SYSTIMESTAMP as UPDATE_DT
+		      ,#{updatePg}
+		      ,#{updateIp}
+		      ,#{inputId}
+		      ,SYSTIMESTAMP as INPUT_DT
+		      ,replace(#{startDt}, '-', '')
+		      ,replace(#{startTime}, ':', '')
+		      ,replace(#{endDt}, '-', '')
+		      ,replace(#{endTime}, ':', '')
+		      ,'Y' as SEARCH_YN
+		      ,'Y' as INSERT_YN
+		      ,'Y' as UPDATE_YN
+		      ,'Y' as DELETE_YN
+		      ,'Y' as PRINT_YN
+		      ,'Y' as EXCEL_YN
+		      ,'63' as PERMISSION
+		      ,U.CHASU_ILJEONG as BIGO
+		  from CS_ROLEMENU_M R
+		      ,(select distinct NYEONDO || GWAJEONG_GB || CHASU as CHASU_ILJEONG
+		                       ,USER_ID
+		                   from AA_GWAJE_GYOGWAN_M A
+		                  where 1 = 1
+		                    and A.NYEONDO = #{nyeondo}
+		                    and A.GWAJEONG_GB = #{gwajeongGb}
+		                    and A.CHASU = #{chasu}
+		                    and not exists(
+		                          select *
+		                            from CS_USERROLE_M Z
+		                           where Z.USER_ID = A.USER_ID
+		                             and Z.ROLE_CD in('ZZ0025'))) U
+		 where 1 = 1
+		   and R.ROLE_CD = 'PI0000';
+	</update>
+	
+	<!-- 교관/훈육관 권한 초기화 -->
+	<update id="clearInstructorAuth" parameterType="map">
+		/* 해당 훈련 차수로 부여된 권한 회수 */
+		delete from CS_USERMENU_M X where BIGO = #{nyeondo} || #{gwajeongGb} || #{chasu};
+	</update>
+</mapper>
