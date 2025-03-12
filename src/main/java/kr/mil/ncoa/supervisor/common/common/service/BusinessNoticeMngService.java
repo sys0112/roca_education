@@ -27,26 +27,52 @@ public class BusinessNoticeMngService {
 	    // 업무공지 리스트 가져오기
 	    public ReturnHashMap selectBusinessNoticeMngList(ParamMap paramMap) {
 	        ReturnHashMap resultMap = new ReturnHashMap();
-	        List<EgovMap> list = commonDao.selectList(NAMESPACE, "selectBusinessNoticeList", paramMap);
+	        String startDt = paramMap.getAsString("startDt").replaceAll("-", "");
+			String endDt = paramMap.getAsString("endDt").replaceAll("-", "");
+			// startDt String 형태 변환
+			paramMap.put("startDt", startDt);
+			// endDt String 형태 변환
+			paramMap.put("endDt", endDt);
+			
+	        
+	        List<EgovMap> list = commonDao.selectList(NAMESPACE, "selectBusinessNoticeMngList", paramMap);
 	        resultMap.put("resultList", list);
 	        return resultMap;
 	    }
 	    
-	    // 업무공지 등록
-	    public ReturnHashMap insertBusinessNoticeMng(ParamMap paramMap) {
-	        ReturnHashMap resultMap = new ReturnHashMap();
-	        int resultCount = commonDao.insert(NAMESPACE, "insertBusinessNoticeMng", paramMap);
-	        resultMap.put("resultCode", resultCount > 0 ? "0" : "-1");
-	        resultMap.put("resultMsg", resultCount > 0 ? "저장 성공" : "저장 실패");
-	        return resultMap;
-	    }
-	    
-	    // 업무공지 수정
-	    public ReturnHashMap updateBusinessNoticeMng(ParamMap paramMap) {
-	        ReturnHashMap resultMap = new ReturnHashMap();
-	        int resultCount = commonDao.update(NAMESPACE, "updateBusinessNoticeMng", paramMap);
-	        resultMap.put("resultCode", resultCount > 0 ? "0" : "-1");
-	        resultMap.put("resultMsg", resultCount > 0 ? "수정 성공" : "수정 실패");
+	    // 업무공지 저장
+	    public ReturnHashMap saveBusinessNoticeMng(List<Map<String, Object>> paramMapList) {
+	    	ReturnHashMap resultMap = new ReturnHashMap();
+			
+			int resultCount = 0;
+			try {				
+
+				for (int i = 0; i < paramMapList.size(); i++) {
+					// 사용자 IP
+					paramMapList.get(i).put("updateIp", EgovHttpRequestHelper.getRequestIp());
+					// 사용자 ID
+					paramMapList.get(i).put("inputId", SessionUtil.getUserId());
+					paramMapList.get(i).put("updateId", SessionUtil.getUserId());
+					// 수정 URI
+					paramMapList.get(i).put("updatePg", EgovHttpRequestHelper.getRequestURI());
+					
+				}
+				
+				// 저장 처리
+				Map<String, Object> paramMap = new HashMap<String, Object>();
+				paramMap.put("dataList", paramMapList);
+				resultCount = commonDao.update(NAMESPACE, "saveBusinessNoticeMng", paramMap);
+				if (resultCount > -1) {
+					resultMap.put("resultCode", "0");
+					resultMap.put("resultMsg" , "등록 되었습니다.");
+				} else {
+					resultMap.put("resultCode", "-1");
+					resultMap.put("resultMsg" , "등록에 실패하였습니다.");
+				}
+			} catch (Exception e) {
+				log.info("insertAnnouncement error!");
+			}
+
 	        return resultMap;
 	    }
 	    
@@ -61,6 +87,8 @@ public class BusinessNoticeMngService {
 	    
 	    // 수정 및 삭제 권한 체크
 	    public boolean hasEditPermission(ParamMap paramMap) {
+	    	paramMap.put("inputId", SessionUtil.getUserId());
+	    	System.out.println("paramMap : " + paramMap.getMap());
 	        int count = commonDao.selectOne(NAMESPACE, "checkEditPermission", paramMap);
 	        return count > 0;
 	    }

@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="supervisor.common.common.businessNoticeMng">
+
+    <!-- 업무공지 리스트 조회 -->
+    <select id="selectBusinessNoticeMngList" parameterType="map" resultType="egovMap">
+        select NYEONDO, SUNBEON, ILJEONG_NM, ILJEONG_NAEYONG, START_DT, START_TIME, END_DT, END_TIME,
+               JAKSEONG_ID, coalesce (
+				(select USER_NM from cs_users_v1 where USER_ID = JAKSEONG_ID),
+				(select USER_NM from cs_users_v2 where USER_ID = JAKSEONG_ID),
+				(select USER_NM from cs_users_v3 where USER_ID = JAKSEONG_ID),
+				(select USER_NM from cs_users_v4 where USER_ID = JAKSEONG_ID)
+			) as JAKSEONG_NM,
+               JAKSEONG_DT, JAKSEONG_BUSEO_CD,
+               (select BUSEO_NM from CS_BUSEO_M where BUSEO_CD =CS.JAKSEONG_BUSEO_CD) as JAKSEONG_BUSEO_NM
+        from CS_ILJEONG_GONGI_M CS
+        where (START_DT between #{startDt} and #{startDt} or END_DT between #{startDt} and #{endDt})
+          and (ILJEONG_NM like '%'||#{jemok}||'%' or ILJEONG_NAEYONG like '%'||#{jemok}||'%')
+        order by START_DT desc, ILJEONG_NM
+    </select>
+    
+    <update id="saveBusinessNoticeMng" parameterType="map">
+		<foreach collection="dataList" item="item" separator=" ">
+			<if test='item.stat == "C"'>
+				insert into CS_ILJEONG_GONGI_M (
+			        NYEONDO, 
+			        SUNBEON, 
+			        UPDATE_ID, 
+			        UPDATE_DT, 
+			        UPDATE_PG, 
+			        UPDATE_IP,
+			        INPUT_ID, 
+			        INPUT_DT, 
+			        ILJEONG_NM, 
+			        ILJEONG_NAEYONG, 
+			        START_DT, 
+			        START_TIME, 
+			        END_DT, 
+			        END_TIME,
+			        JAKSEONG_ID, 
+			        JAKSEONG_DT, 
+			        JAKSEONG_BUSEO_CD
+		        )
+		        values (
+		            left(replace(#{item.startDt}, '-', ''),4), 
+		            (select nvl(max(SUNBEON),0)+1 from CS_ILJEONG_GONGI_M where NYEONDO = left(replace(#{item.startDt}, '-', ''),4)),
+		            #{item.inputId}, 
+		            SYSTIMESTAMP, 
+		            #{item.updatePg}, 
+		            #{item.updateIp}, 
+		            #{item.inputId}, 
+		            SYSTIMESTAMP,
+		            #{item.iljeongNm}, 
+		            #{item.iljeongNaeyong}, 
+		            replace(#{item.startDt}, '-', ''), 
+		            '', 
+		            replace(#{item.endDt}, '-', ''), 
+		            '',
+		            #{item.inputId}, to_char(now(), 'yyyymmdd'),
+					coalesce (
+						(select BUSEO_CD from cs_users_v1 where USER_ID = #{item.inputId}),
+						(select BUSEO_CD from cs_users_v2 where USER_ID = #{item.inputId}),
+						(select BUSEO_CD from cs_users_v3 where USER_ID = #{item.inputId}),
+						(select BUSEO_CD from cs_users_v4 where USER_ID = #{item.inputId})
+					)
+		        )
+			</if>
+			<if test='item.stat == "U"'>
+				update CS_ILJEONG_GONGI_M
+		        set UPDATE_ID = #{item.inputId},
+		            UPDATE_DT = SYSTIMESTAMP,
+		            UPDATE_PG = #{item.updatePg},
+		            UPDATE_IP = #{item.updateIp},
+		            ILJEONG_NM = #{item.iljeongNm},
+		            ILJEONG_NAEYONG = #{item.iljeongNaeyong},
+		            START_DT = replace(#{item.startDt}, '-', ''),
+		            START_TIME = '',
+		            END_DT = replace(#{item.endDt}, '-', ''),
+		            END_TIME = ''
+		        where NYEONDO = #{item.nyeondo} and SUNBEON = #{item.sunbeon}
+			</if>
+		</foreach>
+	</update>
+	
+	<!-- 업무공지 삭제 -->
+    <delete id="deleteBusinessNoticeMng" parameterType="map">
+        delete from CS_ILJEONG_GONGI_M where NYEONDO=#{nyeondo} and SUNBEON=#{sunbeon}
+    </delete>
+    
+    <!-- 업무공지 본인 확인 -->
+    <select id="checkEditPermission" parameterType="map" resultType="int">
+    	select count(*) from CS_ILJEONG_GONGI_M CS where JAKSEONG_ID = #{inputId}
+    </select>
+</mapper>

@@ -64,38 +64,6 @@ public class BusinessNoticeMngController {
 		
 		return resultMap;
 	}
-	
-	// 업무공지 등록
-	@RequestMapping(value ="/supervisor/common/common/businessNoticeMng/insertBusinessNoticeMngList.do")
-	public @ResponseBody ReturnHashMap insertBusinessNoticeMng(ParamMap paramMap) {
-		ReturnHashMap resultMap = new ReturnHashMap();
-
-		// 사용자권한 처리
-		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
-		if (!isAuthenticated) {
-			resultMap.put("resultCode", "-9999");
-			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
-			return resultMap;
-		}
-		
-		resultMap = businessNoticeMngService.insertBusinessNoticeMng(paramMap);
-		
-		return resultMap;
-	}
-	
-	// 업무공지 수정
-    @RequestMapping(value ="/supervisor/common/common/businessNoticeMng/updateBusinessNoticeMngList.do")
-    public @ResponseBody ReturnHashMap updateBusinessNoticeMng(ParamMap paramMap) {
-        ReturnHashMap resultMap = new ReturnHashMap();
-        Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
-        if (!isAuthenticated) {
-            resultMap.put("resultCode", "-9999");
-            resultMap.put("resultMsg", "세션이 종료되어 로그인 페이지로 이동합니다.");
-            return resultMap;
-        }
-        resultMap = businessNoticeMngService.updateBusinessNoticeMng(paramMap);
-        return resultMap;
-    }
     
 	// 업무공지 삭제
 	@RequestMapping(value ="/supervisor/common/common/businessNoticeMng/deleteBusinessNoticeMngList.do")
@@ -120,4 +88,22 @@ public class BusinessNoticeMngController {
 		
 		return resultMap;
 	}
+	
+	// 업무공지 저장
+		@RequestMapping(value ="/supervisor/common/common/businessNoticeMng/saveBusinessNoticeMng.do")
+		public @ResponseBody ReturnHashMap saveCode(List<Map<String, Object>> paramMapList) {
+			ReturnHashMap resultMap = new ReturnHashMap();
+
+			// 사용자권한 처리
+			Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+			if (!isAuthenticated) {
+				resultMap.put("resultCode", "-9999");
+				resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+				return resultMap;
+			}
+			
+			resultMap = businessNoticeMngService.saveBusinessNoticeMng(paramMapList);
+
+			return resultMap;
+		}
 }
