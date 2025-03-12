@@ -34,6 +34,8 @@ public class LoginUserVO implements Serializable {
 	String logPrint   = null;   // 로그저장범위(출력)
 	String logMenu    = null;   // 로그저장범위(메뉴접속)
 	String hakgunChkYn= null;   // 학군단체크여부
+	String adminYn	  = null;   // 관리자여부
+	String rntcYn	  = null;   // 학군단여부
 	
     public void setAllMap(EgovMap userInfo) {
     	this.userId     = StringUtil.nvl( userInfo.get("userId"     ), "" );
@@ -55,6 +57,8 @@ public class LoginUserVO implements Serializable {
     	this.logPrint   = StringUtil.nvl( userInfo.get("logPrint"   ), "" );
     	this.logMenu    = StringUtil.nvl( userInfo.get("logMenu"    ), "" );
     	this.hakgunChkYn= StringUtil.nvl( userInfo.get("hakgunChkYn"), "" );
+    	this.adminYn    = StringUtil.nvl( userInfo.get("adminYn"    ), "" );
+    	this.rntcYn     = StringUtil.nvl( userInfo.get("rntcYn"     ), "" );
     }
     
     public HashMap<String, String> toMap() {
@@ -79,6 +83,8 @@ public class LoginUserVO implements Serializable {
         resultMap.put( "logPrint"   , logPrint   );
         resultMap.put( "logMenu"    , logMenu    );
         resultMap.put( "hakgunChkYn", hakgunChkYn);
+        resultMap.put( "adminYn"    , adminYn);
+        resultMap.put( "rntcYn"     , rntcYn);
         
     	return resultMap;
     }
@@ -106,6 +112,8 @@ public class LoginUserVO implements Serializable {
         resultJson.put( "logPrint"   , logPrint   );
         resultJson.put( "logMenu"    , logMenu    );
         resultJson.put( "hakgunChkYn", hakgunChkYn);
+        resultJson.put( "adminYn"    , adminYn);
+        resultJson.put( "rntcYn"     , rntcYn);
 
     	return resultJson;
     }
