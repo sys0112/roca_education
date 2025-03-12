@@ -191,29 +191,23 @@ var supervisorBusinessNoticeMng = {
 			supervisorBusinessNoticeMng.pagination01.movePageTo(1);
 		});
 
-		// 클릭 이벤트 처리
-		supervisorBusinessNoticeMng.grid01.onClick.subscribe(function (e, args) {
-			// 변경사항 반영
-			supervisorBusinessNoticeMng.grid01.getEditController().commitCurrentEdit();
-
-			var item = supervisorBusinessNoticeMng.dataView01.getItem(args.row);
-	    	    	
-	    	// 상세정보 팝업열기 버튼
-	    	if (args.cell == 6) {
-			  	if (e.getNativeEvent().target.classList.contains("btnSearch")) {
-			  		supervisorBusinessNoticeMng.viewDetail(item);
-			  	}
-	    	}
+		supervisorBusinessNoticeMng.grid01.onCellChange.subscribe(function (e, args) {
+			// 해당 Row의 stat="R" 이면 "U"로 변경
+			var activePage = supervisorBusinessNoticeMng.pagination01.getCurrentPage();
+			var activeRow = supervisorBusinessNoticeMng.grid01.activeRow + (supervisorBusinessNoticeMng.pagination01._options.itemsPerPage * (supervisorBusinessNoticeMng.pagination01.getCurrentPage() - 1));
+			if (args.item.stat == "R") supervisorBusinessNoticeMng.dataView01.items[activeRow].stat = "U";
 		});
 	},
-
+	//---------------------------------------------------
+	// 리스트 조회
+	//---------------------------------------------------
 	selectList01 : function() {
 		var ajaxOption = {
 			url : contextRoot + "/supervisor/common/common/businessNoticeMng/selectBusinessNoticeMngList.do",
 			data : {
-				jemok: $('#supervisorBusinessNoticeMng').find("#s_jemok").val(),
-				S_START_DT: $('#supervisorBusinessNoticeMng').find("#s_start_dt").val(),
-				S_END_DT: $('#supervisorBusinessNoticeMng').find("#s_end_dt").val()
+				jemok: $('#supervisorBusinessNoticeMng').find("#S_JEMOK").val(),
+				startDt: $('#supervisorBusinessNoticeMng').find("#S_START_DT").val(),
+				endDt: $('#supervisorBusinessNoticeMng').find("#S_END_DT").val()
 			},
 			success : supervisorBusinessNoticeMng.selectListCallback01
 		};
@@ -272,7 +266,7 @@ var supervisorBusinessNoticeMng = {
 	dataSave01 : function() {
 		// 변경사항 반영
 		supervisorBusinessNoticeMng.grid01.getEditController().commitCurrentEdit();
-
+		var items = supervisorBusinessNoticeMng.grid01.data.items;
 		var data = [];
 		if (!supervisorBusinessNoticeMng.checkValid01(data)) return;
 		
@@ -280,14 +274,15 @@ var supervisorBusinessNoticeMng = {
 			warningModal.show("확인", "저장할 데이터가 없습니다.");
 			return;
 		}
-		
+		console.log(items[0]);
 		confirmModal.show("저장확인", "변경사항을 저장 하시겠습니까?");
 		$("#confirmModal").find(".confirm").off("click").on("click", function() {
 			var ajaxOption = {
-				url : contextRoot + "/supervisor/common/common/businessNoticeMng/insertBusinessNoticeMngList.do",
+				url : contextRoot + "/supervisor/common/common/businessNoticeMng/saveBusinessNoticeMng.do",
 				data : {"dataList": JSON.stringify(data)},
 				success : supervisorBusinessNoticeMng.saveCallback01
 			};
+			
 			ajaxRequest(ajaxOption);
 		});
 	},
@@ -358,6 +353,51 @@ var supervisorBusinessNoticeMng = {
 		}
 		
 		return true;
+	},
+	
+	//---------------------------------------------------
+	// Row 삭제
+	//---------------------------------------------------
+	rowDelete01 : function() {
+		if (supervisorBusinessNoticeMng.grid01.data.items.length == 0) {
+			warningModal.show("확인", "삭제할 데이터가 없습니다.");
+		} else if (supervisorBusinessNoticeMng.grid01.activeRow === undefined || supervisorBusinessNoticeMng.grid01.activeRow === null) {
+			warningModal.show("확인", "삭제할 데이터를 선택하십시오.");
+		} else {
+			// 변경사항 반영
+			supervisorBusinessNoticeMng.grid01.getEditController().commitCurrentEdit();
+			
+			var activePage = supervisorBusinessNoticeMng.pagination01.getCurrentPage();
+			var activeRow = supervisorBusinessNoticeMng.grid01.activeRow + (supervisorBusinessNoticeMng.pagination01._options.itemsPerPage * (supervisorBusinessNoticeMng.pagination01.getCurrentPage() - 1));
+			
+			// 신규  Row이면 바로 삭제
+			if (supervisorBusinessNoticeMng.grid01.data.items[activeRow].stat == "C") {
+				supervisorBusinessNoticeMng.dataView01.deleteItem(supervisorBusinessNoticeMng.grid01.data.items[activeRow].id);
+				supervisorBusinessNoticeMng.grid01.invalidate();
+				supervisorBusinessNoticeMng.pagination01.reset(supervisorBusinessNoticeMng.grid01.data.items.length);
+				supervisorBusinessNoticeMng.pagination01.movePageTo(activePage);
+				return;
+			}
+			
+			confirmModal.show("삭제확인", "[" + supervisorBusinessNoticeMng.grid01.data.items[activeRow].iljeongNm + "] 삭제 하시겠습니까?");
+			$("#confirmModal").find(".confirm").off("click").on("click", function() {
+				var ajaxOption = {
+					url : contextRoot + "/supervisor/common/common/businessNoticeMng/deleteBusinessNoticeMngList.do",
+					data : supervisorBusinessNoticeMng.grid01.data.items[activeRow],
+					success : supervisorBusinessNoticeMng.deleteCallback01
+				};
+				ajaxRequest(ajaxOption);
+			});
+		}
+	},
+	deleteCallback01 : function(responseData) {
+		if (responseData.resultCode == "0") {
+			alertModal.show("확인", responseData.resultMsg);
+			// 삭제 성공이므로 재조회
+			supervisorBusinessNoticeMng.selectList01();
+		} else {
+			dangerModal.show("확인", responseData.resultMsg);
+		}
 	},
 };
 
