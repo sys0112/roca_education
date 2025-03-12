@@ -740,6 +740,18 @@ function parentIdx(arrays, col, text) {
 }
 
 //==================================================
+// 두 날짜사이 일수 구하기
+//==================================================
+function getDaysDifference(date1, date2) {
+	var startDate = new Date(date1);
+	var endDate = new Date(date2);
+	var diffTime = endDate.getTime() - startDate.getTime();
+	var diffDays = diffTime / (1000 * 60 * 60 * 24);
+	
+	return diffDays;
+}
+
+//==================================================
 // form validation
 //==================================================
 function formValid(form) {
