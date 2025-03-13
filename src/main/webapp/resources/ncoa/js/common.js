@@ -300,21 +300,23 @@ $.fn.setCommonCodeList = function(params) {
     
     var ajaxOption = {
 		url : url,
-		data : { codeLvl : params.codeLvl
-				,daeCd  : params.daeCd
-				,soCd   : params.soCd
-				,sayongYn : params.sayongYn
-				,item01 : params.item01 
-				,item02 : params.item02 
-				,item03 : params.item03 
-				,item04 : params.item04 
-				,item05 : params.item05 
-				,item06 : params.item06 
-				,item07 : params.item07 
-				,item08 : params.item08 
-				,item09 : params.item09 
-				,item10 : params.item10
-				,s_sysGb: params.s_sysGb
+		data : { codeLvl 		: params.codeLvl
+				,daeCd  		: params.daeCd
+				,soCd   		: params.soCd
+				,sayongYn 		: params.sayongYn
+				,item01 		: params.item01 
+				,item02 		: params.item02 
+				,item03 		: params.item03 
+				,item04 		: params.item04 
+				,item05			: params.item05 
+				,item06 		: params.item06 
+				,item07 		: params.item07 
+				,item08 		: params.item08 
+				,item09			: params.item09 
+				,item10 		: params.item10
+				,s_sysGb		: params.s_sysGb
+				,s_year 		: params.s_year
+				,s_gwajeongGb	: params.s_gwajeongGb
 			},
 		showsLoadingImage : false,
 		success : function (responseData, resultList) {
