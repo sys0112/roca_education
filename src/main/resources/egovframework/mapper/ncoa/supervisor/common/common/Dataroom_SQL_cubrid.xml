@@ -11,7 +11,12 @@
 				CS.ORG_BOARD_NO,
 				to_char(to_date(decode(CS.JAKSEONG_DT, '00000000', null, '', null, CS.JAKSEONG_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as JAKSEONG_DT,
 				CS.JAKSEONG_ID,
-				(select USER_NM from CS_USERS_V where USER_ID = CS.JAKSEONG_ID) as JAKSEONG_NM,
+				coalesce (
+					(select USER_NM from cs_users_v1 where USER_ID = JAKSEONG_ID),
+					(select USER_NM from cs_users_v2 where USER_ID = JAKSEONG_ID),
+					(select USER_NM from cs_users_v3 where USER_ID = JAKSEONG_ID),
+					(select USER_NM from cs_users_v4 where USER_ID = JAKSEONG_ID)
+				) as JAKSEONG_NM,
 				CS.JAKSEONG_BUSEO_CD,
 				(select BUSEO_NM from CS_BUSEO_M where BUSEO_CD = CS.JAKSEONG_BUSEO_CD ) as JAKSEONG_BUSEO_NM,
 				CS.JEMOK,
