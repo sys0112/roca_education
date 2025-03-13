@@ -11,7 +11,7 @@
 			<div class="modal-body">
 				<div class="card mb-1">
 					<div class="card-body" style="padding: 8px;">
-						<form class="form-valid" name="detailDataroomForm" id="detailDataroomForm">
+						<form class="form-valid" name="detailDataroomForm" id="detailDataroomForm" onSubmit="return false;">
 							<input type="hidden" name="stat" id="stat" />
 							<input type="hidden" name="fileId" id="fileId" />
 							<input type="hidden" name="boardGb" id="boardGb" />

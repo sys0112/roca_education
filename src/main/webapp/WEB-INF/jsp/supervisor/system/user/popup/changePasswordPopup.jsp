@@ -14,7 +14,7 @@
 			<div class="modal-body">
 				<div class="card mb-1">
 					<div class="card-body" style="padding: 8px;">
-						<form class="form-valid" name="changePasswordForm" id="changePasswordForm">
+						<form class="form-valid" name="changePasswordForm" id="changePasswordForm" onSubmit="return false;">
 							<div class="row mb-3">
 								<div class="col-sm-6">
 									<label for="userId" class="form-label">아이디</label>
