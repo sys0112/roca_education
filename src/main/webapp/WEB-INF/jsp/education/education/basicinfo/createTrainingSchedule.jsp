@@ -35,7 +35,7 @@
 		<div class="card-body" style="padding: 8px;">
 			<div class="row align-items-center">
 				<div class="col-sm-1">
-					<input type="number" size="4" maxlength="4" value="${SYSDATE.substring(0, 4)}" class="form-control form-control-sm" name="s_year" id="s_year" title="연도 입력" />
+					<input type="number" size="4" maxlength="4" value="${SYSDATE.substring(0, 4)}" class="form-control form-control-sm text-center" name="s_year" id="s_year" title="연도 입력" />
 				</div>
 				<div class="col-sm-auto">
 					<select class="form-select form-select-sm" name="s_gwajeongGb" id="s_gwajeongGb" title="과정구분 선택"></select>
