@@ -317,6 +317,7 @@ $.fn.setCommonCodeList = function(params) {
 				,s_sysGb		: params.s_sysGb
 				,s_year 		: params.s_year
 				,s_gwajeongGb	: params.s_gwajeongGb
+				,s_jangbiGb		: params.s_jangbiGb
 			},
 		showsLoadingImage : false,
 		success : function (responseData, resultList) {
