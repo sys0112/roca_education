@@ -11,7 +11,8 @@
 		    JANGBI_BUNRYU_NM,
 		    SAYONG_YN,
 		    Sort,
-		    BIGO
+		    BIGO,
+		    (select CODE_NM from CS_COMMON_C where DAE_CD = 'ES020' and SO_CD = JANGBI_GB) as JANGBI_GB_NM
 		 FROM ES_JANGBI_BUNRYU_C
 		where 1 = 1
 		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jangbiGb)">
