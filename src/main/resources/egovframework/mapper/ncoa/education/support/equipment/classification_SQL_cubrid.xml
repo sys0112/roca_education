@@ -56,7 +56,7 @@
 	            )
 				values
 				(
-				    LPAD((select TO_NUMBER(max(JANGBI_BUNRYU_CD)) + 1 from ES_JANGBI_BUNRYU_C), 4, '0'),
+				    LPAD((select nvl(max(JANGBI_BUNRYU_CD), 0) + 1 from ES_JANGBI_BUNRYU_C), 4, '0'),
 				    #{item.updateId},
 				    SYSTIMESTAMP,
 				    #{item.updatePg},
