@@ -259,7 +259,7 @@ var educationClassification = {
 	//---------------------------------------------------
 	selectList01 : function() {
 		var ajaxOption = {
-			url : contextRoot + "/education/support/equipment/selectClassificationList.do",
+			url : contextRoot + "/education/support/equipment/classification/selectClassificationList.do",
 			data : {
 				s_jangbiGb	: $("#educationClassification").find("#s_jangbiGb").val(),
 				s_name		: $("#educationClassification").find("#s_name").val(),
@@ -350,7 +350,7 @@ var educationClassification = {
 			confirmModal.show("삭제확인", "[" + educationClassification.grid01.data.items[activeRow].jangbiBunryuNm + "] 삭제 하시겠습니까?");
 			$("#confirmModal").find(".confirm").off("click").on("click", function() {
 				var ajaxOption = {
-					url : contextRoot + "/education/support/equipment/deleteClassification.do",
+					url : contextRoot + "/education/support/equipment/classification/deleteClassification.do",
 					data : educationClassification.grid01.data.items[activeRow],
 					success : educationClassification.deleteCallback01
 				};
@@ -386,7 +386,7 @@ var educationClassification = {
 		confirmModal.show("저장확인", "변경사항을 저장 하시겠습니까?");
 		$("#confirmModal").find(".confirm").off("click").on("click", function() {
 			var ajaxOption = {
-				url : contextRoot + "/education/support/equipment/saveClassification.do",
+				url : contextRoot + "/education/support/equipment/classification/saveClassification.do",
 				data : {"dataList": JSON.stringify(data)},
 				success : educationClassification.saveCallback01
 			};

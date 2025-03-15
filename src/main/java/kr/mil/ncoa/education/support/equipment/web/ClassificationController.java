@@ -59,7 +59,7 @@ public class ClassificationController {
 	}
 	
 	// 교육장비/보조재 분류 리스트 가져오기
-	@RequestMapping(value ="/education/support/equipment/selectClassificationList.do")
+	@RequestMapping(value ="/education/support/equipment/classification/selectClassificationList.do")
 	public @ResponseBody ReturnHashMap selectClassificationList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -77,7 +77,7 @@ public class ClassificationController {
 	}
 
 	// 교육장비/보조재 분류 삭제
-	@RequestMapping(value ="/education/support/equipment/deleteClassification.do")
+	@RequestMapping(value ="/education/support/equipment/classification/deleteClassification.do")
 	public @ResponseBody ReturnHashMap deleteClassification(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -95,7 +95,7 @@ public class ClassificationController {
 	}
 
 	// 교육장비/보조재 분류 저장
-	@RequestMapping(value ="/education/support/equipment/saveClassification.do")
+	@RequestMapping(value ="/education/support/equipment/classification/saveClassification.do")
 	public @ResponseBody ReturnHashMap saveClassification(List<Map<String, Object>> paramMapList) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
