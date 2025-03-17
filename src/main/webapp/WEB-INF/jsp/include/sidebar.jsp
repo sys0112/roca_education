@@ -6,7 +6,7 @@
 				</div>
 				<div style="text-align: center;">
 					<h4 class="logo-text">육군부사관학교</h4>
-					<h4 class="logo-text-small">교육정보종합시스템</span>
+					<h4 class="logo-text-small">교육정보종합시스템</h4>
 				</div>
 					<div class="toggle-icon ms-auto"><i class='bx bx-arrow-back'></i>
 				</div>
@@ -14,7 +14,7 @@
 			<!--navigation-->
 			<ul class="metismenu" id="menu">
 				<div class="myMenuBtn" style="outline: none; display: flex;">
-					<table cellpadding="0px" cellspacing="0px" summary="" style="width:230px;table-layout:fixed;">
+					<table style="width:230px;table-layout:fixed;">
 						<tr>
 							<td style="height:27px;">
 								<div style="width:100%;padding:0px 0px;">
@@ -29,7 +29,7 @@
 						</tr>
 					</table>
 				</div>
-				<div id="menuGrid" class="slick-container" style="width: 100%; height: calc(100vh - 60px - 27px - 20px);"></div>
+				<div id="menuGrid" class="slick-container" style="width: 100%; height: calc(100vh - 60px - 30px - 20px);"></div>
 			</ul>
 			<!--end navigation-->
 		</div>
@@ -106,13 +106,8 @@
 	];
 
 	var options = {
-		//headerRowHeight: 25,
-		//showHeaderRow: false,
-	  	//editable: true,
-	  	//enableAddRow: true,
 	  	enableCellNavigation: false,
-	  	asyncEditorLoading: false,
-	  	//autoHeight: true,
+	  	forceFitColumns: true,
 	};
 
 	var percentCompleteThreshold = 0;
