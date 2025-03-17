@@ -6,7 +6,7 @@
 	<!-- 교육장비/교보재 리스트 가져오기 -->
 	<select id="selectEquipmentList" parameterType="map" resultType="egovMap">
 		select
-			A.DEUNGROK_NO,
+			SUBSTRING(A.DEUNGROK_NO, 1, 4)||'-'||SUBSTRING(A.DEUNGROK_NO, 5, 2)||'-'||SUBSTRING(A.DEUNGROK_NO, 7, 3)||'-'||SUBSTRING(A.DEUNGROK_NO, 10, 2) as DEUNGROK_NO,
 			A.JANGBI_CD,
 			to_char(to_date(decode(A.DEUNGROK_DT, '00000000', null, '', null, A.DEUNGROK_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as DEUNGROK_DT,
 			A.JANGBI_SANGTAE,
@@ -14,10 +14,12 @@
 			A.GUIPCHEO,
 			to_char(to_date(decode(A.GUIP_DT, '00000000', null, '', null, A.GUIP_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as  GUIP_DT,
 			A.LOT_NO,
-		    A.SURYANG,
+		    format(A.SURYANG, 0) as SURYANG,
 		    A.BIGO,
 		    C.JANGBI_GB,
+		    (select CODE_NM from CS_COMMON_C where DAE_CD = 'ES020' and SO_CD = C.JANGBI_GB) as JANGBI_GB_NM,
 		    C.JANGBI_BUNRYU_CD,
+		    C.JANGBI_BUNRYU_NM,
 		    B.JANGBI_NM,
 		    B.TONGJE_GB
 		from
@@ -41,20 +43,33 @@
 		order by DEUNGROK_NO
 	</select>
 	
-	<!-- 교육장비/보조재 대여이력 체크 -->
+	<!-- 교육장비/교보재 대여이력 체크 -->
 	<select id="checkCount" parameterType="map" resultType="int">
 		select count(*)
 		  from ES_JANGBI_DAEYEO_SUB_M
-		 where DEUNGROK_NO = #{deungrokNo}
+		 where DEUNGROK_NO = replace(#{deungrokNo}, '-', '')
 	</select>
 
-	<!-- 교육장비/보조재 삭제 -->
+	<!-- 교육장비/교보재 삭제 -->
 	<delete id="deleteEquipment" parameterType="map">
 		delete from ES_JANGBI_GWANRI_M
-		 where DEUNGROK_NO = #{deungrokNo}
+		 where DEUNGROK_NO = replace(#{deungrokNo}, '-', '')
 	</delete>	
 
-	<!-- 교육장비/보조재 저장 -->
+	<!-- 교육장비/교보재 폐기처리 -->
+	<update id="discardEquipment" parameterType="map">
+		<foreach collection="dataList" item="item" separator=" ">
+			update ES_JANGBI_GWANRI_M
+			   set JANGBI_SANGTAE = '99'
+			   	  ,UPDATE_ID = #{item.updateId}
+			      ,UPDATE_DT = SYSTIMESTAMP
+			      ,UPDATE_PG = #{item.updatePg}
+			      ,UPDATE_IP = #{item.updateIp}
+			 where DEUNGROK_NO = replace(#{item.deungrokNo}, '-', '');
+		</foreach>
+	</update>
+
+	<!-- 교육장비/교보재 저장 -->
 	<update id="saveEquipment" parameterType="map">
 		<foreach collection="dataList" item="item" separator=" ">
 			<if test='item.stat == "C"'>
@@ -78,7 +93,7 @@
 				    #{item.updateId}, SYSTIMESTAMP, #{item.updatePg}, #{item.updateIp},
 				    #{item.inputId}, SYSTIMESTAMP,
 				    #{item.jangbiCd}, #{item.jangbiSangtae}, #{item.jehanGb}, #{item.guipcheo},
-				    replace(#{item.guipDt}, '-', ''), #{item.lotNo}, #{item.suryang},
+				    replace(#{item.guipDt}, '-', ''), #{item.lotNo}, replace(#{item.suryang}, ',', ''),
 				    #{item.bigo}
 				);
 			</if>
@@ -94,9 +109,9 @@
 				      ,GUIPCHEO = #{item.guipcheo}
 				      ,GUIP_DT = replace(#{item.guipDt}, '-', '')
 				      ,LOT_NO = #{item.lotNo}
-				      ,SURYANG = #{item.suryang}
+				      ,SURYANG = replace(#{item.suryang}, ',', '')
 				      ,BIGO = #{item.bigo}
-				 where DEUNGROK_NO = #{item.deungrokNo};
+				 where DEUNGROK_NO = replace(#{item.deungrokNo}, '-', '');
 			</if>
 		</foreach>
 	</update>	
