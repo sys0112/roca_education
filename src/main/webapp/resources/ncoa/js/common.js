@@ -19,12 +19,33 @@ function setInputFormat() {
 	  	var val = e.target.value.replace(/\D/g, "");
 	  	e.target.value = val;
 	});
+
+    // 숫자와 소수점만 입력
+	$(".num-dot").off("input").on("input", function(e) {
+		var val = e.target.value;
+		// 이미 소수점 입력되었는지 확인
+		if (val.match(/\./g)?.length > 1) {
+		  	// 마지막 입력된 소수점 제외
+		  	val = val.substring(0, val.length - 1);
+		} else {
+		  	// 사용자 입력값은 모두숫자와 소수점만 받는다.(나머지는 ""처리)
+		  	val = val.replace(/[^0-9.]/g, "");
+		}
+	  	e.target.value = val;
+	});
 	
 	// 영문만 입력
 	$(".only-eng").off("input").on("input", function(e) {
 	  	// 사용자 입력값은 모두 영문만 받는다.(나머지는 ""처리)
 	  	var val = e.target.value.replace(/[^a-z]/gi, "");
 	  	e.target.value = val;
+	});
+
+	// 영문 대문자만 입력
+	$(".only-engUpper").off("input").on("input", function(e) {
+	  	// 사용자 입력값은 모두 영문만 받는다.(나머지는 ""처리)
+	  	var val = e.target.value.replace(/[^a-z]/gi, "");
+	  	e.target.value = val.toUpperCase();
 	});
 
 	// 한글만 입력
