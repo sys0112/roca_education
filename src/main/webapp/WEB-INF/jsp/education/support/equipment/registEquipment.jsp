@@ -41,7 +41,7 @@
 					<select class="form-select form-select-sm" name="s_jangbiBunryuCd" id="s_jangbiBunryuCd" title="장비분류 선택"></select>
 				</div>
 				<div class="col-sm-auto">
-					<input type="text" class="form-control form-control-sm" placeholder="교육장비/보조재명 입력..." name="s_name" id="s_name" title="교육장비/보조재명 입력" />
+					<input type="text" class="form-control form-control-sm" placeholder="교육장비/교보재명 입력..." name="s_name" id="s_name" title="교육장비/교보재명 입력" />
 				</div>
 				<div class="col-sm-auto">
 					<select class="form-select form-select-sm" name="s_jangbiSangtae" id="s_jangbiSangtae" title="장비상태 선택"></select>

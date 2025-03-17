@@ -48,7 +48,7 @@
 					<select class="form-select form-select-sm" name="s_jangbiBunryuCd" id="s_jangbiBunryuCd" title="장비분류 선택"></select>
 				</div>
 				<div class="col-sm-auto">
-					<input type="text" class="form-control form-control-sm" placeholder="교육장비/보조재명 입력..." name="s_name" id="s_name" title="교육장비/보조재명 입력" />
+					<input type="text" class="form-control form-control-sm" placeholder="교육장비/교보재명 입력..." name="s_name" id="s_name" title="교육장비/교보재명 입력" />
 				</div>
 				<div class="col-sm">
 					<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnSelect01"><i class="bx bx-search"></i>조회</button>
@@ -321,7 +321,7 @@ var educationCode = {
 		educationCode.grid01.onSelectedRowsChanged.subscribe(function (e, args) {
 	    	var item = educationCode.dataView01.getItem(args.rows[0]);
 	    	
-	    	// 선택한 분류에 대한 교육장비/보조재 리스트 조회
+	    	// 선택한 분류에 대한 교육장비/교보재 리스트 조회
 	    	item.s_name = $("#educationCode").find("#s_name").val();
 			setTimeout(function() {
 				educationCode.selectList02(item);
