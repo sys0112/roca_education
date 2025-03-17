@@ -53,6 +53,18 @@ public class CommonService {
 		return resultMap;
 	}
 
+	// 교육장비/교보재 리스트 가져오기
+	public ReturnHashMap selectEducationalEquipmentList(ParamMap paramMap) {
+
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectEducationalEquipmentList", paramMap);
+
+		resultMap.put("resultList", resultList);
+
+		return resultMap;
+	}
+
 	// 엑셀 내려받기 용도 저장
 	public ReturnHashMap saveExcelPurpose(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();

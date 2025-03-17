@@ -131,6 +131,33 @@
 		    or  Replace(U.GUNBEON, '-', '') like  '%' || trim(Replace(#{s_userNm},' ',''))|| '%')
 	</select>
 
+	<!-- 교육장비/교보재 리스트 가져오기 -->
+	<select id="selectEducationalEquipmentList" parameterType="map" resultType="egovMap">
+		select A.JANGBI_CD
+		      ,A.JANGBI_BUNRYU_CD
+		      ,B.JANGBI_BUNRYU_NM
+		      ,B.JANGBI_GB
+		      ,(select CODE_NM
+		          from CS_COMMON_C
+		         where DAE_CD = 'ES020'
+		           and SO_CD = B.JANGBI_GB) as JANGBI_GB_NM
+		      ,A.JANGBI_NM
+		      ,A.JANGBI_NO
+		      ,A.TONGJE_GB
+		      ,(select CODE_NM from CS_COMMON_C where DAE_CD = 'ES220' and SO_CD = A.TONGJE_GB) as TONGJE_GB_NM
+		      ,A.SAYONG_YN
+		      ,A.BIGO
+		  from ES_JANGBI_C A left outer join ES_JANGBI_BUNRYU_C B on A.JANGBI_BUNRYU_CD = B.JANGBI_BUNRYU_CD
+		 where 1 = 1
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jangbiGb)">
+		   and B.JANGBI_GB = #{s_jangbiGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_name)">
+		   and A.JANGBI_NM like '%' || #{s_name} || '%'
+		</if>
+		order by JANGBI_GB, a.JANGBI_BUNRYU_CD, JANGBI_NM
+	</select>
+	
 	<!-- 엑셀 내려받기 용도 저장 -->
 	<insert id="saveExcelPurpose" parameterType="map">
 		insert into cs_log_export_m
