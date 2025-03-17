@@ -41,10 +41,10 @@ function setInputFormat() {
 	  	e.target.value = val;
 	});
 
-	// 영문 대문자만 입력
-	$(".only-engUpper").off("input").on("input", function(e) {
-	  	// 사용자 입력값은 모두 영문만 받는다.(나머지는 ""처리)
-	  	var val = e.target.value.replace(/[^a-z]/gi, "");
+	// 영문 대문자, 숫자만 입력
+	$(".only-engnumUpper").off("input").on("input", function(e) {
+	  	// 사용자 입력값은 모두 영문 대문자, 숫자만 받는다.(나머지는 ""처리)
+	  	var val = e.target.value.replace(/[^a-z0-9]/gi, "");
 	  	e.target.value = val.toUpperCase();
 	});
 
