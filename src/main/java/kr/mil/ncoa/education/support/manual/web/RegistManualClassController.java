@@ -31,7 +31,7 @@ public class RegistManualClassController {
 	// 교범등록 화면
 	@SuppressWarnings("unchecked")
 	@RequestMapping(value = {"/education/support/manual/registManualClass.do"})
-	public String codeMng(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
+	public String registManualClass(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
 
 		// 사용자권한 처리
 		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
