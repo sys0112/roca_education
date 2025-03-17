@@ -17,7 +17,6 @@ import kr.mil.ncoa.common.service.CommonService;
 import kr.mil.ncoa.common.util.CommonUtil;
 import kr.mil.ncoa.common.vo.ParamMap;
 import kr.mil.ncoa.common.vo.ReturnHashMap;
-import kr.mil.ncoa.education.education.basicinfo.service.CodeMngService;
 import kr.mil.ncoa.education.support.equipment.service.ClassificationService;
 
 @Controller
