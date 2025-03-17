@@ -466,7 +466,7 @@ var educationCreateTrainingSchedule = {
 			
 			// 사용중 코드 확인
 			if (educationCreateTrainingSchedule.grid01.data.items[activeRow].sayongYn == "Y") {
-				warningModal.show("확인", "사용중인 과목코드는 삭제할 수 없습니다.");
+				warningModal.show("확인", "사용중인 훈련코드는 삭제할 수 없습니다.");
 				return;
 			}
 			

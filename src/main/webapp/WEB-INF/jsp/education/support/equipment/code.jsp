@@ -528,7 +528,7 @@ var educationCode = {
 			
 			// 사용중 코드 확인
 			if (educationCode.grid02.data.items[activeRow].sayongYn == "Y") {
-				warningModal.show("확인", "사용중인 업무코드는 삭제할 수 없습니다.");
+				warningModal.show("확인", "사용중인 장비코드는 삭제할 수 없습니다.");
 				return;
 			}
 			
