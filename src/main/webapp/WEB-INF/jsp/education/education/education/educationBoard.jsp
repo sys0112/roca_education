@@ -114,8 +114,11 @@ $(document).ready(function() {
 	// 학군단 사용자인 경우 부서 선택 불가 처리
 	//---------------------------------------------------
 	<c:if test="${LoginUserVO.rntcYn == 'Y'}">
-		$('#educationBoard${boardInfo.boardGb}').find("#s_buseoCd").attr("disabled", true);
-		$('#educationBoard${boardInfo.boardGb}').find("#s_btnSearchBuseo").attr("disabled", true);
+		$('#educationBoard${boardInfo.boardGb}').find("#s_buseoCd").val("${LoginUserVO.buseoCd}");	// 부서코드
+		$('#educationBoard${boardInfo.boardGb}').find("#s_buseoNm").val("${LoginUserVO.buseoNm}");	// 부서명
+
+		$('#educationBoard${boardInfo.boardGb}').find("#s_buseoCd").attr("disabled", true);			// 부서코드
+		$('#educationBoard${boardInfo.boardGb}').find("#s_btnSearchBuseo").attr("disabled", true);	// 부서검색버튼
 	</c:if>
 
 	//---------------------------------------------------
