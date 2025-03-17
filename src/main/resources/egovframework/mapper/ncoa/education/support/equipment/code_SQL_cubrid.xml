@@ -25,13 +25,13 @@
 		order by JANGBI_CD
 	</select>
 
-	<!-- 교육장비/보조재 코드 삭제 -->
+	<!-- 교육장비/교보재 코드 삭제 -->
 	<delete id="deleteCode" parameterType="map">
 		delete from ES_JANGBI_C
 		 where JANGBI_CD = #{jangbiCd}
 	</delete>	
 
-	<!-- 교육장비/보조재 코드 저장 -->
+	<!-- 교육장비/교보재 코드 저장 -->
 	<update id="saveCode" parameterType="map">
 		<foreach collection="dataList" item="item" separator=" ">
 			<if test='item.stat == "C"'>

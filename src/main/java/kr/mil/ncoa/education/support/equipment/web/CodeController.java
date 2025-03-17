@@ -57,7 +57,7 @@ public class CodeController {
 		return "/education/support/equipment/code";
 	}
 	
-	// 교육장비/보조재 코드 리스트 가져오기
+	// 교육장비/교보재 코드 리스트 가져오기
 	@RequestMapping(value ="/education/support/equipment/code/selectCodeList.do")
 	public @ResponseBody ReturnHashMap selectCodeList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
@@ -75,7 +75,7 @@ public class CodeController {
 		return resultMap;
 	}
 
-	// 교육장비/보조재 코드 삭제
+	// 교육장비/교보재 코드 삭제
 	@RequestMapping(value ="/education/support/equipment/code/deleteCode.do")
 	public @ResponseBody ReturnHashMap deleteCode(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
@@ -93,7 +93,7 @@ public class CodeController {
 		return resultMap;
 	}
 
-	// 교육장비/보조재 코드 저장
+	// 교육장비/교보재 코드 저장
 	@RequestMapping(value ="/education/support/equipment/code/saveCode.do")
 	public @ResponseBody ReturnHashMap saveCode(List<Map<String, Object>> paramMapList) {
 		ReturnHashMap resultMap = new ReturnHashMap();

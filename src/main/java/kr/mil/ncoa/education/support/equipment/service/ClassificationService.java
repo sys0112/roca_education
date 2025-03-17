@@ -24,7 +24,7 @@ public class ClassificationService {
 
 	private final String SQLNAMESPACE = "education.support.equipment.classification.";
 
-	// 교육장비/보조재 분류 리스트 가져오기
+	// 교육장비/교보재 분류 리스트 가져오기
 	public ReturnHashMap selectClassificationList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 		
@@ -35,7 +35,7 @@ public class ClassificationService {
 		return resultMap;
 	}
 
-	// 교육장비/보조재 분류 삭제
+	// 교육장비/교보재 분류 삭제
 	public ReturnHashMap deleteClassification(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 		
@@ -50,7 +50,7 @@ public class ClassificationService {
 			// 수정 URI
 			paramMap.put("updatePg", EgovHttpRequestHelper.getRequestURI());
 			
-			// 교육장비/보조재 분류 등록된 장비 확인
+			// 교육장비/교보재 분류 등록된 장비 확인
 			resultCount = commonDao.selectOne(SQLNAMESPACE, "checkCount", paramMap);
 			if (resultCount > 0) {
 				resultMap.put("resultCode", "-1");
@@ -74,7 +74,7 @@ public class ClassificationService {
 		return resultMap;
 	}
 
-	// 교육장비/보조재 분류 저장
+	// 교육장비/교보재 분류 저장
 	public ReturnHashMap saveClassification(List<Map<String, Object>> paramMapList) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 		

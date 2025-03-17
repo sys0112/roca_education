@@ -24,7 +24,7 @@ public class CodeService {
 
 	private final String SQLNAMESPACE = "education.support.equipment.code.";
 
-	// 교육장비/보조재 코드 리스트 가져오기
+	// 교육장비/교보재 코드 리스트 가져오기
 	public ReturnHashMap selectCodeList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 		
@@ -35,7 +35,7 @@ public class CodeService {
 		return resultMap;
 	}
 
-	// 교육장비/보조재 코드 삭제
+	// 교육장비/교보재 코드 삭제
 	public ReturnHashMap deleteCode(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 		
@@ -66,7 +66,7 @@ public class CodeService {
 		return resultMap;
 	}
 
-	// 교육장비/보조재 코드 저장
+	// 교육장비/교보재 코드 저장
 	public ReturnHashMap saveCode(List<Map<String, Object>> paramMapList) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 		
