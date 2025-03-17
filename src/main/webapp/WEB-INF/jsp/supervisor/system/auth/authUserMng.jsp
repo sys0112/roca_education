@@ -720,7 +720,7 @@ var supervisorAuthUserMng = {
 		supervisorAuthUserMng.grid02.getEditController().commitCurrentEdit();
 
 		var data = [];
-		var items = supervisorAuthUserMng.grid02.data.items;
+		var items = supervisorAuthUserMng.grid02.data.rows;
 		
 		var selctedIdx = supervisorAuthUserMng.grid02.getSelectedRows();
 		

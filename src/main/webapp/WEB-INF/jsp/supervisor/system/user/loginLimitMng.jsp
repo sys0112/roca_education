@@ -413,7 +413,7 @@ var supervisorLoginLimitMng = {
 		supervisorLoginLimitMng.grid01.getEditController().commitCurrentEdit();
 
 		var data = [];
-		var items = supervisorLoginLimitMng.grid01.data.items;
+		var items = supervisorLoginLimitMng.grid01.data.rows;
 		
 		var selctedIdx = supervisorLoginLimitMng.grid01.getSelectedRows();
 		
