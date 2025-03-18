@@ -35,7 +35,7 @@
 					<input type="number" size="4" maxlength="4" value="${SYSDATE.substring(0, 4)}" class="form-control form-control-sm" name="s_year" id="s_year" title="연도 입력" />
 				</div>
 				<div class="col-sm-auto">
-					<select class="form-select form-select-sm" name="s_gubun" id="s_gwamokGb" title="과목구분 선택"></select>
+					<select class="form-select form-select-sm" name="s_gwamokGb" id="s_gwamokGb" title="과목구분 선택"></select>
 				</div>
 				<div class="col-sm-auto">
 					<input type="text" class="form-control form-control-sm" placeholder="과목명 입력..." name="s_name" id="s_name" title="과목명 입력" />
