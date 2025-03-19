@@ -40,7 +40,7 @@
 		         where X.ROLE_CD = Y.SO_CD
 		         and   y.SAYONG_YN ='Y'
 		         and X.USER_ID = A.USER_ID
-		         and y.DAE_CD = 'RA000') as RNTC_YN,
+		         and y.DAE_CD = 'RA000') as RNTC_YN
 		      ,(select case when count(*) > 0 then 'Y' else 'N' end
 		      	  from CS_COMMON_C
 		      	 where DAE_CD = 'AA999'
@@ -82,7 +82,7 @@
 		         where X.ROLE_CD = Y.SO_CD
 		         and   y.SAYONG_YN ='Y'
 		         and X.USER_ID = A.USER_ID
-		         and y.DAE_CD = 'RA000') as RNTC_YN,
+		         and y.DAE_CD = 'RA000') as RNTC_YN
 		      ,(select case when count(*) > 0 then 'Y' else 'N' end
 		      	  from CS_COMMON_C
 		      	 where DAE_CD = 'AA999'
