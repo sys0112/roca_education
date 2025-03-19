@@ -44,7 +44,7 @@
 		      ,(select case when count(*) > 0 then 'Y' else 'N' end
 		      	  from CS_COMMON_C
 		      	 where DAE_CD = 'AA999'
-		      	 and SO_CD in (select ROLE_CD from CS_USERROLE_M where USER_ID = A.USER_ID) as ASSESSMENT_ADMIN_YN
+		      	 and SO_CD in (select ROLE_CD from CS_USERROLE_M where USER_ID = A.USER_ID)) as ASSESSMENT_ADMIN_YN
 		  from CS_USER_M A left outer join CS_PASSWORD_M B on A.USER_ID = B.USER_ID
 		                   left outer join CS_BUSEO_M C on A.BUSEO_CD = C.BUSEO_CD
 		 where 1 = 1
@@ -86,7 +86,7 @@
 		      ,(select case when count(*) > 0 then 'Y' else 'N' end
 		      	  from CS_COMMON_C
 		      	 where DAE_CD = 'AA999'
-		      	 and SO_CD in (select ROLE_CD from CS_USERROLE_M where USER_ID = A.USER_ID) as ASSESSMENT_ADMIN_YN
+		      	 and SO_CD in (select ROLE_CD from CS_USERROLE_M where USER_ID = A.USER_ID)) as ASSESSMENT_ADMIN_YN
 		  from CS_OEBUIN_M A left outer join CS_PASSWORD_M B on A.USER_ID = B.USER_ID
 		                     left outer join CS_BUSEO_M C on A.BUSEO_CD = C.BUSEO_CD
 		 where 1 = 1
