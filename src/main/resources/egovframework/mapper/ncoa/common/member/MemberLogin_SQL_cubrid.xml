@@ -40,7 +40,11 @@
 		         where X.ROLE_CD = Y.SO_CD
 		         and   y.SAYONG_YN ='Y'
 		         and X.USER_ID = A.USER_ID
-		         and y.DAE_CD = 'RA000') as RNTC_YN
+		         and y.DAE_CD = 'RA000') as RNTC_YN,
+		      ,(select case when count(*) > 0 then 'Y' else 'N' end
+		      	  from CS_COMMON_C
+		      	 where DAE_CD = 'AA999'
+		      	 and SO_CD in (select ROLE_CD from CS_USERROLE_M where USER_ID = A.USER_ID) as ASSESSMENT_ADMIN_YN
 		  from CS_USER_M A left outer join CS_PASSWORD_M B on A.USER_ID = B.USER_ID
 		                   left outer join CS_BUSEO_M C on A.BUSEO_CD = C.BUSEO_CD
 		 where 1 = 1
@@ -78,7 +82,11 @@
 		         where X.ROLE_CD = Y.SO_CD
 		         and   y.SAYONG_YN ='Y'
 		         and X.USER_ID = A.USER_ID
-		         and y.DAE_CD = 'RA000') as RNTC_YN
+		         and y.DAE_CD = 'RA000') as RNTC_YN,
+		      ,(select case when count(*) > 0 then 'Y' else 'N' end
+		      	  from CS_COMMON_C
+		      	 where DAE_CD = 'AA999'
+		      	 and SO_CD in (select ROLE_CD from CS_USERROLE_M where USER_ID = A.USER_ID) as ASSESSMENT_ADMIN_YN
 		  from CS_OEBUIN_M A left outer join CS_PASSWORD_M B on A.USER_ID = B.USER_ID
 		                     left outer join CS_BUSEO_M C on A.BUSEO_CD = C.BUSEO_CD
 		 where 1 = 1
@@ -104,6 +112,7 @@
 		      ,nvl((select LOG_INPUT_GB from CS_LOG_M where LOG_GB = '03'), '99') as LOG_PRINT
 		      ,nvl((select LOG_INPUT_GB from CS_LOG_M where LOG_GB = '04'), '99') as LOG_MENU
 		      ,'N'  as HAKGUN_CHK_YN
+		      ,'N'
 		      ,'N'
 		      ,'N'
 		  from DC_HAKJEOK_M A left outer join CS_PASSWORD_M B on A.HAKBEON = B.USER_ID
@@ -132,6 +141,7 @@
 		      ,nvl((select LOG_INPUT_GB from CS_LOG_M where LOG_GB = '03'), '99') as LOG_PRINT
 		      ,nvl((select LOG_INPUT_GB from CS_LOG_M where LOG_GB = '04'), '99') as LOG_MENU
 		      ,'N'  as HAKGUN_CHK_YN
+		      ,'N'
 		      ,'N'
 		      ,'N'
 		  from MA_HAKJEOK_M A left outer join CS_PASSWORD_M B on A.HAKBEON = B.USER_ID
