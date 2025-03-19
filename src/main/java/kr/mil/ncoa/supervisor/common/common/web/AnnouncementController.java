@@ -103,9 +103,9 @@ public class AnnouncementController {
 		return resultMap;
 	}
 	
-	// 공지사항 등록
-	@RequestMapping(value ="/supervisor/common/common/announcement/insertAnnouncement.do")
-	public @ResponseBody ReturnHashMap insertAnnouncement(ParamMap paramMap) {
+	// 공지사항 저장
+	@RequestMapping(value ="/supervisor/common/common/announcement/saveAnnouncement.do")
+	public @ResponseBody ReturnHashMap saveAnnouncement(List<Map<String, Object>> paramMapList) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
 		// 사용자권한 처리
@@ -116,8 +116,8 @@ public class AnnouncementController {
 			return resultMap;
 		}
 		
-		resultMap = announcementService.insertAnnouncement(paramMap);
-		
+		resultMap = announcementService.saveAnnouncement(paramMapList);
+
 		return resultMap;
 	}
 }

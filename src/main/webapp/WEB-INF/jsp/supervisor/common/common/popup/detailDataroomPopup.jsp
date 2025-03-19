@@ -1,4 +1,8 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ taglib prefix="ckeditor" uri="http://ckeditor.com" %>
+
+<!-- ckeditor -->
+<script src="${contextRoot}/html/egovframework/com/cmm/utl/ckeditor/ckeditor.js?t=B37D54V"></script>
 
 <!-- 자료실 상세보기 모달 -->
 <div class="modal fade" id="detailDataroomModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
@@ -148,6 +152,8 @@ var detailDataroomModal = {
 		ajaxRequest(ajaxOption);
 	},
 	selectDetailCallback : function(responseData, resultList) {
+		console.log(resultList);
+		
 		// 폼에 데이터 매핑
 		$('#detailDataroomModal').find('#detailDataroomForm').setDataToFormModal(resultList);
 		
