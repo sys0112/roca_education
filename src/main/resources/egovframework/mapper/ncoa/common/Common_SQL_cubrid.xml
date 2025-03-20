@@ -6,7 +6,7 @@
 	<!-- 공통코드리스트 가져오기 -->
 	<select id="selectCommonCodeList" parameterType="map" resultType="egovMap">
 		select
-				SO_CD as code, CODE_NM as name
+				SO_CD as code, CODE_NM as name, CODE_YAKEO_NM as shortName
 		from CS_COMMON_C
 		where 1 = 1 
 		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(daeCd)">
