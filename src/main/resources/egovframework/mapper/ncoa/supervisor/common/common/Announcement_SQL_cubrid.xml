@@ -10,7 +10,7 @@
 			BOARD_NO,
 			BOARD_LEVEL,
 			ORG_BOARD_NO,
-			JAKSEONG_DT,
+			to_char(to_date(decode(JAKSEONG_DT, '00000000', null, '', null, JAKSEONG_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as JAKSEONG_DT,
 			JAKSEONG_ID,
 			coalesce (
 				(select USER_NM from cs_users_v1 where USER_ID = JAKSEONG_ID),
@@ -42,7 +42,7 @@
 			and JEMOK like '%'||#{jemok}||'%'
 			</if>
 		order by
-			JAKSEONG_DT desc
+			JAKSEONG_DT desc, BOARD_NO desc
 	</select>
 	
 	<!-- 공지사항 삭제 -->
@@ -51,7 +51,7 @@
 		where BOARD_GB = #{boardGb} and BOARD_NO = #{boardNo} 
 	</delete>
 	
-	<!-- 공지리스트 가져오기 -->
+	<!-- 공지 상세정보 가져오기 -->
 	<select id="selectAnnouncementDetail" parameterType="map" resultType="egovMap">
 		select  
 			BOARD_GB,
@@ -71,86 +71,110 @@
 			) as JAKSEONG_TEL,
 			JAKSEONG_BUSEO_CD,
 			C.BUSEO_NM as JAKSEONG_BUSEO_NM,
-			JAKSEONG_DT,
+			to_char(to_date(decode(JAKSEONG_DT, '00000000', null, '', null, JAKSEONG_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as JAKSEONG_DT,
 			JEMOK,
-			NAEYONG,
+			nvl(NAEYONG, '') as ANNOUNCE_NAEYONG,
 			GONGJI_YN,
 			GONGJI_START_DT,
 			GONGJI_END_DT
 		from CS_BOARD_M B 
 		inner join CS_USER_M U on B.JAKSEONG_ID = U.USER_ID
 		inner join CS_BUSEO_M C on JAKSEONG_BUSEO_CD = C.BUSEO_CD 
-		where BOARD_GB = #{boardGb} and BOARD_NO = #{boardNo} 
+		where BOARD_GB = #{boardGb} and BOARD_NO = #{boardNo};
+		
+		/* 조회수 증가 */
+		update CS_BOARD_M
+		set VIEW_CNT = VIEW_CNT + 1
+		where BOARD_GB = #{boardGb}
+		and BOARD_NO = #{boardNo}; 
 	</select>
 	
-	<!-- 공지사항 등록 -->
-	<insert id="insertAnnouncement" parameterType="map">
-		insert into CS_BOARD_M (
-			BOARD_GB,
-			BOARD_NO,
-			BOARD_LEVEL,
-			ORG_BOARD_NO,
-			JAKSEONG_DT,
-			JAKSEONG_ID,
-			JAKSEONG_BUSEO_CD,
-			JAKSEONG_EMAIL,
-			JAKSEONG_TEL,
-			GONGGAE_YN,
-			BIMIL_NO,
-			JEMOK,
-			NAEYONG,
-			CHEORI_GB,
-			HWAKIN_ID,
-			HWAKIN_DT,
-			VIEW_CNT,
-			GONGJI_YN,
-			GONGJI_START_DT,
-			GONGJI_END_DT,
-			UPDATE_ID,
-			UPDATE_DT,
-			UPDATE_PG,
-			UPDATE_IP,
-			INPUT_ID,
-			INPUT_DT
-		)
-		values (
-			1, --:S_BOARD_GB,
-			select nvl(max(BOARD_NO), 0) + 1 from CS_BOARD_M where BOARD_GB = 1, --:V_BOARD_NO,
-			1, --:S_BOARD_LEVEL,
-			'',		// 원글 게시글번호
-			to_char(now(), 'yyyymmdd'),
-			#{inputId},
-			coalesce (
-				(select BUSEO_CD from cs_users_v1 where USER_ID = #{inputId}),
-				(select BUSEO_CD from cs_users_v2 where USER_ID = #{inputId}),
-				(select BUSEO_CD from cs_users_v3 where USER_ID = #{inputId}),
-				(select BUSEO_CD from cs_users_v4 where USER_ID = #{inputId})
-			),
-			'',		// 이메일
-			coalesce (
-				(select HTEL from cs_users_v1 where USER_ID = #{inputId}),
-				(select HTEL from cs_users_v2 where USER_ID = #{inputId}),
-				(select HTEL from cs_users_v3 where USER_ID = #{inputId}),
-				(select HTEL from cs_users_v4 where USER_ID = #{inputId})
-			),
-			'', -- :Form1.GONGJI_YN,
-			'',		// 비밀번호
-			#{jemok},
-			#{naeyong},
-			'',		// 처리구분
-			'',		// 확인자
-			'',		// 확인일자
-			0,
-			'', --:Form1.GONGJI_YN,
-			'', --:Form1.GONGJI_START_DT,
-			'', --:Form1.GONGJI_END_DT,
-			#{inputId},
-			SYSTIMESTAMP,
-			#{updatePg},
-			#{updateIp},
-			#{inputId},
-			SYSTIMESTAMP
-		)
-	</insert>
+	<!-- 공지사항 게시글 저장 -->
+	<update id="saveAnnouncement" parameterType="map">
+		<foreach collection="dataList" item="item" separator=" ">
+			<if test='item.stat == "C"'>
+				insert into CS_BOARD_M (
+					BOARD_GB,
+					BOARD_NO,
+					BOARD_LEVEL,
+					ORG_BOARD_NO,
+					JAKSEONG_DT,
+					JAKSEONG_ID,
+					JAKSEONG_BUSEO_CD,
+					JAKSEONG_EMAIL,
+					JAKSEONG_TEL,
+					GONGGAE_YN,
+					BIMIL_NO,
+					JEMOK,
+					NAEYONG,
+					CHEORI_GB,
+					HWAKIN_ID,
+					HWAKIN_DT,
+					VIEW_CNT,
+					GONGJI_YN,
+					GONGJI_START_DT,
+					GONGJI_END_DT,
+					UPDATE_ID,
+					UPDATE_DT,
+					UPDATE_PG,
+					UPDATE_IP,
+					INPUT_ID,
+					INPUT_DT
+				)
+				values (
+					1, --:S_BOARD_GB,
+					select nvl(max(BOARD_NO), 0) + 1 from CS_BOARD_M where BOARD_GB = 1, --:V_BOARD_NO,
+					1, --:S_BOARD_LEVEL,
+					'',		// 원글 게시글번호
+					to_char(now(), 'yyyymmdd'),
+					#{item.inputId},
+					coalesce (
+						(select BUSEO_CD from cs_users_v1 where USER_ID = #{item.inputId}),
+						(select BUSEO_CD from cs_users_v2 where USER_ID = #{item.inputId}),
+						(select BUSEO_CD from cs_users_v3 where USER_ID = #{item.inputId}),
+						(select BUSEO_CD from cs_users_v4 where USER_ID = #{item.inputId})
+					),
+					'',		// 이메일
+					coalesce (
+						(select HTEL from cs_users_v1 where USER_ID = #{item.inputId}),
+						(select HTEL from cs_users_v2 where USER_ID = #{item.inputId}),
+						(select HTEL from cs_users_v3 where USER_ID = #{item.inputId}),
+						(select HTEL from cs_users_v4 where USER_ID = #{item.inputId})
+					),
+					'', -- :Form1.GONGJI_YN,
+					'',		// 비밀번호
+					#{item.jemok},
+					#{item.announceNaeyong},
+					'',		// 처리구분
+					'',		// 확인자
+					'',		// 확인일자
+					0,
+					'', --:Form1.GONGJI_YN,
+					'', --:Form1.GONGJI_START_DT,
+					'', --:Form1.GONGJI_END_DT,
+					#{item.inputId},
+					SYSTIMESTAMP,
+					#{item.updatePg},
+					#{item.updateIp},
+					#{item.inputId},
+					SYSTIMESTAMP
+				)
+			</if>
+			<if test='item.stat == "U"'>
+				update CS_BOARD_M
+					set	JAKSEONG_DT = replace(#{item.jakseongDt}, '-', ''),
+						JAKSEONG_ID = #{item.jakseongId},
+						JAKSEONG_BUSEO_CD = #{item.jakseongBuseoCd},
+						JEMOK = #{item.jemok},
+						NAEYONG = #{item.announceNaeyong},
+						UPDATE_ID = #{item.updateId},
+						UPDATE_DT = SYSTIMESTAMP,
+						UPDATE_PG = #{item.updatePg},
+						UPDATE_IP = #{item.updateIp}
+				where BOARD_GB = '1' and BOARD_NO = #{item.boardNo};
+			</if>
+		</foreach>
+	</update>	
+	
 	
 </mapper>

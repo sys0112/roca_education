@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+<mapper namespace="assessment.assessment.standard">
+
+	<!-- 공지리스트 가져오기 -->
+	<select id="selectRegisterSubjectList" parameterType="map" resultType="egovMap">
+			select A.GWAMOK_CD
+				      ,A.GWAMOK_NM
+				      ,A.GWAMOK_GB
+				      ,A.SAYONG_YN
+				      ,A.BIGO
+				      ,A.GWAMOK_YUHYEONG
+				      ,B.USER_ID
+				      ,B.USER_NM
+				      ,B.BUSEO_CD
+				      ,B.GYEGEUP_CD
+				      ,B.UPDATE_DT
+				      ,B.UPDATE_ID
+				      ,(select USER_NM from CS_USER_M Z where Z.USER_ID = B.UPDATE_ID) as UPDATE_NM
+				      ,case when B.USER_ID is null then '+' else '*' end USER_STAT
+				      ,B.USER_ID as BEF_USER_ID
+				      ,'000' as GWAJEONG_GB
+				      ,'1' as CHASU
+				      ,'00' as GWAJE_CD
+				      ,'00000' as SEBU_GWAJE_CD
+				      ,'00000000' as SODAE_CD
+				      ,'01' as DAMDANG_GB
+				      ,'' as PANJEONG_METHOD
+				      ,'' as GIJUN_BIYUL
+				  from AA_GWAMOK_C A
+				      ,(select A.GWAMOK_CD
+				              ,A.USER_ID
+				              ,B.USER_NM
+				              ,B.BUSEO_CD
+				              ,B.GYEGEUP_CD
+				              ,A.UPDATE_DT
+				              ,A.UPDATE_ID
+				          from AA_GWAJE_GYOGWAN_M A, CS_USER_M B
+				         where 1 = 1
+				           and A.USER_ID = B.USER_ID(+)
+				           and A.NYEONDO = ${year}
+				           and A.GWAJEONG_GB = '000'
+				           and A.CHASU = '1') B
+				 where 1 = 1
+				   and A.GWAMOK_CD = B.GWAMOK_CD(+)
+				   and nvl(A.JEOMGEOM_YN, 'Y') = 'Y'
+				   and not exists (select *
+				   					 from AA_GAESEOLGWAMOK_M Z
+				   					WHERE Z.CHASU like '%'||#{chasu}||'%' 
+				   					 AND Z.NYEONDO = ${year}
+				   					 and Z.GWAJEONG_GB = ${gwajeonggb}
+				   					 and Z.GWAMOK_CD = A.GWAMOK_CD)
+				order by GWAMOK_YUHYEONG, GWAMOK_GB, GWAMOK_NM;
+		</select>
+		
+		<select id="selectRegisterSubjectList2" parameterType="map" resultType="egovMap">
+			  select
+					GG.NYEONDO,
+					GG.GWAJEONG_GB,
+					GG.CHASU,
+					GG.GWAMOK_CD,
+					GM.GWAMOK_NM,
+					GM.GWAMOK_GB,
+					(select CODE_NM from CS_COMMON_C where DAE_CD = 'AA010' and SO_CD = GM.GWAMOK_GB) as GWAMOK_GB_NM
+				from
+					AA_GAESEOLGWAMOK_M GG,
+					AA_GWAMOK_C GM
+				where 1 = 1
+					and GG.GWAMOK_CD = GM.GWAMOK_CD
+					and GG.NYEONDO = ${year}
+					and GG.GWAJEONG_GB = ${gwajeonggb}
+					and GG.CHASU like '%'||#{chasu}||'%'
+					and nvl(GM.JEOMGEOM_YN, 'Y') = 'Y'
+				order by GM.GWAMOK_YUHYEONG, GM.GWAMOK_GB, GM.GWAMOK_NM
+		</select>
+		
+		<!-- 삭제 -->
+		<delete id="deleteRegisterSubject" parameterType="map">
+			delete from AA_GAESEOLGWAMOK_M
+			 where NYEONDO = #{row_NYEONDO}
+			   and GWAJEONG_GB = #{row_GWAJEONG_GB}
+			   and CHASU = #{row_CHASU}
+			   and GWAMOK_CD = #{row_GWAMOK_CD};
+
+
+			delete from AA_GWAJE_GYOGWAN_M
+			 where NYEONDO = #{row_NYEONDO}
+			   and GWAJEONG_GB = #{row_GWAJEONG_GB}
+			   and CHASU = #{row_CHASU}
+			   and GWAMOK_CD = #{row_GWAMOK_CD};
+		</delete>
+		
+		<insert id="insertRegisterSubject" parameterType="map">
+			insert into AA_GAESEOLGWAMOK_M
+			(
+				NYEONDO, GWAJEONG_GB, CHASU, GWAMOK_CD,
+				UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
+				INPUT_ID, INPUT_DT,
+			    PANJEONG_METHOD, GIJUN_BIYUL
+			)
+			values
+			(
+			    2020, #{row_GWAJEONG_GB}, #{row_CHASU}, #{row_GWAMOK_CD},
+			    #{inputId}, SYSTIMESTAMP, #{fileName}, #{updateIp}, 
+      			#{updateId}, SYSTIMESTAMP, 
+			    #{row_PANJEONG_METHOD}, #{row_GIJUN_BIYUL}
+			);
+
+			insert into AA_GWAJE_GYOGWAN_M
+			(
+				NYEONDO, GWAJEONG_GB, CHASU,
+				GWAMOK_CD, GWAJE_CD, SEBU_GWAJE_CD,
+				USER_ID, SODAE_CD,
+				UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
+				INPUT_ID, INPUT_DT,
+				DAEPYO_YN, DAMDANG_GB, GYEGEUP_CD
+			)
+			select 2020, #{row_GWAJEONG_GB}, #{row_CHASU},
+				   GWAMOK_CD, GWAJE_CD, SEBU_GWAJE_CD,
+				   USER_ID, SODAE_CD,
+				    #{inputId}, SYSTIMESTAMP, #{fileName}, #{updateIp}, 
+      				#{updateId}, SYSTIMESTAMP, 
+				   DAEPYO_YN, DAMDANG_GB, GYEGEUP_CD
+			  from AA_GWAJE_GYOGWAN_M
+			 where 1 = 1
+			   and NYEONDO = 2020
+			   and GWAJEONG_GB = '000'
+			   and CHASU = '1'
+			   and GWAMOK_CD = #{row_GWAMOK_CD}
+			   and USER_ID not in (select USER_ID
+			   						 from AA_GWAJE_GYOGWAN_M
+			   						where NYEONDO = 2020
+									  and GWAJEONG_GB = #{row_GWAJEONG_GB}
+									  and CHASU like '%'||#{row_CHASU}||'%'
+									  and GWAMOK_CD = #{row_GWAMOK_CD}
+									  and GWAJE_CD = '00'
+									  and SEBU_GWAJE_CD = '00000'
+									  and SODAE_CD = '00000000');
+		</insert>
+
+	
+
+	
+</mapper>

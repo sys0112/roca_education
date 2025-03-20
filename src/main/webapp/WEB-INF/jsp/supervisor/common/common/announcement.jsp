@@ -4,6 +4,12 @@
 <%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt"%>
 
+<%-- 오늘날짜 yyyy-MM-dd --%>
+<c:set var="now" value="<%=new java.util.Date() %>"/>
+<c:set var="SYSDATE">
+	<fmt:formatDate value="${now}" pattern="yyyy-MM-dd"/>
+</c:set>
+
 <jsp:include page="./popup/writeAnnouncePopup.jsp" />	<!-- 상세정보 등록 모달 -->
 <jsp:include page="./popup/detailAnnouncePopup.jsp" /> 	<!-- 상세정보 조회 모달 -->
 
@@ -99,6 +105,19 @@ $(document).ready(function() {
 	});
 	// 신규
 	$("#supervisorAnnouncement").find("#btnAdd01").on("click", function() {
+		var item = {
+			stat			: "C",
+			jakseongId		: "${LoginUserVO.userId}",
+			jakseongNm		: "${LoginUserVO.userNm}",
+			jakseongBuseoCd	: "${LoginUserVO.buseoCd}",
+			jakseongBuseoNm	: "${LoginUserVO.buseoNm}",
+			jakseongTel		: "${LoginUserVO.htel}",
+			jakseongDt		: "${SYSDATE}",
+		};
+		
+		// 파라미터 설정
+		writeAnnounceModal.paramItem = item;
+		
 		// 상세정보 등록 모달 열기
 		openModalPopup("writeAnnounceModal");
 	});
@@ -138,6 +157,23 @@ var supervisorAnnouncement = {
 	    //showPreHeaderPanel: true,		// 단일행 헤더 grouping 사용인 경우 false, 2개행 헤더인 경우 true (default: false)
 	    //preHeaderPanelHeight: 30,		// 2개행 헤더 사용하는 경우 상단 행 높이
 	},
+	
+	//---------------------------------------------------
+	// Formatter 함수
+	//---------------------------------------------------
+	TaskNameFormatter01 : function(row, cell, value, columnDef, dataContext) {
+		if (value == null || value == undefined || dataContext === undefined) { return ""; }
+
+		// 제목 컬럼 링크표시
+		if (columnDef.field == "jemok") {
+			return `<a href="#">\${value}</a>`;
+		}
+
+		// 첨부파일 있으면 파일 아이콘 표시
+// 		if (columnDef.field == "fileicon" && value > 0) {
+// 			return `<i class="bx bx-save font-18">`;
+// 		}
+	},
 
 	//---------------------------------------------------
 	// 전체 그리드 초기화 
@@ -155,12 +191,11 @@ var supervisorAnnouncement = {
 		
 		supervisorAnnouncement.columns01 = [
 		  	{id: "no"			,name: "No."	,field: "no"		,minWidth:  60	,cssClass: "text-center"	,resizable: false		,sortable: false	},
-		  	{id: "jemok"		,name: "제목"		,field: "jemok"		,minWidth: 400	,cssClass: ""				,resizable: true		,sortable: false	},
+		  	{id: "jemok"		,name: "제목"		,field: "jemok"		,minWidth: 400	,cssClass: ""				,resizable: true		,sortable: false	,formatter: supervisorAnnouncement.TaskNameFormatter01},
 		  	{id: "jakseongBuseoNm" ,name: "작성부서" ,field: "jakseongBuseoNm"	,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false	},
 		  	{id: "jakseongNm" 	,name: "작성자"	,field: "jakseongNm",minWidth: 100	,cssClass: "text-center"	,resizable: true		,sortable: false	},
 		  	{id: "jakseongDt"	,name: "작성일자"	,field: "jakseongDt",minWidth: 100	,cssClass: "text-center"	,resizable: true		,sortable: false	},
 		  	{id: "viewCnt"		,name: "조회수"	,field: "viewCnt"	,minWidth:  65	,cssClass: "text-center"	,resizable: true		,sortable: false	},
-		  	{id: "btnDetail"	,name: "상세정보"	,field: "btnDetail"	,maxWidth: 	65	,cssClass: "text-center"	,resizable: false		,sortable: false	,formatter: Slick.Formatters.ButtonSearch},
 		];
 		
 		// instantiate SlickGrid and SlickDataView
@@ -238,10 +273,15 @@ var supervisorAnnouncement = {
 			var item = supervisorAnnouncement.dataView01.getItem(args.row);
 	    	    	
 	    	// 상세정보 팝업열기 버튼
-	    	if (args.cell == 6) {
-			  	if (e.getNativeEvent().target.classList.contains("btnSearch")) {
-			  		supervisorAnnouncement.viewDetail(item);
-			  	}
+	    	if (args.cell == 1) {
+	    		//---------------------------------------------------
+	    		// 상세보기 팝업
+	    		//---------------------------------------------------
+	    		// 파라미터 설정
+	    		detailAnnounceModal.paramItem = item;
+
+	    		// 글보기 모달 열기
+	    		openModalPopup("detailAnnounceModal");
 	    	}
 		});
 	},
@@ -272,7 +312,6 @@ var supervisorAnnouncement = {
 			supervisorAnnouncement.data01[i].id = "id_" + i;
 			supervisorAnnouncement.data01[i].no = i + 1;
 			supervisorAnnouncement.data01[i].sort = (supervisorAnnouncement.data01[i].sort) ? supervisorAnnouncement.data01[i].sort + "" : "";	// 숫자형 컬럼값 문자형으로 변환
-			supervisorAnnouncement.data01[i].btnDetail = "조회"; // 버튼의 텍스트로 사용할 문구 설정
 		}
 		supervisorAnnouncement.dataView01.beginUpdate();
 		supervisorAnnouncement.dataView01.setItems(supervisorAnnouncement.data01);
@@ -322,22 +361,13 @@ var supervisorAnnouncement = {
 			alertModal.show("확인", responseData.resultMsg);
 			// 삭제 성공이므로 재조회
 			supervisorAnnouncement.selectList01();
+			// 모달에서 삭제할 경우 있으므로 모달창 닫기 실행
+			closeModalPopup('writeAnnounceModal');
 		} else {
 			dangerModal.show("확인", responseData.resultMsg);
 		}
 	},
-	
-	//---------------------------------------------------
-	// 상세정보 조회
-	//---------------------------------------------------
-	viewDetail : function(item) {
-		// 파라미터 설정
-		detailAnnounceModal.paramItem = item;
-
-		// 상세정보 조회 모달 열기
-		openModalPopup("detailAnnounceModal");
-	},
-	
+		
 	//---------------------------------------------------
 	// 검색조건: 상세업무 select 설정
 	//---------------------------------------------------
