@@ -31,7 +31,7 @@ public class RegisterChecklistController {
 	// 코드관리 화면
 	@SuppressWarnings("unchecked")
 	@RequestMapping(value = {"/assessment/assessment/standard/registerChecklist.do"})
-	public String groundCodeMng(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
+	public String registerChecklist(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
 
 		// 사용자권한 처리
 		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
