@@ -258,7 +258,7 @@
 		   and GWAJE_CD = #{gwajeCd};
 
 		<foreach collection="dataList" item="item" index="index" separator=" ">
-			<if test='item.statDetail == "C"'>
+			<if test='item.stat == "C"'>
 				insert into AA_SEBUGWAJE_RANK_M
 				(
 					NYEONDO, GWAJEONG_GB, CHASU,
@@ -302,7 +302,7 @@
 				    #{item.inwonBiyul}, #{item.gijunUp}, #{item.gijunDown}
 				);
 			</if>
-			<if test='item.statDetail == "U"'>
+			<if test='item.stat == "U"'>
 				update AA_SEBUGWAJE_RANK_M
 				   set RANK_NM = #{item.rankNm}
 				      ,RANK_NAEYONG = #{item.rankNaeyong}

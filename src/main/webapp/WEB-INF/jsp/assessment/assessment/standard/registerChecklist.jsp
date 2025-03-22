@@ -795,7 +795,7 @@ var assessmentRegisterChecklist = {
 
 		assessmentRegisterChecklist.grid03.onCellChange.subscribe(function (e, args) {
 			// 해당 Row의 stat="R" 이면 "U"로 변경
-			if (args.item.statDetail == "R") assessmentRegisterChecklist.dataView03.items[args.row].statDetail = "U";
+			if (args.item.stat == "R") assessmentRegisterChecklist.dataView03.items[args.row].stat = "U";
 		});
 		
 		assessmentRegisterChecklist.grid03.onSelectedRowsChanged.subscribe(function (e, args) {
@@ -890,12 +890,12 @@ var assessmentRegisterChecklist = {
 		
 		assessmentRegisterChecklist.data03 = resultList;
 		
-		// stat, id, No. 설정 (마스터/디테일 형식으로 데이터 보내야 하므로 stat -> statDetail 변경)
+		// stat, id, No. 설정
 		for (var i = 0; i < assessmentRegisterChecklist.data03.length; i++){
-			assessmentRegisterChecklist.data03[i].statDetail= "R";
-			assessmentRegisterChecklist.data03[i].id 		= "id_" + i;
-			assessmentRegisterChecklist.data03[i].no 		= i + 1;
-			assessmentRegisterChecklist.data03[i].sort 		= (assessmentRegisterChecklist.data03[i].sort) ? assessmentRegisterChecklist.data03[i].sort + "" : "";	// 숫자형 컬럼값 문자형으로 변환
+			assessmentRegisterChecklist.data03[i].stat	= "R";
+			assessmentRegisterChecklist.data03[i].id 	= "id_" + i;
+			assessmentRegisterChecklist.data03[i].no 	= i + 1;
+			assessmentRegisterChecklist.data03[i].sort 	= (assessmentRegisterChecklist.data03[i].sort) ? assessmentRegisterChecklist.data03[i].sort + "" : "";	// 숫자형 컬럼값 문자형으로 변환
 		}
 		assessmentRegisterChecklist.dataView03.beginUpdate();
 		assessmentRegisterChecklist.dataView03.setItems(assessmentRegisterChecklist.data03);
@@ -987,7 +987,7 @@ var assessmentRegisterChecklist = {
 		// 그리드01 현재 Row
 		var activeRow01 = assessmentRegisterChecklist.grid01.activeRow;
 		var item = {
-				statDetail		: "C",
+				stat			: "C",
 				id				: "id_" + (new Date()).getTime(),
 				nyeondo			: assessmentRegisterChecklist.grid01.data.items[activeRow01].nyeondo,		// 연도
 				gwajeongGb		: assessmentRegisterChecklist.grid01.data.items[activeRow01].gwajeongGb,	// 과정구분
@@ -1075,7 +1075,7 @@ var assessmentRegisterChecklist = {
 			var activeRow = assessmentRegisterChecklist.grid03.activeRow;
 			
 			// 신규  Row이면 바로 삭제
-			if (assessmentRegisterChecklist.grid03.data.items[activeRow].statDetail == "C") {
+			if (assessmentRegisterChecklist.grid03.data.items[activeRow].stat == "C") {
 				assessmentRegisterChecklist.dataView03.deleteItem(assessmentRegisterChecklist.grid03.data.items[activeRow].id);
 				assessmentRegisterChecklist.grid03.invalidate();
 				return;
@@ -1290,7 +1290,7 @@ var assessmentRegisterChecklist = {
 			assessmentRegisterChecklist.grid03.scrollRowIntoView(items.length - 1);
 			assessmentRegisterChecklist.grid03.setActiveCell(items.length - 1, 0);
 
-			if (items[i].statDetail == "C" || items[i].statDetail == "U") {
+			if (items[i].stat == "C" || items[i].stat == "U") {
 				// 등급코드
 				if (items[i].rankCd == null || items[i].rankCd.trim() === "") {
 					warningModal.show("확인", "등급코드를 입력 하십시오.");
