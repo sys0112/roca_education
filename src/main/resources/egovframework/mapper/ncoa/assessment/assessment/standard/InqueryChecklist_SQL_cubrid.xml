@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+<mapper namespace="assessment.assessment.standard.inqueryChecklist">
+
+	<!-- 과정별 평가과목 리스트 가져오기 -->
+	<select id="selectSubjectList" parameterType="map" resultType="egovMap">
+		select
+			GG.NYEONDO,
+			GG.GWAJEONG_GB,
+			GG.CHASU,
+			GG.GWAMOK_CD,
+			GM.GWAMOK_NM
+		from
+			AA_GAESEOLGWAMOK_M GG,
+			AA_GWAMOK_C GM
+		where 1 = 1
+			and GG.GWAMOK_CD = GM.GWAMOK_CD
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
+			and GG.NYEONDO = #{s_year}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+			and GG.GWAJEONG_GB = #{s_gwajeongGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
+			and GG.CHASU = #{s_hunryeonChasu}
+		</if>
+		    and nvl(GM.JEOMGEOM_YN, 'Y') = 'Y'
+		order by GM.GWAMOK_YUHYEONG, GM.GWAMOK_GB, GM.GWAMOK_NM
+	</select>
+	
+	<!-- 세부과제 리스트 가져오기 -->
+	<select id="selectSubjectDetailList" parameterType="map" resultType="egovMap">
+		select GB,
+			NYEONDO,
+			GWAJEONG_GB,
+			CHASU,
+			GWAMOK_CD,
+			GWAJE_CD,
+			GWAJE_NO,
+			GWAJE_NM,
+			GWAJE_NO_NM,
+			BAEJEOM,
+			SEBU_GWAJE_NO,
+			BIGO,
+			GWAMOK_NM,
+			INPUT_METHOD,
+			PYEONGGA_METHOD,
+			PYEONGGA_METHOD_NM,
+			GWAJE_TEUKSEONG,
+			GWAJE_TEUKSEONG_NM,
+			GAMJEOM_YN,
+			GAMJEOM_YN2,
+			PYEONGGA_NAEYONG,
+			PYEONGGA_GB,
+			GYOYUK_TIME
+		from
+		((select
+			'1' as GB,
+			GJ.NYEONDO,
+			GJ.GWAJEONG_GB,
+			GJ.CHASU,
+			GJ.GWAMOK_CD,
+			GJ.GWAJE_CD,
+			GJ.GWAJE_NO,
+			GJ.GWAJE_NM,
+			'#' || GJ.GWAJE_NO || '. ' || GJ.GWAJE_NM as GWAJE_NO_NM,
+			GJ.BAEJEOM as BAEJEOM,
+			null as SEBU_GWAJE_NO,
+			GJ.BIGO,
+			GM.GWAMOK_NM,
+			'' as INPUT_METHOD,
+			'' as PYEONGGA_METHOD,
+			'' as PYEONGGA_METHOD_NM,
+			'' as GWAJE_TEUKSEONG,
+			'' as GWAJE_TEUKSEONG_NM,
+			'' as GAMJEOM_YN,
+			'' as GAMJEOM_YN2,
+			'' as PYEONGGA_NAEYONG,
+			'' as PYEONGGA_GB,
+			'' as GYOYUK_TIME
+		from
+			AA_GWAJE_M GJ,
+			AA_GAESEOLGWAMOK_M GG,
+			AA_GWAMOK_C GM
+		where 1 = 1
+			and GJ.NYEONDO = GG.NYEONDO
+			and GJ.GWAJEONG_GB = GG.GWAJEONG_GB
+			and GJ.CHASU = GG.CHASU
+			and GJ.GWAMOK_CD = GG.GWAMOK_CD
+			and GJ.GWAMOK_CD = GM.GWAMOK_CD)
+			union all
+		(select
+			'2' as GB,
+			GJ.NYEONDO,
+			GJ.GWAJEONG_GB,
+			GJ.CHASU,
+			GJ.GWAMOK_CD,
+			GJ.GWAJE_CD,
+			GJ.GWAJE_NO,
+			GJ.GWAJE_NM,
+			'#' || SG.SEBU_GWAJE_NO || '. ' || SG.SEBU_GWAJE_NM as GWAJE_NO_NM,
+			SG.BAEJEOM as BAEJEOM,
+			Replace(SG.SEBU_GWAJE_NO, '-', '') as SEBU_GWAJE_NO,
+			GJ.BIGO,
+			GM.GWAMOK_NM,
+			INPUT_METHOD,
+			PYEONGGA_METHOD,
+			(select CODE_NM from CS_COMMON_C where DAE_CD = 'AA020' and SO_CD = PYEONGGA_METHOD) as PYEONGGA_METHOD_NM,
+			GWAJE_TEUKSEONG,
+			case when length(GWAJE_TEUKSEONG) - length(Replace(GWAJE_TEUKSEONG, ',', '')) = 0
+					then 	(select CODE_NM from CS_COMMON_C where DAE_CD = 'AA040' and SO_CD = GWAJE_TEUKSEONG)
+					when length(GWAJE_TEUKSEONG) - length(Replace(GWAJE_TEUKSEONG, ',', '')) = 1
+					then 	(select CODE_NM from CS_COMMON_C where DAE_CD = 'AA040' and SO_CD = substr(GWAJE_TEUKSEONG, 1, instr(GWAJE_TEUKSEONG, ',', 1) - 1)) || '/' ||
+							(select CODE_NM from CS_COMMON_C where DAE_CD = 'AA040' and SO_CD = substr(GWAJE_TEUKSEONG, instr(GWAJE_TEUKSEONG, ',', 1) + 1))
+					when length(GWAJE_TEUKSEONG)-length(Replace(GWAJE_TEUKSEONG, ',', '')) = 2
+					then 	(select CODE_NM from CS_COMMON_C where DAE_CD = 'AA040' and SO_CD = substr(GWAJE_TEUKSEONG, 1, instr(GWAJE_TEUKSEONG, ',', 1) - 1)) || '/' ||
+							(select CODE_NM from CS_COMMON_C where DAE_CD = 'AA040' and SO_CD = substr(GWAJE_TEUKSEONG, instr(GWAJE_TEUKSEONG, ',', 1) + 1, instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', 1) + 1)) - instr(GWAJE_TEUKSEONG, ',', 1) - 1)) || '/' ||
+							(select CODE_NM from CS_COMMON_C where DAE_CD = 'AA040' and SO_CD = substr(GWAJE_TEUKSEONG, instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', 1) + 1)) + 1, instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', 1) + 1)) - instr(GWAJE_TEUKSEONG, ',', 1) - 1))
+					when length(GWAJE_TEUKSEONG)-length(Replace(GWAJE_TEUKSEONG, ',', '')) = 3
+					then 	(select CODE_NM from CS_COMMON_C where DAE_CD = 'AA040' and SO_CD = substr(GWAJE_TEUKSEONG, 1, instr(GWAJE_TEUKSEONG, ',', 1) - 1)) || '/' ||
+							(select CODE_NM from CS_COMMON_C where DAE_CD = 'AA040' and SO_CD = substr(GWAJE_TEUKSEONG, instr(GWAJE_TEUKSEONG, ',', 1) + 1, instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', 1) + 1)) - instr(GWAJE_TEUKSEONG, ',', 1) - 1)) || '/' ||
+							(select CODE_NM from CS_COMMON_C where DAE_CD = 'AA040' and SO_CD = substr(GWAJE_TEUKSEONG, instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', 1) + 1)) + 1, instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', 1) + 1)) - instr(GWAJE_TEUKSEONG, ',', 1) - 1)) || '/' ||
+							(select CODE_NM from CS_COMMON_C where DAE_CD = 'AA040' and SO_CD = substr(GWAJE_TEUKSEONG, instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', 1) + 1)) + 1)) + 1, instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', 1) + 1)) - instr(GWAJE_TEUKSEONG, ',', 1) - 1))
+					when length(GWAJE_TEUKSEONG)-length(Replace(GWAJE_TEUKSEONG, ',', '')) = 4
+					then 	(select CODE_NM from CS_COMMON_C where DAE_CD = 'AA040' and SO_CD = substr(GWAJE_TEUKSEONG, 1, instr(GWAJE_TEUKSEONG, ',', 1) - 1)) || '/' ||
+							(select CODE_NM from CS_COMMON_C where DAE_CD = 'AA040' and SO_CD = substr(GWAJE_TEUKSEONG, instr(GWAJE_TEUKSEONG, ',', 1) + 1, instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', 1) + 1)) - instr(GWAJE_TEUKSEONG, ',', 1) - 1)) || '/' ||
+							(select CODE_NM from CS_COMMON_C where DAE_CD = 'AA040' and SO_CD = substr(GWAJE_TEUKSEONG, instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', 1) + 1)) + 1, instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', 1) + 1)) - instr(GWAJE_TEUKSEONG, ',', 1) - 1)) || '/' ||
+							(select CODE_NM from CS_COMMON_C where DAE_CD = 'AA040' and SO_CD = substr(GWAJE_TEUKSEONG, instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', 1) + 1)) + 1)) + 1, instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', 1) + 1)) - instr(GWAJE_TEUKSEONG, ',', 1) - 1)) || '/' ||
+							(select CODE_NM from CS_COMMON_C where DAE_CD = 'AA040' and SO_CD = substr(GWAJE_TEUKSEONG, instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', 1) + 1)) + 1)) + 1)) + 1, instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', 1) + 1)) - instr(GWAJE_TEUKSEONG, ',', 1) - 1))
+					when length(GWAJE_TEUKSEONG)-length(Replace(GWAJE_TEUKSEONG, ',', '')) = 5
+					then 	(select CODE_NM from CS_COMMON_C where DAE_CD = 'AA040' and SO_CD = substr(GWAJE_TEUKSEONG, 1, instr(GWAJE_TEUKSEONG, ',', 1) - 1)) || '/' ||
+							(select CODE_NM from CS_COMMON_C where DAE_CD = 'AA040' and SO_CD = substr(GWAJE_TEUKSEONG, instr(GWAJE_TEUKSEONG, ',', 1) + 1, instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', 1) + 1)) - instr(GWAJE_TEUKSEONG, ',', 1) - 1)) || '/' ||
+							(select CODE_NM from CS_COMMON_C where DAE_CD = 'AA040' and SO_CD = substr(GWAJE_TEUKSEONG, instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', 1) + 1)) + 1, instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', 1) + 1)) - instr(GWAJE_TEUKSEONG, ',', 1) - 1)) || '/' ||
+							(select CODE_NM from CS_COMMON_C where DAE_CD = 'AA040' and SO_CD = substr(GWAJE_TEUKSEONG, instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', 1) + 1)) + 1)) + 1, instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', 1) + 1)) - instr(GWAJE_TEUKSEONG, ',', 1) - 1)) || '/' ||
+							(select CODE_NM from CS_COMMON_C where DAE_CD = 'AA040' and SO_CD = substr(GWAJE_TEUKSEONG, instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', 1) + 1)) + 1)) + 1)) + 1)) + 1, instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', 1) + 1)) - instr(GWAJE_TEUKSEONG, ',', 1) - 1)) || '/' ||
+							(select CODE_NM from CS_COMMON_C where DAE_CD = 'AA040' and SO_CD = substr(GWAJE_TEUKSEONG, instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', 1) + 1)) + 1)) + 1)) + 1)) + 1)) + 1, instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', 1) + 1)) - instr(GWAJE_TEUKSEONG, ',', 1) - 1))
+					when length(GWAJE_TEUKSEONG)-length(Replace(GWAJE_TEUKSEONG, ',', '')) = 6
+					then 	(select CODE_NM from CS_COMMON_C where DAE_CD = 'AA040' and SO_CD = substr(GWAJE_TEUKSEONG, 1, instr(GWAJE_TEUKSEONG, ',', 1) - 1)) || '/' ||
+							(select CODE_NM from CS_COMMON_C where DAE_CD = 'AA040' and SO_CD = substr(GWAJE_TEUKSEONG, instr(GWAJE_TEUKSEONG, ',', 1) + 1, instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', 1) + 1)) - instr(GWAJE_TEUKSEONG, ',', 1) - 1)) || '/' ||
+							(select CODE_NM from CS_COMMON_C where DAE_CD = 'AA040' and SO_CD = substr(GWAJE_TEUKSEONG, instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', 1) + 1)) + 1, instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', 1) + 1)) - instr(GWAJE_TEUKSEONG, ',', 1) - 1)) || '/' ||
+							(select CODE_NM from CS_COMMON_C where DAE_CD = 'AA040' and SO_CD = substr(GWAJE_TEUKSEONG, instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', 1) + 1)) + 1)) + 1, instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', 1) + 1)) - instr(GWAJE_TEUKSEONG, ',', 1) - 1)) || '/' ||
+							(select CODE_NM from CS_COMMON_C where DAE_CD = 'AA040' and SO_CD = substr(GWAJE_TEUKSEONG, instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', 1) + 1)) + 1)) + 1)) + 1)) + 1, instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', 1) + 1)) - instr(GWAJE_TEUKSEONG, ',', 1) - 1)) || '/' ||
+							(select CODE_NM from CS_COMMON_C where DAE_CD = 'AA040' and SO_CD = substr(GWAJE_TEUKSEONG, instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', 1) + 1)) + 1)) + 1)) + 1)) + 1)) + 1, instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', 1) + 1)) - instr(GWAJE_TEUKSEONG, ',', 1) - 1)) || '/' ||
+							(select CODE_NM from CS_COMMON_C where DAE_CD = 'AA040' and SO_CD = substr(GWAJE_TEUKSEONG, instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', 1) + 1)) + 1)) + 1)) + 1)) + 1)) + 1)) + 1, instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', 1) + 1)) - instr(GWAJE_TEUKSEONG, ',', 1) - 1))
+					when length(GWAJE_TEUKSEONG)-length(Replace(GWAJE_TEUKSEONG, ',', '')) = 7
+					then 	(select CODE_NM from CS_COMMON_C where DAE_CD = 'AA040' and SO_CD = substr(GWAJE_TEUKSEONG, 1, instr(GWAJE_TEUKSEONG, ',', 1) - 1)) || '/' ||
+							(select CODE_NM from CS_COMMON_C where DAE_CD = 'AA040' and SO_CD = substr(GWAJE_TEUKSEONG, instr(GWAJE_TEUKSEONG, ',', 1) + 1, instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', 1) + 1)) - instr(GWAJE_TEUKSEONG, ',', 1) - 1)) || '/' ||
+							(select CODE_NM from CS_COMMON_C where DAE_CD = 'AA040' and SO_CD = substr(GWAJE_TEUKSEONG, instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', 1) + 1)) + 1, instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', 1) + 1)) - instr(GWAJE_TEUKSEONG, ',', 1) - 1)) || '/' ||
+							(select CODE_NM from CS_COMMON_C where DAE_CD = 'AA040' and SO_CD = substr(GWAJE_TEUKSEONG, instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', 1) + 1)) + 1)) + 1, instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', 1) + 1)) - instr(GWAJE_TEUKSEONG, ',', 1) - 1)) || '/' ||
+							(select CODE_NM from CS_COMMON_C where DAE_CD = 'AA040' and SO_CD = substr(GWAJE_TEUKSEONG, instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', 1) + 1)) + 1)) + 1)) + 1)) + 1, instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', 1) + 1)) - instr(GWAJE_TEUKSEONG, ',', 1) - 1)) || '/' ||
+							(select CODE_NM from CS_COMMON_C where DAE_CD = 'AA040' and SO_CD = substr(GWAJE_TEUKSEONG, instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', 1) + 1)) + 1)) + 1)) + 1)) + 1)) + 1, instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', 1) + 1)) - instr(GWAJE_TEUKSEONG, ',', 1) - 1)) || '/' ||
+							(select CODE_NM from CS_COMMON_C where DAE_CD = 'AA040' and SO_CD = substr(GWAJE_TEUKSEONG, instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', 1) + 1)) + 1)) + 1)) + 1)) + 1)) + 1)) + 1, instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', 1) + 1)) - instr(GWAJE_TEUKSEONG, ',', 1) - 1)) || '/' ||
+							(select CODE_NM from CS_COMMON_C where DAE_CD = 'AA040' and SO_CD = substr(GWAJE_TEUKSEONG, instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', 1) + 1)) + 1)) + 1)) + 1)) + 1)) + 1)) + 1)) + 1, instr(GWAJE_TEUKSEONG, ',', (select instr(GWAJE_TEUKSEONG, ',', 1) + 1)) - instr(GWAJE_TEUKSEONG, ',', 1) - 1))
+					else ''
+			end as GWAJE_TEUKSEONG_NM,
+			decode(GAMJEOM_YN, 'N', 'X', 'Y', 'O', '') as GAMJEOM_YN,
+			GAMJEOM_YN as GAMJEOM_YN2,
+			PYEONGGA_NAEYONG,
+			PYEONGGA_GB,
+			GYOYUK_TIME
+		from
+			AA_GWAJE_M GJ,
+			AA_SEBUGWAJE_M SG,
+			AA_GAESEOLGWAMOK_M GG,
+			AA_GWAMOK_C GM
+		where 1 = 1
+			and GJ.NYEONDO = SG.NYEONDO
+			and GJ.GWAJEONG_GB = SG.GWAJEONG_GB
+			and GJ.CHASU = SG.CHASU
+			and GJ.GWAMOK_CD = SG.GWAMOK_CD
+			and GJ.GWAJE_CD = SG.GWAJE_CD
+			and GJ.NYEONDO = GG.NYEONDO
+			and GJ.GWAJEONG_GB = GG.GWAJEONG_GB
+			and GJ.CHASU = GG.CHASU
+			and GJ.GWAMOK_CD = GG.GWAMOK_CD
+			and GJ.GWAMOK_CD = GM.GWAMOK_CD)) AA
+		where 1=1
+		and NYEONDO = #{nyeondo}
+		and GWAJEONG_GB = #{gwajeongGb}
+		and CHASU = #{chasu}
+		and GWAMOK_CD = #{gwamokCd}
+		order by NYEONDO, GWAJEONG_GB, CHASU, GWAMOK_CD, GWAJE_NO, SEBU_GWAJE_NO
+	</select>
+
+</mapper>
