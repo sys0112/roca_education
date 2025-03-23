@@ -43,6 +43,9 @@
 	<!-- 교육장비/교보재 검색 모달 -->
 	<jsp:include page="../common/popup/searchEducationalEquipmentPopup.jsp" />
 
+	<!-- 훈련별 개설과목 검색 모달 -->
+	<jsp:include page="../common/popup/searchTrainingSubjectPopup.jsp" />
+
 	<!-- 로딩중 모달 -->
 	<div class="modal fade show preLoader" id="preLoader" tabindex="-1" style="display: none;">
 	    <div class="modal-dialog modal-dialog-centered modal-lg justify-content-center align-items-center flex-column">

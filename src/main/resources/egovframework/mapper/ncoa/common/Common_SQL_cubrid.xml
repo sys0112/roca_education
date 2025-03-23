@@ -158,6 +158,30 @@
 		order by JANGBI_GB, a.JANGBI_BUNRYU_CD, JANGBI_NM
 	</select>
 	
+	<!-- 훈련별 개설과목 리스트 가져오기 -->
+	<select id="selectTrainingSubjectList" parameterType="map" resultType="egovMap">
+		select A.NYEONDO        as NYEONDO
+		      ,A.GWAJEONG_GB    as GWAJEONG_GB
+		      ,(select CODE_NM from CS_COMMON_C where DAE_CD = 'DC010' and SO_CD = A.GWAJEONG_GB) as GWAJEONG_GB_NM
+		      ,A.CHASU          as CHASU
+		      ,A.JO_GB          as JO_GB
+		      ,A.HUNRYEON_NM    as HUNRYEON_NM
+		      ,B.GWAMOK_CD      as GWAMOK_CD
+		      ,C.GWAMOK_NM      as GWAMOK_NM
+		      ,(select CODE_NM
+		          from CS_COMMON_C
+		         where DAE_CD = 'AA010'
+		           and SO_CD = C.GWAMOK_GB) as GWAMOK_GB_NM
+		  from AA_HUNRYEON_ILJEONG_M A left outer join AA_GAESEOLGWAMOK_M B on A.NYEONDO = B.NYEONDO and A.GWAJEONG_GB = B.GWAJEONG_GB and A.CHASU = B.CHASU
+		                               left outer join AA_GWAMOK_C C on B.GWAMOK_CD = C.GWAMOK_CD
+		 where 1 = 1
+		   and A.NYEONDO = #{s_year}
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+		   and A.GWAJEONG_GB = #{s_gwajeongGb}
+		</if>
+		order by A.GWAJEONG_GB, A.CHASU, C.GWAMOK_NM
+	</select>
+
 	<!-- 엑셀 내려받기 용도 저장 -->
 	<insert id="saveExcelPurpose" parameterType="map">
 		insert into cs_log_export_m
