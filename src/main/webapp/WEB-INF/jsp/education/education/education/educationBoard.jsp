@@ -160,7 +160,7 @@ $(document).ready(function() {
 	        ,s_gwajeongGb: $('#educationBoard${boardInfo.boardGb}').find("#s_gwajeongGb").val()
 		});
 	});
-	// 검색조건: 업무구분 변경
+	// 검색조건: 과정구분 변경
 	$('#educationBoard${boardInfo.boardGb}').find("#s_gwajeongGb").on("change", function(e) {
 		// 훈련명 select 설정
 	    $('#educationBoard${boardInfo.boardGb}').find('#s_hunryeonChasu').setCommonCodeList({
