@@ -16,56 +16,58 @@
 <body>
 	<!--wrapper-->
 	<div class="wrapper">
-		<!--sidebar wrapper -->
-		<jsp:include page="../include/sidebar.jsp" flush="false" />
-		<!--end sidebar wrapper -->
 		<!--start header -->
 		<jsp:include page="../include/header.jsp" flush="false" />
 		<!--end header -->
-		<!--start page wrapper -->
-		<div class="page-wrapper" style="margin-bottom: 0px;">
-			<div class="page-content" style="padding: 0px;">
-				<div class="card" id="contentsArea" style="margin-bottom: 0px; height: calc(100vh - 60px);">
-					<div class="card-body" style="padding: 6px;">
-						<ul class="nav nav-tabs nav-primary" role="tablist" style="height: 30px;" id="tabHeader">
-							<li class="nav-item" role="presentation" style="height: 30px;" id="tabHeaderIdx0">
-								<a class="nav-link active" data-bs-toggle="tab" href="#tabContentsIdx0" role="tab" aria-selected="true" style="height: 30px;  padding: 1px 0px 1px 10px;" id="tabHeaderLinkIdx0">
-									<div class="d-flex align-items-center">
-										<div class="tab-icon"><i class='bx bx-calendar font-18 me-1'></i></div>
-										<div class="tab-title" onclick="currentTab($(this).parent().parent().parent());">일정&nbsp;&nbsp;</div>
-									</div>
-								</a>
-							</li>
-						</ul>
-						<div class="tab-content" id="tabContents" style="height: calc(100vh - 60px - 30px - 12px);">
-							<div class="tab-pane fade show active" role="tabpanel" id="tabContentsIdx0" style="height: 100%;">
-								<div class="card mb-1" style="height: 100%;">
-									<div class="card-body" style="padding: 8px;" id="calendarArea">
-										<div class="row align-items-center mt-2 mb-2">
-											<div class="col-sm-4">
-										    	<button class="button is-rounded today noprint">Today</button>
-										    	<button class="button is-rounded prev noprint">
-											      	<img alt="prev" src="${contextRoot}/resources/ncoa/images/tui-calendar/ic-arrow-line-left.png" srcset="
-											      			${contextRoot}/resources/ncoa/images/tui-calendar/ic-arrow-line-left@2x.png 2x, 
-											      			${contextRoot}/resources/ncoa/images/tui-calendar/ic-arrow-line-left@3x.png 3x">
-										    	</button>
-										    	<button class="button is-rounded next noprint">
-										      		<img alt="prev" src="${contextRoot}/resources/ncoa/images/tui-calendar/ic-arrow-line-right.png" srcset="
-										          		${contextRoot}/resources/ncoa/images/tui-calendar/ic-arrow-line-right@2x.png 2x,
-										          		${contextRoot}/resources/ncoa/images/tui-calendar/ic-arrow-line-right@3x.png 3x
-										        	">
-										    	</button>
-										    </div>
-											<div class="col-sm-4 text-center">
-										    	<div class="font-20 navbar--range"></div>
-											</div>
-											<div class="col-sm-4 text-end">
-												<button type="button" class="font-14 btn btn-sm btn-outline-primary noprint" id="btnPrintCalendar" onClick="printDiv('calendarArea');"><i class="bx bx-printer"></i>출력</button>									
-											</div>
+		<!--sidebar wrapper -->
+		<div class="mainWrap">
+			<jsp:include page="../include/sidebar.jsp" flush="false" />
+			<!--end sidebar wrapper -->
+			<!--start page wrapper -->
+			<div class="content-main-page" style="margin-bottom: 0px;">
+				<div class="page-content" style="padding: 0px;">
+					<div class="card" id="contentsArea" style="margin-bottom: 0px; height: calc(100vh - 60px);">
+						<div class="card-body" style="padding: 6px;">
+							<ul class="nav nav-tabs nav-primary" role="tablist" style="height: 30px;" id="tabHeader">
+								<li class="nav-item" role="presentation" style="height: 30px;" id="tabHeaderIdx0">
+									<a class="nav-link active" data-bs-toggle="tab" href="#tabContentsIdx0" role="tab" aria-selected="true" style="height: 30px;  padding: 1px 0px 1px 10px;" id="tabHeaderLinkIdx0">
+										<div class="d-flex align-items-center">
+											<div class="tab-icon"><i class='bx bx-calendar font-18 me-1'></i></div>
+											<div class="tab-title" onclick="currentTab($(this).parent().parent().parent());">일정&nbsp;&nbsp;</div>
 										</div>
-										<div class="row align-items-center">
-											<div class="col-sm-12">
-												<div id="calendar" style="height: calc(100vh - 180px);"></div>
+									</a>
+								</li>
+							</ul>
+							<div class="tab-content" id="tabContents" style="height: calc(100vh - 60px - 30px - 12px);">
+								<div class="tab-pane fade show active" role="tabpanel" id="tabContentsIdx0" style="height: 100%;">
+									<div class="card mb-1" style="height: 100%;">
+										<div class="card-body" style="padding: 8px;" id="calendarArea">
+											<div class="row align-items-center mt-2 mb-2">
+												<div class="col-sm-4">
+														<button class="button is-rounded today noprint">Today</button>
+														<button class="button is-rounded prev noprint">
+																<img alt="prev" src="${contextRoot}/resources/ncoa/images/tui-calendar/ic-arrow-line-left.png" srcset="
+																		${contextRoot}/resources/ncoa/images/tui-calendar/ic-arrow-line-left@2x.png 2x,
+																		${contextRoot}/resources/ncoa/images/tui-calendar/ic-arrow-line-left@3x.png 3x">
+														</button>
+														<button class="button is-rounded next noprint">
+																<img alt="prev" src="${contextRoot}/resources/ncoa/images/tui-calendar/ic-arrow-line-right.png" srcset="
+																		${contextRoot}/resources/ncoa/images/tui-calendar/ic-arrow-line-right@2x.png 2x,
+																		${contextRoot}/resources/ncoa/images/tui-calendar/ic-arrow-line-right@3x.png 3x
+																">
+														</button>
+													</div>
+												<div class="col-sm-4 text-center">
+														<div class="font-20 navbar--range"></div>
+												</div>
+												<div class="col-sm-4 text-end">
+													<button type="button" class="font-14 btn btn-sm btn-outline-primary noprint" id="btnPrintCalendar" onClick="printDiv('calendarArea');"><i class="bx bx-printer"></i>출력</button>
+												</div>
+											</div>
+											<div class="row align-items-center">
+												<div class="col-sm-12">
+													<div id="calendar" style="height: calc(100vh - 180px);"></div>
+												</div>
 											</div>
 										</div>
 									</div>
