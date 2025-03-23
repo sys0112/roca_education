@@ -269,7 +269,7 @@ var writeEducationalEquipmentModal = {
 			$("#searchEducationalEquipmentModal").find("#s_name").val($('#writeEducationalEquipmentModal').find('#jangbiCd').val().trim());
 		}
 
-		// 직책검색 모달 열기
+		// 교육장비/교보재 검색 모달 열기
 		openModalPopup("searchEducationalEquipmentModal");
 		
 		$("#searchEducationalEquipmentModal").find(".confirm").off("click").on("click", function() {
