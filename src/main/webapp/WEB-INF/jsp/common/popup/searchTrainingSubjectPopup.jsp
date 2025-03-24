@@ -3,7 +3,7 @@
 <%@ taglib prefix="ui" uri="http://egovframework.gov/ctl/ui"%>
 <%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt"%>
-
+ 
 <%-- 오늘날짜 yyyy-MM-dd --%>
 <c:set var="now" value="<%=new java.util.Date() %>"/>
 <c:set var="SYSDATE">
