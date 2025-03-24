@@ -386,6 +386,23 @@ $.fn.serializeFormData = function() {
     return data;
 }
 
+// form 요소 초기화
+$.fn.clearForm = function() {
+	var form = $(this);
+	
+	$.each(form.find("input, textarea, select, span, div"), function(index, el) {
+		var elementId = $(el).attr('id');
+		var elementType = $(el).attr('type');
+		if (elementType == 'checkbox' || elementType == 'radio') {
+			$(el).prop('checked', false);
+		} else if (el.tagName == 'SPAN' || el.tagName == 'DIV') {
+			$(el).html("");
+		} else {
+			$(el).val("");	 
+		}
+	});
+}
+
 // 데이터를 form 요소에 세팅(table 태그)
 $.fn.setDataToForm = function(data) {
 	if (data == null) {
