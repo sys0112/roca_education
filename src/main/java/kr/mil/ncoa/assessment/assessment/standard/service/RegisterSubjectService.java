@@ -86,15 +86,26 @@ public class RegisterSubjectService {
 		
 		try {
 			// 사용자 IP
-			paramMap.put("updateIp", EgovHttpRequestHelper.getRequestIp());
-			// 사용자 ID
-			paramMap.put("inputId", SessionUtil.getUserId());
-			paramMap.put("updateId", SessionUtil.getUserId());
-			// 수정 URI
-			paramMap.put("updatePg", EgovHttpRequestHelper.getRequestURI());
+			String updateIp = EgovHttpRequestHelper.getRequestIp();
+	        // 사용자 ID
+	        String inputId = SessionUtil.getUserId();
+	        String updateId = SessionUtil.getUserId();
+	        // 수정 URI
+	        String updatePg = EgovHttpRequestHelper.getRequestURI();
+
+	        // 로그 출력
+	        log.info("updateIp: {}", updateIp);
+	        log.info("inputId: {}", inputId);
+	        log.info("updateId: {}", updateId);
+
+	        // ParamMap에 값 추가
+	        paramMap.put("updateIp", updateIp);
+	        paramMap.put("inputId", inputId);
+	        paramMap.put("updateId", updateId);
+	        paramMap.put("updatePg", updatePg);
 			
-			// 삭제 처리
-			resultCount = commonDao.insert(SQLNAMESPACE, "insertRegisterSubject", paramMap);
+			// 전송 처리
+			resultCount = commonDao.insert(SQLNAMESPACE, "sendRegisterSubject", paramMap);
 			if (resultCount > -1) {
 				resultMap.put("resultCode", "0");
 				resultMap.put("resultMsg" , "등록 되었습니다.");

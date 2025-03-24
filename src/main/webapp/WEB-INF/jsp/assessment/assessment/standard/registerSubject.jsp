@@ -122,6 +122,8 @@ $(document).ready(function() {
 	// 검색조건 select 설정
 	//---------------------------------------------------
 	// 업무구분
+	assessmentRegisterSubject.setBoardGb_ass();
+	
 	
 	//---------------------------------------------------
 	// 이벤트 핸들러
@@ -398,17 +400,19 @@ var assessmentRegisterSubject = {
 			confirmModal.show("전송확인", "[" + assessmentRegisterSubject.grid01.data.items[activeRow].no + "] 전송 하시겠습니까?");
 			
 			
-			// When the modal is shown, move focus to the '확인' button.
 			$("#confirmModal").on("shown.bs.modal", function () {
-			    $(".confirm", this).focus();
-			    $(this).removeAttr("aria-hidden"); // Ensure aria-hidden is removed
+			    $(".modal-body, .modal-footer", this).attr("aria-hidden", "true"); // 모달 내용 비활성화
+			    $(".confirm", this).removeAttr("aria-hidden").focus(); // 확인 버튼 활성화 및 포커스 이동
 			});
 
-			// When the modal is hidden, move focus back to the original element.
 			$("#confirmModal").on("hidden.bs.modal", function () {
-			    $("#someElement").focus();
-			    $(this).attr("aria-hidden", "true"); // Optionally re-apply aria-hidden when modal is closed
+			    $(".modal-body, .modal-footer", this).removeAttr("aria-hidden"); // 모든 요소 다시 활성화
+			    $("#someElement").focus(); // 이전 요소로 포커스 이동
 			});
+
+
+
+
 
 
 			
@@ -416,6 +420,8 @@ var assessmentRegisterSubject = {
 				var ajaxOption = {
 					url : contextRoot + "/assessment/assessment/standard/sendRegisterSubjectList.do",
 					 data: {
+						    year: $('#assessmentRegisterSubject').find("#s_year").val(),
+						    gwajeonggb: $('#assessmentRegisterSubject').find("#s_gwajeong_gb").val(),
 					        row_GWAJEONG_GB: assessmentRegisterSubject.grid01.data.items[activeRow].gwajeongGb,
 					        row_CHASU: assessmentRegisterSubject.grid01.data.items[activeRow].chasu,
 					        row_GWAMOK_CD: assessmentRegisterSubject.grid01.data.items[activeRow].gwamokCd,
@@ -423,15 +429,32 @@ var assessmentRegisterSubject = {
 					        row_PANJEONG_METHOD: assessmentRegisterSubject.grid01.data.items[activeRow].panjeongMethod,
 					        
 					    },
-					success : assessmentRegisterSubject.deleteCallback02
+					success : assessmentRegisterSubject.sendCallback
 				};
 				ajaxRequest(ajaxOption);
 			});
 		}
 	},
-	deleteCallback02 : function(responseData) {
+	sendCallback : function(responseData) {
 		console.log("AJAX 요청 데이터1215:", responseData);
 	},
+	
+	
+	//---------------------------------------------------
+	// 검색조건: 상세업무 select 설정
+	//---------------------------------------------------
+	setBoardGb_ass: function() {
+    $('#assessmentRegisterSubject').find('#s_year').setCommonCodeList({
+	        codeLvl     : '4',
+	        daeCd       : 'CS110',
+	        callbackFunc: function() {
+	            // 첫 번째 선택 및 값 설정
+	            $('#assessmentRegisterSubject').find('#s_year').val(2020).trigger("change");
+	            $('#assessmentRegisterSubject').find('#s_gwajeong_gb').val(211).trigger("change");
+	            $('#assessmentRegisterSubject').find('#s_hunryeon_chasu').val(1).trigger("change");
+	        },
+	    });
+	}
 
 
 }
