@@ -182,6 +182,47 @@
 		order by A.GWAJEONG_GB, A.CHASU, C.GWAMOK_NM
 	</select>
 
+	<!-- 교범 리스트 가져오기 -->
+	<select id="selectManualList" parameterType="map" resultType="egovMap">
+		select SUBSTRING(A.DEUNGROK_NO, 1, 4)||'-'||SUBSTRING(A.DEUNGROK_NO, 5, 2)||'-'||SUBSTRING(A.DEUNGROK_NO, 7, 3)||'-'||SUBSTRING(A.DEUNGROK_NO, 10, 2) as DEUNGROK_NO
+		      ,A.GYOBEOM_BUNRYU_CD as GYOBEOM_BUNRYU_CD
+		      ,A.GYOBEOM_NM as GYOBEOM_NM
+		      ,A.GYOBEOM_NO as GYOBEOM_NO
+		      ,A.TONGJE_GB as TONGJE_GB
+		      ,A.JARYO_SANGTAE as JARYO_SANGTAE
+		      ,to_char(to_date(decode(A.BALHAENG_DT, '00000000', null, '', null, A.BALHAENG_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as BALHAENG_DT
+		      ,A.SURYANG as SURYANG
+		      ,A.GYOBEOM_WICHI as GYOBEOM_WICHI
+		      ,A.BIGO as BIGO
+		      ,TO_CHAR(A.INPUT_DT, 'YYYY-MM-DD HH24:MI') as INPUT_DT
+		      ,nvl((select sum(Z.SURYANG)
+		      	  from ES_GYOBEOM_DAEYEO_M Z
+		      	 where Z.DEUNGROK_NO = A.DEUNGROK_NO
+		      	   and substr(Z.DAEYEO_SANGTAE, 1, 1) in ('2')), 0) as DAEYEO_CNT
+		      ,nvl((select sum(Z.SURYANG)
+		      	  from ES_GYOBEOM_DAEYEO_M Z
+		      	 where Z.DEUNGROK_NO = A.DEUNGROK_NO
+		      	   and substr(Z.DAEYEO_SANGTAE, 1, 1) in ('1')), 0) as DAEGI_CNT
+		      ,(select CODE_NM from CS_COMMON_C where DAE_CD = 'ES220' and SO_CD = A.TONGJE_GB) as TONGJE_GB_NM
+		      ,(select CODE_NM from CS_COMMON_C where DAE_CD = 'ES210' and SO_CD = A.JARYO_SANGTAE) as JARYO_SANGTAE_NM
+		      ,B.GYOBEOM_GB as GYOBEOM_GB
+		      ,(select CODE_NM from CS_COMMON_C where DAE_CD = 'ES010' and SO_CD = B.GYOBEOM_GB) as GYOBEOM_GB_NM
+		      ,B.GYOBEOM_BUNRYU_NM as GYOBEOM_BUNRYU_NM
+		  from ES_GYOBEOM_GWANRI_M A left outer join ES_GYOBEOM_BUNRYU_C B on A.GYOBEOM_BUNRYU_CD = B.GYOBEOM_BUNRYU_CD
+		 where 1 = 1
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gyobeomGb)">
+		   and B.GYOBEOM_GB = #{s_gyobeomGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gyobeomBunryuCd)">
+		   and A.GYOBEOM_BUNRYU_CD = #{s_gyobeomBunryuCd}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_name)">
+		   and (Replace(A.GYOBEOM_NM, ' ', '') like '%' || #{s_name} || '%' or Replace(A.GYOBEOM_NO, ' ', '') like '%' || #{s_name} || '%')
+		</if>
+		   and A.JARYO_SANGTAE = '01'
+		order by A.GYOBEOM_NM
+	</select>
+
 	<!-- 엑셀 내려받기 용도 저장 -->
 	<insert id="saveExcelPurpose" parameterType="map">
 		insert into cs_log_export_m

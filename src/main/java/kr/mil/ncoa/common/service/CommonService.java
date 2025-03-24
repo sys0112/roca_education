@@ -77,6 +77,18 @@ public class CommonService {
 		return resultMap;
 	}
 
+	// 교범 리스트 가져오기
+	public ReturnHashMap selectManualList(ParamMap paramMap) {
+
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectManualList", paramMap);
+
+		resultMap.put("resultList", resultList);
+
+		return resultMap;
+	}
+
 	// 엑셀 내려받기 용도 저장
 	public ReturnHashMap saveExcelPurpose(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
