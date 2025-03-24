@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+<mapper namespace="education.support.manual.applyBorrowManual">
+
+	<!-- 교범 대여현황 리스트 가져오기 -->
+	<select id="selectBorrowList" parameterType="map" resultType="egovMap">
+		select to_char(to_date(decode(A.SINCHEONG_DT, '00000000', null, '', null, A.SINCHEONG_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as SINCHEONG_DT
+		      ,A.SUNBEON
+		      ,A.DAEYEO_SAYU
+			  ,SUBSTRING(A.DEUNGROK_NO, 1, 4)||'-'||SUBSTRING(A.DEUNGROK_NO, 5, 2)||'-'||SUBSTRING(A.DEUNGROK_NO, 7, 3)||'-'||SUBSTRING(A.DEUNGROK_NO, 10, 2) as DEUNGROK_NO
+		      ,A.SURYANG
+		      ,A.SURYEONG_ID
+		      ,A.SINCHEONG_ID
+		      ,A.SURYEONG_SOSOK_CD
+		      ,(select BUSEO_NM from CS_BUSEO_M where BUSEO_CD = A.SURYEONG_SOSOK_CD) as SURYEONG_SOSOK_NM
+		      ,A.SURYEONG_GYEGEUP
+		      ,(select CODE_NM from CS_COMMON_C where DAE_CD = 'CS020' and SO_CD = A.SURYEONG_GYEGEUP) as SURYEONG_GYEGEUP_NM
+		      ,A.SURYEONG_TEL
+		      ,to_char(to_date(decode(A.DAEYEO_DT, '00000000', null, '', null, A.DAEYEO_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as DAEYEO_DT
+		      ,A.BULCHUL_ID
+		      ,to_char(to_date(decode(A.BULCHUL_DT, '00000000', null, '', null, A.BULCHUL_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as BULCHUL_DT
+		      ,A.HWAKIN_ID
+		      ,to_char(to_date(decode(A.YEJEONG_DT, '00000000', null, '', null, A.YEJEONG_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as YEJEONG_DT
+		      ,to_char(to_date(decode(A.BANNAP_DT, '00000000', null, '', null, A.BANNAP_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as BANNAP_DT
+		      ,A.BANNAP_TIME
+		      ,A.DAEYEO_SANGTAE
+		      ,(select CODE_NM from CS_COMMON_C where DAE_CD = 'ES230' and SAYONG_YN = 'Y' and SO_CD = A.DAEYEO_SANGTAE) as DAEYEO_SANGTAE_NM
+		      ,A.BIGO
+		      ,A.ORG_DT
+		      ,A.SAYU
+		      ,A.ORG_NO
+		      ,A.HUNRYEON_NYEONDO
+		      ,A.HUNRYEON_GWAJEONG
+		      ,(select CODE_NM from CS_COMMON_C where DAE_CD = 'DC010' and SAYONG_YN = 'Y' and ITEM02 = 'Y' and SO_CD = A.HUNRYEON_GWAJEONG) as HUNRYEON_GWAJEONG_NM
+		      ,A.HUNRYEON_CHASU
+		      ,A.GWAMOK_CD
+		      ,B.GYOBEOM_NM
+		      ,A.SURYANG
+			  ,	coalesce (
+					(select USER_NM from cs_users_v1 where USER_ID = A.SINCHEONG_ID),
+					(select USER_NM from cs_users_v2 where USER_ID = A.SINCHEONG_ID),
+					(select USER_NM from cs_users_v3 where USER_ID = A.SINCHEONG_ID),
+					(select USER_NM from cs_users_v4 where USER_ID = A.SINCHEONG_ID)
+				) as SINCHEONG_NM
+		      ,case when A.DAEYEO_SANGTAE = '20' then
+		      			 case when A.YEJEONG_DT >= TO_CHAR(SYSTIMESTAMP, 'YYYYMMDD') then 0
+		      			 	  else DATEDIFF(SYSTIMESTAMP, TO_DATE(A.YEJEONG_DT, 'YYYYMMDD'))
+		      			 end
+		      		else 0
+		       end as YEONCHE_ILSU
+		      ,case when A.DAEYEO_SANGTAE = '20' then
+		      			 case when A.YEJEONG_DT >= TO_CHAR(SYSTIMESTAMP, 'YYYYMMDD') then 'N'
+		      			 	  else 'Y'
+		      			 end
+		      		else A.YEONCHE_YN
+		       end as YEONCHE_YN
+		  from ES_GYOBEOM_DAEYEO_M A left outer join ES_GYOBEOM_GWANRI_M B on A.DEUNGROK_NO = B.DEUNGROK_NO
+		 where 1 = 1
+		   and A.SINCHEONG_DT between replace(#{s_sdate}, '-', '') and replace(#{s_edate}, '-', '')
+		   and A.SINCHEONG_ID = #{s_userId}
+		order by A.SINCHEONG_DT desc
+	</select>
+	
+	<!-- 대여상태 체크 -->
+	<select id="checkStatus" parameterType="map" resultType="String">
+		select DAEYEO_SANGTAE
+		  from ES_GYOBEOM_DAEYEO_M
+		 where SINCHEONG_DT = replace(#{sincheongDt}, '-', '')
+		   and SUNBEON = #{sunbeon}
+	</select>
+	
+	<!-- 교범대여신청서 삭제 -->
+	<delete id="deleteBorrow" parameterType="map">
+		delete from ES_GYOBEOM_DAEYEO_M
+		 where SINCHEONG_DT = replace(#{sincheongDt}, '-', '')
+		   and SUNBEON = #{sunbeon}
+	</delete>	
+
+	<!-- 대여 정보 가져오기 -->
+	<select id="selectBorrowInfo" parameterType="map" resultType="egovMap">
+		select to_char(to_date(decode(A.SINCHEONG_DT, '00000000', null, '', null, A.SINCHEONG_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as SINCHEONG_DT
+		      ,A.SUNBEON
+		      ,A.DAEYEO_SAYU
+			  ,SUBSTRING(A.DEUNGROK_NO, 1, 4)||'-'||SUBSTRING(A.DEUNGROK_NO, 5, 2)||'-'||SUBSTRING(A.DEUNGROK_NO, 7, 3)||'-'||SUBSTRING(A.DEUNGROK_NO, 10, 2) as DEUNGROK_NO
+		      ,A.SURYANG
+		      ,A.SURYEONG_ID
+		      ,A.SINCHEONG_ID
+		      ,A.SURYEONG_SOSOK_CD
+		      ,(select BUSEO_NM from CS_BUSEO_M where BUSEO_CD = A.SURYEONG_SOSOK_CD) as SURYEONG_SOSOK_NM
+		      ,A.SURYEONG_GYEGEUP
+		      ,(select CODE_NM from CS_COMMON_C where DAE_CD = 'CS020' and SO_CD = A.SURYEONG_GYEGEUP) as SURYEONG_GYEGEUP_NM
+		      ,A.SURYEONG_TEL
+		      ,to_char(to_date(decode(A.DAEYEO_DT, '00000000', null, '', null, A.DAEYEO_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as DAEYEO_DT
+		      ,A.BULCHUL_ID
+		      ,to_char(to_date(decode(A.BULCHUL_DT, '00000000', null, '', null, A.BULCHUL_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as BULCHUL_DT
+		      ,A.HWAKIN_ID
+		      ,to_char(to_date(decode(A.YEJEONG_DT, '00000000', null, '', null, A.YEJEONG_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as YEJEONG_DT
+		      ,to_char(to_date(decode(A.BANNAP_DT, '00000000', null, '', null, A.BANNAP_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as BANNAP_DT
+		      ,A.BANNAP_TIME
+		      ,A.DAEYEO_SANGTAE
+		      ,(select CODE_NM from CS_COMMON_C where DAE_CD = 'ES230' and SAYONG_YN = 'Y' and SO_CD = A.DAEYEO_SANGTAE) as DAEYEO_SANGTAE_NM
+		      ,A.BIGO
+		      ,A.ORG_DT
+		      ,A.ORG_NO
+		      ,A.HUNRYEON_NYEONDO
+		      ,A.HUNRYEON_GWAJEONG
+		      ,(select CODE_NM from CS_COMMON_C where DAE_CD = 'DC010' and SAYONG_YN = 'Y' and ITEM02 = 'Y' and SO_CD = A.HUNRYEON_GWAJEONG) as HUNRYEON_GWAJEONG_NM
+		      ,A.HUNRYEON_CHASU
+		      ,(select HUNRYEON_NM from AA_HUNRYEON_ILJEONG_M where NYEONDO = A.HUNRYEON_NYEONDO and GWAJEONG_GB = A.HUNRYEON_GWAJEONG and CHASU = A.HUNRYEON_CHASU) as HUNRYEON_CHASU_NM
+		      ,A.GWAMOK_CD
+		      ,(select GWAMOK_NM from AA_GWAMOK_C where GWAMOK_CD = A.GWAMOK_CD) as GWAMOK_NM
+		      ,B.GYOBEOM_NM
+			  ,	coalesce (
+					(select USER_NM from cs_users_v1 where USER_ID = A.SINCHEONG_ID),
+					(select USER_NM from cs_users_v2 where USER_ID = A.SINCHEONG_ID),
+					(select USER_NM from cs_users_v3 where USER_ID = A.SINCHEONG_ID),
+					(select USER_NM from cs_users_v4 where USER_ID = A.SINCHEONG_ID)
+				) as SINCHEONG_NM
+		  from ES_GYOBEOM_DAEYEO_M A left outer join ES_GYOBEOM_GWANRI_M B on A.DEUNGROK_NO = B.DEUNGROK_NO
+		 where 1 = 1
+		   and SINCHEONG_DT = replace(#{s_sincheongDt}, '-', '')
+		   and SUNBEON = #{s_sunbeon}
+	</select>
+
+	<!-- 교범 정보 가져오기 -->
+	<select id="selectManualInfo" parameterType="map" resultType="egovMap">
+		select SUBSTRING(A.DEUNGROK_NO, 1, 4)||'-'||SUBSTRING(A.DEUNGROK_NO, 5, 2)||'-'||SUBSTRING(A.DEUNGROK_NO, 7, 3)||'-'||SUBSTRING(A.DEUNGROK_NO, 10, 2) as DEUNGROK_NO
+		      ,A.GYOBEOM_NM
+		      ,to_char(to_date(decode(A.BALHAENG_DT, '00000000', null, '', null, A.BALHAENG_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as BALHAENG_DT
+		      ,A.TONGJE_GB
+		      ,A.JARYO_SANGTAE
+		      ,A.GYOBEOM_WICHI
+		      ,format(A.SURYANG, 0) as ORG_CNT
+		      ,format(nvl((select sum(Z.SURYANG)
+		      	  from ES_GYOBEOM_DAEYEO_M Z
+		      	 where Z.DEUNGROK_NO = A.DEUNGROK_NO
+		      	   and substr(Z.DAEYEO_SANGTAE, 1, 1) in ('2')), 0), 0) as CHUL_CNT
+		      ,format(nvl((select sum(Z.SURYANG)
+		      	  from ES_GYOBEOM_DAEYEO_M Z
+		      	 where Z.DEUNGROK_NO = A.DEUNGROK_NO
+		      	   and substr(Z.DAEYEO_SANGTAE, 1, 1) in ('1')
+		      	   and Z.SINCHEONG_DT || Z.SUNBEON <![CDATA[ <> ]]> C.SINCHEONG_DT || C.SUNBEON), 0), 0) as DAEGI_CNT
+		      ,0 as JANYEO_CNT
+		      ,A.BIGO
+		      ,(select CODE_NM from CS_COMMON_C where DAE_CD = 'ES220' and SO_CD = A.TONGJE_GB) as TONGJE_GB_NM
+		      ,(select CODE_NM from CS_COMMON_C where DAE_CD = 'ES210' and SO_CD = A.JARYO_SANGTAE) as JARYO_SANGTAE_NM
+		      ,(select CODE_NM from CS_COMMON_C where DAE_CD = 'ES010' and SO_CD = B.GYOBEOM_GB) || '/' || 
+		       B.GYOBEOM_BUNRYU_NM as GYOBEOM_GB_NM
+		      ,TO_CHAR(A.INPUT_DT, 'YYYY-MM-DD HH24:MI') as INPUT_DT
+		      ,format(C.SURYANG, 0) as DAEYEO_CNT
+		      ,'' as S_GYOBEOM_NM
+		  from ES_GYOBEOM_GWANRI_M A left outer join ES_GYOBEOM_BUNRYU_C B on A.GYOBEOM_BUNRYU_CD = B.GYOBEOM_BUNRYU_CD
+		  							  join ES_GYOBEOM_DAEYEO_M C on A.DEUNGROK_NO = C.DEUNGROK_NO
+		 where 1 = 1
+		   and C.SINCHEONG_DT = replace(#{s_sincheongDt}, '-', '')
+		   and C.SUNBEON = #{s_sunbeon}
+	</select>
+
+	<!-- 연체 정보 리스트 가져오기 -->
+	<select id="selectLateInfoList" parameterType="map" resultType="egovMap">
+		select SINCHEONG_DT
+			   ,DAEYEO_DT
+			   ,YEJEONG_DT
+			   ,DEUNGROK_NO
+			   ,(select GYOBEOM_NM
+			   	   from ES_GYOBEOM_GWANRI_M Z
+			   	  where Z.DEUNGROK_NO = A.DEUNGROK_NO) as GYOBEOM_NM
+		      ,case when A.DAEYEO_SANGTAE = '20' then
+		      			 case when A.YEJEONG_DT <![CDATA[ >= ]]> TO_CHAR(SYSTIMESTAMP, 'YYYYMMDD') then 0
+		      			 	  else DATEDIFF(SYSTIMESTAMP, TO_DATE(A.YEJEONG_DT, 'YYYYMMDD'))
+		      			 end
+		      		else 0
+		       end as YEONCHE_ILSU
+		  from ES_GYOBEOM_DAEYEO_M A
+		 where 1 = 1
+		   and SINCHEONG_ID = #{sincheongId}
+		   and ((DAEYEO_SANGTAE = '20' and YEJEONG_DT <![CDATA[ < ]]> TO_CHAR(SYSTIMESTAMP, 'YYYYMMDD'))
+		    or  (DAEYEO_SANGTAE <![CDATA[ <> ]]> '20' and nvl(YEONCHE_YN, 'N') = 'Y'))
+	</select>
+
+	<!-- 교범대여 제한자인지 체크 -->
+	<select id="checkLimit" parameterType="map" resultType="egovMap">
+		select max(JEHAN_GB) as CHK
+		      ,count(*) as CNT
+		  from ES_GYOBEOM_JEHAN_M
+		 where 1 = 1
+		   and SINCHEONG_ID = #{sincheongId}
+		   and TO_CHAR(SYSTIMESTAMP, 'YYYYMMDD') between START_DT and END_DT
+		   and nvl(JEHAN_GB, '1') <![CDATA[ <> ]]> '1'
+	</select>
+
+	<!-- 교범대여 제한코드명 가져오기 -->
+	<select id="selectLimitName" parameterType="map" resultType="String">
+		select CODE_NM from CS_COMMON_C where DAE_CD = 'ES250' and SO_CD = #{chk}
+	</select>
+
+	<!-- 교범대여 연체내역 개수 확인 -->
+	<select id="checkLateCount" parameterType="map" resultType="int">
+		select count(*)
+		  from ES_GYOBEOM_DAEYEO_M
+		 where 1 = 1
+		   and SINCHEONG_ID = #{sincheongId}
+		   and DAEYEO_SANGTAE = '20'
+		   and YEJEONG_DT <![CDATA[ < ]]> TO_CHAR(SYSTIMESTAMP, 'YYYYMMDD')
+	</select>
+	
+	<!-- 교범 대여 신청서 저장 -->
+	<update id="saveBorrow" parameterType="map">
+		<foreach collection="dataList" item="item" separator=" ">
+			<if test='item.stat == "C"'>
+				insert into ES_GYOBEOM_DAEYEO_M
+				(
+				    SINCHEONG_DT, 
+				    SUNBEON,
+				    UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
+				    INPUT_ID, INPUT_DT,
+				    DAEYEO_SAYU, DEUNGROK_NO, SURYANG,
+				    SINCHEONG_ID, SURYEONG_SOSOK_CD, SURYEONG_GYEGEUP,
+				    SURYEONG_TEL, DAEYEO_DT, DAEYEO_SANGTAE,
+				    HUNRYEON_NYEONDO, HUNRYEON_GWAJEONG,
+				    HUNRYEON_CHASU, GWAMOK_CD, YEJEONG_DT
+				)
+				values
+				(
+					(select TO_CHAR(SYSTIMESTAMP, 'YYYYMMDD')),
+					(select nvl(max(SUNBEON), 0) + 1
+					   from ES_GYOBEOM_DAEYEO_M
+					  where SINCHEONG_DT = TO_CHAR(SYSTIMESTAMP, 'YYYYMMDD')),
+				    #{item.updateId}, SYSTIMESTAMP, #{item.updatePg}, #{item.updateIp},
+				    #{item.inputId}, SYSTIMESTAMP,
+				    #{item.daeyeoSayu}, replace(#{item.deungrokNo}, '-', ''), #{item.daeyeoCnt},
+				    #{item.sincheongId}, #{item.suryeongSosokCd}, #{item.suryeongGyegeup},
+				    #{item.suryeongTel}, replace(#{item.daeyeoDt}, '-', ''), #{item.daeyeoSangtae},
+				    #{item.hunryeonNyeondo}, #{item.hunryeonGwajeong},
+				    #{item.hunryeonChasu}, #{item.gwamokCd}, replace(#{item.yejeongDt}, '-', '')
+				);
+			</if>
+			<if test='item.stat == "U"'>
+				update ES_GYOBEOM_DAEYEO_M
+				   set UPDATE_ID = #{item.updateId}
+				      ,UPDATE_DT = SYSTIMESTAMP
+				      ,UPDATE_PG = #{item.updatePg}
+				      ,UPDATE_IP = #{item.updateIp}
+				      ,DAEYEO_SAYU = #{item.daeyeoSayu}
+				      ,DEUNGROK_NO = replace(#{item.deungrokNo}, '-', '')
+				      ,SURYANG = #{item.daeyeoCnt}
+				      ,SURYEONG_TEL = #{item.suryeongTel}
+				      ,DAEYEO_DT = replace(#{item.daeyeoDt}, '-', '')
+				      ,HUNRYEON_NYEONDO = #{item.hunryeonNyeondo}
+				      ,HUNRYEON_GWAJEONG = #{item.hunryeonGwajeong}
+				      ,HUNRYEON_CHASU = #{item.hunryeonChasu}
+				      ,GWAMOK_CD = #{item.gwamokCd}
+				 where SINCHEONG_DT = replace(#{item.sincheongDt}, '-', '')
+				   and SUNBEON = #{item.sunbeon};
+			</if>
+		</foreach>
+	</update>	
+
+</mapper>
