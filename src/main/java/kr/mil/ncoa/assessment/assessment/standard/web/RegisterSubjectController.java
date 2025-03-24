@@ -28,7 +28,7 @@ public class RegisterSubjectController {
 	
 	
 	@RequestMapping(value ="/assessment/assessment/standard/registerSubject.do")
-	public String announcement(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
+	public String registerSubject(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
 		
 		
 		// 메뉴 접속로그 저장

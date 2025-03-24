@@ -24,7 +24,7 @@ public class RegisterTrainingController {
 	@Resource(name = "CommonService")
 	private CommonService commonService;
 	
-	// 업무공지 화면
+	// 
 	@RequestMapping(value ="/assessment/assessment/grade/registerTraining.do")
 	public String businessNoticeMng(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
 		// 사용자권한 처리
