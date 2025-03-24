@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+<mapper namespace="assessment.assessment.standard">
+
+	<!-- 공지리스트 가져오기 -->
+	<select id="selectRegisterTaskInstructorList" parameterType="map" resultType="egovMap">
+			select GG.NYEONDO
+			      ,GG.GWAJEONG_GB
+			      ,GG.CHASU
+			      ,GG.GWAMOK_CD
+			      ,GM.GWAMOK_NM
+			      ,GM.GWAMOK_GB
+			      ,(select CODE_NM
+			          from CS_COMMON_C
+			         where DAE_CD = 'AA010'
+			           and SO_CD = GM.GWAMOK_GB) as GWAMOK_GB_NM
+			  from AA_GAESEOLGWAMOK_M GG
+			      ,AA_GWAMOK_C GM
+			 where 1 = 1
+			   and GG.GWAMOK_CD = GM.GWAMOK_CD
+			   and exists ( select *
+							  from AA_GWAJE_GYOGWAN_M Z
+							 where 1 = 1
+							   and Z.GWAJE_CD = '00'
+							   and nvl(Z.DAEPYO_YN, 'N') = 'Y'
+							   and Z.SODAE_CD = '00000000'
+							   and Z.NYEONDO = GG.NYEONDO
+							   and Z.GWAJEONG_GB = GG.GWAJEONG_GB
+							   and Z.CHASU = GG.CHASU
+							   and Z.GWAMOK_CD = GG.GWAMOK_CD
+							   )
+			   and GG.NYEONDO = ${year}
+			   and GG.GWAJEONG_GB = ${gwajeonggb}
+			   and GG.CHASU like '%'||#{chasu}||'%'
+			   and nvl(GM.JEOMGEOM_YN, 'Y') = 'Y';
+		</select>
+		
+	
+
+	
+
+	
+</mapper>
