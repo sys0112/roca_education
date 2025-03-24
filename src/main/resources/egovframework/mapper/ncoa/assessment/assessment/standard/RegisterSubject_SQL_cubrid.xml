@@ -91,8 +91,9 @@
 			   and GWAMOK_CD = #{row_GWAMOK_CD};
 		</delete>
 		
-		<insert id="insertRegisterSubject" parameterType="map">
-			insert into AA_GAESEOLGWAMOK_M
+		<insert id="sendRegisterSubject" parameterType="map">
+									  
+		    insert into AA_GAESEOLGWAMOK_M
 			(
 				NYEONDO, GWAJEONG_GB, CHASU, GWAMOK_CD,
 				UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
@@ -101,12 +102,13 @@
 			)
 			values
 			(
-			    2020, #{row_GWAJEONG_GB}, #{row_CHASU}, #{row_GWAMOK_CD},
+			    ${year}, ${gwajeonggb}, #{row_CHASU}, #{row_GWAMOK_CD},
 			    #{inputId}, SYSTIMESTAMP, #{fileName}, #{updateIp}, 
       			#{updateId}, SYSTIMESTAMP, 
 			    #{row_PANJEONG_METHOD}, #{row_GIJUN_BIYUL}
 			);
-
+			
+			
 			insert into AA_GWAJE_GYOGWAN_M
 			(
 				NYEONDO, GWAJEONG_GB, CHASU,
@@ -116,22 +118,22 @@
 				INPUT_ID, INPUT_DT,
 				DAEPYO_YN, DAMDANG_GB, GYEGEUP_CD
 			)
-			select 2020, #{row_GWAJEONG_GB}, #{row_CHASU},
+			select ${year}, ${gwajeonggb}, #{row_CHASU},
 				   GWAMOK_CD, GWAJE_CD, SEBU_GWAJE_CD,
 				   USER_ID, SODAE_CD,
-				    #{inputId}, SYSTIMESTAMP, #{fileName}, #{updateIp}, 
-      				#{updateId}, SYSTIMESTAMP, 
+				   #{inputId}, SYSTIMESTAMP, #{fileName}, #{updateIp}, 
+      			   #{updateId}, SYSTIMESTAMP, 
 				   DAEPYO_YN, DAMDANG_GB, GYEGEUP_CD
 			  from AA_GWAJE_GYOGWAN_M
 			 where 1 = 1
-			   and NYEONDO = 2020
+			   and NYEONDO = ${year}
 			   and GWAJEONG_GB = '000'
 			   and CHASU = '1'
 			   and GWAMOK_CD = #{row_GWAMOK_CD}
 			   and USER_ID not in (select USER_ID
 			   						 from AA_GWAJE_GYOGWAN_M
-			   						where NYEONDO = 2020
-									  and GWAJEONG_GB = #{row_GWAJEONG_GB}
+			   						where NYEONDO = ${year}
+									  and GWAJEONG_GB = ${gwajeonggb}
 									  and CHASU like '%'||#{row_CHASU}||'%'
 									  and GWAMOK_CD = #{row_GWAMOK_CD}
 									  and GWAJE_CD = '00'
