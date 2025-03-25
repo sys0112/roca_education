@@ -102,7 +102,7 @@
 			      ,DAEYEO_SANGTAE = #{item.inGubun}
 			      ,SAYU = decode(#{item.inGubun}, '30', #{item.s_sayu}, '')
 			 where SINCHEONG_DT = replace(#{item.sincheongDt}, '-', '')
-			   and SUNBEON = #{item.sunbeon}
+			   and SUNBEON = #{item.sunbeon};
 		</foreach>
 	</update>	
 

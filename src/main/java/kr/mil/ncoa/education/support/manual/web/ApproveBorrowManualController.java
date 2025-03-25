@@ -29,7 +29,6 @@ public class ApproveBorrowManualController {
 	private CommonService commonService;
 
 	// 대출승인(관리자) 화면
-	@SuppressWarnings("unchecked")
 	@RequestMapping(value = {"/education/support/manual/approveBorrowManual.do"})
 	public String applyBorrowManual(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
 
@@ -46,14 +45,6 @@ public class ApproveBorrowManualController {
 		// 메뉴정보
 		model.addAttribute("menuInfo", CommonUtil.convertMapToJson( paramMap.getMap() ));
 		
-		// 교범구분 리스트 가져오기(ES010)
-		paramMap.put("daeCd", "ES010");
-		paramMap.put("sayongYn", "Y");
-		ReturnHashMap gyobeomGbMap = commonService.selectCommonCodeList(paramMap);
-		if (gyobeomGbMap != null && gyobeomGbMap.containsKey("resultList")) {
-			model.addAttribute("gyobeomGbList", CommonUtil.convertListToJson( (List<Map<String, Object>>) gyobeomGbMap.get("resultList") ));
-		}
-
 		return "/education/support/manual/approveBorrowManual";
 	}
 	
