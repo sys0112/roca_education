@@ -267,9 +267,9 @@ var supervisorAuthUserMng = {
 		        if (m.headerColspan && (i == (columns.length-1) || m.columnGroup != columns[i+1].columnGroup)) {
 		        	var mergeCol = headerElm.cloneNode(true);
 		        	mergeCol.id = m.id + "_colspan";
-		        	mergeCol.classList.remove("slick-group-header-span");
+		        	//mergeCol.classList.remove("slick-group-header-span");
 		        	mergeCol.style.position = "absolute";
-		        	mergeCol.style.backgroundColor = "var(--alpine-header-bg-color,#f8f8f8)";
+		        	//mergeCol.style.backgroundColor = "var(--alpine-header-bg-color,#f8f8f8)";
 		        	mergeCol.style.left = mergeStartInfo.pop().left + "px";
 		        	header.appendChild(mergeCol);
 		        }
