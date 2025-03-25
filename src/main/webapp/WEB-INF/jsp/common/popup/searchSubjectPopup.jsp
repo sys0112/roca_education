@@ -185,6 +185,7 @@ var searchSubjectModal = {
 
 		// 리턴값 설정
 		searchSubjectModal.returnItem = {
+			gwamokGbNm : gridCommon.data.items[activeRow].gwamokGbNm, // regusterTask 리턴값필요하여 추가
 			gwamokCd : gridCommon.data.items[activeRow].gwamokCd,
 			gwamokNm : gridCommon.data.items[activeRow].gwamokNm,
 		};

@@ -13,20 +13,25 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 
 import egovframework.com.cmm.util.EgovUserDetailsHelper;
+import egovframework.rte.psl.dataaccess.util.EgovMap;
 import kr.mil.ncoa.common.service.CommonService;
 import kr.mil.ncoa.common.util.CommonUtil;
 import kr.mil.ncoa.common.vo.ParamMap;
 import kr.mil.ncoa.common.vo.ReturnHashMap;
+import kr.mil.ncoa.assessment.assessment.standard.service.RegisterTaskService;
 
 @Controller
 public class RegisterTaskController {
 	
+	@Resource(name = "assessmentRegisterTaskService")
+	private RegisterTaskService registerTaskService;
+	
 	@Resource(name = "CommonService")
 	private CommonService commonService;
 
-	// 업무공지 화면
+	// 평가과목/과제 등록 화면
 	@RequestMapping(value ="/assessment/assessment/standard/registerTask.do")
-	public String businessNoticeMng(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
+	public String registerTask(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
 		// 사용자권한 처리
 		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
 		if (!isAuthenticated) {
@@ -42,4 +47,40 @@ public class RegisterTaskController {
         
         return "assessment/assessment/standard/registerTask";
     }
+	
+	// 평가과목 리스트 가져오기
+	@RequestMapping(value ="/assessment/assessment/standard/registerTask/selectSubjectList.do")
+	public @ResponseBody ReturnHashMap selectSubjectList(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = registerTaskService.selectSubjectList(paramMap);
+		
+		return resultMap;
+	}
+		
+	// 평가과목 저장
+	@RequestMapping(value ="/assessment/assessment/standard/registerTask/saveregisterTask.do")
+	public @ResponseBody ReturnHashMap saveRegisterTask(List<Map<String, Object>> paramMapList) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = registerTaskService.saveRegisterTask(paramMapList);
+
+		return resultMap;
+	}
 }
