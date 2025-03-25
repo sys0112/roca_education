@@ -69,6 +69,12 @@
 					<div class="row align-items-center mb-2">
 						<div class="col-sm-12 d-flex" id="assessmentRegisterTask-myContainer01">
 							<div id="assessmentRegisterTask-myGrid01" class="slick-container alpine-theme"></div>
+							<select class="form-select form-select-sm d-none" name="panjeongMethod" id="panjeongMethod">
+							    <option value="">선택하세요</option>
+							    <c:forEach var="item" items="${panjeongMethodList}">
+							        <option value="${item.soCd}">${item.codeNm}</option>
+							    </c:forEach>
+							</select>
 						</div>
 						<div id="assessmentRegisterTask-pagination01" class="tui-pagination"></div>
 					</div>
@@ -109,9 +115,12 @@ $(document).ready(function() {
 	// 메뉴정보 설정
 	//---------------------------------------------------
 	assessmentRegisterTask.menuInfo = ${menuInfo};
+	
+	
 	//---------------------------------------------------
 	// 검색조건 SelectBox 설정
 	//---------------------------------------------------
+	
 	// 과정구분
 	$('#assessmentRegisterTask').find('#s_gwajeongGb').setCommonCodeList({
 	     daeCd  	 : 'DC010'
@@ -132,7 +141,8 @@ $(document).ready(function() {
 	//---------------------------------------------------
 	// 그리드 SelectBox 목록 할당
 	//---------------------------------------------------
-		// 판정방법
+	assessmentRegisterTask.panjeongMethodList = ${panjeongMethodList};
+	
 	//---------------------------------------------------
 	// 전체 그리드 초기화
 	//---------------------------------------------------
@@ -546,6 +556,9 @@ var assessmentRegisterTask = {
 				id				: "id_" + (new Date()).getTime(),
 				sayongYn		: "Y",
 				btnSearchGwamok	: "검색",		// 버튼의 텍스트로 사용할 문구 설정
+				nyeondo		: $("#assessmentRegisterTask").find("#s_year").val(),
+				gwajeongGb	: $("#assessmentRegisterTask").find("#s_gwajeongGb").val(),
+				chasu	: $("#assessmentRegisterTask").find("#s_hunryeonChasu").val(),
 			};
 			assessmentRegisterTask.dataView01.beginUpdate();
 			assessmentRegisterTask.dataView01.addItem(item);

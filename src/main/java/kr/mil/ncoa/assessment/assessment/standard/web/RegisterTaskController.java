@@ -44,6 +44,14 @@ public class RegisterTaskController {
 
 		// 메뉴정보
 		model.addAttribute("menuInfo", CommonUtil.convertMapToJson( paramMap.getMap() ));
+		
+		// 판정방법(panjeongMethodList) 공통코드 추가
+	    paramMap.put("daeCd", "AA210");   // 여기서 AA210는 공통코드 대분류 값
+	    paramMap.put("sayongYn", "Y");
+	    ReturnHashMap panjeongMethodMap = commonService.selectCommonCodeList(paramMap);
+	    if (panjeongMethodMap != null && panjeongMethodMap.containsKey("resultList")) {
+	        model.addAttribute("panjeongMethodList", CommonUtil.convertListToJson((List<Map<String, Object>>) panjeongMethodMap.get("resultList")));
+	    }
         
         return "assessment/assessment/standard/registerTask";
     }
