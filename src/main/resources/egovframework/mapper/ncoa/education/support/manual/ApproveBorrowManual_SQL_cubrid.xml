@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+<mapper namespace="education.support.manual.approveBorrowManual">
+
+	<!-- 교범 대여신청현황 리스트 가져오기 -->
+	<select id="selectApplyBorrowList" parameterType="map" resultType="egovMap">
+		select to_char(to_date(decode(A.SINCHEONG_DT, '00000000', null, '', null, A.SINCHEONG_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as SINCHEONG_DT
+		      ,A.SUNBEON
+		      ,A.DAEYEO_SAYU
+			  ,SUBSTRING(A.DEUNGROK_NO, 1, 4)||'-'||SUBSTRING(A.DEUNGROK_NO, 5, 2)||'-'||SUBSTRING(A.DEUNGROK_NO, 7, 3)||'-'||SUBSTRING(A.DEUNGROK_NO, 10, 2) as DEUNGROK_NO
+		      ,A.SURYANG
+		      ,A.SURYEONG_ID
+		      ,A.SINCHEONG_ID
+		      ,A.SURYEONG_SOSOK_CD
+		      ,(select BUSEO_NM from CS_BUSEO_M where BUSEO_CD = A.SURYEONG_SOSOK_CD) as SURYEONG_SOSOK_NM
+		      ,A.SURYEONG_GYEGEUP
+		      ,(select CODE_NM from CS_COMMON_C where DAE_CD = 'CS020' and SO_CD = A.SURYEONG_GYEGEUP) as SURYEONG_GYEGEUP_NM
+		      ,A.SURYEONG_TEL
+		      ,to_char(to_date(decode(A.DAEYEO_DT, '00000000', null, '', null, A.DAEYEO_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as DAEYEO_DT
+		      ,A.BULCHUL_ID
+		      ,to_char(to_date(decode(A.BULCHUL_DT, '00000000', null, '', null, A.BULCHUL_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as BULCHUL_DT
+		      ,A.HWAKIN_ID
+		      ,to_char(to_date(decode(A.YEJEONG_DT, '00000000', null, '', null, A.YEJEONG_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as YEJEONG_DT
+		      ,to_char(to_date(decode(A.BANNAP_DT, '00000000', null, '', null, A.BANNAP_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as BANNAP_DT
+		      ,A.BANNAP_TIME
+		      ,A.DAEYEO_SANGTAE
+		      ,(select CODE_NM from CS_COMMON_C where DAE_CD = 'ES230' and SAYONG_YN = 'Y' and SO_CD = A.DAEYEO_SANGTAE) as DAEYEO_SANGTAE_NM
+		      ,A.BIGO
+		      ,to_char(to_date(decode(A.ORG_DT, '00000000', null, '', null, A.ORG_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as ORG_DT
+		      ,A.ORG_NO
+		      ,A.HUNRYEON_NYEONDO
+		      ,A.HUNRYEON_GWAJEONG
+		      ,(select CODE_NM from CS_COMMON_C where DAE_CD = 'DC010' and SAYONG_YN = 'Y' and ITEM02 = 'Y' and SO_CD = A.HUNRYEON_GWAJEONG) as HUNRYEON_GWAJEONG_NM
+		      ,A.HUNRYEON_CHASU
+		      ,A.GWAMOK_CD
+		      ,A.SAYU
+		      ,B.GYOBEOM_NM
+		      ,U.USER_NM SINCHEONG_NM
+		      ,case when A.DAEYEO_SANGTAE = '20' then
+		      			 case when A.YEJEONG_DT >= TO_CHAR(SYSTIMESTAMP, 'YYYYMMDD') then 0
+		      			 	  else DATEDIFF(SYSTIMESTAMP, TO_DATE(A.YEJEONG_DT, 'YYYYMMDD'))
+		      			 end
+		      		else 0
+		       end as YEONCHE_ILSU
+		      ,case when A.DAEYEO_SANGTAE = '20' then
+		      			 case when A.YEJEONG_DT >= TO_CHAR(SYSTIMESTAMP, 'YYYYMMDD') then 'N'
+		      			 	  else 'Y'
+		      			 end
+		      		else A.YEONCHE_YN
+		       end as YEONCHE_YN
+		  from ES_GYOBEOM_DAEYEO_M A left outer join ES_GYOBEOM_GWANRI_M B on A.DEUNGROK_NO = B.DEUNGROK_NO
+		  							 left outer join ES_GYOBEOM_BUNRYU_C C on B.GYOBEOM_BUNRYU_CD = C.GYOBEOM_BUNRYU_CD
+		  							 left outer join CS_USERLIST_V U on U.USER_ID = A.SINCHEONG_ID
+		 where 1 = 1
+		   and A.SINCHEONG_DT between replace(#{s_sdate}, '-', '') and replace(#{s_edate}, '-', '')
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+		   and A.HUNRYEON_GWAJEONG = #{s_gwajeongGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_name)">
+		   and (GYOBEOM_NM like '%' || #{s_name} || '%'
+		   or GYOBEOM_NM like '%' || #{s_name} || '%')
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_tongjeGb)">
+		   and B.TONGJE_GB = #{s_tongjeGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_daeyeoSangtae)">
+		   and A.DAEYEO_SANGTAE = #{s_daeyeoSangtae}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gyebeomGb)">
+		   and C.GYOBEOM_GB = #{s_gyebeomGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_kname)">
+		   and U.USER_NM  like #{s_kname}
+		</if>
+		order by A.SINCHEONG_DT desc
+	</select>
+	
+	<!-- 대여상태 체크 -->
+	<select id="checkStatus" parameterType="map" resultType="String">
+		select DAEYEO_SANGTAE
+		  from ES_GYOBEOM_DAEYEO_M
+		 where SINCHEONG_DT = replace(#{sincheongDt}, '-', '')
+		   and SUNBEON = #{sunbeon}
+	</select>
+
+	<!-- 교범대여신청서 삭제 -->
+	<delete id="deleteBorrow" parameterType="map">
+		delete from ES_GYOBEOM_DAEYEO_M
+		 where SINCHEONG_DT = replace(#{sincheongDt}, '-', '')
+		   and SUNBEON = #{sunbeon}
+	</delete>	
+
+	<!-- 승인/반려 일괄처리 -->
+	<update id="saveBatch" parameterType="map">
+		<foreach collection="dataList" item="item" separator=" ">
+			update ES_GYOBEOM_DAEYEO_M
+			   set UPDATE_ID = #{item.updateId}
+			      ,UPDATE_DT = SYSTIMESTAMP
+			      ,UPDATE_PG = #{item.updatePg}
+			      ,UPDATE_IP = #{item.updateIp}
+			      ,DAEYEO_SANGTAE = #{item.inGubun}
+			      ,SAYU = decode(#{item.inGubun}, '30', #{item.s_sayu}, '')
+			 where SINCHEONG_DT = replace(#{item.sincheongDt}, '-', '')
+			   and SUNBEON = #{item.sunbeon}
+		</foreach>
+	</update>	
+
+</mapper>
