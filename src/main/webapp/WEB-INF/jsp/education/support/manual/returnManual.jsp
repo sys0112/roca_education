@@ -88,7 +88,7 @@
 						<input type="text" class="form-control form-control-sm flatpickr date-num text-center" name="s_date" id="s_date" title="반납일자" value="${SYSDATE}" />
 				</div>
 				<div class="col-sm-1 text-end">
-					<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnReturn"><i class="bx bx-check-double"></i>반납처리</button>
+					<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnReturn"><i class="bx bx-arrow-from-top"></i>반납처리</button>
 				</div>
 				<div class="col-sm text-end" id="rowCnt01">총 0 건</div>
 			</div>
