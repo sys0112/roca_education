@@ -94,6 +94,11 @@ $(document).ready(function() {
 	educationApplyBorrowManual.menuInfo = ${menuInfo};
 
 	//---------------------------------------------------
+	// input 포맷 설정
+	//---------------------------------------------------
+	setInputFormat();
+
+	//---------------------------------------------------
 	// flatpickr 설정
 	//---------------------------------------------------
     flatpickr($('#educationApplyBorrowManual').find('.flatpickr'), {dateFormat: "Y-m-d", allowInput: true}); 
