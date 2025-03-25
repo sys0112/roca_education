@@ -171,10 +171,6 @@ $(document).ready(function() {
 	$("#educationApproveBorrowManual").find("#btnExcel01").on("click", function() {
 		educationApproveBorrowManual.excel01();
 	});
-	// 신규
-	$("#educationApproveBorrowManual").find("#btnAdd01").on("click", function() {
-		educationApproveBorrowManual.rowAdd01();
-	});
 	// 승인
 	$("#educationApproveBorrowManual").find("#btnApprove").on("click", function() {
 		educationApproveBorrowManual.dataSave01("22", "승인");
