@@ -491,7 +491,7 @@ var writeApplyBorrowManualModal = {
 	selectForm1Callback : function(responseData, resultList) {
 		// 대여상태 '01'(대출신청) 아니면 저장버튼 비활성화
 		if (resultList.daeyeoSangtae != "01") $("#writeApplyBorrowManualModal").find(".save").attr("disabled", true);
-		
+	
 		// 파라미터 stat = 'V'인 경우 저장버튼 비활성화
 		if (writeApplyBorrowManualModal.paramItem.stat == "V") $("#writeApplyBorrowManualModal").find(".save").attr("disabled", true);
 		
