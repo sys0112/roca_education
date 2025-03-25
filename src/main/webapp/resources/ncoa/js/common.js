@@ -735,6 +735,8 @@ function exportExcelForGridCallback(responseData) {
 			else columnGroup = "(" + columnGroup.replace(/(<([^>]+)>)/ig,"").replace("⊠", "") + ")";
 			
 			var columnName = column.name;
+			// 체크박스 행 선택기 컬럼은 name이 없으므로 '선택' 할당
+			if (typeof columnName != "string") columnName = "선택";
 			columnName = columnName.replace(/(<([^>]+)>)/ig,"")
 			
 			var value = eval("data['" + column.field + "']");
