@@ -1,5 +1,8 @@
 package kr.mil.ncoa.assessment.assessment.standard.web;
 
+import java.util.List;
+import java.util.Map;
+
 import javax.annotation.Resource;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpSession;
@@ -53,6 +56,58 @@ public class RegisterTaskInstructorController {
 		
 		resultMap = registerTaskInstructorService.selectRegisterTaskInstructorList(paramMap);
 		
+		return resultMap;
+	}
+	
+	@RequestMapping(value ="/assessment/assessment/standard/selectRegisterTaskInstructorList2.do")
+	public @ResponseBody ReturnHashMap selectRegisterSubjectList2(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+//		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+//		if (!isAuthenticated) {
+//			resultMap.put("resultCode", "-9999");
+//			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+//			return resultMap;
+//		}
+		
+		resultMap = registerTaskInstructorService.selectRegisterTaskInstructorList2(paramMap);
+		
+		return resultMap;
+	}
+	
+	@RequestMapping(value ="/assessment/assessment/standard/selectRegisterTaskInstructorList3.do")
+	public @ResponseBody ReturnHashMap selectRegisterSubjectList3(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+//		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+//		if (!isAuthenticated) {
+//			resultMap.put("resultCode", "-9999");
+//			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+//			return resultMap;
+//		}
+		
+		resultMap = registerTaskInstructorService.selectRegisterTaskInstructorList3(paramMap);
+		
+		return resultMap;
+	}
+	
+	
+	@RequestMapping(value ="/assessment/assessment/standard/saveCode.do")
+	public @ResponseBody ReturnHashMap saveCode(List<Map<String, Object>> paramMapList) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+	//	Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+	//	if (!isAuthenticated) {
+	//		resultMap.put("resultCode", "-9999");
+	//		resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+	//		return resultMap;
+	//	}
+		
+		resultMap = registerTaskInstructorService.saveCode(paramMapList);
+
 		return resultMap;
 	}
 	
