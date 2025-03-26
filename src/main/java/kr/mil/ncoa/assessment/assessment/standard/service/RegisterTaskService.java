@@ -81,7 +81,7 @@ public class RegisterTaskService {
 		return resultMap;
 	}
 	
-	// 평가과목 저장
+	// 평가과목별 과제 저장
 	public ReturnHashMap saveGwaje(List<Map<String, Object>> paramMapList) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 		
@@ -116,7 +116,7 @@ public class RegisterTaskService {
 		return resultMap;
 	}
 	
-	//  평가과목 삭제
+	//  평가과목 삭제 
 	public ReturnHashMap deleteRegisterTask(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 		
@@ -149,6 +149,45 @@ public class RegisterTaskService {
 
 			// 삭제 처리
 			resultCount = commonDao.delete(SQLNAMESPACE, "deleteRegisterTask", paramMap);
+			if (resultCount > -1) {
+				resultMap.put("resultCode", "0");
+				resultMap.put("resultMsg" , "삭제 되었습니다.");
+			} else {
+				resultMap.put("resultCode", "-1");
+				resultMap.put("resultMsg" , "삭제에 실패하였습니다.");
+			}
+		} catch (Exception e) {
+			log.info("deleteTrainingSchedule error!");
+		}
+
+		return resultMap;
+	}
+	
+	//  평가과목별 과제 삭제
+	public ReturnHashMap deleteGwaje(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		
+		int resultCount = 0;
+		
+		try {
+			// 사용자 IP
+			paramMap.put("updateIp", EgovHttpRequestHelper.getRequestIp());
+			// 사용자 ID
+			paramMap.put("inputId", SessionUtil.getUserId());
+			paramMap.put("updateId", SessionUtil.getUserId());
+			// 수정 URI
+			paramMap.put("updatePg", EgovHttpRequestHelper.getRequestURI());
+			
+			// 세부과제 삭제 처리 확인
+			resultCount = commonDao.selectOne(SQLNAMESPACE, "checkSebuGwajeCount", paramMap);
+			if (resultCount > 0) {
+				resultMap.put("resultCode", "-1");
+				resultMap.put("resultMsg" , "세부과제를 먼저 삭제한 후 처리하세요.");
+				return resultMap;
+			}
+
+			// 삭제 처리
+			resultCount = commonDao.delete(SQLNAMESPACE, "deleteGwaje", paramMap);
 			if (resultCount > -1) {
 				resultMap.put("resultCode", "0");
 				resultMap.put("resultMsg" , "삭제 되었습니다.");
