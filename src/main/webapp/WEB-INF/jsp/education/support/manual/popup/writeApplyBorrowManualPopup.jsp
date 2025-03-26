@@ -320,6 +320,7 @@ var writeApplyBorrowManualModal = {
 	//---------------------------------------------------
 	// 페이지 변수
 	//---------------------------------------------------
+	resizer01 : null,
 	grid01 : null,
 	dataView01 : null,
 	data01 : [],
