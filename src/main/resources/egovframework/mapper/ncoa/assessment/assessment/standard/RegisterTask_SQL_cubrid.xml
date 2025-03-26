@@ -203,7 +203,18 @@
 		   and GWAMOK_CD = #{gwamokCd}
 	</select>
 	
-	<!-- 훈련일정 삭제 -->
+	<!-- 세부과제 존재하는지 체크 -->
+	<select id="checkSebuGwajeCount" parameterType="map" resultType="int">
+		select count(*)
+		  from AA_SEBUGWAJE_M
+		 where NYEONDO = #{nyeondo}
+		   and GWAJEONG_GB = #{gwajeongGb}
+		   and CHASU = #{chasu}
+		   and GWAMOK_CD = #{gwamokCd}
+		   and GWAJE_CD = #{gwajeCd}
+	</select>
+	
+	<!-- 훈련일정 삭제  -->
 	<delete id="deleteRegisterTask" parameterType="map">
 		<!--과정과목 삭제-->
 		delete from AA_GAESEOLGWAMOK_M
@@ -225,5 +236,24 @@
 		 and GWAJEONG_GB = #{gwajeongGb}
 		 and CHASU = #{chasu}
 		 and GWAMOK_CD = #{gwamokCd};
+	</delete>
+	
+	<!-- 훈련일정 삭제  -->
+	<delete id="deleteGwaje" parameterType="map">
+		<!--과정과목 삭제-->
+		delete from AA_GWAJE_M
+		 where NYEONDO = #{nyeondo}
+		 and GWAJEONG_GB = #{gwajeongGb}
+		 and CHASU = #{chasu}
+		 and GWAMOK_CD = #{gwamokCd}
+		 and GWAJE_CD = #{gwajeCd};
+		 
+		 <!--과제교관 삭제-->
+		delete from AA_GWAJE_GYOGWAN_M
+		 where NYEONDO = #{nyeondo}
+		 and GWAJEONG_GB = #{gwajeongGb}
+		 and CHASU = #{chasu}
+		 and GWAMOK_CD = #{gwamokCd}
+		 and GWAJE_CD = #{gwajeCd};
 	</delete>
 </mapper>
