@@ -30,6 +30,7 @@ public class RegisterTaskController {
 	private CommonService commonService;
 
 	// 평가과목/과제 등록 화면
+	@SuppressWarnings("unchecked")
 	@RequestMapping(value ="/assessment/assessment/standard/registerTask.do")
 	public String registerTask(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
 		// 사용자권한 처리
@@ -45,8 +46,8 @@ public class RegisterTaskController {
 		// 메뉴정보
 		model.addAttribute("menuInfo", CommonUtil.convertMapToJson( paramMap.getMap() ));
 		
-		// 판정방법(panjeongMethodList) 공통코드 추가
-	    paramMap.put("daeCd", "AA210");   // 여기서 AA210는 공통코드 대분류 값
+		// 판정방법  리스트 가져오기(AA210)
+	    paramMap.put("daeCd", "AA210");
 	    paramMap.put("sayongYn", "Y");
 	    ReturnHashMap panjeongMethodMap = commonService.selectCommonCodeList(paramMap);
 	    if (panjeongMethodMap != null && panjeongMethodMap.containsKey("resultList")) {
@@ -56,7 +57,7 @@ public class RegisterTaskController {
         return "assessment/assessment/standard/registerTask";
     }
 	
-	// 평가과목 리스트 가져오기
+	// 평가과목 리스트 가져오기 
 	@RequestMapping(value ="/assessment/assessment/standard/registerTask/selectSubjectList.do")
 	public @ResponseBody ReturnHashMap selectSubjectList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
@@ -73,6 +74,24 @@ public class RegisterTaskController {
 		
 		return resultMap;
 	}
+	
+	// 평가과목별 과제 리스트 가져오기
+	@RequestMapping(value ="/assessment/assessment/standard/registerTask/selectGwajeList.do")
+	public @ResponseBody ReturnHashMap selectGwajeList(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = registerTaskService.selectGwajeList(paramMap);
+		
+		return resultMap;
+	}
 		
 	// 평가과목 저장
 	@RequestMapping(value ="/assessment/assessment/standard/registerTask/saveregisterTask.do")
@@ -86,9 +105,51 @@ public class RegisterTaskController {
 			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
 			return resultMap;
 		}
-		
+		for(Map<String, Object> paramMap : paramMapList) {
+		    System.out.println("paramMap : " + paramMap);
+		}
+
 		resultMap = registerTaskService.saveRegisterTask(paramMapList);
 
+		return resultMap;
+	}
+	
+	// 평가과목별 과제목록 저장 
+	@RequestMapping(value ="/assessment/assessment/standard/registerTask/saveGwaje.do")
+	public @ResponseBody ReturnHashMap saveGwaje(List<Map<String, Object>> paramMapList) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		for(Map<String, Object> paramMap : paramMapList) {
+		    System.out.println("paramMap : " + paramMap);
+		}
+
+		resultMap = registerTaskService.saveGwaje(paramMapList);
+
+		return resultMap;
+	}
+	
+	// 평가과목 삭제
+	@RequestMapping(value ="/assessment/assessment/standard/registerTask/deleteRegisterTask.do")
+	public @ResponseBody ReturnHashMap deleteRegisterTask(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = registerTaskService.deleteRegisterTask(paramMap);
+		
 		return resultMap;
 	}
 }
