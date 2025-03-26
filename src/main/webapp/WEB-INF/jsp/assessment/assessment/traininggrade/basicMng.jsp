@@ -138,8 +138,8 @@ $(document).ready(function() {
 	$("#traininggradeBasicMng").find("#btnSelect01").on("click", function() {
 		traininggradeBasicMng.selectList01();
 	});
-	// 복사
-	$("#traininggradeBasicMng").find("#btnCopy01").on("click", function() {
+	// 일괄생성
+	$("#traininggradeBasicMng").find("#btnBatch01").on("click", function() {
 		traininggradeBasicMng.copy01();
 	});
 	// 엑셀
@@ -520,10 +520,10 @@ var traininggradeBasicMng = {
 				return;
 			}
 			
-			confirmModal.show("삭제확인", "[" + traininggradeBasicMng.grid01.data.items[activeRow].gwamokNm + "] 삭제 하시겠습니까?");
+			confirmModal.show("삭제확인", "[" + traininggradeBasicMng.grid01.data.items[activeRow].jucha + "주차]를 삭제 하시겠습니까?");
 			$("#confirmModal").find(".confirm").off("click").on("click", function() {
 				var ajaxOption = {
-					url : contextRoot + "/assessment/assessment/traininggrade/deleteBasicMngList.do",
+					url : contextRoot + "/assessment/assessment/traininggrade/deleteBasicMng.do",
 					data : traininggradeBasicMng.grid01.data.items[activeRow],
 					success : traininggradeBasicMng.deleteCallback01
 				};

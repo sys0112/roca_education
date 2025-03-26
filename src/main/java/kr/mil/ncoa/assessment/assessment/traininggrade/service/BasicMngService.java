@@ -64,6 +64,8 @@ public class BasicMngService {
 			// 수정 URI
 			paramMap.put("updatePg", EgovHttpRequestHelper.getRequestURI());
 			
+			this.printMap(paramMap);
+			
 			// 삭제 처리
 			resultCount = commonDao.delete(SQLNAMESPACE, "deleteBasicMng", paramMap);
 			if (resultCount > -1) {
@@ -74,7 +76,7 @@ public class BasicMngService {
 				resultMap.put("resultMsg" , "삭제에 실패하였습니다.");
 			}
 		} catch (Exception e) {
-			log.info("deleteTraininggrade error!");
+			log.info("deleteBasicMng error!");
 		}
 
 		return resultMap;
@@ -132,6 +134,17 @@ public class BasicMngService {
             System.out.println(); // Map 간 구분을 위한 빈 줄
         }
     }
+    
+    public static void printMap(ParamMap paramMap) {
+
+        // Map의 각 키-값 쌍을 순회하며 출력
+        for (Map.Entry<String, Object> entry : paramMap.entrySet()) {
+            String key = entry.getKey();
+            Object value = entry.getValue();
+            System.out.println(key + " : " + value);
+        }
+        System.out.println(); // Map 간 구분을 위한 빈 줄
+    }    
 	
 	
 	public ReturnHashMap saveBasicMng(List<Map<String, Object>> paramMapList) {
@@ -170,6 +183,74 @@ public class BasicMngService {
 		return resultMap;
 	}	
 	
+	
+	public ReturnHashMap countJucha(Map paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		
+		int resultCount = 0;
+		
+		try {
+			// 교범대여 제한자인지 체크
+			EgovMap result = commonDao.selectOne(SQLNAMESPACE, "countJucha", paramMap);			
+			if (Integer.parseInt(result.get("cnt").toString()) > 0) {
+				// 제한코드명 확인
+				resultMap.put("resultCode"  , "0");
+				resultMap.put("resultMsg"   , "이미 생성된 주차가 있습니다.\\n삭제 후 재생성하시겠습니까?");
+			} else {
+				resultMap.put("resultCode", "1");
+				resultMap.put("resultMsg" , "주차를 생성하시겠습니까?");
+			}
+		} catch (Exception e) {
+			log.info("countJucha error!");
+		}
+
+		return resultMap;
+	}	
+	
+		
+	
+	public ReturnHashMap insertBatchMng(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		
+		int resultCount = 0;
+		
+		try {
+			// 사용자 IP
+			paramMap.put("updateIp", EgovHttpRequestHelper.getRequestIp());
+			// 사용자 ID
+			paramMap.put("inputId", SessionUtil.getUserId());
+			paramMap.put("updateId", SessionUtil.getUserId());
+			// 수정 URI
+			paramMap.put("updatePg", EgovHttpRequestHelper.getRequestURI());
+			
+			// 삭제 처리
+			
+			resultMap = this.deleteBasicMng(paramMap);
+			if (resultCount > -1) {
+				resultMap.put("resultCode", "1");
+				resultMap.put("resultMsg" , "삭제 처리 되었습니다.");
+			
+		
+				resultCount = commonDao.insert(SQLNAMESPACE, "insertBatchMng", paramMap);
+				if (resultCount > -1) {
+					resultMap.put("resultCode", "1");
+					resultMap.put("resultMsg" , "정상 처리 되었습니다.");
+				} else {
+					resultMap.put("resultCode", "-1");
+					resultMap.put("resultMsg" , "추가에 실패하였습니다.");
+				}
+			
+			} else {
+				resultMap.put("resultCode", "-1");
+				resultMap.put("resultMsg" , "삭제에 실패하였습니다.");
+			}			
+			
+		} catch (Exception e) {
+			log.info("insertBatchMng error!");
+		}
+
+		return resultMap;
+	}	
 	
 	
 

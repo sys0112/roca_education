@@ -15,9 +15,9 @@
 			      ,TO_NUMBER(JIPGYE_CHASU) as JIPGYE_CHASU
 			  from AA_SANGBEOL_JUCHA_M
 			 where 1 = 1
-			   and NYEONDO = ${s_year}
-			   and GWAJEONG_GB = ${s_gwajeongGb}
-			   and CHASU = ${s_chasu}
+			   and NYEONDO = #{s_year}
+			   and GWAJEONG_GB = #{s_gwajeongGb}
+			   and CHASU = #{s_chasu}
 			order by JUCHA
 	</select>
 	
@@ -60,6 +60,57 @@
 				   and JUCHA = LPAD(#{item.JUCHA}, 2, '0')
 			</if>
 		</foreach>
-	</update>		
+	</update>
+
+	<!-- 동일한 주차 체크 -->
+	<select id="countJucha" parameterType="map" resultType="egovMap">
+			select count(*) cnt
+			  from AA_SANGBEOL_JUCHA_M
+			 where 1 = 1
+			   and NYEONDO = #{s_year}
+			   and GWAJEONG_GB = #{s_gwajeongGb}
+			   and CHASU = #{s_chasu}
+	</select>	
 	
+	<!-- 주차 삭제 -->
+	<delete id="deleteBasicMng" parameterType="map" >
+			delete from AA_SANGBEOL_JUCHA_M
+			 where NYEONDO = #{s_year}
+			   and GWAJEONG_GB = #{s_gwajeongGb}
+			   and CHASU = #{s_chasu}
+			   and JUCHA = LPAD(#{s_chasu}, 2, '0')	
+	</delete>		
+
+	<insert id="insertBatchMng" parameterType="map">
+	 	<![CDATA[
+		insert into AA_SANGBEOL_JUCHA_M
+		(
+			NYEONDO, GWAJEONG_GB, CHASU, JUCHA,
+		    UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
+		    INPUT_ID, INPUT_DT,
+		    START_DT, END_DT, BIGO, JIPGYE_CHASU
+		)	
+		select #{s_year}, #{s_gwajeongGb}, #{s_hunryeon_chasu},
+				   LPAD(JUCHA, 2, '0'),
+				   #{updateId}, SYSTIMESTAMP, #{inputId},  #{updateId},
+				   #{updateId}, SYSTIMESTAMP,
+				   min(DT), max(DT), '', '01'
+		      from ( select TO_CHAR(ADDDATE(A.ST_DAY, LEVEL - 1), 'YYYYMMDD') as DT
+		                  ,TO_CHAR(ADDDATE(A.ST_DAY, LEVEL - 1), 'D') as SW
+		                  ,DENSE_RANK() OVER(order by TRUNC(ADDDATE(A.ST_DAY, LEVEL - 1), 'DAY')) as JUCHA_OLD
+		                  ,DENSE_RANK() OVER(order by case when DayOfWeek(ADDDATE(A.ST_DAY, LEVEL - 1)) = 1 then
+		             						  TRUNC(ADDDATE(A.ST_DAY, LEVEL - 2), 'DAY')
+		             					 else TRUNC(ADDDATE(A.ST_DAY, LEVEL - 1), 'DAY')
+		             	   end) as JUCHA  from (
+		select TO_DATE(START_DT, 'YYYYMMDD') as ST_DAY,
+									TO_DATE(END_DT, 'YYYYMMDD') as ED_DAY
+							  from AA_HUNRYEON_ILJEONG_M
+							 where 1 = 1
+							   and NYEONDO = #{s_year}
+							   and GWAJEONG_GB = #{s_gwajeongGb}
+					   		and CHASU = #{s_hunryeon_chasu}
+							   ) A  CONNECT by LEVEL <= DATEDIFF(ED_DAY, ST_DAY) + 1	) where 1 = 1 	group by JUCHA
+		]]>
+	</insert>
+
 </mapper>
