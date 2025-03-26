@@ -320,6 +320,7 @@ var writeApplyBorrowManualModal = {
 	//---------------------------------------------------
 	// 페이지 변수
 	//---------------------------------------------------
+	resizer01 : null,
 	grid01 : null,
 	dataView01 : null,
 	data01 : [],
@@ -363,7 +364,7 @@ var writeApplyBorrowManualModal = {
 		writeApplyBorrowManualModal.grid01 = new Slick.Grid("#writeApplyBorrowManualModal-myGrid01", writeApplyBorrowManualModal.dataView01, writeApplyBorrowManualModal.columns01, writeApplyBorrowManualModal.options01);
 		writeApplyBorrowManualModal.grid01.setSelectionModel(new Slick.RowSelectionModel());
 		
-		writeApplyBorrowManualModal.resizer01 = new Slick.Plugins.Resizer({
+		writeApplyBorrowManualModal.resizer01 = new Slick.Plugins.Resizer({ 
 	    	container: '#writeApplyBorrowManualModal-myContainer01', // DOM element selector, can be an ID or a class name
 
 	        // optionally define some padding and dimensions
