@@ -367,6 +367,7 @@ $.fn.setCommonCodeList = function(params) {
 	ajaxRequest(ajaxOption);
 }
 
+
 // form 입력 데이터를 오브젝트로 반환
 $.fn.serializeFormData = function() {
 	var form = $(this);

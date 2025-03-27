@@ -185,10 +185,6 @@ $(document).ready(function() {
 	});  
 	
 	
-	
-	//---------------------------------------------------
-	// 이벤트 핸들러
-	//---------------------------------------------------
 	// 조회
 	$("#assessmentRegisterTaskInstructor").find("#btnSelect01").on("click", function() {
 		assessmentRegisterTaskInstructor.selectList01();

@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+<mapper namespace="assessment.assessment.grade">
+
+	<!-- 공지리스트 가져오기 -->
+	<select id="selectInquerySubjectList" parameterType="map" resultType="egovMap">
+			select 		SS.NYEONDO
+					,	SS.GWAJEONG_GB
+					,	SS.CHASU
+					,	SS.GWAMOK_CD
+					,	GC.GWAMOK_NM
+					,	SS.GWAJE_CD
+					,	SS.SEBU_GWAJE_CD
+					, 	SS.HAKBEON
+					,	HJ.SAGWAN_NO
+					,	HJ.KNAME
+					,   (select distinct DAEDAE_NM_F
+						 from AA_DAEDAE_V
+						where 1=1
+						and NYEONDO = HR.NYEONDO
+						and GWAJEONG_GB = HR.GWAJEONG_GB
+						and CHASU = HR.CHASU
+						and DAEDAE_CD = HR.PS_SODAE ) as  DAEDAE_NM
+					, 	HD.HAKGUNDAN_NM
+					,	SG.INPUT_METHOD
+					, 	SS.RANK_CD
+					,	SS.RANK_JEOMSU
+					,	SS.RANK_HWANSAN
+					,	nvl(SS.GAJEOM_CD , 'x')  as GAJEOM_CD
+					,	nvl(SS.GAJEOM_JEOMSU, 0) as GAJEOM_JEOMSU
+					,	SS.HWANSAN_JEOMSU
+					,	SS.HWAKJEONG_YN
+					,	decode(SS.HWAKJEONG_YN, 'Y', '제출', ' ') as HWAKJEONG_YN_NM
+					,   HR.GYOBEON
+					,	SS.BIGO
+					,	SG.SEBU_GWAJE_NO
+			        , 	SG.SEBU_GWAJE_NM
+			        , 	'#' || SG.SEBU_GWAJE_NO || ' ' || SG.SEBU_GWAJE_NM as SEBU_GWAJE_NM_F
+			        , 	decode(nvl(JJ_CHK , 'N'), 'Y', '신청', ' ') as JEONGJEONG_YN
+			from AA_SUGANG_M SS , AA_SEBUGWAJE_M SG , DC_HAKJEOK_M HJ , RA_HAKGUNDAN_M HD, AA_HUNRYEON_DAESANG_M HR , AA_GWAMOK_C GC ,
+				(select NYEONDO , GWAJEONG_GB, CHASU , GWAMOK_CD , GWAJE_CD , SEBU_GWAJE_CD , HAKBEON , 'Y' as JJ_CHK
+				from AA_JEONGJEONG_M) JJ
+			where 1=1
+			and SS.NYEONDO = ${year}
+			and SS.GWAJEONG_GB = ${gwajeonggb}
+			and SS.CHASU like '%'||#{chasu}||'%'
+			and SS.GWAMOK_CD = '%'||#{gwamokcd}||'%'
+			and SS.NYEONDO = SG.NYEONDO
+			and SS.GWAJEONG_GB = SG.GWAJEONG_GB
+			and SS.CHASU = SG.CHASU
+			and SS.GWAMOK_CD = SG.GWAMOK_CD
+			and SS.GWAJE_CD = SG.GWAJE_CD
+			and SS.SEBU_GWAJE_CD = SG.SEBU_GWAJE_CD
+			and SS.HAKBEON = HJ.HAKBEON
+			and HJ.HAKGUNDAN_CD = HD.HAKGUNDAN_CD(+)
+			and SS.NYEONDO = HR.NYEONDO
+			and SS.GWAJEONG_GB = HR.GWAJEONG_GB
+			and SS.CHASU = HR.CHASU
+			and SS.HAKBEON = HR.HAKBEON
+			and SG.GWAMOK_CD = GC.GWAMOK_CD
+			and SS.NYEONDO = JJ.NYEONDO(+)
+			and SS.GWAJEONG_GB = JJ.GWAJEONG_GB(+)
+			and SS.CHASU = JJ.CHASU(+)
+			and SS.GWAMOK_CD = JJ.GWAMOK_CD(+)
+			and SS.GWAJE_CD = JJ.GWAJE_CD(+)
+			and SS.SEBU_GWAJE_CD = JJ.SEBU_GWAJE_CD(+)
+			and SS.HAKBEON = JJ.HAKBEON(+)
+			and HR.IPGYO_YN = 'Y'
+			and HR.IPGYO_SANGTAE not in ('01', '02')
+			order by HR.PS_DAEDAE, GYOBEON, GC.GWAMOK_CD , SS.GWAJE_CD, SG.SEBU_GWAJE_NO;
+
+	</select>
+	
+
+	
+</mapper>
