@@ -427,7 +427,7 @@ $.fn.setDataToForm = function(data) {
 					$(el).prop('checked', false);
 				}
 				 
-			} else if (el.tagName == 'SPAN' || el.tagName == 'DIV') {
+			} else if (el.tagName == 'SPAN' /* || el.tagName == 'DIV' */ ) {
 				$(el).html(value);
 			} else {
 				$(el).val(value);	 
