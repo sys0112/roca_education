@@ -3,7 +3,7 @@
 
 <mapper namespace="assessment.assessment.standard.registerTask">
 
-	<!-- 과정별 평가과목 리스트 가져오기 -->
+	<!-- 평가과목 리스트 가져오기 -->
 	<select id="selectSubjectList" parameterType="map" resultType="egovMap">
 		select
 			GG.NYEONDO,
@@ -32,6 +32,30 @@
 		</if>
 			and nvl(GM.JEOMGEOM_YN, 'Y') = 'Y'
 		order by GM.GWAMOK_YUHYEONG, GM.GWAMOK_GB, GM.GWAMOK_NM
+	</select>
+	
+	<!-- 평가과목별 과제 리스트 가져오기 -->
+	<select id="selectGwajeList" parameterType="map" resultType="egovMap">
+		select
+			GJ.NYEONDO,
+			GJ.GWAJEONG_GB,
+			GJ.CHASU,
+			GJ.GWAMOK_CD,
+			GM.GWAMOK_NM,
+			GJ.GWAJE_CD,
+			GJ.GWAJE_NO,
+			GJ.GWAJE_NM,
+			nvl(GJ.BAEJEOM, 0) as BAEJEOM,
+			GJ.BIGO
+		from
+			AA_GWAJE_M GJ,
+			AA_GWAMOK_C GM
+		where 1=1
+		and GJ.GWAMOK_CD = GM.GWAMOK_CD
+		and GJ.NYEONDO = #{nyeondo}
+		and GJ.GWAJEONG_GB = #{gwajeongGb}
+		and GJ.CHASU = #{chasu}
+		and GJ.GWAMOK_CD = #{gwamokCd}
 	</select>
 	
 	<!-- 평가과목 저장 -->
@@ -102,4 +126,134 @@
 		</foreach>
 	</update>
 	
+	<!-- 평가과목별 과제 저장 -->
+	<update id="saveGwaje" parameterType="map">
+		<foreach collection="dataList" item="item" separator=" ">
+			<if test='item.stat == "C"'>
+				insert into AA_GWAJE_M
+				(
+					NYEONDO,
+					GWAJEONG_GB,
+					CHASU,
+					GWAMOK_CD,
+					GWAJE_CD,
+				    UPDATE_ID,
+				    UPDATE_DT,
+				    UPDATE_PG,
+				    UPDATE_IP,
+				    INPUT_ID,
+				    INPUT_DT,
+				    GWAJE_NO,
+				    GWAJE_NM,
+				    BAEJEOM,
+				    BIGO
+				)
+				values
+				(
+					#{item.nyeondo}, #{item.gwajeongGb}, #{item.chasu}, #{item.gwamokCd},
+					(select LPAD(nvl(max(GWAJE_CD), 0) + 1, 2, '0') 
+						from AA_GWAJE_M 
+						where NYEONDO = #{item.nyeondo} 
+						and GWAJEONG_GB = #{item.gwajeongGb} 
+						and CHASU = #{item.chasu} 
+						and GWAMOK_CD = #{item.gwamokCd}),
+					#{item.updateId}, SYSTIMESTAMP, #{item.updatePg}, #{item.updateIp},
+					#{item.inputId}, SYSTIMESTAMP,
+					#{item.gwajeNo}, #{item.gwajeNm}, #{item.baejeom}, #{item.bigo}
+				);
+			</if>
+
+			<if test='item.stat == "U"'>
+				update AA_GWAJE_M
+				   set GWAJE_NO = #{item.gwajeNo},
+					   GWAJE_NM = #{item.gwajeNm},
+					   BAEJEOM = #{item.baejeom},
+					   BIGO = #{item.bigo},
+					   UPDATE_ID = #{item.updateId},
+					   UPDATE_DT = SYSTIMESTAMP,
+					   UPDATE_PG = #{item.updatePg},
+					   UPDATE_IP = #{item.updateIp}
+				 where 1=1
+				     and NYEONDO = #{item.nyeondo}
+					 and GWAJEONG_GB = #{item.gwajeongGb}
+					 and CHASU = #{item.chasu}
+					 and GWAMOK_CD = #{item.gwamokCd}
+					 and GWAJE_CD = #{item.gwajeCd}
+			</if>
+		</foreach>
+	</update>
+	
+	<!-- 과제 존재하는지 체크 -->
+	<select id="checkGwajeCount" parameterType="map" resultType="int">
+		select count(*)
+		  from AA_GWAJE_M
+		 where NYEONDO = #{nyeondo}
+		   and GWAJEONG_GB = #{gwajeongGb}
+		   and CHASU = #{chasu}
+		   and GWAMOK_CD = #{gwamokCd}
+	</select>
+	
+	<!-- 세부과제 존재하는지 체크 -->
+	<select id="checkSebuCount" parameterType="map" resultType="int">
+		select count(*)
+		  from AA_SEBUGWAJE_M
+		 where NYEONDO = #{nyeondo}
+		   and GWAJEONG_GB = #{gwajeongGb}
+		   and CHASU = #{chasu}
+		   and GWAMOK_CD = #{gwamokCd}
+	</select>
+	
+	<!-- 세부과제 존재하는지 체크 -->
+	<select id="checkSebuGwajeCount" parameterType="map" resultType="int">
+		select count(*)
+		  from AA_SEBUGWAJE_M
+		 where NYEONDO = #{nyeondo}
+		   and GWAJEONG_GB = #{gwajeongGb}
+		   and CHASU = #{chasu}
+		   and GWAMOK_CD = #{gwamokCd}
+		   and GWAJE_CD = #{gwajeCd}
+	</select>
+	
+	<!-- 훈련일정 삭제  -->
+	<delete id="deleteRegisterTask" parameterType="map">
+		<!--과정과목 삭제-->
+		delete from AA_GAESEOLGWAMOK_M
+		 where NYEONDO = #{nyeondo}
+		 and GWAJEONG_GB = #{gwajeongGb}
+		 and CHASU = #{chasu}
+		 and GWAMOK_CD = #{gwamokCd};
+		 
+		 <!-- 과목랭크 삭제(테이블이 없어 주석처리함)
+		/*delete from AA_GWAMOK_RANK_M
+		 where NYEONDO = #{nyeondo}
+		 and GWAJEONG_GB = #{gwajeongGb}
+		 and CHASU = #{chasu}
+		 and GWAMOK_CD = #{gwamokCd}; -->
+		 
+		 <!--과제교관 삭제-->
+		delete from AA_GWAJE_GYOGWAN_M
+		 where NYEONDO = #{nyeondo}
+		 and GWAJEONG_GB = #{gwajeongGb}
+		 and CHASU = #{chasu}
+		 and GWAMOK_CD = #{gwamokCd};
+	</delete>
+	
+	<!-- 훈련일정 삭제  -->
+	<delete id="deleteGwaje" parameterType="map">
+		<!--과정과목 삭제-->
+		delete from AA_GWAJE_M
+		 where NYEONDO = #{nyeondo}
+		 and GWAJEONG_GB = #{gwajeongGb}
+		 and CHASU = #{chasu}
+		 and GWAMOK_CD = #{gwamokCd}
+		 and GWAJE_CD = #{gwajeCd};
+		 
+		 <!--과제교관 삭제-->
+		delete from AA_GWAJE_GYOGWAN_M
+		 where NYEONDO = #{nyeondo}
+		 and GWAJEONG_GB = #{gwajeongGb}
+		 and CHASU = #{chasu}
+		 and GWAMOK_CD = #{gwamokCd}
+		 and GWAJE_CD = #{gwajeCd};
+	</delete>
 </mapper>

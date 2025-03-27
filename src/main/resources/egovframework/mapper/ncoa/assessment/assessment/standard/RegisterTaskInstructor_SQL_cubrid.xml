@@ -34,10 +34,79 @@
 			   and GG.GWAJEONG_GB = ${gwajeonggb}
 			   and GG.CHASU like '%'||#{chasu}||'%'
 			   and nvl(GM.JEOMGEOM_YN, 'Y') = 'Y';
-		</select>
-		
+	</select>
 	
+	
+	<select id="selectRegisterTaskInstructorList2" parameterType="map" resultType="egovMap">
+			select
+				GJ.NYEONDO,
+				GJ.GWAJEONG_GB,
+				GJ.CHASU,
+				GJ.GWAMOK_CD,
+				GM.GWAMOK_NM,
+				GJ.GWAJE_CD,
+				GJ.GWAJE_NO,
+				GJ.GWAJE_NM,
+				GJ.BAEJEOM,
+				GJ.BIGO
+			from
+				AA_GWAJE_M GJ,
+				AA_GWAMOK_C GM
+			where 1=1
+			and GJ.GWAMOK_CD = GM.GWAMOK_CD
+			and GJ.NYEONDO = #{row_NYEONDO}
+			and GJ.GWAJEONG_GB = #{row_GWAJEONG_GB}
+			and GJ.CHASU = #{row_CHASU}
+			and GJ.GWAMOK_CD = #{row_GWAMOK_CD};
+	</select>
+	
+	
+	<select id="selectRegisterTaskInstructorList3" parameterType="map" resultType="egovMap">
+			select NYEONDO
+			      ,GWAJEONG_GB
+			      ,CHASU
+			      ,GWAMOK_CD
+			      ,RANK_CD
+			      ,RANK_NM
+			      ,RANK_NAEYONG
+			      ,BAEJEOM_BIYUL
+			      ,INWON_BIYUL
+			      ,GIJUN_UP
+			      ,GIJUN_DOWN
+			  from AA_GWAMOK_RANK_M
+			 where 1 = 1
+			   and NYEONDO = #{row_NYEONDO}
+			   and GWAJEONG_GB = #{row_GWAJEONG_GB}
+			   and CHASU = #{row_CHASU}
+			   and GWAMOK_CD = #{row_CHASU}
+			order by RANK_CD;
+	</select>
 
+
+	<!-- 대분류코드 저장 -->
+	<update id="saveCode" parameterType="map">
+		<foreach collection="dataList" item="item" separator=" ">
+		    	insert into AA_GWAMOK_RANK_M
+					(
+						NYEONDO, GWAJEONG_GB, CHASU, GWAMOK_CD,
+						RANK_CD,
+					    UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
+					    INPUT_ID, INPUT_DT
+					)
+					values
+					(
+					     #{item.nyeondo}, #{item.gwajeongGb}, #{item.chasu}, #{item.gwamokCd},
+					    (select LPAD(nvl(max(RANK_CD), 0) + 1, 2, '0')
+					       from AA_GWAMOK_RANK_M
+					      where NYEONDO = #{item.nyeondo}
+					        and GWAJEONG_GB = #{item.gwajeongGb}
+					        and CHASU = #{item.chasu}
+					        and GWAMOK_CD = #{item.gwamokCd}),
+					    #{item.updateId}, SYSTIMESTAMP, #{item.updatePg}, #{item.updateIp},
+				    	#{item.inputId}, SYSTIMESTAMP
+					);
+		</foreach>
+	</update>	
 	
 
 	

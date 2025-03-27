@@ -9,202 +9,198 @@
 				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" onClick="closeModalPopup('writeApplyBorrowManualModal');"></button>
 			</div>
 			<div class="modal-body">
+				<!-- 상단 영역 -->
 				<div class="card mb-1">
 					<div class="card-body" style="padding: 8px;">
-						<!-- 상단 영역 -->
-						<div class="card mb-1">
-							<div class="card-body" style="padding: 8px;">
-								<div class="row align-items-center">
-									<div class="col-sm-2 text-end" style="padding-right: 0px;">신청번호</div>
-									<div class="col-sm-auto">
-										<input type="text" class="form-control form-control-sm text-center d-inline w-25" name="s_sincheongDt" id="s_sincheongDt" disabled />
-										&nbsp;-&nbsp;
-										<input type="text" class="form-control form-control-sm text-center d-inline w-25" name="s_sunbeon" id="s_sunbeon" disabled />
-										<span id="s_title">(자동생성)</span>
-									</div>
-								</div>
+						<div class="row align-items-center">
+							<div class="col-sm-2 text-end" style="padding-right: 0px;">신청번호</div>
+							<div class="col-sm-auto">
+								<input type="text" class="form-control form-control-sm text-center d-inline w-25" name="s_sincheongDt" id="s_sincheongDt" disabled />
+								&nbsp;-&nbsp;
+								<input type="text" class="form-control form-control-sm text-center d-inline w-25" name="s_sunbeon" id="s_sunbeon" disabled />
+								<span id="s_title">(자동생성)</span>
 							</div>
 						</div>
-							
-						<!-- 하단 영역 -->
-						<div class="card mb-1">
-							<div class="card-body" style="padding: 8px;">
-								<div class="row align-items-center mb-2">
-									<div class="col-sm-6 d-flex">
-										<div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
-										<div class="ms-1">대여 정보</div>
-									</div>
-								</div>
-								<form class="form-valid" name="form1" id="form1" onSubmit="return false;">
-									<input type="hidden" name="stat" id="stat" />
-									<input type="hidden" name="sincheongDt" id="sincheongDt" />
-									<input type="hidden" name="sunbeon" id="sunbeon" />
-									<input type="hidden" name="daeyeoSangtae" id="daeyeoSangtae" />
-									<input type="hidden" name="suryeongGyegeup" id="suryeongGyegeup" />
-									<input type="hidden" name="suryeongSosokCd" id="suryeongSosokCd" />
-									<input type="hidden" name="gwamokCd" id="gwamokCd" />
-									<input type="hidden" name="hunryeonNyeondo" id="hunryeonNyeondo" />
-									<input type="hidden" name="hunryeonChasu" id="hunryeonChasu" />
-									<table class="table table-bordered border-secondary-subtle text-center align-middle">
-										<tr>
-											<td class="table-primary" rowspan="4" style="width: 40px;">신청자</td>
-											<td class="table-primary" style="width: 80px;">*성명</td>
-											<td class="text-start input-group input-group-sm">
-												<input type="text" class="form-control form-control-sm w-25" name="sincheongId" id="sincheongId" readonly />
-												<button type="button" class="font-14 btn btn-outline-info px-1" style="padding-top: 4px; padding-bottom: 4px;" name="btnSearchOrganization" id="btnSearchOrganization" disabled>검색</button>
-												<input type="text" class="form-control form-control-sm w-auto" name="sincheongNm" id="sincheongNm" disabled />
-											</td>
-											<td class="table-primary">대여상태</td>
-											<td>
-												<span id="daeyeoSangtaeNm"></span>
-											</td>
-										</tr>
-										<tr>
-											<td class="table-primary">계급</td>
-											<td>
-												<span id="suryeongGyegeupNm"></span>
-											</td>
-											<td class="table-primary">*대여일자</td>
-											<td>
-												<input type="text" class="form-control form-control-sm flatpickr date-num text-center" name="daeyeoDt" id="daeyeoDt" />
-											</td>
-										</tr>
-										<tr>
-											<td class="table-primary">소속</td>
-											<td>
-												<span id="suryeongSosokNm"></span>
-											</td>
-											<td class="table-primary">*반납예정일</td>
-											<td>
-												<input type="text" class="form-control form-control-sm flatpickr date-num text-center" name="yejeongDt" id="yejeongDt" />
-											</td>
-										</tr>
-										<tr>
-											<td class="table-primary">연락처</td>
-											<td>
-												<input type="text" class="form-control form-control-sm" name="suryeongTel" id="suryeongTel" />
-											</td>
-											<td class="table-primary">훈련과정</td>
-											<td>
-												<select class="form-select form-select-sm" name="hunryeonGwajeong" id="hunryeonGwajeong"></select>
-											</td>
-										</tr>
-										<tr>
-											<td class="table-primary" colspan="2" style="width: 120px;">*대여사유</td>
-											<td colspan="3">
-												<input type="text" class="form-control form-control-sm" name="daeyeoSayu" id="daeyeoSayu" />
-											</td>
-										</tr>
-										<tr>
-											<td class="table-primary" colspan="2">훈련차수</td>
-											<td>
-												<input type="text" class="form-control form-control-sm" name="hunryeonChasuNm" id="hunryeonChasuNm" readonly />
-											</td>
-											<td class="table-primary" style="width: 120px;">훈련과목</td>
-											<td class="text-start input-group input-group-sm">
-												<input type="text" class="form-control form-control-sm" name="gwamokNm" id="gwamokNm" readonly />
-												<button type="button" class="font-14 btn btn-outline-info px-1" style="padding-top: 4px; padding-bottom: 4px;" name="btnSearchTrainingSubject" id="btnSearchTrainingSubject">검색</button>
-											</td>
-										</tr>
-									</table>
-								</form>
-								
-								<div class="row align-items-center mb-2">
-									<div class="col-sm-6 d-flex">
-										<div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
-										<div class="ms-1">대여교범 선택</div>
-									</div>
-								</div>
-								<form class="form-valid" name="form2" id="form2" onSubmit="return false;">
-									<table class="table table-bordered border-secondary-subtle text-center align-middle">
-										<tr>
-											<td class="table-primary" style="width: 120px;">*교범검색</td>
-											<td class="text-start input-group input-group-sm">
-												<input type="text" class="form-control form-control-sm" name="s_gyobeomNm" id="s_gyobeomNm" />
-												<button type="button" class="font-14 btn btn-outline-info px-1" style="padding-top: 4px; padding-bottom: 4px;" name="btnSearchManual" id="btnSearchManual">검색</button>
-											</td>
-											<td class="table-primary" style="width: 120px;">*대여수량</td>
-											<td>
-												<input type="text" class="form-control form-control-sm text-end only-num" name="daeyeoCnt" id="daeyeoCnt" />
-											</td>
-											<td class="table-primary" colspan="2" style="width: 120px;">수량정보</td>
-										</tr>
-										<tr>
-											<td class="table-primary">등록번호</td>
-											<td>
-												<span id="deungrokNo"></span>
-											</td>
-											<td class="table-primary">교범상태</td>
-											<td>
-												<span id="jaryoSangtaeNm"></span>
-											</td>
-											<td class="table-primary" style="width: 60px;">보유</td>
-											<td class="text-end">
-												<span id="orgCnt"></span>
-											</td>
-										</tr>
-										<tr>
-											<td class="table-primary">교범명</td>
-											<td>
-												<span id="gyobeomNm"></span>
-											</td>
-											<td class="table-primary">발행일자</td>
-											<td>
-												<span id="balhaengDt"></span>
-											</td>
-											<td class="table-primary">대여</td>
-											<td class="text-end">
-												<span id="chulCnt"></span>
-											</td>
-										</tr>
-										<tr>
-											<td class="table-primary">교범구분</td>
-											<td>
-												<span id="gyobeomGbNm"></span>
-											</td>
-											<td class="table-primary">통제구분</td>
-											<td>
-												<span id="tongjeGbNm"></span>
-											</td>
-											<td class="table-primary">잔여</td>
-											<td class="text-end">
-												<span id="janyeoCnt"></span>
-											</td>
-										</tr>
-										<tr>
-											<td class="table-primary">교범위치</td>
-											<td>
-												<span id="gyobeomWichi"></span>
-											</td>
-											<td class="table-primary">최초등록일</td>
-											<td>
-												<span id="inputDt"></span>
-											</td>
-											<td class="table-primary">대기</td>
-											<td class="text-end">
-												<span id="daegiCnt"></span>
-											</td>
-										</tr>
-										<tr>
-											<td class="table-primary">비고</td>
-											<td class="text-start" colspan="5">
-												<span id="bigo"></span>
-											</td>
-										</tr>
-									</table>
-								</form>
-								
-								<div class="row align-items-center mb-2">
-									<div class="col-sm-6 d-flex">
-										<div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
-										<div class="ms-1">연체 정보</div>
-									</div>
-								</div>
-								<div class="row align-items-center">
-									<div class="col-12 d-flex" id="writeApplyBorrowManualModal-myContainer01">
-										<div id="writeApplyBorrowManualModal-myGrid01" class="slick-container alpine-theme w-100"></div>
-									</div>
-								</div>
+					</div>
+				</div>
+					
+				<!-- 하단 영역 -->
+				<div class="card mb-1">
+					<div class="card-body" style="padding: 8px;">
+						<div class="row align-items-center mb-2">
+							<div class="col-sm-6 d-flex">
+								<div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
+								<div class="ms-1">대여 정보</div>
+							</div>
+						</div>
+						<form class="form-valid" name="form1" id="form1" onSubmit="return false;">
+							<input type="hidden" name="stat" id="stat" />
+							<input type="hidden" name="sincheongDt" id="sincheongDt" />
+							<input type="hidden" name="sunbeon" id="sunbeon" />
+							<input type="hidden" name="daeyeoSangtae" id="daeyeoSangtae" />
+							<input type="hidden" name="suryeongGyegeup" id="suryeongGyegeup" />
+							<input type="hidden" name="suryeongSosokCd" id="suryeongSosokCd" />
+							<input type="hidden" name="gwamokCd" id="gwamokCd" />
+							<input type="hidden" name="hunryeonNyeondo" id="hunryeonNyeondo" />
+							<input type="hidden" name="hunryeonChasu" id="hunryeonChasu" />
+							<table class="table table-bordered border-secondary-subtle text-center align-middle">
+								<tr>
+									<td class="table-primary" rowspan="4" style="width: 40px;">신청자</td>
+									<td class="table-primary" style="width: 80px;">*성명</td>
+									<td class="text-start input-group input-group-sm">
+										<input type="text" class="form-control form-control-sm w-25" name="sincheongId" id="sincheongId" readonly />
+										<button type="button" class="font-14 btn btn-outline-info px-1" style="padding-top: 4px; padding-bottom: 4px;" name="btnSearchOrganization" id="btnSearchOrganization" disabled>검색</button>
+										<input type="text" class="form-control form-control-sm w-auto" name="sincheongNm" id="sincheongNm" disabled />
+									</td>
+									<td class="table-primary">대여상태</td>
+									<td>
+										<span id="daeyeoSangtaeNm"></span>
+									</td>
+								</tr>
+								<tr>
+									<td class="table-primary">계급</td>
+									<td>
+										<span id="suryeongGyegeupNm"></span>
+									</td>
+									<td class="table-primary">*대여일자</td>
+									<td>
+										<input type="text" class="form-control form-control-sm flatpickr date-num text-center" name="daeyeoDt" id="daeyeoDt" />
+									</td>
+								</tr>
+								<tr>
+									<td class="table-primary">소속</td>
+									<td>
+										<span id="suryeongSosokNm"></span>
+									</td>
+									<td class="table-primary">*반납예정일</td>
+									<td>
+										<input type="text" class="form-control form-control-sm flatpickr date-num text-center" name="yejeongDt" id="yejeongDt" />
+									</td>
+								</tr>
+								<tr>
+									<td class="table-primary">연락처</td>
+									<td>
+										<input type="text" class="form-control form-control-sm" name="suryeongTel" id="suryeongTel" />
+									</td>
+									<td class="table-primary">훈련과정</td>
+									<td>
+										<select class="form-select form-select-sm" name="hunryeonGwajeong" id="hunryeonGwajeong"></select>
+									</td>
+								</tr>
+								<tr>
+									<td class="table-primary" colspan="2" style="width: 120px;">*대여사유</td>
+									<td colspan="3">
+										<input type="text" class="form-control form-control-sm" name="daeyeoSayu" id="daeyeoSayu" />
+									</td>
+								</tr>
+								<tr>
+									<td class="table-primary" colspan="2">훈련차수</td>
+									<td>
+										<input type="text" class="form-control form-control-sm" name="hunryeonChasuNm" id="hunryeonChasuNm" readonly />
+									</td>
+									<td class="table-primary" style="width: 120px;">훈련과목</td>
+									<td class="text-start input-group input-group-sm">
+										<input type="text" class="form-control form-control-sm" name="gwamokNm" id="gwamokNm" readonly />
+										<button type="button" class="font-14 btn btn-outline-info px-1" style="padding-top: 4px; padding-bottom: 4px;" name="btnSearchTrainingSubject" id="btnSearchTrainingSubject">검색</button>
+									</td>
+								</tr>
+							</table>
+						</form>
+						
+						<div class="row align-items-center mb-2">
+							<div class="col-sm-6 d-flex">
+								<div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
+								<div class="ms-1">대여교범 선택</div>
+							</div>
+						</div>
+						<form class="form-valid" name="form2" id="form2" onSubmit="return false;">
+							<table class="table table-bordered border-secondary-subtle text-center align-middle">
+								<tr>
+									<td class="table-primary" style="width: 120px;">*교범검색</td>
+									<td class="text-start input-group input-group-sm">
+										<input type="text" class="form-control form-control-sm" name="s_gyobeomNm" id="s_gyobeomNm" />
+										<button type="button" class="font-14 btn btn-outline-info px-1" style="padding-top: 4px; padding-bottom: 4px;" name="btnSearchManual" id="btnSearchManual">검색</button>
+									</td>
+									<td class="table-primary" style="width: 120px;">*대여수량</td>
+									<td>
+										<input type="text" class="form-control form-control-sm text-end only-num" name="daeyeoCnt" id="daeyeoCnt" />
+									</td>
+									<td class="table-primary" colspan="2" style="width: 120px;">수량정보</td>
+								</tr>
+								<tr>
+									<td class="table-primary">등록번호</td>
+									<td>
+										<span id="deungrokNo"></span>
+									</td>
+									<td class="table-primary">교범상태</td>
+									<td>
+										<span id="jaryoSangtaeNm"></span>
+									</td>
+									<td class="table-primary" style="width: 60px;">보유</td>
+									<td class="text-end">
+										<span id="orgCnt"></span>
+									</td>
+								</tr>
+								<tr>
+									<td class="table-primary">교범명</td>
+									<td>
+										<span id="gyobeomNm"></span>
+									</td>
+									<td class="table-primary">발행일자</td>
+									<td>
+										<span id="balhaengDt"></span>
+									</td>
+									<td class="table-primary">대여</td>
+									<td class="text-end">
+										<span id="chulCnt"></span>
+									</td>
+								</tr>
+								<tr>
+									<td class="table-primary">교범구분</td>
+									<td>
+										<span id="gyobeomGbNm"></span>
+									</td>
+									<td class="table-primary">통제구분</td>
+									<td>
+										<span id="tongjeGbNm"></span>
+									</td>
+									<td class="table-primary">잔여</td>
+									<td class="text-end">
+										<span id="janyeoCnt"></span>
+									</td>
+								</tr>
+								<tr>
+									<td class="table-primary">교범위치</td>
+									<td>
+										<span id="gyobeomWichi"></span>
+									</td>
+									<td class="table-primary">최초등록일</td>
+									<td>
+										<span id="inputDt"></span>
+									</td>
+									<td class="table-primary">대기</td>
+									<td class="text-end">
+										<span id="daegiCnt"></span>
+									</td>
+								</tr>
+								<tr>
+									<td class="table-primary">비고</td>
+									<td class="text-start" colspan="5">
+										<span id="bigo"></span>
+									</td>
+								</tr>
+							</table>
+						</form>
+						
+						<div class="row align-items-center mb-2">
+							<div class="col-sm-6 d-flex">
+								<div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
+								<div class="ms-1">연체 정보</div>
+							</div>
+						</div>
+						<div class="row align-items-center">
+							<div class="col-12 d-flex" id="writeApplyBorrowManualModal-myContainer01">
+								<div id="writeApplyBorrowManualModal-myGrid01" class="slick-container alpine-theme w-100"></div>
 							</div>
 						</div>
 					</div>
@@ -324,6 +320,7 @@ var writeApplyBorrowManualModal = {
 	//---------------------------------------------------
 	// 페이지 변수
 	//---------------------------------------------------
+	resizer01 : null,
 	grid01 : null,
 	dataView01 : null,
 	data01 : [],
@@ -367,7 +364,7 @@ var writeApplyBorrowManualModal = {
 		writeApplyBorrowManualModal.grid01 = new Slick.Grid("#writeApplyBorrowManualModal-myGrid01", writeApplyBorrowManualModal.dataView01, writeApplyBorrowManualModal.columns01, writeApplyBorrowManualModal.options01);
 		writeApplyBorrowManualModal.grid01.setSelectionModel(new Slick.RowSelectionModel());
 		
-		writeApplyBorrowManualModal.resizer01 = new Slick.Plugins.Resizer({
+		writeApplyBorrowManualModal.resizer01 = new Slick.Plugins.Resizer({ 
 	    	container: '#writeApplyBorrowManualModal-myContainer01', // DOM element selector, can be an ID or a class name
 
 	        // optionally define some padding and dimensions
