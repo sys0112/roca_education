@@ -18,14 +18,18 @@ import kr.mil.ncoa.common.service.CommonService;
 import kr.mil.ncoa.common.util.CommonUtil;
 import kr.mil.ncoa.common.vo.ParamMap;
 import kr.mil.ncoa.common.vo.ReturnHashMap;
+import kr.mil.ncoa.assessment.assessment.standard.service.assessmentInstructorMngService;
 
 @Controller
 public class assessmentInstructorMngController {
 	
+	@Resource(name = "assessmentInstructorMngService")
+	private assessmentInstructorMngService assessmentInstructorMngService;
+	
 	@Resource(name = "CommonService")
 	private CommonService commonService;
 	
-	// 과목/과제별 교관관리 화면
+	// 과목/과제별 교관관리 화면 assessmentInstructorMngService
 	@RequestMapping(value ="/assessment/assessment/standard/instructorMng.do")
 	public String instructorMng(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
 		// 사용자권한 처리
@@ -44,5 +48,23 @@ public class assessmentInstructorMngController {
         
         return "assessment/assessment/standard/assessmentInstructorMng";
     }
+	
+	// 과정별 평가과목 리스트 가져오기
+	@RequestMapping(value ="/assessment/assessment/standard/instructorMng/selectSubjectList.do")
+	public @ResponseBody ReturnHashMap selectSubjectList(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = assessmentInstructorMngService.selectSubjectList(paramMap);
+		
+		return resultMap;
+	}
 
 }

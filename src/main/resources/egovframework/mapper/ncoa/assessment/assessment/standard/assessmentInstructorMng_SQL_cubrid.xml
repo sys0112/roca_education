@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+<mapper namespace="assessment.assessment.standard.assessmentInstructorMng">
+	<!-- 평가과목 리스트 가져오기 -->
+	<select id="selectSubjectList" parameterType="map" resultType="egovMap">
+		select GB
+		      ,NYEONDO
+		      ,GWAJEONG_GB
+		      ,CHASU
+		      ,GWAMOK_CD
+		      ,GWAJE_CD
+		      ,SEBU_GWAJE_CD
+		      ,GWAJE_NO
+		      ,GWAJE_NM
+		      ,GWAJE_NO_NM
+		      ,BAEJEOM
+		      ,PYEONGGA_METHOD
+		      ,GAMJEOM_YN
+		  from ((select '0' as GB
+		               ,GG.NYEONDO
+		               ,GG.GWAJEONG_GB
+		               ,GG.CHASU
+		               ,GG.GWAMOK_CD
+		               ,'00' as GWAJE_CD
+		               ,'00000' as SEBU_GWAJE_CD
+		               ,'' GWAJE_NO
+		               ,'' as GWAJE_NM
+		               ,GM.GWAMOK_NM as GWAJE_NO_NM
+		               ,(select sum(nvl(BAEJEOM, 0))
+		                   from AA_SEBUGWAJE_M Z
+		                  where Z.NYEONDO = GG.NYEONDO
+		                    and Z.GWAJEONG_GB = GG.GWAJEONG_GB
+		                    and Z.CHASU = GG.CHASU
+		                    and Z.GWAMOK_CD = GG.GWAMOK_CD) as BAEJEOM
+		               ,'' as PYEONGGA_METHOD
+		               ,'' as GAMJEOM_YN
+		               ,GM.GWAMOK_YUHYEONG
+		               ,GM.GWAMOK_GB
+		           from AA_GAESEOLGWAMOK_M GG
+		               ,AA_GWAMOK_C GM
+		          where 1 = 1
+		            and GG.GWAMOK_CD = GM.GWAMOK_CD
+		            and nvl(GM.JEOMGEOM_YN, 'Y') = 'Y'
+		            <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
+						and GG.NYEONDO = #{s_year}
+					</if>
+					<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+						and GG.GWAJEONG_GB = #{s_gwajeongGb}
+					</if>
+					<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
+						and GG.CHASU = #{s_hunryeonChasu}
+					</if>
+					)
+		        union all
+		        (select '1' as GB
+		               ,GJ.NYEONDO
+		               ,GJ.GWAJEONG_GB
+		               ,GJ.CHASU
+		               ,GJ.GWAMOK_CD
+		               ,GJ.GWAJE_CD
+		               ,'00000' as SEBU_GWAJE_CD
+		               ,GJ.GWAJE_NO
+		               ,GJ.GWAJE_NM
+		               , '#' || Replace(GJ.GWAJE_NO, '#', '') || '. ' || GJ.GWAJE_NM as GWAJE_NO_NM
+		               ,GJ.BAEJEOM as BAEJEOM
+		               ,'' as PYEONGGA_METHOD
+		               ,'' as GAMJEOM_YN
+		               ,GM.GWAMOK_YUHYEONG
+		               ,GM.GWAMOK_GB
+		           from AA_GWAJE_M GJ
+		               ,AA_GAESEOLGWAMOK_M GG
+		               ,AA_GWAMOK_C GM
+		          where 1 = 1
+		            and GJ.NYEONDO = GG.NYEONDO
+		            and GJ.GWAJEONG_GB = GG.GWAJEONG_GB
+		            and GJ.CHASU = GG.CHASU
+		            and GJ.GWAMOK_CD = GG.GWAMOK_CD
+		            and GJ.GWAMOK_CD = GM.GWAMOK_CD
+		            and GG.GWAMOK_CD = GM.GWAMOK_CD
+		            <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
+						and GG.NYEONDO = #{s_year}
+					</if>
+					<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+						and GG.GWAJEONG_GB = #{s_gwajeongGb}
+					</if>
+					<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
+						and GG.CHASU = #{s_hunryeonChasu}
+					</if>
+					)
+		        union all
+		        (select '2' as GB
+		               ,GJ.NYEONDO
+		               ,GJ.GWAJEONG_GB
+		               ,GJ.CHASU
+		               ,GJ.GWAMOK_CD
+		               ,GJ.GWAJE_CD
+		               ,SG.SEBU_GWAJE_CD
+		               ,GJ.GWAJE_NO
+		               ,GJ.GWAJE_NM
+		               , '#' || Replace(SG.SEBU_GWAJE_NO, '#', '') || '. ' || SG.SEBU_GWAJE_NM as GWAJE_NO_NM
+		               ,SG.BAEJEOM as BAEJEOM
+		               ,(select CODE_NM
+		                   from CS_COMMON_C
+		                  where DAE_CD = 'AA020'
+		                    and SO_CD = PYEONGGA_METHOD) as PYEONGGA_METHOD
+		               ,decode(GAMJEOM_YN, 'N', 'X', 'Y', 'O', '') as GAMJEOM_YN
+		               ,GM.GWAMOK_YUHYEONG
+		               ,GM.GWAMOK_GB
+		           from AA_GWAJE_M GJ
+		               ,AA_SEBUGWAJE_M SG
+		               ,AA_GAESEOLGWAMOK_M GG
+		               ,AA_GWAMOK_C GM
+		          where 1 = 1
+		            and GJ.NYEONDO = SG.NYEONDO
+		            and GJ.GWAJEONG_GB = SG.GWAJEONG_GB
+		            and GJ.CHASU = SG.CHASU
+		            and GJ.GWAMOK_CD = SG.GWAMOK_CD
+		            and GJ.GWAJE_CD = SG.GWAJE_CD
+		            and GJ.NYEONDO = GG.NYEONDO
+		            and GJ.GWAJEONG_GB = GG.GWAJEONG_GB
+		            and GJ.CHASU = GG.CHASU
+		            and GJ.GWAMOK_CD = GG.GWAMOK_CD
+		            and GJ.GWAMOK_CD = GM.GWAMOK_CD
+		            and GG.GWAMOK_CD = GM.GWAMOK_CD
+		            <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
+						and GG.NYEONDO = #{s_year}
+					</if>
+					<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+						and GG.GWAJEONG_GB = #{s_gwajeongGb}
+					</if>
+					<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
+						and GG.CHASU = #{s_hunryeonChasu}
+					</if>
+					)) AA
+		 where 1 = 1
+		order by NYEONDO
+		        ,GWAJEONG_GB
+		        ,CHASU
+		        ,GWAMOK_YUHYEONG
+			    ,GWAMOK_GB
+			    ,GWAMOK_CD
+		        ,GWAJE_NO
+		        ,SEBU_GWAJE_CD
+	</select>
+</mapper>
