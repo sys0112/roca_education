@@ -214,6 +214,26 @@
 		   and GWAJE_CD = #{gwajeCd}
 	</select>
 	
+	<!-- 기준 과정, 과제 존재하는지 체크 -->
+	<select id="checkGijunGaeseolGwamokCount" parameterType="map" resultType="int">
+		select count(*)
+		  from AA_GAESEOLGWAMOK_M
+		 where 1=1
+		   and NYEONDO = #{s_year}
+		   and GWAJEONG_GB = #{s_gwajeongGb}
+		   and CHASU = #{s_hunryeonChasu}
+	</select>
+	
+	<!-- 복사 과정, 과제 존재하는지 체크 -->
+	<select id="checkCopyGaeseolGwamokCount" parameterType="map" resultType="int">
+		select count(*)
+		  from AA_GAESEOLGWAMOK_M
+		 where 1=1
+		   and NYEONDO = #{c_year}
+		   and GWAJEONG_GB = #{c_gwajeongGb}
+		   and CHASU = #{c_hunryeonChasu}
+	</select>
+	
 	<!-- 훈련일정 삭제  -->
 	<delete id="deleteRegisterTask" parameterType="map">
 		<!--과정과목 삭제-->
@@ -256,4 +276,157 @@
 		 and GWAMOK_CD = #{gwamokCd}
 		 and GWAJE_CD = #{gwajeCd};
 	</delete>
+	
+	<!-- 과제 복사 삭제  -->
+	<delete id="deleteCopyGwaje" parameterType="map">
+		<!--과정과목 삭제-->
+		delete from AA_GAESEOLGWAMOK_M
+		 where 1=1
+		   and NYEONDO = #{c_year}
+		   and GWAJEONG_GB = #{c_gwajeongGb}
+		   and CHASU = #{c_hunryeonChasu};
+		 
+		<!--과제 삭제-->
+		delete from AA_GWAJE_M
+		 where 1=1
+		   and NYEONDO = #{c_year}
+		   and GWAJEONG_GB = #{c_gwajeongGb}
+		   and CHASU = #{c_hunryeonChasu};
+		 
+		 <!--세부과제 삭제-->
+		delete from AA_SEBUGWAJE_M
+		 where 1=1
+		   and NYEONDO = #{c_year}
+		   and GWAJEONG_GB = #{c_gwajeongGb}
+		   and CHASU = #{c_hunryeonChasu};
+	</delete>
+	
+	<!-- 과제 복사  -->
+	<update id="CopyGwaje" parameterType="map">
+		<!--개설과목 복사-->
+		insert into AA_GAESEOLGWAMOK_M
+		(
+		    NYEONDO,
+			GWAJEONG_GB,
+			CHASU,
+			GWAMOK_CD,
+			UPDATE_ID,
+			UPDATE_DT,
+			UPDATE_PG,
+			UPDATE_IP,
+			INPUT_ID,
+			INPUT_DT
+		)
+		select  #{c_year},
+				#{c_gwajeongGb},
+				#{c_hunryeonChasu},
+				GWAMOK_CD,
+		        #{updateId},
+				SYSTIMESTAMP,
+				#{updatePg},
+				#{updateIp},
+				#{inputId},
+				SYSTIMESTAMP
+		from AA_GAESEOLGWAMOK_M
+		where 1=1
+		and NYEONDO = #{s_year}
+	    and GWAJEONG_GB = #{s_gwajeongGb}
+	    and CHASU = #{s_hunryeonChasu};
+		 
+		<!--과제 복사-->
+		insert into AA_GWAJE_M
+		(
+		    NYEONDO,
+			GWAJEONG_GB,
+			CHASU,
+			GWAMOK_CD,
+			GWAJE_CD,
+		    UPDATE_ID,
+		    UPDATE_DT,
+		    UPDATE_PG,
+		    UPDATE_IP,
+		    INPUT_ID,
+		    INPUT_DT,
+		    GWAJE_NO,
+		    GWAJE_NM,
+		    BAEJEOM,
+		    BIGO
+		)
+		select  #{c_year},
+				#{c_gwajeongGb},
+				#{c_hunryeonChasu},
+				GWAMOK_CD,
+				GWAJE_CD,
+		        #{updateId},
+				SYSTIMESTAMP,
+				#{updatePg},
+				#{updateIp},
+				#{inputId},
+				SYSTIMESTAMP,
+				GWAJE_NO,
+				GWAJE_NM,
+				BAEJEOM,
+				BIGO
+		from AA_GWAJE_M
+		where 1=1
+		and NYEONDO = #{s_year}
+	    and GWAJEONG_GB = #{s_gwajeongGb}
+	    and CHASU = #{s_hunryeonChasu};
+		 
+		 <!--세부과제 복사-->
+		insert into AA_SEBUGWAJE_M
+		(
+		    NYEONDO,
+			GWAJEONG_GB,
+			CHASU,
+			GWAMOK_CD,
+			GWAJE_CD,
+			SEBU_GWAJE_CD,
+			UPDATE_ID,
+			UPDATE_DT,
+			UPDATE_PG,
+			UPDATE_IP,
+			INPUT_ID,
+			INPUT_DT,
+			SEBU_GWAJE_NO,
+			SEBU_GWAJE_NM,
+			PYEONGGA_GB,
+			GWAJE_TEUKSEONG,
+			BAEJEOM,
+			GYOYUK_TIME,
+			PYEONGGA_METHOD,
+			INPUT_METHOD,
+			GAMJEOM_YN,
+			PYEONGGA_NAEYONG,
+			BIGO
+		)
+		select  #{c_year},
+				#{c_gwajeongGb},
+				#{c_hunryeonChasu},
+				GWAMOK_CD,
+				GWAJE_CD,
+				SEBU_GWAJE_CD,
+		        #{updateId},
+				SYSTIMESTAMP,
+				#{updatePg},
+				#{updateIp},
+				#{inputId},
+				SYSTIMESTAMP,
+				SEBU_GWAJE_NO,
+				SEBU_GWAJE_NM,
+				PYEONGGA_GB,
+				GWAJE_TEUKSEONG,
+				BAEJEOM,
+				GYOYUK_TIME,
+				PYEONGGA_METHOD,
+				INPUT_METHOD,
+				GAMJEOM_YN,
+				PYEONGGA_NAEYONG,
+				BIGO
+		from AA_SEBUGWAJE_M
+		where 1=1
+		and NYEONDO = #{s_year}
+	    and GWAJEONG_GB = #{s_gwajeongGb}
+	    and CHASU = #{s_hunryeonChasu};
+	</update>
 </mapper>

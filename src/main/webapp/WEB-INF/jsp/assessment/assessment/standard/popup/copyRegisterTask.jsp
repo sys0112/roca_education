@@ -1,4 +1,14 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
+<%@ taglib prefix="ui" uri="http://egovframework.gov/ctl/ui"%>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
+<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt"%>
+
+<%-- 오늘날짜 yyyy-MM-dd --%>
+<c:set var="now" value="<%=new java.util.Date() %>"/>
+<c:set var="SYSDATE">
+	<fmt:formatDate value="${now}" pattern="yyyy-MM-dd"/>
+</c:set>
 
 <!-- 과정별 시간 편성 및 배점 복사 모달 -->
 <div class="modal fade" id="copyRegisterTaskModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
@@ -12,13 +22,10 @@
 				<div class="card mb-1">
 					<div class="card-body" style="padding: 8px;">
 						<form class="form-valid" name="copyRegisterTaskForm" id="copyRegisterTaskForm">
-							<!-- Hidden inputs to receive values -->
-							<input type="hidden" id="s_year" name="s_year" />
-							<input type="hidden" id="s_gwajeongGb" name="s_gwajeongGb" />
-							<input type="hidden" id="s_hunryeonChasu" name="s_hunryeonChasu" />
-							<input type="hidden" id="c_year" name="c_year" />
-							<input type="hidden" id="c_gwajeongGb" name="c_gwajeongGb" />
-							<input type="hidden" id="c_hunryeonChasu" name="c_hunryeonChasu" />
+							<input type="hidden" name="s_gwajeongGbNm" id="s_gwajeongGbNm" />
+							<input type="hidden" name="c_gwajeongGbNm" id="c_gwajeongGbNm" />
+							<input type="hidden" name="s_chasu" id="s_chasu" />
+							<input type="hidden" name="c_chasu" id="c_chasu" />
 							<div class="row mb-3">
 								<div class="col-sm-4">
 									<label for="s_year" class="form-label">기준 훈련년도</label>
@@ -36,7 +43,7 @@
 							<div class="row mb-3">
 								<div class="col-sm-4">
 									<label for="c_year" class="form-label">복사 훈련년도</label>
-									<input type="number" size="4" maxlength="4" class="form-control form-control-sm text-center" name="c_year" id="c_year" title="기준 훈련년도 선택" />
+									<input type="number" size="4" maxlength="4" value="${SYSDATE.substring(0, 4)}" class="form-control form-control-sm text-center" name="c_year" id="c_year" title="기준 훈련년도 선택" />
 								</div>
 								<div class="col-sm-4">
 									<label for="c_gwajeongGb" class="form-label">과정구분</label>
@@ -73,90 +80,92 @@ $(function() {
 		const param = copyRegisterTaskModal.paramItem;
 
 		// 1. input 값 세팅
-        $("#copyRegisterTaskModal #s_year").val(param.s_year);
-        $("#copyRegisterTaskModal #c_year").val(param.c_year);
-		//---------------------------------------------------
-		// 과정구분 Select 설정
-		//---------------------------------------------------
-		// 기준과정구분
-	    $('#copyRegisterTaskModal').find('#s_gwajeongGb').setCommonCodeList({
-		     daeCd  	 : 'DC010'
-		    ,sayongYn 	 : "Y"
-		    ,item02		 : "Y"
-		    ,callbackFunc : function() {
-		    	// 훈련명 조회
-			    $('#copyRegisterTaskModal').find('#s_hunryeonChasu').setCommonCodeList({
-			        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
-			        ,valueField  : 'chasu'
-			        ,labelField  : 'hunryeonNm'
-			        ,s_year      : param.s_year
-			        ,s_gwajeongGb: param.s_gwajeongGb
-				});
-	   		}
-		});
-	 	// 검색조건: 기준 연도 변경
-		$('#copyRegisterTaskModal').find("#s_year").on("change", function(e) {
-			// 훈련명 select 설정
-		    $('#copyRegisterTaskModal').find('#s_hunryeonChasu').setCommonCodeList({
-		        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
-		        ,valueField  : 'chasu'
-		        ,labelField  : 'hunryeonNm'
-	        	,s_year      : param.s_year
-		        ,s_gwajeongGb: param.s_gwajeongGb
-			});
-		});
-		// 검색조건: 기준 과정구분 변경
-		$('#copyRegisterTaskModal').find("#s_gwajeongGb").on("change", function(e) {
-			// 훈련명 select 설정
-		    $('#copyRegisterTaskModal').find('#s_hunryeonChasu').setCommonCodeList({
-		        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
-		        ,valueField  : 'chasu'
-		        ,labelField  : 'hunryeonNm'
-	        	,s_year      : param.s_year
-		        ,s_gwajeongGb: param.s_gwajeongGb
-			});
-		});
-		// 복사과정구분
-	    $('#copyRegisterTaskModal').find('#c_gwajeongGb').setCommonCodeList({
-		     daeCd  	 : 'DC010'
-		    ,sayongYn 	 : "Y"
-		    ,item02		 : "Y"
-		    ,callbackFunc : function() {
-		    	// 훈련명 조회
-			    $('#copyRegisterTaskModal').find('#c_hunryeonChasu').setCommonCodeList({
-			        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
-			        ,valueField  : 'chasu'
-			        ,labelField  : 'hunryeonNm'
-		        	,s_year      : param.c_year
-			        ,s_gwajeongGb: param.c_gwajeongGb
-				});
-	   		}
-		});
-	 	// 검색조건: 복사 연도 변경
-		$('#copyRegisterTaskModal').find("#c_year").on("change", function(e) {
-			// 훈련명 select 설정
-		    $('#copyRegisterTaskModal').find('#c_hunryeonChasu').setCommonCodeList({
-		        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
-		        ,valueField  : 'chasu'
-		        ,labelField  : 'hunryeonNm'
-	        	,s_year      : param.c_year
-		        ,s_gwajeongGb: param.c_gwajeongGb
-			});
-		});
-		// 검색조건: 복사 과정구분 변경
-		$('#copyRegisterTaskModal').find("#c_gwajeongGb").on("change", function(e) {
-			// 훈련명 select 설정
-		    $('#copyRegisterTaskModal').find('#c_hunryeonChasu').setCommonCodeList({
-		        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
-		        ,valueField  : 'chasu'
-		        ,labelField  : 'hunryeonNm'
-	        	,s_year      : param.c_year
-		        ,s_gwajeongGb: param.c_gwajeongGb
-			});
-		});
-
+		$('#s_year').val(param.g_year);
+		$('#s_gwajeongGb').val(param.g_gwajeongGb).trigger('change');
+		setTimeout(() => {
+			$('#s_hunryeonChasu').val(param.g_hunryeonChasu);
+		}, 300);
 	});	
-	
+
+	//---------------------------------------------------
+	// 과정구분 Select 설정
+	//---------------------------------------------------
+	// 기준과정구분
+    $('#copyRegisterTaskModal').find('#s_gwajeongGb').setCommonCodeList({
+	     daeCd  	 : 'DC010'
+	    ,sayongYn 	 : "Y"
+	    ,item02		 : "Y"
+	    ,callbackFunc : function() {
+	    	// 훈련명 조회
+		    $('#copyRegisterTaskModal').find('#s_hunryeonChasu').setCommonCodeList({
+		        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+		        ,valueField  : 'chasu'
+		        ,labelField  : 'hunryeonNm'
+	        	,s_year      : $('#copyRegisterTaskModal').find("#s_year").val()
+		        ,s_gwajeongGb: $('#copyRegisterTaskModal').find("#s_gwajeongGb").val()
+			});
+   		}
+	});
+ 	// 검색조건: 기준 연도 변경
+	$('#copyRegisterTaskModal').find("#s_year").on("change", function(e) {
+		// 훈련명 select 설정
+	    $('#copyRegisterTaskModal').find('#s_hunryeonChasu').setCommonCodeList({
+	        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+	        ,valueField  : 'chasu'
+	        ,labelField  : 'hunryeonNm'
+        	,s_year      : $('#copyRegisterTaskModal').find("#s_year").val()
+	        ,s_gwajeongGb: $('#copyRegisterTaskModal').find("#s_gwajeongGb").val()
+		});
+	});
+	// 검색조건: 기준 과정구분 변경
+	$('#copyRegisterTaskModal').find("#s_gwajeongGb").on("change", function(e) {
+		// 훈련명 select 설정
+	    $('#copyRegisterTaskModal').find('#s_hunryeonChasu').setCommonCodeList({
+	        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+	        ,valueField  : 'chasu'
+	        ,labelField  : 'hunryeonNm'
+        	,s_year      : $('#copyRegisterTaskModal').find("#s_year").val()
+	        ,s_gwajeongGb: $('#copyRegisterTaskModal').find("#s_gwajeongGb").val()
+		});
+	});
+	// 복사과정구분
+    $('#copyRegisterTaskModal').find('#c_gwajeongGb').setCommonCodeList({
+	     daeCd  	 : 'DC010'
+	    ,sayongYn 	 : "Y"
+	    ,item02		 : "Y"
+	    ,callbackFunc : function() {
+	    	// 훈련명 조회
+		    $('#copyRegisterTaskModal').find('#c_hunryeonChasu').setCommonCodeList({
+		        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+		        ,valueField  : 'chasu'
+		        ,labelField  : 'hunryeonNm'
+	        	,s_year      : $('#copyRegisterTaskModal').find("#c_year").val()
+		        ,s_gwajeongGb: $('#copyRegisterTaskModal').find("#c_gwajeongGb").val()
+			});
+   		}
+	});
+ 	// 검색조건: 복사 연도 변경
+	$('#copyRegisterTaskModal').find("#c_year").on("change", function(e) {
+		// 훈련명 select 설정
+	    $('#copyRegisterTaskModal').find('#c_hunryeonChasu').setCommonCodeList({
+	        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+	        ,valueField  : 'chasu'
+	        ,labelField  : 'hunryeonNm'
+        	,s_year      : $('#copyRegisterTaskModal').find("#c_year").val()
+	        ,s_gwajeongGb: $('#copyRegisterTaskModal').find("#c_gwajeongGb").val()
+		});
+	});
+	// 검색조건: 복사 과정구분 변경
+	$('#copyRegisterTaskModal').find("#c_gwajeongGb").on("change", function(e) {
+		// 훈련명 select 설정
+	    $('#copyRegisterTaskModal').find('#c_hunryeonChasu').setCommonCodeList({
+	        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+	        ,valueField  : 'chasu'
+	        ,labelField  : 'hunryeonNm'
+        	,s_year      : $('#copyRegisterTaskModal').find("#c_year").val()
+	        ,s_gwajeongGb: $('#copyRegisterTaskModal').find("#c_gwajeongGb").val()
+		});
+	});
 	// 모달 닫힘 이벤트 (modal('hide') 발생시 즉시 실행)
 	$("#copyRegisterTaskModal").on('hide.bs.modal', function() {
 	});
@@ -175,7 +184,7 @@ $(function() {
 //==================================================
 // 과정별 시간 편성 및 배점 복사 모달 인스턴스 변수
 //==================================================
-var copyCurriculumModal = {
+var copyRegisterTaskModal = {
 	//---------------------------------------------------
 	// 파라미터 저장 변수
 	//---------------------------------------------------
@@ -197,7 +206,7 @@ var copyCurriculumModal = {
 	// 파라미터 변수 설정
 	//---------------------------------------------------
 	setParamItem : function(item) {
-		copyCurriculumModal.paramItem = item;
+		copyRegisterTaskModal.paramItem = item;
 	},
 
 	//---------------------------------------------------
@@ -207,37 +216,61 @@ var copyCurriculumModal = {
 		// 과정구분명 설정
 		$('#copyRegisterTaskModal').find('#s_gwajeongGbNm').val($('#copyRegisterTaskModal').find('#s_gwajeongGb option:checked').text());
 		$('#copyRegisterTaskModal').find('#c_gwajeongGbNm').val($('#copyRegisterTaskModal').find('#c_gwajeongGb option:checked').text());
+		// 훈련명 설정
+		$('#copyRegisterTaskModal').find('#s_chasu').val($('#copyRegisterTaskModal').find('#s_hunryeonChasu option:checked').text());
+		$('#copyRegisterTaskModal').find('#c_chasu').val($('#copyRegisterTaskModal').find('#c_hunryeonChasu option:checked').text());
 		
-		confirmModal.show("확인", $('#copyRegisterTaskModal').find('#s_gwajeongGb option:checked').text() + " " + $("#copyRegisterTaskModal").find("#s_gisu").val() + "기수의 시간편성 및 배점을 복사하시겠습니까?");
+		confirmModal.show("확인", $('#copyRegisterTaskModal').find('#s_gwajeongGb option:checked').text() + " " + $("#copyRegisterTaskModal").find("#s_hunryeonChasu option:checked").text() + "의 평가과목 및 과제를 복사하시겠습니까?");
 		$("#confirmModal").find(".confirm").off("click").on("click", function() {
 			var ajaxOption = {
-				url : contextRoot + "/education/education/basicinfo/curriculumMng/copyCurriculum.do",
+				url : contextRoot + "/assessment/assessment/standard/registerTask/checkCopyRegisterTask.do",
 				data : $('#copyRegisterTaskModal').find('#copyRegisterTaskForm').serializeFormData(),
-				success : copyCurriculumModal.copyCurriculumCallback
+				success : function(responseData){
+					if (responseData.resultCode == "1") {
+						confirmModal.show("확인", responseData.resultMsg);
+						
+						$("#confirmModal").find(".confirm").off("click").on("click", function() {
+							var ajaxOption =  {
+								url : contextRoot + "/assessment/assessment/standard/registerTask/copyRegisterTask.do",
+								data : $('#copyRegisterTaskModal').find('#copyRegisterTaskForm').serializeFormData(),
+								success : copyRegisterTaskModal.CopyRegisterTaskCallback
+							};
+							ajaxRequest(ajaxOption);
+						});
+					} else if (responseData.resultCode == "0"){
+						var ajaxOption = {
+							url : contextRoot + "/assessment/assessment/standard/registerTask/copyRegisterTask.do",
+							data : $('#copyRegisterTaskModal').find('#copyRegisterTaskForm').serializeFormData(),
+							success : copyRegisterTaskModal.CopyRegisterTaskCallback
+						};
+						ajaxRequest(ajaxOption);
+					} else if (responseData.resultCode == "-1"){
+						dangerModal.show("확인", responseData.resultMsg);
+					}
+				}
 			};
 			ajaxRequest(ajaxOption);
 		});
 	},
-	copyCurriculumCallback : function(responseData) {
+	CopyRegisterTaskCallback : function(responseData) {
 		if (responseData.resultCode == "0") {
 			alertModal.show("확인", responseData.resultMsg);
 			// 복사 성공이므로 재조회
-			educationCurriculumMng.selectList01();
+			assessmentRegisterTask.selectList01();
 		} else {
 			dangerModal.show("확인", responseData.resultMsg);
 		}
 
-		closeModalPopup("copyCurriculumModal");
+		closeModalPopup("copyRegisterTaskModal");
 	},
 
 	//---------------------------------------------------
 	// 리셋
 	//---------------------------------------------------
 	reset : function() {
-		$("#copyRegisterTaskModal").find("#s_gisu").val("");
-		$("#copyRegisterTaskModal").find("#c_gisu").val("");
-		copyCurriculumModal.paramItem = null;
-		copyCurriculumModal.returnItem = null;
+
+		copyRegisterTaskModal.paramItem = null;
+		copyRegisterTaskModal.returnItem = null;
 	}
 };
 	

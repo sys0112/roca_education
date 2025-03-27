@@ -170,4 +170,37 @@ public class RegisterTaskController {
 		
 		return resultMap;
 	}
+	// 평가 과목, 과제, 세부과제 복사
+	@RequestMapping(value ="/assessment/assessment/standard/registerTask/checkCopyRegisterTask.do")
+	public @ResponseBody ReturnHashMap checkCopyRegisterTask(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = registerTaskService.checkCopyRegisterTask(paramMap);
+		
+		return resultMap;
+	}
+		
+	// 평가 과목, 과제, 세부과제 복사
+	@RequestMapping(value ="/assessment/assessment/standard/registerTask/copyRegisterTask.do")
+	public @ResponseBody ReturnHashMap copyRegisterTask(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = registerTaskService.copyRegisterTask(paramMap);
+		
+		return resultMap;
+	}
 }

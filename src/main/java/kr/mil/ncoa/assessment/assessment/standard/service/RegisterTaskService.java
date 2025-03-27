@@ -201,4 +201,78 @@ public class RegisterTaskService {
 
 		return resultMap;
 	}
+//  평가 과목, 과제, 세부과제 복사
+	public ReturnHashMap checkCopyRegisterTask(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		
+		int resultCount = 0;
+		
+		try {
+			// 사용자 IP
+			paramMap.put("updateIp", EgovHttpRequestHelper.getRequestIp());
+			// 사용자 ID
+			paramMap.put("inputId", SessionUtil.getUserId());
+			paramMap.put("updateId", SessionUtil.getUserId());
+			// 수정 URI
+			paramMap.put("updatePg", EgovHttpRequestHelper.getRequestURI());
+			
+			// 기준 과정, 과제 확인
+			resultCount = commonDao.selectOne(SQLNAMESPACE, "checkGijunGaeseolGwamokCount", paramMap);
+			if (resultCount == 0) {
+				resultMap.put("resultCode", "-1");
+				resultMap.put("resultMsg" , paramMap.get("s_gwajeongGbNm") + ", " + paramMap.get("s_chasu") + " 의 등록된 평가과목 및 과제가 없습니다.");
+				return resultMap;
+			}
+			
+			// 복사 과정, 과제 확인
+			resultCount = commonDao.selectOne(SQLNAMESPACE, "checkCopyGaeseolGwamokCount", paramMap);
+			if (resultCount > 0) {
+				resultMap.put("resultCode", "1");
+				resultMap.put("resultMsg" , paramMap.get("c_gwajeongGbNm") + ", " + paramMap.get("c_chasu") + " 의 등록된 평가과목 및 과제가 있습니다. \n 기존 자료를 삭제 후 생성하시겠습니까?");
+				return resultMap;
+			}
+			
+			if (resultCount > -1) {
+				resultMap.put("resultCode", "0");
+			}
+		} catch (Exception e) {
+			log.info("deleteTrainingSchedule error!");
+		}
+
+		return resultMap;
+	}
+	//  평가 과목, 과제, 세부과제 복사
+	public ReturnHashMap copyRegisterTask(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		
+		int resultCount = 0;
+		
+		try {
+			// 사용자 IP
+			paramMap.put("updateIp", EgovHttpRequestHelper.getRequestIp());
+			// 사용자 ID
+			paramMap.put("inputId", SessionUtil.getUserId());
+			paramMap.put("updateId", SessionUtil.getUserId());
+			// 수정 URI
+			paramMap.put("updatePg", EgovHttpRequestHelper.getRequestURI());
+			
+			
+
+			// 삭제 처리
+			resultCount = commonDao.delete(SQLNAMESPACE, "deleteCopyGwaje", paramMap);
+			// 복사 처리
+			resultCount = commonDao.update(SQLNAMESPACE, "CopyGwaje", paramMap);
+			if (resultCount > -1) {
+				resultMap.put("resultCode", "0");
+				resultMap.put("resultMsg" , "복사 되었습니다.");
+			} else {
+				resultMap.put("resultCode", "-1");
+				resultMap.put("resultMsg" , "복사에 실패하였습니다.");
+			}
+		} catch (Exception e) {
+			log.info("deleteTrainingSchedule error!");
+		}
+
+		return resultMap;
+	}
 }
