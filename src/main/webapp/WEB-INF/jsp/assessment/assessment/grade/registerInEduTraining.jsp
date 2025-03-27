@@ -11,7 +11,7 @@
 	<fmt:formatDate value="${now}" pattern="yyyy-MM-dd" />
 </c:set>
 
-<div class="page-content gap-2" id="assessmentRegisterTraining"
+<div class="page-content gap-2" id="assessmentInEduTraining"
 	style="padding: 10px 3px 3px 3px">
 	<!--breadcrumb-->
 	<div class="page-breadcrumb d-none d-sm-flex align-items-center mb-1">
@@ -40,24 +40,17 @@
 					<div
 						class="d-flex flex-row align-items-center flex-wrap gap-2 w-100">
 						<div class="col-4 d-flex gap-2">
-							<input type="number" class="form-control form-control-sm"
-								name="s_year" id="s_year" value="2025" title="연도 입력"> <select
-								class="form-select form-select-sm" name="s_gwajeongGb"
-								id="s_gwajeongGb" title="과정구분 선택">
+							<input type="number" size="4" maxlength="4" value="${SYSDATE.substring(0, 4)}" class="form-control form-control-sm text-center" name="s_year" id="s_year" title="연도 입력" />
+							<select class="form-select form-select-sm" name="s_gwajeongGb" id="s_gwajeongGb" title="과정구분 선택">
 								<option value="" disabled selected hidden>과정구분</option>
 							</select>
 						</div>
 						<div class="d-flex align-items-center gap-2 flex-fill">
-							<input type="text" class="form-control form-control-sm"
-								name="s_userId" id="s_userId" placeholder="사용자 아이디"
-								title="사용자 아이디">
-							<button type="button" class="btn btn-sm btn-outline-primary"
-								id="btnSelect01">
+							<input type="text" class="form-control form-control-sm" name="s_userId" id="s_userId" placeholder="사용자 아이디" title="사용자 아이디">
+							<button type="button" class="btn btn-sm btn-outline-primary" id="btnSelect01">
 								<i class="bx bx-search"></i>
 							</button>
-							<input type="text" class="form-control form-control-sm"
-								name="s_userNm" id="s_userNm" placeholder="사용자 이름"
-								title="사용자 이름">
+							<input type="text" class="form-control form-control-sm" name="s_userNm" id="s_userNm" placeholder="사용자 이름" title="사용자 이름" readonly disabled tabindex="-1">
 						</div>
 					</div>
 				</div>
@@ -65,21 +58,16 @@
 				<div
 					class="d-flex flex-row align-items-center flex-wrap gap-2 w-100">
 					<div class="col-sm-4">
-						<select class="form-select form-select-sm" name="s_hunryeongChasu"
-							id="s_hunryeongChasu" title="훈련명 선택">
+						<select class="form-select form-select-sm" name="s_hunryeonChasu" id="s_hunryeonChasu" title="훈련명 선택">
 							<option value="" disabled selected hidden>훈련명</option>
 						</select>
 					</div>
 					<div class="d-flex flex-row col-4 flex-fill gap-2">
-						<input type="text" class="form-control form-control-sm"
-							name="s_gwamokCd" id="s_gwamokCd" placeholder="과목코드" title="과목코드">
-						<button type="button" class="btn btn-sm btn-outline-primary"
-							id="btnSelect02">
+						<input type="text" class="form-control form-control-sm" name="s_gwamokCd" id="s_gwamokCd" placeholder="과목코드" title="과목코드" readonly disabled tabindex="-1">
+						<button type="button" class="btn btn-sm btn-outline-primary" id="btnSelect02">
 							<i class="bx bx-search"></i>
 						</button>
-						<input type="text" class="form-control form-control-sm"
-							name="s_gwamokNm" id="s_gwamokNm" placeholder="과목 이름"
-							title="과목 이름">
+						<input type="text" class="form-control form-control-sm" name="s_gwamokNm" id="s_gwamokNm" placeholder="과목 이름" title="과목 이름">
 					</div>
 				</div>
 			</div>
@@ -250,20 +238,26 @@
 		class="card card-body d-flex flex-row align-items-center justify-content-center gap-2 mb-2 w-100">
 		<div class="col-md-2">
 			<select class="form-select form-select-sm" name="" id=""
-				title="권역구분 선택">
-				<option value="" disabled selected hidden>권역구분</option>
+				title="교육대대 선택">
+				<option value="" disabled selected hidden>교육대대</option>
 			</select>
 		</div>
 		<div class="col-md-2">
 			<select class="form-select form-select-sm" name="" id=""
-				title="학군단 선택">
-				<option value="" disabled selected hidden>학군단</option>
+				title="중대 선택">
+				<option value="" disabled selected hidden>중대</option>
 			</select>
 		</div>
 		<div class="col-md-2">
 			<select class="form-select form-select-sm" name="" id=""
-				title="분리학군단 선택">
-				<option value="" disabled selected hidden>분리학군단</option>
+				title="소대 선택">
+				<option value="" disabled selected hidden>소대</option>
+			</select>
+		</div>
+		<div class="col-md-2">
+			<select class="form-select form-select-sm" name="" id=""
+				title="분대 선택">
+				<option value="" disabled selected hidden>분대</option>
 			</select>
 		</div>
 		<div class="col-md-2">
@@ -271,7 +265,12 @@
 				<option value="" disabled selected hidden>제출여부</option>
 			</select>
 		</div>
-		<div class="col-auto"></div>
+		<div class="col-md-1">
+			<div class="form-check">
+				<input class="form-check-input" type="checkbox" id="submitStatus" name="submitStatus">
+				<label class="form-check-label" for="submitStatus">열외여부</label>
+			</div>
+		</div>
 		<div class="col-auto">
 			<button type="button" class="btn btn-sm btn-outline-primary w-10"
 				id="">
@@ -316,6 +315,123 @@
 </div>
 <script>
 	$(document).ready(function() {
-		console.log("grid load")
+		$('#assessmentInEduTraining').find("#s_year").on("change", function(e) {
+			// 훈련명 select 설정
+			$('#assessmentInEduTraining').find('#s_hunryeonChasu').setCommonCodeList({
+					url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+					,valueField  : 'chasu'
+					,labelField  : 'hunryeonNm'
+					,s_year      : $('#assessmentInEduTraining').find("#s_year").val()
+					,s_gwajeongGb: $('#assessmentInEduTraining').find("#s_gwajeongGb").val()
+			});
+		});
+
+		$('#assessmentInEduTraining').find('#s_gwajeongGb').setCommonCodeList({
+			daeCd  	 : 'DC010'
+			,item02		 : "Y"
+			,sayongYn 	 : "Y"
+			,item03		 : "110"
+			,callbackFunc : function() {
+				//훈련명 조회
+				$('#assessmentInEduTraining').find('#s_hunryeonChasu').setCommonCodeList({
+					url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+					,valueField  : 'chasu'
+					,labelField  : 'hunryeonNm'
+					,s_year      : $('#assessmentInEduTraining').find("#s_year").val()
+					,s_gwajeongGb: $('#assessmentInEduTraining').find("#s_gwajeongGb").val()
+				});
+			}
+		});
+
+		//---------------------------------------------------
+		// 이벤트 핸들러
+		//---------------------------------------------------
+		// 조회
+		$('#assessmentInEduTraining').find("#btnSelect01").on("click", function() {
+			assessmentInEduTraining.selectList01();
+		});
+		$('#assessmentInEduTraining').find("#btnSelect02").on("click", function() {
+			assessmentInEduTraining.selectList02();
+		});
+
+		$("#searchUserModal").find(".confirm").on("click", function(e) {
+			if (searchUserModal.setReturnItem()) {
+				var returnItem = searchUserModal.returnItem;
+				
+				// 사용자 ID와 이름 설정
+				$('#assessmentInEduTraining').find("#s_userId").val(returnItem.userId);
+				$('#assessmentInEduTraining').find("#s_userNm").val(returnItem.userNm);
+				closeModalPopup('searchUserModal');
+			}
+		});
+
+		// 과목 검색 모달의 이벤트 추가
+		$("#searchSubjectModal").find(".confirm").on("click", function(e) {
+			if (searchSubjectModal.setReturnItem()) {
+				var returnItem = searchSubjectModal.returnItem;
+				
+				// 과목 코드와 과목명 설정
+				$('#assessmentInEduTraining').find("#s_gwamokCd").val(returnItem.gwamokCd);
+				$('#assessmentInEduTraining').find("#s_gwamokNm").val(returnItem.gwamokNm);
+				closeModalPopup('searchSubjectModal');
+			}
+		});
+		
+
+		var assessmentInEduTraining = {
+			//---------------------------------------------------
+			// 리스트 조회
+			//---------------------------------------------------
+			selectList01 : function() {
+				var ajaxOption = {
+						url : contextRoot + "/supervisor/system/auth/userAuthMng/selectUserList.do",
+						data : {
+							s_userId	: $('#assessmentInEduTraining').find("#s_userId").val(),
+							s_userNm	: $('#assessmentInEduTraining').find("#s_userNm").val(),
+						},
+						success : assessmentInEduTraining.selectListCallback01
+				};
+				ajaxRequest(ajaxOption);
+			},
+			selectListCallback01 : function(responseData, resultList) {
+				openModalPopup('searchUserModal');
+				
+				// 그리드 초기화  
+				// assessmentInEduTraining.initGrid01();
+				
+				// assessmentInEduTraining.data01 = resultList;
+				
+				// // stat, id, No. 설정
+				// for (var i = 0; i < assessmentInEduTraining.data01.length; i++){
+				// 	assessmentInEduTraining.data01[i].stat = "R";
+				// 	assessmentInEduTraining.data01[i].id = "id_" + i;
+				// 	assessmentInEduTraining.data01[i].no = i + 1;
+				// 	assessmentInEduTraining.data01[i].sort = (assessmentInEduTraining.data01[i].sort) ? assessmentInEduTraining.data01[i].sort + "" : "";	// 숫자형 컬럼값 문자형으로 변환
+				// }
+				
+				// assessmentInEduTraining.dataView01.beginUpdate();
+				// assessmentInEduTraining.dataView01.setItems(assessmentInEduTraining.data01);
+				// assessmentInEduTraining.dataView01.endUpdate();
+				
+				// assessmentInEduTraining.grid01.setFocus();
+				// assessmentInEduTraining.grid01.invalidate();
+			},
+			selectList02 : function() {
+				var ajaxOption = {
+						url : contextRoot + "/supervisor/system/auth/userAuthMng/selectUserList.do",
+						data : {
+							// s_userId	: $('#assessmentInEduTraining').find("#s_userId").val(),
+							// s_userNm	: $('#assessmentInEduTraining').find("#s_userNm").val(),
+						},
+						success : assessmentInEduTraining.selectListCallback02
+				};
+				ajaxRequest(ajaxOption);
+			},
+			selectListCallback02 : function(responseData, resultList) {
+				openModalPopup('searchSubjectModal');
+				
+				
+			},
+		}
 	})
 </script>
