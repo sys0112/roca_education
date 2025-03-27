@@ -46,7 +46,7 @@ public class SubmitEquipmentMngController {
 	}
 
 	// 일괄처리
-	@RequestMapping(value ="/education/support/equipment/approveEquipment/saveBatch.do")
+	@RequestMapping(value ="/education/support/equipment/submitEquipmentMng/saveBatch.do")
 	public @ResponseBody ReturnHashMap saveBatch(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
