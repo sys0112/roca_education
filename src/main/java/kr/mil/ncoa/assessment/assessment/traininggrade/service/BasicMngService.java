@@ -27,6 +27,35 @@ public class BasicMngService {
 	private final String SQLNAMESPACE = "assessment.assessment.traininggrade.";
 	
 	
+	public ReturnHashMap selectYearChoice(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		
+		List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectYearChoice", paramMap);
+		resultMap.put("resultList", resultList);
+
+		return resultMap;
+	}
+	
+	public ReturnHashMap selectGwajeongChoice(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		
+		List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectGwajeongChoice", paramMap);
+		resultMap.put("resultList", resultList);
+
+		return resultMap;
+	}	
+
+	
+	public ReturnHashMap selectHunryeonChasuChoice(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		
+		List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectHunryeonChasuChoice", paramMap);
+		resultMap.put("resultList", resultList);
+
+		return resultMap;
+	}	
+	
+	
 	// 공지사항 리스트 가져오기
 	public ReturnHashMap selectBasicMngList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
@@ -68,8 +97,8 @@ public class BasicMngService {
 			
 			// 삭제 처리
 			resultCount = commonDao.delete(SQLNAMESPACE, "deleteBasicMng", paramMap);
-			if (resultCount > -1) {
-				resultMap.put("resultCode", "0");
+			if (resultCount > 0) {
+				resultMap.put("resultCode", "1");
 				resultMap.put("resultMsg" , "삭제 되었습니다.");
 			} else {
 				resultMap.put("resultCode", "-1");
@@ -164,6 +193,8 @@ public class BasicMngService {
 				// 수정 URI
 				paramMapList.get(i).put("updatePg", EgovHttpRequestHelper.getRequestURI());
 			}
+			
+			printMapList(paramMapList);
 			
 			// 저장 처리
 			Map<String, Object> paramMap = new HashMap<String, Object>();

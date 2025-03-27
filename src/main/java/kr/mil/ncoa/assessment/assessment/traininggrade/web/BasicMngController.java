@@ -45,6 +45,27 @@ public class BasicMngController {
 		return "assessment/assessment/traininggrade/basicMng";
 	}
 	
+	@RequestMapping(value ="/assessment/assessment/traininggrade/selectYearChoice.do")
+	public @ResponseBody ReturnHashMap selectYearChoice(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		resultMap = BasicMngService.selectYearChoice(paramMap);
+		return resultMap;
+	}	
+	
+	@RequestMapping(value ="/assessment/assessment/traininggrade/selectGwajeongChoice.do")
+	public @ResponseBody ReturnHashMap selectGwajeongChoice(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		resultMap = BasicMngService.selectGwajeongChoice(paramMap);
+		return resultMap;
+	}	
+	
+	@RequestMapping(value ="/assessment/assessment/traininggrade/selectHunryeonChasuChoice.do")
+	public @ResponseBody ReturnHashMap selectHunryeonChasuChoice(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		resultMap = BasicMngService.selectHunryeonChasuChoice(paramMap);
+		return resultMap;
+	}		
+	
 
 	@RequestMapping(value ="/assessment/assessment/traininggrade/selectBasicMngList.do")
 	public @ResponseBody ReturnHashMap selectBasicMngList(ParamMap paramMap) {
@@ -64,7 +85,7 @@ public class BasicMngController {
 	}
 
 	/*
-	@RequestMapping(value ="/assessment/assessment/trainninggrade/selectBasicMngList2.do")
+	@RequestMapping(value ="/assessment/assessment/traininggrade/selectBasicMngList2.do")
 	public @ResponseBody ReturnHashMap selectBasicMngList2(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -83,7 +104,7 @@ public class BasicMngController {
 	*/	
 	
 	// 공지사항 삭제
-	@RequestMapping(value ="/assessment/assessment/trainninggrade/deleteBasicMng.do")
+	@RequestMapping(value ="/assessment/assessment/traininggrade/deleteBasicMng.do")
 	public @ResponseBody ReturnHashMap deleteBasicMng(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
