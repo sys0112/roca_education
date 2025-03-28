@@ -367,6 +367,58 @@ $.fn.setCommonCodeList = function(params) {
 	ajaxRequest(ajaxOption);
 }
 
+// 대대, 중대, 소대 목록을 드랍다운에 추가
+$.fn.setNdaeCodeList = function(params) {
+	var selectbox = $(this);
+	
+    selectbox.children().remove();
+    
+    if (params.optionValue) {
+		selectbox.append("<option value=" + params.optionValue + ">" + params.optionLabel + "</option>");
+	} else if (params.optionLabel) {
+		selectbox.append("<option value=''>" + params.optionLabel + "</option>");
+	} else {
+		//selectbox.append("<option value=''>전체</option>");
+	}
+    
+    var url = params.url || '/common/selectNdaeCodeList.do';
+    
+    var ajaxOption = {
+		url : url,
+		data : { daedae_gb 		: params.daedae_gb
+		        ,s_year 		: params.s_year
+				,s_gwajeongGb	: params.s_gwajeongGb
+	            ,s_chasu	    : params.s_chasu
+				,s_psDaedae	    : params.s_psDaedae
+				,s_psJungdae	: params.s_psJungdae
+			}, 
+		showsLoadingImage : false,
+		success : function (responseData, resultList) {
+		    console.log("대대이다", responseData);
+			var labelField = params.labelField || 'daedaeNm';
+			var valueField = params.valueField || 'daedaeCd';
+			
+			$.each(resultList, function(index, item) {
+				selectbox.append("<option value='" + item[valueField] + "'>" + item[labelField] + "</option>");
+			});
+		   
+			if (params.defaultValue) {
+		    	selectbox.val(params.defaultValue);
+		    	selectbox.trigger('change');
+			}
+		   
+			if (typeof params.callbackFunc == 'string') {
+				window[params.callbackFunc](params);
+
+			} else if (typeof params.callbackFunc == 'function') {
+				params.callbackFunc(params);
+			}
+		}
+	}
+	
+	ajaxRequest(ajaxOption);
+}
+
 
 // form 입력 데이터를 오브젝트로 반환
 $.fn.serializeFormData = function() {
