@@ -39,7 +39,9 @@
 <!-- 					<input type="text" class="form-control form-control-sm" placeholder="작성부서 입력" name="s_jakseongBuseoCd" id="s_jakseongBuseoCd" title="작성부서명 입력" /> -->
 <!-- 				</div> -->
 				<div class="col-sm-auto">
-					<input type="number" size="4" maxlength="4" value="${SYSDATE.substring(0, 4)}" class="form-control form-control-sm" name="s_year" id="s_year" title="연도 입력" /> 
+				
+					<input type="number" size="4" maxlength="4" value="${SYSDATE.substring(0, 4)}" class="form-control form-control-sm" name="s_year" id="s_year" title="연도 입력" />
+					<input type="hidden" name="s_jucha" id="s_jucha"> 
 				</div>
 				<div class="col-sm-3">
 					<select type="text" class="form-control form-control-sm" placeholder="과정구분" name="s_gwajeongGb" id="s_gwajeongGb" title="과정구분" ></select> 
@@ -220,6 +222,7 @@ var traininggradeBasicMng = {
 	// 그리드 SelectBox 목록 저장할 변수
 	gwajeongGb : null, 
 	chasu : null,
+	jucha : null,
 	gwajeongGbList : [],
 	hunryeonGwajeongList : [],
 	hunryeonGbList : [],
@@ -457,8 +460,10 @@ var traininggradeBasicMng = {
 	//---------------------------------------------------
 	selectList01 : function() {
 
-		traininggradeBasicMng.gwajeongGb = $("#traininggradeBasicMng").find("#s_gwajeongGb").val();
-		traininggradeBasicMng.chasu = $("#traininggradeBasicMng").find("#s_hunryeonChasu").val();
+		traininggradeBasicMng.nyeondo 		= $("#traininggradeBasicMng").find("#s_year").val();
+		traininggradeBasicMng.gwajeongGb 	= $("#traininggradeBasicMng").find("#s_gwajeongGb").val();
+		traininggradeBasicMng.chasu 		= $("#traininggradeBasicMng").find("#s_hunryeonChasu").val();
+		traininggradeBasicMng.jucha 		= $("#traininggradeBasicMng").find("#s_jucha").val();
 		
 		var ajaxOption = {
 			url : contextRoot + "/assessment/assessment/traininggrade/selectBasicMngList.do",
@@ -477,6 +482,8 @@ var traininggradeBasicMng = {
 		
 		traininggradeBasicMng.data01 = resultList;
 		
+		console.log("select data -- ", resultList);
+		
 		// stat, id, No. 설정
 		for (var i = 0; i < traininggradeBasicMng.data01.length; i++){
 			traininggradeBasicMng.data01[i].stat 		= "R";
@@ -485,8 +492,10 @@ var traininggradeBasicMng = {
 			traininggradeBasicMng.data01[i].sort 		= (traininggradeBasicMng.data01[i].sort) ? traininggradeBasicMng.data01[i].sort + "" : "";	// 숫자형 컬럼값 문자형으로 변환
 			traininggradeBasicMng.data01[i].btnSearchGwamok= "검색";		// 버튼의 텍스트로 사용할 문구 설정
 			traininggradeBasicMng.gwajeongGb = traininggradeBasicMng.data01[i].gwajeongGb;
+			traininggradeBasicMng.jucha = traininggradeBasicMng.data01[i].jucha;
 //			console.log("log 0100101010 ");
 //			console.log(traininggradeBasicMng.data01[i]);
+			$("#traininggradeBasicMng").find("#s_jucha").val(traininggradeBasicMng.data01[i].jucha);
 
 		}
 		traininggradeBasicMng.dataView01.beginUpdate();
@@ -500,31 +509,6 @@ var traininggradeBasicMng = {
 	//---------------------------------------------------
 	// 리스트 조회
 	//---------------------------------------------------
-	selectList02 : function() {
-	    var ajaxOption = {
-	        url : contextRoot + "/assessment/assessment/traininggrade/selectYearChoice.do",
-	        data : { 
-	        },
-	        success : traininggradeBasicMng.selectListCallback02
-	    };
-	    ajaxRequest(ajaxOption);
-	},
-	
-	selectListCallback02 : function(responseData, resultList) {
-		
-   	    var yearList = resultList || [];
-	    setTimeout(function() {
-	    	$.each(yearList, function(index, item) {
-	    		var year = item.nyeondo;
-	    	    $('#traininggradeBasicMng').find("#s_year").append(
-	    	        `<option value="${year}">${year}</option>`
-	    	    );
-	    	    console.log("추가 :", year);    // 결과 리스트 확인
-	    	});
-	    	
-	    	$('#traininggradeBasicMng').find("#s_year").trigger("change");
-	    }, 0);
-	},	
 	
 	//---------------------------------------------------
 	// Row 추가
@@ -667,8 +651,6 @@ var traininggradeBasicMng = {
 					traininggradeBasicMng.grid01.setActiveCell(activeRow, 1);
 					return false;
 				}
-
-
 				// 주차
 				if (items[i].jucha == null || items[i].jucha == 0) {
 					warningModal.show("확인", "주차를 입력 하십시오.");
@@ -736,9 +718,6 @@ var traininggradeBasicMng = {
 	checkValid02 : function(data) {
 		var items = traininggradeBasicMng.grid01.data.items;
 		
-		//console.log("items ----0-0-0-0 111 ");
-		//console.log(items);
-		
 		for (var i = 0; i < items.length; i++) {
 			traininggradeBasicMng.grid01.scrollRowIntoView((items.length - (traininggradeBasicMng.pagination01._options.itemsPerPage * (traininggradeBasicMng.pagination01._getLastPage() - 1))) - 1);
 			traininggradeBasicMng.grid01.setActiveCell((traininggradeBasicMng.dataView01.items.length - (traininggradeBasicMng.pagination01._options.itemsPerPage * (traininggradeBasicMng.pagination01._getLastPage() - 1))) - 1, 1);
@@ -757,16 +736,7 @@ var traininggradeBasicMng = {
 					traininggradeBasicMng.grid01.setActiveCell(activeRow, 1);
 					return false;
 				}
-
-
-				// 입력한 과목코드가 리스트에 존재하는지 확인
-				var count = items.reduce((acc, curr) => {
-					if (curr["gwajeongGb"] == items[i].gwajeongGb ) {
-						return (acc + 1);
-					}
-					return acc;
-				}, 0);
-				console.log("items ----0-0-0-0 ");
+				console.log("items ----0-0-0-0 11");
 				console.log(items[i]);
 				data.push(items[i]);
 			}
@@ -790,43 +760,123 @@ var traininggradeBasicMng = {
 	//---------------------------------------------------
 	// 배치작업
 	//---------------------------------------------------
+	saveCallback05 : function() {
+		warningModal.show("확인", " saveCallback05.");
+		console.log("saveCallback05");
+	},
 	
-	async function fetchData(theUrl, theData) {
-	    const deferred = $.ajax({ 
-	    		url		: theUrl ,
-	    		data 	: JSON.stringify({ theData }),
-	    	});	
-	    const response = await Promise.resolve(deferred); // Deferred를 Promise로 변환
-	    console.log(response);
-	    return response;
-	},	
+	commonFetch : async function(url, data, contextRoot = '', options = {}) {
+		
+	    const defaultOptions = {
+	        method: 'POST',
+	        headers: {
+	            'Content-Type': 'application/json',
+	        },
+	        body: data
+	    };
+
+	    try {
+	        const response = await fetch(contextRoot + url, {
+	            ...defaultOptions,
+	            ...options
+	        });
+
+	        if (!response.ok) {
+	            throw new Error(`HTTP error! status: ${response.status}`);
+	        }
+
+	        return await response.json();
+
+	    } catch (error) {
+	        console.error('commonFetch error:', error);
+	        throw error;
+	    }
+	},
 	
 	btnBatch01 : function() {
-		// 변경사항 반영
+		
+		var returnResult = 0;
 		traininggradeBasicMng.grid01.getEditController().commitCurrentEdit();
-
-		var data = [];
-		if (!traininggradeBasicMng.checkValid02(data)) return;
+		var item = { ...traininggradeBasicMng.grid01.data.items[0] };
+	
+		traininggradeBasicMng.nyeondo 		= $("#traininggradeBasicMng").find("#s_year").val();
+		traininggradeBasicMng.gwajeongGb 	= $("#traininggradeBasicMng").find("#s_gwajeongGb").val();
+		traininggradeBasicMng.chasu 		= $("#traininggradeBasicMng").find("#s_hunryeonChasu").val();
+		traininggradeBasicMng.jucha 		= $("#traininggradeBasicMng").find("#s_jucha").val();
 		
-		if (data.length == 0) {
-			warningModal.show("확인", "저장할 데이터가 없습니다.");
-			return;
-		}
-		
-		
-		
-
-		confirmModal.show("저장확인", "변경사항을 저장 하시겠습니까?");
-		$("#confirmModal").find(".confirm").off("click").on("click", function() {
+		setTimeout(function() {
 			var ajaxOption = {
-				url : contextRoot + "/assessment/assessment/traininggrade/saveBasicMng.do",
-				data : {"dataList": JSON.stringify(data)},
-				success : traininggradeBasicMng.saveCallback01
+				url : contextRoot + "/assessment/assessment/traininggrade/haveJucha.do",
+				data : {
+					nyeondo		: $("#traininggradeBasicMng").find("#s_year").val(),
+					gwajeongGb	: $("#traininggradeBasicMng").find("#s_gwajeongGb").val(),
+					chasu		: $("#traininggradeBasicMng").find("#s_hunryeonChasu").val(),
+				},
+				success : traininggradeBasicMng.btnBatchCallback10
 			};
 			ajaxRequest(ajaxOption);
-		});
+		}, 1);
 	},
-	saveCallback01 : function(responseData) {
+	dWrap : function (callback, ms = 1) {
+	    setTimeout(callback, ms);
+	},
+	btnBatchCallback10 : function(responseData, resultList) {
+		console.log("responseData : ", responseData);
+		var cnt = responseData.resultCode;
+		
+		console.log("gogogo choice comform  : " + cnt)
+ 		if( cnt > 0 ) { //있는 경우 - 진행할지 여부 확인  - 진행으로 결정한 경우
+ 			confirmModal.show("삭제확인", "이미 생성된 주차가 있습니다.\n삭제 후 재생성하시겠습니까?");
+ 		
+ 			$("#confirmModal").find(".confirm").off("click").on("click", function() {
+ 				setTimeout(function() { 				
+	 				var ajaxOption = {
+						url : contextRoot + "/assessment/assessment/traininggrade/deleteInsertBatchMng.do",
+						data : {
+							nyeondo		: $("#traininggradeBasicMng").find("#s_year").val(),
+							gwajeongGb	: $("#traininggradeBasicMng").find("#s_gwajeongGb").val(),
+							chasu		: $("#traininggradeBasicMng").find("#s_hunryeonChasu").val(),
+							jucha		: $("#traininggradeBasicMng").find("#s_jucha").val(),
+						},
+						success : traininggradeBasicMng.btnBatchCallback11
+					};
+					ajaxRequest(ajaxOption);
+ 				}, 1);
+ 				
+ 				console.log("insertBatchMng.do out");
+ 			});	 			
+ 		} else { //없는 경우 진행
+ 			confirmModal.show("생성확인", "주차를 생성하시겠습니까?");
+ 			$("#confirmModal").find(".confirm").off("click").on("click", function() {
+ 				traininggradeBasicMng.dWrap( function() {
+	 				var ajaxOption = {
+						url : contextRoot + "/assessment/assessment/traininggrade/insertBatchMng.do",
+						data : {
+							nyeondo		: $("#traininggradeBasicMng").find("#s_year").val(),
+							gwajeongGb	: $("#traininggradeBasicMng").find("#s_gwajeongGb").val(),
+							chasu		: $("#traininggradeBasicMng").find("#s_hunryeonChasu").val(),
+							jucha		: $("#traininggradeBasicMng").find("#s_jucha").val(),							
+						},
+						success : traininggradeBasicMng.btnBatchCallback12
+					};
+					ajaxRequest(ajaxOption); 
+				});
+ 				console.log("deleteInsertBatchMng.do out");
+ 			});	 			
+ 		}		
+		
+	},
+	btnBatchCallback11 : function(responseData, resultList) {
+		console.log("insertBatchMng choice 11 ");
+	},
+	btnBatchCallback12 : function(responseData, resultList) {
+		console.log("deleteInsertBatchMng choice 12 ");
+	},	
+	
+
+	
+	
+	saveCallback05 : function(responseData) {
 		if (responseData.resultCode == "0") {
 			alertModal.show("확인", responseData.resultMsg);
 			// 저장 성공이므로 재조회

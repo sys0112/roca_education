@@ -145,22 +145,22 @@ public class BasicMngService {
     public static void printMapList(List<Map<String, Object>> mapList) {
         // 리스트가 null이거나 비어있는지 확인
         if (mapList == null || mapList.isEmpty()) {
-            System.out.println("출력할 데이터가 없습니다.");
+        	log.info("출력할 데이터가 없습니다.");
             return;
         }
 
         // 리스트의 각 Map을 순회
         for (int i = 0; i < mapList.size(); i++) {
-            System.out.println("=== Map " + (i + 1) + " ===");
+        	log.info("=== Map " + (i + 1) + " ===");
             Map<String, Object> map = mapList.get(i);
 
             // Map의 각 키-값 쌍을 순회하며 출력
             for (Map.Entry<String, Object> entry : map.entrySet()) {
                 String key = entry.getKey();
                 Object value = entry.getValue();
-                System.out.println(key + " : " + value);
+                log.info(key + " : " + value);
             }
-            System.out.println(); // Map 간 구분을 위한 빈 줄
+            log.info(""); // Map 간 구분을 위한 빈 줄
         }
     }
     
@@ -170,9 +170,9 @@ public class BasicMngService {
         for (Map.Entry<String, Object> entry : paramMap.entrySet()) {
             String key = entry.getKey();
             Object value = entry.getValue();
-            System.out.println(key + " : " + value);
+            log.info(key + " : " + value);
         }
-        System.out.println(); // Map 간 구분을 위한 빈 줄
+        log.info(""); // Map 간 구분을 위한 빈 줄
     }    
 	
 	
@@ -215,20 +215,22 @@ public class BasicMngService {
 	}	
 	
 	
-	public ReturnHashMap countJucha(Map paramMap) {
+	public ReturnHashMap countJucha(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 		
 		int resultCount = 0;
 		
 		try {
-			// 교범대여 제한자인지 체크
+			
+			this.printMap(paramMap);			
+			
 			EgovMap result = commonDao.selectOne(SQLNAMESPACE, "countJucha", paramMap);			
-			if (Integer.parseInt(result.get("cnt").toString()) > 0) {
+			if (Integer.parseInt( result.get("cnt").toString() ) > 0) {
 				// 제한코드명 확인
-				resultMap.put("resultCode"  , "0");
+				resultMap.put("resultCode"  , result.get("cnt").toString());
 				resultMap.put("resultMsg"   , "이미 생성된 주차가 있습니다.\\n삭제 후 재생성하시겠습니까?");
 			} else {
-				resultMap.put("resultCode", "1");
+				resultMap.put("resultCode", "0");
 				resultMap.put("resultMsg" , "주차를 생성하시겠습니까?");
 			}
 		} catch (Exception e) {
@@ -238,7 +240,40 @@ public class BasicMngService {
 		return resultMap;
 	}	
 	
+	public ReturnHashMap deleteInsertBatchMng(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
 		
+		int resultCount = 0;
+		
+		try {
+			// 사용자 IP
+			paramMap.put("updateIp", EgovHttpRequestHelper.getRequestIp());
+			// 사용자 ID
+			paramMap.put("inputId", SessionUtil.getUserId());
+			paramMap.put("updateId", SessionUtil.getUserId());
+			// 수정 URI
+			paramMap.put("updatePg", EgovHttpRequestHelper.getRequestURI());
+			
+			// 삭제 처리
+			
+			// 제한코드명 확인
+			resultMap = this.deleteBasicMng(paramMap);
+			
+			resultCount = commonDao.insert(SQLNAMESPACE, "insertBatchMng", paramMap);
+			if (resultCount > -1) {
+				resultMap.put("resultCode", "1");
+				resultMap.put("resultMsg" , "정상 처리 되었습니다.");
+			} else {
+				resultMap.put("resultCode", "-1");
+				resultMap.put("resultMsg" , "추가에 실패하였습니다.");
+			}
+			
+		} catch (Exception e) {
+			log.info("insertBatchMng error!");
+		}
+
+		return resultMap;
+	}		
 	
 	public ReturnHashMap insertBatchMng(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
@@ -255,26 +290,16 @@ public class BasicMngService {
 			paramMap.put("updatePg", EgovHttpRequestHelper.getRequestURI());
 			
 			// 삭제 처리
-			
-			resultMap = this.deleteBasicMng(paramMap);
-			if (resultCount > -1) {
+			this.printMap(paramMap);
+			// 해당내용이 있는지 판단후 삭제 
+			resultCount = commonDao.insert(SQLNAMESPACE, "insertBatchMng", paramMap);
+			if (resultCount > 0) {
 				resultMap.put("resultCode", "1");
-				resultMap.put("resultMsg" , "삭제 처리 되었습니다.");
-			
-		
-				resultCount = commonDao.insert(SQLNAMESPACE, "insertBatchMng", paramMap);
-				if (resultCount > -1) {
-					resultMap.put("resultCode", "1");
-					resultMap.put("resultMsg" , "정상 처리 되었습니다.");
-				} else {
-					resultMap.put("resultCode", "-1");
-					resultMap.put("resultMsg" , "추가에 실패하였습니다.");
-				}
-			
+				resultMap.put("resultMsg" , "정상 처리 되었습니다.");
 			} else {
 				resultMap.put("resultCode", "-1");
-				resultMap.put("resultMsg" , "삭제에 실패하였습니다.");
-			}			
+				resultMap.put("resultMsg" , "추가에 실패하였습니다.");
+			}
 			
 		} catch (Exception e) {
 			log.info("insertBatchMng error!");

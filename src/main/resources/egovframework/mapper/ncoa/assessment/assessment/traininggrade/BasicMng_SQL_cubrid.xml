@@ -86,12 +86,12 @@
 
 	<!-- 동일한 주차 체크 -->
 	<select id="countJucha" parameterType="map" resultType="egovMap">
-			select count(*) cnt
-			  from AA_SANGBEOL_JUCHA_M
-			 where 1 = 1
-			   and NYEONDO = #{s_year}
-			   and GWAJEONG_GB = #{s_gwajeongGb}
-			   and CHASU = #{s_chasu}
+		select count(*) cnt
+		  from AA_SANGBEOL_JUCHA_M
+		 where 1 = 1
+			and NYEONDO = #{nyeondo}
+			and GWAJEONG_GB = #{gwajeongGb}
+			and CHASU = #{chasu}
 	</select>	
 	
 	<!-- 주차 삭제 -->
@@ -112,7 +112,7 @@
 		    INPUT_ID, INPUT_DT,
 		    START_DT, END_DT, BIGO, JIPGYE_CHASU
 		)	
-		select #{s_year}, #{s_gwajeongGb}, #{s_hunryeon_chasu},
+		select #{nyeondo}, #{gwajeongGb}, #{chasu},
 				   LPAD(JUCHA, 2, '0'),
 				   #{updateId}, SYSTIMESTAMP, #{inputId},  #{updateId},
 				   #{updateId}, SYSTIMESTAMP,
@@ -128,9 +128,9 @@
 									TO_DATE(END_DT, 'YYYYMMDD') as ED_DAY
 							  from AA_HUNRYEON_ILJEONG_M
 							 where 1 = 1
-							   and NYEONDO = #{s_year}
-							   and GWAJEONG_GB = #{s_gwajeongGb}
-					   		and CHASU = #{s_hunryeon_chasu}
+							   and NYEONDO = #{nyeondo}
+							   and GWAJEONG_GB = #{gwajeongGb}
+					   		and CHASU = #{chasu}
 							   ) A  CONNECT by LEVEL <= DATEDIFF(ED_DAY, ST_DAY) + 1	) where 1 = 1 	group by JUCHA
 		]]>
 	</insert>

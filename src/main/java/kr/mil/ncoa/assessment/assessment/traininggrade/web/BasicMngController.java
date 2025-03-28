@@ -44,27 +44,7 @@ public class BasicMngController {
 		
 		return "assessment/assessment/traininggrade/basicMng";
 	}
-	
-	@RequestMapping(value ="/assessment/assessment/traininggrade/selectYearChoice.do")
-	public @ResponseBody ReturnHashMap selectYearChoice(ParamMap paramMap) {
-		ReturnHashMap resultMap = new ReturnHashMap();
-		resultMap = BasicMngService.selectYearChoice(paramMap);
-		return resultMap;
-	}	
-	
-	@RequestMapping(value ="/assessment/assessment/traininggrade/selectGwajeongChoice.do")
-	public @ResponseBody ReturnHashMap selectGwajeongChoice(ParamMap paramMap) {
-		ReturnHashMap resultMap = new ReturnHashMap();
-		resultMap = BasicMngService.selectGwajeongChoice(paramMap);
-		return resultMap;
-	}	
-	
-	@RequestMapping(value ="/assessment/assessment/traininggrade/selectHunryeonChasuChoice.do")
-	public @ResponseBody ReturnHashMap selectHunryeonChasuChoice(ParamMap paramMap) {
-		ReturnHashMap resultMap = new ReturnHashMap();
-		resultMap = BasicMngService.selectHunryeonChasuChoice(paramMap);
-		return resultMap;
-	}		
+
 	
 
 	@RequestMapping(value ="/assessment/assessment/traininggrade/selectBasicMngList.do")
@@ -139,6 +119,23 @@ public class BasicMngController {
 //		return resultMap;
 //	}
 	
+	@RequestMapping(value ="/assessment/assessment/traininggrade/deleteInsertBatchMng.do")
+	public @ResponseBody ReturnHashMap deleteInsertBatchMng(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = BasicMngService.deleteInsertBatchMng(paramMap);
+
+		return resultMap;
+	}		
+	
 	@RequestMapping(value ="/assessment/assessment/traininggrade/insertBatchMng.do")
 	public @ResponseBody ReturnHashMap insertBatchMng(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
@@ -157,17 +154,17 @@ public class BasicMngController {
 	}		
 	
 	@RequestMapping(value ="/assessment/assessment/traininggrade/haveJucha.do")
-	public @ResponseBody ReturnHashMap saveBasicMng(Map paramMap) {
+	public @ResponseBody ReturnHashMap saveBasicMng(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
 		// 사용자권한 처리
+		
 		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
 		if (!isAuthenticated) {
 			resultMap.put("resultCode", "-9999");
 			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
 			return resultMap;
 		}
-		
 		resultMap = BasicMngService.countJucha(paramMap);
 
 		return resultMap;
