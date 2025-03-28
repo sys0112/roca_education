@@ -74,7 +74,7 @@
 				<div class="col-sm text-end" id="rowCnt01">총 0 건</div>
 			</div>
 			
-			<div class="card mb-1">
+			<div class="card mb-1" style="white-space: pre;">
 			  <p>- [일괄생성]은 교육 훈련일정에 따라서 자동으로 주차를 생성합니다.</p>
 			  <p>- 훈육차수 : 훈육평가 점수를 집계하는 기준입니다.</p>
 			  <p>  (훈육차수별로 집계하여 환산점수를 계산합니다)</p>
@@ -223,6 +223,7 @@ var traininggradeBasicMng = {
 	gwajeongGb : null, 
 	chasu : null,
 	jucha : null,
+	choiceRow : null,
 	gwajeongGbList : [],
 	hunryeonGwajeongList : [],
 	hunryeonGbList : [],
@@ -430,6 +431,9 @@ var traininggradeBasicMng = {
 			traininggradeBasicMng.grid01.getEditController().commitCurrentEdit();
 
 			var item = traininggradeBasicMng.dataView01.getItem(args.row);
+			
+			console.log("choice : ", item);
+			traininggradeBasicMng.choiceRow = item;
 	    	    	
 			// 신규(C) 아니면 return
 			if (item.stat != "C") return;
@@ -482,7 +486,7 @@ var traininggradeBasicMng = {
 		
 		traininggradeBasicMng.data01 = resultList;
 		
-		console.log("select data -- ", resultList);
+		console.log("selectListCallback01 : ", resultList);
 		
 		// stat, id, No. 설정
 		for (var i = 0; i < traininggradeBasicMng.data01.length; i++){
@@ -595,8 +599,9 @@ var traininggradeBasicMng = {
 	dataSave01 : function() {
 		// 변경사항 반영
 		traininggradeBasicMng.grid01.getEditController().commitCurrentEdit();
-
+		// traininggradeBasicMng.choiceRow;		
 		var data = [];
+
 		if (!traininggradeBasicMng.checkValid01(data)) return;
 		
 		if (data.length == 0) {
@@ -629,9 +634,6 @@ var traininggradeBasicMng = {
 	//---------------------------------------------------
 	checkValid01 : function(data) {
 		var items = traininggradeBasicMng.grid01.data.items;
-		
-		//console.log("items ----0-0-0-0 111 ");
-		//console.log(items);
 		
 		for (var i = 0; i < items.length; i++) {
 			traininggradeBasicMng.grid01.scrollRowIntoView((items.length - (traininggradeBasicMng.pagination01._options.itemsPerPage * (traininggradeBasicMng.pagination01._getLastPage() - 1))) - 1);
@@ -703,8 +705,6 @@ var traininggradeBasicMng = {
 					});
 					return false;
 				}
-				console.log("items ----0-0-0-0 ");
-				console.log(items[i]);
 				data.push(items[i]);
 			}
 		}
@@ -736,8 +736,7 @@ var traininggradeBasicMng = {
 					traininggradeBasicMng.grid01.setActiveCell(activeRow, 1);
 					return false;
 				}
-				console.log("items ----0-0-0-0 11");
-				console.log(items[i]);
+
 				data.push(items[i]);
 			}
 		}

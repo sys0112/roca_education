@@ -46,7 +46,7 @@
 	</select>
 	
 	<update id="saveBasicMng" parameterType="map">
-		<foreach collection="dataList" item="item" separator=" ">
+		<foreach collection="dataList" item="item" separator=";">
 			<if test='item.stat == "C"'>
 				insert into AA_SANGBEOL_JUCHA_M				
 				(
@@ -59,7 +59,7 @@
 				    #{item.nyeondo},#{item.gwajeongGb},#{item.chasu}, LPAD(#{item.jucha}, 2, '0'), #{item.updateId} , 
 				    SYSTIMESTAMP, #{item.updatePg}, #{item.updateIp}, #{item.inputId}, SYSTIMESTAMP,
 				    #{item.startDt}, #{item.endDt}, #{item.bigo}, LPAD(#{item.jipgyeChasu}, 2, '0')
-				);
+				)
 			</if>
 			<if test='item.stat == "U"'>
 				update AA_SANGBEOL_JUCHA_M
@@ -67,19 +67,19 @@
 				      ,UPDATE_DT = SYSTIMESTAMP
 				      ,UPDATE_PG = #{item.updatePg}
 				      ,UPDATE_IP = #{item.updateIp}
-				      ,NYEONDO = #{item.nyeonDo}
-				      ,GWAJEONG_GB = #{item.GWAJEONG_GB}
-				      ,CHASU = #{item.CHASU}
-				      ,JUCHA = #{item.JUCHA}
-				      ,START_DT = #{item.sort}
-				      ,END_DT = #{item.sort}
+				      ,NYEONDO = #{item.nyeondo}
+				      ,GWAJEONG_GB = #{item.gwajeongGb}
+				      ,CHASU = #{item.chasu}
+				      ,JUCHA = #{item.jucha}
+				      ,START_DT = #{item.startDt}
+				      ,END_DT = #{item.endDt}
 				      ,JIPGYE_CHASU = LPAD(#{item.jipgyeChasu}, 2, '0')
 				      ,BIGO = #{item.bigo}
 				 where 1 = 1
-				   and NYEONDO = #{item.nyeonDo}
-				   and GWAJEONG_GB = #{item.GWAJEONG_GB}
+				   and NYEONDO = #{item.nyeondo}
+				   and GWAJEONG_GB = #{item.gwajeongGb}
 				   and CHASU = #{item.chasu}
-				   and JUCHA = LPAD(#{item.jucha}, 2, '0')
+				   and LPAD(JUCHA, 2, '0') = LPAD(#{item.jucha}, 2, '0')
 			</if>
 		</foreach>
 	</update>
@@ -105,33 +105,56 @@
 
 	<insert id="insertBatchMng" parameterType="map">
 	 	<![CDATA[
-		insert into AA_SANGBEOL_JUCHA_M
-		(
-			NYEONDO, GWAJEONG_GB, CHASU, JUCHA,
-		    UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
-		    INPUT_ID, INPUT_DT,
-		    START_DT, END_DT, BIGO, JIPGYE_CHASU
-		)	
-		select #{nyeondo}, #{gwajeongGb}, #{chasu},
-				   LPAD(JUCHA, 2, '0'),
-				   #{updateId}, SYSTIMESTAMP, #{inputId},  #{updateId},
-				   #{updateId}, SYSTIMESTAMP,
-				   min(DT), max(DT), '', '01'
-		      from ( select TO_CHAR(ADDDATE(A.ST_DAY, LEVEL - 1), 'YYYYMMDD') as DT
-		                  ,TO_CHAR(ADDDATE(A.ST_DAY, LEVEL - 1), 'D') as SW
-		                  ,DENSE_RANK() OVER(order by TRUNC(ADDDATE(A.ST_DAY, LEVEL - 1), 'DAY')) as JUCHA_OLD
-		                  ,DENSE_RANK() OVER(order by case when DayOfWeek(ADDDATE(A.ST_DAY, LEVEL - 1)) = 1 then
-		             						  TRUNC(ADDDATE(A.ST_DAY, LEVEL - 2), 'DAY')
-		             					 else TRUNC(ADDDATE(A.ST_DAY, LEVEL - 1), 'DAY')
-		             	   end) as JUCHA  from (
-		select TO_DATE(START_DT, 'YYYYMMDD') as ST_DAY,
-									TO_DATE(END_DT, 'YYYYMMDD') as ED_DAY
-							  from AA_HUNRYEON_ILJEONG_M
-							 where 1 = 1
-							   and NYEONDO = #{nyeondo}
-							   and GWAJEONG_GB = #{gwajeongGb}
-					   		and CHASU = #{chasu}
-							   ) A  CONNECT by LEVEL <= DATEDIFF(ED_DAY, ST_DAY) + 1	) where 1 = 1 	group by JUCHA
+			insert into AA_SANGBEOL_JUCHA_M
+			(
+			    NYEONDO, GWAJEONG_GB, CHASU, JUCHA,
+			    UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
+			    INPUT_ID, INPUT_DT,
+			    START_DT, END_DT, BIGO, JIPGYE_CHASU
+			)
+			select 
+			    #{nyeondo}, 
+			    #{gwajeongGb}, 
+			    #{chasu},
+			    LPAD(JUCHA, 2, '0'),
+			    #{updateId}, 
+			    SYSTIMESTAMP, 
+			    #{inputId}, 
+			    #{updateId},
+			    #{updateId}, 
+			    SYSTIMESTAMP,
+			    min(DT), 
+			    max(DT), 
+			    '', 
+			    '01'
+			from (
+			    select 
+			        TO_CHAR(ADDDATE(A.ST_DAY, LEVEL - 1), 'YYYYMMDD') as DT,
+			        TO_CHAR(ADDDATE(A.ST_DAY, LEVEL - 1), 'D') as SW,
+			        DENSE_RANK() OVER (order by TRUNC(ADDDATE(A.ST_DAY, LEVEL - 1), 'DAY')) as JUCHA_OLD,
+			        DENSE_RANK() OVER (
+			            order by 
+			                case 
+			                    when DayOfWeek(ADDDATE(A.ST_DAY, LEVEL - 1)) = 1 then
+			                        TRUNC(ADDDATE(A.ST_DAY, LEVEL - 2), 'DAY')
+			                    else 
+			                        TRUNC(ADDDATE(A.ST_DAY, LEVEL - 1), 'DAY')
+			                end
+			        ) as JUCHA
+			    from (
+			        select 
+			            TO_DATE(START_DT, 'YYYYMMDD') as ST_DAY,
+			            TO_DATE(END_DT, 'YYYYMMDD') as ED_DAY
+			        from AA_HUNRYEON_ILJEONG_M
+			        where 1 = 1
+			            and NYEONDO = #{nyeondo}
+			            and GWAJEONG_GB = #{gwajeongGb}
+			            and CHASU = #{chasu}
+			    ) A 
+			    CONNECT BY LEVEL <= DATEDIFF(ED_DAY, ST_DAY) + 1
+			) 
+			where 1 = 1 
+			group by JUCHA
 		]]>
 	</insert>
 

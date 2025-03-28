@@ -26,52 +26,11 @@ public class BasicMngService {
 	
 	private final String SQLNAMESPACE = "assessment.assessment.traininggrade.";
 	
-	
-	public ReturnHashMap selectYearChoice(ParamMap paramMap) {
-		ReturnHashMap resultMap = new ReturnHashMap();
-		
-		List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectYearChoice", paramMap);
-		resultMap.put("resultList", resultList);
-
-		return resultMap;
-	}
-	
-	public ReturnHashMap selectGwajeongChoice(ParamMap paramMap) {
-		ReturnHashMap resultMap = new ReturnHashMap();
-		
-		List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectGwajeongChoice", paramMap);
-		resultMap.put("resultList", resultList);
-
-		return resultMap;
-	}	
-
-	
-	public ReturnHashMap selectHunryeonChasuChoice(ParamMap paramMap) {
-		ReturnHashMap resultMap = new ReturnHashMap();
-		
-		List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectHunryeonChasuChoice", paramMap);
-		resultMap.put("resultList", resultList);
-
-		return resultMap;
-	}	
-	
-	
 	// 공지사항 리스트 가져오기
 	public ReturnHashMap selectBasicMngList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 		
 		List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectBasicMngList", paramMap);
-
-		resultMap.put("resultList", resultList);
-
-		return resultMap;
-	}
-	
-	// 공지사항 리스트 가져오기
-	public ReturnHashMap selectBasicMngList2(ParamMap paramMap) {
-		ReturnHashMap resultMap = new ReturnHashMap();
-		
-		List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectBasicMngList2", paramMap);
 
 		resultMap.put("resultList", resultList);
 
@@ -93,7 +52,7 @@ public class BasicMngService {
 			// 수정 URI
 			paramMap.put("updatePg", EgovHttpRequestHelper.getRequestURI());
 			
-			this.printMap(paramMap);
+//			this.printMap(paramMap);
 			
 			// 삭제 처리
 			resultCount = commonDao.delete(SQLNAMESPACE, "deleteBasicMng", paramMap);
@@ -110,37 +69,6 @@ public class BasicMngService {
 
 		return resultMap;
 	}
-	
-	//저장
-//	public ReturnHashMap saveBasicMng(ParamMap paramMap) {
-//		ReturnHashMap resultMap = new ReturnHashMap();
-//		
-//		int resultCount = 0;
-//		
-//		try {
-//			// 사용자 IP
-//			paramMap.put("updateIp", EgovHttpRequestHelper.getRequestIp());
-//			// 사용자 ID
-//			paramMap.put("inputId", SessionUtil.getUserId());
-//			paramMap.put("updateId", SessionUtil.getUserId());
-//			// 수정 URI
-//			paramMap.put("updatePg", EgovHttpRequestHelper.getRequestURI());
-//			
-//			// 삭제 처리
-//			resultCount = commonDao.insert(SQLNAMESPACE, "saveBasicMng", paramMap);
-//			if (resultCount > -1) {
-//				resultMap.put("resultCode", "0");
-//				resultMap.put("resultMsg" , "등록 되었습니다.");
-//			} else {
-//				resultMap.put("resultCode", "-1");
-//				resultMap.put("resultMsg" , "등록에 실패하였습니다.");
-//			}
-//		} catch (Exception e) {
-//			log.info("insertTraininggrade error!");
-//		}
-//
-//		return resultMap;
-//	}
 	
     public static void printMapList(List<Map<String, Object>> mapList) {
         // 리스트가 null이거나 비어있는지 확인
@@ -178,8 +106,6 @@ public class BasicMngService {
 	
 	public ReturnHashMap saveBasicMng(List<Map<String, Object>> paramMapList) {
 		ReturnHashMap resultMap = new ReturnHashMap();
-		
-
 		
 		int resultCount = 0;
 
@@ -222,7 +148,7 @@ public class BasicMngService {
 		
 		try {
 			
-			this.printMap(paramMap);			
+//			this.printMap(paramMap);			
 			
 			EgovMap result = commonDao.selectOne(SQLNAMESPACE, "countJucha", paramMap);			
 			if (Integer.parseInt( result.get("cnt").toString() ) > 0) {
@@ -269,7 +195,7 @@ public class BasicMngService {
 			}
 			
 		} catch (Exception e) {
-			log.info("insertBatchMng error!");
+			log.info("deleteInsertBatchMng error!");
 		}
 
 		return resultMap;
@@ -290,7 +216,7 @@ public class BasicMngService {
 			paramMap.put("updatePg", EgovHttpRequestHelper.getRequestURI());
 			
 			// 삭제 처리
-			this.printMap(paramMap);
+//			this.printMap(paramMap);
 			// 해당내용이 있는지 판단후 삭제 
 			resultCount = commonDao.insert(SQLNAMESPACE, "insertBatchMng", paramMap);
 			if (resultCount > 0) {
@@ -307,7 +233,5 @@ public class BasicMngService {
 
 		return resultMap;
 	}	
-	
-	
 
 }
