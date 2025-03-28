@@ -397,7 +397,7 @@ $.fn.clearForm = function() {
 		var elementType = $(el).attr('type');
 		if (elementType == 'checkbox' || elementType == 'radio') {
 			$(el).prop('checked', false);
-		} else if (el.tagName == 'SPAN' || el.tagName == 'DIV') {
+		} else if (el.tagName == 'SPAN' /* || el.tagName == 'DIV' */) {
 			$(el).html("");
 		} else {
 			$(el).val("");	 
