@@ -12,7 +12,7 @@
 </c:set>
 
 
-<div class="page-content gap-2" id="registerCandidatorTraining"
+<div class="page-content gap-2" id="acessmentCandidatorTraining"
 	style="padding: 10px 3px 3px 3px">
 	<!--breadcrumb-->
 	<div class="page-breadcrumb d-none d-sm-flex align-items-center mb-1">
@@ -97,8 +97,8 @@
 					<div class="col-sm text-end w-10" id="rowCnt01">총 0 건</div>
 				</div>
 				<div class="row align-items-center">
-					<div class="col-sm-12" id="graderegisterCandidatorTraining-myContainer01">
-						<div id="registerCandidatorTraining-myGrid01"
+					<div class="col-sm-12" id="gradeacessmentCandidatorTraining-myContainer01">
+						<div id="acessmentCandidatorTraining-myGrid01"
 							class="slick-container alpine-theme"></div>
 					</div>
 				</div>
@@ -115,8 +115,8 @@
 					</div>
 				</div>
 				<div class="row align-items-center">
-					<div class="col-sm-12" id="graderegisterCandidatorTraining-myContainer02">
-						<div id="graderegisterCandidatorTraining-myGrid02"
+					<div class="col-sm-12" id="gradeacessmentCandidatorTraining-myContainer02">
+						<div id="gradeacessmentCandidatorTraining-myGrid02"
 							class="slick-container alpine-theme"></div>
 					</div>
 				</div>
@@ -303,41 +303,41 @@
 				<div class="col-sm text-end" id="rowCnt01">총 0 건</div>
 			</div>
 			<div class="row align-items-center">
-				<div class="col-sm d-flex" id="registerCandidatorTraining-myContainer03">
-					<div id="registerCandidatorTraining-myGrid03"
+				<div class="col-sm d-flex" id="acessmentCandidatorTraining-myContainer03">
+					<div id="acessmentCandidatorTraining-myGrid03"
 						class="slick-container alpine-theme"></div>
 				</div>
-				<div id="registerCandidatorTraining-pagination01" class="tui-pagination"></div>
+				<div id="acessmentCandidatorTraining-pagination01" class="tui-pagination"></div>
 			</div>
 		</div>
 	</div>
 </div>
 <script>
 	$(document).ready(function() {
-		$('#registerCandidatorTraining').find("#s_year").on("change", function(e) {
+		$('#acessmentCandidatorTraining').find("#s_year").on("change", function(e) {
 		// 훈련명 select 설정
-			$('#registerCandidatorTraining').find('#s_hunryeonChasu').setCommonCodeList({
+			$('#acessmentCandidatorTraining').find('#s_hunryeonChasu').setCommonCodeList({
 					url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
 					,valueField  : 'chasu'
 					,labelField  : 'hunryeonNm'
-					,s_year      : $('#registerCandidatorTraining').find("#s_year").val()
-					,s_gwajeongGb: $('#registerCandidatorTraining').find("#s_gwajeongGb").val()
+					,s_year      : $('#acessmentCandidatorTraining').find("#s_year").val()
+					,s_gwajeongGb: $('#acessmentCandidatorTraining').find("#s_gwajeongGb").val()
 			});
 		});
 
-		$('#registerCandidatorTraining').find('#s_gwajeongGb').setCommonCodeList({
+		$('#acessmentCandidatorTraining').find('#s_gwajeongGb').setCommonCodeList({
 			daeCd  	 : 'DC010'
 			,item02		 : "Y"
 			,sayongYn 	 : "Y"
 			,item03		 : "110"
 			,callbackFunc : function() {
 				//훈련명 조회
-				$('#registerCandidatorTraining').find('#s_hunryeonChasu').setCommonCodeList({
+				$('#acessmentCandidatorTraining').find('#s_hunryeonChasu').setCommonCodeList({
 					url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
 					,valueField  : 'chasu'
 					,labelField  : 'hunryeonNm'
-					,s_year      : $('#registerCandidatorTraining').find("#s_year").val()
-					,s_gwajeongGb: $('#registerCandidatorTraining').find("#s_gwajeongGb").val()
+					,s_year      : $('#acessmentCandidatorTraining').find("#s_year").val()
+					,s_gwajeongGb: $('#acessmentCandidatorTraining').find("#s_gwajeongGb").val()
 				});
 			}
 		});
@@ -346,27 +346,27 @@
 		// 이벤트 핸들러
 		//---------------------------------------------------
 		// 조회
-		$("#registerCandidatorTraining").find("#btnSelect01").on("click", function() {
-			registerCandidatorTraining.selectList01();
+		$("#acessmentCandidatorTraining").find("#btnSelect01").on("click", function() {
+			acessmentCandidatorTraining.selectList01();
 		});
-		$('#registerCandidatorTraining').find("#btnSelect02").on("click", function() {
-			registerCandidatorTraining.selectList02();
+		$('#acessmentCandidatorTraining').find("#btnSelect02").on("click", function() {
+			acessmentCandidatorTraining.selectList02();
 		});
-		$('#registerCandidatorTraining').find("#btnSelect03").on("click", function() {
+		$('#acessmentCandidatorTraining').find("#btnSelect03").on("click", function() {
 			let params = {};
 			
 			// 각 값이 있을 때만 파라미터에 추가
-			const year = $('#registerCandidatorTraining').find("#s_year").val();
-			const gwajeongGb = $('#registerCandidatorTraining').find("#s_gwajeongGb").val();
-			const chasu = $('#registerCandidatorTraining').find("#s_hunryeonChasu").val();
-			const gwamokCd = $('#registerCandidatorTraining').find("#s_gwamokCd").val();
+			const year = $('#acessmentCandidatorTraining').find("#s_year").val();
+			const gwajeongGb = $('#acessmentCandidatorTraining').find("#s_gwajeongGb").val();
+			const chasu = $('#acessmentCandidatorTraining').find("#s_hunryeonChasu").val();
+			const gwamokCd = $('#acessmentCandidatorTraining').find("#s_gwamokCd").val();
 			
 			if (year) params.nyeondo = year;
 			if (gwajeongGb) params.gwajeongGb = gwajeongGb;
 			if (chasu) params.chasu = chasu;
 			if (gwamokCd) params.gwamokCd = gwamokCd;
 			
-			registerCandidatorTraining.selectList03(params);
+			acessmentCandidatorTraining.selectList03(params);
 		});
 
 		// 사용자 검색 모달의 이벤트를 추가만 하고 기존 이벤트는 유지
@@ -375,8 +375,8 @@
 				var returnItem = searchUserModal.returnItem;
 				
 				// 사용자 ID와 이름 설정
-				$('#registerCandidatorTraining').find("#s_userId").val(returnItem.userId);
-				$('#registerCandidatorTraining').find("#s_userNm").val(returnItem.userNm);
+				$('#acessmentCandidatorTraining').find("#s_userId").val(returnItem.userId);
+				$('#acessmentCandidatorTraining').find("#s_userNm").val(returnItem.userNm);
 				closeModalPopup('searchUserModal');
 			}
 		});
@@ -387,19 +387,19 @@
 				var returnItem = searchSubjectModal.returnItem;
 				
 				// 과목 정보 설정
-				$('#registerCandidatorTraining').find("#s_gwamokCd").val(returnItem.gwamokCd);
-				$('#registerCandidatorTraining').find("#s_gwamokNm").val(returnItem.gwamokNm);
+				$('#acessmentCandidatorTraining').find("#s_gwamokCd").val(returnItem.gwamokCd);
+				$('#acessmentCandidatorTraining').find("#s_gwamokNm").val(returnItem.gwamokNm);
 
 				// 모달 닫기
 				closeModalPopup('searchSubjectModal');
 			}
 		});
-		var registerCandidatorTraining = {
+		var acessmentCandidatorTraining = {
 			initGrid01 : function() {
-				if (registerCandidatorTraining.dataView02) registerCandidatorTraining.dataView02.destroy();
-				if (registerCandidatorTraining.grid01) registerCandidatorTraining.grid01.destroy();
+				if (acessmentCandidatorTraining.dataView02) acessmentCandidatorTraining.dataView02.destroy();
+				if (acessmentCandidatorTraining.grid01) acessmentCandidatorTraining.grid01.destroy();
 
-				registerCandidatorTraining.columns02 = [
+				acessmentCandidatorTraining.columns02 = [
 					{id: "no"             ,name: "No."        ,field: "no"              ,maxWidth:  40  ,cssClass: "text-center" ,resizable: false ,sortable: false},
 					{id: "nyeondo"        ,name: "연도"        ,field: "nyeondo"         ,minWidth: 100  ,hidden: true},
 					{id: "gwajeongGb"     ,name: "과정구분"     ,field: "gwajeongGb"      ,minWidth: 100  ,hidden: true},
@@ -412,12 +412,12 @@
 					{id: "bigo"           ,name: "비고"        ,field: "bigo"           ,minWidth: 60   ,cssClass: ""           ,resizable: true ,sortable: false},
 				];
 
-				registerCandidatorTraining.dataView02 = new Slick.Data.DataView({ inlineFilters: true });
-				registerCandidatorTraining.grid01 = new Slick.Grid("#registerCandidatorTraining-myGrid01", registerCandidatorTraining.dataView02, registerCandidatorTraining.columns02, registerCandidatorTraining.options02);
-				registerCandidatorTraining.grid01.setSelectionModel(new Slick.RowSelectionModel());
+				acessmentCandidatorTraining.dataView02 = new Slick.Data.DataView({ inlineFilters: true });
+				acessmentCandidatorTraining.grid01 = new Slick.Grid("#acessmentCandidatorTraining-myGrid01", acessmentCandidatorTraining.dataView02, acessmentCandidatorTraining.columns02, acessmentCandidatorTraining.options02);
+				acessmentCandidatorTraining.grid01.setSelectionModel(new Slick.RowSelectionModel());
 
-				registerCandidatorTraining.resizer02 = new Slick.Plugins.Resizer({
-					container: '#registerCandidatorTraining-myContainer01',
+				acessmentCandidatorTraining.resizer02 = new Slick.Plugins.Resizer({
+					container: '#acessmentCandidatorTraining-myContainer01',
 					rightPadding: 0,    
 					bottomPadding: 30,  
 					minHeight: 100,     
@@ -425,41 +425,41 @@
 				}
 
 				);
-				registerCandidatorTraining.grid01.registerPlugin(registerCandidatorTraining.resizer02);
+				acessmentCandidatorTraining.grid01.registerPlugin(acessmentCandidatorTraining.resizer02);
 				
 				// 총 건수 초기화
-				$('#registerCandidatorTraining').find('#rowCnt01').text("총 0 건");	    
+				$('#acessmentCandidatorTraining').find('#rowCnt01').text("총 0 건");	    
 
 				//---------------------------------------------------
 				// 그리드 이벤트 처리
 				//---------------------------------------------------
-				registerCandidatorTraining.dataView02.onRowsOrCountChanged.subscribe(function (e, args) {
-					registerCandidatorTraining.grid01.updateRowCount();
-					registerCandidatorTraining.grid01.render();
+				acessmentCandidatorTraining.dataView02.onRowsOrCountChanged.subscribe(function (e, args) {
+					acessmentCandidatorTraining.grid01.updateRowCount();
+					acessmentCandidatorTraining.grid01.render();
 					
 					// 총 건수 표시
-					$('#registerCandidatorTraining').find('#rowCnt01').text("총 " + args.itemCount + " 건");
+					$('#acessmentCandidatorTraining').find('#rowCnt01').text("총 " + args.itemCount + " 건");
 				});
 				
-				registerCandidatorTraining.dataView02.onRowsChanged.subscribe(function (e, args) {
-					registerCandidatorTraining.grid01.invalidateRows(args.rows);
-					registerCandidatorTraining.grid01.render();
+				acessmentCandidatorTraining.dataView02.onRowsChanged.subscribe(function (e, args) {
+					acessmentCandidatorTraining.grid01.invalidateRows(args.rows);
+					acessmentCandidatorTraining.grid01.render();
 				});
 				
-				registerCandidatorTraining.grid01.onSort.subscribe(function (e, args) {
+				acessmentCandidatorTraining.grid01.onSort.subscribe(function (e, args) {
 					sortCol = args.sortCol.field;
 					
 					// using native sort with comparer
-					registerCandidatorTraining.dataView02.sort(comparer, args.sortAsc);
+					acessmentCandidatorTraining.dataView02.sort(comparer, args.sortAsc);
 				});
 
-				registerCandidatorTraining.grid01.onCellChange.subscribe(function (e, args) {
+				acessmentCandidatorTraining.grid01.onCellChange.subscribe(function (e, args) {
 					// 해당 Row의 stat="R" 이면 "U"로 변경
-					if (args.item.stat == "R") registerCandidatorTraining.dataView02.items[args.row].stat = "U";
+					if (args.item.stat == "R") acessmentCandidatorTraining.dataView02.items[args.row].stat = "U";
 				});
 				
-				registerCandidatorTraining.grid01.onSelectedRowsChanged.subscribe(function (e, args) {
-					var item = registerCandidatorTraining.dataView02.getItem(args.rows[0]);
+				acessmentCandidatorTraining.grid01.onSelectedRowsChanged.subscribe(function (e, args) {
+					var item = acessmentCandidatorTraining.dataView02.getItem(args.rows[0]);
 				});
 			},
 			//---------------------------------------------------
@@ -469,10 +469,10 @@
 				var ajaxOption = {
 						url : contextRoot + "/supervisor/system/auth/userAuthMng/selectUserList.do",
 						data : {
-							s_userId	: $('#registerCandidatorTraining').find("#s_userId").val(),
-							s_userNm	: $('#registerCandidatorTraining').find("#s_userNm").val(),
+							s_userId	: $('#acessmentCandidatorTraining').find("#s_userId").val(),
+							s_userNm	: $('#acessmentCandidatorTraining').find("#s_userNm").val(),
 						},
-						success : registerCandidatorTraining.selectListCallback01
+						success : acessmentCandidatorTraining.selectListCallback01
 				};
 				ajaxRequest(ajaxOption);
 			},
@@ -481,15 +481,15 @@
 			},
 			selectList02 : function(item) {
 				var paramMap = new ParamMap();  // ParamMap 객체 생성
-				paramMap.put("nyeondo", $('#registerCandidatorTraining').find("#s_year").val());
-				paramMap.put("gwajeongGb", $('#registerCandidatorTraining').find("#s_gwajeongGb").val());
-				paramMap.put("chasu", $('#registerCandidatorTraining').find("#s_hunryeonChasu").val());
-				paramMap.put("gwamokCd", $('#registerCandidatorTraining').find("#s_gwamokCd").val());
+				paramMap.put("nyeondo", $('#acessmentCandidatorTraining').find("#s_year").val());
+				paramMap.put("gwajeongGb", $('#acessmentCandidatorTraining').find("#s_gwajeongGb").val());
+				paramMap.put("chasu", $('#acessmentCandidatorTraining').find("#s_hunryeonChasu").val());
+				paramMap.put("gwamokCd", $('#acessmentCandidatorTraining').find("#s_gwamokCd").val());
 
 				var ajaxOption = {
 					url : contextRoot + "/assessment/assessment/standard/registerTask/selectGwajeList.do",
 					data : paramMap,
-					success : registerCandidatorTraining.selectListCallback02
+					success : acessmentCandidatorTraining.selectListCallback02
 				};
 				ajaxRequest(ajaxOption);
 			},
@@ -507,31 +507,31 @@
 				var ajaxOption = {
 					url : contextRoot + "/assessment/assessment/standard/registerChecklist/selectSubjectDetailList.do",
 					data : item,
-					success : registerCandidatorTraining.selectListCallback03
+					success : acessmentCandidatorTraining.selectListCallback03
 				};
 				ajaxRequest(ajaxOption);
 			},
 			selectListCallback03 : function(responseData, resultList) {
 				console.log(responseData)
 				if (responseData.resultCode === "0" && resultList && resultList.length > 0) {
-					registerCandidatorTraining.initGrid01();
+					acessmentCandidatorTraining.initGrid01();
 					
-					registerCandidatorTraining.data02 = resultList;
+					acessmentCandidatorTraining.data02 = resultList;
 					
-					for (var i = 0; i < registerCandidatorTraining.data02.length; i++){
-						registerCandidatorTraining.data02[i].stat = "R";
-						registerCandidatorTraining.data02[i].id = "id_" + i;
-						registerCandidatorTraining.data02[i].no = i + 1;
-						registerCandidatorTraining.data02[i].sort = (registerCandidatorTraining.data02[i].sort) ? registerCandidatorTraining.data02[i].sort + "" : "";
+					for (var i = 0; i < acessmentCandidatorTraining.data02.length; i++){
+						acessmentCandidatorTraining.data02[i].stat = "R";
+						acessmentCandidatorTraining.data02[i].id = "id_" + i;
+						acessmentCandidatorTraining.data02[i].no = i + 1;
+						acessmentCandidatorTraining.data02[i].sort = (acessmentCandidatorTraining.data02[i].sort) ? acessmentCandidatorTraining.data02[i].sort + "" : "";
 					}
-					registerCandidatorTraining.dataView02.beginUpdate();
-					registerCandidatorTraining.dataView02.setItems(registerCandidatorTraining.data02);
-					registerCandidatorTraining.dataView02.endUpdate();
+					acessmentCandidatorTraining.dataView02.beginUpdate();
+					acessmentCandidatorTraining.dataView02.setItems(acessmentCandidatorTraining.data02);
+					acessmentCandidatorTraining.dataView02.endUpdate();
 					
-					registerCandidatorTraining.grid01.setFocus();
-					registerCandidatorTraining.grid01.invalidate();
+					acessmentCandidatorTraining.grid01.setFocus();
+					acessmentCandidatorTraining.grid01.invalidate();
 					
-					registerCandidatorTraining.grid01.setActiveCell(0, 0);
+					acessmentCandidatorTraining.grid01.setActiveCell(0, 0);
 				} 
 			},
 		}	
