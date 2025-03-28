@@ -53,6 +53,33 @@
 		</if>
 		order by SORT, SO_CD
 	</select>
+	
+	<!-- 대대리스트 가져오기-->
+	<select id="selectNdaeCodeList" parameterType="map" resultType="egovMap">
+		select DAEDAE_CD, DAEDAE_NM
+		  from AA_DAEDAE_M A
+		 where 1 = 1
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(daedae_gb)">
+			and DAEDAE_GB = #{daedae_gb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
+			and A.NYEONDO = #{s_year}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+			and A.GWAJEONG_GB = #{s_gwajeongGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_chasu)">
+			and A.CHASU = #{s_chasu}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_psDaedae)">
+			and A.HIGH_CD = #{s_psDaedae}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_psJungdae)">
+			and A.HIGH_CD = #{s_psJungdae}
+		</if>
+		order by DAEDAE_CD;
+	</select>
+	
 
 	<!-- 사용자 리스트 가져오기 -->
 	<select id="selectUserList" parameterType="map" resultType="egovMap">
