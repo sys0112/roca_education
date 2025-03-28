@@ -42,10 +42,27 @@
 				(select NYEONDO , GWAJEONG_GB, CHASU , GWAMOK_CD , GWAJE_CD , SEBU_GWAJE_CD , HAKBEON , 'Y' as JJ_CHK
 				from AA_JEONGJEONG_M) JJ
 			where 1=1
-			and SS.NYEONDO = ${year}
-			and SS.GWAJEONG_GB = ${gwajeonggb}
-			and SS.CHASU like '%'||#{chasu}||'%'
-			and SS.GWAMOK_CD = '%'||#{gwamokcd}||'%'
+			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(year)">
+				and SS.NYEONDO = #{year}
+			</if>
+			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(gwajeonggb)">
+				and SS.GWAJEONG_GB = #{gwajeonggb}
+			</if>
+			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(gwamokCd)">
+				and SS.GWAMOK_CD = #{gwamokCd}
+			</if>
+			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(chasu)">
+				and SS.CHASU = #{chasu}
+			</if>
+			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_psDaedae)">
+				and HR.PS_DAEDAE = #{s_psDaedae}
+			</if>
+			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_psJungdae)">
+				and HR.PS_JUNGDAE = #{s_psJungdae}
+			</if>
+			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_psSodae)">
+				and HR.PS_SODAE = #{s_psSodae}
+			</if>
 			and SS.NYEONDO = SG.NYEONDO
 			and SS.GWAJEONG_GB = SG.GWAJEONG_GB
 			and SS.CHASU = SG.CHASU
@@ -68,6 +85,15 @@
 			and SS.HAKBEON = JJ.HAKBEON(+)
 			and HR.IPGYO_YN = 'Y'
 			and HR.IPGYO_SANGTAE not in ('01', '02')
+			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jechulYn)">
+				and SS.HWAKJEONG_YN = #{s_jechulYn}
+			</if>
+			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hakbeon)">
+				and SS.HAKBEON = #{s_hakbeon}
+			</if>
+			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hakbeon)">
+				and case when HR.IPGYO_SANGTAE = '91' then 'Y' else 'N' end like decode(#{s_toesoYn}, 'Y', '%', 'N')
+			</if>
 			order by HR.PS_DAEDAE, GYOBEON, GC.GWAMOK_CD , SS.GWAJE_CD, SG.SEBU_GWAJE_NO;
 
 	</select>
