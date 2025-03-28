@@ -33,4 +33,27 @@ public class assessmentInstructorMngService {
 
 		return resultMap;
 	}
+	
+	// 대대별 담당교관 리스트 가져오기
+	public ReturnHashMap selectDamdanglList(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		
+		List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectDamdanglList", paramMap);
+
+		resultMap.put("resultList", resultList);
+
+		return resultMap;
+	}
+	
+	// 교육대대 셀렉트 박스 리스트 가져오기
+	public ReturnHashMap selectSodaeCdlList(ParamMap paramMap) {
+
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectSodaeCdlList", paramMap);
+
+		resultMap.put("resultList", resultList);
+
+		return resultMap;
+	}
 }

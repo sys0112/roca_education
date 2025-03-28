@@ -1,5 +1,6 @@
 package kr.mil.ncoa.assessment.assessment.standard.web;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -29,7 +30,8 @@ public class assessmentInstructorMngController {
 	@Resource(name = "CommonService")
 	private CommonService commonService;
 	
-	// 과목/과제별 교관관리 화면 assessmentInstructorMngService
+	// 과목/과제별 교관관리 화면
+	@SuppressWarnings("unchecked")
 	@RequestMapping(value ="/assessment/assessment/standard/instructorMng.do")
 	public String instructorMng(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
 		// 사용자권한 처리
@@ -45,11 +47,32 @@ public class assessmentInstructorMngController {
 		// 메뉴정보
 		model.addAttribute("menuInfo", CommonUtil.convertMapToJson( paramMap.getMap() ));
 		
+		// 담당구분  리스트 가져오기(EE100)
+	    paramMap.put("daeCd", "EE100");
+	    paramMap.put("sayongYn", "Y");
+	    ReturnHashMap damdangGbMap = commonService.selectCommonCodeList(paramMap);
+	    if (damdangGbMap != null && damdangGbMap.containsKey("resultList")) {
+	        model.addAttribute("damdangGbList", CommonUtil.convertListToJson((List<Map<String, Object>>) damdangGbMap.get("resultList")));
+	    }
+	    // 판정방법  리스트 가져오기(AA210)
+	    ReturnHashMap sodaeCdMap = assessmentInstructorMngService.selectSodaeCdlList(paramMap);
+
+	    if (sodaeCdMap != null && sodaeCdMap.containsKey("resultList")) {
+	    	List<Map<String, Object>> resultList = (List<Map<String, Object>>) sodaeCdMap.get("resultList");
+	    	// 대대 전체 항목 추가
+		    Map<String, Object> defaultItem = new HashMap<>();
+			defaultItem.put("code", "00000000");
+			defaultItem.put("name", "대대 전체");
+
+			resultList.add(0, defaultItem);  // 맨 앞에 추가
+			model.addAttribute("sodaeCdList", CommonUtil.convertListToJson(resultList));
+
+	    }
         
         return "assessment/assessment/standard/assessmentInstructorMng";
     }
 	
-	// 과정별 평가과목 리스트 가져오기
+	// 과정별 평가과목 리스트 가져오기 
 	@RequestMapping(value ="/assessment/assessment/standard/instructorMng/selectSubjectList.do")
 	public @ResponseBody ReturnHashMap selectSubjectList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
@@ -67,4 +90,21 @@ public class assessmentInstructorMngController {
 		return resultMap;
 	}
 
+	// 대대별 담당교관 리스트 가져오기
+	@RequestMapping(value ="/assessment/assessment/standard/instructorMng/selectDamdanglList.do")
+	public @ResponseBody ReturnHashMap selectDamdanglList(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = assessmentInstructorMngService.selectDamdanglList(paramMap);
+		
+		return resultMap;
+	}
 }

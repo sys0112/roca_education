@@ -78,7 +78,7 @@ $(function() {
 	// 모달 팝업 열림 이벤트
 	$("#copyRegisterTaskModal").on('shown.bs.modal', function() {
 		const param = copyRegisterTaskModal.paramItem;
-
+		console.log(param);
 		// 1. input 값 세팅
 		$('#s_year').val(param.g_year);
 		$('#s_gwajeongGb').val(param.g_gwajeongGb).trigger('change');

@@ -143,4 +143,70 @@
 		        ,GWAJE_NO
 		        ,SEBU_GWAJE_CD
 	</select>
+	
+	<!-- 세부과제 리스트 가져오기 -->
+	<select id="selectDamdanglList" parameterType="map" resultType="egovMap">
+		select A.NYEONDO
+		      ,A.GWAJEONG_GB
+		      ,A.CHASU
+		      ,A.GWAMOK_CD
+		      ,A.GWAJE_CD
+		      ,A.SEBU_GWAJE_CD
+		      ,A.USER_ID
+		      ,(select USER_NM
+		          from CS_USER_M Z
+		         where Z.USER_ID = A.USER_ID) as USER_NM
+		      ,A.SODAE_CD
+		      ,B.DAEDAE_NM
+		      ,A.DAEPYO_YN
+		      ,A.GYEGEUP_CD
+		      ,A.DAMDANG_GB
+		      ,A.BIGO
+		      ,(select USER_NM
+		          from CS_USERLIST_V Z
+		         where Z.USER_ID = A.UPDATE_ID) as LAST_CHG_NM
+		      ,(select CODE_NM
+		          from CS_COMMON_C
+		         where DAE_CD = 'CS020'
+		           and SO_CD = GYEGEUP_CD) as GYEGEUP_NM
+		  from AA_GWAJE_GYOGWAN_M A
+		      ,(select NYEONDO
+		              ,GWAJEONG_GB
+		              ,CHASU
+		              ,DAEDAE_CD
+		              ,DAEDAE_NM
+		          from AA_DAEDAE_M
+		         where 1 = 1
+		           and DAEDAE_GB = '01') B
+		 where 1 = 1
+		   and A.NYEONDO = B.NYEONDO(+)
+		   and A.GWAJEONG_GB = B.GWAJEONG_GB(+)
+		   and A.CHASU = B.CHASU(+)
+		   and A.SODAE_CD = B.DAEDAE_CD(+)
+		   and A.NYEONDO = #{nyeondo}
+		   and A.GWAJEONG_GB = #{gwajeongGb}
+		   and A.CHASU = #{chasu}
+		   and A.GWAMOK_CD = #{gwamokCd}
+		   and A.GWAJE_CD = #{gwajeCd}
+		   and A.SEBU_GWAJE_CD = #{sebuGwajeCd}
+		order by DAEPYO_YN desc, A.DAMDANG_GB, SODAE_CD, USER_NM
+	</select>
+	
+	<!-- 교육대대 셀렉트 박스 리스트 가져오기 -->
+	<select id="selectSodaeCdlList" parameterType="map" resultType="egovMap">
+		select DAEDAE_CD as code, DAEDAE_NM as name
+		from AA_DAEDAE_M A
+		where 1 = 1
+		and DAEDAE_GB = '01'
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
+			and A.NYEONDO = #{s_year}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+			and A.GWAJEONG_GB = #{s_gwajeongGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
+			and A.CHASU = #{s_hunryeonChasu}
+		</if>
+		order by DAEDAE_CD
+	</select>
 </mapper>
