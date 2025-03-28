@@ -232,7 +232,6 @@ var assessmentRegisterTask = {
 			forceFitColumns: true,
 			rowHeight: 30,
 			headerHeight: headerHeight,		// 헤더 높이 (멀티라인 헤더인 경우 headerHeight*2)
-			createPreHeaderPanel: true,		// 헤더 grouping 사용하는 경우 사용되는 패널
 		},
 		options02 : {
 			editable: true,
@@ -242,7 +241,6 @@ var assessmentRegisterTask = {
 			forceFitColumns: true,
 			rowHeight: 30,
 			headerHeight: headerHeight,		// 헤더 높이 (멀티라인 헤더인 경우 headerHeight*2)
-			createPreHeaderPanel: true,		// 헤더 grouping 사용하는 경우 사용되는 패널
 		},
 		// 그리드 SelectBox 목록 저장할 변수
 		panjeongMethodList : [],
@@ -387,7 +385,7 @@ var assessmentRegisterTask = {
 		    		if (args.column.field == "btnSearchGwamok") return false;	// 과목찾기버튼
 		    	}
 			});
-			
+
 			assessmentRegisterTask.grid01.onSelectedRowsChanged.subscribe(function (e, args) {
 				var item = assessmentRegisterTask.dataView01.getItem(args.rows[0]);
 				
@@ -927,25 +925,27 @@ var assessmentRegisterTask = {
 		// 복사
 		//---------------------------------------------------
 		copy01: function () {
-		    const sYear = $("#s_year").val();
-		    const sGwajeongGb = $("#s_gwajeongGb").val();
-		    const sHunryeonChasu = $("#s_hunryeonChasu").val();
-		
-		    const cYear = $("#c_year").val();
-		    const cGwajeongGb = $("#c_gwajeongGb").val();
-		    const cHunryeonChasu = $("#c_hunryeonChasu").val();
-		
 		    // 모달 열면서 값 세팅
-		    copyCurriculumModal.setParamItem({
-		        s_year: sYear,
-		        s_gwajeongGb: sGwajeongGb,
-		        s_hunryeonChasu: sHunryeonChasu,
-		        c_year: cYear,
-		        c_gwajeongGb: cGwajeongGb,
-		        c_hunryeonChasu: cHunryeonChasu
+		    copyRegisterTaskModal.setParamItem({
+		        g_year: $("#assessmentRegisterTask").find("#s_year").val(),
+		        g_gwajeongGb: $("#assessmentRegisterTask").find("#s_gwajeongGb").val(),
+		        g_hunryeonChasu: $("#assessmentRegisterTask").find("#s_hunryeonChasu").val(),
 		    });
 		
 		    openModalPopup("copyRegisterTaskModal");
-		}
+		},
+		
+		//---------------------------------------------------
+		// Excel 저장
+		//---------------------------------------------------
+		excel01 : function() {
+			if (assessmentRegisterTask.grid02.data.items.length == 0) {
+				warningModal.show("확인", "저장할 데이터가 없습니다.");
+			} else {
+							
+				exportExcelForGrid("평가과목별 과제목록", assessmentRegisterTask.grid02.getColumns(), assessmentRegisterTask.dataView02.getItems(), assessmentRegisterTask.menuInfo);
+			
+			}
+		},
 };
 </script>

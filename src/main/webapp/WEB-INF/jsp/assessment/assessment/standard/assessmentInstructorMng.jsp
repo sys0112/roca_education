@@ -126,8 +126,8 @@ $(document).ready(function() {
 	//---------------------------------------------------
 	// 그리드 SelectBox 목록 할당
 	//---------------------------------------------------
-	
-	
+	assessmentInstructorMng.damdangGbList = ${damdangGbList};
+	assessmentInstructorMng.sodaeCdList = ${sodaeCdList};
 	//---------------------------------------------------
 	// 전체 그리드 초기화
 	//---------------------------------------------------
@@ -201,14 +201,13 @@ var assessmentInstructorMng = {
 		columns01 : [],
 		columns02 : [],
 		options01 : {
-			editable: true,
+			editable: false,
 			enableAddRow: false,
 			enableCellNavigation: true,
 			enableColumnReorder: false,
 			forceFitColumns: true,
 			rowHeight: 30,
 			headerHeight: headerHeight,		// 헤더 높이 (멀티라인 헤더인 경우 headerHeight*2)
-			createPreHeaderPanel: true,		// 헤더 grouping 사용하는 경우 사용되는 패널
 		},
 		options02 : {
 			editable: true,
@@ -234,6 +233,12 @@ var assessmentInstructorMng = {
 			if (assessmentInstructorMng.grid01) assessmentInstructorMng.grid01.destroy();
 			
 			assessmentInstructorMng.columns01 = [
+				{id: "nyeondo"			,name: "연도"		,field: "nyeondo"		,minWidth: 100	,hidden: true},
+			  	{id: "gwajeongGb"		,name: "과정구분"	,field: "gwajeongGb"	,minWidth: 100	,hidden: true},
+			  	{id: "chasu"			,name: "훈련명"	,field: "chasu"			,minWidth: 100	,hidden: true},
+			  	{id: "gwamokCd"			,name: "과목코드"	,field: "gwamokCd"		,minWidth: 60	,hidden: true},
+			  	{id: "gwajeCd"			,name: "과제코드"	,field: "gwajeCd"		,minWidth: 100	,hidden: true},
+			  	{id: "sebuGwajeCd"		,name: "세부과제코드",field: "sebuGwajeCd"	,minWidth: 100	,hidden: true},
 			  	{id: "gwajeNoNm"		,name: "과제내용"	,field: "gwajeNoNm"			,minWidth: 400	,cssClass: ""			,resizable: true	,sortable: false},
 			  	{id: "baejeom"			,name: "평가배점"	,field: "baejeom"			,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false},
 			  	{id: "pyeonggaMethod"	,name: "평가방법"	,field: "pyeonggaMethod"	,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false},
@@ -258,15 +263,15 @@ var assessmentInstructorMng = {
 		        // maxHeight: 1000
 		        // maxWidth: 2000
 		    }
-			// the 2nd argument is an object and is optional
+		    // the 2nd argument is an object and is optional
 		    // you could pass fixed dimensions, you can pass both height/width or a single dimension (passing both would obviously disable the auto-resize completely)
 		    // for example if we pass only the height (as shown below), it will use a fixed height but will auto-resize only the width
 		    // { height: 300 }
 		  	);
 			assessmentInstructorMng.grid01.registerPlugin(assessmentInstructorMng.resizer01);
-			
+		  	
 			// 총 건수 초기화
-		    $('#assessmentInstructorMng').find('#rowCnt01').text("총 0 건");	    
+		    $('#assessmentInstructorMng').find('#rowCnt01').text("총 0 건");   
 
 			//---------------------------------------------------
 			// 그리드 이벤트 처리
@@ -298,6 +303,15 @@ var assessmentInstructorMng = {
 			
 			assessmentInstructorMng.grid01.onClick.subscribe(function (e, args) {
 			});
+			
+			assessmentInstructorMng.grid01.onSelectedRowsChanged.subscribe(function (e, args) {
+				var item = assessmentInstructorMng.dataView01.getItem(args.rows[0]);
+
+		    	// 세부과제목록 조회
+				setTimeout(function() {
+					assessmentInstructorMng.selectList02(item);
+				}, 100);
+			});
 		},
 		
 		initGrid02 : function() {
@@ -314,13 +328,13 @@ var assessmentInstructorMng = {
 			  	{id: "sebuGwajeCd"	,name: "세부과제코드"	,field: "sebuGwajeCd"	,minWidth: 100	,hidden: true},
 			  	{id: "gyegeupCd"	,name: "계급코드"		,field: "gyegeupCd"		,minWidth: 100	,hidden: true},
 			  	{id: "damdangGb"	,name: "담당구분"		,field: "damdangGb"		,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false	,editor: SelectEditor		,formatter: SelectFormatter	,dataSource: assessmentInstructorMng.damdangGbList	},
-			  	{id: "sodaeCd"		,name: "교육대대"		,field: "sodaeCd"		,minWidth:  60	,cssClass: ""			,resizable: true	,sortable: false	,editor: SelectEditor		,formatter: SelectFormatter	,dataSource: assessmentInstructorMng.sodaeCdList	},
+			  	{id: "sodaeCd"		,name: "교육대대"		,field: "sodaeCd"		,minWidth:  80	,cssClass: ""			,resizable: true	,sortable: false	,editor: SelectEditor		,formatter: SelectFormatter	,dataSource: assessmentInstructorMng.sodaeCdList	},
 			  	{id: "userId"		,name: "교관번호"		,field: "userId"		,minWidth: 	60	,cssClass: "text-center",resizable: false	,sortable: false	,editor: Slick.Editors.Text														,columnGroup: "교관"	,columnGroupText: "교관번호"	,headerColspan: true	},
-			  	{id: "btnSearchUser",name: "검색"			,field: "btnSearchUser"	,maxWidth: 	40	,cssClass: "text-center",resizable: false	,sortable: false								,formatter: Slick.Formatters.ButtonSearch			,columnGroup: "교관"	,columnGroupText: "교관번호"	,headerColspan: true	},
-			  	{id: "userNm"		,name: "교관명"		,field: "userNm"		,minWidth:  60	,cssClass: ""			,resizable: true	,sortable: false},
-			  	{id: "gyegeupNm"	,name: "계급"			,field: "gyegeupNm"		,minWidth:  60	,cssClass: "text-center",resizable: true	,sortable: false},
-			  	{id: "bigo"			,name: "비고"			,field: "bigo"			,minWidth:  60	,cssClass: ""			,resizable: true	,sortable: false	,editor: Slick.Editors.Text},
-			  	{id: "lastChgNm"	,name: "최종수정자"		,field: "lastChgNm"		,minWidth:  60	,cssClass: "text-center",resizable: true	,sortable: false},
+			  	{id: "btnSearchUser",name: "검색"			,field: "btnSearchUser"	,maxWidth: 	60	,cssClass: "text-center",resizable: false	,sortable: false								,formatter: Slick.Formatters.ButtonSearch			,columnGroup: "교관"	,columnGroupText: "교관번호"	,headerColspan: true	},
+			  	{id: "userNm"		,name: "성명"			,field: "userNm"		,minWidth:  60	,cssClass: "text-center",resizable: true	,sortable: false},
+			  	{id: "gyegeupNm"	,name: "계급"			,field: "gyegeupNm"		,minWidth:  40	,cssClass: "text-center",resizable: true	,sortable: false},
+			  	{id: "bigo"			,name: "비고"			,field: "bigo"			,minWidth:  100	,cssClass: ""			,resizable: true	,sortable: false	,editor: Slick.Editors.Text},
+			  	{id: "lastChgNm"	,name: "최종수정자"	,field: "lastChgNm"		,minWidth:  60	,cssClass: "text-center",resizable: true	,sortable: false},
 			];
 
 			// instantiate SlickGrid and SlickDataView
@@ -386,6 +400,20 @@ var assessmentInstructorMng = {
 			assessmentInstructorMng.grid02.onSelectedRowsChanged.subscribe(function (e, args) {
 				var item = assessmentInstructorMng.dataView02.getItem(args.rows[0]);
 			});
+			
+			assessmentInstructorMng.grid02.onBeforeEditCell.subscribe(function (e, args) {
+		    	var item = assessmentInstructorMng.dataView02.getItem(args.row);
+
+		    	if (item.stat != "C") {
+		    		if (args.column.field == "damdangGb") return false;			// 담당구분
+		    		if (args.column.field == "sodaeCd") return false;			// 교육대대
+		    		if (args.column.field == "userId") return false;			// 교관번호
+		    		if (args.column.field == "btnSearchUser") return false;		// 검색
+		    		if (args.column.field == "userNm") return false;			// 교관명
+		    		if (args.column.field == "gyegeupNm") return false;			// 계급
+		    		if (args.column.field == "lastChgNm") return false;			// 최종수정자
+		    	}
+			});
 		},
 		
 		//---------------------------------------------------
@@ -410,7 +438,7 @@ var assessmentInstructorMng = {
 			assessmentInstructorMng.initGrid01();
 			
 			assessmentInstructorMng.data01 = resultList;
-			
+			console.log(assessmentInstructorMng.data01);
 			// stat, id, No. 설정
 			for (var i = 0; i < assessmentInstructorMng.data01.length; i++){
 				assessmentInstructorMng.data01[i].stat 	= "R";
@@ -427,6 +455,40 @@ var assessmentInstructorMng = {
 			
 			// 첫번째 Row 선택
 			assessmentInstructorMng.grid01.setActiveCell(0, 0);
+			assessmentInstructorMng.grid01.setSelectedRows([0]);
+		},
+		
+		selectList02 : function(item) {
+			var ajaxOption = {
+					url : contextRoot + "/assessment/assessment/standard/instructorMng/selectDamdanglList.do",
+					data : item,
+					success : assessmentInstructorMng.selectListCallback02
+				};
+				ajaxRequest(ajaxOption);
+		},
+		selectListCallback02 : function(responseData, resultList) {
+			// 그리드 초기화
+			assessmentInstructorMng.initGrid02();
+			
+			assessmentInstructorMng.data02 = resultList;
+			console.log(assessmentInstructorMng.data02);
+			// stat, id, No. 설정
+			for (var i = 0; i < assessmentInstructorMng.data02.length; i++){
+				assessmentInstructorMng.data02[i].stat 	= "R";
+				assessmentInstructorMng.data02[i].id 		= "id_" + i;
+				assessmentInstructorMng.data02[i].no 		= i + 1;
+				assessmentInstructorMng.data02[i].sort 	= (assessmentInstructorMng.data02[i].sort) ? assessmentInstructorMng.data02[i].sort + "" : "";	// 숫자형 컬럼값 문자형으로 변환
+				assessmentInstructorMng.data02[i].btnSearchUser= "검색";		// 버튼의 텍스트로 사용할 문구 설정
+			}
+			assessmentInstructorMng.dataView02.beginUpdate();
+			assessmentInstructorMng.dataView02.setItems(assessmentInstructorMng.data02);
+			assessmentInstructorMng.dataView02.endUpdate();
+			
+			assessmentInstructorMng.grid02.setFocus();
+			assessmentInstructorMng.grid02.invalidate();
+			
+			// 첫번째 Row 선택
+			assessmentInstructorMng.grid02.setActiveCell(0, 0);
 		},
 }
 	
