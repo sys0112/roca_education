@@ -52,6 +52,9 @@
 $(function() {
 	// 모달 팝업 열림 이벤트
 	$("#searchSubjectModal").on('shown.bs.modal', function() {
+		// 그리드 초기화
+		searchSubjectModal.initGrid();
+
 		// 조회
 		searchSubjectModal.selectList();
 		$("#searchSubjectModal").find("input[name=s_gwamokNm]").focus();
@@ -84,6 +87,10 @@ var searchSubjectModal = {
 	//---------------------------------------------------
 	returnItem : null,
 		
+	// 헤더 높이 조절
+	optionsCommon.headerHeight = headerHeight;		// 헤더 높이 (멀티라인 헤더인 경우 headerHeight*2)
+	optionsCommon.createPreHeaderPanel = true;		// 헤더 grouping 사용하는 경우 사용되는 패널
+
 	//---------------------------------------------------
 	// 그리드 초기화
 	//---------------------------------------------------

@@ -56,6 +56,9 @@
 $(function() {
 	// 모달 팝업 열림 이벤트
 	$("#searchUserModal").on('shown.bs.modal', function() {
+		// 그리드 초기화
+		searchUserModal.initGrid();
+
 		//---------------------------------------------------
 		// 검색조건 select 설정
 		//---------------------------------------------------
@@ -157,9 +160,9 @@ var searchUserModal = {
 		        if (m.headerColspan && (i == (columns.length-1) || m.columnGroup != columns[i+1].columnGroup)) {
 		        	var mergeCol = headerElm.cloneNode(true);
 		        	mergeCol.id = m.id + "_colspan";
-		        	mergeCol.classList.remove("slick-group-header-span");
+		        	//mergeCol.classList.remove("slick-group-header-span");
 		        	mergeCol.style.position = "absolute";
-		        	mergeCol.style.backgroundColor = "var(--alpine-header-bg-color,#f8f8f8)";
+		        	//mergeCol.style.backgroundColor = "var(--alpine-header-bg-color,#f8f8f8)";
 		        	mergeCol.style.left = mergeStartInfo.pop().left + "px";
 		        	header.appendChild(mergeCol);
 		        }
@@ -182,6 +185,10 @@ var searchUserModal = {
 	initGrid : function() {
 		if (dataViewCommon) dataViewCommon.destroy();
 		if (gridCommon) gridCommon.destroy();
+
+		// 헤더 높이 조절
+		optionsCommon.headerHeight = headerHeight;		// 헤더 높이 (멀티라인 헤더인 경우 headerHeight*2)
+		optionsCommon.createPreHeaderPanel = true;		// 헤더 grouping 사용하는 경우 사용되는 패널
 
 		columnsCommon = [
 		  	{id: "no"			,name: "No."	,field: "no"		,maxWidth:  60	,cssClass: "text-center",resizable: false	,sortable: false},

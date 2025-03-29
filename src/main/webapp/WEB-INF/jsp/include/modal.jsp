@@ -14,9 +14,8 @@
 			editable: false,
 			enableAddRow: false,
 			enableCellNavigation: true,
+			enableColumnReorder: false,
 			forceFitColumns: true,
-			//autoEdit: true,
-			//autoCommitEdit: true,
 			rowHeight: 30,
 			autoHeight: true,
 		};
