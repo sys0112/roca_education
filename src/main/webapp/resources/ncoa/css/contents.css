@@ -16,6 +16,10 @@ ul li {
   padding-bottom: 0px;
 }
 
+.slick-header-column.unorderable {
+  background-color: var(--alpine-header-bg-color, #f2f8ff);
+}
+
 .slick-cell {
   align-content: center;
   border-right: 1px solid var(--alpine-cell-border-color, #dae1e7);
