@@ -10,6 +10,9 @@
 	<fmt:formatDate value="${now}" pattern="yyyy-MM-dd"/>
 </c:set>
 
+<!-- 교육장비/교보재 사용신청 모달 -->
+<jsp:include page="./popup/writeApplyEquipmentPopup.jsp" />
+
 <div class="page-content" id="educationApplyEquipment" style="padding: 10px 3px 3px 3px">
 	<!--breadcrumb-->
 	<div class="page-breadcrumb d-none d-sm-flex align-items-center mb-1">
@@ -158,11 +161,11 @@ $(document).ready(function() {
 		educationApplyEquipment.excel01();
 	});
 	// 대여신청
-	$('#educationApplyEquipment').find("#btnAdd02").on("click", function() {
+	$('#educationApplyEquipment').find("#btnAdd01").on("click", function() {
 		educationApplyEquipment.rowAdd01();
 	});
 	// 삭제
-	$('#educationApplyEquipment').find("#btnDelete02").on("click", function() {
+	$('#educationApplyEquipment').find("#btnDelete01").on("click", function() {
 		educationApplyEquipment.rowDelete01();
 	});
 });
@@ -696,39 +699,30 @@ var educationApplyEquipment = {
 	},
 
 	//---------------------------------------------------
-	// Row 추가
+	// Row 추가 (대여신청)
 	//---------------------------------------------------
-	rowAdd02 : function() {
-		// 변경사항 반영
-		educationApplyEquipment.grid02.getEditController().commitCurrentEdit();
-
-		if (educationApplyEquipment.grid01.data.items.length == 0) {
-			warningModal.show("확인", "역할을 선택한 후 처리하십시오.");
-			return;
-		}
-			
+	rowAdd01 : function() {
+		// 파라미터 설정
 		var item = {
-				stat		: "C",
-				id			: "id_" + (new Date()).getTime(),
-				sayongYn	: "Y",
-				roleCd		: educationApplyEquipment.grid01.data.items[educationApplyEquipment.grid01.activeRow].roleCd,
-				btnSearch	: "검색",	// 버튼의 텍스트로 사용할 문구 설정
-				};
-		educationApplyEquipment.dataView02.beginUpdate();
-		educationApplyEquipment.dataView02.addItem(item);
-		educationApplyEquipment.dataView02.endUpdate();
-
-		educationApplyEquipment.grid02.setFocus();
-		educationApplyEquipment.grid02.invalidate();
+			stat				: "C",
+			sincheongDt			: "",
+			sunbeon				: "",
+			sincheongId			: "${LoginUserVO.userId}",
+			sincheongNm			: "${LoginUserVO.userNm}",
+			suryeongGyegeup		: "${LoginUserVO.gyegeupCd}",
+			suryeongGyegeupNm	: "${LoginUserVO.gyegeupNm}",
+			suryeongSosokCd		: "${LoginUserVO.buseoCd}",
+			suryeongSosokNm		: "${LoginUserVO.buseoNm}",
+			daeyeoSangtae		: "01",
+			daeyeoSangtaeNm		: "대출신청",
+			daeyeoDt			: "${SYSDATE}"
+		};
+		writeApplyEquipmentModal.paramItem = item;
 		
-		// 마지막 Row로 이동
-		educationApplyEquipment.grid02.scrollRowIntoView(educationApplyEquipment.dataView02.items.length - 1);
-		educationApplyEquipment.grid02.setActiveCell(educationApplyEquipment.dataView02.items.length - 1, 2);
-		
-		// 사용자검색 오픈
-  		educationApplyEquipment.searchUser02(item);
+		// 교범 대여신청 모달 열기
+		openModalPopup("writeApplyEquipmentModal");
 	},
-
+	
 	//---------------------------------------------------
 	// Row 삭제
 	//---------------------------------------------------
