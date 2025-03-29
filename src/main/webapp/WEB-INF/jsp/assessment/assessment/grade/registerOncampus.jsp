@@ -63,11 +63,11 @@
 						</select>
 					</div>
 					<div class="d-flex flex-row col-4 flex-fill gap-2">
-						<input type="text" class="form-control form-control-sm" name="s_gwamokCd" id="s_gwamokCd" placeholder="과목코드" title="과목코드" readonly disabled tabindex="-1">
+						<input type="text" class="form-control form-control-sm" name="s_gwamokCd" id="s_gwamokCd" placeholder="과목코드" title="과목코드" >
 						<button type="button" class="btn btn-sm btn-outline-primary" id="btnSelect02">
 							<i class="bx bx-search"></i>
 						</button>
-						<input type="text" class="form-control form-control-sm" name="s_gwamokNm" id="s_gwamokNm" placeholder="과목 이름" title="과목 이름">
+						<input type="text" class="form-control form-control-sm" name="s_gwamokNm" id="s_gwamokNm" placeholder="과목 이름" title="과목 이름" readonly disabled tabindex="-1">
 					</div>
 				</div>
 			</div>
@@ -97,8 +97,8 @@
 					<div class="col-sm text-end w-10" id="rowCnt01">총 0 건</div>
 				</div>
 				<div class="row align-items-center">
-					<div class="col-sm-12" id="gradeRegisterTraining-myContainer01">
-						<div id="gradeRegisterTraining-myGrid01"
+					<div class="col-sm-12" id="registerOncampus-myContainer01">
+						<div id="registerOncampus-myGrid01"
 							class="slick-container alpine-theme"></div>
 					</div>
 				</div>
@@ -115,8 +115,8 @@
 					</div>
 				</div>
 				<div class="row align-items-center">
-					<div class="col-sm-12" id="gradeRegisterTraining-myContainer02">
-						<div id="gradeRegisterTraining-myGrid02"
+					<div class="col-sm-12" id="registerOncampus-myContainer02">
+						<div id="registerOncampus-myGrid02"
 							class="slick-container alpine-theme"></div>
 					</div>
 				</div>
@@ -304,17 +304,48 @@
 				<div class="col-sm text-end" id="rowCnt01">총 0 건</div>
 			</div>
 			<div class="row align-items-center">
-				<div class="col-sm d-flex" id="registerTraining-myContainer01">
-					<div id="registerTraining-myGrid01"
+				<div class="col-sm d-flex" id="registerOncampus-myContainer03">
+					<div id="registerOncampus-myGrid03"
 						class="slick-container alpine-theme"></div>
 				</div>
-				<div id="registerTraining-pagination01" class="tui-pagination"></div>
+				<div id="registerOncampus-pagination01" class="tui-pagination"></div>
 			</div>
 		</div>
 	</div>
 </div>
-<script>
+<script>	
 	$(document).ready(function() {
+		//---------------------------------------------------
+		// 이벤트 핸들러
+		//---------------------------------------------------
+		$('#registerOncampus').find("#s_year").on("change", function(e) {
+		// 훈련명 select 설정
+			$('#registerOncampus').find('#s_hunryeonChasu').setCommonCodeList({
+					url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+					,valueField  : 'chasu'
+					,labelField  : 'hunryeonNm'
+					,s_year      : $('#registerOncampus').find("#s_year").val()
+					,s_gwajeongGb: $('#registerOncampus').find("#s_gwajeongGb").val()
+			});
+		});
+
+		$('#registerOncampus').find('#s_gwajeongGb').setCommonCodeList({
+			daeCd  	 : 'DC010'
+			,item02		 : "Y"
+			,sayongYn 	 : "Y"
+			,item03		 : "110"
+			,callbackFunc : function() {
+				//훈련명 조회
+				$('#registerOncampus').find('#s_hunryeonChasu').setCommonCodeList({
+					url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+					,valueField  : 'chasu'
+					,labelField  : 'hunryeonNm'
+					,s_year      : $('#registerOncampus').find("#s_year").val()
+					,s_gwajeongGb: $('#registerOncampus').find("#s_gwajeongGb").val()
+				});
+			}
+		});
+
 		$('#registerOncampus').find("#s_year").on("change", function(e) {
 			// 훈련명 select 설정
 			$('#registerOncampus').find('#s_hunryeonChasu').setCommonCodeList({
@@ -343,9 +374,6 @@
 			}
 		});
 
-		//---------------------------------------------------
-		// 이벤트 핸들러
-		//---------------------------------------------------
 		// 조회
 		$('#registerOncampus').find("#btnSelect01").on("click", function() {
 			registerOncampus.selectList01();
@@ -353,85 +381,196 @@
 		$('#registerOncampus').find("#btnSelect02").on("click", function() {
 			registerOncampus.selectList02();
 		});
-
-		$("#searchUserModal").find(".confirm").on("click", function(e) {
-			if (searchUserModal.setReturnItem()) {
-				var returnItem = searchUserModal.returnItem;
-				
-				// 사용자 ID와 이름 설정
-				$('#registerOncampus').find("#s_userId").val(returnItem.userId);
-				$('#registerOncampus').find("#s_userNm").val(returnItem.userNm);
-				closeModalPopup('searchUserModal');
-			}
+		$('#registerOncampus').find("#btnSelect03").on("click", function() {
+			registerOncampus.selectList03();
 		});
-
-		// 과목 검색 모달의 이벤트 추가
-		$("#searchSubjectModal").find(".confirm").on("click", function(e) {
-			if (searchSubjectModal.setReturnItem()) {
-				var returnItem = searchSubjectModal.returnItem;
-				
-				// 과목 코드와 과목명 설정
-				$('#registerOncampus').find("#s_gwamokCd").val(returnItem.gwamokCd);
-				$('#registerOncampus').find("#s_gwamokNm").val(returnItem.gwamokNm);
-				closeModalPopup('searchSubjectModal');
+		function mergeFormatter(row, cell, value, columnDef, dataContext) {
+		// 첫 번째 행이 아니고, 이전 행의 gwamokNm과 동일하면 빈 문자열 반환
+			if (row > 0) {
+				var prevItem = registerOncampus.dataView01.getItem(row - 1);
+				if (prevItem && prevItem.gwamokNm === value) {
+					return "";
+				}
 			}
-		});
-		
-
+			// 첫 번째 행이거나 이전 행과 값이 다르면, 중앙 정렬하여 표시
+			return '<div style="text-align:center; vertical-align:middle;">' + value + '</div>';
+		}
 		var registerOncampus = {
+			menuInfo : null,
+			resizer01 : null,
+			resizer02 : null,
+			grid01 : null,
+			grid02 : null,
+			dataView01 : null,
+			dataView02 : null,
+			data01 : {},
+			data02 : {},
+			columns01 : [],
+			columns02 : [],
+			options01 : {
+				editable: false,
+				enableAddRow: false,
+				enableCellNavigation: true,
+				enableColumnReorder: false,
+				forceFitColumns: true,
+				rowHeight: 30,
+				headerHeight: headerHeight,		// 헤더 높이 (멀티라인 헤더인 경우 headerHeight*2)
+			},
+			options02 : {
+				editable: true,
+				enableAddRow: false,
+				enableCellNavigation: true,
+				enableColumnReorder: false,
+				forceFitColumns: true,
+				rowHeight: 30,
+				headerHeight: headerHeight,		// 헤더 높이 (멀티라인 헤더인 경우 headerHeight*2)
+				createPreHeaderPanel: true,		// 헤더 grouping 사용하는 경우 사용되는 패널
+			},
+			
+			damdangGbList : [],
+			sodaeCdList : [],
+
+			initGrid01 : function() {
+				if (registerOncampus.dataView01) registerOncampus.dataView01.destroy();
+				if (registerOncampus.grid01) registerOncampus.grid01.destroy();
+
+				registerOncampus.columns01 = [
+					{id: "no", name: "No.", field: "no", maxWidth: 40, cssClass: "text-center", resizable: false, sortable: false},
+					{id: "gwamokNm", name: "과목명", field: "gwamokNm", minWidth: 100, cssClass: "", resizable: true, sortable: false, formatter: mergeFormatter},
+					{id: "gwajeNoNm", name: "세부과제", field: "gwajeNoNm", minWidth: 100, cssClass: "", resizable: true, sortable: false},
+					{id: "panjeongMethod", name: "평가", field: "panjeongMethod", minWidth: 60, cssClass: "text-center", resizable: true, sortable: false,
+						formatter: function(row, cell, value, columnDef, dataContext) {
+							if(value == "01") return "절대평가";
+							else if(value == "02") return "상대평가";
+							else return "";
+						}
+					},
+					{id: "baejeom", name: "점수", field: "baejeom", minWidth: 60, cssClass: "text-center", resizable: true, sortable: false}
+				];
+
+				// instantiate SlickGrid and SlickDataView
+				registerOncampus.dataView01 = new Slick.Data.DataView({ inlineFilters: true });
+				registerOncampus.grid01 = new Slick.Grid(
+					"#registerOncampus-myGrid01", 
+					registerOncampus.dataView01, 
+					registerOncampus.columns01, 
+					registerOncampus.options01
+				);
+				registerOncampus.grid01.setSelectionModel(new Slick.RowSelectionModel());
+
+				registerOncampus.resizer01 = new Slick.Plugins.Resizer({
+					container: '#registerOncampus-myContainer01',
+					rightPadding: 0,
+					bottomPadding: 30,
+					minHeight: 180,
+					minWidth: 300
+				});
+				registerOncampus.grid01.registerPlugin(registerOncampus.resizer01);
+
+				// 총 건수 초기화
+				$('#registerOncampus').find('#rowCnt01').text("총 0 건");
+
+				//---------------------------------------------------
+				// 그리드 이벤트 처리
+				//---------------------------------------------------
+				registerOncampus.dataView01.onRowsOrCountChanged.subscribe(function (e, args) {
+					registerOncampus.grid01.updateRowCount();
+					registerOncampus.grid01.render();
+					$('#registerOncampus').find('#rowCnt01').text("총 " + args.itemCount + " 건");
+				});
+
+				registerOncampus.dataView01.onRowsChanged.subscribe(function (e, args) {
+					registerOncampus.grid01.invalidateRows(args.rows);
+					registerOncampus.grid01.render();
+				});
+
+				registerOncampus.grid01.onDblClick.subscribe(function (e, args) {
+					var item = registerOncampus.dataView01.getItem(args.row);
+					if (item) {
+						// 세부과제 더블클릭 처리
+					}
+				});
+			},
+
+			initGridAll : function() {
+				this.initGrid01();
+				// registerOncampus.initGrid02();
+			},
+
 			//---------------------------------------------------
 			// 리스트 조회
 			//---------------------------------------------------
 			selectList01 : function() {
-				var ajaxOption = {
-						url : contextRoot + "/supervisor/system/auth/userAuthMng/selectUserList.do",
-						data : {
-							s_userId	: $('#registerOncampus').find("#s_userId").val(),
-							s_userNm	: $('#registerOncampus').find("#s_userNm").val(),
-						},
-						success : registerOncampus.selectListCallback01
-				};
-				ajaxRequest(ajaxOption);
-			},
-			selectListCallback01 : function(responseData, resultList) {
 				openModalPopup('searchUserModal');
-				
-				// 그리드 초기화  
-				// registerOncampus.initGrid01();
-				
-				// registerOncampus.data01 = resultList;
-				
-				// // stat, id, No. 설정
-				// for (var i = 0; i < registerOncampus.data01.length; i++){
-				// 	registerOncampus.data01[i].stat = "R";
-				// 	registerOncampus.data01[i].id = "id_" + i;
-				// 	registerOncampus.data01[i].no = i + 1;
-				// 	registerOncampus.data01[i].sort = (registerOncampus.data01[i].sort) ? registerOncampus.data01[i].sort + "" : "";	// 숫자형 컬럼값 문자형으로 변환
-				// }
-				
-				// registerOncampus.dataView01.beginUpdate();
-				// registerOncampus.dataView01.setItems(registerOncampus.data01);
-				// registerOncampus.dataView01.endUpdate();
-				
-				// registerOncampus.grid01.setFocus();
-				// registerOncampus.grid01.invalidate();
+				$("#searchUserModal").find(".confirm").on("click", function(e) {
+					if (searchUserModal.setReturnItem()) {
+						var returnItem = searchUserModal.returnItem;
+						
+						// 사용자 ID와 이름 설정
+						$('#registerOncampus').find("#s_userId").val(returnItem.userId);
+						$('#registerOncampus').find("#s_userNm").val(returnItem.userNm);
+						closeModalPopup('searchUserModal');
+					}
+				});
 			},
 			selectList02 : function() {
+				openModalPopup('searchSubjectModal');
+				$("#searchSubjectModal").find(".confirm").on("click", function(e) {
+					if (searchSubjectModal.setReturnItem()) {
+						var returnItem = searchSubjectModal.returnItem;
+						
+						// 과목 코드와 과목명 설정
+						$('#registerOncampus').find("#s_gwamokCd").val(returnItem.gwamokCd);
+						$('#registerOncampus').find("#s_gwamokNm").val(returnItem.gwamokNm);
+						closeModalPopup('searchSubjectModal');
+					}
+				});
+			},
+			selectList03 : function() {
 				var ajaxOption = {
-						url : contextRoot + "/supervisor/system/auth/userAuthMng/selectUserList.do",
-						data : {
-							// s_userId	: $('#registerOncampus').find("#s_userId").val(),
-							// s_userNm	: $('#registerOncampus').find("#s_userNm").val(),
-						},
-						success : registerOncampus.selectListCallback02
+					url : contextRoot + "/assessment/assessment/standard/registerChecklist/selectSubjectList.do",
+					data : {
+						s_year: $('#registerOncampus').find("#s_year").val(),
+						s_gwajeongGb: $('#registerOncampus').find("#s_gwajeongGb").val(),
+						s_hunryeonChasu: $('#registerOncampus').find("#s_hunryeonChasu").val(),
+						adminYn: "${LoginUserVO.assessmentAdminYn}",
+						userId: "${LoginUserVO.userId}"
+					},
+					success : function(responseData) {
+						if (responseData && responseData.resultList) {
+							var resultList = responseData.resultList;
+							// 결과 데이터 처리
+							// NYEONDO, GWAJEONG_GB, CHASU, GWAMOK_CD, GWAJE_CD, GWAJE_NO, 
+							// GWAJE_NM, GWAJE_NO_NM, BAEJEOM, BIGO, GWAMOK_NM, PANJEONG_METHOD 사용 가능
+							registerOncampus.selectList03Callback(responseData, resultList);
+						}
+					}
 				};
 				ajaxRequest(ajaxOption);
 			},
-			selectListCallback02 : function(responseData, resultList) {
-				openModalPopup('searchSubjectModal');
+			// resultList 데이터에 맞춰 그리드 행을 추가하는 콜백 함수
+			selectList03Callback : function(responseData, resultList) {
+				// 그리드 초기화
+				registerOncampus.initGrid01();
 				
+				// 각 행에 필요한 값 추가 (stat, id, no, sort)
+				for (var i = 0; i < resultList.length; i++){
+					resultList[i].stat = "R";
+					resultList[i].id = "id_" + i;
+					resultList[i].no = i + 1;
+					resultList[i].sort = resultList[i].sort ? resultList[i].sort + "" : "";
+				}
 				
-			},
+				// DataView 업데이트
+				registerOncampus.dataView01.beginUpdate();
+				registerOncampus.dataView01.setItems(resultList);
+				registerOncampus.dataView01.endUpdate();
+				
+				// 그리드에 포커스 및 활성 셀 설정
+				registerOncampus.grid01.setFocus();
+				registerOncampus.grid01.invalidate();
+				registerOncampus.grid01.setActiveCell(0, 0);
+			}
 		}
 	})
 </script>
