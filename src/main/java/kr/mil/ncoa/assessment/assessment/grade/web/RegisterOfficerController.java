@@ -19,13 +19,13 @@ import kr.mil.ncoa.common.vo.ParamMap;
 import kr.mil.ncoa.common.vo.ReturnHashMap;
 
 @Controller
-public class AssessmentRegisterTrainingController {
+public class RegisterOfficerController {
 	
 	@Resource(name = "CommonService")
 	private CommonService commonService;
 	
 	// 
-	@RequestMapping(value ="/assessment/assessment/grade/assessmentRegisterTraining.do")
+	@RequestMapping(value ="/assessment/assessment/grade/registerOfficer.do")
 	public String businessNoticeMng(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
 		// 사용자권한 처리
 		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
@@ -40,6 +40,6 @@ public class AssessmentRegisterTrainingController {
 		// 메뉴정보
 		model.addAttribute("menuInfo", CommonUtil.convertMapToJson( paramMap.getMap() ));
         
-        return "assessment/assessment/grade/assessmentRegisterTraining";
+        return "assessment/assessment/grade/registerOfficer";
     }
 }

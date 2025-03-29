@@ -11,7 +11,7 @@
 	<fmt:formatDate value="${now}" pattern="yyyy-MM-dd" />
 </c:set>
 
-<div class="page-content gap-2 flex-fill h-100" id="assessmentRegisterTraining" style="padding: 10px 3px 3px 3px">
+<div class="page-content gap-2 flex-fill h-100" id="registerTraining" style="padding: 10px 3px 3px 3px">
 	<!--breadcrumb-->	
 	<!-- 검색 영역 -->
 	<div class="card mb-1">
@@ -79,8 +79,8 @@
 					<div class="text-end" id="rowCnt01">총 0 건</div>
 				</div>
 				<div class="row flex-grow-1">
-					<div class="col-12 h-100" id="gradeassessmentRegisterTraining-myContainer01">
-						<div id="assessmentRegisterTraining-myGrid01"
+					<div class="col-12 h-100" id="graderegisterTraining-myContainer01">
+						<div id="registerTraining-myGrid01"
 							class="slick-container alpine-theme h-100"></div>
 					</div>
 				</div>
@@ -123,8 +123,8 @@
 						</table>
 				    </div>
 					<div class="row align-items-center">
-						<div class="col-sm-12" id="gradeassessmentRegisterTraining-myContainer02">
-							<div id="assessmentRegisterTraining-myGrid02"
+						<div class="col-sm-12" id="graderegisterTraining-myContainer02">
+							<div id="registerTraining-myGrid02"
 								class="slick-container alpine-theme"></div>
 						</div>
 					</div>
@@ -134,30 +134,30 @@
 	</div>
 <script>
 	$(document).ready(function() {
-		$('#assessmentRegisterTraining').find("#s_year").on("change", function(e) {
+		$('#registerTraining').find("#s_year").on("change", function(e) {
 		// 훈련명 select 설정
-			$('#assessmentRegisterTraining').find('#s_hunryeonChasu').setCommonCodeList({
+			$('#registerTraining').find('#s_hunryeonChasu').setCommonCodeList({
 					url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
 					,valueField  : 'chasu'
 					,labelField  : 'hunryeonNm'
-					,s_year      : $('#assessmentRegisterTraining').find("#s_year").val()
-					,s_gwajeongGb: $('#assessmentRegisterTraining').find("#s_gwajeongGb").val()
+					,s_year      : $('#registerTraining').find("#s_year").val()
+					,s_gwajeongGb: $('#registerTraining').find("#s_gwajeongGb").val()
 			});
 		});
 
-		$('#assessmentRegisterTraining').find('#s_gwajeongGb').setCommonCodeList({
+		$('#registerTraining').find('#s_gwajeongGb').setCommonCodeList({
 			daeCd  	 : 'DC010'
 			,item02		 : "Y"
 			,sayongYn 	 : "Y"
 			,item03		 : "110"
 			,callbackFunc : function() {
 				//훈련명 조회
-				$('#assessmentRegisterTraining').find('#s_hunryeonChasu').setCommonCodeList({
+				$('#registerTraining').find('#s_hunryeonChasu').setCommonCodeList({
 					url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
 					,valueField  : 'chasu'
 					,labelField  : 'hunryeonNm'
-					,s_year      : $('#assessmentRegisterTraining').find("#s_year").val()
-					,s_gwajeongGb: $('#assessmentRegisterTraining').find("#s_gwajeongGb").val()
+					,s_year      : $('#registerTraining').find("#s_year").val()
+					,s_gwajeongGb: $('#registerTraining').find("#s_gwajeongGb").val()
 				});
 			}
 		});
@@ -166,13 +166,13 @@
 		// 이벤트 핸들러
 		//---------------------------------------------------
 		// 조회
-		$("#assessmentRegisterTraining").find("#btnSelect01").on("click", function() {
+		$("#registerTraining").find("#btnSelect01").on("click", function() {
 			// 사용자 검색 모달 열기
 			var ajaxOption = {
 				url: contextRoot + "/supervisor/system/auth/userAuthMng/selectUserList.do",
 				data: {
-					s_userId: $('#assessmentRegisterTraining').find("#s_userId").val(),
-					s_userNm: $('#assessmentRegisterTraining').find("#s_userNm").val(),
+					s_userId: $('#registerTraining').find("#s_userId").val(),
+					s_userNm: $('#registerTraining').find("#s_userNm").val(),
 				},
 				success: function(responseData, resultList) {
 					openModalPopup('searchUserModal');
@@ -181,25 +181,25 @@
 			ajaxRequest(ajaxOption);
 		});
 
-		$('#assessmentRegisterTraining').find("#btnSelect02").on("click", function() {
-			assessmentRegisterTraining.selectList02();
+		$('#registerTraining').find("#btnSelect02").on("click", function() {
+			registerTraining.selectList02();
 		});
 
-		$('#assessmentRegisterTraining').find("#btnSelect03").on("click", function() {
+		$('#registerTraining').find("#btnSelect03").on("click", function() {
 			let params = {};
 			
 			// 각 값이 있을 때만 파라미터에 추가
-			const year = $('#assessmentRegisterTraining').find("#s_year").val();
-			const gwajeongGb = $('#assessmentRegisterTraining').find("#s_gwajeongGb").val();
-			const chasu = $('#assessmentRegisterTraining').find("#s_hunryeonChasu").val();
-			const gwamokCd = $('#assessmentRegisterTraining').find("#s_gwamokCd").val();
+			const year = $('#registerTraining').find("#s_year").val();
+			const gwajeongGb = $('#registerTraining').find("#s_gwajeongGb").val();
+			const chasu = $('#registerTraining').find("#s_hunryeonChasu").val();
+			const gwamokCd = $('#registerTraining').find("#s_gwamokCd").val();
 			
 			if (year) params.nyeondo = year;
 			if (gwajeongGb) params.gwajeongGb = gwajeongGb;
 			if (chasu) params.chasu = chasu;
 			if (gwamokCd) params.gwamokCd = gwamokCd;
 			
-			assessmentRegisterTraining.selectList03(params);
+			registerTraining.selectList03(params);
 		});
 
 		// 사용자 검색 모달의 이벤트를 추가만 하고 기존 이벤트는 유지
@@ -208,8 +208,8 @@
 				var returnItem = searchUserModal.returnItem;
 				
 				// 사용자 ID와 이름 설정
-				$('#assessmentRegisterTraining').find("#s_userId").val(returnItem.userId);
-				$('#assessmentRegisterTraining').find("#s_userNm").val(returnItem.userNm);
+				$('#registerTraining').find("#s_userId").val(returnItem.userId);
+				$('#registerTraining').find("#s_userNm").val(returnItem.userNm);
 				closeModalPopup('searchUserModal');
 			}
 		});
@@ -220,19 +220,19 @@
 				var returnItem = searchSubjectModal.returnItem;
 				
 				// 과목 정보 설정
-				$('#assessmentRegisterTraining').find("#s_gwamokCd").val(returnItem.gwamokCd);
-				$('#assessmentRegisterTraining').find("#s_gwamokNm").val(returnItem.gwamokNm);
+				$('#registerTraining').find("#s_gwamokCd").val(returnItem.gwamokCd);
+				$('#registerTraining').find("#s_gwamokNm").val(returnItem.gwamokNm);
 
 				// 모달 닫기
 				closeModalPopup('searchSubjectModal');
 			}
 		});
-		var assessmentRegisterTraining = {
+		var registerTraining = {
 			initGrid01 : function() {
-				if (assessmentRegisterTraining.dataView02) assessmentRegisterTraining.dataView02.destroy();
-				if (assessmentRegisterTraining.grid01) assessmentRegisterTraining.grid01.destroy();
+				if (registerTraining.dataView02) registerTraining.dataView02.destroy();
+				if (registerTraining.grid01) registerTraining.grid01.destroy();
 
-				assessmentRegisterTraining.columns02 = [
+				registerTraining.columns02 = [
 					{id: "no"             ,name: "No."        ,field: "no"              ,maxWidth:  40  ,cssClass: "text-center" ,resizable: false ,sortable: false},
 					{id: "nyeondo"        ,name: "연도"        ,field: "nyeondo"         ,minWidth: 100  ,hidden: true},
 					{id: "gwajeongGb"     ,name: "과정구분"     ,field: "gwajeongGb"      ,minWidth: 100  ,hidden: true},
@@ -245,12 +245,12 @@
 					{id: "bigo"           ,name: "비고"        ,field: "bigo"           ,minWidth: 60   ,cssClass: ""           ,resizable: true ,sortable: false},
 				];
 
-				assessmentRegisterTraining.dataView02 = new Slick.Data.DataView({ inlineFilters: true });
-				assessmentRegisterTraining.grid01 = new Slick.Grid("#assessmentRegisterTraining-myGrid01", assessmentRegisterTraining.dataView02, assessmentRegisterTraining.columns02, assessmentRegisterTraining.options02);
-				assessmentRegisterTraining.grid01.setSelectionModel(new Slick.RowSelectionModel());
+				registerTraining.dataView02 = new Slick.Data.DataView({ inlineFilters: true });
+				registerTraining.grid01 = new Slick.Grid("#registerTraining-myGrid01", registerTraining.dataView02, registerTraining.columns02, registerTraining.options02);
+				registerTraining.grid01.setSelectionModel(new Slick.RowSelectionModel());
 
-				assessmentRegisterTraining.resizer02 = new Slick.Plugins.Resizer({
-					container: '#assessmentRegisterTraining-myContainer01',
+				registerTraining.resizer02 = new Slick.Plugins.Resizer({
+					container: '#registerTraining-myContainer01',
 					rightPadding: 0,    
 					bottomPadding: 30,  
 					minHeight: 100,     
@@ -258,41 +258,41 @@
 				}
 
 				);
-				assessmentRegisterTraining.grid01.registerPlugin(assessmentRegisterTraining.resizer02);
+				registerTraining.grid01.registerPlugin(registerTraining.resizer02);
 				
 				// 총 건수 초기화
-				$('#assessmentRegisterTraining').find('#rowCnt01').text("총 0 건");	    
+				$('#registerTraining').find('#rowCnt01').text("총 0 건");	    
 
 				//---------------------------------------------------
 				// 그리드 이벤트 처리
 				//---------------------------------------------------
-				assessmentRegisterTraining.dataView02.onRowsOrCountChanged.subscribe(function (e, args) {
-					assessmentRegisterTraining.grid01.updateRowCount();
-					assessmentRegisterTraining.grid01.render();
+				registerTraining.dataView02.onRowsOrCountChanged.subscribe(function (e, args) {
+					registerTraining.grid01.updateRowCount();
+					registerTraining.grid01.render();
 					
 					// 총 건수 표시
-					$('#assessmentRegisterTraining').find('#rowCnt01').text("총 " + args.itemCount + " 건");
+					$('#registerTraining').find('#rowCnt01').text("총 " + args.itemCount + " 건");
 				});
 				
-				assessmentRegisterTraining.dataView02.onRowsChanged.subscribe(function (e, args) {
-					assessmentRegisterTraining.grid01.invalidateRows(args.rows);
-					assessmentRegisterTraining.grid01.render();
+				registerTraining.dataView02.onRowsChanged.subscribe(function (e, args) {
+					registerTraining.grid01.invalidateRows(args.rows);
+					registerTraining.grid01.render();
 				});
 				
-				assessmentRegisterTraining.grid01.onSort.subscribe(function (e, args) {
+				registerTraining.grid01.onSort.subscribe(function (e, args) {
 					sortCol = args.sortCol.field;
 					
 					// using native sort with comparer
-					assessmentRegisterTraining.dataView02.sort(comparer, args.sortAsc);
+					registerTraining.dataView02.sort(comparer, args.sortAsc);
 				});
 
-				assessmentRegisterTraining.grid01.onCellChange.subscribe(function (e, args) {
+				registerTraining.grid01.onCellChange.subscribe(function (e, args) {
 					// 해당 Row의 stat="R" 이면 "U"로 변경
-					if (args.item.stat == "R") assessmentRegisterTraining.dataView02.items[args.row].stat = "U";
+					if (args.item.stat == "R") registerTraining.dataView02.items[args.row].stat = "U";
 				});
 				
-				assessmentRegisterTraining.grid01.onSelectedRowsChanged.subscribe(function (e, args) {
-					var item = assessmentRegisterTraining.dataView02.getItem(args.rows[0]);
+				registerTraining.grid01.onSelectedRowsChanged.subscribe(function (e, args) {
+					var item = registerTraining.dataView02.getItem(args.rows[0]);
 				});
 			},
 			//---------------------------------------------------
@@ -302,10 +302,10 @@
 				var ajaxOption = {
 						url : contextRoot + "/supervisor/system/auth/userAuthMng/selectUserList.do",
 						data : {
-							s_userId	: $('#assessmentRegisterTraining').find("#s_userId").val(),
-							s_userNm	: $('#assessmentRegisterTraining').find("#s_userNm").val(),
+							s_userId	: $('#registerTraining').find("#s_userId").val(),
+							s_userNm	: $('#registerTraining').find("#s_userNm").val(),
 						},
-						success : assessmentRegisterTraining.selectListCallback01
+						success : registerTraining.selectListCallback01
 				};
 				ajaxRequest(ajaxOption);
 			},
@@ -314,15 +314,15 @@
 			},
 			selectList02 : function(item) {
 				var paramMap = new ParamMap();  // ParamMap 객체 생성
-				paramMap.put("nyeondo", $('#assessmentRegisterTraining').find("#s_year").val());
-				paramMap.put("gwajeongGb", $('#assessmentRegisterTraining').find("#s_gwajeongGb").val());
-				paramMap.put("chasu", $('#assessmentRegisterTraining').find("#s_hunryeonChasu").val());
-				paramMap.put("gwamokCd", $('#assessmentRegisterTraining').find("#s_gwamokCd").val());
+				paramMap.put("nyeondo", $('#registerTraining').find("#s_year").val());
+				paramMap.put("gwajeongGb", $('#registerTraining').find("#s_gwajeongGb").val());
+				paramMap.put("chasu", $('#registerTraining').find("#s_hunryeonChasu").val());
+				paramMap.put("gwamokCd", $('#registerTraining').find("#s_gwamokCd").val());
 
 				var ajaxOption = {
 					url : contextRoot + "/assessment/assessment/standard/registerTask/selectGwajeList.do",
 					data : paramMap,
-					success : assessmentRegisterTraining.selectListCallback02
+					success : registerTraining.selectListCallback02
 				};
 				ajaxRequest(ajaxOption);
 			},
@@ -340,31 +340,31 @@
 				var ajaxOption = {
 					url : contextRoot + "/assessment/assessment/standard/registerChecklist/selectSubjectDetailList.do",
 					data : item,
-					success : assessmentRegisterTraining.selectListCallback03
+					success : registerTraining.selectListCallback03
 				};
 				ajaxRequest(ajaxOption);
 			},
 			selectListCallback03 : function(responseData, resultList) {
 				console.log(responseData)
 				if (responseData.resultCode === "0" && resultList && resultList.length > 0) {
-					assessmentRegisterTraining.initGrid01();
+					registerTraining.initGrid01();
 					
-					assessmentRegisterTraining.data02 = resultList;
+					registerTraining.data02 = resultList;
 					
-					for (var i = 0; i < assessmentRegisterTraining.data02.length; i++){
-						assessmentRegisterTraining.data02[i].stat = "R";
-						assessmentRegisterTraining.data02[i].id = "id_" + i;
-						assessmentRegisterTraining.data02[i].no = i + 1;
-						assessmentRegisterTraining.data02[i].sort = (assessmentRegisterTraining.data02[i].sort) ? assessmentRegisterTraining.data02[i].sort + "" : "";
+					for (var i = 0; i < registerTraining.data02.length; i++){
+						registerTraining.data02[i].stat = "R";
+						registerTraining.data02[i].id = "id_" + i;
+						registerTraining.data02[i].no = i + 1;
+						registerTraining.data02[i].sort = (registerTraining.data02[i].sort) ? registerTraining.data02[i].sort + "" : "";
 					}
-					assessmentRegisterTraining.dataView02.beginUpdate();
-					assessmentRegisterTraining.dataView02.setItems(assessmentRegisterTraining.data02);
-					assessmentRegisterTraining.dataView02.endUpdate();
+					registerTraining.dataView02.beginUpdate();
+					registerTraining.dataView02.setItems(registerTraining.data02);
+					registerTraining.dataView02.endUpdate();
 					
-					assessmentRegisterTraining.grid01.setFocus();
-					assessmentRegisterTraining.grid01.invalidate();
+					registerTraining.grid01.setFocus();
+					registerTraining.grid01.invalidate();
 					
-					assessmentRegisterTraining.grid01.setActiveCell(0, 0);
+					registerTraining.grid01.setActiveCell(0, 0);
 				} 
 			},
 		}	
