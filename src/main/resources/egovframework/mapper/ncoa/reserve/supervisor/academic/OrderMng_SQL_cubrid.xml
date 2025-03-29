@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+<mapper namespace="reserve.supervisor.academic.orderMng">
+
+	<!-- 교육과정별 기수 리스트 가져오기 -->
+	<select id="selectOrderList" parameterType="map" resultType="egovMap">
+		select
+			NYEONDO,
+			GWAJEONG_GB,
+			CHASU,
+			SINBUN_GB,
+			GISU,
+			HUNRYEON_NM,
+			to_char(to_date(decode(START_DT, '00000000', null, '', null, START_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as START_DT,
+			to_char(to_date(decode(END_DT, '00000000', null, '', null, END_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as END_DT,
+			JUSU,
+			BIGO
+		from
+			MA_HUNRYEON_ILJEONG_M
+		where 1=1
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
+		and NYEONDO = #{s_year}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+		and GWAJEONG_GB = #{s_gwajeongGb}
+		</if>
+	</select>
+	
+	<!-- 수기성적내역 존해 확인 -->
+	<select id="checkCount1" parameterType="map" resultType="int">
+		select	count(*) as CNT
+		  from MA_SUJI_JEOMSU_M
+		 where NYEONDO = #{nyeondo}
+		   and GWAJEONG_GB = #{gwajeongGb}
+		   and CHASU = #{chasu}
+	</select>
+	
+	<!-- 학습활동평가 존해 확인 -->
+	<select id="checkCount2" parameterType="map" resultType="int">
+		select	count(*) as CNT
+		  from MA_SUGANG_M
+		 where NYEONDO = #{nyeondo}
+		   and GWAJEONG_GB = #{gwajeongGb}
+		   and CHASU = #{chasu}
+	</select>
+
+	<!-- 종합평가 응시 내역 존해 확인 -->
+	<select id="checkCount3" parameterType="map" resultType="int">
+		select	count(*) as CNT
+		  from MA_JONGHAP_GIBON_M
+		 where NYEONDO = #{nyeondo}
+		   and GWAJEONG_GB = #{gwajeongGb}
+		   and CHASU = #{chasu}
+	</select>
+	
+	<!-- 입교처리된 교육생 존해 확인 -->
+	<select id="checkCount4" parameterType="map" resultType="int">
+		select	count(*) as CNT
+		  from MA_HUNRYEON_DAESANG_M
+		 where NYEONDO = #{nyeondo}
+		   and GWAJEONG_GB = #{gwajeongGb}
+		   and CHASU = #{chasu}
+		   and IPGYO_YN = 'Y'
+	</select>
+	
+	<!-- 기수별 교육생 등록 확인 -->
+	<select id="checkCount5" parameterType="map" resultType="int">
+		select	count(*) as CNT
+		  from MA_HUNRYEON_DAESANG_M
+		 where NYEONDO = #{nyeondo}
+		   and GWAJEONG_GB = #{gwajeongGb}
+		   and CHASU = #{chasu}
+	</select>
+	
+	<!-- 교육과정별 기수 삭제 -->
+	<delete id="deleteOrder" parameterType="map">
+	delete from MA_HUNRYEON_DAESANG_M
+	 where NYEONDO = #{nyeondo}
+	 and GWAJEONG_GB = #{gwajeongGb}
+	 and CHASU = #{chasu};
+
+	delete from MA_HUNRYEON_ILJEONG_M
+	 where NYEONDO = #{nyeondo}
+	 and GWAJEONG_GB = #{gwajeongGb}
+	 and CHASU = #{chasu};
+	</delete>	
+
+	<!-- 교육과정별 기수 저장 -->
+	<update id="saveOrder" parameterType="map">
+		<foreach collection="dataList" item="item" separator=" ">		
+			<if test='item.stat == "C"'>
+				insert into MA_HUNRYEON_ILJEONG_M
+				(
+					NYEONDO,
+					GWAJEONG_GB,
+					CHASU,
+					UPDATE_ID,
+					UPDATE_DT,
+					UPDATE_PG,
+					UPDATE_IP,
+					INPUT_ID,
+					INPUT_DT,
+					SINBUN_GB,
+					GISU,
+					HUNRYEON_NM,
+					START_DT,
+					END_DT,
+					JUSU,
+					BIGO
+				)
+				values
+				(
+				    #{item.nyeondo},
+				    #{item.gwajeongGb},
+				    (select nvl(max(CHASU), 0) + 1 from MA_HUNRYEON_ILJEONG_M where NYEONDO = #{item.nyeondo} and GWAJEONG_GB = #{item.gwajeongGb}),
+				    #{item.updateId},
+				    SYSTIMESTAMP,
+				    #{item.updatePg},
+				    #{item.updateIp},
+				    #{item.inputId},
+				    SYSTIMESTAMP,
+				    #{item.sinbunGb},
+				    #{item.gisu},
+				    #{item.hunryeonNm},
+				    replace(#{item.startDt}, '-', ''),
+				    replace(#{item.endDt}, '-', ''),
+				    #{item.jusu},
+				    #{item.bigo}
+				);
+			</if>
+			<if test='item.stat == "U"'>
+				update MA_HUNRYEON_ILJEONG_M
+				   set SINBUN_GB = #{item.sinbunGb}
+				    , GISU = #{item.gisu}
+				    , HUNRYEON_NM = #{item.hunryeonNm}
+				    , START_DT = replace(#{item.startDt}, '-', '')
+				   	, END_DT = replace(#{item.endDt}, '-', '')
+				   	, JUSU = #{item.jusu
+				   	, BIGO = #{item.bigo}
+				    , UPDATE_ID = #{item.updateId}
+				    , UPDATE_DT = SYSTIMESTAMP
+				    , UPDATE_PG = #{item.updatePg}
+				    , UPDATE_IP = #{item.updateIp}
+				 where 1=1
+				 and NYEONDO = #{item.nyeondo}
+				 and GWAJEONG_GB = #{item.gwajeongGb}
+				 and CHASU = #{item.chasu};
+			</if>
+		</foreach>
+	</update>	
+
+</mapper>
