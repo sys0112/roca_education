@@ -1,4 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+	<link rel="stylesheet" href="${contextRoot}/resources/ncoa/css/sidebar.css" />
 	<div class="sidebarWrap" data-simplebar="true">
 		<%-- <div class="sidebar-header">
 			<div>
@@ -50,9 +51,9 @@
 		//==================================================
 		// 전역변수
 		//==================================================
-		var gFavorite = "N";	// 즐겨찾기 메뉴 여부
-		var gMenuNm1 = "";		// 대분류
-		var gMenuNm2 = "";		// 중분류
+		var gFavorite = "N";   // 즐겨찾기 메뉴 여부
+		var gMenuNm1 = "";      // 대분류
+		var gMenuNm2 = "";      // 중분류
 
 		// Left Menu 가져오기
 		function selectMenuLeft(eopmuCd, nm1, nm2) {
@@ -92,29 +93,41 @@
 
 		var TaskNameFormatter = function (row, cell, value, columnDef, dataContext) {
 			if (value == null || value == undefined || dataContext === undefined) { return ""; }
-
 			value = value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-			var spacer = "<span style='display:inline-block;height:1px;width:" + (15 * (dataContext["menuLevel"] - 1)) + "px'></span>";
+			var spacer = "<span class='spanafter' style='" + (15 * (dataContext["menuLevel"] - 1)) + "px'></span>";
 			var idx = dataView.getIdxById(dataContext.id);
+
+			// Wrap value in span with bg-danger if parent is -1
+			var formattedValue = dataContext.parent === -1 ?
+				"<span class='spanParentClass'>" + value + "</span>" : value;
+
 			if (data[idx + 1] && data[idx + 1].menuLevel > data[idx].menuLevel) {
 				if (dataContext._collapsed) {
-					return spacer + " <span class='toggleMenu sgi sgi-plus-box-outline'></span>" + value;
+					// return spacer + formattedValue + " <span class='toggleMenu sgi sgi-plus-box-outline'></span>";
+					return spacer + formattedValue + `<img class="toggleMenu" src="${contextRoot}/resources/ncoa/images/arrowUp.svg" alt="탭메뉴">`;
+
 				} else {
-
-					return spacer + " <span class='toggleMenu sgi sgi-minus-box-outline'></span>" + value;
+					return spacer + formattedValue + `<img class="toggleMenu" src="${contextRoot}/resources/ncoa/images/arrowDown.svg" alt="탭메뉴">`;
 				}
-
 			} else {
-				return spacer + " <span class='toggleMenu'></span>" + value;
+				return spacer + formattedValue + " <span class='toggleMenu'></span>";
 			}
-			console.log(value)
 		};
 
 		var dataView;
 		var grid;
 		var data = [];
 		var columns = [
-			{ id: "title", name: "Title", field: "title", width: 300, cssClass: "cell-title", formatter: TaskNameFormatter, editor: Slick.Editors.Text, validator: requiredFieldValidator },
+			{
+				id: "title",
+				name: "Title",
+				field: "title",
+				width: 300,
+				cssClass: "cell-title",
+				formatter: TaskNameFormatter,
+				editor: Slick.Editors.Text,
+				validator: requiredFieldValidator,
+			}
 		];
 
 		var options = {
@@ -182,7 +195,6 @@
 			}
 		});
 
-		// wire up model events to drive the grid
 		dataView.onRowCountChanged.subscribe(function (e, args) {
 			grid.updateRowCount();
 			grid.render();
@@ -193,4 +205,25 @@
 			grid.render();
 		});
 
+		var cellCssStyles = {
+			"danger-cells": {}
+		};
+
+		function addDivAtcToParent() {
+			// bg-danger 클래스를 가진 모든 요소를 찾음
+			$(".spanParentClass").each(function () {
+				// 부모 요소에 divAtc 클래스를 추가
+				$(this).parent().parent().addClass("tabTitle");
+			});
+		}
+
+		grid.onRendered.subscribe(function () {
+			addDivAtcToParent();
+		});
+		$(".grid-canvas").find(".slick-cell").remove();
+
+		var gridOptions = grid.getOptions();
+		gridOptions.rowHeight = 40;  // 원하는 높이 설정
+		grid.setOptions(gridOptions);
+		grid.render();
 	</script>
