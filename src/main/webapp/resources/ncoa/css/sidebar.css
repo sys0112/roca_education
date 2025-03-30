@@ -1,0 +1,73 @@
+#menuGrid .grid-canvas > .tabTitle {
+  background-color: #fff;
+  /* padding: 20px 10px; */
+  /* height: auto; */
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #d7d8dc;
+}
+
+#menuGrid .grid-canvas {
+  background-color: #f8f8f8;
+}
+
+#menuGrid .tabTitle > div {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+#menuGrid .tabTitle > div .toggleMenu {
+  margin-right: 0;
+  margin-left: auto;
+}
+
+#menuGrid .grid-canvas > .tabTitle span.spanParentClass {
+  font-size: 15px;
+  margin-left: 15px;
+  font-weight: 600;
+  color: #79838d;
+}
+
+#menuGrid .tabTitle > div span.spanafter {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 70%;
+  width: 5px;
+  background-color: #4a84ff;
+  border-radius: 1px;
+}
+
+#menuGrid .grid-canvas > div {
+  display: flex;
+  align-items: center;
+  /* padding: 10px; */
+  /* height: auto !important; */
+
+  /* position: sticky !important; */
+}
+
+#menuGrid .grid-canvas > div > div {
+  height: auto !important;
+  /* position: sticky !important; */
+  cursor: pointer;
+  font-size: 14px;
+}
+
+#menuGrid .slick-cell {
+  border-style: none;
+  background-color: transparent !important;
+}
+
+#menuGrid .grid-canvas > div {
+  background-color: #f8f8f8 !important;
+}
+
+#menuGrid {
+}
+
+.slick-row {
+  /* top: auto !important; */
+}

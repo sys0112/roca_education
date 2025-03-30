@@ -11,13 +11,13 @@
 		    A.JAKSEONG_ID,
 		    A.JAKSEONG_BUSEO_CD,
 		    to_char(to_date(decode(A.SAYONG_START_DT, '00000000', null, '', null, A.SAYONG_START_DT), 'YYYYMMDD'), 'YYYY-MM-DD') || ' '
-		    || left(SAYONG_START_TIME,2)||':'||right(SAYONG_START_TIME,2) as SAYONG_START_F,
+		    || left(A.SAYONG_START_TIME,2)||':'||right(A.SAYONG_START_TIME,2) as SAYONG_START_F,
 		    to_char(to_date(decode(A.SAYONG_END_DT, '00000000', null, '', null, A.SAYONG_END_DT), 'YYYYMMDD'), 'YYYY-MM-DD') || ' '
-		    || left(SAYONG_START_TIME,2)||':'||right(SAYONG_START_TIME,2) as SAYONG_END_F
+		    || left(A.SAYONG_START_TIME,2)||':'||right(A.SAYONG_START_TIME,2) as SAYONG_END_F,
 		    to_char(to_date(decode(A.SAYONG_START_DT, '00000000', null, '', null, A.SAYONG_START_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as SAYONG_START_DT,
-		    left(SAYONG_START_TIME,2)||':'||right(SAYONG_START_TIME,2) as SAYONG_START_TIME,
+		    left(A.SAYONG_START_TIME,2)||':'||right(A.SAYONG_START_TIME,2) as SAYONG_START_TIME,
 		    to_char(to_date(decode(A.SAYONG_END_DT, '00000000', null, '', null, A.SAYONG_END_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as SAYONG_END_DT,
-		    left(SAYONG_END_TIME,2)||':'||right(SAYONG_END_TIME,2) as SAYONG_END_TIME,
+		    left(A.SAYONG_END_TIME,2)||':'||right(A.SAYONG_END_TIME,2) as SAYONG_END_TIME,
 		    A.YONGDO,
 		    A.BIGO,
 		    A.JINHAENG_SANGTAE,
@@ -158,7 +158,13 @@
 			substr(A.SINCHEONG_DT, 1, 4) as CHEONGGU_YEAR,
 			B.HUNRYEON_NM as HUNRYEON_CHASU_NM,
 			C.GWAMOK_NM,
-		    (select USER_NM from CS_USERLIST_V Z where Z.USER_ID = A.JAKSEONG_ID) as JAKSEONG_NM
+		    coalesce (
+					(select USER_NM from cs_users_v1 where USER_ID = A.JAKSEONG_ID),
+					(select USER_NM from cs_users_v2 where USER_ID = A.JAKSEONG_ID),
+					(select USER_NM from cs_users_v3 where USER_ID = A.JAKSEONG_ID),
+					(select USER_NM from cs_users_v4 where USER_ID = A.JAKSEONG_ID)
+			) as JAKSEONG_NM,
+			(select BUSEO_NM from CS_BUSEO_M Z where Z.BUSEO_CD = A.JAKSEONG_BUSEO_CD) as JAKSEONG_BUSEO_NM
 		from
 			ES_JANGBI_DAEYEO_MST_M A
 			left outer join AA_HUNRYEON_ILJEONG_M B on A.HUNRYEON_NYEONDO = B.NYEONDO
