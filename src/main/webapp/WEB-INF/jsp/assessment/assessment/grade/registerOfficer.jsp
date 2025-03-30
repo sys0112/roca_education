@@ -134,10 +134,12 @@
 						<div
 							class="col-4 fw-bold d-flex align-items-center justify-content-center"
 							style="background-color: #cfe2ff;">평가내용</div>
-						<div class="col-8 d-flex align-items-start ps-2 py-1">
+						<div class="col-8 d-flex align-items-start ps-2 py-1" style="height: 100px;">
 							<div
-								class="w-100 h-100 d-flex align-items-center justify-content-center"
-								style="min-height: 90px; white-space: pre-wrap;">PYEONGGA_NAEYONG</div>
+								id="pyeonggaNaeyong"
+								class="w-100 h-100"
+								style="overflow-y: auto; white-space: pre-wrap; padding: 5px; box-sizing: border-box;">
+							</div>
 						</div>
 					</div>
 				</div>
@@ -154,8 +156,32 @@
 									class="fw-bold d-flex align-items-center justify-content-center h-100 gap-2"
 									style="background-color: #cfe2ff; width: 115px; box-sizing: border-box;">과제특성</label>
 								<div class="d-flex align-items-center flex-grow-1">
-									<input type="checkbox" class="form-check-input"
-										style="box-sizing: border-box;"> <span class="ms-2">BAEJEOM</span>
+									<div class="d-flex gap-4  flex-ROW">
+										<div class="form-check">
+											<input type="checkbox" class="form-check-input" style="box-sizing: border-box;">
+											<label class="form-check-label ms-2">L&T</label>
+										</div>
+										<div class="form-check">
+											<input type="checkbox" class="form-check-input" style="box-sizing: border-box;">
+											<label class="form-check-label ms-2">행동화</label>
+										</div>
+										<div class="form-check">
+											<input type="checkbox" class="form-check-input" style="box-sizing: border-box;">
+											<label class="form-check-label ms-2">토의</label>
+										</div>
+										<div class="form-check">
+											<input type="checkbox" class="form-check-input" style="box-sizing: border-box;">
+											<label class="form-check-label ms-2">과제물</label>
+										</div>
+										<div class="form-check">
+											<input type="checkbox" class="form-check-input" style="box-sizing: border-box;">
+											<label class="form-check-label ms-2">요약</label>
+										</div>
+										<div class="form-check">
+											<input type="checkbox" class="form-check-input" style="box-sizing: border-box;">
+											<label class="form-check-label ms-2">후행평가</label>
+										</div>
+									</div>
 								</div>
 							</div>
 						</div>
@@ -166,29 +192,26 @@
 								<label
 									class="fw-bold d-flex align-items-center justify-content-center h-100"
 									style="background-color: #cfe2ff; width: 115px; box-sizing: border-box;">평가배점</label>
-								<div class="d-flex align-items-center flex-grow-1">
-									<span class="ms-2">BAEJEOM</span>
+								<div class="d-flex align-items-center justify-content-center flex-grow-1">
+									<span id = "baejeom" class="ms-2"></span>
 								</div>
 							</div>
 							<div class="col-4 d-flex align-items-center h-100 flex-nowrap">
 								<label
 									class="fw-bold d-flex align-items-center justify-content-center h-100"
 									style="background-color: #cfe2ff; width: 115px; box-sizing: border-box;">평가방법</label>
-								<div class="d-flex align-items-center flex-grow-1">
-									<select class="form-select form-select-sm"
-										style="border: none; box-sizing: border-box;">
-										<option>PYONGGA_METH</option>
-									</select>
+								<div class="d-flex align-items-center justify-content-center flex-grow-1">
+									<span id = "panjeongMethod" style="border: none; box-sizing: border-box;"> </span>
 								</div>
 							</div>
 							<div class="col-4 d-flex align-items-center h-100 flex-nowrap">
 								<label
-									class="fw-bold d-flex align-items-center justify-content-center h-100"
+									class="fw-bold d-flex align-items-center justify-content-center h-100 gap-2"
 									style="background-color: #cfe2ff; width: 115px; box-sizing: border-box;">가감점사용</label>
-								<div
-									class="d-flex align-items-center justify-content-center flex-grow-1">
+								<div class="d-flex align-items-center justify-content-center flex-grow-1 gap-2">
 									<input type="checkbox" class="form-check-input"
-										id="gamjeomTypeNm" style="box-sizing: border-box;">
+										id="gamjeomUse" style="box-sizing: border-box;">
+									<span id = "gamjeomUseNm" style="box-sizing: border-box;"></span>
 								</div>
 							</div>
 						</div>
@@ -199,32 +222,24 @@
 								<label
 									class="fw-bold d-flex align-items-center justify-content-center h-100"
 									style="background-color: #cfe2ff; width: 115px; box-sizing: border-box;">평가구분</label>
-								<div class="d-flex align-items-center flex-grow-1">
-									<select class="form-select form-select-sm"
-										style="border: none; box-sizing: border-box;">
-										<option>PYEONGGA_GB</option>
-									</select>
+								<div class="d-flex align-items-center justify-content-center flex-grow-1">
+									<span id="pyeonggaGb"></span>
 								</div>
 							</div>
 							<div class="col-4 d-flex align-items-center h-100 flex-nowrap">
 								<label
 									class="fw-bold d-flex align-items-center justify-content-center h-100"
 									style="background-color: #cfe2ff; width: 115px; box-sizing: border-box;">입력방법</label>
-								<div class="d-flex align-items-center flex-grow-1">
-									<select class="form-select form-select-sm"
-										style="border: none; box-sizing: border-box;">
-										<option>INPUT_METHOD</option>
-									</select>
+								<div class="d-flex align-items-center justify-content-center flex-grow-1">
+									<span id="inputMethodNm"></span>
 								</div>
 							</div>
 							<div class="col-4 d-flex align-items-center h-100 flex-nowrap">
 								<label
 									class="fw-bold d-flex align-items-center justify-content-center h-100"
 									style="background-color: #cfe2ff; width: 115px; box-sizing: border-box;">가감점기준</label>
-								<div class="d-flex align-items-center flex-grow-1">
-									<input type="text" class="form-control form-control-sm"
-										style="border: none; box-sizing: border-box;"
-										value="GAMJEOM_TYPE_NM">
+									<div class="d-flex align-items-center justify-content-center flex-grow-1">
+									<span id="gamjeomScore"></span>
 								</div>
 							</div>
 						</div>
@@ -267,7 +282,7 @@
 		<div class="col-md-1">
 			<div class="form-check">
 				<input class="form-check-input" type="checkbox" id="submitStatus" name="submitStatus">
-				<label class="form-check-label" for="submitStatus">열외여부</label>
+				<label class="form-check-label" for="submitStatus">열외자만 보기</label>
 			</div>
 		</div>
 		<div class="col-auto">
@@ -314,7 +329,7 @@
 </div>
 <script>	
 	$(document).ready(function() {
-				//---------------------------------------------------
+		//---------------------------------------------------
 		// 이벤트 핸들러
 		//---------------------------------------------------
 		$('#registerOfficer').find("#s_year").on("change", function(e) {
@@ -373,7 +388,6 @@
 			}
 		});
 
-
 		// 조회
 		$('#registerOfficer').find("#btnSelect01").on("click", function() {
 			registerOfficer.selectList01();
@@ -384,6 +398,7 @@
 		$('#registerOfficer').find("#btnSelect03").on("click", function() {
 			registerOfficer.selectList03();
 		});
+		
 		function mergeFormatter(row, cell, value, columnDef, dataContext) {
 		// 첫 번째 행이 아니고, 이전 행의 gwamokNm과 동일하면 빈 문자열 반환
 			if (row > 0) {
@@ -436,8 +451,14 @@
 
 				registerOfficer.columns01 = [
 					{id: "no", name: "No.", field: "no", maxWidth: 40, cssClass: "text-center", resizable: false, sortable: false},
-					{id: "gwamokNm", name: "과목명", field: "gwamokNm", minWidth: 100, cssClass: "", resizable: true, sortable: false, formatter: mergeFormatter},
-					{id: "gwajeNoNm", name: "세부과제", field: "gwajeNoNm", minWidth: 100, cssClass: "", resizable: true, sortable: false},
+
+					// 과목명 - 그룹핑
+					{id: "gwamokNm", name: "과목명", field: "gwamokNm", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false, formatter: mergeFormatter},
+
+					// 세부과제명으로 두 번째 열 변경
+					{id: "gwajeNm", name: "세부과제명", field: "gwajeNm", minWidth: 150, cssClass: "", resizable: true, sortable: false},
+
+					// 평가방법
 					{id: "panjeongMethod", name: "평가", field: "panjeongMethod", minWidth: 60, cssClass: "text-center", resizable: true, sortable: false,
 						formatter: function(row, cell, value, columnDef, dataContext) {
 							if(value == "01") return "절대평가";
@@ -445,6 +466,7 @@
 							else return "";
 						}
 					},
+					// 배점
 					{id: "baejeom", name: "점수", field: "baejeom", minWidth: 60, cssClass: "text-center", resizable: true, sortable: false}
 				];
 
@@ -487,14 +509,99 @@
 				registerOfficer.grid01.onDblClick.subscribe(function (e, args) {
 					var item = registerOfficer.dataView01.getItem(args.row);
 					if (item) {
-						// 세부과제 더블클릭 처리
+						registerOfficer.drawRank(item);
+						registerOfficer.drawSebu(item);	
+						registerOfficer.drawRange(item);
 					}
 				});
 			},
+			
+			initGrid02 : function(resultList) {
+				if (registerOfficer.dataView02) registerOfficer.dataView02.destroy();
+				if (registerOfficer.grid02) registerOfficer.grid02.destroy();
+				
+				registerOfficer.columns02 = [
+					{id: "no"			,name: "No."		,field: "no"			,maxWidth:  40	,cssClass: "text-center",resizable: false	,sortable: false},
+					{id: "rankCd"		,name: "등급코드"		,field: "rankCd"		,minWidth:  80	,cssClass: "text-center",resizable: true	,sortable: false},
+					{id: "rankNm"		,name: "등급명"		,field: "rankNm"		,minWidth: 100	,cssClass: ""			,resizable: true	,sortable: false	,editor: Slick.Editors.Text},
+					{id: "rankNaeyong"	,name: "등급별 평가기준"	,field: "rankNaeyong"	,minWidth: 200	,cssClass: ""			,resizable: true	,sortable: false	,editor: Slick.Editors.Text},
+					{id: "baejeomBiyul"	,name: "배점비율"		,field: "baejeomBiyul"	,minWidth:  80	,cssClass: "text-center",resizable: false	,sortable: false	,editor: Slick.Editors.Float	,inputFormat: "num-dot"},
+				];
 
+				// instantiate SlickGrid and SlickDataView
+				registerOfficer.dataView02 = new Slick.Data.DataView({ inlineFilters: true });
+				registerOfficer.grid02 = new Slick.Grid("#registerOfficer-myGrid02", registerOfficer.dataView02, registerOfficer.columns02, registerOfficer.options02);
+				registerOfficer.grid02.setSelectionModel(new Slick.RowSelectionModel());
+
+				var detailAreaHeight = $('#registerOfficer').find('#detailArea').height();
+				registerOfficer.resizer02 = new Slick.Plugins.Resizer({
+					container: '#registerOfficer-myContainer02', // DOM element selector, can be an ID or a class name
+				
+					// optionally define some padding and dimensions
+					rightPadding: 0,    // defaults to 0
+					bottomPadding: 30,  // defaults to 20
+					minHeight: 100,     // defaults to 180
+					minWidth: 300,      // defaults to 300
+				
+					// you can also add some max values (none by default)
+					// maxHeight: 1000
+					// maxWidth: 2000
+				}
+				// the 2nd argument is an object and is optional
+				// you could pass fixed dimensions, you can pass both height/width or a single dimension (passing both would obviously disable the auto-resize completely)
+				// for example if we pass only the height (as shown below), it will use a fixed height but will auto-resize only the width
+				// { height: 300 }
+				);
+				registerOfficer.grid02.registerPlugin(registerOfficer.resizer02);
+				
+				// 총 건수 초기화
+				$('#registerOfficer').find('#rowCnt02').text("총 0 건");
+				
+				// 헤더 grouping 함수 있는 경우 실행
+				if (registerOfficer.createHeaderRow03) registerOfficer.createHeaderRow03();	    
+
+				//---------------------------------------------------
+				// 그리드 이벤트 처리
+				//---------------------------------------------------
+				registerOfficer.dataView02.onRowsOrCountChanged.subscribe(function (e, args) {
+					registerOfficer.grid02.updateRowCount();
+					registerOfficer.grid02.render();
+					
+					// 총 건수 표시
+					$('#registerOfficer').find('#rowCnt02').text("총 " + args.itemCount + " 건");
+				});
+				
+				registerOfficer.dataView02.onRowsChanged.subscribe(function (e, args) {
+					registerOfficer.grid02.invalidateRows(args.rows);
+					registerOfficer.grid02.render();
+				});
+				
+				registerOfficer.grid02.onSort.subscribe(function (e, args) {
+					sortCol = args.sortCol.field;
+					
+					// using native sort with comparer
+					registerOfficer.dataView02.sort(comparer, args.sortAsc);
+				});
+
+				registerOfficer.grid02.onCellChange.subscribe(function (e, args) {
+					// 해당 Row의 stat="R" 이면 "U"로 변경
+					if (args.item.stat == "R") registerOfficer.dataView02.items[args.row].stat = "U";
+				});
+				
+				registerOfficer.grid02.onSelectedRowsChanged.subscribe(function (e, args) {
+					var item = registerOfficer.dataView02.getItem(args.rows[0]);
+				});
+7
+				registerOfficer.grid02.onDblClick.subscribe(function (e, args) {
+					var item = registerOfficer.dataView02.getItem(args.rows[0]);
+					if (item) {
+						// registerOfficer.selectList04(item);
+					}
+				});
+			},
 			initGridAll : function() {
 				this.initGrid01();
-				// registerOfficer.initGrid02();
+				this.initGrid02();
 			},
 
 			//---------------------------------------------------
@@ -527,49 +634,161 @@
 				});
 			},
 			selectList03 : function() {
+				var hunryeonChasu = $('#registerOfficer').find("#s_hunryeonChasu").val();
+				var gwamokCd = $('#registerOfficer').find("#s_gwamokCd").val();
+
+				if (!hunryeonChasu) {
+					alert("훈련명을 선택하세요.");
+					$('#registerOfficer').find("#s_hunryeonChasu").focus();
+					return;
+				}
+				// 조회 실행
 				var ajaxOption = {
 					url : contextRoot + "/assessment/assessment/standard/registerChecklist/selectSubjectList.do",
 					data : {
 						s_year: $('#registerOfficer').find("#s_year").val(),
 						s_gwajeongGb: $('#registerOfficer').find("#s_gwajeongGb").val(),
-						s_hunryeonChasu: $('#registerOfficer').find("#s_hunryeonChasu").val(),
+						s_hunryeonChasu: hunryeonChasu,
 						adminYn: "${LoginUserVO.assessmentAdminYn}",
 						userId: "${LoginUserVO.userId}"
 					},
 					success : function(responseData) {
 						if (responseData && responseData.resultList) {
 							var resultList = responseData.resultList;
-							// 결과 데이터 처리
-							// NYEONDO, GWAJEONG_GB, CHASU, GWAMOK_CD, GWAJE_CD, GWAJE_NO, 
-							// GWAJE_NM, GWAJE_NO_NM, BAEJEOM, BIGO, GWAMOK_NM, PANJEONG_METHOD 사용 가능
 							registerOfficer.selectList03Callback(responseData, resultList);
 						}
 					}
 				};
 				ajaxRequest(ajaxOption);
 			},
-			// resultList 데이터에 맞춰 그리드 행을 추가하는 콜백 함수
+			//resultList 데이터에 맞춰 그리드 행을 추가하는 콜백 함수
 			selectList03Callback : function(responseData, resultList) {
-				// 그리드 초기화
 				registerOfficer.initGrid01();
-				
-				// 각 행에 필요한 값 추가 (stat, id, no, sort)
-				for (var i = 0; i < resultList.length; i++){
-					resultList[i].stat = "R";
-					resultList[i].id = "id_" + i;
-					resultList[i].no = i + 1;
-					resultList[i].sort = resultList[i].sort ? resultList[i].sort + "" : "";
+				var count = 0;
+
+				for (var i = 0; i < resultList.length; i++) {
+					(function(item, idx) {
+						var ajaxOption = {
+							url : contextRoot + "/assessment/assessment/standard/registerChecklist/selectSubjectDetailList.do",
+							data : {
+								nyeondo   : $('#registerOfficer').find("#s_year").val(),
+								gwajeongGb: $('#registerOfficer').find("#s_gwajeongGb").val(),
+								chasu     : $('#registerOfficer').find("#s_hunryeonChasu").val(),
+								gwamokCd  : item.gwamokCd,
+								gwajeCd   : item.gwajeCd
+							},
+							success : function(responseData) {
+								item.subList = responseData.resultList || [];
+								if(item.subList.length > 0){
+									item.sebuGwajeCd = item.subList[0].sebuGwajeCd;
+									item.subList.forEach(function(subItem) {
+										for (var key in subItem) {
+											if (subItem.hasOwnProperty(key)) {
+												item[key] = subItem[key];
+											}
+										}
+									});
+								} else {
+									item.sebuGwajeCd = "";  // 없을 경우 공백 처리
+								}
+								count++;
+
+								// 모든 세부과제가 다 불러졌을 때만 grid 갱신
+								if (count === resultList.length) {
+									for (var j = 0; j < resultList.length; j++){
+										resultList[j].stat = "R";	
+										resultList[j].id = "id_" + j;
+										resultList[j].no = j + 1;
+										resultList[j].sort = resultList[j].sort ? resultList[j].sort + "" : "";
+									}
+
+									registerOfficer.dataView01.beginUpdate();
+									registerOfficer.dataView01.setItems(resultList);
+									registerOfficer.dataView01.endUpdate();
+									registerOfficer.grid01.setFocus();
+									registerOfficer.grid01.invalidate();
+									registerOfficer.grid01.setActiveCell(0, 0);
+								}
+							}
+						};
+						ajaxRequest(ajaxOption);
+					})(resultList[i], i);
 				}
-				
-				// DataView 업데이트
-				registerOfficer.dataView01.beginUpdate();
-				registerOfficer.dataView01.setItems(resultList);
-				registerOfficer.dataView01.endUpdate();
-				
-				// 그리드에 포커스 및 활성 셀 설정
-				registerOfficer.grid01.setFocus();
-				registerOfficer.grid01.invalidate();
-				registerOfficer.grid01.setActiveCell(0, 0);
+			},
+			drawSebu : function(item) {
+				// 기존 텍스트 설정
+				$('#registerOfficer').find("#pyeonggaNaeyong").text(item.pyeonggaNaeyong);
+				$('#registerOfficer').find("#panjeongMethod").text(item.panjeongMethod == "01" ? "절대평가" : item.panjeongMethod == "02" ? "상대평가" : item.inputMethod);
+				$('#registerOfficer').find("#baejeom").text(item.baejeom);
+				$('#registerOfficer').find("#pyeonggaGbNm").prop("checked", item.pyeonggaGbNm === 'Y');
+				$('#registerOfficer').find("#pyeonggaGb").text(item.pyeonggaGbNm === 'Y' ? '사용' : '미사용');
+				$('#registerOfficer').find("#gamjeomScore").text(item.gamjeomJeomsu ? item.gamjeomJeomsu + "점" : '');
+				$('#registerOfficer').find("#inputMethodNm").text(item.inputMethodNm);
+				$('#registerOfficer').find("#gamjeomUse").prop("checked", item.gamjeomUse === 'Y');
+				$('#registerOfficer').find("#gamjeomUseNm").text(item.gamjeomUse === 'Y' ? '사용' : '미사용');
+
+
+				// 모든 체크박스 초기화
+				const checkboxes = $('#registerOfficer').find(".form-check-input");
+				checkboxes.prop('checked', false);
+
+				// gwajeTeukseong 값에 따라 해당 체크박스 체크
+				if (item.gwajeTeukseong) {
+					const checkboxMap = {
+						'01': 0, // L&T
+						'02': 1, // 행동화
+						'03': 2, // 토의
+						'04': 3, // 과제물
+						'05': 4  // 요약
+						// 후행평가는 별도 처리 필요시 '06': 5 추가
+					};
+
+					const index = checkboxMap[item.gwajeTeukseong];
+					if (index !== undefined) {
+						checkboxes.eq(index).prop('checked', true);
+					}
+				}
+
+				console.log("sebu item:", item);
+			},
+			drawRank : function(item) {
+				var ajaxOption = {
+					url : contextRoot + "/assessment/assessment/standard/registerChecklist/selectRankList.do",
+					data : {
+						nyeondo   : $('#registerOfficer').find("#s_year").val(),
+						gwajeongGb: $('#registerOfficer').find("#s_gwajeongGb").val(),
+						chasu     : $('#registerOfficer').find("#s_hunryeonChasu").val(),
+						gwamokCd  : item.gwamokCd,
+						gwajeCd   : item.gwajeCd,
+						sebuGwajeCd : item.sebuGwajeCd
+					},
+					success : function(responseData) {
+						registerOfficer.drawRankCallback(responseData, responseData.resultList || []);
+					}
+				};
+				ajaxRequest(ajaxOption);
+			},
+
+			drawRankCallback : function(responseData, resultList) {
+				// console.log("rank item:", resultList);
+				registerOfficer.initGrid02(resultList);   // resultList를 넘겨야 함
+
+				for (var j = 0; j < resultList.length; j++){
+					resultList[j].stat = "R";	
+					resultList[j].id = "id_" + j;
+					resultList[j].no = j + 1;
+				}
+
+				registerOfficer.dataView02.beginUpdate();
+				registerOfficer.dataView02.setItems(resultList);
+				registerOfficer.dataView02.endUpdate();
+				registerOfficer.grid02.setFocus();
+				registerOfficer.grid02.invalidate();
+				registerOfficer.grid02.setActiveCell(0, 0);
+			},
+			drawRange : function(item) {
+				selectDamdanglList
+				console.log("range item:", item);
 			}
 		}
 	})

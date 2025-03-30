@@ -343,6 +343,13 @@
 					registerTraining.grid01.onSelectedRowsChanged.subscribe(function (e, args) {
 						var item = registerTraining.dataView01.getItem(args.rows[0]);
 					});
+
+					registerTraining.grid01.onDblClick.subscribe(function (e, args) {
+						var item = registerTraining.dataView01.getItem(args.rows[0]);
+						if (item) {
+							console.log(item);
+						}
+					});
 				},
 	
 				initGridAll : function() {
