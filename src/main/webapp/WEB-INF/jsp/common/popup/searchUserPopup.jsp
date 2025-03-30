@@ -56,6 +56,9 @@
 $(function() {
 	// 모달 팝업 열림 이벤트
 	$("#searchUserModal").on('shown.bs.modal', function() {
+		// 그리드 초기화
+		searchUserModal.initGrid();
+
 		//---------------------------------------------------
 		// 검색조건 select 설정
 		//---------------------------------------------------
@@ -107,6 +110,8 @@ var searchUserModal = {
 	//---------------------------------------------------
 	createHeaderRow : function() {
 		var header = gridCommon.getHeader();
+	    var headerColumnWidthDiff = gridCommon.getHeaderColumnWidthDiff();
+	    const columns = gridCommon.getColumns();
 
 		var preHeaderPanelElm = gridCommon.getPreHeaderPanel();
 	    preHeaderPanelElm.innerHTML = "";
@@ -117,15 +122,13 @@ var searchUserModal = {
 	    preHeaderPanelElm.parentElement.classList.add("slick-group-header");
 	    preHeaderPanelElm.parentElement.classList.remove("slick-preheader-panel");
 	    
-	    var headerColumnWidthDiff = gridCommon.getHeaderColumnWidthDiff();
 	    var m, headerElm, lastColumnGroup = '', widthTotal = 0, mergeStartInfo = [];
-	    const columns = gridCommon.getColumns();
 
 	    for (var i = 0; i < columns.length; i++) {
 	    	m = columns[i];
 	    	
-	    	if ($("#searchUserModal").find("#" + m.id + "_colspan")[0]) {
-	    		header.removeChild($("#searchUserModal").find("#" + m.id + "_colspan")[0]);
+	    	if ($("#searchManualModal").find("#" + m.id + "_colspan")[0]) {
+	    		header.removeChild($("#searchManualModal").find("#" + m.id + "_colspan")[0]);
 	    	}
 	    	
     		if (m) {
@@ -147,7 +150,7 @@ var searchUserModal = {
 		            preHeaderPanelElm.appendChild(headerElm);
 		        }
 		        
-        		// 헤더 Merge 처리 시작 (단일행 헤더만 적용 가능)
+        		// 헤더 Merge 처리 시작
 		        if (i>0 && m.headerColspan && lastColumnGroup != m.columnGroup) {
 		        	// 병합 대상 첫번째 컬럼 정보
 		        	var info = {"id": m.id, "left": $("#"+ gridCommon.getHeaderColumn(m.id).id).position().left};
@@ -157,11 +160,17 @@ var searchUserModal = {
 		        if (m.headerColspan && (i == (columns.length-1) || m.columnGroup != columns[i+1].columnGroup)) {
 		        	var mergeCol = headerElm.cloneNode(true);
 		        	mergeCol.id = m.id + "_colspan";
-		        	mergeCol.classList.remove("slick-group-header-span");
+		        	//mergeCol.classList.remove("slick-group-header-span");
 		        	mergeCol.style.position = "absolute";
-		        	mergeCol.style.backgroundColor = "var(--alpine-header-bg-color,#f8f8f8)";
+		        	//mergeCol.style.backgroundColor = "var(--alpine-header-bg-color,#f8f8f8)";
 		        	mergeCol.style.left = mergeStartInfo.pop().left + "px";
 		        	header.appendChild(mergeCol);
+		        }
+		        
+		        if (m.headerColspan) {
+		        	// 헤더 Merge 대상 컬럼인 경우  height, top 조정
+		        	$("#"+ gridCommon.getHeaderColumn(m.id).id)[0].style.height = headerHeight + "px";
+		        	$("#"+ gridCommon.getHeaderColumn(m.id).id)[0].style.top = headerHeight + "px";
 		        }
 		        // 헤더 Merge 처리 끝
 
@@ -176,6 +185,10 @@ var searchUserModal = {
 	initGrid : function() {
 		if (dataViewCommon) dataViewCommon.destroy();
 		if (gridCommon) gridCommon.destroy();
+
+		// 헤더 높이 조절
+		optionsCommon.headerHeight = headerHeight;		// 헤더 높이 (멀티라인 헤더인 경우 headerHeight*2)
+		optionsCommon.createPreHeaderPanel = true;		// 헤더 grouping 사용하는 경우 사용되는 패널
 
 		columnsCommon = [
 		  	{id: "no"			,name: "No."	,field: "no"		,maxWidth:  60	,cssClass: "text-center",resizable: false	,sortable: false},

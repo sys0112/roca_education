@@ -449,7 +449,7 @@ var educationRegistEquipment = {
 		}
 
 		if (data.length == 0) {
-			warningModal.show("확인", "삭제할 데이터가 없습니다.");
+			warningModal.show("확인", "폐기처리할 데이터가 없습니다.");
 			return;
 		}
 		

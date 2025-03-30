@@ -39,14 +39,15 @@
 <!-- 					<input type="text" class="form-control form-control-sm" placeholder="작성부서 입력" name="s_jakseongBuseoCd" id="s_jakseongBuseoCd" title="작성부서명 입력" /> -->
 <!-- 				</div> -->
 				<div class="col-sm-auto">
-					<input type="number" class="form-control form-control-sm" name="s_year" id="s_year" title="훈련 년도" min="2000" max="2100" step="1" value="2025">
-
+				
+					<input type="number" size="4" maxlength="4" value="${SYSDATE.substring(0, 4)}" class="form-control form-control-sm" name="s_year" id="s_year" title="연도 입력" />
+					<input type="hidden" name="s_jucha" id="s_jucha"> 
 				</div>
 				<div class="col-sm-3">
-					<input type="text" class="form-control form-control-sm" placeholder="과정구분" name="s_gwajeong_gb" id="s_gwajeong_gb" title="과정구분" />
+					<select type="text" class="form-control form-control-sm" placeholder="과정구분" name="s_gwajeongGb" id="s_gwajeongGb" title="과정구분" ></select> 
 				</div>
 				<div class="col-sm-3">
-					<input type="text" class="form-control form-control-sm" placeholder="훈련명" name="s_hunryeon_chasu" id="s_hunryeon_chasu" title="훈련명" />
+					<select type="text" class="form-control form-control-sm" placeholder="훈련명" name="s_hunryeonChasu" id="s_hunryeonChasu" title="훈련명" ></select> 
 				</div>
 				<div class="col-sm-auto">
 					<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnSelect01"><i class="bx bx-search"></i>조회</button>									
@@ -56,9 +57,6 @@
 	</div>
 	
 	<!-- 리스트 영역 -->
-	
-
-	
 	
 	<div class="card mb-1">
 		<div class="card-body" style="padding: 8px;">
@@ -76,7 +74,7 @@
 				<div class="col-sm text-end" id="rowCnt01">총 0 건</div>
 			</div>
 			
-			<div class="card mb-1">
+			<div class="card mb-1" style="white-space: pre;">
 			  <p>- [일괄생성]은 교육 훈련일정에 따라서 자동으로 주차를 생성합니다.</p>
 			  <p>- 훈육차수 : 훈육평가 점수를 집계하는 기준입니다.</p>
 			  <p>  (훈육차수별로 집계하여 환산점수를 계산합니다)</p>
@@ -115,32 +113,63 @@ $(document).ready(function() {
 	//---------------------------------------------------
 	// 검색조건 Select 설정
 	//---------------------------------------------------
-	// 과정구분
-    $('#traininggradeBasicMng').find('#s_gwajeong_gb').setCommonCodeList({
-	     daeCd  	 : 'DC010'
-	    ,item02 	 : "Y"
-	    ,optionLabel : "전체"
+	traininggradeBasicMng.initGridAll();
+	
+	//---------------------------------------------------
+	// 이벤트 핸들러
+	//---------------------------------------------------
+	// 검색조건: 연도 변경
+	
+
+	$('#traininggradeBasicMng').find("#s_year").on("change", function(e) {
+		// 훈련명 select 설정
+	    $('#traininggradeBasicMng').find('#s_hunryeonChasu').setCommonCodeList({
+	        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+	        ,valueField  : 'chasu'
+	        ,labelField  : 'hunryeonNm'
+	        ,s_year      : $('#traininggradeBasicMng').find("#s_year").val()
+	        ,s_gwajeongGb: $('#traininggradeBasicMng').find("#s_gwajeongGb").val()
+		});
 	});
+	
+	$('#traininggradeBasicMng').find('#s_gwajeongGb').setCommonCodeList({
+	     daeCd  	 : 'DC010'
+	    ,sayongYn 	 : "Y"
+	    ,item02		 : "Y"
+	    ,callbackFunc : function() {
+	    	// 훈련명 조회
+		    $('#traininggradeBasicMng').find('#s_hunryeonChasu').setCommonCodeList({
+		        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+		        ,valueField  : 'chasu'
+		        ,labelField  : 'hunryeonNm'
+		        ,s_year      : $('#traininggradeBasicMng').find("#s_year").val()
+		        ,s_gwajeongGb: $('#traininggradeBasicMng').find("#s_gwajeongGb").val()
+			});
+  		}
+	}); 	
 
 	//---------------------------------------------------
 	// 그리드 SelectBox 목록 할당
 	//---------------------------------------------------
-
+	//---------------------------------------------------
+	// 검색조건 select 설정
+	//---------------------------------------------------
+	// 업무구분
+	//traininggradeBasicMng.setBoardGb_ass();
 	//---------------------------------------------------
 	// 전체 그리드 초기화
 	//---------------------------------------------------
-
-
 	//---------------------------------------------------
 	// 이벤트 핸들러
 	//---------------------------------------------------
+	
 	// 조회
 	$("#traininggradeBasicMng").find("#btnSelect01").on("click", function() {
 		traininggradeBasicMng.selectList01();
 	});
-	// 복사
-	$("#traininggradeBasicMng").find("#btnCopy01").on("click", function() {
-		traininggradeBasicMng.copy01();
+	// 일괄생성
+	$("#traininggradeBasicMng").find("#btnBatch01").on("click", function() {
+		traininggradeBasicMng.btnBatch01();
 	});
 	// 엑셀
 	$("#traininggradeBasicMng").find("#btnExcel01").on("click", function() {
@@ -162,7 +191,8 @@ $(document).ready(function() {
 	//---------------------------------------------------
 	// 화면 오픈시 조회
 	//---------------------------------------------------
-	//traininggradeBasicMng.selectList01();
+	// traininggradeBasicMng.selectList01();
+	// traininggradeBasicMng.selectList02();
 });
 
 //==================================================
@@ -191,6 +221,9 @@ var traininggradeBasicMng = {
 	},
 	// 그리드 SelectBox 목록 저장할 변수
 	gwajeongGb : null, 
+	chasu : null,
+	jucha : null,
+	choiceRow : null,
 	gwajeongGbList : [],
 	hunryeonGwajeongList : [],
 	hunryeonGbList : [],
@@ -285,18 +318,19 @@ var traininggradeBasicMng = {
 
 		traininggradeBasicMng.columns01 = [
 		  	{id: "no"				,name: "No."		,field: "no"			,maxWidth:  60	,cssClass: "text-center",resizable: false	,sortable: false},
-		  	{id: "chasu"			,name: "주차"			,field: "chasu"			,minWidth:  80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Integer	},
+		  	{id: "jucha"			,name: "주차"			,field: "jucha"			,minWidth:  80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Integer	},
 		  	{id: "startDt"			,name: "시작일자"		,field: "startDt"		,minWidth:  80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Integer	},
 		  	{id: "endDt"			,name: "종료일자"		,field: "endDt"			,minWidth:  80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Integer	},		  	
 		  	{id: "jipgyeChasu"		,name: "훈육차수"		,field: "jipgyeChasu"	,minWidth:  80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Integer	},
 		  	{id: "bigo"				,name: "비고"			,field: "bigo"			,minWidth: 300	,cssClass: ""			,resizable: true	,sortable: false	,editor: Slick.Editors.Text	},
+		  	{id: "chasu"			,name: ""			,field: "chasu"			,minWidth: 0	,hidden: true	,resizable: true	,sortable: false	,editor: Slick.Editors.Text	},
 		];
 
 		// instantiate SlickGrid and SlickDataView
 		traininggradeBasicMng.dataView01 = new Slick.Data.DataView({ inlineFilters: true });
 		traininggradeBasicMng.grid01 = new Slick.Grid("#traininggradeBasicMng-myGrid01", traininggradeBasicMng.dataView01, traininggradeBasicMng.columns01, traininggradeBasicMng.options01);
 		
-		//traininggradeBasicMng.gwajeongGb = traininggradeBasicMng.dataView01.items[0].gwajeongGb;
+//		traininggradeBasicMng.gwajeongGb = traininggradeBasicMng.dataView01.items[0].gwajeongGb;
 		
 //		console.log(traininggradeBasicMng.dataView01);
 		
@@ -397,6 +431,9 @@ var traininggradeBasicMng = {
 			traininggradeBasicMng.grid01.getEditController().commitCurrentEdit();
 
 			var item = traininggradeBasicMng.dataView01.getItem(args.row);
+			
+			console.log("choice : ", item);
+			traininggradeBasicMng.choiceRow = item;
 	    	    	
 			// 신규(C) 아니면 return
 			if (item.stat != "C") return;
@@ -416,9 +453,6 @@ var traininggradeBasicMng = {
     	
 	    	if (item.stat != "C") {
 	    		if (args.column.field == "gwajeongGb") return false;		// 과정구분
-	    		if (args.column.field == "gisu") return false;				// 기수
-	    		if (args.column.field == "hunryeonGwajeong") return false;	// 훈련과정
-	    		if (args.column.field == "hunryeonGb") return false;		// 훈련구분
 	    		if (args.column.field == "gwamokCd") return false;			// 과목코드
 	    		if (args.column.field == "btnSearchGwamok") return false;	// 과목찾기버튼
 	    	}
@@ -429,12 +463,18 @@ var traininggradeBasicMng = {
 	// 리스트 조회
 	//---------------------------------------------------
 	selectList01 : function() {
+
+		traininggradeBasicMng.nyeondo 		= $("#traininggradeBasicMng").find("#s_year").val();
+		traininggradeBasicMng.gwajeongGb 	= $("#traininggradeBasicMng").find("#s_gwajeongGb").val();
+		traininggradeBasicMng.chasu 		= $("#traininggradeBasicMng").find("#s_hunryeonChasu").val();
+		traininggradeBasicMng.jucha 		= $("#traininggradeBasicMng").find("#s_jucha").val();
+		
 		var ajaxOption = {
 			url : contextRoot + "/assessment/assessment/traininggrade/selectBasicMngList.do",
 			data : {
 				s_year: $("#traininggradeBasicMng").find("#s_year").val(),
-				s_gwajeongGb: $("#traininggradeBasicMng").find("#s_gwajeong_gb").val(),
-				s_chasu		: $("#traininggradeBasicMng").find("#s_hunryeon_chasu").val(),
+				s_gwajeongGb: $("#traininggradeBasicMng").find("#s_gwajeongGb").val(),
+				s_chasu		: $("#traininggradeBasicMng").find("#s_hunryeonChasu").val(),
 			},
 			success : traininggradeBasicMng.selectListCallback01
 		};
@@ -446,6 +486,8 @@ var traininggradeBasicMng = {
 		
 		traininggradeBasicMng.data01 = resultList;
 		
+		console.log("selectListCallback01 : ", resultList);
+		
 		// stat, id, No. 설정
 		for (var i = 0; i < traininggradeBasicMng.data01.length; i++){
 			traininggradeBasicMng.data01[i].stat 		= "R";
@@ -454,8 +496,10 @@ var traininggradeBasicMng = {
 			traininggradeBasicMng.data01[i].sort 		= (traininggradeBasicMng.data01[i].sort) ? traininggradeBasicMng.data01[i].sort + "" : "";	// 숫자형 컬럼값 문자형으로 변환
 			traininggradeBasicMng.data01[i].btnSearchGwamok= "검색";		// 버튼의 텍스트로 사용할 문구 설정
 			traininggradeBasicMng.gwajeongGb = traininggradeBasicMng.data01[i].gwajeongGb;
+			traininggradeBasicMng.jucha = traininggradeBasicMng.data01[i].jucha;
 //			console.log("log 0100101010 ");
 //			console.log(traininggradeBasicMng.data01[i]);
+			$("#traininggradeBasicMng").find("#s_jucha").val(traininggradeBasicMng.data01[i].jucha);
 
 		}
 		traininggradeBasicMng.dataView01.beginUpdate();
@@ -465,6 +509,10 @@ var traininggradeBasicMng = {
 		traininggradeBasicMng.grid01.setFocus();
 		traininggradeBasicMng.grid01.invalidate();
 	},
+	
+	//---------------------------------------------------
+	// 리스트 조회
+	//---------------------------------------------------
 	
 	//---------------------------------------------------
 	// Row 추가
@@ -479,6 +527,7 @@ var traininggradeBasicMng = {
 			id				: "id_" + (new Date()).getTime(),
 			sayongYn		: "Y",
 			gwajeongGb		: traininggradeBasicMng.gwajeongGb,
+			chasu			: traininggradeBasicMng.chasu,
 			nyeondo			: v_today.getFullYear(),
 		};
 		traininggradeBasicMng.dataView01.beginUpdate();
@@ -520,10 +569,13 @@ var traininggradeBasicMng = {
 				return;
 			}
 			
-			confirmModal.show("삭제확인", "[" + traininggradeBasicMng.grid01.data.items[activeRow].gwamokNm + "] 삭제 하시겠습니까?");
+			console.log("0000000111 activeRow : " + activeRow);
+			console.log(traininggradeBasicMng.grid01.data.items[activeRow]);
+			
+			confirmModal.show("삭제확인", "[" + traininggradeBasicMng.grid01.data.items[activeRow].jucha + "주차]를 삭제 하시겠습니까?");
 			$("#confirmModal").find(".confirm").off("click").on("click", function() {
 				var ajaxOption = {
-					url : contextRoot + "/assessment/assessment/traininggrade/deleteBasicMngList.do",
+					url : contextRoot + "/assessment/assessment/traininggrade/deleteBasicMng.do",
 					data : traininggradeBasicMng.grid01.data.items[activeRow],
 					success : traininggradeBasicMng.deleteCallback01
 				};
@@ -547,8 +599,9 @@ var traininggradeBasicMng = {
 	dataSave01 : function() {
 		// 변경사항 반영
 		traininggradeBasicMng.grid01.getEditController().commitCurrentEdit();
-
+		// traininggradeBasicMng.choiceRow;		
 		var data = [];
+
 		if (!traininggradeBasicMng.checkValid01(data)) return;
 		
 		if (data.length == 0) {
@@ -582,9 +635,6 @@ var traininggradeBasicMng = {
 	checkValid01 : function(data) {
 		var items = traininggradeBasicMng.grid01.data.items;
 		
-		console.log("items ----0-0-0-0 111 ");
-		console.log(items);
-		
 		for (var i = 0; i < items.length; i++) {
 			traininggradeBasicMng.grid01.scrollRowIntoView((items.length - (traininggradeBasicMng.pagination01._options.itemsPerPage * (traininggradeBasicMng.pagination01._getLastPage() - 1))) - 1);
 			traininggradeBasicMng.grid01.setActiveCell((traininggradeBasicMng.dataView01.items.length - (traininggradeBasicMng.pagination01._options.itemsPerPage * (traininggradeBasicMng.pagination01._getLastPage() - 1))) - 1, 1);
@@ -594,13 +644,19 @@ var traininggradeBasicMng = {
 			
 			if (items[i].stat == "C" || items[i].stat == "U") {
 				traininggradeBasicMng.pagination01.movePageTo(activePage);
-				
 
-				// 주차
-				if (items[i].chasu == null || items[i].chasu == 0) {
-					warningModal.show("확인", "주차를 입력 하십시오.");
+				
+				// 과정구분
+				if (items[i].gwajeongGb == null || items[i].gwajeongGb == 0) {
+					warningModal.show("확인", "훈련명을 선택 하십시오.");
 					traininggradeBasicMng.grid01.scrollRowIntoView(activeRow);
 					traininggradeBasicMng.grid01.setActiveCell(activeRow, 1);
+					return false;
+				}
+				// 주차
+				if (items[i].jucha == null || items[i].jucha == 0) {
+					warningModal.show("확인", "주차를 입력 하십시오.");
+					traininggradeBasicMng.grid01.scrollRowIntoView(activeRow);
 					traininggradeBasicMng.grid01.setActiveCell(activeRow, 2);
 					return false;
 				}
@@ -625,6 +681,13 @@ var traininggradeBasicMng = {
 					traininggradeBasicMng.grid01.setActiveCell(activeRow, 5);
 					return false;
 				}
+				// 차수
+				if (items[i].chasu == null || items[i].chasu == 0) {
+					warningModal.show("확인", "차수를 입력 하십시오.");
+					traininggradeBasicMng.grid01.scrollRowIntoView(activeRow);
+					return false;
+				}				
+				
 				// 입력한 과목코드가 리스트에 존재하는지 확인
 				var count = items.reduce((acc, curr) => {
 					if (curr["gwajeongGb"] == items[i].gwajeongGb && curr["chasu"] == items[i].chasu &&
@@ -642,14 +705,45 @@ var traininggradeBasicMng = {
 					});
 					return false;
 				}
-				console.log("items ----0-0-0-0 ");
-				console.log(items[i]);
 				data.push(items[i]);
 			}
 		}
 		
 		return true;
 	},
+	
+	//---------------------------------------------------
+	// 데이터 유효성 체크 ( 배치 )
+	//---------------------------------------------------
+	checkValid02 : function(data) {
+		var items = traininggradeBasicMng.grid01.data.items;
+		
+		for (var i = 0; i < items.length; i++) {
+			traininggradeBasicMng.grid01.scrollRowIntoView((items.length - (traininggradeBasicMng.pagination01._options.itemsPerPage * (traininggradeBasicMng.pagination01._getLastPage() - 1))) - 1);
+			traininggradeBasicMng.grid01.setActiveCell((traininggradeBasicMng.dataView01.items.length - (traininggradeBasicMng.pagination01._options.itemsPerPage * (traininggradeBasicMng.pagination01._getLastPage() - 1))) - 1, 1);
+
+			var activePage = parseInt(i / traininggradeBasicMng.pagination01._options.itemsPerPage) + 1;
+			var activeRow = i % traininggradeBasicMng.pagination01._options.itemsPerPage;
+			
+			if (items[i].stat == "C" || items[i].stat == "U") {
+				traininggradeBasicMng.pagination01.movePageTo(activePage);
+
+				
+				// 과정구분
+				if (items[i].gwajeongGb == null || items[i].gwajeongGb == 0) {
+					warningModal.show("확인", "훈련명을 선택 하십시오.");
+					traininggradeBasicMng.grid01.scrollRowIntoView(activeRow);
+					traininggradeBasicMng.grid01.setActiveCell(activeRow, 1);
+					return false;
+				}
+
+				data.push(items[i]);
+			}
+		}
+		
+		return true;
+	},
+	
 
 	//---------------------------------------------------
 	// Excel 저장
@@ -663,12 +757,134 @@ var traininggradeBasicMng = {
 	},
 	
 	//---------------------------------------------------
-	// 복사
+	// 배치작업
 	//---------------------------------------------------
-	copy01 : function() {
-		// 과정별 시간 편성 및 배점 복사 모달 열기
-		openModalPopup("copyCurriculumModal");
+	saveCallback05 : function() {
+		warningModal.show("확인", " saveCallback05.");
+		console.log("saveCallback05");
 	},
+	
+	commonFetch : async function(url, data, contextRoot = '', options = {}) {
+		
+	    const defaultOptions = {
+	        method: 'POST',
+	        headers: {
+	            'Content-Type': 'application/json',
+	        },
+	        body: data
+	    };
+
+	    try {
+	        const response = await fetch(contextRoot + url, {
+	            ...defaultOptions,
+	            ...options
+	        });
+
+	        if (!response.ok) {
+	            throw new Error(`HTTP error! status: ${response.status}`);
+	        }
+
+	        return await response.json();
+
+	    } catch (error) {
+	        console.error('commonFetch error:', error);
+	        throw error;
+	    }
+	},
+	
+	btnBatch01 : function() {
+		
+		var returnResult = 0;
+		traininggradeBasicMng.grid01.getEditController().commitCurrentEdit();
+		var item = { ...traininggradeBasicMng.grid01.data.items[0] };
+	
+		traininggradeBasicMng.nyeondo 		= $("#traininggradeBasicMng").find("#s_year").val();
+		traininggradeBasicMng.gwajeongGb 	= $("#traininggradeBasicMng").find("#s_gwajeongGb").val();
+		traininggradeBasicMng.chasu 		= $("#traininggradeBasicMng").find("#s_hunryeonChasu").val();
+		traininggradeBasicMng.jucha 		= $("#traininggradeBasicMng").find("#s_jucha").val();
+		
+		setTimeout(function() {
+			var ajaxOption = {
+				url : contextRoot + "/assessment/assessment/traininggrade/haveJucha.do",
+				data : {
+					nyeondo		: $("#traininggradeBasicMng").find("#s_year").val(),
+					gwajeongGb	: $("#traininggradeBasicMng").find("#s_gwajeongGb").val(),
+					chasu		: $("#traininggradeBasicMng").find("#s_hunryeonChasu").val(),
+				},
+				success : traininggradeBasicMng.btnBatchCallback10
+			};
+			ajaxRequest(ajaxOption);
+		}, 1);
+	},
+	dWrap : function (callback, ms = 1) {
+	    setTimeout(callback, ms);
+	},
+	btnBatchCallback10 : function(responseData, resultList) {
+		console.log("responseData : ", responseData);
+		var cnt = responseData.resultCode;
+		
+		console.log("gogogo choice comform  : " + cnt)
+ 		if( cnt > 0 ) { //있는 경우 - 진행할지 여부 확인  - 진행으로 결정한 경우
+ 			confirmModal.show("삭제확인", "이미 생성된 주차가 있습니다.\n삭제 후 재생성하시겠습니까?");
+ 		
+ 			$("#confirmModal").find(".confirm").off("click").on("click", function() {
+ 				setTimeout(function() { 				
+	 				var ajaxOption = {
+						url : contextRoot + "/assessment/assessment/traininggrade/deleteInsertBatchMng.do",
+						data : {
+							nyeondo		: $("#traininggradeBasicMng").find("#s_year").val(),
+							gwajeongGb	: $("#traininggradeBasicMng").find("#s_gwajeongGb").val(),
+							chasu		: $("#traininggradeBasicMng").find("#s_hunryeonChasu").val(),
+							jucha		: $("#traininggradeBasicMng").find("#s_jucha").val(),
+						},
+						success : traininggradeBasicMng.btnBatchCallback11
+					};
+					ajaxRequest(ajaxOption);
+ 				}, 1);
+ 				
+ 				console.log("insertBatchMng.do out");
+ 			});	 			
+ 		} else { //없는 경우 진행
+ 			confirmModal.show("생성확인", "주차를 생성하시겠습니까?");
+ 			$("#confirmModal").find(".confirm").off("click").on("click", function() {
+ 				traininggradeBasicMng.dWrap( function() {
+	 				var ajaxOption = {
+						url : contextRoot + "/assessment/assessment/traininggrade/insertBatchMng.do",
+						data : {
+							nyeondo		: $("#traininggradeBasicMng").find("#s_year").val(),
+							gwajeongGb	: $("#traininggradeBasicMng").find("#s_gwajeongGb").val(),
+							chasu		: $("#traininggradeBasicMng").find("#s_hunryeonChasu").val(),
+							jucha		: $("#traininggradeBasicMng").find("#s_jucha").val(),							
+						},
+						success : traininggradeBasicMng.btnBatchCallback12
+					};
+					ajaxRequest(ajaxOption); 
+				});
+ 				console.log("deleteInsertBatchMng.do out");
+ 			});	 			
+ 		}		
+		
+	},
+	btnBatchCallback11 : function(responseData, resultList) {
+		console.log("insertBatchMng choice 11 ");
+	},
+	btnBatchCallback12 : function(responseData, resultList) {
+		console.log("deleteInsertBatchMng choice 12 ");
+	},	
+	
+
+	
+	
+	saveCallback05 : function(responseData) {
+		if (responseData.resultCode == "0") {
+			alertModal.show("확인", responseData.resultMsg);
+			// 저장 성공이므로 재조회
+			traininggradeBasicMng.selectList01();
+		} else {
+			dangerModal.show("확인", responseData.resultMsg);
+		}
+	},	
+	
 	
 	//---------------------------------------------------
 	// 그리드01 : 과목 검색

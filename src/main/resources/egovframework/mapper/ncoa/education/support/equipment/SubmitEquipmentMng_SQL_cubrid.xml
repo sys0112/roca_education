@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+<mapper namespace="education.support.equipment.submitEquipmentMng">
+
+	<!-- 일괄처리 -->
+	<update id="saveBatch" parameterType="map">
+		<selectKey keyProperty="maxSno" resultType="int" order="BEFORE">
+		    select nvl(max(SUNBEON), 0) from ES_JANGBI_SEUNGIN_M where SINCHEONG_NO = #{sincheongNo};
+		</selectKey>
+	
+		update ES_JANGBI_DAEYEO_MST_M
+		   set UPDATE_ID = #{updateId}
+		      ,UPDATE_DT = SYSTIMESTAMP
+		      ,UPDATE_PG = #{updatePg}
+		      ,UPDATE_IP = #{updateIp}
+		      ,JINHAENG_SANGTAE = '04'
+		 where SINCHEONG_NO = #{sincheongNo};
+		 
+		/* 수령관 등록 */
+		insert into ES_JANGBI_SEUNGIN_M
+		(
+			SINCHEONG_NO, SUNBEON,
+		    UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
+		    INPUT_ID, INPUT_DT,
+		    BULCHUL_GB, CHEORI_GB, CHEORI_ID,
+		    CHEORI_JIKCHAEK, CHEORI_JIKGEUP_CD,
+		    CHEORI_BUSEO_CD, CHEORI_NM, CHEORI_DT,
+		    SEUNGIN_GB, BIGO
+		)
+		values
+		(
+			#{sincheongNo}, #{maxSno} + 1,
+		    #{updateId}, SYSTIMESTAMP, #{updatePg}, #{updateIp},
+		    #{inputId}, SYSTIMESTAMP,
+		    'S', 'S1', #{s_userId},
+		    '', '',
+		    '', #{s_userNm}, TO_CHAR(SYSTIMESTAMP, 'YYYYMMDD'),
+		    '02', ''
+		);
+		
+		/* 불출관 등록 */
+		insert into ES_JANGBI_SEUNGIN_M
+		(
+			SINCHEONG_NO, SUNBEON,
+		    UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
+		    INPUT_ID, INPUT_DT,
+		    BULCHUL_GB, CHEORI_GB, CHEORI_ID,
+		    CHEORI_JIKCHAEK, CHEORI_JIKGEUP_CD,
+		    CHEORI_BUSEO_CD, CHEORI_NM, CHEORI_DT,
+		    SEUNGIN_GB, BIGO
+		)
+		values
+		(
+			#{sincheongNo}, #{maxSno} + 2,
+		    #{updateId}, SYSTIMESTAMP, #{updatePg}, #{updateIp},
+		    #{inputId}, SYSTIMESTAMP,
+		    'S', 'S2', #{s_userId},
+		    #{jikchaekCd}, #{gyegeupCd},
+		    #{buseoCd}, #{s_userNm}, TO_CHAR(SYSTIMESTAMP, 'YYYYMMDD'),
+		    '02', ''
+		);
+	</update>	
+
+</mapper>

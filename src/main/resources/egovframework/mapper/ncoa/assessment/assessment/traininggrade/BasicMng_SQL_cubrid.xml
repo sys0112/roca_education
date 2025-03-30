@@ -3,6 +3,30 @@
 
 <mapper namespace="assessment.assessment.traininggrade">
 
+
+	<select id="selectYearChoice" parameterType="map" resultType="egovMap">
+		SELECT DISTINCT NYEONDO FROM AA_SANGBEOL_JUCHA_M ORDER BY NYEONDO;
+	</select>
+	
+	<select id="selectGwajeongChoice" parameterType="map" resultType="egovMap">	
+		select SO_CD, CODE_NM from CS_COMMON_C
+		where DAE_CD = 'DC010' and ITEM02 = 'Y' and SAYONG_YN = 'Y'	
+	</select>
+	
+	<select id="selectHunryeonChasuChoice" parameterType="map" resultType="egovMap">	
+		select CHASU, HUNRYEON_NM
+		from AA_HUNRYEON_ILJEONG_M
+		where 1=1
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
+			and NYEONDO = #{s_year}
+		</if>		
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+			and GWAJEONG_GB = #{s_gwajeongGb}
+		</if>
+		order by START_DT, HUNRYEON_GB, HUNRYEON_GWAJEONG, CHASU	
+	</select>	
+	
+
 	<!-- 공지리스트 가져오기 -->
 	<select id="selectBasicMngList" parameterType="map" resultType="egovMap">
 			select NYEONDO
@@ -15,29 +39,27 @@
 			      ,TO_NUMBER(JIPGYE_CHASU) as JIPGYE_CHASU
 			  from AA_SANGBEOL_JUCHA_M
 			 where 1 = 1
-			   and NYEONDO = ${s_year}
-			   and GWAJEONG_GB = ${s_gwajeongGb}
-			   and CHASU = ${s_chasu}
+			   and NYEONDO = #{s_year}
+			   and GWAJEONG_GB = #{s_gwajeongGb}
+			   and CHASU = #{s_chasu}
 			order by JUCHA
 	</select>
 	
 	<update id="saveBasicMng" parameterType="map">
-		<foreach collection="dataList" item="item" separator=" ">
+		<foreach collection="dataList" item="item" separator=";">
 			<if test='item.stat == "C"'>
 				insert into AA_SANGBEOL_JUCHA_M				
 				(
-					NYEONDO, GWAJEONG_GB, CHASU, JUCHA, UPDATE_ID, UPDATE_DT, 
-					UPDATE_PG, UPDATE_IP, INPUT_ID, INPUT_DT, START_DT, 
-					END_DT, BIGO, JIPGYE_CHASU
+					NYEONDO, GWAJEONG_GB, CHASU, JUCHA, UPDATE_ID, 
+					UPDATE_DT, UPDATE_PG, UPDATE_IP, INPUT_ID, INPUT_DT, 
+					START_DT, END_DT, BIGO, JIPGYE_CHASU
 				)
 				VALUES
 				(
-				    #{item.nyeonDo},#{item.GWAJEONG_GB},#{item.chasu}, #{item.jucha}
-				    #{item.updateId}, SYSTIMESTAMP, #{item.updatePg}, #{item.updateIp},
-				    #{item.inputId}, SYSTIMESTAMP,
-				    #{item.startDt}, #{item.endDt}, #{item.bigo},
-				    #{item.jipgyeChasu}
-				);
+				    #{item.nyeondo},#{item.gwajeongGb},#{item.chasu}, LPAD(#{item.jucha}, 2, '0'), #{item.updateId} , 
+				    SYSTIMESTAMP, #{item.updatePg}, #{item.updateIp}, #{item.inputId}, SYSTIMESTAMP,
+				    #{item.startDt}, #{item.endDt}, #{item.bigo}, LPAD(#{item.jipgyeChasu}, 2, '0')
+				)
 			</if>
 			<if test='item.stat == "U"'>
 				update AA_SANGBEOL_JUCHA_M
@@ -45,21 +67,95 @@
 				      ,UPDATE_DT = SYSTIMESTAMP
 				      ,UPDATE_PG = #{item.updatePg}
 				      ,UPDATE_IP = #{item.updateIp}
-				      ,NYEONDO = #{item.NYEONDO}
-				      ,GWAJEONG_GB = #{item.GWAJEONG_GB}
-				      ,CHASU = #{item.CHASU}
-				      ,JUCHA = #{item.JUCHA}
-				      ,START_DT = #{item.sort}
-				      ,END_DT = #{item.sort}
-				      ,JIPGYE_CHASU = #{item.sort}
+				      ,NYEONDO = #{item.nyeondo}
+				      ,GWAJEONG_GB = #{item.gwajeongGb}
+				      ,CHASU = #{item.chasu}
+				      ,JUCHA = #{item.jucha}
+				      ,START_DT = #{item.startDt}
+				      ,END_DT = #{item.endDt}
+				      ,JIPGYE_CHASU = LPAD(#{item.jipgyeChasu}, 2, '0')
 				      ,BIGO = #{item.bigo}
 				 where 1 = 1
-				   and NYEONDO = #{item.NYEONDO}
-				   and GWAJEONG_GB = #{item.GWAJEONG_GB}
-				   and CHASU = #{item.CHASU}
-				   and JUCHA = LPAD(#{item.JUCHA}, 2, '0')
+				   and NYEONDO = #{item.nyeondo}
+				   and GWAJEONG_GB = #{item.gwajeongGb}
+				   and CHASU = #{item.chasu}
+				   and LPAD(JUCHA, 2, '0') = LPAD(#{item.jucha}, 2, '0')
 			</if>
 		</foreach>
-	</update>		
+	</update>
+
+	<!-- 동일한 주차 체크 -->
+	<select id="countJucha" parameterType="map" resultType="egovMap">
+		select count(*) cnt
+		  from AA_SANGBEOL_JUCHA_M
+		 where 1 = 1
+			and NYEONDO = #{nyeondo}
+			and GWAJEONG_GB = #{gwajeongGb}
+			and CHASU = #{chasu}
+	</select>	
 	
+	<!-- 주차 삭제 -->
+	<delete id="deleteBasicMng" parameterType="map" >
+			delete from AA_SANGBEOL_JUCHA_M
+			 where NYEONDO = #{nyeondo}
+			   and GWAJEONG_GB = #{gwajeongGb}
+			   and CHASU = #{chasu}
+			   and JUCHA = LPAD(#{jucha}, 2, '0')	
+	</delete>		
+
+	<insert id="insertBatchMng" parameterType="map">
+	 	<![CDATA[
+			insert into AA_SANGBEOL_JUCHA_M
+			(
+			    NYEONDO, GWAJEONG_GB, CHASU, JUCHA,
+			    UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
+			    INPUT_ID, INPUT_DT,
+			    START_DT, END_DT, BIGO, JIPGYE_CHASU
+			)
+			select 
+			    #{nyeondo}, 
+			    #{gwajeongGb}, 
+			    #{chasu},
+			    LPAD(JUCHA, 2, '0'),
+			    #{updateId}, 
+			    SYSTIMESTAMP, 
+			    #{inputId}, 
+			    #{updateId},
+			    #{updateId}, 
+			    SYSTIMESTAMP,
+			    min(DT), 
+			    max(DT), 
+			    '', 
+			    '01'
+			from (
+			    select 
+			        TO_CHAR(ADDDATE(A.ST_DAY, LEVEL - 1), 'YYYYMMDD') as DT,
+			        TO_CHAR(ADDDATE(A.ST_DAY, LEVEL - 1), 'D') as SW,
+			        DENSE_RANK() OVER (order by TRUNC(ADDDATE(A.ST_DAY, LEVEL - 1), 'DAY')) as JUCHA_OLD,
+			        DENSE_RANK() OVER (
+			            order by 
+			                case 
+			                    when DayOfWeek(ADDDATE(A.ST_DAY, LEVEL - 1)) = 1 then
+			                        TRUNC(ADDDATE(A.ST_DAY, LEVEL - 2), 'DAY')
+			                    else 
+			                        TRUNC(ADDDATE(A.ST_DAY, LEVEL - 1), 'DAY')
+			                end
+			        ) as JUCHA
+			    from (
+			        select 
+			            TO_DATE(START_DT, 'YYYYMMDD') as ST_DAY,
+			            TO_DATE(END_DT, 'YYYYMMDD') as ED_DAY
+			        from AA_HUNRYEON_ILJEONG_M
+			        where 1 = 1
+			            and NYEONDO = #{nyeondo}
+			            and GWAJEONG_GB = #{gwajeongGb}
+			            and CHASU = #{chasu}
+			    ) A 
+			    CONNECT BY LEVEL <= DATEDIFF(ED_DAY, ST_DAY) + 1
+			) 
+			where 1 = 1 
+			group by JUCHA
+		]]>
+	</insert>
+
 </mapper>

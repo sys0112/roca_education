@@ -52,6 +52,9 @@
 $(function() {
 	// 모달 팝업 열림 이벤트
 	$("#searchRoleModal").on('shown.bs.modal', function() {
+		// 그리드 초기화
+		searchRoleModal.initGrid();
+
 		// 조회
 		searchRoleModal.selectList();
 		$("#searchRoleModal").find("input[name=s_roleNm]").focus();
@@ -90,6 +93,10 @@ var searchRoleModal = {
 	initGrid : function() {
 		if (dataViewCommon) dataViewCommon.destroy();
 		if (gridCommon) gridCommon.destroy();
+
+		// 헤더 높이 조절
+		optionsCommon.headerHeight = headerHeight;		// 헤더 높이 (멀티라인 헤더인 경우 headerHeight*2)
+		optionsCommon.createPreHeaderPanel = true;		// 헤더 grouping 사용하는 경우 사용되는 패널
 
 		columnsCommon = [
 		  	{id: "no"		,name: "No."	,field: "no"		,minWidth:  40	,resizable: false	,sortable: false	,cssClass: 'text-center'},

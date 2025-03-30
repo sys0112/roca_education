@@ -18,18 +18,18 @@
 	<!-- DataSource -->
 	<alias name="dataSource" alias="egov.dataSource" />
 	
-	<!-- MySQL -->
+	<!-- MySQL
 	<beans profile="mysql">  
 	<bean id="dataSource" class="org.apache.commons.dbcp2.BasicDataSource" destroy-method="close">
 		<property name="driverClassName" value="${Globals.mysql.DriverClassName}"/>
 		<property name="url" value="${Globals.mysql.Url}" />
-		<property name="username" value="${Globals.mysql.UserName}"/>
+		<property name="username" value="${Globals.mysql.UserName}"/> -->
 		<!-- 암호화(Crypto) 관련 서비스 https://www.egovframe.go.kr/wiki/doku.php?id=egovframework:rte2:fdl:crypto_simplify_v3_8 참조 -->
-		<property name="password" value="#{egovEnvCryptoService.getPassword()}"/>
+		<!-- <property name="password" value="#{egovEnvCryptoService.getPassword()}"/>
 	</bean>
-	</beans>
+	</beans> -->
 	
-	<!-- oracle -->
+	<!-- oracle
 	<beans profile="oracle">
 	<bean id="dataSource" class="org.apache.commons.dbcp2.BasicDataSource" destroy-method="close">
 		<property name="driverClassName" value="${Globals.oracle.DriverClassName}"/>
@@ -37,9 +37,9 @@
 		<property name="username" value="${Globals.oracle.UserName}"/>
 		<property name="password" value="#{egovEnvCryptoService.getPassword()}"/>
 	</bean>
-	</beans>
+	</beans> -->
 
-	<!-- altibase -->
+	<!-- altibase
 	<beans profile="altibase">
 	<bean id="dataSource" class="org.apache.commons.dbcp2.BasicDataSource" destroy-method="close">
 		<property name="driverClassName" value="${Globals.altibase.DriverClassName}"/>
@@ -50,9 +50,9 @@
 		<property name="validationQuery" value="select 1"/>
         <property name="testWhileIdle" value="true"/>
 	</bean>
-	</beans>
+	</beans> -->
 
-	<!-- tibero -->
+	<!-- tibero
 	<beans profile="tibero">
 	<bean id="dataSource" class="org.apache.commons.dbcp2.BasicDataSource" destroy-method="close">
 		<property name="driverClassName" value="${Globals.tibero.DriverClassName}"/>
@@ -60,7 +60,7 @@
 		<property name="username" value="${Globals.tibero.UserName}"/>
 		<property name="password" value="#{egovEnvCryptoService.getPassword()}"/>
 	</bean>
-	</beans>
+	</beans> -->
 
     <!-- cubrid -->
     <beans profile="cubrid">
@@ -72,6 +72,13 @@
         
         <property name="validationQuery" value="select 1"/>
         <property name="testOnBorrow" value="false"/>
+
+        <property name="initialSize" value="20"/>
+        <property name="maxTotal" value="20"/>
+        <property name="maxIdle" value="20"/>
+        <property name="minIdle" value="20"/>
+        
+        <property name="maxWaitMillis" value="3000"/>
     </bean>
     </beans>
     <!--
@@ -80,7 +87,7 @@
     	* DBCP를 통해 최초 connection 시 해당 connection이 유효한지 체크하는 isValid를 호출
      -->
 
-	<!-- MariaDB -->
+	<!-- MariaDB
 	<beans profile="maria">
 	<bean id="dataSource" class="org.apache.commons.dbcp2.BasicDataSource" destroy-method="close">
 		<property name="driverClassName" value="${Globals.maria.DriverClassName}"/>
@@ -88,9 +95,9 @@
 		<property name="username" value="${Globals.maria.UserName}"/>
 		<property name="password" value="#{egovEnvCryptoService.getPassword()}"/>
 	</bean>
-	</beans>
+	</beans> -->
 
-	<!-- PostresSQL -->
+	<!-- PostresSQL
 	<beans profile="postgres">  
 	<bean id="dataSource" class="org.apache.commons.dbcp2.BasicDataSource" destroy-method="close">
 		<property name="driverClassName" value="${Globals.postgres.DriverClassName}"/>
@@ -98,7 +105,7 @@
 		<property name="username" value="${Globals.postgres.UserName}"/>
 		<property name="password" value="#{egovEnvCryptoService.getPassword()}"/>
 	</bean>
-	</beans>
+	</beans> -->
 
     <!-- DB Pool이 생성이 되더라고 특정 시간 호출되지 않으면 DBMS 설정에 따라 연결을 끊어질 때
 		이 경우 DBCP를 사용하셨다면.. 다음과 같은 설정을 추가하시면 연결을 유지시켜 줍니다. -->
