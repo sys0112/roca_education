@@ -53,6 +53,17 @@ public class CommonService {
 		return resultMap;
 	}
 
+	// 대대,중대,소대,분대 리스트 가져오기
+	public ReturnHashMap selectOrgaCodeList(ParamMap paramMap) {
+
+		ReturnHashMap resultMap = new ReturnHashMap();
+		List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectOrgaCodeList", paramMap);
+
+		resultMap.put("resultList", resultList);
+
+		return resultMap;
+	}
+
 	// 사용자 리스트 가져오기
 	public ReturnHashMap selectUserList(ParamMap paramMap) {
 

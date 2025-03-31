@@ -343,8 +343,6 @@ $.fn.setCommonCodeList = function(params) {
 			},
 		showsLoadingImage : false,
 		success : function (responseData, resultList) {
-			console.log("responseData", responseData);
-			console.log("resultList", resultList);
 			var labelField = params.labelField || 'name';
 			var valueField = params.valueField || 'code';
 			
@@ -396,9 +394,9 @@ $.fn.setNdaeCodeList = function(params) {
 			}, 
 		showsLoadingImage : false,
 		success : function (responseData, resultList) {
-		    console.log("대대이다", responseData);
-			var labelField = params.labelField || 'daedaeNm';
-			var valueField = params.valueField || 'daedaeCd';
+			console.log("resultList", resultList);
+			var labelField = params.labelField || 'name';
+			var valueField = params.valueField || 'code';
 			
 			$.each(resultList, function(index, item) {
 				selectbox.append("<option value='" + item[valueField] + "'>" + item[labelField] + "</option>");
@@ -421,6 +419,77 @@ $.fn.setNdaeCodeList = function(params) {
 	ajaxRequest(ajaxOption);
 }
 
+//교육대대, 중대, 소대, 분대 드랍다운 추가
+$.fn.setOrgaCodeList = function(params) {
+    var selectbox = $(this);
+    selectbox.children().remove();
+
+	if (!params.s_year || !params.s_gwajeongGb || !params.s_chasu) {
+        console.warn("조직코드 드롭다운 로딩 중단: 필수 파라미터 없음", params);
+        return;  // 로딩 중단
+    }
+    // Handle initial option
+    if (params.optionValue) {
+        selectbox.append("<option value='" + params.optionValue + "'>" + params.optionLabel + "</option>");
+    } else if (params.optionLabel) {
+        selectbox.append("<option value=''>" + params.optionLabel + "</option>");
+    }
+    
+    var url = params.url || '/common/selectOrgaCodeList.do';
+    
+    var ajaxOption = {
+        url: url,
+        data: {
+            gubun: params.gubun,
+            s_year: params.s_year,
+            s_gwajeongGb: params.s_gwajeongGb,
+            s_chasu: params.s_chasu,
+			s_daedaeCd: params.s_daedaeCd
+        },
+        showsLoadingImage: false,
+        success: function(responseData) {
+            // Check the actual structure of responseData
+
+            console.log("Parma:",params.gubun, responseData);
+            
+            // Try to handle different response formats
+            var resultList = [];
+            if (responseData.resultList) {
+                resultList = responseData.resultList;
+            } else if (Array.isArray(responseData)) {
+                resultList = responseData;
+            } else if (typeof responseData === 'object') {
+                // If it's a single object, wrap it in an array
+                resultList = [responseData];
+            }
+            
+            var labelField = params.labelField || 'name';
+            var valueField = params.valueField || 'code';
+            
+            $.each(resultList, function(index, item) {
+                selectbox.append("<option value='" + item[valueField] + "'>" + item[labelField] + "</option>");
+            });
+            
+            if (params.defaultValue) {
+                selectbox.val(params.defaultValue);
+                selectbox.trigger('change');
+            }
+            
+            if (typeof params.callbackFunc == 'string') {
+                window[params.callbackFunc](params);
+            } else if (typeof params.callbackFunc == 'function') {
+                params.callbackFunc(params);
+            }
+        },
+        error: function(xhr, status, error) {
+            console.error("Error loading organization codes:", error);
+            console.log("XHR:", xhr);
+        }
+    };
+    
+    ajaxRequest(ajaxOption);
+};
+
 // 학군단, 분리학군단
 $.fn.sethakgunCodeList = function(params) {
 	console.log("params", params);
@@ -435,9 +504,7 @@ $.fn.sethakgunCodeList = function(params) {
 	} else {
 		//selectbox.append("<option value=''>전체</option>");
 	}
-    console.log("params.url", params.url);
     var url = params.url || '/assessment/assessment/grade/selectHakgundanList.do';
-    console.log("url", url);
     var ajaxOption = {
 		url : url,
 		data : { 
@@ -445,8 +512,6 @@ $.fn.sethakgunCodeList = function(params) {
 		}, 
 		showsLoadingImage : false,
 		success : function (responseData, resultList) {
-			console.log("responseData", responseData);
-			console.log("resultList", resultList);
 			var labelField = params.labelField || 'NAME';
 			var valueField = params.valueField || 'CODE';
 			

@@ -43,22 +43,32 @@ public class CommonController {
 	}
 	
 	// 대대 리스트 가져오기
-		@RequestMapping(value ="/common/selectNdaeCodeList.do")
-		public @ResponseBody ReturnHashMap selectNdaeCodeList(ParamMap paramMap) {
-			ReturnHashMap resultMap = new ReturnHashMap();
+	@RequestMapping(value ="/common/selectNdaeCodeList.do")
+	public @ResponseBody ReturnHashMap selectNdaeCodeList(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
 
-			// 사용자권한 처리
-			Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
-			if (!isAuthenticated) {
-				resultMap.put("resultCode", "-9999");
-				resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
-				return resultMap;
-			}
-			
-			resultMap = commonService.selectNdaeCodeList(paramMap);
-			
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
 			return resultMap;
 		}
+		
+		resultMap = commonService.selectNdaeCodeList(paramMap);
+		
+		return resultMap;
+	}
+
+	// 대대,중대,소대,분대 리스트 가져오기
+	@RequestMapping(value ="/common/selectOrgaCodeList.do")
+	public @ResponseBody ReturnHashMap selectOrgaCodeList(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		
+		resultMap = commonService.selectOrgaCodeList(paramMap);
+		
+		return resultMap;
+	}
 
 	// 사용자 리스트 가져오기
 	@RequestMapping(value ="/common/selectUserList.do")
