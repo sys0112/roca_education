@@ -134,9 +134,9 @@ $(document).ready(function() {
 	//---------------------------------------------------
 	// 검색조건 초기값 설정
 	//---------------------------------------------------
-    $('#educationApplyEquipment').find('#s_sdate').val("2020-03-01");
-    $('#educationApplyEquipment').find('#s_edate').val("${SYSDATE}");
-    $('#educationApplyEquipment').find('#s_jakseongId').val("0614231");
+//    $('#educationApplyEquipment').find('#s_sdate').val("2020-03-01");
+//    $('#educationApplyEquipment').find('#s_edate').val("${SYSDATE}");
+//    $('#educationApplyEquipment').find('#s_jakseongId').val("0614231");
 
 	$('#educationApplyEquipment').find('#s_sdate').val("${fn:substring(SYSDATE, 0, 8)}01");
     $('#educationApplyEquipment').find('#s_edate').val("${SYSDATE}");
