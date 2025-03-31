@@ -192,6 +192,24 @@ public class ApplyEquipmentController {
 		return resultMap;
 	}
 
+	// 교육장비/교보재 신청서 상세항목 삭제
+	@RequestMapping(value ="/education/support/equipment/applyEquipment/deleteApplyEquipmentDetail.do")
+	public @ResponseBody ReturnHashMap deleteApplyEquipmentDetail(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = applyEquipmentService.deleteApplyEquipmentDetail(paramMap);
+		
+		return resultMap;
+	}
+
 	// 교육장비/교보재 신청서 저장
 	@RequestMapping(value ="/education/support/equipment/applyEquipment/saveApplyEquipment.do")
 	public @ResponseBody ReturnHashMap saveApplyEquipment(ParamMap paramMap, List<Map<String, Object>> paramMapList) {
