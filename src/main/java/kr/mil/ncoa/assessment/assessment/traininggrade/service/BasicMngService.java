@@ -70,40 +70,6 @@ public class BasicMngService {
 		return resultMap;
 	}
 	
-    public static void printMapList(List<Map<String, Object>> mapList) {
-        // 리스트가 null이거나 비어있는지 확인
-        if (mapList == null || mapList.isEmpty()) {
-        	log.info("출력할 데이터가 없습니다.");
-            return;
-        }
-
-        // 리스트의 각 Map을 순회
-        for (int i = 0; i < mapList.size(); i++) {
-        	log.info("=== Map " + (i + 1) + " ===");
-            Map<String, Object> map = mapList.get(i);
-
-            // Map의 각 키-값 쌍을 순회하며 출력
-            for (Map.Entry<String, Object> entry : map.entrySet()) {
-                String key = entry.getKey();
-                Object value = entry.getValue();
-                log.info(key + " : " + value);
-            }
-            log.info(""); // Map 간 구분을 위한 빈 줄
-        }
-    }
-    
-    public static void printMap(ParamMap paramMap) {
-
-        // Map의 각 키-값 쌍을 순회하며 출력
-        for (Map.Entry<String, Object> entry : paramMap.entrySet()) {
-            String key = entry.getKey();
-            Object value = entry.getValue();
-            log.info(key + " : " + value);
-        }
-        log.info(""); // Map 간 구분을 위한 빈 줄
-    }    
-	
-	
 	public ReturnHashMap saveBasicMng(List<Map<String, Object>> paramMapList) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 		
@@ -119,8 +85,6 @@ public class BasicMngService {
 				// 수정 URI
 				paramMapList.get(i).put("updatePg", EgovHttpRequestHelper.getRequestURI());
 			}
-			
-			printMapList(paramMapList);
 			
 			// 저장 처리
 			Map<String, Object> paramMap = new HashMap<String, Object>();
@@ -164,6 +128,38 @@ public class BasicMngService {
 		}
 
 		return resultMap;
+	}
+	
+	public ReturnHashMap deleteBatchBasicMng(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		
+		int resultCount = 0;
+		
+		try {
+			// 사용자 IP
+			paramMap.put("updateIp", EgovHttpRequestHelper.getRequestIp());
+			// 사용자 ID
+			paramMap.put("inputId", SessionUtil.getUserId());
+			paramMap.put("updateId", SessionUtil.getUserId());
+			// 수정 URI
+			paramMap.put("updatePg", EgovHttpRequestHelper.getRequestURI());
+			
+//			this.printMap(paramMap);
+			
+			// 삭제 처리
+			resultCount = commonDao.delete(SQLNAMESPACE, "deleteBatchBasicMng", paramMap);
+			if (resultCount > 0) {
+				resultMap.put("resultCode", "1");
+				resultMap.put("resultMsg" , "삭제 되었습니다.");
+			} else {
+				resultMap.put("resultCode", "-1");
+				resultMap.put("resultMsg" , "삭제에 실패하였습니다.");
+			}
+		} catch (Exception e) {
+			log.info("deleteBasicMng error!");
+		}
+
+		return resultMap;
 	}	
 	
 	public ReturnHashMap deleteInsertBatchMng(ParamMap paramMap) {
@@ -183,7 +179,7 @@ public class BasicMngService {
 			// 삭제 처리
 			
 			// 제한코드명 확인
-			resultMap = this.deleteBasicMng(paramMap);
+			resultMap = this.deleteBatchBasicMng(paramMap);
 			
 			resultCount = commonDao.insert(SQLNAMESPACE, "insertBatchMng", paramMap);
 			if (resultCount > -1) {

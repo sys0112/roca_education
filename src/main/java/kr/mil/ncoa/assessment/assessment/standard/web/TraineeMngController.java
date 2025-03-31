@@ -1,0 +1,69 @@
+package kr.mil.ncoa.assessment.assessment.standard.web;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import javax.annotation.Resource;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpSession;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.ModelMap;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseBody;
+
+import egovframework.com.cmm.util.EgovUserDetailsHelper;
+import egovframework.rte.psl.dataaccess.util.EgovMap;
+import kr.mil.ncoa.common.service.CommonService;
+import kr.mil.ncoa.common.util.CommonUtil;
+import kr.mil.ncoa.common.vo.ParamMap;
+import kr.mil.ncoa.common.vo.ReturnHashMap;
+
+import kr.mil.ncoa.assessment.assessment.standard.service.TraineeMngService;
+
+@Controller
+public class TraineeMngController {
+	
+	@Resource(name = "assessmentTraineeMngService")
+	private TraineeMngService traineeMngService;
+	
+	@Resource(name = "CommonService")
+	private CommonService commonService;
+	
+	// 과목별 교육샹 관리
+	@SuppressWarnings("unchecked")
+	@RequestMapping(value ="/assessment/assessment/standard/traineeMng.do")
+	public String registerTask(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			model.addAttribute("loginMessage", "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return "login/sessionExpired";
+		}
+		
+		// 메뉴 접속로그 저장
+		commonService.insertLogMenu(paramMap);
+
+		// 메뉴정보 selectHakgundanList
+		model.addAttribute("menuInfo", CommonUtil.convertMapToJson( paramMap.getMap() ));
+		
+		// 학군단 셀렉트 박스 가져오기
+	    ReturnHashMap hakgundanMap = traineeMngService.selectHakgundanList(paramMap);
+	    
+	    if (hakgundanMap != null && hakgundanMap.containsKey("resultList")) {
+	    	List<Map<String, Object>> resultList = (List<Map<String, Object>>) hakgundanMap.get("resultList");
+	    	// 대대 전체 항목 추가
+		    Map<String, Object> defaultItem = new HashMap<>();
+			defaultItem.put("code", "");
+			defaultItem.put("name", "전체");
+
+			resultList.add(0, defaultItem);  // 맨 앞에 추가
+			model.addAttribute("hakgundanList", CommonUtil.convertListToJson(resultList));
+
+	    }
+        
+        return "assessment/assessment/standard/traineeMng";
+    }
+
+}

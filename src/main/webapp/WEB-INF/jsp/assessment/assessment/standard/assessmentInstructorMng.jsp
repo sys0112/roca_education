@@ -173,15 +173,15 @@ $(document).ready(function() {
 	});
 	// 행추가
 	$('#assessmentInstructorMng').find("#btnAdd02").on("click", function() {
-		assessmentInstructorMng.rowAdd03();
+		assessmentInstructorMng.rowAdd02();
 	});
 	// 행삭제
 	$('#assessmentInstructorMng').find("#btnDelete02").on("click", function() {
-		assessmentInstructorMng.rowDelete03();
+		assessmentInstructorMng.rowDelete02();
 	});
 	// 저장
 	$('#assessmentInstructorMng').find("#btnSave02").on("click", function() {
-		assessmentInstructorMng.dataSave03();
+		assessmentInstructorMng.dataSave02();
 	});
 });
 
@@ -217,7 +217,6 @@ var assessmentInstructorMng = {
 			forceFitColumns: true,
 			rowHeight: 30,
 			headerHeight: headerHeight,		// 헤더 높이 (멀티라인 헤더인 경우 headerHeight*2)
-			createPreHeaderPanel: true,		// 헤더 grouping 사용하는 경우 사용되는 패널
 		},
 		
 		damdangGbList : [],
@@ -299,6 +298,15 @@ var assessmentInstructorMng = {
 			assessmentInstructorMng.grid01.onCellChange.subscribe(function (e, args) {
 				// 해당 Row의 stat="R" 이면 "U"로 변경
 				if (args.item.stat == "R") assessmentInstructorMng.dataView01.items[args.row].stat = "U";
+				
+				if (args.cell === assessmentInstructorMng.grid02.getColumnIndex("damdangGb")) {
+					const newValue = args.item.damdangGb;
+					if (newValue !== '11') {
+						// sodaeCd를 대대 전체로 강제 변경
+						args.item.sodaeCd = '00000000';
+						assessmentInstructorMng.dataView02.updateItem(args.item.id, args.item);
+					}
+				}
 			});
 			
 			assessmentInstructorMng.grid01.onClick.subscribe(function (e, args) {
@@ -306,7 +314,7 @@ var assessmentInstructorMng = {
 			
 			assessmentInstructorMng.grid01.onSelectedRowsChanged.subscribe(function (e, args) {
 				var item = assessmentInstructorMng.dataView01.getItem(args.rows[0]);
-
+				console.log(args.rows[0])
 		    	// 세부과제목록 조회
 				setTimeout(function() {
 					assessmentInstructorMng.selectList02(item);
@@ -329,8 +337,8 @@ var assessmentInstructorMng = {
 			  	{id: "gyegeupCd"	,name: "계급코드"		,field: "gyegeupCd"		,minWidth: 100	,hidden: true},
 			  	{id: "damdangGb"	,name: "담당구분"		,field: "damdangGb"		,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false	,editor: SelectEditor		,formatter: SelectFormatter	,dataSource: assessmentInstructorMng.damdangGbList	},
 			  	{id: "sodaeCd"		,name: "교육대대"		,field: "sodaeCd"		,minWidth:  80	,cssClass: ""			,resizable: true	,sortable: false	,editor: SelectEditor		,formatter: SelectFormatter	,dataSource: assessmentInstructorMng.sodaeCdList	},
-			  	{id: "userId"		,name: "교관번호"		,field: "userId"		,minWidth: 	60	,cssClass: "text-center",resizable: false	,sortable: false	,editor: Slick.Editors.Text														,columnGroup: "교관"	,columnGroupText: "교관번호"	,headerColspan: true	},
-			  	{id: "btnSearchUser",name: "검색"			,field: "btnSearchUser"	,maxWidth: 	60	,cssClass: "text-center",resizable: false	,sortable: false								,formatter: Slick.Formatters.ButtonSearch			,columnGroup: "교관"	,columnGroupText: "교관번호"	,headerColspan: true	},
+			  	{id: "userId"		,name: "교관번호"		,field: "userId"		,minWidth: 	60	,cssClass: "text-center",resizable: false	,sortable: false	,editor: Slick.Editors.Text	},
+			  	{id: "btnSearchUser",name: "검색"			,field: "btnSearchUser"	,maxWidth: 	60	,cssClass: "text-center",resizable: false	,sortable: false								,formatter: Slick.Formatters.ButtonSearch},
 			  	{id: "userNm"		,name: "성명"			,field: "userNm"		,minWidth:  60	,cssClass: "text-center",resizable: true	,sortable: false},
 			  	{id: "gyegeupNm"	,name: "계급"			,field: "gyegeupNm"		,minWidth:  40	,cssClass: "text-center",resizable: true	,sortable: false},
 			  	{id: "bigo"			,name: "비고"			,field: "bigo"			,minWidth:  100	,cssClass: ""			,resizable: true	,sortable: false	,editor: Slick.Editors.Text},
@@ -364,9 +372,6 @@ var assessmentInstructorMng = {
 			
 			// 총 건수 초기화
 		    $('#assessmentInstructorMng').find('#rowCnt02').text("총 0 건");	
-			
-		 	// 헤더 grouping 함수 있는 경우 실행
-		    if (assessmentInstructorMng.createHeaderRow01) assessmentInstructorMng.createHeaderRow01();
 
 			//---------------------------------------------------
 			// 그리드 이벤트 처리
@@ -390,15 +395,38 @@ var assessmentInstructorMng = {
 			 	// using native sort with comparer
 			    assessmentInstructorMng.dataView02.sort(comparer, args.sortAsc);
 			});
-
+			
 			assessmentInstructorMng.grid02.onCellChange.subscribe(function (e, args) {
 				// 해당 Row의 stat="R" 이면 "U"로 변경
 				if (args.item.stat == "R") assessmentInstructorMng.dataView02.items[args.row].stat = "U";
 			});
 			
+			// KeyDown 이벤트 처리
+			assessmentInstructorMng.grid02.onKeyDown.subscribe(function (e, args) {
+				if (e.keyCode == 13) {
+					// 변경사항 반영
+					assessmentInstructorMng.grid02.getEditController().commitCurrentEdit();
+					var item = assessmentInstructorMng.dataView02.getItem(args.row);
+					
+					// 교관검색 실행
+					if (args.cell == 10) assessmentInstructorMng.searchUser01(item);
+				}
+			});
 			
-			assessmentInstructorMng.grid02.onSelectedRowsChanged.subscribe(function (e, args) {
-				var item = assessmentInstructorMng.dataView02.getItem(args.rows[0]);
+			// 클릭 이벤트 처리
+			assessmentInstructorMng.grid02.onClick.subscribe(function (e, args) {
+				// 변경사항 반영
+				assessmentInstructorMng.grid02.getEditController().commitCurrentEdit();
+
+				var item = assessmentInstructorMng.dataView02.getItem(args.row);
+		    	    	
+				// 교관검색 버튼
+		    	if (args.cell == 11) {
+				  	if (e.getNativeEvent().target.classList.contains("btnSearch")) {
+				  		// 버튼 클릭인 경우는 전체 검색
+				  		assessmentInstructorMng.searchUser01(item, "all");
+				  	}
+		    	}
 			});
 			
 			assessmentInstructorMng.grid02.onBeforeEditCell.subscribe(function (e, args) {
@@ -413,6 +441,44 @@ var assessmentInstructorMng = {
 		    		if (args.column.field == "gyegeupNm") return false;			// 계급
 		    		if (args.column.field == "lastChgNm") return false;			// 최종수정자
 		    	}
+			});
+			
+			assessmentInstructorMng.grid02.onSelectedRowsChanged.subscribe(function (e, args) {
+				var item = assessmentInstructorMng.dataView02.getItem(args.rows[0]);
+			});
+		},
+		
+		//---------------------------------------------------
+		// 그리드02 : 교관 검색
+		//---------------------------------------------------
+		searchUser01 : function(item, all) {
+			// 사용자 입력값 있으면 사용자검색창 조회조건 설정
+			if (item.userId && all != "all") {
+				$("#searchUserModal").find("#s_userNm").val(item.userId);
+			}
+
+			// 사용자검색 모달 열기
+			openModalPopup("searchUserModal");
+			
+			$("#searchUserModal").find(".confirm").off("click").on("click", function() {
+				if (!searchUserModal.setReturnItem()) return;
+				
+				// 현재 페이지 변수
+				//var activePage = educationInstructorMng.pagination01._currentPage;
+
+				item.userId 	= searchUserModal.returnItem.userId;
+				item.userNm 	= searchUserModal.returnItem.userNm;
+				item.buseoCd 	= searchUserModal.returnItem.buseoCd;
+				item.buseoNm 	= searchUserModal.returnItem.buseoNm;
+				item.gyegeupCd 	= searchUserModal.returnItem.gyegeupCd;
+				item.gyegeupNm 	= searchUserModal.returnItem.gyegeupNm;
+				if (item.stat == "R") item.stat = "U";
+				assessmentInstructorMng.dataView02.updateItem(item.id, item);
+				
+				// 현재 페이지로 이동
+				//educationInstructorMng.pagination01.movePageTo(activePage);
+
+				closeModalPopup("searchUserModal");
 			});
 		},
 		
@@ -438,7 +504,7 @@ var assessmentInstructorMng = {
 			assessmentInstructorMng.initGrid01();
 			
 			assessmentInstructorMng.data01 = resultList;
-			console.log(assessmentInstructorMng.data01);
+
 			// stat, id, No. 설정
 			for (var i = 0; i < assessmentInstructorMng.data01.length; i++){
 				assessmentInstructorMng.data01[i].stat 	= "R";
@@ -455,7 +521,7 @@ var assessmentInstructorMng = {
 			
 			// 첫번째 Row 선택
 			assessmentInstructorMng.grid01.setActiveCell(0, 0);
-			assessmentInstructorMng.grid01.setSelectedRows([0]);
+			//assessmentInstructorMng.grid01.setSelectedRows([0]);
 		},
 		
 		selectList02 : function(item) {
@@ -471,7 +537,7 @@ var assessmentInstructorMng = {
 			assessmentInstructorMng.initGrid02();
 			
 			assessmentInstructorMng.data02 = resultList;
-			console.log(assessmentInstructorMng.data02);
+
 			// stat, id, No. 설정
 			for (var i = 0; i < assessmentInstructorMng.data02.length; i++){
 				assessmentInstructorMng.data02[i].stat 	= "R";
@@ -488,7 +554,188 @@ var assessmentInstructorMng = {
 			assessmentInstructorMng.grid02.invalidate();
 			
 			// 첫번째 Row 선택
-			assessmentInstructorMng.grid02.setActiveCell(0, 0);
+			//assessmentInstructorMng.grid02.setActiveCell(0, 0);
+		},
+		
+		//---------------------------------------------------
+		// 행 추가
+		//---------------------------------------------------
+		rowAdd02 : function() {
+			// 그리드01 현재 Row
+			var activeRow01 = assessmentInstructorMng.grid01.activeRow;
+			var item = {
+					stat			: "C",
+					id				: "id_" + (new Date()).getTime(),
+					nyeondo			: assessmentInstructorMng.grid01.data.items[activeRow01].nyeondo,		// 연도
+					gwajeongGb		: assessmentInstructorMng.grid01.data.items[activeRow01].gwajeongGb,	// 과정구분
+					chasu			: assessmentInstructorMng.grid01.data.items[activeRow01].chasu,			// 차수
+					gwamokCd		: assessmentInstructorMng.grid01.data.items[activeRow01].gwamokCd,		// 과목코드
+					gwajeCd			: assessmentInstructorMng.grid01.data.items[activeRow01].gwajeCd,		// 과제코드
+					sebuGwajeCd		: assessmentInstructorMng.grid01.data.items[activeRow01].sebuGwajeCd,	// 세부과제코드
+					btnSearchUser	: "검색"
+					};
+			assessmentInstructorMng.dataView02.beginUpdate();
+			assessmentInstructorMng.dataView02.addItem(item);
+			assessmentInstructorMng.dataView02.endUpdate();
+
+			assessmentInstructorMng.grid02.setFocus();
+			assessmentInstructorMng.grid02.invalidate();
+			
+			// 마지막 Row로 이동
+			assessmentInstructorMng.grid02.scrollRowIntoView(assessmentRegisterTask.dataView02.items.length - 1);
+			assessmentInstructorMng.grid02.setActiveCell(assessmentRegisterTask.dataView02.items.length - 1, 2);
+		},
+		
+		//---------------------------------------------------
+		// Data 저장
+		//---------------------------------------------------
+		dataSave02 : function() {
+			// 변경사항 반영
+			assessmentInstructorMng.grid02.getEditController().commitCurrentEdit();
+			var data = [];
+			if (!assessmentInstructorMng.checkValid01(data)) return;
+			
+			if (data.length == 0) {
+				warningModal.show("확인", "저장할 데이터가 없습니다.");
+				return;
+			}
+
+			confirmModal.show("저장확인", "변경사항을 저장 하시겠습니까?");
+			$("#confirmModal").find(".confirm").off("click").on("click", function() {
+				var ajaxOption = {
+					url : contextRoot + "/assessment/assessment/standard/instructorMng/saveInstructorMng.do",
+					data : {"dataList": JSON.stringify(data)},
+					success : assessmentInstructorMng.saveCallback02
+				};
+				ajaxRequest(ajaxOption);
+			});
+		},
+		saveCallback02 : function(responseData) {
+			var activeRow01 = assessmentInstructorMng.grid01.activeRow;
+			if (responseData.resultCode == "0") {
+				alertModal.show("확인", responseData.resultMsg);
+				// 저장 성공이므로 재조회
+				assessmentInstructorMng.selectList02(assessmentInstructorMng.grid02.data.items[activeRow01]);
+			} else {
+				dangerModal.show("확인", responseData.resultMsg);
+			}
+		},
+		
+		checkValid01 : function(data) {
+			var items = assessmentInstructorMng.grid02.data.items;
+			for (var i = 0; i < items.length; i++) {
+				assessmentInstructorMng.grid02.scrollRowIntoView(items.length - 1);
+				assessmentInstructorMng.grid02.setActiveCell(items.length - 1, 0);
+				
+				if (items[i].stat == "C" || items[i].stat == "U") {
+					
+					// 담당구분
+					if (items[i].damdangGb == null || items[i].damdangGb === "") {
+						warningModal.show("확인", "담당구분을 선택하세요.");
+						assessmentInstructorMng.grid02.scrollRowIntoView(i);
+						assessmentInstructorMng.grid02.setActiveCell(i, 1);
+						return false;
+					}
+					// 교육대대
+					if (items[i].sodaeCd == null || items[i].sodaeCd === "") {
+						warningModal.show("확인", "교육대대를 입력하세요.");
+						assessmentInstructorMng.grid02.scrollRowIntoView(i);
+						assessmentInstructorMng.grid02.setActiveCell(i, 2);
+						return false;
+					}
+					// 담당교관
+					if (items[i].userNm == null || items[i].userNm === "") {
+						warningModal.show("확인", "담당교관을 입력하세요.");
+						assessmentInstructorMng.grid02.scrollRowIntoView(i);
+						assessmentInstructorMng.grid02.setActiveCell(i, 2);
+						return false;
+					}
+					// 입력한 과목코드가 리스트에 존재하는지 확인
+					var count = items.reduce(function(acc, curr) {
+					    if (curr["nyeondo"] === items[i].nyeondo &&
+					        curr["gwajeongGb"] === items[i].gwajeongGb &&
+					        curr["chasu"] === items[i].chasu &&
+					        curr["gwamokCd"] === items[i].gwamokCd &&
+					    	curr["gwajeNo"] === items[i].gwajeNo &&
+					    	curr["sebuGwajeCd"] === items[i].sebuGwajeCd &&
+					    	curr["userId"] === items[i].userId &&
+					    	curr["sodaeCd"] === items[i].sodaeCd) {
+					        return (acc + 1);
+					    }
+					    return acc;
+					}, 0);
+					if (count > 1) {
+						warningModal.show("확인", "이미 입력된 담당교관입니다.");
+						$("#warningModal").find(".confirm").off("click").on("click", function() {
+							assessmentInstructorMng.grid02.scrollRowIntoView(i);
+							assessmentInstructorMng.grid02.setActiveCell(i, 5);
+						});
+						return false;
+					}
+					
+					data.push(items[i]);
+				}
+			}
+			
+			return true;
+		},
+		
+		//---------------------------------------------------
+		// 행 삭제
+		//---------------------------------------------------
+		rowDelete02 : function() {
+			if (assessmentInstructorMng.grid02.data.items.length == 0) {
+				warningModal.show("확인", "삭제할 데이터가 없습니다.");
+			} else if (assessmentInstructorMng.grid02.activeRow === undefined || assessmentInstructorMng.grid02.activeRow === null) {
+				warningModal.show("확인", "삭제할 데이터를 선택하십시오.");
+			} else {
+				// 변경사항 반영
+				assessmentInstructorMng.grid02.getEditController().commitCurrentEdit();
+				
+				var activeRow = assessmentInstructorMng.grid02.activeRow;
+				
+				// 신규  Row이면 바로 삭제
+				if (assessmentInstructorMng.grid02.data.items[activeRow].stat == "C") {
+					assessmentInstructorMng.dataView02.deleteItem(assessmentInstructorMng.grid02.data.items[activeRow].id);
+					assessmentInstructorMng.grid02.invalidate();
+					return;
+				}
+				
+				confirmModal.show("삭제확인", "[" + assessmentInstructorMng.grid02.data.items[activeRow].userNm + "] 삭제 하시겠습니까?");
+				$("#confirmModal").find(".confirm").off("click").on("click", function() {
+					var ajaxOption = {
+						url : contextRoot + "/assessment/assessment/standard/instructorMng/deleteInstructorMng.do",
+						data : assessmentInstructorMng.grid02.data.items[activeRow],
+						success : assessmentInstructorMng.deleteCallback01
+					};
+					ajaxRequest(ajaxOption);
+				});
+			}
+		},
+		deleteCallback01 : function(responseData) {
+			// 그리드01 현재 Row
+			var activeRow01 = assessmentInstructorMng.grid01.activeRow;
+
+			if (responseData.resultCode == "0") {
+				alertModal.show("확인", responseData.resultMsg);
+				// 삭제 성공이므로 재조회
+				assessmentInstructorMng.selectList02(assessmentInstructorMng.grid02.data.items[activeRow01]);
+			} else {
+				dangerModal.show("확인", responseData.resultMsg);
+			}
+		},
+		
+		//---------------------------------------------------
+		// Excel 저장
+		//---------------------------------------------------
+		excel01 : function() {
+			if (assessmentInstructorMng.grid02.data.items.length == 0) {
+				warningModal.show("확인", "저장할 데이터가 없습니다.");
+			} else {
+							
+				exportExcelForGrid("대대별 담당교관 목록", assessmentInstructorMng.grid02.getColumns(), assessmentInstructorMng.dataView02.getItems(), assessmentInstructorMng.menuInfo);
+			
+			}
 		},
 }
 	

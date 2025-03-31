@@ -10,7 +10,7 @@
 	<fmt:formatDate value="${now}" pattern="yyyy-MM-dd"/>
 </c:set>
 
-<!-- 훈련별 개설과목 검색 모달 -->
+<!-- 훈련별 개설과목 검색 모달 (ee_gaeseol_gwamok_p) -->
 <div class="modal fade" id="searchTrainingSubjectModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
 	<div class="modal-dialog modal-dialog-centered modal-lg">
 		<div class="modal-content">

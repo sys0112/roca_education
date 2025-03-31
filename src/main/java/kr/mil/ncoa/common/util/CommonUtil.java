@@ -34,5 +34,37 @@ public class CommonUtil {
 	    }
 	    return json;
 	}
+	
+    public static String mapToString(Map<String, Object> map) {
+        StringBuilder sb = new StringBuilder();
+        sb.append("Map{");
+        for (Map.Entry<String, Object> entry : map.entrySet()) {
+            sb.append(entry.getKey()).append(" : ").append(entry.getValue()).append(", ");
+        }
+        if (!map.isEmpty()) {
+            sb.setLength(sb.length() - 2);
+        }
+        sb.append("}");
+        return sb.toString();
+    }
+	
+    public static String mapListToString(List<Map<String, Object>> mapList) {
+
+        if (mapList == null || mapList.isEmpty()) {
+            return "MapList{출력할 데이터가 없습니다.}";
+        }
+
+        StringBuilder sb = new StringBuilder();
+        sb.append("MapList{\n");
+
+        for (int i = 0; i < mapList.size(); i++) {
+            sb.append("=== Map ").append(i + 1).append(" ===\n");
+            Map<String, Object> map = mapList.get(i);
+            sb.append(mapToString(map)).append("\n");
+        }
+
+        sb.append("}");
+        return sb.toString();
+    }	
 
 }

@@ -102,6 +102,12 @@
 			   and CHASU = #{chasu}
 			   and JUCHA = LPAD(#{jucha}, 2, '0')	
 	</delete>		
+	
+	<delete id="deleteBatchBasicMng" parameterType="map" >
+			delete from AA_SANGBEOL_JUCHA_M
+			 where NYEONDO = #{nyeondo}
+			   and GWAJEONG_GB = #{gwajeongGb}
+	</delete>		
 
 	<insert id="insertBatchMng" parameterType="map">
 	 	<![CDATA[

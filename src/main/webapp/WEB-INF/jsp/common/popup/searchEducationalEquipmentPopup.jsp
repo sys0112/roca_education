@@ -1,6 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 
-<!-- 장비/교보재 검색 모달 -->
+<!-- 장비/교보재 검색 모달 (es_jangbi_cd_p) -->
 <div class="modal fade" id="searchEducationalEquipmentModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
 	<div class="modal-dialog modal-dialog-centered modal-lg">
 		<div class="modal-content">

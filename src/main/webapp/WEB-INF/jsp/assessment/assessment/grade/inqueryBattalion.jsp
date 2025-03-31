@@ -1,0 +1,486 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
+<%@ taglib prefix="ui" uri="http://egovframework.gov/ctl/ui"%>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
+<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt"%>
+
+<div class="page-content" id="assessmentInqueryBattalion" style="padding: 10px 3px 3px 3px">
+	<!--breadcrumb-->
+	<div class="page-breadcrumb d-none d-sm-flex align-items-center mb-1">
+		<div class="">
+			<nav aria-label="breadcrumb">
+				<ol class="breadcrumb mb-0 p-0">
+					<li class="breadcrumb-item" style="font-size: 14px;"><i class="bx bx-home-alt"></i></li>
+					<li class="breadcrumb-item" style="font-size: 14px;">${menuInfo.menuNm1}</li>
+					<li class="breadcrumb-item" style="font-size: 14px;">${menuInfo.menuNm2}</li>
+					<li class="breadcrumb-item" style="font-size: 14px;">${menuInfo.menuNm3}</li>
+					<li class="breadcrumb-item" style="font-size: 14px;">${menuInfo.menuNm}</li>
+				</ol>
+			</nav>
+		</div>
+	</div>
+	<!--end breadcrumb-->
+	
+	
+	<div class="card mb-1">
+		<div class="card-body d-flex flex-row gap-4" style="padding: 8px;">
+			<!-- 좌측 -->
+			<div class="d-flex flex-column align-items-left gap-2">
+				<!-- 윗줄 -->
+				<div class="d-flex flex-column gap-2 w-80">
+				  <!-- 첫 번째 줄 -->
+				  <div class="d-flex flex-row align-items-center flex-wrap gap-2 w-100">
+				    <div class="col-4 d-flex gap-2">
+				      <input type="number" size="4" maxlength="4" value="${SYSDATE.substring(0, 4)}" class="form-control form-control-sm text-center" name="s_year" id="s_year" title="연도 입력" value="2020"/>
+				      <select class="form-select form-select-sm" name="s_gwajeongGb" id="s_gwajeongGb" title="과정구분 선택">
+				        <option value="" disabled selected hidden>과정구분</option>
+				      </select>
+				    </div>
+				    <div class="d-flex align-items-center gap-2 flex-fill">
+				      <input type="text" class="form-control form-control-sm text-center" name="s_gwamokCd" id="s_gwamokCd" title="과목코드" style="width: 200px;">
+				      <button type="button" class="btn btn-sm btn-outline-primary" id="btnSelect03">
+				        <i class="bx bx-search"></i>
+				      </button>
+				      <input type="text" class="form-control form-control-sm text-center" name="s_gwamokNm" id="s_gwamokNm" style="width: 200px;">
+				    </div>
+				    <div class="d-flex align-items-center gap-2 flex-fill">
+				      <select class="form-select form-select-sm" name="s_psDaedae" id="s_psDaedae" title="대대" style="width: 120px;"></select>
+				    </div>
+				  </div>
+				
+				  <!-- 두 번째 줄 -->
+				  <div class="d-flex flex-row align-items-center flex-wrap gap-2 w-100">
+				    <div class="col-4 d-flex gap-2">
+				      <select class="form-select form-select-sm" name="s_hunryeonChasu" id="s_hunryeonChasu" title="훈련명 선택">
+				        <option value="" disabled selected hidden>훈련명</option>
+				      </select>
+				    </div>
+				    <div class="d-flex align-items-center gap-2 flex-fill">
+				      <input type="text" class="form-control form-control-sm text-center" name="s_sagwanNo" id="s_sagwanNo" title="성명/번호" style="width: 200px;">
+				      <button type="button" class="btn btn-sm btn-outline-primary" id="btnSelect02">
+				        <i class="bx bx-search"></i>
+				      </button>
+				      <input type="text" class="form-control form-control-sm text-center" name="s_kname" id="s_kname" style="width: 200px;">
+				    </div>
+				    <div class="d-flex align-items-center gap-2 flex-fill">
+				      <select class="form-select form-select-sm" name="s_psJungdae" id="s_psJungdae" title="중대" style="width: 120px;"></select>
+				    </div>
+				  </div>
+				</div>
+				
+				<!-- 세 번째 줄 -->
+				<div
+					class="d-flex flex-row align-items-center flex-wrap gap-2 w-100">
+					<div class="col-sm-4">
+						<input class="form-check-input toggle-radio" type="radio" id="s_toesoYn" name="s_toesoYn" value="N">
+					</div>
+					<div class="d-flex flex-row col-4 flex-fill gap-2">
+						<input class="form-check-input toggle-radio" type="radio" id="s_jechulYn" name="s_jechulYn" value="N">
+					</div>
+					<div class="d-flex align-items-center gap-2 flex-fill ml-auto">
+						<select class="form-select form-select-sm" name="s_psSodae" id="s_psSodae" title="소대" style="width: 120px;"></select>
+					</div>
+				</div>
+			</div>   
+			<!-- 조회 버튼 영역 -->
+			<div class="d-flex align-items-start">
+				<button type="button" class="btn btn-sm btn-outline-primary"
+					id="btnSelect01">
+					<i class="bx bx-search"></i> 조회
+				</button>
+				<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnExcel01"><i class="bx bx-spreadsheet"></i>엑셀</button>
+			</div>
+		</div>
+	</div>
+	
+	  <!-- 평가과목 -->
+  <div class="col-12">
+    <div class="card mb-1">
+      <div class="card-body" style="padding: 8px;">
+        <div class="row align-items-center mb-2">
+          <div class="col-12 d-flex">
+            <div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
+            <div class="ms-1">대대별 성적조회</div>
+          </div>
+        </div>
+        <!-- <div class="row align-items-center">
+          <div class="col-sm d-flex" id="assessmentInqueryBattalion-myContainer01">
+            <div id="assessmentInqueryBattalion-myGrid01" class="slick-container alpine-theme"></div>
+          </div>
+        </div>  -->
+        <div class="row">
+		  <!-- 왼쪽 컨테이너 -->
+		  <div class="col-sm-8 d-flex flex-column">
+		    <!-- 첫 번째 리스트 -->
+		    <div id="assessmentInqueryBattalion-myContainer01" class="d-flex flex-column">
+		      <div id="assessmentInqueryBattalion-myGrid01" class="slick-container alpine-theme"></div>
+		      
+		      <!-- 두 번째 리스트 (왼쪽 아래 배치) -->
+		      <div id="assessmentInqueryBattalion-myContainer02" class="d-flex mt-2">
+		        <div id="assessmentInqueryBattalion-myGrid02" class="slick-container alpine-theme"></div>
+		      </div>
+		    </div>
+		  </div>
+		
+		  <!-- 오른쪽 여백 영역 (필요한 경우 추가) -->
+		  <div class="col-sm-4"></div>
+		</div>
+
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<script>
+/* jshint esversion : 6 */
+//==================================================
+// DOMContentLoaded
+//==================================================
+$(document).ready(function() {
+	//---------------------------------------------------
+	// 메뉴정보 설정
+	//---------------------------------------------------
+	assessmentInqueryBattalion.menuInfo = ${menuInfo};
+	
+	//---------------------------------------------------
+	// 전체 그리드 초기화
+	//---------------------------------------------------
+	assessmentInqueryBattalion.initGridAll();
+	
+	//---------------------------------------------------
+	// 이벤트 핸들러
+	//---------------------------------------------------
+	
+	// 검색조건: 연도 변경
+	 $('#assessmentInqueryBattalion').find("#s_year").on("change", function(e) {
+		// 훈련명 select 설정
+	    $('#assessmentInqueryBattalion').find('#s_hunryeonChasu').setCommonCodeList({
+	        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+	        ,valueField  : 'chasu'
+	        ,labelField  : 'hunryeonNm'
+	        ,s_year      : $('#assessmentInqueryBattalion').find("#s_year").val()
+	        ,s_gwajeongGb: $('#assessmentInqueryBattalion').find("#s_gwajeongGb").val()
+		});
+	});  
+	// 검색조건: 과정구분 변경
+	 $('#assessmentInqueryBattalion').find("#s_gwajeongGb").on("change", function(e) {
+		// 훈련명 select 설정
+	    $('#assessmentInqueryBattalion').find('#s_hunryeonChasu').setCommonCodeList({
+	        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+	        ,valueField  : 'chasu'
+	        ,labelField  : 'hunryeonNm'
+	        ,s_year      : $('#assessmentInqueryBattalion').find("#s_year").val()
+	        ,s_gwajeongGb: $('#assessmentInqueryBattalion').find("#s_gwajeongGb").val()
+		});
+	}); 
+	
+	$('#assessmentInqueryBattalion').find('#s_gwajeongGb').setCommonCodeList({
+	     daeCd  	 : 'DC010'
+	    ,sayongYn 	 : "Y"
+	    ,item02		 : "Y"
+	     ,callbackFunc : function() {
+	    	// 훈련명 조회
+		    $('#assessmentInqueryBattalion').find('#s_hunryeonChasu').setCommonCodeList({
+		        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+		        ,valueField  : 'chasu'
+		        ,labelField  : 'hunryeonNm'
+		        ,s_year      : $('#assessmentInqueryBattalion').find("#s_year").val()
+		        ,s_gwajeongGb: $('#assessmentInqueryBattalion').find("#s_gwajeongGb").val()
+			});
+   		} 
+	});  
+	
+	$('#assessmentInqueryBattalion').find("#s_gwajeongGb").on("change", function(e) {
+		$('#assessmentInqueryBattalion').find('#s_psDaedae').setNdaeCodeList({
+			 daedae_gb     : '01'
+		    ,s_year 	   : $('#assessmentInqueryBattalion').find("#s_year").val()
+		    ,s_gwajeongGb  : $('#assessmentInqueryBattalion').find("#s_gwajeongGb").val()
+		    ,s_chasu       : $('#assessmentInqueryBattalion').find("#s_hunryeonChasu").val()
+		    	
+		   
+		});  
+	});	
+	
+	$('#assessmentInqueryBattalion').find("#s_hunryeonChasu").on("change", function(e) {
+		$('#assessmentInqueryBattalion').find('#s_psDaedae').setNdaeCodeList({
+			 daedae_gb     : '01'
+		    ,s_year 	   : $('#assessmentInqueryBattalion').find("#s_year").val()
+		    ,s_gwajeongGb  : $('#assessmentInqueryBattalion').find("#s_gwajeongGb").val()
+		    ,s_chasu       : $('#assessmentInqueryBattalion').find("#s_hunryeonChasu").val()
+		    	
+		   
+		});  
+	});	
+	
+	$('#assessmentInqueryBattalion').find("#s_psDaedae").on("change", function(e) {
+		$('#assessmentInqueryBattalion').find('#s_psJungdae').setNdaeCodeList({
+			 daedae_gb     : '02'
+		    ,s_year 	   : $('#assessmentInqueryBattalion').find("#s_year").val()
+		    ,s_gwajeongGb  : $('#assessmentInqueryBattalion').find("#s_gwajeongGb").val()
+		    ,s_chasu       : $('#assessmentInqueryBattalion').find("#s_hunryeonChasu").val()
+		    ,s_psDaedae    : $('#assessmentInqueryBattalion').find("#s_psDaedae").val() 	
+		   
+		}); 
+	});	
+	
+	$('#assessmentInqueryBattalion').find("#s_psJungdae").on("change", function(e) {
+		$('#assessmentInqueryBattalion').find('#s_psSodae').setNdaeCodeList({
+			 daedae_gb     : '03'
+		    ,s_year 	   : $('#assessmentInqueryBattalion').find("#s_year").val()
+		    ,s_gwajeongGb  : $('#assessmentInqueryBattalion').find("#s_gwajeongGb").val()
+		    ,s_chasu       : $('#assessmentInqueryBattalion').find("#s_hunryeonChasu").val()
+		    ,s_psJungdae    : $('#assessmentInqueryBattalion').find("#s_psJungdae").val() 	
+		}); 
+	});	
+	
+	
+	$(document).ready(function() {
+	    $('input[name="s_jechulYn"]').on("click", function() {
+	        if ($(this).prop("checked")) {
+	            $(this).val("Y");
+	        } else {
+	            $(this).val("N");
+	        }
+	        console.log("선택된 값:", $(this).val());
+	    });
+    });
+	
+	// 조회
+	$("#assessmentInqueryBattalion").find("#btnSelect01").on("click", function() {
+		assessmentInqueryBattalion.selectList01();
+		assessmentInqueryBattalion.selectList02();
+	});
+	
+	// 엑셀
+	$('#assessmentInqueryBattalion').find("#btnExcel01").on("click", function() {
+		assessmentInqueryBattalion.excel01();
+	});
+	
+	
+	//---------------------------------------------------
+	// 화면 오픈시 조회
+	//---------------------------------------------------
+	//assessmentInquerySubject.selectList01();
+});
+
+//==================================================
+//페이지 인스턴스 변수 설정
+//==================================================
+var assessmentInqueryBattalion = {
+	//---------------------------------------------------
+	// 페이지 변수
+	//---------------------------------------------------
+	menuInfo : null,
+	resizer01 : null,
+	resizer02 : null,
+	resizer03 : null,
+	pagination01 : null,
+	grid01 : null,
+	grid02 : null,
+	grid03 : null,
+	dataView01 : null,
+	dataView02 : null,
+	dataView03 : null,
+	data01 : {},
+	data02 : {},
+	data03 : {},
+	columns01 : [],
+	columns02 : [],
+	columns03 : [],
+	options01 : {
+		editable: true,
+		enableAddRow: false,
+		enableCellNavigation: true,
+		enableColumnReorder: false,
+		forceFitColumns: true,
+		rowHeight: 30,
+		//createPreHeaderPanel: true,	// 헤더 grouping 사용하는 경우 true (default: false)
+	    //showPreHeaderPanel: true,		// 단일행 헤더 grouping 사용인 경우 false, 2개행 헤더인 경우 true (default: false)
+	    //preHeaderPanelHeight: 30,		// 2개행 헤더 사용하는 경우 상단 행 높이
+	},
+	
+	
+	//---------------------------------------------------
+	// 전체 그리드 초기화 
+	//---------------------------------------------------
+	initGridAll : function() {
+		assessmentInqueryBattalion.initGrid01();
+		assessmentInqueryBattalion.initGrid02();
+	},
+	
+	
+	//---------------------------------------------------
+	// grid01, grid02, dataView01 초기화 
+	//---------------------------------------------------
+	initGrid01: function() {
+    if (assessmentInqueryBattalion.dataView01) assessmentInqueryBattalion.dataView01.destroy();
+    if (assessmentInqueryBattalion.grid01) assessmentInqueryBattalion.grid01.destroy();
+
+    // Define the columns to match the fields in the resultList
+    assessmentInqueryBattalion.columns01 = [
+    	{ id: "no", name: "No.", field: "no", minWidth: 60, cssClass: "text-center", resizable: false, sortable: false, editor: Slick.Editors.Text },
+    	{ id: "gyobeon", name: "교번", field: "gyobeon", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
+    	{ id: "kname", name: "성명", field: "kname", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
+    	{ id: "sagwanNo", name: "후보생번호", field: "sagwanNo", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
+    	{ id: "hakgundanNm", name: "학군단", field: "hakgundanNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
+    	{ id: "toesoYnNm", name: "중도퇴소", field: "toesoYnNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
+    	{ id: "hwansanJeomsu", name: "환산산점수", field: "hwansanJeomsu", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
+	];
+
+    // Instantiate SlickGrid and SlickDataView
+    assessmentInqueryBattalion.dataView01 = new Slick.Data.DataView({ inlineFilters: true });
+    assessmentInqueryBattalion.grid01 = new Slick.Grid("#assessmentInqueryBattalion-myGrid01", assessmentInqueryBattalion.dataView01, assessmentInqueryBattalion.columns01, assessmentInqueryBattalion.options01);
+    assessmentInqueryBattalion.grid01.setSelectionModel(new Slick.RowSelectionModel());
+
+    // Resizer plugin for grid resizing
+    assessmentInqueryBattalion.resizer01 = new Slick.Plugins.Resizer({
+        container: '#assessmentInqueryBattalion-myContainer01',
+        rightPadding: 0,
+        bottomPadding: 90,
+        minHeight: 180,
+        minWidth: 300
+    });
+    assessmentInqueryBattalion.grid01.registerPlugin(assessmentInqueryBattalion.resizer01);
+	},
+	
+	
+	initGrid02: function() {
+	    if (assessmentInqueryBattalion.dataView02) assessmentInqueryBattalion.dataView02.destroy();
+	    if (assessmentInqueryBattalion.grid02) assessmentInqueryBattalion.grid02.destroy();
+
+	    // Define the columns to match the fields in the resultList
+	    assessmentInqueryBattalion.columns02 = [
+	    	{ id: "no", name: "No.", field: "no", minWidth: 60, cssClass: "text-center", resizable: false, sortable: false, editor: Slick.Editors.Text },
+	    	{ id: "gyobeon", name: "교번", field: "gyobeon", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
+	    	{ id: "kname", name: "성명", field: "kname", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
+	    	{ id: "sagwanNo", name: "후보생번호", field: "sagwanNo", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
+		];
+
+	    // Instantiate SlickGrid and SlickDataView
+	    assessmentInqueryBattalion.dataView02 = new Slick.Data.DataView({ inlineFilters: true });
+	    assessmentInqueryBattalion.grid02 = new Slick.Grid("#assessmentInqueryBattalion-myGrid02", assessmentInqueryBattalion.dataView02, assessmentInqueryBattalion.columns02, assessmentInqueryBattalion.options02);
+	    assessmentInqueryBattalion.grid02.setSelectionModel(new Slick.RowSelectionModel());
+
+	    // Resizer plugin for grid resizing
+	    assessmentInqueryBattalion.resizer02 = new Slick.Plugins.Resizer({
+	        container: '#assessmentInqueryBattalion-myContainer02',
+	        rightPadding: 0,
+	        bottomPadding: 90,
+	        minHeight: 180,
+	        minWidth: 300
+	    });
+	    assessmentInqueryBattalion.grid02.registerPlugin(assessmentInqueryBattalion.resizer02);
+		},
+	
+	
+	//---------------------------------------------------
+	// 리스트 조회
+	//---------------------------------------------------
+	selectList01 : function() {
+	    var ajaxOption = {
+	        url : contextRoot + "/assessment/assessment/grade/selectInqueryBattalionList.do",
+	        data : { 
+	        	chasu: $('#assessmentInqueryBattalion').find("#s_hunryeonChasu").val(),
+	        	year: $('#assessmentInqueryBattalion').find("#s_year").val(),
+	        	gwamokCd: $('#assessmentInqueryBattalion').find("#s_gwamokCd").val(),
+	        	gwajeonggb: $('#assessmentInqueryBattalion').find("#s_gwajeongGb").val(),
+	        	s_psDaedae: $('#assessmentInqueryBattalion').find("#s_psDaedae").val(),
+	        	s_psJungdae: $('#assessmentInqueryBattalion').find("#s_psJungdae").val(),
+	        	s_psSodae: $('#assessmentInqueryBattalion').find("#s_psSodae").val(),
+	        	s_jechulYn: $('#assessmentInqueryBattalion').find("#s_jechulYn").val(),
+	        	s_toesoYn: $('#assessmentInqueryBattalion').find("#s_toesoYn").val(),
+	        },
+	        success : assessmentInqueryBattalion.selectListCallback01
+	    };
+	    ajaxRequest(ajaxOption);
+	},
+	
+	selectListCallback01 : function(responseData, resultList) {
+	    console.log("응답 데이터_selectInqueryBattalionList1:", responseData);  // 응답 데이터 확인
+	    console.log("결과 리스트_selectInqueryBattalionList1:", resultList);    // 결과 리스트 확인
+       
+	    assessmentInqueryBattalion.data01 = resultList;
+
+	    for (var i = 0; i < assessmentInqueryBattalion.data01.length; i++) {
+
+	    	assessmentInqueryBattalion.data01[i].stat = "R";
+	    	assessmentInqueryBattalion.data01[i].id = "id_" + i;
+	    	assessmentInqueryBattalion.data01[i].no = i + 1; // Set the "No." field for display
+	        
+	       
+	    }
+
+	    console.log("Mapped selectInquerySubjectList1:", assessmentInqueryBattalion.data01); // Check the final mapped data
+	    
+	    assessmentInqueryBattalion.dataView01.beginUpdate();
+	    assessmentInqueryBattalion.dataView01.setItems(assessmentInqueryBattalion.data01);
+	    assessmentInqueryBattalion.dataView01.endUpdate();
+	    
+	    assessmentInqueryBattalion.grid01.setFocus();
+	    assessmentInqueryBattalion.grid01.invalidate();
+	},
+	
+	
+	selectList02 : function() {
+	    var ajaxOption = {
+	        url : contextRoot + "/assessment/assessment/grade/selectInqueryBattalionList2.do",
+	        data : { 
+	        	chasu: $('#assessmentInqueryBattalion').find("#s_hunryeonChasu").val(),
+	        	year: $('#assessmentInqueryBattalion').find("#s_year").val(),
+	        	gwamokCd: $('#assessmentInqueryBattalion').find("#s_gwamokCd").val(),
+	        	gwajeonggb: $('#assessmentInqueryBattalion').find("#s_gwajeongGb").val(),
+	        	s_psDaedae: $('#assessmentInqueryBattalion').find("#s_psDaedae").val(),
+	        	s_psJungdae: $('#assessmentInqueryBattalion').find("#s_psJungdae").val(),
+	        	s_psSodae: $('#assessmentInqueryBattalion').find("#s_psSodae").val(),
+	        	s_jechulYn: $('#assessmentInqueryBattalion').find("#s_jechulYn").val(),
+	        	s_toesoYn: $('#assessmentInqueryBattalion').find("#s_toesoYn").val(),
+	        },
+	        success : assessmentInqueryBattalion.selectListCallback02
+	    };
+	    ajaxRequest(ajaxOption);
+	},
+	
+	selectListCallback02 : function(responseData, resultList) {
+	    console.log("응답 데이터_selectInqueryBattalionList2:", responseData);  // 응답 데이터 확인
+	    console.log("결과 리스트_selectInqueryBattalionList2:", resultList);    // 결과 리스트 확인
+       
+	    assessmentInqueryBattalion.data02 = resultList;
+
+	    for (var i = 0; i < assessmentInqueryBattalion.data02.length; i++) {
+
+	    	assessmentInqueryBattalion.data02[i].stat = "R";
+	    	assessmentInqueryBattalion.data02[i].id = "id_" + i;
+	    	assessmentInqueryBattalion.data02[i].no = i + 1; // Set the "No." field for display
+	        
+	       
+	    }
+
+	    console.log("Mapped selectInquerySubjectList2:", assessmentInqueryBattalion.data02); // Check the final mapped data
+	    
+	    assessmentInqueryBattalion.dataView02.beginUpdate();
+	    assessmentInqueryBattalion.dataView02.setItems(assessmentInqueryBattalion.data02);
+	    assessmentInqueryBattalion.dataView02.endUpdate();
+	    
+	    assessmentInqueryBattalion.grid02.setFocus();
+	    assessmentInqueryBattalion.grid02.invalidate();
+	},
+	
+	//---------------------------------------------------
+	// Excel 저장
+	//---------------------------------------------------
+	excel01 : function() {
+		if (assessmentInqueryBattalion.grid01.data.items.length == 0) {
+			warningModal.show("확인", "저장할 데이터가 없습니다.");
+		} else {
+			exportExcelForGrid("평가점검표", assessmentInqueryBattalion.grid01.getColumns(), assessmentInqueryBattalion.dataView01.getItems(), assessmentInqueryBattalion.menuInfo);
+		}
+	},
+	
+};
+
+
+
+</script>	
