@@ -209,4 +209,75 @@
 		</if>
 		order by DAEDAE_CD
 	</select>
+	
+	<!-- 대대별 담당교관 저장 -->
+	<update id="saveInstructorMng" parameterType="map">
+		<foreach collection="dataList" item="item" separator=" ">
+			<if test='item.stat == "C"'>
+				insert into AA_GWAJE_GYOGWAN_M
+				(
+					NYEONDO,
+					GWAJEONG_GB,
+					CHASU,
+					GWAMOK_CD,
+					GWAJE_CD,
+					SEBU_GWAJE_CD,
+					USER_ID,
+					SODAE_CD,
+					UPDATE_ID,
+					UPDATE_DT,
+					UPDATE_PG,
+					UPDATE_IP,
+					INPUT_ID,
+					INPUT_DT,
+					DAEPYO_YN,
+					GYEGEUP_CD,
+					BIGO,
+					DAMDANG_GB
+				)
+				values
+				(
+					#{item.nyeondo}, #{item.gwajeongGb}, #{item.chasu}, #{item.gwamokCd},
+					#{item.gwajeCd}, #{item.sebuGwajeCd}, #{item.userId}, #{item.sodaeCd},
+					#{item.updateId}, SYSTIMESTAMP, #{item.updatePg}, #{item.updateIp},
+					#{item.inputId}, SYSTIMESTAMP,
+					case when #{item.damdangGb} <![CDATA[ <> ]]> '11' then 'Y' else 'N' end, 
+					#{item.gyegeupCd}, #{item.bigo}, #{item.damdangGb}
+				);
+			</if>
+
+			<if test='item.stat == "U"'>
+				update AA_GWAJE_GYOGWAN_M
+				   set DAEPYO_YN = case when #{item.damdangGb} <![CDATA[ <> ]]> '11' then 'Y' else 'N' end,
+					   DAMDANG_GB = #{item.damdangGb},
+					   BIGO = #{item.bigo},
+					   UPDATE_ID = #{item.updateId},
+					   UPDATE_DT = SYSTIMESTAMP,
+					   UPDATE_PG = #{item.updatePg},
+					   UPDATE_IP = #{item.updateIp}
+				 where NYEONDO = #{item.nyeondo}
+					 and GWAJEONG_GB = #{item.gwajeongGb}
+					 and CHASU = #{item.chasu}
+					 and GWAMOK_CD = #{item.gwamokCd}
+					 and GWAJE_CD = #{item.gwajeCd}
+					 and SEBU_GWAJE_CD = #{item.sebuGwajeCd}
+					 and USER_ID = #{item.userId}
+					 and SODAE_CD = #{item.sodaeCd}
+			</if>
+		</foreach>
+	</update>
+	
+	<!-- 대대별 담당교관 삭제  -->
+	<delete id="deleteInstructorMng" parameterType="map">
+		 <!--과제교관 삭제-->
+		delete from AA_GWAJE_GYOGWAN_M
+		 where NYEONDO = #{nyeondo}
+		 and GWAJEONG_GB = #{gwajeongGb}
+		 and CHASU = #{chasu}
+		 and GWAMOK_CD = #{gwamokCd}
+		 and GWAJE_CD = #{gwajeCd}
+		 and SEBU_GWAJE_CD = #{sebuGwajeCd}
+		 and SODAE_CD = #{sodaeCd}
+		 and USER_ID = #{userId}
+	</delete>
 </mapper>

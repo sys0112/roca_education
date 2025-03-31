@@ -212,44 +212,62 @@ var copyRegisterTaskModal = {
 	//---------------------------------------------------
 	// 확인 버튼
 	//---------------------------------------------------
-	confirm : function() {
-		// 과정구분명 설정
-		$('#copyRegisterTaskModal').find('#s_gwajeongGbNm').val($('#copyRegisterTaskModal').find('#s_gwajeongGb option:checked').text());
-		$('#copyRegisterTaskModal').find('#c_gwajeongGbNm').val($('#copyRegisterTaskModal').find('#c_gwajeongGb option:checked').text());
-		// 훈련명 설정
-		$('#copyRegisterTaskModal').find('#s_chasu').val($('#copyRegisterTaskModal').find('#s_hunryeonChasu option:checked').text());
-		$('#copyRegisterTaskModal').find('#c_chasu').val($('#copyRegisterTaskModal').find('#c_hunryeonChasu option:checked').text());
+	confirm : async function() {
+		const $modal = $('#copyRegisterTaskModal');
 		
-		confirmModal.show("확인", $('#copyRegisterTaskModal').find('#s_gwajeongGb option:checked').text() + " " + $("#copyRegisterTaskModal").find("#s_hunryeonChasu option:checked").text() + "의 평가과목 및 과제를 복사하시겠습니까?");
-		$("#confirmModal").find(".confirm").off("click").on("click", function() {
-			var ajaxOption = {
-				url : contextRoot + "/assessment/assessment/standard/registerTask/checkCopyRegisterTask.do",
-				data : $('#copyRegisterTaskModal').find('#copyRegisterTaskForm').serializeFormData(),
-				success : function(responseData){
-					if (responseData.resultCode == "1") {
-						confirmModal.show("확인", responseData.resultMsg);
-						
-						$("#confirmModal").find(".confirm").off("click").on("click", function() {
-							var ajaxOption =  {
-								url : contextRoot + "/assessment/assessment/standard/registerTask/copyRegisterTask.do",
-								data : $('#copyRegisterTaskModal').find('#copyRegisterTaskForm').serializeFormData(),
-								success : copyRegisterTaskModal.CopyRegisterTaskCallback
-							};
-							ajaxRequest(ajaxOption);
+		// 값 설정
+		$modal.find('#s_gwajeongGbNm').val($modal.find('#s_gwajeongGb option:checked').text());
+		$modal.find('#c_gwajeongGbNm').val($modal.find('#c_gwajeongGb option:checked').text());
+		$modal.find('#s_chasu').val($modal.find('#s_hunryeonChasu option:checked').text());
+		$modal.find('#c_chasu').val($modal.find('#c_hunryeonChasu option:checked').text());
+
+		const message = $modal.find('#s_gwajeongGb option:checked').text() + " " +
+						$modal.find('#s_hunryeonChasu option:checked').text() +
+						"의 평가과목 및 과제를 복사하시겠습니까?";
+		
+		// 첫 번째 확인 모달
+		confirmModal.show("확인", message);
+		
+		// 비동기 confirm 클릭 대기
+		$("#confirmModal").find(".confirm").off("click").on("click", async function () {
+			try {
+				// 1차 체크 요청
+				const result = await $.ajax({
+					url: contextRoot + "/assessment/assessment/standard/registerTask/checkCopyRegisterTask.do",
+					data: $modal.find('#copyRegisterTaskForm').serializeFormData(),
+					type: "post",
+					dataType: "json"
+				});
+
+				if (result.resultCode === "1") {
+					// 추가 확인 모달
+					confirmModal.show("확인", result.resultMsg);
+
+					$("#confirmModal").find(".confirm").off("click").on("click", async function () {
+						const result02 = await $.ajax({
+							url: contextRoot + "/assessment/assessment/standard/registerTask/copyRegisterTask.do",
+							data: $modal.find('#copyRegisterTaskForm').serializeFormData(),
+							type: "post",
+							dataType: "json"
 						});
-					} else if (responseData.resultCode == "0"){
-						var ajaxOption = {
-							url : contextRoot + "/assessment/assessment/standard/registerTask/copyRegisterTask.do",
-							data : $('#copyRegisterTaskModal').find('#copyRegisterTaskForm').serializeFormData(),
-							success : copyRegisterTaskModal.CopyRegisterTaskCallback
-						};
-						ajaxRequest(ajaxOption);
-					} else if (responseData.resultCode == "-1"){
-						dangerModal.show("확인", responseData.resultMsg);
-					}
+						copyRegisterTaskModal.CopyRegisterTaskCallback(result02);
+					});
+				} else if (result.resultCode === "0") {
+					// 바로 복사 진행
+					const result02 = await $.ajax({
+						url: contextRoot + "/assessment/assessment/standard/registerTask/copyRegisterTask.do",
+						data: $modal.find('#copyRegisterTaskForm').serializeFormData(),
+						type: "post",
+						dataType: "json"
+					});
+					copyRegisterTaskModal.CopyRegisterTaskCallback(result02);
+				} else if (result.resultCode === "-1") {
+					dangerModal.show("확인", result.resultMsg);
 				}
-			};
-			ajaxRequest(ajaxOption);
+			} catch (e) {
+				console.error("에러 발생:", e);
+				dangerModal.show("에러", "요청 처리 중 오류가 발생했습니다.");
+			}
 		});
 	},
 	CopyRegisterTaskCallback : function(responseData) {

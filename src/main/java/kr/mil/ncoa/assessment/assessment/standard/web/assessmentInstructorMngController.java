@@ -107,4 +107,43 @@ public class assessmentInstructorMngController {
 		
 		return resultMap;
 	}
+	
+	// 대대별 담당교관 목록 저장 
+	@RequestMapping(value ="/assessment/assessment/standard/instructorMng/saveInstructorMng.do")
+	public @ResponseBody ReturnHashMap saveInstructorMng(List<Map<String, Object>> paramMapList) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		for(Map<String, Object> paramMap : paramMapList) {
+		    System.out.println("paramMap : " + paramMap);
+		}
+
+		resultMap = assessmentInstructorMngService.saveInstructorMng(paramMapList);
+
+		return resultMap;
+	}
+	
+	// 평가과목별 과제 삭제
+	@RequestMapping(value ="/assessment/assessment/standard/instructorMng/deleteInstructorMng.do")
+	public @ResponseBody ReturnHashMap deleteInstructorMng(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = assessmentInstructorMngService.deleteInstructorMng(paramMap);
+		
+		return resultMap;
+	}
 }
