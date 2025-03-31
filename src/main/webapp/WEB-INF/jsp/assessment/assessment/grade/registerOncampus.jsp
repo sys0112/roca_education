@@ -250,28 +250,28 @@
 	<div
 		class="card card-body d-flex flex-row align-items-center justify-content-center gap-4 mb-2 w-100">
 		<div class="col-md-2 d-flex align-items-center gap-2">
-			<label class="form-label text-nowrap" style="width: auto;">권역구분</label>
+			<label class="form-label text-nowrap" style="width: auto; margin-bottom: 0;">권역구분</label>
 			<select class="form-select form-select-sm" name="s_gunyeokGb" id="s_gunyeokGb"
 				title="권역구분">
-				<option value="" disabled selected hidden>권역구분</option>
+				<option value="" disabled selected hidden></option>
 			</select>
 		</div>
 		<div class="col-md-2 d-flex align-items-center gap-2">
-			<label class="form-label text-nowrap" style="width: auto;">학군단</label>
+			<label class="form-label text-nowrap" style="width: auto; margin-bottom: 0;">학군단</label>
 			<select class="form-select form-select-sm" name="s_hakgundanCd" id="s_hakgundanCd"
 				title="학군단">
 				<option value="" disabled selected hidden></option>
 			</select>
 		</div>
 		<div class="col-md-2 d-flex align-items-center gap-2">
-			<label class="form-label text-nowrap" style="width: auto;">분리학군단</label>
+			<label class="form-label text-nowrap" style="width: auto; margin-bottom: 0;">분리학군단</label>
 			<select class="form-select form-select-sm" name="s_bunriHakgundanCd" id="s_bunriHakgundanCd"
 				title="분리학군단">
 				<option value="" disabled selected hidden></option>
 			</select>
 		</div>
 		<div class="col-md-2 d-flex align-items-center gap-2">
-			<label class="form-label text-nowrap" style="width: auto;">제출여부</label>
+			<label class="form-label text-nowrap" style="width: auto; margin-bottom: 0;">제출여부</label>
 			<select class="form-select form-select-sm" name="s_submitYn" id="s_submitYn" title="제출여부">
 				<option value="" disabled selected hidden></option>
 			</select>
@@ -319,63 +319,44 @@
 	</div>
 </div>
 <script>	
+
 	$(document).ready(function() {
 		// 권역구분 select 설정
-		$('#registerOncampus').find("#s_gunyeokGb").empty(); // 기존 옵션 제거
-
-		// ajax 호출 수정
-		$.ajax({
-			url: contextRoot + "/assessment/assessment/grade/registerOncampus/selectGunyeokList.do",
-			method: "GET",
-			success: function(data) {
-				if (data && data.resultList) {
-					$('#registerOncampus').find("#s_gunyeokGb").setCommonCodeList({
-						data: data.resultList,
-						valueField: 'gunyeokGb',
-						labelField: 'gunyeokNm'
-					});
-				}
-			},
-			error: function(xhr, status, error) {
-				console.error("권역구분 조회 실패:", error);
+		$('#registerOncampus').find('#s_gunyeokGb').setCommonCodeList({
+			daeCd  	 : 'RA010'
+			,callbackFunc : function() {
+				$('#registerOncampus').find('#s_hakgundanCd').setCommonCodeList({
+					valueField  : 'code',
+					labelField  : 'name'
+				});
 			}
 		});
 
-		$.ajax({
-			url: contextRoot + "/assessment/assessment/grade/registerOncampus/selectHakgundanList.do",
-			method: "GET",
-			success: function(data) {
-				var hakgundanSelect = $('#registerOncampus').find("#s_hakgundanCd");
-				hakgundanSelect.empty(); // 기존 옵션 제거
-
-				// 기본 선택 옵션
-				hakgundanSelect.append(new Option("", ""));
-
-				if (data && data.resultList) {
-					data.resultList.forEach(function(item) {
-						hakgundanSelect.append(new Option(item.name, item.code));
-					});
-				}
+		$('#registerOncampus').find('#s_hakgundanCd').sethakgunCodeList({
+			url: contextRoot + "/assessment/assessment/grade/selectHakgundanList.do",  
+			gubun		 : 'HAKGUNDAN'
+			,callbackFunc : function() {
+				$('#registerOncampus').find('#s_hakgundanCd').sethakgunCodeList({
+					gubun		 : 'HAKGUNDAN',
+					valueField  : 'code',
+					labelField  : 'name'
+				});
+			}
+		});
+		
+		
+		$('#registerOncampus').find('#s_bunriHakgundanCd').sethakgunCodeList({
+			url: contextRoot + "/assessment/assessment/grade/selectHakgundanList.do",
+			gubun		 : 'BUNRI',
+			callbackFunc : function() {
+				$('#registerOncampus').find('#s_bunriHakgundanCd').sethakgunCodeList({
+					gubun		 : 'BUNRI',
+					valueField  : 'code',
+					labelField  : 'name'
+				});
 			}
 		});
 
-		$.ajax({
-			url: contextRoot + "/assessment/assessment/grade/registerOncampus/selectBunriHakgundanList.do",
-			method: "GET",
-			success: function(data) {
-				var bunriHakgundanSelect = $('#registerOncampus').find("#s_bunriHakgundanCd");
-				bunriHakgundanSelect.empty(); // 기존 옵션 제거
-
-				// 기본 선택 옵션
-				bunriHakgundanSelect.append(new Option("", ""));
-
-				if (data && data.resultList) {
-					data.resultList.forEach(function(item) {
-						bunriHakgundanSelect.append(new Option(item.name, item.code));
-					});
-				}
-			}
-		});
 
 		// // 제출여부 select 설정
 		$('#registerOncampus').find("#s_submitYn").empty(); // 기존 옵션 제거

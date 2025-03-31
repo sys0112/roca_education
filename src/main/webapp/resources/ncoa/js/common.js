@@ -343,6 +343,8 @@ $.fn.setCommonCodeList = function(params) {
 			},
 		showsLoadingImage : false,
 		success : function (responseData, resultList) {
+			console.log("responseData", responseData);
+			console.log("resultList", resultList);
 			var labelField = params.labelField || 'name';
 			var valueField = params.valueField || 'code';
 			
@@ -419,6 +421,55 @@ $.fn.setNdaeCodeList = function(params) {
 	ajaxRequest(ajaxOption);
 }
 
+// 학군단, 분리학군단
+$.fn.sethakgunCodeList = function(params) {
+	console.log("params", params);
+	var selectbox = $(this);
+	
+    selectbox.children().remove();
+    
+    if (params.optionValue) {
+		selectbox.append("<option value=" + params.optionValue + ">" + params.optionLabel + "</option>");
+	} else if (params.optionLabel) {
+		selectbox.append("<option value=''>" + params.optionLabel + "</option>");
+	} else {
+		//selectbox.append("<option value=''>전체</option>");
+	}
+    console.log("params.url", params.url);
+    var url = params.url || '/assessment/assessment/grade/selectHakgundanList.do';
+    console.log("url", url);
+    var ajaxOption = {
+		url : url,
+		data : { 
+			gubun : params.gubun
+		}, 
+		showsLoadingImage : false,
+		success : function (responseData, resultList) {
+			console.log("responseData", responseData);
+			console.log("resultList", resultList);
+			var labelField = params.labelField || 'NAME';
+			var valueField = params.valueField || 'CODE';
+			
+			$.each(resultList, function(index, item) {
+				selectbox.append("<option value='" + item[valueField] + "'>" + item[labelField] + "</option>");
+			});
+		   
+			if (params.defaultValue) {
+		    	selectbox.val(params.defaultValue);
+		    	selectbox.trigger('change');
+			}
+		   
+			if (typeof params.callbackFunc == 'string') {
+				window[params.callbackFunc](params);
+
+			} else if (typeof params.callbackFunc == 'function') {
+				params.callbackFunc(params);
+			}
+		}
+	}
+	
+	ajaxRequest(ajaxOption);
+}
 
 // form 입력 데이터를 오브젝트로 반환
 $.fn.serializeFormData = function() {

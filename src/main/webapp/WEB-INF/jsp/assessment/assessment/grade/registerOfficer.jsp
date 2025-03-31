@@ -11,8 +11,7 @@
 	<fmt:formatDate value="${now}" pattern="yyyy-MM-dd" />
 </c:set>
 
-
-<div class="page-content gap-2" id="registerOfficer"
+<div class="page-content gap-2" id="registerOncampus"
 	style="padding: 10px 3px 3px 3px">
 	<!--breadcrumb-->
 	<div class="page-breadcrumb d-none d-sm-flex align-items-center mb-1">
@@ -43,7 +42,6 @@
 						<div class="col-4 d-flex gap-2">
 							<input type="number" size="4" maxlength="4" value="${SYSDATE.substring(0, 4)}" class="form-control form-control-sm text-center" name="s_year" id="s_year" title="연도 입력" />
 							<select class="form-select form-select-sm" name="s_gwajeongGb" id="s_gwajeongGb" title="과정구분 선택">
-								<option value="" disabled selected hidden>과정구분</option>
 							</select>
 						</div>
 						<div class="d-flex align-items-center gap-2 flex-fill">
@@ -60,15 +58,14 @@
 					class="d-flex flex-row align-items-center flex-wrap gap-2 w-100">
 					<div class="col-sm-4">
 						<select class="form-select form-select-sm" name="s_hunryeonChasu" id="s_hunryeonChasu" title="훈련명 선택">
-							<option value="" disabled selected hidden>훈련명</option>
 						</select>
 					</div>
 					<div class="d-flex flex-row col-4 flex-fill gap-2">
-						<input type="text" class="form-control form-control-sm" name="s_gwamokCd" id="s_gwamokCd" placeholder="과목코드" title="과목코드">
+						<input type="text" class="form-control form-control-sm" name="s_gwamokCd" id="s_gwamokCd" placeholder="과목코드" title="과목코드" >
 						<button type="button" class="btn btn-sm btn-outline-primary" id="btnSelect02">
 							<i class="bx bx-search"></i>
 						</button>
-						<input type="text" class="form-control form-control-sm" name="s_gwamokNm" id="s_gwamokNm" placeholder="과목 이름" title="과목 이름"  readonly disabled tabindex="-1">
+						<input type="text" class="form-control form-control-sm" name="s_gwamokNm" id="s_gwamokNm" placeholder="과목 이름" title="과목 이름" readonly disabled tabindex="-1">
 					</div>
 				</div>
 			</div>
@@ -84,7 +81,8 @@
 	<!-- 리스트 영역 -->
 	<div class="card mb-1">
 		<div class="card-body d-flex flex-row gap-2" style="padding: 8px;">
-			<div class="card col-sm-6 overflow-scroll gap-2" style="height: 200px; padding: 8px; margin-bottom: 0">
+			<div class="card col-sm-6 overflow-scroll gap-2"
+				style="height: 200px; padding: 8px; margin-bottom: 0">
 				<div class="d-flex flex-row align-item-center">
 					<div class="d-flex flex-row w-60">
 						<div class="font-14 text-primary">
@@ -97,8 +95,8 @@
 					<div class="col-sm text-end w-10" id="rowCnt01">총 0 건</div>
 				</div>
 				<div class="row align-items-center">
-					<div class="col-sm-12" id="graderegisterOfficer-myContainer01">
-						<div id="registerOfficer-myGrid01"
+					<div class="col-sm-12" id="registerOncampus-myContainer01">
+						<div id="registerOncampus-myGrid01"
 							class="slick-container alpine-theme"></div>
 					</div>
 				</div>
@@ -115,8 +113,8 @@
 					</div>
 				</div>
 				<div class="row align-items-center">
-					<div class="col-sm-12" id="graderegisterOfficer-myContainer02">
-						<div id="graderegisterOfficer-myGrid02"
+					<div class="col-sm-12" id="registerOncampus-myContainer02">
+						<div id="registerOncampus-myGrid02"
 							class="slick-container alpine-theme"></div>
 					</div>
 				</div>
@@ -249,41 +247,34 @@
 		</div>
 	</div>
 	<!-- todo id name s_gwajeongGb-->
-	<div class="card card-body d-flex flex-row align-items-center justify-content-center gap-2 mb-2 w-100">
-		<div class="col-md-2">
-			<select class="form-select form-select-sm" name="" id=""
-				title="교육대대 선택">
-				<option value="" disabled selected hidden>교육대대</option>
+	<div
+		class="card card-body d-flex flex-row align-items-center justify-content-center gap-4 mb-2 w-100">
+		<div class="col-md-2 d-flex align-items-center gap-2">
+			<label class="form-label text-nowrap" style="width: auto; margin-bottom: 0;">권역구분</label>
+			<select class="form-select form-select-sm" name="s_gunyeokGb" id="s_gunyeokGb"
+				title="권역구분">
+				<option value="" disabled selected hidden></option>
 			</select>
 		</div>
-		<div class="col-md-2">
-			<select class="form-select form-select-sm" name="" id=""
-				title="중대 선택">
-				<option value="" disabled selected hidden>중대</option>
+		<div class="col-md-2 d-flex align-items-center gap-2">
+			<label class="form-label text-nowrap" style="width: auto; margin-bottom: 0;">학군단</label>
+			<select class="form-select form-select-sm" name="s_hakgundanCd" id="s_hakgundanCd"
+				title="학군단">
+				<option value="" disabled selected hidden></option>
 			</select>
 		</div>
-		<div class="col-md-2">
-			<select class="form-select form-select-sm" name="" id=""
-				title="소대 선택">
-				<option value="" disabled selected hidden>소대</option>
+		<div class="col-md-2 d-flex align-items-center gap-2">
+			<label class="form-label text-nowrap" style="width: auto; margin-bottom: 0;">분리학군단</label>
+			<select class="form-select form-select-sm" name="s_bunriHakgundanCd" id="s_bunriHakgundanCd"
+				title="분리학군단">
+				<option value="" disabled selected hidden></option>
 			</select>
 		</div>
-		<div class="col-md-2">
-			<select class="form-select form-select-sm" name="" id=""
-				title="분대 선택">
-				<option value="" disabled selected hidden>분대</option>
+		<div class="col-md-2 d-flex align-items-center gap-2">
+			<label class="form-label text-nowrap" style="width: auto; margin-bottom: 0;">제출여부</label>
+			<select class="form-select form-select-sm" name="s_submitYn" id="s_submitYn" title="제출여부">
+				<option value="" disabled selected hidden></option>
 			</select>
-		</div>
-		<div class="col-md-2">
-			<select class="form-select form-select-sm" name="" id="" title="제출여부">
-				<option value="" disabled selected hidden>제출여부</option>
-			</select>
-		</div>
-		<div class="col-md-1">
-			<div class="form-check">
-				<input class="form-check-input" type="checkbox" id="submitStatus" name="submitStatus">
-				<label class="form-check-label" for="submitStatus">열외자만 보기</label>
-			</div>
 		</div>
 		<div class="col-auto">
 			<button type="button" class="btn btn-sm btn-outline-primary w-10"
@@ -318,91 +309,136 @@
 				<div class="col-sm text-end" id="rowCnt01">총 0 건</div>
 			</div>
 			<div class="row align-items-center">
-				<div class="col-sm d-flex" id="registerOfficer-myContainer03">
-					<div id="registerOfficer-myGrid03"
+				<div class="col-sm d-flex" id="registerOncampus-myContainer03">
+					<div id="registerOncampus-myGrid03"
 						class="slick-container alpine-theme"></div>
 				</div>
-				<div id="registerOfficer-pagination01" class="tui-pagination"></div>
+				<div id="registerOncampus-pagination01" class="tui-pagination"></div>
 			</div>
 		</div>
 	</div>
 </div>
 <script>	
 	$(document).ready(function() {
-		//---------------------------------------------------
-		// 이벤트 핸들러
-		//---------------------------------------------------
-		$('#registerOfficer').find("#s_year").on("change", function(e) {
-		// 훈련명 select 설정
-			$('#registerOfficer').find('#s_hunryeonChasu').setCommonCodeList({
-					url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
-					,valueField  : 'chasu'
-					,labelField  : 'hunryeonNm'
-					,s_year      : $('#registerOfficer').find("#s_year").val()
-					,s_gwajeongGb: $('#registerOfficer').find("#s_gwajeongGb").val()
-			});
-		});
-
-		$('#registerOfficer').find('#s_gwajeongGb').setCommonCodeList({
-			daeCd  	 : 'DC010'
-			,item02		 : "Y"
-			,sayongYn 	 : "Y"
-			,item03		 : "110"
+		// 권역구분 select 설정
+		$('#registerOncampus').find("#s_gunyeokGb").empty(); // 기존 옵션 제거
+		$('#registerOncampus').find('#s_gunyeokGb').setCommonCodeList({
+			daeCd  	 : 'RA010'
 			,callbackFunc : function() {
-				//훈련명 조회
-				$('#registerOfficer').find('#s_hunryeonChasu').setCommonCodeList({
-					url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
-					,valueField  : 'chasu'
-					,labelField  : 'hunryeonNm'
-					,s_year      : $('#registerOfficer').find("#s_year").val()
-					,s_gwajeongGb: $('#registerOfficer').find("#s_gwajeongGb").val()
+				$('#registerOncampus').find('#s_hakgundanCd').setCommonCodeList({
+					url  	     : contextRoot + "/assessment/assessment/grade/registerOncampus/selectGunyeokList.do"
+					,valueField  : 'code'
+					,labelField  : 'name'
 				});
 			}
 		});
 
-		$('#registerOfficer').find("#s_year").on("change", function(e) {
-			// 훈련명 select 설정
-			$('#registerOfficer').find('#s_hunryeonChasu').setCommonCodeList({
+		$('#registerOncampus').find("#s_hakgundanCd").empty(); // 기존 옵션 제거
+		$('#registerOncampus').find('#s_hakgundanCd').setCommonCodeList({
+			daeCd  	 : 'RA010'
+			,callbackFunc : function() {
+				$('#registerOncampus').find('#s_hakgundanCd').setCommonCodeList({
+					url  	     : contextRoot + "/assessment/assessment/grade/registerOncampus/selectHakgundanList.do"
+					,valueField  : 'code'
+					,labelField  : 'name'
+				});
+			}
+		});
+		
+		
+		$('#registerOncampus').find("#s_bunriHakgundanCd").empty(); // 기존 옵션 제거
+		$('#registerOncampus').find('#s_bunriHakgundanCd').setCommonCodeList({
+			daeCd  	 : 'RA010'
+			,callbackFunc : function() {
+				$('#registerOncampus').find('#s_bunriHakgundanCd').setCommonCodeList({
+					url  	     : contextRoot + "/assessment/assessment/grade/registerOncampus/selectBunriHakgundanList.do"
+					,valueField  : 'code'
+					,labelField  : 'name'
+				});
+			}
+		});
+
+
+		// // 제출여부 select 설정
+		$('#registerOncampus').find("#s_submitYn").empty(); // 기존 옵션 제거
+		$('#registerOncampus').find("#s_submitYn").append(new Option("", ""));
+		$('#registerOncampus').find("#s_submitYn").append(new Option("제출", "Y"));
+		$('#registerOncampus').find("#s_submitYn").append(new Option("미제출", "N"));
+	
+		//---------------------------------------------------
+		// 이벤트 핸들러
+		//---------------------------------------------------
+		$('#registerOncampus').find("#s_year").on("change", function(e) {
+		// 훈련명 select 설정
+			$('#registerOncampus').find('#s_hunryeonChasu').setCommonCodeList({
 					url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
 					,valueField  : 'chasu'
 					,labelField  : 'hunryeonNm'
-					,s_year      : $('#registerOfficer').find("#s_year").val()
-					,s_gwajeongGb: $('#registerOfficer').find("#s_gwajeongGb").val()
+					,s_year      : $('#registerOncampus').find("#s_year").val()
+					,s_gwajeongGb: $('#registerOncampus').find("#s_gwajeongGb").val()
 			});
 		});
 
-		$('#registerOfficer').find('#s_gwajeongGb').setCommonCodeList({
+		$('#registerOncampus').find('#s_gwajeongGb').setCommonCodeList({
 			daeCd  	 : 'DC010'
 			,item02		 : "Y"
 			,sayongYn 	 : "Y"
 			,item03		 : "110"
 			,callbackFunc : function() {
 				//훈련명 조회
-				$('#registerOfficer').find('#s_hunryeonChasu').setCommonCodeList({
+				$('#registerOncampus').find('#s_hunryeonChasu').setCommonCodeList({
 					url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
 					,valueField  : 'chasu'
 					,labelField  : 'hunryeonNm'
-					,s_year      : $('#registerOfficer').find("#s_year").val()
-					,s_gwajeongGb: $('#registerOfficer').find("#s_gwajeongGb").val()
+					,s_year      : $('#registerOncampus').find("#s_year").val()
+					,s_gwajeongGb: $('#registerOncampus').find("#s_gwajeongGb").val()
+				});
+			}
+		});
+
+		$('#registerOncampus').find("#s_year").on("change", function(e) {
+			// 훈련명 select 설정
+			$('#registerOncampus').find('#s_hunryeonChasu').setCommonCodeList({
+					url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+					,valueField  : 'chasu'
+					,labelField  : 'hunryeonNm'
+					,s_year      : $('#registerOncampus').find("#s_year").val()
+					,s_gwajeongGb: $('#registerOncampus').find("#s_gwajeongGb").val()
+			});
+		});
+
+		$('#registerOncampus').find('#s_gwajeongGb').setCommonCodeList({
+			daeCd  	 : 'DC010'
+			,item02		 : "Y"
+			,sayongYn 	 : "Y"
+			,item03		 : "110"
+			,callbackFunc : function() {
+				//훈련명 조회
+				$('#registerOncampus').find('#s_hunryeonChasu').setCommonCodeList({
+					url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+					,valueField  : 'chasu'
+					,labelField  : 'hunryeonNm'
+					,s_year      : $('#registerOncampus').find("#s_year").val()
+					,s_gwajeongGb: $('#registerOncampus').find("#s_gwajeongGb").val()
 				});
 			}
 		});
 
 		// 조회
-		$('#registerOfficer').find("#btnSelect01").on("click", function() {
-			registerOfficer.selectList01();
+		$('#registerOncampus').find("#btnSelect01").on("click", function() {
+			registerOncampus.selectList01();
 		});
-		$('#registerOfficer').find("#btnSelect02").on("click", function() {
-			registerOfficer.selectList02();
+		$('#registerOncampus').find("#btnSelect02").on("click", function() {
+			registerOncampus.selectList02();
 		});
-		$('#registerOfficer').find("#btnSelect03").on("click", function() {
-			registerOfficer.selectList03();
+		$('#registerOncampus').find("#btnSelect03").on("click", function() {
+			registerOncampus.selectList03();
 		});
 		
 		function mergeFormatter(row, cell, value, columnDef, dataContext) {
 		// 첫 번째 행이 아니고, 이전 행의 gwamokNm과 동일하면 빈 문자열 반환
 			if (row > 0) {
-				var prevItem = registerOfficer.dataView01.getItem(row - 1);
+				var prevItem = registerOncampus.dataView01.getItem(row - 1);
 				if (prevItem && prevItem.gwamokNm === value) {
 					return "";
 				}
@@ -410,7 +446,7 @@
 			// 첫 번째 행이거나 이전 행과 값이 다르면, 중앙 정렬하여 표시
 			return '<div style="text-align:center; vertical-align:middle;">' + value + '</div>';
 		}
-		var registerOfficer = {
+		var registerOncampus = {
 			menuInfo : null,
 			resizer01 : null,
 			resizer02 : null,
@@ -446,10 +482,10 @@
 			sodaeCdList : [],
 
 			initGrid01 : function() {
-				if (registerOfficer.dataView01) registerOfficer.dataView01.destroy();
-				if (registerOfficer.grid01) registerOfficer.grid01.destroy();
+				if (registerOncampus.dataView01) registerOncampus.dataView01.destroy();
+				if (registerOncampus.grid01) registerOncampus.grid01.destroy();
 
-				registerOfficer.columns01 = [
+				registerOncampus.columns01 = [
 					{id: "no", name: "No.", field: "no", maxWidth: 40, cssClass: "text-center", resizable: false, sortable: false},
 
 					// 과목명 - 그룹핑
@@ -471,56 +507,61 @@
 				];
 
 				// instantiate SlickGrid and SlickDataView
-				registerOfficer.dataView01 = new Slick.Data.DataView({ inlineFilters: true });
-				registerOfficer.grid01 = new Slick.Grid(
-					"#registerOfficer-myGrid01", 
-					registerOfficer.dataView01, 
-					registerOfficer.columns01, 
-					registerOfficer.options01
+				registerOncampus.dataView01 = new Slick.Data.DataView({ inlineFilters: true });
+				registerOncampus.grid01 = new Slick.Grid(
+					"#registerOncampus-myGrid01", 
+					registerOncampus.dataView01, 
+					registerOncampus.columns01, 
+					registerOncampus.options01
 				);
-				registerOfficer.grid01.setSelectionModel(new Slick.RowSelectionModel());
+				registerOncampus.grid01.setSelectionModel(new Slick.RowSelectionModel());
 
-				registerOfficer.resizer01 = new Slick.Plugins.Resizer({
-					container: '#registerOfficer-myContainer01',
+				registerOncampus.resizer01 = new Slick.Plugins.Resizer({
+					container: '#registerOncampus-myContainer01',
 					rightPadding: 0,
 					bottomPadding: 30,
 					minHeight: 180,
 					minWidth: 300
 				});
-				registerOfficer.grid01.registerPlugin(registerOfficer.resizer01);
+				registerOncampus.grid01.registerPlugin(registerOncampus.resizer01);
 
 				// 총 건수 초기화
-				$('#registerOfficer').find('#rowCnt01').text("총 0 건");
+				$('#registerOncampus').find('#rowCnt01').text("총 0 건");
 
 				//---------------------------------------------------
 				// 그리드 이벤트 처리
 				//---------------------------------------------------
-				registerOfficer.dataView01.onRowsOrCountChanged.subscribe(function (e, args) {
-					registerOfficer.grid01.updateRowCount();
-					registerOfficer.grid01.render();
-					$('#registerOfficer').find('#rowCnt01').text("총 " + args.itemCount + " 건");
+				registerOncampus.dataView01.onRowsOrCountChanged.subscribe(function (e, args) {
+					registerOncampus.grid01.updateRowCount();
+					registerOncampus.grid01.render();
+					$('#registerOncampus').find('#rowCnt01').text("총 " + args.itemCount + " 건");
 				});
 
-				registerOfficer.dataView01.onRowsChanged.subscribe(function (e, args) {
-					registerOfficer.grid01.invalidateRows(args.rows);
-					registerOfficer.grid01.render();
+				registerOncampus.dataView01.onRowsChanged.subscribe(function (e, args) {
+					registerOncampus.grid01.invalidateRows(args.rows);
+					registerOncampus.grid01.render();
 				});
 
-				registerOfficer.grid01.onDblClick.subscribe(function (e, args) {
-					var item = registerOfficer.dataView01.getItem(args.row);
+				registerOncampus.grid01.onDblClick.subscribe(function (e, args) {
+					var item = registerOncampus.dataView01.getItem(args.row);
 					if (item) {
-						registerOfficer.drawRank(item);
-						registerOfficer.drawSebu(item);	
-						registerOfficer.drawRange(item);
+						registerOncampus.drawRank(item);
+						registerOncampus.drawSebu(item);	
+						registerOncampus.drawRange(item);
+
+						// 학군단 1번째항목 분리학군단 1번쨰항목 제출여부 = 미제출 선택되게
+						$('#registerOncampus').find("#s_hakgundanCd").prop("selectedIndex", 1);
+						$('#registerOncampus').find("#s_bunriHakgundanCd").prop("selectedIndex", 1);
+						$('#registerOncampus').find("#s_submitYn").prop("selectedIndex", 2);
 					}
 				});
 			},
 			
 			initGrid02 : function(resultList) {
-				if (registerOfficer.dataView02) registerOfficer.dataView02.destroy();
-				if (registerOfficer.grid02) registerOfficer.grid02.destroy();
+				if (registerOncampus.dataView02) registerOncampus.dataView02.destroy();
+				if (registerOncampus.grid02) registerOncampus.grid02.destroy();
 				
-				registerOfficer.columns02 = [
+				registerOncampus.columns02 = [
 					{id: "no"			,name: "No."		,field: "no"			,maxWidth:  40	,cssClass: "text-center",resizable: false	,sortable: false},
 					{id: "rankCd"		,name: "등급코드"		,field: "rankCd"		,minWidth:  80	,cssClass: "text-center",resizable: true	,sortable: false},
 					{id: "rankNm"		,name: "등급명"		,field: "rankNm"		,minWidth: 100	,cssClass: ""			,resizable: true	,sortable: false	,editor: Slick.Editors.Text},
@@ -529,13 +570,13 @@
 				];
 
 				// instantiate SlickGrid and SlickDataView
-				registerOfficer.dataView02 = new Slick.Data.DataView({ inlineFilters: true });
-				registerOfficer.grid02 = new Slick.Grid("#registerOfficer-myGrid02", registerOfficer.dataView02, registerOfficer.columns02, registerOfficer.options02);
-				registerOfficer.grid02.setSelectionModel(new Slick.RowSelectionModel());
+				registerOncampus.dataView02 = new Slick.Data.DataView({ inlineFilters: true });
+				registerOncampus.grid02 = new Slick.Grid("#registerOncampus-myGrid02", registerOncampus.dataView02, registerOncampus.columns02, registerOncampus.options02);
+				registerOncampus.grid02.setSelectionModel(new Slick.RowSelectionModel());
 
-				var detailAreaHeight = $('#registerOfficer').find('#detailArea').height();
-				registerOfficer.resizer02 = new Slick.Plugins.Resizer({
-					container: '#registerOfficer-myContainer02', // DOM element selector, can be an ID or a class name
+				var detailAreaHeight = $('#registerOncampus').find('#detailArea').height();
+				registerOncampus.resizer02 = new Slick.Plugins.Resizer({
+					container: '#registerOncampus-myContainer02', // DOM element selector, can be an ID or a class name
 				
 					// optionally define some padding and dimensions
 					rightPadding: 0,    // defaults to 0
@@ -552,50 +593,50 @@
 				// for example if we pass only the height (as shown below), it will use a fixed height but will auto-resize only the width
 				// { height: 300 }
 				);
-				registerOfficer.grid02.registerPlugin(registerOfficer.resizer02);
+				registerOncampus.grid02.registerPlugin(registerOncampus.resizer02);
 				
 				// 총 건수 초기화
-				$('#registerOfficer').find('#rowCnt02').text("총 0 건");
+				$('#registerOncampus').find('#rowCnt02').text("총 0 건");
 				
 				// 헤더 grouping 함수 있는 경우 실행
-				if (registerOfficer.createHeaderRow03) registerOfficer.createHeaderRow03();	    
+				if (registerOncampus.createHeaderRow03) registerOncampus.createHeaderRow03();	    
 
 				//---------------------------------------------------
 				// 그리드 이벤트 처리
 				//---------------------------------------------------
-				registerOfficer.dataView02.onRowsOrCountChanged.subscribe(function (e, args) {
-					registerOfficer.grid02.updateRowCount();
-					registerOfficer.grid02.render();
+				registerOncampus.dataView02.onRowsOrCountChanged.subscribe(function (e, args) {
+					registerOncampus.grid02.updateRowCount();
+					registerOncampus.grid02.render();
 					
 					// 총 건수 표시
-					$('#registerOfficer').find('#rowCnt02').text("총 " + args.itemCount + " 건");
+					$('#registerOncampus').find('#rowCnt02').text("총 " + args.itemCount + " 건");
 				});
 				
-				registerOfficer.dataView02.onRowsChanged.subscribe(function (e, args) {
-					registerOfficer.grid02.invalidateRows(args.rows);
-					registerOfficer.grid02.render();
+				registerOncampus.dataView02.onRowsChanged.subscribe(function (e, args) {
+					registerOncampus.grid02.invalidateRows(args.rows);
+					registerOncampus.grid02.render();
 				});
 				
-				registerOfficer.grid02.onSort.subscribe(function (e, args) {
+				registerOncampus.grid02.onSort.subscribe(function (e, args) {
 					sortCol = args.sortCol.field;
 					
 					// using native sort with comparer
-					registerOfficer.dataView02.sort(comparer, args.sortAsc);
+					registerOncampus.dataView02.sort(comparer, args.sortAsc);
 				});
 
-				registerOfficer.grid02.onCellChange.subscribe(function (e, args) {
+				registerOncampus.grid02.onCellChange.subscribe(function (e, args) {
 					// 해당 Row의 stat="R" 이면 "U"로 변경
-					if (args.item.stat == "R") registerOfficer.dataView02.items[args.row].stat = "U";
+					if (args.item.stat == "R") registerOncampus.dataView02.items[args.row].stat = "U";
 				});
 				
-				registerOfficer.grid02.onSelectedRowsChanged.subscribe(function (e, args) {
-					var item = registerOfficer.dataView02.getItem(args.rows[0]);
+				registerOncampus.grid02.onSelectedRowsChanged.subscribe(function (e, args) {
+					var item = registerOncampus.dataView02.getItem(args.rows[0]);
 				});
 7
-				registerOfficer.grid02.onDblClick.subscribe(function (e, args) {
-					var item = registerOfficer.dataView02.getItem(args.rows[0]);
+				registerOncampus.grid02.onDblClick.subscribe(function (e, args) {
+					var item = registerOncampus.dataView02.getItem(args.rows[0]);
 					if (item) {
-						// registerOfficer.selectList04(item);
+						// registerOncampus.selectList04(item);
 					}
 				});
 			},
@@ -614,8 +655,8 @@
 						var returnItem = searchUserModal.returnItem;
 						
 						// 사용자 ID와 이름 설정
-						$('#registerOfficer').find("#s_userId").val(returnItem.userId);
-						$('#registerOfficer').find("#s_userNm").val(returnItem.userNm);
+						$('#registerOncampus').find("#s_userId").val(returnItem.userId);
+						$('#registerOncampus').find("#s_userNm").val(returnItem.userNm);
 						closeModalPopup('searchUserModal');
 					}
 				});
@@ -627,27 +668,27 @@
 						var returnItem = searchSubjectModal.returnItem;
 						
 						// 과목 코드와 과목명 설정
-						$('#registerOfficer').find("#s_gwamokCd").val(returnItem.gwamokCd);
-						$('#registerOfficer').find("#s_gwamokNm").val(returnItem.gwamokNm);
+						$('#registerOncampus').find("#s_gwamokCd").val(returnItem.gwamokCd);
+						$('#registerOncampus').find("#s_gwamokNm").val(returnItem.gwamokNm);
 						closeModalPopup('searchSubjectModal');
 					}
 				});
 			},
 			selectList03 : function() {
-				var hunryeonChasu = $('#registerOfficer').find("#s_hunryeonChasu").val();
-				var gwamokCd = $('#registerOfficer').find("#s_gwamokCd").val();
+				var hunryeonChasu = $('#registerOncampus').find("#s_hunryeonChasu").val();
+				var gwamokCd = $('#registerOncampus').find("#s_gwamokCd").val();
 
 				if (!hunryeonChasu) {
 					alert("훈련명을 선택하세요.");
-					$('#registerOfficer').find("#s_hunryeonChasu").focus();
+					$('#registerOncampus').find("#s_hunryeonChasu").focus();
 					return;
 				}
 				// 조회 실행
 				var ajaxOption = {
 					url : contextRoot + "/assessment/assessment/standard/registerChecklist/selectSubjectList.do",
 					data : {
-						s_year: $('#registerOfficer').find("#s_year").val(),
-						s_gwajeongGb: $('#registerOfficer').find("#s_gwajeongGb").val(),
+						s_year: $('#registerOncampus').find("#s_year").val(),
+						s_gwajeongGb: $('#registerOncampus').find("#s_gwajeongGb").val(),
 						s_hunryeonChasu: hunryeonChasu,
 						adminYn: "${LoginUserVO.assessmentAdminYn}",
 						userId: "${LoginUserVO.userId}"
@@ -655,7 +696,7 @@
 					success : function(responseData) {
 						if (responseData && responseData.resultList) {
 							var resultList = responseData.resultList;
-							registerOfficer.selectList03Callback(responseData, resultList);
+							registerOncampus.selectList03Callback(responseData, resultList);
 						}
 					}
 				};
@@ -663,7 +704,7 @@
 			},
 			//resultList 데이터에 맞춰 그리드 행을 추가하는 콜백 함수
 			selectList03Callback : function(responseData, resultList) {
-				registerOfficer.initGrid01();
+				registerOncampus.initGrid01();
 				var count = 0;
 
 				for (var i = 0; i < resultList.length; i++) {
@@ -671,9 +712,9 @@
 						var ajaxOption = {
 							url : contextRoot + "/assessment/assessment/standard/registerChecklist/selectSubjectDetailList.do",
 							data : {
-								nyeondo   : $('#registerOfficer').find("#s_year").val(),
-								gwajeongGb: $('#registerOfficer').find("#s_gwajeongGb").val(),
-								chasu     : $('#registerOfficer').find("#s_hunryeonChasu").val(),
+								nyeondo   : $('#registerOncampus').find("#s_year").val(),
+								gwajeongGb: $('#registerOncampus').find("#s_gwajeongGb").val(),
+								chasu     : $('#registerOncampus').find("#s_hunryeonChasu").val(),
 								gwamokCd  : item.gwamokCd,
 								gwajeCd   : item.gwajeCd
 							},
@@ -702,12 +743,12 @@
 										resultList[j].sort = resultList[j].sort ? resultList[j].sort + "" : "";
 									}
 
-									registerOfficer.dataView01.beginUpdate();
-									registerOfficer.dataView01.setItems(resultList);
-									registerOfficer.dataView01.endUpdate();
-									registerOfficer.grid01.setFocus();
-									registerOfficer.grid01.invalidate();
-									registerOfficer.grid01.setActiveCell(0, 0);
+									registerOncampus.dataView01.beginUpdate();
+									registerOncampus.dataView01.setItems(resultList);
+									registerOncampus.dataView01.endUpdate();
+									registerOncampus.grid01.setFocus();
+									registerOncampus.grid01.invalidate();
+									registerOncampus.grid01.setActiveCell(0, 0);
 								}
 							}
 						};
@@ -717,19 +758,19 @@
 			},
 			drawSebu : function(item) {
 				// 기존 텍스트 설정
-				$('#registerOfficer').find("#pyeonggaNaeyong").text(item.pyeonggaNaeyong);
-				$('#registerOfficer').find("#panjeongMethod").text(item.panjeongMethod == "01" ? "절대평가" : item.panjeongMethod == "02" ? "상대평가" : item.inputMethod);
-				$('#registerOfficer').find("#baejeom").text(item.baejeom);
-				$('#registerOfficer').find("#pyeonggaGbNm").prop("checked", item.pyeonggaGbNm === 'Y');
-				$('#registerOfficer').find("#pyeonggaGb").text(item.pyeonggaGbNm === 'Y' ? '사용' : '미사용');
-				$('#registerOfficer').find("#gamjeomScore").text(item.gamjeomJeomsu ? item.gamjeomJeomsu + "점" : '');
-				$('#registerOfficer').find("#inputMethodNm").text(item.inputMethodNm);
-				$('#registerOfficer').find("#gamjeomUse").prop("checked", item.gamjeomUse === 'Y');
-				$('#registerOfficer').find("#gamjeomUseNm").text(item.gamjeomUse === 'Y' ? '사용' : '미사용');
+				$('#registerOncampus').find("#pyeonggaNaeyong").text(item.pyeonggaNaeyong);
+				$('#registerOncampus').find("#panjeongMethod").text(item.panjeongMethod == "01" ? "절대평가" : item.panjeongMethod == "02" ? "상대평가" : item.inputMethod);
+				$('#registerOncampus').find("#baejeom").text(item.baejeom);
+				$('#registerOncampus').find("#pyeonggaGbNm").prop("checked", item.pyeonggaGbNm === 'Y');
+				$('#registerOncampus').find("#pyeonggaGb").text(item.pyeonggaGbNm === 'Y' ? '사용' : '미사용');
+				$('#registerOncampus').find("#gamjeomScore").text(item.gamjeomJeomsu ? item.gamjeomJeomsu + "점" : '');
+				$('#registerOncampus').find("#inputMethodNm").text(item.inputMethodNm);
+				$('#registerOncampus').find("#gamjeomUse").prop("checked", item.gamjeomUse === 'Y');
+				$('#registerOncampus').find("#gamjeomUseNm").text(item.gamjeomUse === 'Y' ? '사용' : '미사용');
 
 
 				// 모든 체크박스 초기화
-				const checkboxes = $('#registerOfficer').find(".form-check-input");
+				const checkboxes = $('#registerOncampus').find(".form-check-input");
 				checkboxes.prop('checked', false);
 
 				// gwajeTeukseong 값에 따라 해당 체크박스 체크
@@ -748,22 +789,20 @@
 						checkboxes.eq(index).prop('checked', true);
 					}
 				}
-
-				console.log("sebu item:", item);
 			},
 			drawRank : function(item) {
 				var ajaxOption = {
 					url : contextRoot + "/assessment/assessment/standard/registerChecklist/selectRankList.do",
 					data : {
-						nyeondo   : $('#registerOfficer').find("#s_year").val(),
-						gwajeongGb: $('#registerOfficer').find("#s_gwajeongGb").val(),
-						chasu     : $('#registerOfficer').find("#s_hunryeonChasu").val(),
+						nyeondo   : $('#registerOncampus').find("#s_year").val(),
+						gwajeongGb: $('#registerOncampus').find("#s_gwajeongGb").val(),
+						chasu     : $('#registerOncampus').find("#s_hunryeonChasu").val(),
 						gwamokCd  : item.gwamokCd,
 						gwajeCd   : item.gwajeCd,
 						sebuGwajeCd : item.sebuGwajeCd
 					},
 					success : function(responseData) {
-						registerOfficer.drawRankCallback(responseData, responseData.resultList || []);
+						registerOncampus.drawRankCallback(responseData, responseData.resultList || []);
 					}
 				};
 				ajaxRequest(ajaxOption);
@@ -771,7 +810,7 @@
 
 			drawRankCallback : function(responseData, resultList) {
 				// console.log("rank item:", resultList);
-				registerOfficer.initGrid02(resultList);   // resultList를 넘겨야 함
+				registerOncampus.initGrid02(resultList);   // resultList를 넘겨야 함
 
 				for (var j = 0; j < resultList.length; j++){
 					resultList[j].stat = "R";	
@@ -779,15 +818,15 @@
 					resultList[j].no = j + 1;
 				}
 
-				registerOfficer.dataView02.beginUpdate();
-				registerOfficer.dataView02.setItems(resultList);
-				registerOfficer.dataView02.endUpdate();
-				registerOfficer.grid02.setFocus();
-				registerOfficer.grid02.invalidate();
-				registerOfficer.grid02.setActiveCell(0, 0);
+				registerOncampus.dataView02.beginUpdate();
+				registerOncampus.dataView02.setItems(resultList);
+				registerOncampus.dataView02.endUpdate();
+				registerOncampus.grid02.setFocus();
+				registerOncampus.grid02.invalidate();
+				registerOncampus.grid02.setActiveCell(0, 0);
 			},
 			drawRange : function(item) {
-				selectDamdanglList
+				// selectDamdanglList(item);
 				console.log("range item:", item);
 			}
 		}

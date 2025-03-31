@@ -48,41 +48,28 @@ public class RegisterOncampusController {
     }
 
     // 권역구분 목록 조회
-    @RequestMapping(value = "/assessment/assessment/grade/registerOncampus/selectGunyeokList.do")
+    @RequestMapping(value = "/assessment/assessment/grade/selectGunyeokList.do")
     @ResponseBody
     public ReturnHashMap selectGunyeokList(ParamMap paramMap, HttpServletRequest request) throws Exception {
         // 사용자권한 처리
-        Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
-        if (!isAuthenticated) {
-            throw new Exception("세션이 종료되었습니다.");
-        }
+        // Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+        // if (!isAuthenticated) {
+        //     throw new Exception("세션이 종료되었습니다.");
+        // }
 
         return registerOncampusService.selectGunyeokList(paramMap);
     }
 
     // 학군단 목록 조회
-    @RequestMapping(value = "/assessment/assessment/grade/registerOncampus/selectHakgundanList.do")
+    @RequestMapping(value = "/assessment/assessment/grade/selectHakgundanList.do")
     @ResponseBody
     public ReturnHashMap selectHakgundanList(ParamMap paramMap, HttpServletRequest request) throws Exception {
         // 사용자권한 처리
-        Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
-        if (!isAuthenticated) {
-            throw new Exception("세션이 종료되었습니다.");
-        }
+        // Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+        // if (!isAuthenticated) {
+        //     throw new Exception("세션이 종료되었습니다.");
+        // }
 
         return registerOncampusService.selectHakgundanList(paramMap);
-    }
-
-    // 분리학군단 목록 조회
-    @RequestMapping(value = "/assessment/assessment/grade/registerOncampus/selectBunriHakgundanList.do")
-    @ResponseBody
-    public ReturnHashMap selectBunriHakgundanList(ParamMap paramMap, HttpServletRequest request) throws Exception {
-        // 사용자권한 처리
-        Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
-        if (!isAuthenticated) {
-            throw new Exception("세션이 종료되었습니다.");
-        }
-
-        return registerOncampusService.selectBunriHakgundanList(paramMap);
     }
 }

@@ -14,7 +14,12 @@
         <welcome-file>index.jsp</welcome-file>
         <welcome-file>egovDevIndex.jsp</welcome-file>
     </welcome-file-list>
-
+<!-- 
+    <servlet-mapping>
+        <servlet-name>action</servlet-name>
+        <url-pattern>*.do</url-pattern>
+    </servlet-mapping>
+     -->
     <login-config>
         <auth-method>BASIC</auth-method>
     </login-config>
