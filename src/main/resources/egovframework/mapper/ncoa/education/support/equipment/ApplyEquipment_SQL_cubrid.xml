@@ -51,7 +51,7 @@
 		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jakseongId)">
 		   and A.JAKSEONG_ID = #{s_jakseongId}
 		</if>
-		   and A.SINCHEONG_DT between #{s_sdate} and #{s_edate}
+		   and A.SINCHEONG_DT between replace(#{s_sdate}, '-', '') and replace(#{s_edate}, '-', '')
 		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
 		   and A.GWAJEONG_GB = #{s_gwajeongGb}
 		</if>
@@ -151,7 +151,7 @@
 			A.JINHAENG_SANGTAE,
 			A.HUNRYEON_NYEONDO,
 			A.HUNRYEON_GWAJEONG,
-		    (select CODE_NM from CS_COMMON_C where DAE_CD = 'DC010' and so_cd = A.HUNRYEON_GWAJEONG) as HUNRYEON_GWAJEONG_NM
+		    (select CODE_NM from CS_COMMON_C where DAE_CD = 'DC010' and so_cd = A.HUNRYEON_GWAJEONG) as HUNRYEON_GWAJEONG_NM,
 			A.HUNRYEON_CHASU,
 			A.GWAMOK_CD,
 			A.BIGO,
@@ -180,7 +180,7 @@
 		select
 			A.SINCHEONG_NO,
 		    A.SUNBEON,
-		    A.DEUNGROK_NO,
+		    SUBSTRING(A.DEUNGROK_NO, 1, 4)||'-'||SUBSTRING(A.DEUNGROK_NO, 5, 2)||'-'||SUBSTRING(A.DEUNGROK_NO, 7, 3)||'-'||SUBSTRING(A.DEUNGROK_NO, 10, 2) as DEUNGROK_NO,
 		    format(A.SURYANG, 0) as SURYANG,
 		    format(B.SURYANG, 0) as BOYU_SURYANG,
 		    B.LOT_NO,
@@ -190,7 +190,7 @@
 		    D.JANGBI_GB,
 		    (select CODE_NM from CS_COMMON_C where DAE_CD = 'ES020' and SO_CD = D.JANGBI_GB) as JANGBI_GB_NM,
 		    A.SEUNGIN_GB,
-		    (select CODE_NM from CS_COMMON_C where DAE_CD = 'ES120' and SO_CD = A.SEUNGIN_GB) as SEUNGIN_GB_NM
+		    nvl((select CODE_NM from CS_COMMON_C where DAE_CD = 'ES120' and SO_CD = A.SEUNGIN_GB), '') as SEUNGIN_GB_NM
 		from
 		    ES_JANGBI_DAEYEO_SUB_M A
 		    left outer join ES_JANGBI_GWANRI_M B on A.DEUNGROK_NO = B.DEUNGROK_NO
@@ -204,13 +204,20 @@
 	<!-- 교육장비/교보재 수령 정보 가져오기 -->
 	<select id="selectReceiveInfo" parameterType="map" resultType="egovMap">
 		select CODE_NM as TITLE_NM
+			   ,'성명' as NM
 			   ,CHEORI_NM
+			   ,'일시' as DT
 			   ,CHEORI_DT
 		  from CS_COMMON_C A
 		     , (select CHEORI_GB
 		             , CHEORI_ID
-		             , (select USER_NM from CS_USERLIST_V Z where Z.USER_ID = CHEORI_ID) as CHEORI_NM
-		             , CHEORI_DT
+		             , coalesce (
+							(select USER_NM from cs_users_v1 where USER_ID = CHEORI_ID),
+							(select USER_NM from cs_users_v2 where USER_ID = CHEORI_ID),
+							(select USER_NM from cs_users_v3 where USER_ID = CHEORI_ID),
+							(select USER_NM from cs_users_v4 where USER_ID = CHEORI_ID)
+					 ) as CHEORI_NM
+		             , to_char(to_date(decode(CHEORI_DT, '00000000', null, '', null, CHEORI_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as CHEORI_DT
 		          from ES_JANGBI_SEUNGIN_M
 		         where SINCHEONG_NO = #{sincheongNo}) B
 		 where 1 = 1
@@ -224,13 +231,20 @@
 	<!-- 교육장비/교보재 반납 정보 가져오기 -->
 	<select id="selectReturnInfo" parameterType="map" resultType="egovMap">
 		select CODE_NM as TITLE_NM
+			   ,'성명' as NM
 			   ,CHEORI_NM
+			   ,'일시' as DT
 			   ,CHEORI_DT
 		  from CS_COMMON_C A
 		     , (select CHEORI_GB
 		             , CHEORI_ID
-		             , (select USER_NM from CS_USERLIST_V Z where Z.USER_ID = CHEORI_ID) as CHEORI_NM
-		             , CHEORI_DT
+		             , coalesce (
+							(select USER_NM from cs_users_v1 where USER_ID = CHEORI_ID),
+							(select USER_NM from cs_users_v2 where USER_ID = CHEORI_ID),
+							(select USER_NM from cs_users_v3 where USER_ID = CHEORI_ID),
+							(select USER_NM from cs_users_v4 where USER_ID = CHEORI_ID)
+					 ) as CHEORI_NM
+		             , to_char(to_date(decode(CHEORI_DT, '00000000', null, '', null, CHEORI_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as CHEORI_DT
 		          from ES_JANGBI_SEUNGIN_M
 		         where SINCHEONG_NO = #{sincheongNo}) B
 		 where 1 = 1
@@ -241,9 +255,16 @@
 		order by SO_CD
 	</select>		
 
+	<!-- 교육장비/교보재 신청서 상세항목 -->
+	<delete id="deleteApplyEquipmentDetail" parameterType="map">
+		delete from ES_JANGBI_DAEYEO_SUB_M
+		 where SINCHEONG_NO = #{sincheongNo}
+		   and SUNBEON = #{sunbeon};
+	</delete>	
+
 	<!-- 교육장비/교보재 신청서 저장 -->
 	<update id="saveApplyEquipment" parameterType="map">
-		<selectKey keyColumn="NEW_SINCHEONG_NO,MAX_SNO" keyProperty="newSincheongNo,maxSno" resultType="egovMap" order="BEFORE">
+		<selectKey keyColumn="NEW_SINCHEONG_NO,MAX_SNO" keyProperty="newSincheongNo,maxSno" resultType="hashmap" order="BEFORE">
 			select (
 				    select TO_CHAR(SYSTIMESTAMP, 'YYMMDD') || LPAD(nvl(max(substr(SINCHEONG_NO, 7, 4)), 0) + 1, 4, '0')
 					  from ES_JANGBI_DAEYEO_MST_M
@@ -277,7 +298,7 @@
 			    replace(#{sayongStartDt}, '-', ''), replace(#{sayongStartTime}, ':', ''), replace(#{sayongEndDt}, '-', ''), replace(#{sayongEndTime}, ':', ''),
 			    #{yongdo}, #{bigo},
 			    '01', #{hunryeonNyeondo},
-			    #{hunryeonGwajeong}, #{hunryeonChasu}, #{gwmokCd}
+			    #{hunryeonGwajeong}, #{hunryeonChasu}, #{gwamokCd}
 			);
 		</if>
 		<if test='stat == "U"'>
@@ -295,7 +316,7 @@
 			      ,HUNRYEON_NYEONDO = #{hunryeonNyeondo}
 			      ,HUNRYEON_GWAJEONG = #{hunryeonGwajeong}
 			      ,HUNRYEON_CHASU = #{hunryeonChasu}
-			      ,GWAMOK_CD = #{gwmokCd}
+			      ,GWAMOK_CD = #{gwamokCd}
 			 where SINCHEONG_NO = #{sincheongNo};
 		</if>
 	
@@ -311,7 +332,6 @@
 				)
 				values
 				(
-				    :NEW_SINCHEONG_NO,
 				<if test='stat == "C"'>
 					#{newSincheongNo},
 				</if>
@@ -321,7 +341,7 @@
 				    #{maxSno} + 1 + #{i},
 				    #{item.updateId}, SYSTIMESTAMP, #{item.updatePg}, #{item.updateIp},
 				    #{item.inputId}, SYSTIMESTAMP,
-				    #{item.deungrokNo}, replace(#{item.suryang}, ',', ''), '01'
+				    replace(#{item.deungrokNo}, '-', ''), replace(#{item.suryang}, ',', ''), '01'
 				);
 			</if>
 			<if test='item.stat == "U"'>
@@ -330,7 +350,7 @@
 				      ,UPDATE_DT = SYSTIMESTAMP
 				      ,UPDATE_PG = #{item.updatePg}
 				      ,UPDATE_IP = #{item.updateIp}
-				      ,DEUNGROK_NO = #{item.deungrokNo}
+				      ,DEUNGROK_NO = replace(#{item.deungrokNo}, '-', '')
 				      ,SURYANG = replace(#{item.suryang}, ',', '')
 				 where SINCHEONG_NO = #{sincheongNo}
 				   and SUNBEON = #{item.sunbeon};

@@ -21,7 +21,8 @@
 		    C.JANGBI_BUNRYU_CD,
 		    C.JANGBI_BUNRYU_NM,
 		    B.JANGBI_NM,
-		    B.TONGJE_GB
+		    B.TONGJE_GB,
+		    B.SAYONG_YN
 		from
 		    ES_JANGBI_GWANRI_M A, 
 		    ES_JANGBI_C B, 

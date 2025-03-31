@@ -98,7 +98,7 @@ $(function() {
 });
 
 //==================================================
-// 장비/교보재 검색 모달 인스턴스 변수
+// 장비/교보재 현황 검색 모달 인스턴스 변수
 //==================================================
 var searchEquipmentCurrentModal = {
 	//---------------------------------------------------
@@ -119,7 +119,7 @@ var searchEquipmentCurrentModal = {
 
 		columnsCommon = [
 		  	{id: "no"				,name: "No."	,field: "no"			,maxWidth:  40	,cssClass: "text-center",resizable: false	,sortable: false},
-		  	{id: "deungrokNo"		,name: "등록번호"	,field: "deungrokNo"	,minWidth:  60	,cssClass: "text-center",resizable: false	,sortable: false},
+		  	{id: "deungrokNo"		,name: "등록번호"	,field: "deungrokNo"	,minWidth: 120	,cssClass: "text-center",resizable: false	,sortable: false},
 		  	{id: "jangbiGbNm"		,name: "장비구분"	,field: "jangbiGbNm"	,minWidth:  90	,cssClass: ""			,resizable: true	,sortable: false},
 		  	{id: "jangbiBunryuNm"	,name: "장비분류"	,field: "jangbiBunryuNm",minWidth:  90	,cssClass: ""			,resizable: true	,sortable: false},
 		  	{id: "jangbiNm"			,name: "장비명"	,field: "jangbiNm"		,minWidth: 150	,cssClass: ""			,resizable: true	,sortable: false},

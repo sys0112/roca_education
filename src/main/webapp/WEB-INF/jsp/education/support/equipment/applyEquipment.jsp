@@ -67,7 +67,7 @@
 					<div class="ms-1">교육장비/교보재 신청현황</div>
 				</div>
 				<div class="col-sm-5 text-end">
-					<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnAdd01"><i class="bx bx-book-add"></i>대여신청</button>
+					<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnAdd01"><i class="bx bx-book-add"></i>신규신청</button>
 					<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnDelete01"><i class="bx bx-eraser"></i>삭제</button>
 				</div>
 				<div class="col-sm text-end" id="rowCnt01">총 0 건</div>
@@ -134,13 +134,13 @@ $(document).ready(function() {
 	//---------------------------------------------------
 	// 검색조건 초기값 설정
 	//---------------------------------------------------
-    $('#educationApplyEquipment').find('#s_sdate').val("2021-03-01");
+    $('#educationApplyEquipment').find('#s_sdate').val("2020-03-01");
     $('#educationApplyEquipment').find('#s_edate').val("${SYSDATE}");
-    $('#educationApplyEquipment').find('#s_jakseongId').val("1913843");
+    $('#educationApplyEquipment').find('#s_jakseongId').val("0614231");
 
-//	$('#educationApplyEquipment').find('#s_sdate').val("${fn:substring(SYSDATE, 0, 8)}01");
-//    $('#educationApplyEquipment').find('#s_edate').val("${SYSDATE}");
-//    $('#educationApplyEquipment').find('#s_jakseongId').val("${LoginUserVO.userId}");
+	$('#educationApplyEquipment').find('#s_sdate').val("${fn:substring(SYSDATE, 0, 8)}01");
+    $('#educationApplyEquipment').find('#s_edate').val("${SYSDATE}");
+    $('#educationApplyEquipment').find('#s_jakseongId').val("${LoginUserVO.userId}");
     $('#educationApplyEquipment').find('#s_name').val("${LoginUserVO.userNm}");
     $('#educationApplyEquipment').find('#s_jikgeup').val("${LoginUserVO.gyegeupNm}");
 
@@ -168,6 +168,11 @@ $(document).ready(function() {
 	$('#educationApplyEquipment').find("#btnDelete01").on("click", function() {
 		educationApplyEquipment.rowDelete01();
 	});
+
+	//---------------------------------------------------
+	// 화면 오픈시 조회
+	//---------------------------------------------------
+	educationApplyEquipment.selectList01();
 });
 
 //==================================================
@@ -272,7 +277,7 @@ var educationApplyEquipment = {
 		        }
 		        
         		// 헤더 Merge 처리 시작
-		        if ( (i==0 && m.headerColspan) ||  (i>0 && m.headerColspan && lastColumnGroup != m.columnGroup)) {
+		        if ( (i==0 && m.headerColspan) || (i>0 && m.headerColspan && lastColumnGroup != m.columnGroup)) {
 		        	// 병합 대상 첫번째 컬럼 정보
 		        	var info = {"id": m.id, "left": $("#"+ educationApplyEquipment.grid03.getHeaderColumn(m.id).id).position().left};
 		        	mergeStartInfo.push(info);
@@ -416,6 +421,27 @@ var educationApplyEquipment = {
 				educationApplyEquipment.selectList03(item);
 			}, 100);
 		});
+		
+		// 클릭 이벤트 처리
+		educationApplyEquipment.grid01.onClick.subscribe(function (e, args) {
+			// 변경사항 반영
+			educationApplyEquipment.grid01.getEditController().commitCurrentEdit();
+
+			var item = educationApplyEquipment.dataView01.getItem(args.row);
+	    	    	
+	    	// 장비/교보재명
+	    	if (args.cell == 5) {
+	    		//---------------------------------------------------
+	    		// 교육장비/교보재 사용신청 상세보기 팝업
+	    		//---------------------------------------------------
+	    		// 파라미터 설정
+	    		item.stat = "U";
+	    		writeApplyEquipmentModal.paramItem = item;
+
+	    		// 교육장비/교보재 사용신청 모달 열기
+	    		openModalPopup("writeApplyEquipmentModal");
+	    	}
+		});
 	},
 
 	//---------------------------------------------------
@@ -433,7 +459,7 @@ var educationApplyEquipment = {
 		  	{id: "jangbiNm"			,name: "장비명"	,field: "jangbiNm"		,minWidth: 250	,cssClass: ""			,resizable: true	,sortable: false},
 		  	{id: "boyuSuryang"		,name: "보유수량"	,field: "boyuSuryang"	,minWidth:  60	,cssClass: "text-end"	,resizable: true	,sortable: false},
 		  	{id: "suryang"			,name: "신청수량"	,field: "suryang"		,minWidth:  60	,cssClass: "text-end"	,resizable: true	,sortable: false},
-		  	{id: "lotNo"			,name: "LOT번호"	,field: "lotNo"			,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false},
+		  	{id: "seunginGbNm"		,name: "승인구분"	,field: "seunginGbNm"	,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false},
 		];
 
 		// instantiate SlickGrid and SlickDataView
@@ -616,8 +642,8 @@ var educationApplyEquipment = {
 		ajaxRequest(ajaxOption);
 	},
 	selectListCallback01 : function(responseData, resultList) {
-		// 그리드 초기화
-		educationApplyEquipment.initGrid01();
+		// 전체 그리드 초기화
+		educationApplyEquipment.initGridAll();
 		
 		educationApplyEquipment.data01 = resultList;
 		
@@ -699,64 +725,50 @@ var educationApplyEquipment = {
 	},
 
 	//---------------------------------------------------
-	// Row 추가 (대여신청)
+	// Row 추가 (신청)
 	//---------------------------------------------------
 	rowAdd01 : function() {
 		// 파라미터 설정
 		var item = {
 			stat				: "C",
-			sincheongDt			: "",
-			sunbeon				: "",
-			sincheongId			: "${LoginUserVO.userId}",
-			sincheongNm			: "${LoginUserVO.userNm}",
-			suryeongGyegeup		: "${LoginUserVO.gyegeupCd}",
-			suryeongGyegeupNm	: "${LoginUserVO.gyegeupNm}",
-			suryeongSosokCd		: "${LoginUserVO.buseoCd}",
-			suryeongSosokNm		: "${LoginUserVO.buseoNm}",
-			daeyeoSangtae		: "01",
-			daeyeoSangtaeNm		: "대출신청",
-			daeyeoDt			: "${SYSDATE}"
+			sincheongDt			: "${SYSDATE}",
+			jakseongId			: "${LoginUserVO.userId}",
+			jakseongNm			: "${LoginUserVO.userNm}",
+			jakseongBuseoCd		: "${LoginUserVO.buseoCd}",
+			jakseongBuseoNm		: "${LoginUserVO.buseoNm}",
 		};
 		writeApplyEquipmentModal.paramItem = item;
 		
-		// 교범 대여신청 모달 열기
+		// 교육장비/교보재 신청 모달 열기
 		openModalPopup("writeApplyEquipmentModal");
 	},
 	
 	//---------------------------------------------------
 	// Row 삭제
 	//---------------------------------------------------
-	rowDelete02 : function() {
-		// 변경사항 반영
-		educationApplyEquipment.grid02.getEditController().commitCurrentEdit();
-
-		var data = [];
-		var items = educationApplyEquipment.grid02.data.rows;
-		
-		var selctedIdx = educationApplyEquipment.grid02.getSelectedRows();
-		
-		// 선택한 데이터 담기
-		for (var i = 0; i < selctedIdx.length; i++) {
-			items[selctedIdx[i]].stat = "D";
-			data.push(items[selctedIdx[i]]);
-		}
-		
-		if (data.length == 0) {
+	rowDelete01 : function() {
+		if (educationApplyEquipment.grid01.data.items.length == 0) {
 			warningModal.show("확인", "삭제할 데이터가 없습니다.");
-			return;
-		}
-
-		confirmModal.show("삭제확인", "선택한 사용자를 삭제하시겠습니까?");
-		$("#confirmModal").find(".confirm").off("click").on("click", function() {
-			var ajaxOption = {
-					url : contextRoot + "/supervisor/system/auth/authUserMng/saveAuthUser.do",
-					data : {"dataList": JSON.stringify(data)},
-					success : educationApplyEquipment.deleteCallback02
+		} else if (educationApplyEquipment.grid01.activeRow === undefined || educationApplyEquipment.grid01.activeRow === null) {
+			warningModal.show("확인", "삭제할 데이터를 선택하십시오.");
+		} else {
+			// 변경사항 반영
+			educationApplyEquipment.grid01.getEditController().commitCurrentEdit();
+			
+			var activeRow = educationApplyEquipment.grid01.activeRow;
+			
+			confirmModal.show("삭제확인", "선택하신 교육장비/교보재 신청서를 삭제하시겠습니까?");
+			$("#confirmModal").find(".confirm").off("click").on("click", function() {
+				var ajaxOption = {
+					url : contextRoot + "/education/support/equipment/applyEquipment/deleteApplyEquipment.do",
+					data : educationApplyEquipment.grid01.data.items[activeRow],
+					success : educationApplyEquipment.deleteCallback01
 				};
-			ajaxRequest(ajaxOption);
-		});
+				ajaxRequest(ajaxOption);
+			});
+		}
 	},
-	deleteCallback02 : function(responseData) {
+	deleteCallback01 : function(responseData) {
 		if (responseData.resultCode == "0") {
 			alertModal.show("확인", responseData.resultMsg);
 			// 삭제 성공이므로 재조회

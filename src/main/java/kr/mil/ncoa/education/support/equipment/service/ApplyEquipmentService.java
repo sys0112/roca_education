@@ -73,9 +73,9 @@ public class ApplyEquipmentService {
 
 		ReturnHashMap resultMap = new ReturnHashMap();
 
-		EgovMap result = commonDao.selectOne(SQLNAMESPACE, "selectApplyEquipmentDetailInfo", paramMap);
+		List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectApplyEquipmentDetailInfo", paramMap);
 
-		resultMap.put("resultDetail", result);
+		resultMap.put("resultDetail", resultList);
 
 		return resultMap;
 	}
@@ -85,9 +85,9 @@ public class ApplyEquipmentService {
 
 		ReturnHashMap resultMap = new ReturnHashMap();
 
-		EgovMap result = commonDao.selectOne(SQLNAMESPACE, "selectReceiveInfo", paramMap);
+		List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectReceiveInfo", paramMap);
 
-		resultMap.put("resultDetail", result);
+		resultMap.put("resultDetail", resultList);
 
 		return resultMap;
 	}
@@ -97,9 +97,9 @@ public class ApplyEquipmentService {
 
 		ReturnHashMap resultMap = new ReturnHashMap();
 
-		EgovMap result = commonDao.selectOne(SQLNAMESPACE, "selectReturnInfo", paramMap);
+		List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectReturnInfo", paramMap);
 
-		resultMap.put("resultDetail", result);
+		resultMap.put("resultDetail", resultList);
 
 		return resultMap;
 	}
@@ -128,7 +128,7 @@ public class ApplyEquipmentService {
 			}
 			
 			// 삭제 처리
-			resultCount = commonDao.delete(SQLNAMESPACE, "deleteBorrow", paramMap);
+			resultCount = commonDao.delete(SQLNAMESPACE, "deleteApplyEquipment", paramMap);
 			if (resultCount > -1) {
 				resultMap.put("resultCode", "0");
 				resultMap.put("resultMsg" , "삭제 되었습니다.");
@@ -138,6 +138,37 @@ public class ApplyEquipmentService {
 			}
 		} catch (Exception e) {
 			log.info("deleteApplyEquipment error!");
+		}
+
+		return resultMap;
+	}
+
+	// 교육장비/교보재 신청서 상세항목 삭제
+	public ReturnHashMap deleteApplyEquipmentDetail(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		
+		int resultCount = 0;
+		
+		try {
+			// 사용자 IP
+			paramMap.put("updateIp", EgovHttpRequestHelper.getRequestIp());
+			// 사용자 ID
+			paramMap.put("inputId", SessionUtil.getUserId());
+			paramMap.put("updateId", SessionUtil.getUserId());
+			// 수정 URI
+			paramMap.put("updatePg", EgovHttpRequestHelper.getRequestURI());
+			
+			// 삭제 처리
+			resultCount = commonDao.delete(SQLNAMESPACE, "deleteApplyEquipmentDetail", paramMap);
+			if (resultCount > -1) {
+				resultMap.put("resultCode", "0");
+				resultMap.put("resultMsg" , "삭제 되었습니다.");
+			} else {
+				resultMap.put("resultCode", "-1");
+				resultMap.put("resultMsg" , "삭제에 실패하였습니다.");
+			}
+		} catch (Exception e) {
+			log.info("deleteApplyEquipmentDetail error!");
 		}
 
 		return resultMap;
