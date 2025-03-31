@@ -134,13 +134,13 @@ $(document).ready(function() {
 	//---------------------------------------------------
 	// 검색조건 초기값 설정
 	//---------------------------------------------------
-//    $('#educationApplyEquipment').find('#s_sdate').val("2020-03-01");
-//    $('#educationApplyEquipment').find('#s_edate').val("${SYSDATE}");
-//    $('#educationApplyEquipment').find('#s_jakseongId').val("0614231");
-
-	$('#educationApplyEquipment').find('#s_sdate').val("${fn:substring(SYSDATE, 0, 8)}01");
+    $('#educationApplyEquipment').find('#s_sdate').val("2020-03-01");
     $('#educationApplyEquipment').find('#s_edate').val("${SYSDATE}");
-    $('#educationApplyEquipment').find('#s_jakseongId').val("${LoginUserVO.userId}");
+    $('#educationApplyEquipment').find('#s_jakseongId').val("0614231");
+
+//	$('#educationApplyEquipment').find('#s_sdate').val("${fn:substring(SYSDATE, 0, 8)}01");
+//    $('#educationApplyEquipment').find('#s_edate').val("${SYSDATE}");
+//    $('#educationApplyEquipment').find('#s_jakseongId').val("${LoginUserVO.userId}");
     $('#educationApplyEquipment').find('#s_name').val("${LoginUserVO.userNm}");
     $('#educationApplyEquipment').find('#s_jikgeup').val("${LoginUserVO.gyegeupNm}");
 
@@ -777,100 +777,6 @@ var educationApplyEquipment = {
 			dangerModal.show("확인", responseData.resultMsg);
 		}
 	},
-
-	//---------------------------------------------------
-	// Data 저장
-	//---------------------------------------------------
-	dataSave02 : function() {
-		// 변경사항 반영
-		educationApplyEquipment.grid02.getEditController().commitCurrentEdit();
-
-		var data = [];
-		if (!educationApplyEquipment.checkValid02(data)) return;
-		
-		if (data.length == 0) {
-			warningModal.show("확인", "저장할 데이터가 없습니다.");
-			return;
-		}
-
-		confirmModal.show("저장확인", "변경사항을 저장 하시겠습니까?");
-		$("#confirmModal").find(".confirm").off("click").on("click", function() {
-			var ajaxOption = {
-				url : contextRoot + "/supervisor/system/auth/authUserMng/saveAuthUser.do",
-				data : {"dataList": JSON.stringify(data)},
-				success : educationApplyEquipment.saveCallback02
-			};
-			ajaxRequest(ajaxOption);
-		});
-	},
-	saveCallback02 : function(responseData) {
-		if (responseData.resultCode == "0") {
-			alertModal.show("확인", responseData.resultMsg);
-			// 저장 성공이므로 재조회
-			educationApplyEquipment.selectList01();
-		} else {
-			dangerModal.show("확인", responseData.resultMsg);
-		}
-	},
-	
-	//---------------------------------------------------
-	// 데이터 유효성 체크
-	//---------------------------------------------------
-	checkValid02 : function(data) {
-		var items = educationApplyEquipment.grid02.data.items;
-		for (var i = 0; i < items.length; i++) {
-			educationApplyEquipment.grid02.scrollRowIntoView(items.length - 1);
-			educationApplyEquipment.grid02.setActiveCell(items.length - 1, 0);
-
-			if (items[i].stat == "C" || items[i].stat == "U") {
-				// 사용자
-				if (items[i].userId == null || items[i].userId.trim() === "") {
-					warningModal.show("확인", "사용자를 선택 하십시오.");
-					$("#warningModal").find(".confirm").off("click").on("click", function() {
-						educationApplyEquipment.grid02.scrollRowIntoView(i);
-						educationApplyEquipment.grid02.setActiveCell(i, 3);
-					});
-					return false;
-				}
-				// 입력한 사용자가 리스트에 존재하는지 확인
-				var count = items.reduce((acc, curr) => {
-					if (curr["userId"] == items[i].userId) {
-						return (acc + 1);
-					}
-					return acc;
-				}, 0);
-				if (count > 1) {
-					warningModal.show("확인", "사용자ID가 중복되었습니다.");
-					$("#warningModal").find(".confirm").off("click").on("click", function() {
-						educationApplyEquipment.grid02.scrollRowIntoView(i);
-						educationApplyEquipment.grid02.setActiveCell(i, 3);
-					});
-					return false;
-				}				
-				// 권한등급
-				if (items[i].roleLevel == null || items[i].roleLevel.trim() === "") {
-					warningModal.show("확인", "권한등급을 선택 하십시오.");
-					$("#warningModal").find(".confirm").off("click").on("click", function() {
-						educationApplyEquipment.grid02.scrollRowIntoView(i);
-						educationApplyEquipment.grid02.setActiveCell(i, 7);
-					});
-					return false;
-				}
-				// 권한부여사유
-				if (items[i].sayu == null || items[i].sayu.trim() === "") {
-					warningModal.show("확인", "권한부여사유를 입력 하십시오.");
-					$("#warningModal").find(".confirm").off("click").on("click", function() {
-						educationApplyEquipment.grid02.scrollRowIntoView(i);
-						educationApplyEquipment.grid02.setActiveCell(i, 8);
-					});
-					return false;
-				}
-				data.push(items[i]);
-			}
-		}
-		
-		return true;
-	},
 	
 	//---------------------------------------------------
 	// Excel 저장
@@ -879,7 +785,7 @@ var educationApplyEquipment = {
 		if (educationApplyEquipment.grid01.data.items.length == 0) {
 			warningModal.show("확인", "저장할 데이터가 없습니다.");
 		} else {
-			exportExcelForGrid("교범대여현황", educationApplyEquipment.grid01.getColumns(), educationApplyEquipment.dataView01.getItems(), educationApplyEquipment.menuInfo);
+			exportExcelForGrid("교육장비-교보재신청현황", educationApplyEquipment.grid01.getColumns(), educationApplyEquipment.dataView01.getItems(), educationApplyEquipment.menuInfo);
 		}
 	},
 };
