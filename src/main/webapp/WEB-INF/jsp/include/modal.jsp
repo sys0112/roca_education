@@ -42,6 +42,9 @@
 	<!-- 교육장비/교보재 검색 모달 -->
 	<jsp:include page="../common/popup/searchEducationalEquipmentPopup.jsp" />
 
+	<!-- 교육장비/교보재 현황 검색 모달 -->
+	<jsp:include page="../common/popup/searchEquipmentCurrentPopup.jsp" />
+
 	<!-- 훈련별 개설과목 검색 모달 -->
 	<jsp:include page="../common/popup/searchTrainingSubjectPopup.jsp" />
 
