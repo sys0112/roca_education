@@ -160,7 +160,7 @@ $(document).ready(function() {
 	$('#educationApplyEquipment').find("#btnExcel01").on("click", function() {
 		educationApplyEquipment.excel01();
 	});
-	// 대여신청
+	// 신청
 	$('#educationApplyEquipment').find("#btnAdd01").on("click", function() {
 		educationApplyEquipment.rowAdd01();
 	});
