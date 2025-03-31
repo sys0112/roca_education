@@ -105,18 +105,21 @@
 							<option value="" disabled selected hidden>훈련명</option>
 						</select>
 					</div>
-					<div class="d-flex flex-row col-4 flex-fill gap-2">
+						
+					<div class="d-flex align-items-center gap-2 flex-fill">
 						<input type="text" class="form-control form-control-sm text-center" name="s_sagwanNo" id="s_sagwanNo" title="성명/번호">
 						<button type="button" class="btn btn-sm btn-outline-primary" id="btnSelect02">
 							<i class="bx bx-search"></i>
 						</button>
 						<input type="text" class="form-control form-control-sm text-center" name="s_kname" id="s_kname">
 					</div>
+					
 					<div class="d-flex flex-row col-4 flex-fill gap-2">
 						<select class="form-select form-select-sm" name="s_psJungdae" id="s_psJungdae" title="중대"></select>
 					</div>
 				</div>
-				<!-- 아랫줄 -->
+				
+				
 				<div
 					class="d-flex flex-row align-items-center flex-wrap gap-2 w-100">
 					<div class="col-sm-4">
@@ -129,7 +132,7 @@
 						<select class="form-select form-select-sm" name="s_psSodae" id="s_psSodae" title="소대"></select>
 					</div>
 				</div>
-			</div>
+			</div>   
 			<!-- 조회 버튼 영역 -->
 			<div class="d-flex align-items-start">
 				<button type="button" class="btn btn-sm btn-outline-primary"
