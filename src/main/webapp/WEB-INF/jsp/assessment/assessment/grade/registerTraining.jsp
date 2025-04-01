@@ -296,34 +296,48 @@
 				<div class="col-sm-6 d-flex">
 					<div class="d-flex align-items-center gap-4">
 						<div class=" col-sm-auto d-flex align-items-center gap-2 font-14 text-primary" id="scoreForm">
-							<div class="font-14 text-warning" style="width:10px;"><i class="bx bx-radio-circle"></i></div>
-								<label class="form-label" style="width:150px; margin-bottom: 0; text-align:center; color:black;">점수입력</label>
-								<input type="text" class="form-control form-control-sm" placeholder="" name="s_score" id="s_score" title="점수 입력" />
+							<div class="font-14 text-warning"><i class="bx bx-radio-circle"></i></div>
+							<label class="form-label" style="width:200px; margin-bottom: 0; text-align:center; color:black;">점수입력</label>
+							<input type="text" class="form-control form-control-sm" placeholder="" name="standartInput" id="standartInput" title="점수 입력" />
+							<div class="col-sm-auto text-end">
+								<button type="button" class="font-14 btn btn-sm btn-outline-primary" id=""><i class="bx bx-layer-plus"></i>일괄적용</button>
+							</div>
+							<div class="font-14 text-warning"><i class="bx bx-radio-circle"></i></div>
+							<label class="form-label" style="width:150px; margin-bottom: 0; text-align:center; color:black;">가감점</label>
+							<input type="text" class="form-control form-control-sm" placeholder="" name="" id="" title="" />
+							<div class="col-sm-auto text-end">
+								<button type="button" class="font-14 btn btn-sm btn-outline-primary" id=""><i class="bx bx-layer-plus"></i>일괄적용</button>
+							</div>
 						</div>
  						
 						<div class=" col-sm-auto d-flex align-items-center gap-2 font-14 text-primary" id="gradeForm">
-							<div class="font-14 text-warning" style="width:10px;"><i class="bx bx-radio-circle"></i></div>
-							<label class="form-label" style="width:150px; margin-bottom: 0; text-align:center; color:black;">등급입력</label>
-							<select class="form-select form-select-sm" name="s_score" id="s_score" title="점수 입력">
+							<div class="font-14 text-warning"><i class="bx bx-radio-circle"></i></div>
+							<label class="form-label" style="width:200px; margin-bottom: 0; text-align:center; color:black;">등급입력</label>
+							<select class="form-select form-select-sm" name="gradeInput" id="gradeInput">
 							</select>
+							<div class="col-sm-auto text-end">
+								<button type="button" class="font-14 btn btn-sm btn-outline-primary" id=""><i class="bx bx-layer-plus"></i>일괄적용</button>
+							</div>
+							<div class="font-14 text-warning"><i class="bx bx-radio-circle"></i></div>
+							<label class="form-label" style="width:150px; margin-bottom: 0; text-align:center; color:black;">가감점</label>
+							<input type="text" class="form-control form-control-sm" placeholder="" name="" id="" />
+							<div class="col-sm-auto text-end">
+								<button type="button" class="font-14 btn btn-sm btn-outline-primary" id=""><i class="bx bx-layer-plus"></i>일괄적용</button>
+							</div>
 						</div>
 						
 						<div class=" col-sm-auto d-flex align-items-center gap-2 font-14 text-primary" id="standardForm">
 							<div class="font-14 text-warning"><i class="bx bx-radio-circle"></i></div>
-							<label class="form-label" style="width:150px; margin-bottom: 0; text-align:center; color:black;">기준입력</label>
-							<input type="text" class="form-control form-control-sm" placeholder="" name="s_score" id="s_score" title="점수 입력" />
+							<label class="form-label" style="width:200px; margin-bottom: 0; text-align:center; color:black;">기준 입력</label>
+							<input type="text" class="form-control form-control-sm" placeholder="" name="standartInput" id="standartInput" title="기준 입력" />
 							<div class="col-sm-auto text-end">
-								<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnBatch"><i class="bx bx-layer-plus"></i>일괄적용</button>
+								<button type="button" class="font-14 btn btn-sm btn-outline-primary" id=""><i class="bx bx-layer-plus"></i>일괄적용</button>
 							</div>
-						</div>
-
-						<div class=" col-sm-auto d-flex align-items-center gap-2 font-14 text-primary" id="plusMinusForm">
-							<div class="font-14 text-warning" style="width:10px;"><i class="bx bx-radio-circle"></i></div>
-							<label class="form-label" style="width:150px; margin-bottom: 0; text-align:center; color:black;">가감점</label>
-							<select class="form-select form-select-sm" name="plusMinus" id="plusMinus" title="가감점">
-							</select>
+							<div class="font-14 text-warning"><i class="bx bx-radio-circle"></i></div>
+							<label class="form-label" style="width:200px; margin-bottom: 0; text-align:center; color:black;">가감점</label>
+							<input type="text" class="form-control form-control-sm" placeholder="" name="" id="" />
 							<div class="col-sm-auto text-end">
-								<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnBatch"><i class="bx bx-layer-plus"></i>일괄적용</button>
+								<button type="button" class="font-14 btn btn-sm btn-outline-primary" id=""><i class="bx bx-layer-plus"></i>일괄적용</button>
 							</div>
 						</div>
 					</div>
@@ -697,6 +711,7 @@
 					checkboxes.eq(index).prop('checked', true);
 				}
 			}
+			showInputForm(item.panjeongMethod)
 			// drawCandidator(item);
 		},
 		drawRank : function(item) {
@@ -750,9 +765,7 @@
 	//InputMethod 에따라 보이게
 	//function showInput(){}
 
-	//데이터변화 처리
-	function setOnchangeListner(registerTraining){
-		//훈련명 셀렉터 불러오기
+	//훈련명 셀렉터 불러오기
 		function loadTraining(){
 			$('#registerTraining').find('#s_hunryeonChasu').empty()
 			$('#registerTraining').find('#s_hunryeonChasu').setCommonCodeList({
@@ -819,6 +832,8 @@
 			});
 		}
 
+	//데이터변화 처리
+	function setOnchangeListner(registerTraining){
 		$('#registerTraining').find("#s_year").on("change", function(e) {
 		// 훈련명 select 설정
 			$('#registerTraining').find('#s_hunryeonChasu').setCommonCodeList({
@@ -858,7 +873,7 @@
 			,item03		 : "110"
 			,callbackFunc : function() {
 				//훈련명 조회
-				loadTraining()()
+				loadTraining()
 			}
 		});
 
@@ -893,10 +908,41 @@
 		});
 	}
 
+	function showInputForm(panjeongMethod){
+		// 먼저 모든 폼 숨기기
+		$('#registerTraining').find("#scoreForm").css("visibility", "hidden");
+		$('#registerTraining').find("#gradeForm").css("visibility", "hidden");
+		$('#registerTraining').find("#standardForm").css("visibility", "hidden");
+		$('#registerTraining').find("#plusMinusForm").css("visibility", "hidden");
+
+		// 선택된 폼만 보이기
+		if(panjeongMethod == "01"){
+			$('#registerTraining').find("#scoreForm")
+			.css("visibility", "visible")
+			.find("*")
+			.css("visibility", "visible")
+		}else if(panjeongMethod == "02"){
+			$('#registerTraining').find("#gradeForm")
+			.css("visibility", "visible")
+			.find("*")
+			.css("visibility", "visible")
+		}else if(panjeongMethod == "03"){
+			$('#registerTraining').find("#standardForm")
+			.css("visibility", "visible")
+			.find("*")
+			.css("visibility", "visible")
+		}else if(panjeongMethod == "04"){
+			$('#registerTraining').find("#plusMinusForm")
+			.css("visibility", "visible")
+			.find("*")
+			.css("visibility", "visible")
+		}
+	}
+
 	//진입점
 	$(document).ready(function() {
 		subScribeEvent() // 이벤트 감지 등록
-		setOnchangeListner() // 데이터 변화 처리
+		setOnchangeListner(registerTraining) // 데이터 변화 처리
 		setClickBtnEnent(registerTraining) // 버튼 클릭 이벤트 등록
 
 		$('#registerTraining').find("#scoreForm").css("visibility", "hidden");

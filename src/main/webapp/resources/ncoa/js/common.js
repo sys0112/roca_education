@@ -397,8 +397,6 @@ $.fn.setNdaeCodeList = function(params) {
 			}, 
 		showsLoadingImage : false,
 		success : function (responseData, resultList) {
-			console.log("responseData", responseData);
-			console.log("resultList", resultList);
 			var labelField = params.labelField || 'name';
 			var valueField = params.valueField || 'code';
 			
@@ -426,7 +424,6 @@ $.fn.setNdaeCodeList = function(params) {
 
 // 학군단, 분리학군단
 $.fn.sethakgunCodeList = function(params) {
-	console.log("params", params);
 	var selectbox = $(this);
 	
     selectbox.children().remove();
@@ -448,7 +445,6 @@ $.fn.sethakgunCodeList = function(params) {
 		}, 
 		showsLoadingImage : false,
 		success : function (responseData, resultList) {
-			console.log(params.gubun,":",responseData)
 			var labelField = params.labelField || 'NAME';
 			var valueField = params.valueField || 'CODE';
 			
@@ -1009,5 +1005,46 @@ function resetInput(input, messages) {
 // <p class="help-block error">[message]</p>
 function addError(messages, error) {
   messages.innerHTML = error;
+}
+
+function setOnchangeListner(){
+    // 함수들을 먼저 정의
+    function loadTraining(){
+        $('#registerTraining').find('#s_hunryeonChasu').empty();
+        $('#registerTraining').find('#s_hunryeonChasu').setCommonCodeList({
+            url: contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do",
+            valueField: 'chasu',
+            labelField: 'hunryeonNm',
+            s_year: $('#registerTraining').find("#s_year").val(),
+            s_gwajeongGb: $('#registerTraining').find("#s_gwajeongGb").val(),
+            callbackFunc: function() {
+                loadDaedae();
+                loadJungdae();
+                loadSodae();
+                loadBundae();
+                $('#registerTraining').find("#s_submitYn").prop('selectedIndex', 2);
+            }
+        });
+    }
+    
+    // ... 다른 load 함수들 정의 ...
+
+    // 과정구분 셀렉트박스 설정
+    $('#registerTraining').find('#s_gwajeongGb').setCommonCodeList({
+        daeCd: 'DC010',
+        item02: "Y",
+        sayongYn: "Y",
+        item03: "110",
+        callbackFunc: function() {
+            loadTraining(); // 함수를 직접 호출
+        }
+    });
+
+    // 연도 변경 이벤트
+    $('#registerTraining').find("#s_year").on("change", function(e) {
+        loadTraining();
+    });
+
+    // ... 나머지 이벤트 핸들러들 ...
 }
 
