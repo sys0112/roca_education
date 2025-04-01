@@ -181,6 +181,30 @@ $(function() {
     });
 });
 
+// 커스텀 confirm 유틸
+function showConfirmAsync(title, message) {
+	return new Promise((resolve, reject) => {
+		// 모달 제목/내용 세팅
+		const $confirmModal = $("#confirmModal");
+		$confirmModal.find(".modal-title").text(title);
+		$confirmModal.find(".modal-body").html(message);
+
+		// 기존 이벤트 제거 후 재등록
+		$confirmModal.find(".confirm").off("click").on("click", function () {
+			$confirmModal.modal("hide");
+			resolve(true); // 확인 클릭 시 resolve
+		});
+		$confirmModal.find(".cancel, .btn-close, .btn-secondary").off("click").on("click", function () {
+			$confirmModal.modal("hide");
+			reject(false); // 취소 클릭 시 reject
+		});
+
+		// 모달 띄우기
+		$confirmModal.modal("show");
+	});
+}
+
+
 //==================================================
 // 과정별 시간 편성 및 배점 복사 모달 인스턴스 변수
 //==================================================
@@ -224,60 +248,68 @@ var copyRegisterTaskModal = {
 		const message = $modal.find('#s_gwajeongGb option:checked').text() + " " +
 						$modal.find('#s_hunryeonChasu option:checked').text() +
 						"의 평가과목 및 과제를 복사하시겠습니까?";
-		
-		// 첫 번째 확인 모달
-		confirmModal.show("확인", message);
-		
-		// 비동기 confirm 클릭 대기
-		$("#confirmModal").find(".confirm").off("click").on("click", async function () {
+		try {
+			// 첫 번째 확인 모달
+			await showConfirmAsync("확인", message);
+			// 1차 체크 요청
+			const result = await $.ajax({
+				url: contextRoot + "/assessment/assessment/standard/registerTask/checkCopyRegisterTask.do",
+				data: $modal.find('#copyRegisterTaskForm').serializeFormData(),
+				type: "post",
+				dataType: "json"
+			});
+			await copyRegisterTaskModal.CopyRegisterTaskCallback01(result);
+			    
+		} catch (error) {
+	        console.error("대상자 생성 실패:", error);
+	        dangerModal.show("오류", "대상자 생성 중 오류가 발생했습니다.");
+	    }
+	},
+	CopyRegisterTaskCallback01 : async function(responseData) {
+		const $modal = $('#copyRegisterTaskModal');
+		if (responseData.resultCode === "1") {
 			try {
-				// 1차 체크 요청
+				await showConfirmAsync("확인", responseData.resultMsg);
+
 				const result = await $.ajax({
-					url: contextRoot + "/assessment/assessment/standard/registerTask/checkCopyRegisterTask.do",
+					url : contextRoot + "/assessment/assessment/standard/registerTask/copyRegisterTask.do",
 					data: $modal.find('#copyRegisterTaskForm').serializeFormData(),
-					type: "post",
-					dataType: "json"
+					type : "post",
+					dataType : "json"
 				});
 
-				if (result.resultCode === "1") {
-					// 추가 확인 모달
-					confirmModal.show("확인", result.resultMsg);
+				await copyRegisterTaskModal.CopyRegisterTaskCallback02(result);
 
-					$("#confirmModal").find(".confirm").off("click").on("click", async function () {
-						const result02 = await $.ajax({
-							url: contextRoot + "/assessment/assessment/standard/registerTask/copyRegisterTask.do",
-							data: $modal.find('#copyRegisterTaskForm').serializeFormData(),
-							type: "post",
-							dataType: "json"
-						});
-						copyRegisterTaskModal.CopyRegisterTaskCallback(result02);
-					});
-				} else if (result.resultCode === "0") {
-					// 바로 복사 진행
-					const result02 = await $.ajax({
-						url: contextRoot + "/assessment/assessment/standard/registerTask/copyRegisterTask.do",
-						data: $modal.find('#copyRegisterTaskForm').serializeFormData(),
-						type: "post",
-						dataType: "json"
-					});
-					copyRegisterTaskModal.CopyRegisterTaskCallback(result02);
-				} else if (result.resultCode === "-1") {
-					dangerModal.show("확인", result.resultMsg);
-				}
-			} catch (e) {
-				console.error("에러 발생:", e);
-				dangerModal.show("에러", "요청 처리 중 오류가 발생했습니다.");
+			} catch (error){
+				console.error("대상자 생성 실패:", error);
+		        dangerModal.show("오류", "대상자 생성 중 오류가 발생했습니다.");
 			}
-		});
-	},
-	CopyRegisterTaskCallback : function(responseData) {
-		if (responseData.resultCode == "0") {
-			alertModal.show("확인", responseData.resultMsg);
-			// 복사 성공이므로 재조회
-			assessmentRegisterTask.selectList01();
-		} else {
+		} else if (responseData.resultCode === "0") {
+			const result = await $.ajax({
+				url : contextRoot + "/assessment/assessment/standard/registerTask/copyRegisterTask.do",
+				data: $modal.find('#copyRegisterTaskForm').serializeFormData(),
+				type : "post",
+				dataType : "json"
+			});
+			await copyRegisterTaskModal.CopyRegisterTaskCallback02(result);
+		} else if (responseData.resultCode === "-1") {
 			dangerModal.show("확인", responseData.resultMsg);
 		}
+	},
+	CopyRegisterTaskCallback02 : async function(responseData) {
+		try {
+	        if (responseData.resultCode == "0") {
+	            await alertModal.show("확인", responseData.resultMsg);
+	            setTimeout(function() {
+	                commissionedPeopleMng.selectList01();
+	            }, 100);
+	        } else {
+	            await dangerModal.show("확인", responseData.resultMsg);
+	        }
+	    } catch (error) {
+	        console.error("대상자 생성 실패:", error);
+	        dangerModal.show("오류", "대상자 생성 중 오류가 발생했습니다.");
+	    }
 
 		closeModalPopup("copyRegisterTaskModal");
 	},
