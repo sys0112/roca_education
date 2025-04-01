@@ -873,7 +873,7 @@
 			,item03		 : "110"
 			,callbackFunc : function() {
 				//훈련명 조회
-				loadTraining()()
+				loadTraining()
 			}
 		});
 
@@ -942,7 +942,7 @@
 	//진입점
 	$(document).ready(function() {
 		subScribeEvent() // 이벤트 감지 등록
-		setOnchangeListner() // 데이터 변화 처리
+		setOnchangeListner(registerOfficer) // 데이터 변화 처리
 		setClickBtnEnent(registerOfficer) // 버튼 클릭 이벤트 등록
 
 		$('#registerOfficer').find("#scoreForm").css("visibility", "hidden");
