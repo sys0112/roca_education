@@ -208,6 +208,11 @@ $(function() {
 			$("#writeApplyEquipmentModal").find("#form1").find(".jakseongNm").text(writeApplyEquipmentModal.paramItem.jakseongNm);
 			$("#writeApplyEquipmentModal").find("#form1").find(".jakseongId").text(writeApplyEquipmentModal.paramItem.jakseongId);
 			$("#writeApplyEquipmentModal").find("#form1").find(".sincheongNo").text("(자동생성)");
+			
+			// 행추가, 행삭제, 저장버튼 활성화 
+			$("#writeApplyEquipmentModal").find("#btnAdd01").attr("disabled", false);
+			$("#writeApplyEquipmentModal").find("#btnDelete01").attr("disabled", false);
+			$("#writeApplyEquipmentModal").find(".save").attr("disabled", false);
 		} else {
 			// 수정
 			$("#writeApplyEquipmentModal").find("#stat").val(writeApplyEquipmentModal.paramItem.stat);				// 상태
@@ -218,9 +223,6 @@ $(function() {
 			writeApplyEquipmentModal.selectList02();
 			writeApplyEquipmentModal.selectList03();
 		}
-		
-		// 연체리스트 조회
-		//writeApplyEquipmentModal.selectList01();
 	});	
 	
 	// 모달 닫힘 이벤트 (modal('hide') 발생시 즉시 실행)
@@ -1000,11 +1002,23 @@ var writeApplyEquipmentModal = {
 		ajaxRequest(ajaxOption);
 	},
 	selectForm1Callback : function(responseData, resultList) {
-		// 진행상태 '01'(신청) 아니면 저장버튼 비활성화
-		if (resultList.jinhaengSangtae != "01") $("#writeApplyEquipmentModal").find(".save").attr("disabled", true);
+		// 진행상태 '01'(신청) 아니면 행추가, 행삭제, 저장버튼 비활성화
+		if (resultList.jinhaengSangtae != "01") {
+			$("#writeApplyEquipmentModal").find("#btnAdd01").attr("disabled", true);
+			$("#writeApplyEquipmentModal").find("#btnDelete01").attr("disabled", true);
+			$("#writeApplyEquipmentModal").find(".save").attr("disabled", true);
+		} else {
+			$("#writeApplyEquipmentModal").find("#btnAdd01").attr("disabled", false);
+			$("#writeApplyEquipmentModal").find("#btnDelete01").attr("disabled", false);
+			$("#writeApplyEquipmentModal").find(".save").attr("disabled", false);
+		}
 	
-		// 파라미터 stat = 'V'인 경우 저장버튼 비활성화
-		if (writeApplyEquipmentModal.paramItem.stat == "V") $("#writeApplyEquipmentModal").find(".save").attr("disabled", true);
+		// 파라미터 stat = 'V'인 경우 행추가, 행삭제, 저장버튼 비활성화
+		if (writeApplyEquipmentModal.paramItem.stat == "V") {
+			$("#writeApplyEquipmentModal").find("#btnAdd01").attr("disabled", true);
+			$("#writeApplyEquipmentModal").find("#btnDelete01").attr("disabled", true);
+			$("#writeApplyEquipmentModal").find(".save").attr("disabled", true);
+		}
 		
 		// 교육장비/교보재 사용신청서 Form에 데이터 할당
 		$('#writeApplyEquipmentModal').find('#form1').setDataToForm(resultList);

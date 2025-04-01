@@ -134,13 +134,13 @@ $(document).ready(function() {
 	//---------------------------------------------------
 	// 검색조건 초기값 설정
 	//---------------------------------------------------
-    $('#educationApplyEquipment').find('#s_sdate').val("2020-03-01");
-    $('#educationApplyEquipment').find('#s_edate').val("${SYSDATE}");
-    $('#educationApplyEquipment').find('#s_jakseongId').val("0614231");
+//    $('#educationApplyEquipment').find('#s_sdate').val("2020-03-01");
+//   $('#educationApplyEquipment').find('#s_edate').val("${SYSDATE}");
+//    $('#educationApplyEquipment').find('#s_jakseongId').val("0614231");
 
-//	$('#educationApplyEquipment').find('#s_sdate').val("${fn:substring(SYSDATE, 0, 8)}01");
-//    $('#educationApplyEquipment').find('#s_edate').val("${SYSDATE}");
-//    $('#educationApplyEquipment').find('#s_jakseongId').val("${LoginUserVO.userId}");
+	$('#educationApplyEquipment').find('#s_sdate').val("${fn:substring(SYSDATE, 0, 8)}01");
+    $('#educationApplyEquipment').find('#s_edate').val("${SYSDATE}");
+    $('#educationApplyEquipment').find('#s_jakseongId').val("${LoginUserVO.userId}");
     $('#educationApplyEquipment').find('#s_name').val("${LoginUserVO.userNm}");
     $('#educationApplyEquipment').find('#s_jikgeup').val("${LoginUserVO.gyegeupNm}");
 
@@ -160,7 +160,7 @@ $(document).ready(function() {
 	$('#educationApplyEquipment').find("#btnExcel01").on("click", function() {
 		educationApplyEquipment.excel01();
 	});
-	// 대여신청
+	// 신청
 	$('#educationApplyEquipment').find("#btnAdd01").on("click", function() {
 		educationApplyEquipment.rowAdd01();
 	});
@@ -459,7 +459,7 @@ var educationApplyEquipment = {
 		  	{id: "jangbiNm"			,name: "장비명"	,field: "jangbiNm"		,minWidth: 250	,cssClass: ""			,resizable: true	,sortable: false},
 		  	{id: "boyuSuryang"		,name: "보유수량"	,field: "boyuSuryang"	,minWidth:  60	,cssClass: "text-end"	,resizable: true	,sortable: false},
 		  	{id: "suryang"			,name: "신청수량"	,field: "suryang"		,minWidth:  60	,cssClass: "text-end"	,resizable: true	,sortable: false},
-		  	{id: "seunginGbNm"		,name: "승인구분"	,field: "seunginGbNm"	,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false},
+		  	{id: "lotNo"			,name: "LOT번호"	,field: "lotNo"			,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false},
 		];
 
 		// instantiate SlickGrid and SlickDataView

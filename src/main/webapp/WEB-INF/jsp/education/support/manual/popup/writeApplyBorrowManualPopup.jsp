@@ -275,6 +275,9 @@ $(function() {
 
 			// Form2 조회
 			writeApplyBorrowManualModal.selectForm2();
+			
+			// 저장버튼 활성화
+			$("#writeApplyBorrowManualModal").find(".save").attr("disabled", false);
 		} else {
 			// 수정
 			$("#writeApplyBorrowManualModal").find("#stat").val(writeApplyBorrowManualModal.paramItem.stat);				// 상태
@@ -487,7 +490,11 @@ var writeApplyBorrowManualModal = {
 	},
 	selectForm1Callback : function(responseData, resultList) {
 		// 대여상태 '01'(대출신청) 아니면 저장버튼 비활성화
-		if (resultList.daeyeoSangtae != "01") $("#writeApplyBorrowManualModal").find(".save").attr("disabled", true);
+		if (resultList.daeyeoSangtae != "01") {
+			$("#writeApplyBorrowManualModal").find(".save").attr("disabled", true);
+		} else {
+			$("#writeApplyBorrowManualModal").find(".save").attr("disabled", false);
+		}
 	
 		// 파라미터 stat = 'V'인 경우 저장버튼 비활성화
 		if (writeApplyBorrowManualModal.paramItem.stat == "V") $("#writeApplyBorrowManualModal").find(".save").attr("disabled", true);

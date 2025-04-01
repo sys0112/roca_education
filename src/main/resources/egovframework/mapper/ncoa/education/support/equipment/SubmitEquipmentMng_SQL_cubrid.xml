@@ -55,9 +55,9 @@
 			#{sincheongNo}, #{maxSno} + 2,
 		    #{updateId}, SYSTIMESTAMP, #{updatePg}, #{updateIp},
 		    #{inputId}, SYSTIMESTAMP,
-		    'S', 'S2', #{s_userId},
+		    'S', 'S2', #{userId},
 		    #{jikchaekCd}, #{gyegeupCd},
-		    #{buseoCd}, #{s_userNm}, TO_CHAR(SYSTIMESTAMP, 'YYYYMMDD'),
+		    #{buseoCd}, #{userNm}, TO_CHAR(SYSTIMESTAMP, 'YYYYMMDD'),
 		    '02', ''
 		);
 	</update>	
