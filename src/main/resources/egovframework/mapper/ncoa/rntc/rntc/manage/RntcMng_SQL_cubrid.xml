@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+<mapper namespace="rntc.rntc.manage.rntcMng">
+
+	<!-- 학군단 리스트 가져오기 -->
+	<select id="selectRntcList" parameterType="map" resultType="egovMap">
+		select A.GWONYEOK_GB,
+			   A.HAKGUNDAN_CD,
+		       A.HAKGUNDAN_NM,
+		       A.HAKGUNDAN_NO,
+		       A.HAKGUN_NM,
+		       A.DAEHAK_CD,
+		       A.DAEHAK_STU_INWON,
+			   A.HAKGUN_CHANGSEOL_YEAR,
+			   A.HAKGUN_GEONMUL_GB,
+			   A.HAKGUN_GEONMUL_YUHYEONG,
+			   A.HAKGUN_SEBU_YUHYEONG,
+			   A.HAKGUN_DANJANG,
+			   to_char(to_date(decode(A.BANYEONG_DT, '00000000', null, '', null, A.BANYEONG_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as BANYEONG_DT,
+			   A.WIWONHOI_YN,
+			   A.HAKJEOM_GYOJEONG_YN,
+			   A.DAEHAK_JIKSOK_YN,
+			   A.GWONYEOK_YN,
+			   nvl(A.SAYONG_YN,'N') as SAYONG_YN ,
+			   A.BIGO,
+			   A.SORT_NUM,
+			   B.HAKGYO_CD,
+			   B.HAKGYO_NM,
+			   to_char(to_date(decode(B.HAKGYO_GAEGYO_DT, '00000000', null, '', null, B.HAKGYO_GAEGYO_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as HAKGYO_GAEGYO_DT,
+			   B.HAKGYO_YUHYEONG,
+			  (select CODE_NM
+			   from CS_COMMON_C X
+			   where  DAE_CD = 'CS140'
+			   and X.SO_CD = B.JIYEOK) as JIYEOK_NM,
+			   nvl(HJ.CNT_M3,0) + nvl(CNT_F3,0) || ' (' ||  nvl(HJ.CNT_M3,0) || '/' || nvl(HJ.CNT_F3,0) || ')' as CNT3,
+			   nvl(HJ.CNT_M4,0) + nvl(CNT_F4,0) || ' (' ||  nvl(HJ.CNT_M4,0) || '/' || nvl(HJ.CNT_F4,0) || ')' as CNT4,
+			   nvl(HJ.CNT_M3,0) + nvl(HJ.CNT_M4,0) +  nvl(HJ.CNT_F3 ,0) + nvl(HJ.CNT_F4,0)   || ' (' || nvl(HJ.CNT_M3,0) + nvl(HJ.CNT_M4,0) || '/' ||  nvl(HJ.CNT_F3 ,0) + nvl(HJ.CNT_F4,0)  || ')' as CNT
+		  from RA_HAKGUNDAN_M A left outer join CS_HAKGYO_C B on A.DAEHAK_CD = B.HAKGYO_CD
+		  	                    left outer join ( select HAKGUNDAN_CD
+		  	                    					   , sum(decode( SEX_CD, '1', decode(HAKNYEON, '3', 1, 0 ) , 0 )) as CNT_M3
+		  	                    					   , sum(decode( SEX_CD, '1', decode(HAKNYEON, '4', 1, 0 ), 0 )) as CNT_M4
+		  	                    					   , sum(decode( SEX_CD, '2', decode(HAKNYEON, '3', 1, 0 ), 0 )) as CNT_F3
+		  	                    					   , sum(decode( SEX_CD, '2', decode(HAKNYEON, '4', 1, 0 ), 0 )) as CNT_F4
+		  	                    				  from DC_HAKJEOK_M
+		  	                    				  where 1=1
+		  	                    				  and  substr(HAKJEOKSANGTAE,1,1) = '1' /*재학, 휴학 , 유예 */
+		  	                    				  and  GWAJEONG_GB = '111' /*학군사관생*/
+		  	                    				  group by HAKGUNDAN_CD
+		  	                    			    ) HJ on A.HAKGUNDAN_CD = HJ.HAKGUNDAN_CD
+		  	                 	left join CS_COMMON_C  CS on  dae_cd='RA010'  and SO_CD = A.GWONYEOK_GB
+		 where 1 = 1
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwonyeokGb)">
+		   and A.GWONYEOK_GB = #{s_gwonyeokGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hakgundanCd)">
+		   and A.HAKGUNDAN_CD = #{s_hakgundanCd}
+		</if>
+		 order by CS.SORT, A.SORT_NUM
+	</select>
+	
+</mapper>
