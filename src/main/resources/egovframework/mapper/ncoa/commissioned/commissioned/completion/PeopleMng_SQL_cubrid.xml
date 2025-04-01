@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+<mapper namespace="commissioned.commissioned.completion.peopleMng">
+	<!-- 평가과목 리스트 가져오기 -->
+	<select id="selectSuryoList" parameterType="map" resultType="egovMap">
+		select A.NYEONDO
+		      ,A.GWAJEONG_GB
+		      ,A.CHASU
+		      ,A.HAKBEON
+		      ,(select CODE_NM from CS_COMMON_C where DAE_CD = 'DC010' and SO_CD = A.GWAJEONG_GB) as GWAJEONG_NM
+		      ,B.KNAME
+		      ,B.SEX_CD
+		      ,(select CODE_NM from CS_COMMON_C where DAE_CD = 'CS180' and SO_cD = B.SEX_CD) as SEX_NM
+		      ,B.GISU
+		      ,B.SAGWAN_NO
+		      ,B.BIRTH_DT
+		      ,A.GYEOLGWA_GB
+		      ,A.LAST_CHEORI_YN
+		      ,A.SURYO_DT
+		      ,A.SURYO_NO
+		      ,D.SUNWI
+		      ,D.JEOMSU
+		      ,A.BIGO
+		     <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(totCnt)">
+				,#{totCnt} as TOT_INWON
+			</if>
+			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(totJeomsu)">
+				,#{totJeomsu} as AVG_JEOMSU
+			</if>
+		      ,(select CODE_NM from CS_COMMON_C where DAE_CD = 'EE050' and SO_CD = nvl(C.IPGYO_SANGTAE, '01' )) as IPGYO_SANGTAE_NM
+		  from AA_HUNRYEON_DAESANG_M C
+		      ,DC_HAKJEOK_M B
+		      ,GC_SURYODAESANG_M A
+		      ,GC_SURYOSEONGJEOK_M D
+		 where 1 = 1
+		   and A.HAKBEON = B.HAKBEON
+		   and A.NYEONDO = C.NYEONDO
+		   and A.GWAJEONG_GB = C.GWAJEONG_GB
+		   and A.CHASU = C.CHASU
+		   and A.HAKBEON = C.HAKBEON
+		   and A.NYEONDO = D.NYEONDO(+)
+		   and A.CHASU = D.CHASU(+)
+		   and A.GWAJEONG_GB = D.GWAJEONG_GB(+)
+		   and A.HAKBEON = D.HAKBEON(+)
+		    <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
+				and A.NYEONDO = #{s_year}
+			</if>
+			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+				and A.GWAJEONG_GB = #{s_gwajeongGb}
+			</if>
+			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
+				and A.CHASU = #{s_hunryeonChasu}
+			</if>
+		order by SUNWI, KNAME
+	</select>
+	
+	<!-- 토달 개수와 점수 체크 -->
+	<select id="selectSuryoCountAndAvg" parameterType="map" resultType="egovMap">
+		select count(A.HAKBEON) as V_TOT_CNT
+		  ,avg(B.JEOMSU) as V_TOT_JEOMSU
+	  from GC_SURYOSEONGJEOK_M B,
+	  	   AA_HUNRYEON_DAESANG_M A
+	 where A.NYEONDO = B.NYEONDO(+)
+	   and A.GWAJEONG_GB = B.GWAJEONG_GB(+)
+	   and A.CHASU = B.CHASU(+)
+	   and A.HAKBEON = B.HAKBEON(+)
+	    <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
+			and A.NYEONDO = #{s_year}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+			and A.GWAJEONG_GB = #{s_gwajeongGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
+			and A.CHASU = #{s_hunryeonChasu}
+		</if>
+	</select>
+	
+	<!-- 이관된 자료가 있는지 체크 -->
+	<select id="checkSuryoTransferCount" parameterType="map" resultType="int">
+		select count(*)
+	    from GC_SURYODAESANG_M
+	    <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
+			where NYEONDO = #{s_year}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+			and GWAJEONG_GB = #{s_gwajeongGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
+			and CHASU = #{s_hunryeonChasu}
+		</if>
+	     and LAST_CHEORI_YN = 'Y'
+	</select>
+	
+	<!-- 작성된 병과신청 내역이 있는지 체크 -->
+	<select id="checkSuryoDetailsCount" parameterType="map" resultType="int">
+		select count(*)
+	    from GC_SURYODAESANG_M
+	    <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
+			where NYEONDO = #{s_year}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+			and GWAJEONG_GB = #{s_gwajeongGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
+			and CHASU = #{s_hunryeonChasu}
+		</if>
+	</select>
+	
+	<!-- 대상자 생성 삭제 -->
+	<delete id="deleteSuryo" parameterType="map">
+		
+		delete from GC_SURYOSEONGJEOK_M
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
+			where NYEONDO = #{s_year}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+			and GWAJEONG_GB = #{s_gwajeongGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
+			and CHASU = #{s_hunryeonChasu}
+		</if>;
+		   
+		delete from GC_SURYODAESANG_M
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
+			where NYEONDO = #{s_year}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+			and GWAJEONG_GB = #{s_gwajeongGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
+			and CHASU = #{s_hunryeonChasu}
+		</if>;
+	</delete>
+	
+	<insert id="createSuryo" parameterType="map">
+		insert into GC_SURYODAESANG_M
+		(
+			NYEONDO, GWAJEONG_GB, CHASU, HAKBEON,
+			UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
+			INPUT_ID, INPUT_DT,
+			GISU, GYEOLGWA_GB,
+			SURYO_DT, SURYO_NO, BIGO, LAST_CHEORI_YN
+		)
+		select A.NYEONDO, A.GWAJEONG_GB, A.CHASU, A.HAKBEON,
+			   #{updateId}, SYSTIMESTAMP, #{updatePg}, #{updateIp},
+			   #{inputId}, SYSTIMESTAMP,
+			   B.GISU,
+			   case when A.IPGYO_SANGTAE in ('10', '99') then '31'
+			   		else ''
+			   end as GYEOLGWA_GB,
+			   '', '', A.BIGO, 'N'
+		  from AA_HUNRYEON_DAESANG_M A,
+		  	   DC_HAKJEOK_M B
+		 where 1 = 1
+		   and A.HAKBEON = B.HAKBEON
+	    <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
+			and A.NYEONDO = #{s_year}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+			and A.GWAJEONG_GB = #{s_gwajeongGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
+			and A.CHASU = #{s_hunryeonChasu}
+		</if>
+	</insert>
+</mapper>
