@@ -23,18 +23,18 @@ public class RegisterTrainingService {
     @Autowired
     private CommonDao commonDao;
 
-    private final String SQLNAMESPACE = "assessment.assessment.grade.registerTraining";
+    private final String SQLNAMESPACE = "assessment.assessment.grade.";
 
-    public ReturnHashMap selectGwajeongUp(ParamMap paramMap) {
-        ReturnHashMap resultMap = new ReturnHashMap();
-        List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectGwajeongUp", paramMap);
-        resultMap.put("resultList", resultList);
-        return resultMap;
-    }
+    // public ReturnHashMap selectGwajeongUp(ParamMap paramMap) {
+    //     ReturnHashMap resultMap = new ReturnHashMap();
+    //     List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectGwajeongUp", paramMap);
+    //     resultMap.put("resultList", resultList);
+    //     return resultMap;
+    // }
 
-    public ReturnHashMap selectSubjectDetailList(ParamMap paramMap) {
+    public ReturnHashMap selectCandidatorList(ParamMap paramMap) {
         ReturnHashMap resultMap = new ReturnHashMap();
-        List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectSubjectDetailList", paramMap);
+        List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectCandidatorList", paramMap);
         resultMap.put("resultList", resultList);
         return resultMap;
     }

@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="assessment.assessment.grade">
+ <select id="selectCandidatorList" parameterType="map" resultType="egovMap">
+	<choose>
+		<when test="type == 'rank'">
+      select 		SS.NYEONDO
+			,	SS.GWAJEONG_GB
+			,	SS.CHASU
+			,	SS.GWAMOK_CD
+			,	SS.GWAJE_CD
+			,	SS.SEBU_GWAJE_CD
+			, 	SS.HAKBEON
+			,	HJ.SAGWAN_NO
+			,	HJ.KNAME
+			,   (select distinct substr(DAEDAE_NM_F, instr(DAEDAE_NM_F, '>') + 1)
+				 from AA_DAEDAE_V
+				where 1=1
+				and NYEONDO = HR.NYEONDO
+				and GWAJEONG_GB = HR.GWAJEONG_GB
+				and CHASU = HR.CHASU
+				and DAEDAE_CD = HR.PS_BUNDAE ) as  DAEDAE_NM
+			, 	HD.HAKGUNDAN_NM
+			,	SG.INPUT_METHOD
+			, 	SS.RANK_CD
+			,	SS.RANK_JEOMSU
+			,	SS.RANK_HWANSAN
+			,	nvl(SS.GAJEOM_CD , 'x')  as GAJEOM_CD
+			,	nvl(SS.GAJEOM_JEOMSU, 0) as GAJEOM_JEOMSU
+			,	SS.HWANSAN_JEOMSU
+			,	SS.HWAKJEONG_YN
+			,	decode(SS.HWAKJEONG_YN, 'Y', '제출', '미제출') as HWAKJEONG_YN_NM
+			,   HR.GYOBEON
+			,	SS.BIGO
+			,	SS.JO_GB
+			,	SS.YEOLOE_YN
+			,   SS.ORG_YEOLOE_YN
+      from AA_SUGANG_M SS , AA_SEBUGWAJE_M SG , DC_HAKJEOK_M HJ , RA_HAKGUNDAN_M HD, AA_HUNRYEON_DAESANG_M HR
+      where 1=1
+      and SS.NYEONDO = #{nyeondo}
+      and SS.GWAJEONG_GB = #{gwajeongGb}
+      and SS.CHASU = #{chasu}
+      and SS.GWAMOK_CD = #{gwamokCd}
+      and SS.GWAJE_CD = #{gwajeCd}
+      and SS.SEBU_GWAJE_CD = #{sebuGwajeCd}
+      and HR.PS_DAEDAE = #{sDaedaeCd}
+      and HR.PS_JUNGDAE = #{sJungdaeCd}
+      and SS.HWAKJEONG_YN = #{sJeChulYn}
+      and ((exists (select *
+              from AA_GWAJE_GYOGWAN_M Z
+            where 1 = 1
+              and Z.NYEONDO = SS.NYEONDO
+              and Z.GWAJEONG_GB = SS.GWAJEONG_GB
+              and Z.CHASU = SS.CHASU
+              and Z.GWAMOK_CD = SS.GWAMOK_CD
+              and decode(Z.SODAE_CD, '00000000', HR.PS_JUNGDAE, substr(SODAE_CD, 1, 4) || '0000') = HR.PS_JUNGDAE
+              and decode(Z.GWAJE_CD, '00', #{gwajeCd}, Z.GWAJE_CD) = #{gwajeCd}
+              and decode(Z.SEBU_GWAJE_CD, '00000', #{sebuGwajeCd}, Z.SEBU_GWAJE_CD) = #{sebuGwajeCd}
+              and Z.USER_ID = #{sUserId}) and #{sUserId} <> '') or 1 = 1)
+      and HR.PS_SODAE = #{sSodaeCd}
+      and HR.PS_BUNDAE = #{sBundaeCd}
+      and ((exists (select *
+              from AA_GWAJE_GYOGWAN_M Z
+            where 1 = 1
+              and Z.NYEONDO = SS.NYEONDO
+              and Z.GWAJEONG_GB = SS.GWAJEONG_GB
+              and Z.CHASU = SS.CHASU
+              and Z.GWAMOK_CD = SS.GWAMOK_CD
+              and decode(Z.SODAE_CD, '00000000', HR.PS_SODAE, substr(SODAE_CD, 1, 6) || '00') = HR.PS_SODAE
+              and decode(Z.GWAJE_CD, '00', #{gwajeCd}, Z.GWAJE_CD) = #{gwajeCd}
+              and decode(Z.SEBU_GWAJE_CD, '00000', #{sebuGwajeCd}, Z.SEBU_GWAJE_CD) = #{sebuGwajeCd}
+              and Z.USER_ID = #{sUserId}) and #{sUserId} <> '') or 1 = 1)
+      and SS.NYEONDO = SG.NYEONDO
+      and SS.GWAJEONG_GB = SG.GWAJEONG_GB
+      and SS.CHASU = SG.CHASU
+      and SS.GWAMOK_CD = SG.GWAMOK_CD
+      and SS.GWAJE_CD = SG.GWAJE_CD
+      and SS.SEBU_GWAJE_CD = SG.SEBU_GWAJE_CD
+      and SS.HAKBEON = HJ.HAKBEON
+      and HJ.HAKGUNDAN_CD = HD.HAKGUNDAN_CD(+)
+      and SS.NYEONDO = HR.NYEONDO
+      and SS.GWAJEONG_GB = HR.GWAJEONG_GB
+      and SS.CHASU = HR.CHASU
+      and SS.HAKBEON = HR.HAKBEON
+      and HR.IPGYO_YN = 'Y'
+      and HR.IPGYO_SANGTAE in ('10', '99')
+      order by nvl(PS_DAEDAE, 'Z'), GYOBEON, SAGWAN_NO
+    </when>
+    <otherwise>
+      select 		SS.NYEONDO
+      ,	SS.GWAJEONG_GB
+      ,	SS.CHASU
+      ,	SS.GWAMOK_CD
+      ,	SS.GWAJE_CD
+      ,	SS.SEBU_GWAJE_CD
+      , 	SS.HAKBEON
+      ,	HJ.SAGWAN_NO
+      ,	HJ.KNAME
+      ,   (select distinct substr(DAEDAE_NM_F, instr(DAEDAE_NM_F, '>') + 1)
+          from AA_DAEDAE_V
+        where 1=1
+        and NYEONDO = HR.NYEONDO
+        and GWAJEONG_GB = HR.GWAJEONG_GB
+        and CHASU = HR.CHASU
+        and DAEDAE_CD = HR.PS_BUNDAE ) as  DAEDAE_NM
+      , 	HD.HAKGUNDAN_NM
+      ,	SG.INPUT_METHOD
+      , 	SS.RANK_CD
+      ,	SS.RANK_JEOMSU
+      ,	SS.RANK_HWANSAN
+      ,	nvl(SS.GAJEOM_CD , 'x')  as GAJEOM_CD
+      ,	nvl(SS.GAJEOM_JEOMSU, 0) as GAJEOM_JEOMSU
+      ,	SS.HWANSAN_JEOMSU
+      ,	SS.HWAKJEONG_YN
+      ,	decode(SS.HWAKJEONG_YN, 'Y', '제출', '미제출') as HWAKJEONG_YN_NM
+      ,   HR.GYOBEON
+      ,	SS.BIGO
+      ,	SS.JO_GB
+      ,	SS.YEOLOE_YN
+      ,   SS.ORG_YEOLOE_YN
+      from AA_SUGANG_M SS , AA_SEBUGWAJE_M SG , DC_HAKJEOK_M HJ , RA_HAKGUNDAN_M HD, AA_HUNRYEON_DAESANG_M HR
+      where 1=1
+      and SS.NYEONDO = #{nyeondo}
+      and SS.GWAJEONG_GB = #{gwajeongGb}
+      and SS.CHASU = #{chasu}
+      and SS.GWAMOK_CD = #{gwamokCd}
+      and SS.GWAJE_CD = #{gwajeCd}
+      and SS.SEBU_GWAJE_CD = #{sebuGwajeCd}
+      and HR.PS_SODAE = #{sSodaeCd}
+      and HR.PS_DAEDAE = #{sDaedaeCd}
+      and HR.PS_JUNGDAE = #{sJungdaeCd}
+      and SS.HWAKJEONG_YN = #{sJeChulYn}
+      and ((exists (select *
+          from AA_GWAJE_GYOGWAN_M Z
+          where 1 = 1
+            and Z.NYEONDO = SS.NYEONDO
+            and Z.GWAJEONG_GB = SS.GWAJEONG_GB
+            and Z.CHASU = SS.CHASU
+            and Z.GWAMOK_CD = SS.GWAMOK_CD
+            and decode(Z.SODAE_CD, '00000000', HR.PS_JUNGDAE, substr(SODAE_CD, 1, 4) || '0000') = HR.PS_JUNGDAE
+            and decode(Z.GWAJE_CD, '00', #{gwajeCd}, Z.GWAJE_CD) = #{gwajeCd}
+            and decode(Z.SEBU_GWAJE_CD, '00000', #{sebuGwajeCd}, Z.SEBU_GWAJE_CD) = #{sebuGwajeCd}
+            <if test="sUserId != null and sUserId != ''">
+              and Z.USER_ID = #{sUserId}
+            </if>
+            <if test="sUserId == null or sUserId == ''">
+              and 1 = 1
+            </if>
+      and HR.PS_SODAE = #{sSodaeCd}
+      and HR.PS_BUNDAE = #{sBundaeCd}
+      and ((exists (select *
+          from AA_GWAJE_GYOGWAN_M Z
+          where 1 = 1
+            and Z.NYEONDO = SS.NYEONDO
+            and Z.GWAJEONG_GB = SS.GWAJEONG_GB
+            and Z.CHASU = SS.CHASU
+            and Z.GWAMOK_CD = SS.GWAMOK_CD
+            and decode(Z.SODAE_CD, '00000000', HR.PS_SODAE, substr(SODAE_CD, 1, 6) || '00') = HR.PS_SODAE
+            and decode(Z.GWAJE_CD, '00', #{gwajeCd}, Z.GWAJE_CD) = #{gwajeCd}
+            and decode(Z.SEBU_GWAJE_CD, '00000', #{sebuGwajeCd}, Z.SEBU_GWAJE_CD) = #{sebuGwajeCd}
+            <if test="sUserId != null and sUserId != ''">
+              and Z.USER_ID = #{sUserId}
+            </if>
+            <if test="sUserId == null or sUserId == ''">
+              and 1 = 1
+            </if>
+      and SS.NYEONDO = SG.NYEONDO
+      and SS.GWAJEONG_GB = SG.GWAJEONG_GB
+      and SS.CHASU = SG.CHASU
+      and SS.GWAMOK_CD = SG.GWAMOK_CD
+      and SS.GWAJE_CD = SG.GWAJE_CD
+      and SS.SEBU_GWAJE_CD = SG.SEBU_GWAJE_CD
+      and SS.HAKBEON = HJ.HAKBEON
+      and HJ.HAKGUNDAN_CD = HD.HAKGUNDAN_CD(+)
+      and SS.NYEONDO = HR.NYEONDO
+      and SS.GWAJEONG_GB = HR.GWAJEONG_GB
+      and SS.CHASU = HR.CHASU
+      and SS.HAKBEON = HR.HAKBEON
+      and HR.IPGYO_YN = 'Y'
+      and HR.IPGYO_SANGTAE in ('10', '99')
+      order by nvl(PS_DAEDAE, 'Z'), GYOBEON, SAGWAN_NO
+    </otherwise>
+    </select>
+</mapper>
