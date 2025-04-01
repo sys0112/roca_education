@@ -21,7 +21,6 @@ import kr.mil.ncoa.common.util.CommonUtil;
 import kr.mil.ncoa.common.vo.ParamMap;
 import kr.mil.ncoa.common.vo.ReturnHashMap;
 import kr.mil.ncoa.education.education.education.service.EducationBoardService;
-import kr.mil.ncoa.supervisor.common.common.service.DataroomService;
 
 @Controller
 public class EducationBoardController {
