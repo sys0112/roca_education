@@ -249,31 +249,30 @@
 	<!-- todo id name s_gwajeongGb-->
 	<div
 		class="card card-body d-flex flex-row align-items-center justify-content-center gap-4 mb-2 w-100">
-		<div class="col-md-2 d-flex align-items-center gap-2">
-			<label class="form-label text-nowrap" style="width: auto;">권역구분</label>
+		<div class="col-md-1 d-flex align-items-center gap-2">
+			<label class="form-label text-nowrap" style="margin-bottom: 0;">권역구분</label>
 			<select class="form-select form-select-sm" name="s_gunyeokGb" id="s_gunyeokGb"
-				title="권역구분">
-				<option value="" disabled selected hidden>권역구분</option>
+				title="권역구분" style="max-width: 300px;">
+				
 			</select>
 		</div>
-		<div class="col-md-2 d-flex align-items-center gap-2">
-			<label class="form-label text-nowrap" style="width: auto;">학군단</label>
-			<select class="form-select form-select-sm" name="s_hakgundanCd" id="s_hakgundanCd"
-				title="학군단">
-				<option value="" disabled selected hidden></option>
+		<div class="col-md-1 d-flex align-items-center gap-2">
+			<label class="form-label text-nowrap" style="margin-bottom: 0;">학군단</label>
+			<select class="form-select form-select-sm" style="max-width: 300px;" name="s_hakgundanCd" id="s_hakgundanCd"
+				title="학군단" >
+				
 			</select>
 		</div>
-		<div class="col-md-2 d-flex align-items-center gap-2">
-			<label class="form-label text-nowrap" style="width: auto;">분리학군단</label>
-			<select class="form-select form-select-sm" name="s_bunriHakgundanCd" id="s_bunriHakgundanCd"
+		<div class="col-md-1 d-flex align-items-center gap-2">
+			<label class="form-label text-nowrap" style="margin-bottom: 0;">분리학군단</label>
+			<select class="form-select form-select-sm" style="max-width: 300px;" name="s_bunriHakgundanCd" id="s_bunriHakgundanCd"
 				title="분리학군단">
-				<option value="" disabled selected hidden></option>
+				
 			</select>
 		</div>
-		<div class="col-md-2 d-flex align-items-center gap-2">
-			<label class="form-label text-nowrap" style="width: auto;">제출여부</label>
-			<select class="form-select form-select-sm" name="s_submitYn" id="s_submitYn" title="제출여부">
-				<option value="" disabled selected hidden></option>
+		<div class="col-md-1 d-flex align-items-center gap-2">
+			<label class="form-label text-nowrap" style="margin-bottom: 0;">제출여부</label>
+			<select class="form-select form-select-sm" style="max-width: 300px;" name="s_submitYn" id="s_submitYn" title="제출여부">
 			</select>
 		</div>
 		<div class="col-auto">
@@ -319,64 +318,8 @@
 	</div>
 </div>
 <script>	
+
 	$(document).ready(function() {
-		// 권역구분 select 설정
-		$('#registerOncampus').find("#s_gunyeokGb").empty(); // 기존 옵션 제거
-
-		// ajax 호출 수정
-		$.ajax({
-			url: contextRoot + "/assessment/assessment/grade/registerOncampus/selectGunyeokList.do",
-			method: "GET",
-			success: function(data) {
-				if (data && data.resultList) {
-					$('#registerOncampus').find("#s_gunyeokGb").setCommonCodeList({
-						data: data.resultList,
-						valueField: 'gunyeokGb',
-						labelField: 'gunyeokNm'
-					});
-				}
-			},
-			error: function(xhr, status, error) {
-				console.error("권역구분 조회 실패:", error);
-			}
-		});
-
-		$.ajax({
-			url: contextRoot + "/assessment/assessment/grade/registerOncampus/selectHakgundanList.do",
-			method: "GET",
-			success: function(data) {
-				var hakgundanSelect = $('#registerOncampus').find("#s_hakgundanCd");
-				hakgundanSelect.empty(); // 기존 옵션 제거
-
-				// 기본 선택 옵션
-				hakgundanSelect.append(new Option("", ""));
-
-				if (data && data.resultList) {
-					data.resultList.forEach(function(item) {
-						hakgundanSelect.append(new Option(item.name, item.code));
-					});
-				}
-			}
-		});
-
-		$.ajax({
-			url: contextRoot + "/assessment/assessment/grade/registerOncampus/selectBunriHakgundanList.do",
-			method: "GET",
-			success: function(data) {
-				var bunriHakgundanSelect = $('#registerOncampus').find("#s_bunriHakgundanCd");
-				bunriHakgundanSelect.empty(); // 기존 옵션 제거
-
-				// 기본 선택 옵션
-				bunriHakgundanSelect.append(new Option("", ""));
-
-				if (data && data.resultList) {
-					data.resultList.forEach(function(item) {
-						bunriHakgundanSelect.append(new Option(item.name, item.code));
-					});
-				}
-			}
-		});
-
 		// // 제출여부 select 설정
 		$('#registerOncampus').find("#s_submitYn").empty(); // 기존 옵션 제거
 		$('#registerOncampus').find("#s_submitYn").append(new Option("", ""));
@@ -393,7 +336,7 @@
 					,valueField  : 'chasu'
 					,labelField  : 'hunryeonNm'
 					,s_year      : $('#registerOncampus').find("#s_year").val()
-					,s_gwajeongGb: $('#registerOncampus').find("#s_gwajeongGb").val()
+					,s_gwajeong_gb: $('#registerOncampus').find("#s_gwajeongGb").val()
 			});
 		});
 
@@ -409,38 +352,50 @@
 					,valueField  : 'chasu'
 					,labelField  : 'hunryeonNm'
 					,s_year      : $('#registerOncampus').find("#s_year").val()
-					,s_gwajeongGb: $('#registerOncampus').find("#s_gwajeongGb").val()
+					,s_gwajeong_gb: $('#registerOncampus').find("#s_gwajeongGb").val()
 				});
+
 			}
 		});
+		
+		$('#registerOncampus').find("#s_hunryeonChasu").on("change", function(e){
+			// 권역구분 select 설정
+			$('#registerOncampus').find('#s_gunyeokGb').setCommonCodeList({
+				daeCd  	 : 'RA010',
+				valueField  : 'code',
+				labelField  : 'name',
+			});
+		})
 
-		$('#registerOncampus').find("#s_year").on("change", function(e) {
-			// 훈련명 select 설정
-			$('#registerOncampus').find('#s_hunryeonChasu').setCommonCodeList({
-					url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
-					,valueField  : 'chasu'
-					,labelField  : 'hunryeonNm'
-					,s_year      : $('#registerOncampus').find("#s_year").val()
-					,s_gwajeongGb: $('#registerOncampus').find("#s_gwajeongGb").val()
+		$('#registerOncampus').find('#s_gunyeokGb').on("change", function(e) {
+			$('#registerOncampus').find('#s_hakgundanCd').empty();
+			$('#registerOncampus').find('#s_hakgundanCd').sethakgunCodeList({
+				url: contextRoot + "/assessment/assessment/grade/selectHakgundanList.do",  
+				gubun		 : 'HAKGUNDAN',
+				gwonyeok_gb : $('#registerOncampus').find('#s_gunyeokGb').val(),
+				valueField  : 'hakgundanCd',
+				labelField  : 'hakgundanNm',
+			});
+		});
+		
+		$('#registerOncampus').find('#s_hakgundanCd').on("change", function(e) {
+			$('#registerOncampus').find('#s_bunriHakgundanCd').empty();
+			$('#registerOncampus').find('#s_bunriHakgundanCd').sethakgunCodeList({
+				url: contextRoot + "/assessment/assessment/grade/selectHakgundanList.do",
+				gubun		 : 'BUNRI',
+				hakgundan_cd : $('#registerOncampus').find('#s_hakgundanCd').val(),
+				gwonyeok_gb : $('#registerOncampus').find('#s_gunyeokGb').val(),
+				valueField  : 'hakgundanCdSub',
+				labelField  : 'hakgundanNmSub'
 			});
 		});
 
-		$('#registerOncampus').find('#s_gwajeongGb').setCommonCodeList({
-			daeCd  	 : 'DC010'
-			,item02		 : "Y"
-			,sayongYn 	 : "Y"
-			,item03		 : "110"
-			,callbackFunc : function() {
-				//훈련명 조회
-				$('#registerOncampus').find('#s_hunryeonChasu').setCommonCodeList({
-					url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
-					,valueField  : 'chasu'
-					,labelField  : 'hunryeonNm'
-					,s_year      : $('#registerOncampus').find("#s_year").val()
-					,s_gwajeongGb: $('#registerOncampus').find("#s_gwajeongGb").val()
-				});
-			}
-		});
+		$('#registerOncampus').find("#s_year").trigger('change');
+		$('#registerOncampus').find("#s_gwajeongGb").trigger('change');
+		$('#registerOncampus').find("#s_hunryeonChasu").trigger('change');
+		$('#registerOncampus').find("#s_gunyeokGb").trigger('change');
+		$('#registerOncampus').find("#s_hakgundanCd").trigger('change');
+		$('#registerOncampus').find("#s_bunriHakgundanCd").trigger('change');
 
 		// 조회
 		$('#registerOncampus').find("#btnSelect01").on("click", function() {
@@ -567,10 +522,11 @@
 						registerOncampus.drawSebu(item);	
 						registerOncampus.drawRange(item);
 
-						// 학군단 1번째항목 분리학군단 1번쨰항목 제출여부 = 미제출 선택되게
-						$('#registerOncampus').find("#s_hakgundanCd").prop("selectedIndex", 1);
-						$('#registerOncampus').find("#s_bunriHakgundanCd").prop("selectedIndex", 1);
-						$('#registerOncampus').find("#s_submitYn").prop("selectedIndex", 2);
+						// // 학군단 1번째항목 분리학군단 1번쨰항목 제출여부 = 미제출 선택되게
+						// $('#registerOncampus').find("#s_gunyeokGb").prop("selectedIndex", 0);
+						// $('#registerOncampus').find("#s_hakgundanCd").prop("selectedIndex", 0);
+						// $('#registerOncampus').find("#s_bunriHakgundanCd").prop("selectedIndex", 0);
+						// $('#registerOncampus').find("#s_submitYn").prop("selectedIndex", 2);
 					}
 				});
 			},
@@ -845,7 +801,7 @@
 			},
 			drawRange : function(item) {
 				// selectDamdanglList(item);
-				console.log("range item:", item);
+				// console.log("range item:", item);
 			}
 		}
 	})

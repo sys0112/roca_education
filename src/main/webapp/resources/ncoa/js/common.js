@@ -340,6 +340,7 @@ $.fn.setCommonCodeList = function(params) {
 				,s_gwajeongGb	: params.s_gwajeongGb
 				,s_jangbiGb		: params.s_jangbiGb
 				,s_gyobeomGb	: params.s_gyobeomGb
+				,s_gwonyeokGb	: params.s_gwonyeokGb
 			},
 		showsLoadingImage : false,
 		success : function (responseData, resultList) {
@@ -391,12 +392,15 @@ $.fn.setNdaeCodeList = function(params) {
 	            ,s_chasu	    : params.s_chasu
 				,s_psDaedae	    : params.s_psDaedae
 				,s_psJungdae	: params.s_psJungdae
+				,s_psSodae	    : params.s_psSodae
+
 			}, 
 		showsLoadingImage : false,
 		success : function (responseData, resultList) {
-		    console.log("대대이다", responseData);
-			var labelField = params.labelField || 'daedaeNm';
-			var valueField = params.valueField || 'daedaeCd';
+			console.log("responseData", responseData);
+			console.log("resultList", resultList);
+			var labelField = params.labelField || 'name';
+			var valueField = params.valueField || 'code';
 			
 			$.each(resultList, function(index, item) {
 				selectbox.append("<option value='" + item[valueField] + "'>" + item[labelField] + "</option>");
@@ -419,6 +423,55 @@ $.fn.setNdaeCodeList = function(params) {
 	ajaxRequest(ajaxOption);
 }
 
+
+// 학군단, 분리학군단
+$.fn.sethakgunCodeList = function(params) {
+	console.log("params", params);
+	var selectbox = $(this);
+	
+    selectbox.children().remove();
+    
+    if (params.optionValue) {
+		selectbox.append("<option value=" + params.optionValue + ">" + params.optionLabel + "</option>");
+	} else if (params.optionLabel) {
+		selectbox.append("<option value=''>" + params.optionLabel + "</option>");
+	} else {
+		//selectbox.append("<option value=''>전체</option>");
+	}
+    var url = params.url || '/assessment/assessment/grade/selectHakgundanList.do';
+    var ajaxOption = {
+		url : url,
+		data : { 
+			gubun : params.gubun
+			,gwonyeok_gb : params.gwonyeok_gb
+			,hakgundan_cd : params.hakgundan_cd
+		}, 
+		showsLoadingImage : false,
+		success : function (responseData, resultList) {
+			console.log(params.gubun,":",responseData)
+			var labelField = params.labelField || 'NAME';
+			var valueField = params.valueField || 'CODE';
+			
+			$.each(resultList, function(index, item) {
+				selectbox.append("<option value='" + item[valueField] + "'>" + item[labelField] + "</option>");
+			});
+		   
+			if (params.defaultValue) {
+		    	selectbox.val(params.defaultValue);
+		    	selectbox.trigger('change');
+			}
+		   
+			if (typeof params.callbackFunc == 'string') {
+				window[params.callbackFunc](params);
+
+			} else if (typeof params.callbackFunc == 'function') {
+				params.callbackFunc(params);
+			}
+		}
+	}
+	
+	ajaxRequest(ajaxOption);
+}
 
 // form 입력 데이터를 오브젝트로 반환
 $.fn.serializeFormData = function() {

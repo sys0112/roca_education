@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+<mapper namespace="assessment.assessment.grade">
+
+	<!-- 공지리스트 가져오기 -->
+	<select id="selectStatusCheckTaskList" parameterType="map" resultType="egovMap">
+			select SG.NYEONDO
+			      ,SG.GWAJEONG_GB
+			      ,SG.CHASU
+			      ,SG.GWAMOK_CD
+			      ,GC.GWAMOK_NM
+			      ,SG.GWAJE_CD
+			      ,GJ.GWAJE_NM
+			      ,SG.SEBU_GWAJE_CD
+			      ,SG.SEBU_GWAJE_NO
+			      ,SG.SEBU_GWAJE_NM
+			      ,'#' || SG.SEBU_GWAJE_NO || ' ' || SG.SEBU_GWAJE_NM as SEBU_GWAJE_NM_F
+			      ,(select CODE_NM
+			          from CS_COMMON_C
+			         where DAE_CD = 'AA050'
+			           and SO_CD = SG.PYEONGGA_GB) as PYEONGGA_GB_NM
+			      ,SG.GWAJE_TEUKSEONG
+			      ,SG.BAEJEOM
+			      ,SG.PYEONGGA_METHOD
+			      ,(select CODE_NM
+			          from CS_COMMON_C
+			         where DAE_CD = 'AA020'
+			           and SO_CD = SG.PYEONGGA_METHOD) as PYEONGGA_METHOD_NM
+			      ,SG.INPUT_METHOD
+			      ,SG.GAMJEOM_YN
+			      ,SG.GAMJEOM_TYPE
+			      ,case when SG.GAMJEOM_TYPE = '01' then SG.BAEJEOM * (SG.GAMJEOM_JEOMSU / 100)
+			      		when SG.GAMJEOM_TYPE = '02' then SG.GAMJEOM_JEOMSU
+			      		else 0
+			       end as GAMJEOM_JEOMSU
+			      ,(select CODE_NM
+			          from CS_COMMON_C
+			         where DAE_CD = 'AA030'
+			           and SO_CD = SG.INPUT_METHOD) as INPUT_METHOD_NM
+			  from AA_SEBUGWAJE_M SG
+			      ,AA_GWAJE_M GJ
+			      ,AA_GAESEOLGWAMOK_M GG
+			      ,AA_GWAMOK_C GC
+			 where 1 = 1
+			   and SG.NYEONDO = GJ.NYEONDO
+			   and SG.GWAJEONG_GB = GJ.GWAJEONG_GB
+			   and SG.CHASU = GJ.CHASU
+			   and SG.GWAMOK_CD = GJ.GWAMOK_CD
+			   and SG.GWAJE_CD = GJ.GWAJE_CD
+			   and SG.NYEONDO = GG.NYEONDO
+			   and SG.GWAJEONG_GB = GG.GWAJEONG_GB
+			   and SG.CHASU = GG.CHASU
+			   and SG.GWAMOK_CD = GG.GWAMOK_CD
+			   and SG.GWAMOK_CD = GC.GWAMOK_CD
+			   <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(year)">
+				    and SG.NYEONDO = #{year}
+				</if>
+				<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(gwajeonggb)">
+					and SG.GWAJEONG_GB = #{gwajeonggb}
+				</if>
+				<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(gwamokCd)">
+					and SG.GWAMOK_CD = #{gwamokCd}
+				</if>
+				<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(chasu)">
+					and SG.CHASU = #{chasu}
+				</if>
+			   and exists (select *
+							  from AA_GWAJE_GYOGWAN_M Z
+							 where 1 = 1
+							   and Z.NYEONDO = SG.NYEONDO
+							   and Z.GWAJEONG_GB = SG.GWAJEONG_GB
+							   and Z.CHASU = SG.CHASU
+							   and Z.GWAMOK_CD = SG.GWAMOK_CD
+							   and decode(Z.GWAJE_CD, '00', SG.GWAJE_CD, Z.GWAJE_CD) = SG.GWAJE_CD
+							   and decode(Z.SEBU_GWAJE_CD, '00000', SG.SEBU_GWAJE_CD, Z.SEBU_GWAJE_CD) = SG.SEBU_GWAJE_CD
+			order by SG.GWAMOK_CD, SG.GWAJE_CD, SG.SEBU_GWAJE_CD);
+
+	</select>
+	
+	
+</mapper>

@@ -87,7 +87,7 @@
 						</div>
 						<div class="d-flex align-items-center gap-2 flex-fill">
 							<input type="text" class="form-control form-control-sm text-center" name="s_gwamokCd" id="s_gwamokCd" title="과목코드">
-							<button type="button" class="btn btn-sm btn-outline-primary" id="btnSelect03">
+							<button type="button" class="btn btn-sm btn-outline-primary" id="btnSelect02">
 								<i class="bx bx-search"></i>
 							</button>
 							 <input type="text" class="form-control form-control-sm text-center" name="s_gwamokNm" id="s_gwamokNm">
@@ -108,7 +108,7 @@
 						
 					<div class="d-flex align-items-center gap-2 flex-fill">
 						<input type="text" class="form-control form-control-sm text-center" name="s_sagwanNo" id="s_sagwanNo" title="성명/번호">
-						<button type="button" class="btn btn-sm btn-outline-primary" id="btnSelect02">
+						<button type="button" class="btn btn-sm btn-outline-primary" id="btnSelect03">
 							<i class="bx bx-search"></i>
 						</button>
 						<input type="text" class="form-control form-control-sm text-center" name="s_kname" id="s_kname">
@@ -282,6 +282,9 @@ $(document).ready(function() {
 	$("#assessmentInquerySubject").find("#btnSelect01").on("click", function() {
 		assessmentInquerySubject.selectList01();
 	});
+	$('#assessmentInquerySubject').find("#btnSelect02").on("click", function() {
+		assessmentInquerySubject.selectList02();
+	});
 	
 	// 엑셀
 	$('#assessmentInquerySubject').find("#btnExcel01").on("click", function() {
@@ -428,6 +431,20 @@ var assessmentInquerySubject = {
 	    
 	    assessmentInquerySubject.grid01.setFocus();
 	    assessmentInquerySubject.grid01.invalidate();
+	},
+	
+	selectList02 : function() {
+		openModalPopup('searchSubjectModal');
+		$("#searchSubjectModal").find(".confirm").on("click", function(e) {
+			if (searchSubjectModal.setReturnItem()) {
+				var returnItem = searchSubjectModal.returnItem;
+				
+				// 과목 코드와 과목명 설정
+				$('#assessmentInquerySubject').find("#s_gwamokCd").val(returnItem.gwamokCd);
+				$('#assessmentInquerySubject').find("#s_gwamokNm").val(returnItem.gwamokNm);
+				closeModalPopup('searchSubjectModal');
+			}
+		});
 	},
 	
 	

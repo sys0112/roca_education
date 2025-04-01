@@ -77,9 +77,11 @@
 		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_psJungdae)">
 			and A.HIGH_CD = #{s_psJungdae}
 		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_psSodae)">
+			and A.HIGH_CD = #{s_psSodae}
+		</if>
 		order by DAEDAE_CD;
 	</select>
-	
 
 	<!-- 사용자 리스트 가져오기 -->
 	<select id="selectUserList" parameterType="map" resultType="egovMap">
