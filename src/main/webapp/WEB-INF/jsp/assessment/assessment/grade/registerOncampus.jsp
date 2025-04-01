@@ -350,8 +350,7 @@
 			
 			<div class="row align-items-center">
 				<div class="col-sm d-flex" id="registerOncampus-myContainer03">
-					<div id="registerOncampus-myGrid03"
-						class="slick-container alpine-theme"></div>
+					<div id="registerOncampus-myGrid03" class="slick-container alpine-theme"></div>
 				</div>
 				<div id="registerOncampus-pagination01" class="tui-pagination"></div>
 			</div>
@@ -387,6 +386,7 @@
 		data02 : {},
 		columns01 : [],
 		columns02 : [],
+		columns03 : [],
 		options01 : {
 			editable: false,
 			enableAddRow: false,
@@ -610,9 +610,87 @@
 			// 	}
 			// });
 		},
+		initGrid03 : function() {
+			if (registerOncampus.dataView03) registerOncampus.dataView03.destroy();
+			if (registerOncampus.grid03) registerOncampus.grid03.destroy();
+
+			registerOncampus.columns03 = [
+				{id: "no", name: "No.", field: "no", maxWidth: 40, cssClass: "text-center", resizable: false, sortable: false},
+				{id: "joGb", name: "조구분", field: "joGb", maxWidth: 60, cssClass: "text-center", resizable: false, sortable: false},
+				{id: "sagwanNo", name: "사관번호", field: "sagwanNo", width: 100, cssClass: "text-center", resizable: true, sortable: false},
+				{id: "kname", name: "성명", field: "kname", width: 80, cssClass: "text-center", resizable: true, sortable: false},
+				{id: "hakgundanNm", name: "학군단", field: "hakgundanNm", width: 120, cssClass: "text-center", resizable: true, sortable: false},
+				{id: "yeoloeYn", name: "열외여부", field: "yeoloeYn", width: 80, cssClass: "text-center", resizable: true, sortable: false,
+					formatter: function(row, cell, value) {
+						return value === 'Y' ? '열외' : '정상';
+					}
+				},
+				{id: "rankInfo", name: "평가정보", field: "rankCd", width: 150, cssClass: "text-left", resizable: true, sortable: false,
+					formatter: function(row, cell, value, columnDef, dataContext) {
+						return '<div class="d-flex flex-column">' +
+							'<div>점수: ' + dataContext.rankJeomsu + '</div>' +
+							'<div>환산점수: ' + dataContext.hwansanJeomsu + '</div>' +
+							'<div>환산등급: ' + dataContext.rankHwansan + '</div>' +
+						'</div>';
+					}
+				},
+				{id: "gajeomInfo", name: "가감점", field: "gajeomCd", width: 120, cssClass: "text-left", resizable: true, sortable: false,
+					formatter: function(row, cell, value, columnDef, dataContext) {
+						return '<div class="d-flex flex-column">' +
+							'<div>구분: ' + (value === 'x' ? '-' : value) + '</div>' +
+							'<div>점수: ' + dataContext.gajeomJeomsu + '</div>' +
+						'</div>';
+					}
+				},
+				{id: "bigo", name: "비고", field: "bigo", width: 150, cssClass: "text-left", resizable: true, sortable: false}
+			];
+
+			// options 설정 추가
+			registerOncampus.options03 = {
+				editable: true,
+				enableAddRow: false,
+				enableCellNavigation: true,
+				enableColumnReorder: false,
+				forceFitColumns: true,
+				rowHeight: 50,  // 여러 줄 표시를 위해 높이 증가
+				headerHeight: 30
+			};
+
+			// Grid 초기화
+			registerOncampus.dataView03 = new Slick.Data.DataView({ inlineFilters: true });
+			registerOncampus.grid03 = new Slick.Grid(
+				"#registerOncampus-myGrid03", 
+				registerOncampus.dataView03, 
+				registerOncampus.columns03, 
+				registerOncampus.options03
+			);
+			registerOncampus.grid03.setSelectionModel(new Slick.RowSelectionModel());
+
+			// Resizer 설정
+			registerOncampus.resizer03 = new Slick.Plugins.Resizer({
+				container: '#registerOncampus-myContainer03',
+				rightPadding: 0,
+				bottomPadding: 30,
+				minHeight: 180,
+				minWidth: 300
+			});
+			registerOncampus.grid03.registerPlugin(registerOncampus.resizer03);
+
+			// 이벤트 핸들러 등록
+			registerOncampus.dataView03.onRowsChanged.subscribe(function (e, args) {
+				registerOncampus.grid03.invalidateRows(args.rows);
+				registerOncampus.grid03.render();
+			});
+
+			registerOncampus.dataView03.onRowCountChanged.subscribe(function (e, args) {
+				registerOncampus.grid03.updateRowCount();
+				registerOncampus.grid03.render();
+			});
+		},
 		initGridAll : function() {
 			this.initGrid01();
 			this.initGrid02();
+			this.initGrid03();
 		},
 
 		//---------------------------------------------------
@@ -753,15 +831,15 @@
 
 			var param = {
 				nyeondo: '2020',
-					gwaJeongGb: '111',
-					chasu: '1',
-					gwamokCd: '00016',
-					gwajeCd: '04',
-					sebuGwajeCd: '04002',
-					gunyeokGb: '02',
-					hakgundanCd: '서울대(101)',
-					sJeChulYn: 'Y',
-					type: registerOncampus.candidatorType
+				gwaJeongGb: '111',
+				chasu: '1',
+				gwamokCd: '00016',
+				gwajeCd: '04',
+				sebuGwajeCd: '04002',
+				gunyeokGb: '02',
+				hakgundanCd: '서울대(101)',
+				sJeChulYn: 'Y',
+				type: registerOncampus.candidatorType
 			}
 
 			console.log("테스트:",param);
@@ -791,17 +869,43 @@
 					type: 'rank'
 				},
 				success : function(responseData) {
-					console.log(responseData);
+					console.log("responseData", responseData);
+					registerOncampus.selectList04Callback(responseData, responseData.resultList);
 				},
 				error : function(error) {
 					console.log(error);
+				},callbackFunc(){
+					registerOncampus.initGrid03()
 				}
 			};
 			ajaxRequest(ajaxOption);
 		},
+		selectList04Callback : function(responseData, resultList) {
+			registerOncampus.initGrid03();
+			
+			// 데이터 전처리
+			for (var j = 0; j < resultList.length; j++) {
+				resultList[j].stat = "R";    
+				resultList[j].id = "id_" + j;
+				resultList[j].no = j + 1;
+				resultList[j].sort = resultList[j].sort ? resultList[j].sort + "" : "";
+			}
+
+			// DataView 업데이트 - grid03과 dataView03 사용
+			registerOncampus.dataView03.beginUpdate();
+			registerOncampus.dataView03.setItems(resultList);
+			registerOncampus.dataView03.endUpdate();
+			
+			// Grid 업데이트 - grid03 사용
+			registerOncampus.grid03.setFocus();
+			registerOncampus.grid03.invalidate();
+			registerOncampus.grid03.setActiveCell(0, 0);
+			
+			// 총 건수 업데이트
+			$('#registerOncampus').find('#rowCnt03').text("총 " + resultList.length + " 건");
+		},
 		drawSebu : function(item) {
 			// 기존 텍스트 설정
-			console.log("drawSebu", item)
 			$('#registerOncampus').find("#pyeonggaNaeyong").text(item.pyeonggaNaeyong);
 			$('#registerOncampus').find("#panjeongMethod").text(item.panjeongMethod == "01" ? "절대평가" : item.panjeongMethod == "02" ? "상대평가" : item.inputMethod);
 			$('#registerOncampus').find("#baejeom").text(item.baejeom);

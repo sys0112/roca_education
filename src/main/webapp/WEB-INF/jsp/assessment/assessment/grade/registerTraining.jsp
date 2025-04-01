@@ -379,6 +379,7 @@
 		gwamokCd: null,
 		gwajeCd: null,
 		sebuGwajeCd: null,
+		candidatorType: 'not rank',
 		isRank: false,
 		resizer01 : null,
 		resizer02 : null,
@@ -480,6 +481,7 @@
 					registerTraining.gwamokCd = item.gwamokCd;
 					registerTraining.gwajeCd = item.gwajeCd;
 					registerTraining.sebuGwajeCd = item.sebuGwajeCd;
+					registerTraining.candidatorType = item.candidatorType;
 					registerTraining.drawRank(item);
 					registerTraining.drawSebu(item);	
 				}
@@ -564,10 +566,89 @@
 
 		},
 
+		initGrid02 : function(resultList) {
+			if (registerTraining.dataView02) registerTraining.dataView02.destroy();
+			if (registerTraining.grid02) registerTraining.grid02.destroy();
+			
+			registerTraining.columns02 = [
+				{id: "no"			,name: "No."		,field: "no"			,maxWidth:  40	,cssClass: "text-center",resizable: false	,sortable: false},
+				{id: "rankCd"		,name: "등급코드"		,field: "rankCd"		,minWidth:  80	,cssClass: "text-center",resizable: true	,sortable: false},
+				{id: "rankNm"		,name: "등급명"		,field: "rankNm"		,minWidth: 100	,cssClass: ""			,resizable: true	,sortable: false	,editor: Slick.Editors.Text},
+				{id: "rankNaeyong"	,name: "등급별 평가기준"	,field: "rankNaeyong"	,minWidth: 200	,cssClass: ""			,resizable: true	,sortable: false	,editor: Slick.Editors.Text},
+				{id: "baejeomBiyul"	,name: "배점비율"		,field: "baejeomBiyul"	,minWidth:  80	,cssClass: "text-center",resizable: false	,sortable: false	,editor: Slick.Editors.Float	,inputFormat: "num-dot"},
+			];
+
+			// instantiate SlickGrid and SlickDataView
+			registerTraining.dataView02 = new Slick.Data.DataView({ inlineFilters: true });
+			registerTraining.grid02 = new Slick.Grid("#registerTraining-myGrid02", registerTraining.dataView02, registerTraining.columns02, registerTraining.options02);
+			registerTraining.grid02.setSelectionModel(new Slick.RowSelectionModel());
+
+			var detailAreaHeight = $('#registerTraining').find('#detailArea').height();
+			registerTraining.resizer02 = new Slick.Plugins.Resizer({
+				container: '#registerTraining-myContainer02', // DOM element selector, can be an ID or a class name
+			
+				// optionally define some padding and dimensions
+				rightPadding: 0,    // defaults to 0
+				bottomPadding: 30,  // defaults to 20
+				minHeight: 100,     // defaults to 180
+				minWidth: 300,      // defaults to 300
+			
+				// you can also add some max values (none by default)
+				// maxHeight: 1000
+				// maxWidth: 2000
+			}
+			// the 2nd argument is an object and is optional
+			// you could pass fixed dimensions, you can pass both height/width or a single dimension (passing both would obviously disable the auto-resize completely)
+			// for example if we pass only the height (as shown below), it will use a fixed height but will auto-resize only the width
+			// { height: 300 }
+			);
+			registerTraining.grid02.registerPlugin(registerTraining.resizer02);
+			
+			// 총 건수 초기화
+			$('#registerTraining').find('#rowCnt02').text("총 0 건");
+			
+			// 헤더 grouping 함수 있는 경우 실행
+			if (registerTraining.createHeaderRow03) registerTraining.createHeaderRow03();	    
+
+			//---------------------------------------------------
+			// 그리드 이벤트 처리
+			//---------------------------------------------------
+			registerTraining.dataView02.onRowsOrCountChanged.subscribe(function (e, args) {
+				registerTraining.grid02.updateRowCount();
+				registerTraining.grid02.render();
+				
+				// 총 건수 표시
+				$('#registerTraining').find('#rowCnt02').text("총 " + args.itemCount + " 건");
+			});
+			
+			registerTraining.dataView02.onRowsChanged.subscribe(function (e, args) {
+				registerTraining.grid02.invalidateRows(args.rows);
+				registerTraining.grid02.render();
+			});
+			
+			registerTraining.grid02.onSort.subscribe(function (e, args) {
+				sortCol = args.sortCol.field;
+				
+				// using native sort with comparer
+				registerTraining.dataView02.sort(comparer, args.sortAsc);
+			});
+
+			registerTraining.grid02.onCellChange.subscribe(function (e, args) {
+				// 해당 Row의 stat="R" 이면 "U"로 변경
+				if (args.item.stat == "R") registerTraining.dataView02.items[args.row].stat = "U";
+			});
+			
+			registerTraining.grid02.onSelectedRowsChanged.subscribe(function (e, args) {
+				var item = registerTraining.dataView02.getItem(args.rows[0]);
+			});
+
+		},
+		
 		initGridAll : function() {
 			this.initGrid01();
 			this.initGrid02();
 		},
+		
 
 		//---------------------------------------------------
 		// 리스트 조회
@@ -694,8 +775,11 @@
 						sJungdaeCd: $('#registerTraining').find("#s_psJungdae").val(),
 						sJeChulYn: $('#registerTraining').find("#s_submitYn").val(),
 						sSodaeCd: $('#registerTraining').find("#s_psSodae").val(),
-						sBundaeCd: $('#registerTraining').find("#s_psBundae").val()
+						sBundaeCd: $('#registerTraining').find("#s_psBundae").val(),
+						sUserId: $('#registerTraining').find("#s_userId").val(),
+						type: registerTraining.candidatorType
 					};
+
 			console.log("param:", param);
 
 			if(registerTraining.inputMethod == "02"){
@@ -718,7 +802,16 @@
 					sJungdaeCd: $('#registerTraining').find("#s_psJungdae").val(),
 					sJeChulYn: $('#registerTraining').find("#s_submitYn").val(),
 					sSodaeCd: $('#registerTraining').find("#s_psSodae").val(),
-					sBundaeCd: $('#registerTraining').find("#s_psBundae").val()
+					sBundaeCd: $('#registerTraining').find("#s_psBundae").val(),
+					type: registerTraining.candidatorType
+					// nyeondo: '2020',
+					// gwaJeongGb: '111',
+					// chasu: '1',
+					// gwamokCd: '00016',
+					// gwajeCd: '04',
+					// sebuGwajeCd: '04002',
+					// sJeChulYn: 'Y',
+					// type: 'rank'
 				},
 				success : function(responseData) {
 					console.log("success:",responseData);
@@ -960,21 +1053,25 @@
 
 		// 선택된 폼만 보이기
 		if(panjeongMethod == "01"){
+			registerTraining.candidatorType = 'not rank';
 			$('#registerTraining').find("#scoreForm")
 			.css("visibility", "visible")
 			.find("*")
 			.css("visibility", "visible")
 		}else if(panjeongMethod == "02"){
+			registerTraining.candidatorType = 'rank';
 			$('#registerTraining').find("#gradeForm")
 			.css("visibility", "visible")
 			.find("*")
 			.css("visibility", "visible")
 		}else if(panjeongMethod == "03"){
+			registerTraining.candidatorType = 'not rank';
 			$('#registerTraining').find("#standardForm")
 			.css("visibility", "visible")
 			.find("*")
 			.css("visibility", "visible")
 		}else if(panjeongMethod == "04"){
+			registerTraining.candidatorType = 'not rank';
 			$('#registerTraining').find("#plusMinusForm")
 			.css("visibility", "visible")
 			.find("*")
