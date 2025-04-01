@@ -376,6 +376,7 @@
 		gwamokCd: null,
 		gwajeCd: null,
 		sebuGwajeCd: null,
+		candidatorType: 'not rank',
 		resizer01 : null,
 		resizer02 : null,
 		grid01 : null,
@@ -726,34 +727,68 @@
 			}
 		},
 		selectList04 : function() {
-			var param ={
-				nyeondo: $('#registerOncampus').find("#s_year").val(),
-				gwajeongGb: $('#registerOncampus').find("#s_gwajeongGb").val(),
-				gwamokCd: registerOncampus.gwamokCd,
-				gwajeCd: registerOncampus.gwajeCd,
-				sebuGwajeCd: registerOncampus.sebuGwajeCd,
-				chasu: $('#registerOncampus').find("#s_hunryeonChasu").val(),
-				gunyeokGb: $('#registerOncampus').find("#s_gunyeokGb").val(),
-				hakgundanCd: $('#registerOncampus').find("#s_hakgundanCd").val(),
-				bunriHakgundanCd: $('#registerOncampus').find("#s_bunriHakgundanCd").val(),
-				sJeChulYn: $('#registerOncampus').find("#s_submitYn").val()
+			// 테스트 데이터
+			// and SS.NYEONDO = '2020'
+			// and SS.GWAJEONG_GB = '111'
+			// and SS.CHASU = '1'
+			// and SS.GWAMOK_CD = '00016'
+			// and SS.GWAJE_CD = '04'
+			// and SS.SEBU_GWAJE_CD = '04002'
+			// and HD.GWONYEOK_GB = '02'
+			// and HD.HAKGUNDAN_NM = '서울대(101)'
+			// and SS.HWAKJEONG_YN = 'Y'
+			
+			// var param ={
+			// 	nyeondo: $('#registerOncampus').find("#s_year").val(),
+			// 	gwajeongGb: $('#registerOncampus').find("#s_gwajeongGb").val(),
+			// 	gwamokCd: registerOncampus.gwamokCd,
+			// 	gwajeCd: registerOncampus.gwajeCd,
+			// 	sebuGwajeCd: registerOncampus.sebuGwajeCd,
+			// 	chasu: $('#registerOncampus').find("#s_hunryeonChasu").val(),
+			// 	gunyeokGb: $('#registerOncampus').find("#s_gunyeokGb").val(),
+			// 	hakgundanCd: $('#registerOncampus').find("#s_hakgundanCd").val(),
+			// 	bunriHakgundanCd: $('#registerOncampus').find("#s_bunriHakgundanCd").val(),
+			// 	sJeChulYn: $('#registerOncampus').find("#s_submitYn").val()
+			// }
+
+			var param = {
+				nyeondo: '2020',
+					gwaJeongGb: '111',
+					chasu: '1',
+					gwamokCd: '00016',
+					gwajeCd: '04',
+					sebuGwajeCd: '04002',
+					gunyeokGb: '02',
+					hakgundanCd: '서울대(101)',
+					sJeChulYn: 'Y',
+					type: registerOncampus.candidatorType
 			}
 
-			console.log(param);
+			console.log("테스트:",param);
 
 			var ajaxOption = {
 				url : contextRoot + "/assessment/assessment/grade/registerOncampus/selectCandidatorList.do",
 				data : {
-					nyeondo: $('#registerOncampus').find("#s_year").val(),
-					gwajeongGb: $('#registerOncampus').find("#s_gwajeongGb").val(),
-					gwamokCd: registerOncampus.gwamokCd,
-					gwajeCd: registerOncampus.gwajeCd,
-					sebuGwajeCd: registerOncampus.sebuGwajeCd,
-					chasu: $('#registerOncampus').find("#s_hunryeonChasu").val(),
-					gunyeokGb: $('#registerOncampus').find("#s_gunyeokGb").val(),
-					hakgundanCd: $('#registerOncampus').find("#s_hakgundanCd").val(),
-					bunriHakgundanCd: $('#registerOncampus').find("#s_bunriHakgundanCd").val(),
-					sJeChulYn: $('#registerOncampus').find("#s_submitYn").val()
+					// nyeondo: $('#registerOncampus').find("#s_year").val(),
+					// gwaJeongGb: $('#registerOncampus').find("#s_gwajeongGb").val(),
+					// gwamokCd: registerOncampus.gwamokCd,
+					// gwajeCd: registerOncampus.gwajeCd,
+					// sebuGwajeCd: registerOncampus.sebuGwajeCd,
+					// chasu: $('#registerOncampus').find("#s_hunryeonChasu").val(),
+					// gunyeokGb: $('#registerOncampus').find("#s_gunyeokGb").val(),
+					// hakgundanCd: $('#registerOncampus').find("#s_hakgundanCd").val(),
+					// sJeChulYn: $('#registerOncampus').find("#s_submitYn").val()
+					//type: registerOncampus.candidatorType
+					nyeondo: '2020',
+					gwaJeongGb: '111',
+					chasu: '1',
+					gwamokCd: '00016',
+					gwajeCd: '04',
+					sebuGwajeCd: '04002',
+					gunyeokGb: '02',
+					hakgundanCd: '서울대(101)',
+					sJeChulYn: 'Y',
+					type: 'rank'
 				},
 				success : function(responseData) {
 					console.log(responseData);
@@ -953,21 +988,25 @@
 
 		// 선택된 폼만 보이기
 		if(panjeongMethod == "01"){
+			registerOncampus.candidatorType = 'not rank';
 			$('#registerOncampus').find("#scoreForm")
 			.css("visibility", "visible")
 			.find("*")
 			.css("visibility", "visible")
 		}else if(panjeongMethod == "02"){
+			registerOncampus.candidatorType = 'rank';
 			$('#registerOncampus').find("#gradeForm")
 			.css("visibility", "visible")
 			.find("*")
 			.css("visibility", "visible")
 		}else if(panjeongMethod == "03"){
+			registerOncampus.candidatorType = 'not rank';
 			$('#registerOncampus').find("#standardForm")
 			.css("visibility", "visible")
 			.find("*")
 			.css("visibility", "visible")
 		}else if(panjeongMethod == "04"){
+			registerOncampus.candidatorType = 'not rank';
 			$('#registerOncampus').find("#plusMinusForm")
 			.css("visibility", "visible")
 			.find("*")
