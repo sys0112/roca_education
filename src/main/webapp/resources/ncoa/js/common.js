@@ -340,6 +340,7 @@ $.fn.setCommonCodeList = function(params) {
 				,s_gwajeongGb	: params.s_gwajeongGb
 				,s_jangbiGb		: params.s_jangbiGb
 				,s_gyobeomGb	: params.s_gyobeomGb
+				,s_gwonyeokGb	: params.s_gwonyeokGb
 			},
 		showsLoadingImage : false,
 		success : function (responseData, resultList) {
