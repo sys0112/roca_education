@@ -307,7 +307,7 @@
 								<button type="button" class="font-14 btn btn-sm btn-outline-primary" id=""><i class="bx bx-layer-plus"></i>일괄적용</button>
 							</div>
 							<div class="col-sm-auto text-end">
-								<button type="button" class="font-14 btn btn-sm btn-outline-primary" style="width:150px" id=""><i class="bx bx-layer-plus"></i>점수재계산</button>
+								<button type="button" class="font-14 btn btn-sm btn-outline-primary" style="width:120px" id=""><i class="bx bx-layer-plus"></i>점수재계산</button>
 							</div>
 						</div>
  						
@@ -914,44 +914,44 @@
 			// 	sJeChulYn: $('#registerOncampus').find("#s_submitYn").val()
 			// }
 
-			var param = {
-				nyeondo: '2020',
-				gwaJeongGb: '111',
-				chasu: '1',
-				gwamokCd: '00016',
-				gwajeCd: '04',
-				sebuGwajeCd: '04002',
-				gunyeokGb: '02',
-				hakgundanCd: '서울대(101)',
-				sJeChulYn: 'Y',
-				type: registerOncampus.candidatorType
-			}
+			// var param = {
+			// 	nyeondo: '2020',
+			// 	gwaJeongGb: '111',
+			// 	chasu: '1',
+			// 	gwamokCd: '00016',
+			// 	gwajeCd: '04',
+			// 	sebuGwajeCd: '04002',
+			// 	gunyeokGb: '02',
+			// 	hakgundanCd: '서울대(101)',
+			// 	sJeChulYn: 'Y',
+			// 	type: registerOncampus.candidatorType
+			// }
 
-			console.log("테스트:",param);
+			// console.log("테스트:",param);
 
 			var ajaxOption = {
 				url : contextRoot + "/assessment/assessment/grade/registerOncampus/selectCandidatorList.do",
 				data : {
-					// nyeondo: $('#registerOncampus').find("#s_year").val(),
-					// gwaJeongGb: $('#registerOncampus').find("#s_gwajeongGb").val(),
-					// gwamokCd: registerOncampus.gwamokCd,
-					// gwajeCd: registerOncampus.gwajeCd,
-					// sebuGwajeCd: registerOncampus.sebuGwajeCd,
-					// chasu: $('#registerOncampus').find("#s_hunryeonChasu").val(),
-					// gunyeokGb: $('#registerOncampus').find("#s_gunyeokGb").val(),
-					// hakgundanCd: $('#registerOncampus').find("#s_hakgundanCd").val(),
-					// sJeChulYn: $('#registerOncampus').find("#s_submitYn").val()
-					//type: registerOncampus.candidatorType
-					nyeondo: '2020',
-					gwaJeongGb: '111',
-					chasu: '1',
-					gwamokCd: '00016',
-					gwajeCd: '04',
-					sebuGwajeCd: '04002',
-					gunyeokGb: '02',
-					hakgundanCd: '서울대(101)',
-					sJeChulYn: 'Y',
-					type: 'norank'
+					nyeondo: $('#registerOncampus').find("#s_year").val(),
+					gwaJeongGb: $('#registerOncampus').find("#s_gwajeongGb").val(),
+					gwamokCd: registerOncampus.gwamokCd,
+					gwajeCd: registerOncampus.gwajeCd,
+					sebuGwajeCd: registerOncampus.sebuGwajeCd,
+					chasu: $('#registerOncampus').find("#s_hunryeonChasu").val(),
+					gunyeokGb: $('#registerOncampus').find("#s_gunyeokGb").val(),
+					hakgundanCd: $('#registerOncampus').find("#s_hakgundanCd").val(),
+					sJeChulYn: $('#registerOncampus').find("#s_submitYn").val(),
+					type: registerOncampus.candidatorType
+					// nyeondo: '2020',
+					// gwaJeongGb: '111',
+					// chasu: '1',
+					// gwamokCd: '00016',
+					// gwajeCd: '04',
+					// sebuGwajeCd: '04002',
+					// gunyeokGb: '02',
+					// hakgundanCd: '서울대(101)',
+					// sJeChulYn: 'Y',
+					// type: 'norank'
 				},
 				success : function(responseData) {
 					console.log("responseData", responseData);
