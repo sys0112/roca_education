@@ -34,7 +34,7 @@ public class TraineeMngController {
 	// 과목별 교육샹 관리
 	@SuppressWarnings("unchecked")
 	@RequestMapping(value ="/assessment/assessment/standard/traineeMng.do")
-	public String registerTask(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
+	public String traineeMng(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
 		// 사용자권한 처리
 		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
 		if (!isAuthenticated) {
@@ -62,8 +62,50 @@ public class TraineeMngController {
 			model.addAttribute("hakgundanList", CommonUtil.convertListToJson(resultList));
 
 	    }
+	    
+	    // 판정방법  리스트 가져오기(AA210)
+	    paramMap.put("daeCd", "EE050");
+	    ReturnHashMap ipgyoSangtaeMap = commonService.selectCommonCodeList(paramMap);
+	    if (ipgyoSangtaeMap != null && ipgyoSangtaeMap.containsKey("resultList")) {
+	        model.addAttribute("ipgyoSangtaeList", CommonUtil.convertListToJson((List<Map<String, Object>>) ipgyoSangtaeMap.get("resultList")));
+	    }
         
         return "assessment/assessment/standard/traineeMng";
     }
+	
+	// 평가과목 리스트 가져오기
+	@RequestMapping(value ="/assessment/assessment/standard/traineeMng/selectSubjectList.do")
+	public @ResponseBody ReturnHashMap selectSubjectList(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
 
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = traineeMngService.selectSubjectList(paramMap);
+		
+		return resultMap;
+	}
+	
+	// 과목별 교육생 리스트 가져오기
+	@RequestMapping(value ="/assessment/assessment/standard/traineeMng/selectSugangList.do")
+	public @ResponseBody ReturnHashMap selectSugangList(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = traineeMngService.selectSugangList(paramMap);
+		
+		return resultMap;
+	}
 }

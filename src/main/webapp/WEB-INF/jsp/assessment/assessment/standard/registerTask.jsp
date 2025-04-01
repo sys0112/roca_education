@@ -924,7 +924,7 @@ var assessmentRegisterTask = {
 		//---------------------------------------------------
 		// 복사
 		//---------------------------------------------------
-		copy01: function () {
+		copy01: async function () {
 		    // 모달 열면서 값 세팅
 		    copyRegisterTaskModal.setParamItem({
 		        g_year: $("#assessmentRegisterTask").find("#s_year").val(),
@@ -932,7 +932,11 @@ var assessmentRegisterTask = {
 		        g_hunryeonChasu: $("#assessmentRegisterTask").find("#s_hunryeonChasu").val(),
 		    });
 		
-		    openModalPopup("copyRegisterTaskModal");
+		    await openModalPopup("copyRegisterTaskModal");
+		    
+		    setTimeout(() => {
+		        $('#copyRegisterTaskModal').modal('show'); // 강제 show
+		    }, 100);
 		},
 		
 		//---------------------------------------------------

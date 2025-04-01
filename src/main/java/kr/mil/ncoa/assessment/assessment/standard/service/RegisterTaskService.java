@@ -226,15 +226,16 @@ public class RegisterTaskService {
 			
 			// 복사 과정, 과제 확인
 			resultCount = commonDao.selectOne(SQLNAMESPACE, "checkCopyGaeseolGwamokCount", paramMap);
+			System.out.println("리절트 : " + resultCount);
 			if (resultCount > 0) {
 				resultMap.put("resultCode", "1");
 				resultMap.put("resultMsg" , paramMap.get("c_gwajeongGbNm") + ", " + paramMap.get("c_chasu") + " 의 등록된 평가과목 및 과제가 있습니다. \n 기존 자료를 삭제 후 생성하시겠습니까?");
 				return resultMap;
+			} else {
+				resultMap.put("resultCode", "0");
+				return resultMap;
 			}
 			
-			if (resultCount > -1) {
-				resultMap.put("resultCode", "0");
-			}
 		} catch (Exception e) {
 			log.info("deleteTrainingSchedule error!");
 		}
