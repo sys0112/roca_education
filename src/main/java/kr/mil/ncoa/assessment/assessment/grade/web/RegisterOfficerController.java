@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 
 import egovframework.com.cmm.util.EgovUserDetailsHelper;
+import kr.mil.ncoa.assessment.assessment.grade.service.RegisterOfficerService;
 import kr.mil.ncoa.common.service.CommonService;
 import kr.mil.ncoa.common.util.CommonUtil;
 import kr.mil.ncoa.common.vo.ParamMap;
@@ -21,6 +22,9 @@ import kr.mil.ncoa.common.vo.ReturnHashMap;
 @Controller
 public class RegisterOfficerController {
 	
+    @Resource(name = "RegisterOfficerService")
+    private RegisterOfficerService registerOfficerService;
+    
 	@Resource(name = "CommonService")
 	private CommonService commonService;
 	
@@ -41,5 +45,18 @@ public class RegisterOfficerController {
 		model.addAttribute("menuInfo", CommonUtil.convertMapToJson( paramMap.getMap() ));
         
         return "assessment/assessment/grade/registerOfficer";
+    }
+	
+	// 
+    @RequestMapping(value = "/assessment/assessment/grade/registerOfficer/selectCandidatorList.do")
+    @ResponseBody
+    public ReturnHashMap selectCandidatorList(ParamMap paramMap, HttpServletRequest request) throws Exception {
+        // 사용자권한 처리
+        // Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+        // if (!isAuthenticated) {
+        //     throw new Exception("세션이 종료되었습니다.");
+        // }
+
+        return registerOfficerService.selectCandidatorList(paramMap);
     }
 }

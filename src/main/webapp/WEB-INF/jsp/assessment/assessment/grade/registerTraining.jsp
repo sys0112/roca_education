@@ -279,7 +279,7 @@
 		</div>
 		<div class="col-auto">
 			<button type="button" class="btn btn-sm btn-outline-primary w-10"
-				id="">
+				id="btnCandidator">
 				<i class="bx bx-search"></i> 조회
 			</button>
 		</div>
@@ -375,6 +375,11 @@
 	
 	var registerTraining = {
 		menuInfo : null,
+		panjeongMethod : null,
+		gwamokCd: null,
+		gwajeCd: null,
+		sebuGwajeCd: null,
+		isRank: false,
 		resizer01 : null,
 		resizer02 : null,
 		grid01 : null,
@@ -472,6 +477,9 @@
 			registerTraining.grid01.onDblClick.subscribe(function (e, args) {
 				var item = registerTraining.dataView01.getItem(args.row);
 				if (item) {
+					registerTraining.gwamokCd = item.gwamokCd;
+					registerTraining.gwajeCd = item.gwajeCd;
+					registerTraining.sebuGwajeCd = item.sebuGwajeCd;
 					registerTraining.drawRank(item);
 					registerTraining.drawSebu(item);	
 				}
@@ -554,12 +562,6 @@
 				var item = registerTraining.dataView02.getItem(args.rows[0]);
 			});
 
-			registerTraining.grid02.onDblClick.subscribe(function (e, args) {
-				var item = registerTraining.dataView02.getItem(args.rows[0]);
-				if (item) {
-					// registerTraining.selectList04(item);
-				}
-			});
 		},
 
 		initGridAll : function() {
@@ -678,6 +680,55 @@
 				})(resultList[i], i);
 			}
 		},
+		selectList04 : function() {
+			
+			const param = {
+						nyeondo: $('#registerTraining').find("#s_year").val(),
+						gwajeongGb: $('#registerTraining').find("#s_gwajeongGb").val(),
+						chasu: $('#registerTraining').find("#s_hunryeonChasu").val(),
+						gwamokCd: registerTraining.gwamokCd,
+						gwajeCd: registerTraining.gwajeCd,
+						sebuGwajeCd: registerTraining.sebuGwajeCd,
+						sJeChulYn: $('#registerTraining').find("#s_submitYn").val(),
+						sDaedaeCd: $('#registerTraining').find("#s_psDaedae").val(),
+						sJungdaeCd: $('#registerTraining').find("#s_psJungdae").val(),
+						sJeChulYn: $('#registerTraining').find("#s_submitYn").val(),
+						sSodaeCd: $('#registerTraining').find("#s_psSodae").val(),
+						sBundaeCd: $('#registerTraining').find("#s_psBundae").val()
+					};
+			console.log("param:", param);
+
+			if(registerTraining.inputMethod == "02"){
+				registerTraining.isRank = true;
+			}else{
+				registerTraining.isRank = false;
+			}
+
+			var ajaxOption = {
+				url : contextRoot + "/assessment/assessment/grade/registerTraining/selectCandidatorList.do",
+				data : {
+					nyeondo: $('#registerTraining').find("#s_year").val(),
+					gwajeongGb: $('#registerTraining').find("#s_gwajeongGb").val(),
+					chasu: $('#registerTraining').find("#s_hunryeonChasu").val(),
+					gwamokCd: registerTraining.gwamokCd,
+					gwajeCd: registerTraining.gwajeCd,
+					includeRankNm: registerTraining.isRank,
+					sebuGwajeCd: registerTraining.sebuGwajeCd,
+					sDaedaeCd: $('#registerTraining').find("#s_psDaedae").val(),
+					sJungdaeCd: $('#registerTraining').find("#s_psJungdae").val(),
+					sJeChulYn: $('#registerTraining').find("#s_submitYn").val(),
+					sSodaeCd: $('#registerTraining').find("#s_psSodae").val(),
+					sBundaeCd: $('#registerTraining').find("#s_psBundae").val()
+				},
+				success : function(responseData) {
+					console.log("success:",responseData);
+				},
+				error : function(error) {
+					console.log("error:",error);
+				}
+			};
+			ajaxRequest(ajaxOption);
+		},
 		drawSebu : function(item) {
 			// 기존 텍스트 설정
 			$('#registerTraining').find("#pyeonggaNaeyong").text(item.pyeonggaNaeyong);
@@ -711,8 +762,8 @@
 					checkboxes.eq(index).prop('checked', true);
 				}
 			}
+			registerTraining.panjeongMethod = item.panjeongMethod;
 			showInputForm(item.panjeongMethod)
-			// drawCandidator(item);
 		},
 		drawRank : function(item) {
 			var ajaxOption = {
@@ -852,16 +903,6 @@
 			});
 		});
 
-		$('#registerTraining').find('#s_gwajeongGb').setCommonCodeList({
-			daeCd  	 : 'DC010'
-			,item02		 : "Y"
-			,sayongYn 	 : "Y"
-			,item03		 : "110"
-			,callbackFunc : function() {
-				loadTraining()
-			}
-		});
-
 		$('#registerTraining').find("#s_year").on("change", function(e) {
 			loadTraining()
 		});
@@ -886,7 +927,6 @@
 		});
 
 		$('#registerTraining').find("#s_psDaedae").on("change", function() {
-			console.log("changed")
 			const daedaeCd = $(this).val();
 			if (!daedaeCd) return; // 선택 안 했으면 스킵
 			loadJungdae()
@@ -905,6 +945,9 @@
 		});
 		$('#registerTraining').find("#btnSelect03").on("click", function() {
 			registerTraining.selectList03();
+		});
+		$('#registerTraining').find("#btnCandidator").on("click", function() {
+			registerTraining.selectList04();
 		});
 	}
 

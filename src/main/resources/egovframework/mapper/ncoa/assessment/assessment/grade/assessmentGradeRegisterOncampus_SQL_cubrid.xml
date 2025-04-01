@@ -1,6 +1,109 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
-<mapper namespace="assessment.assessment.grade.registerOncampus"> 
-
-    
+<mapper namespace="assessment.assessment.grade.onCampus">
+	<select id="selectHakgundanList" parameterType="map" resultType="egovMap">
+      <choose>
+        <when test="gubun == 'HAKGUNDAN'">
+          select HAKGUNDAN_CD, HAKGUNDAN_NM
+          from RA_HAKGUNDAN_M
+          where 1=1
+          and gwonyeok_gb = #{gwonyeok_gb}
+          and sayong_yn = 'Y'
+        </when>
+        <when test="gubun == 'BUNRI'">
+          select HAKGUNDAN_CD_SUB, HAKGUNDAN_NM_SUB
+          from RA_HAKGUNDAN_V
+          where 1=1
+          and gwonyeok_gb = #{gwonyeok_gb}
+          and hakgundan_cd = #{hakgundan_cd}
+        </when>
+      </choose>
+  </select>
+   <select id="selectCandidatorList" parameterType="map" resultType="egovMap">
+	    SELECT 
+	        SS.NYEONDO,
+	        SS.GWAJEONG_GB,
+	        SS.CHASU,
+	        SS.GWAMOK_CD,
+	        SS.GWAJE_CD,
+	        SS.SEBU_GWAJE_CD,
+	        SS.HAKBEON,
+	        HJ.SAGWAN_NO,
+	        HJ.KNAME,
+	        HD.HAKGUNDAN_NM AS DAEDAE_NM,
+	        HD.HAKGUNDAN_NM,
+	        SG.INPUT_METHOD,
+	        SS.RANK_CD,
+	        SS.RANK_JEOMSU,
+	        SS.RANK_HWANSAN,
+	        NVL(SS.GAJEOM_CD, 'x') AS GAJEOM_CD,
+	        NVL(SS.GAJEOM_JEOMSU, 0) AS GAJEOM_JEOMSU,
+	        SS.HWANSAN_JEOMSU,
+	        SS.HWAKJEONG_YN,
+	        DECODE(SS.HWAKJEONG_YN, 'Y', '제출', '미제출') AS HWAKJEONG_YN_NM,
+	        HR.GYOBEON,
+	        SS.BIGO,
+	        SS.JO_GB,
+	        SS.YEOLOE_YN,
+	        SS.ORG_YEOLOE_YN,
+	        
+	        -- 서브쿼리 추가 (등급명)
+	        (SELECT REPLACE(RANK_NM, '등급', '') 
+	         FROM AA_SEBUGWAJE_RANK_M Z
+	         WHERE Z.NYEONDO = SS.NYEONDO
+	         AND Z.GWAJEONG_GB = SS.GWAJEONG_GB
+	         AND Z.CHASU = SS.CHASU
+	         AND Z.GWAMOK_CD = SS.GWAMOK_CD
+	         AND Z.GWAJE_CD = SS.GWAJE_CD
+	         AND Z.SEBU_GWAJE_CD = SS.SEBU_GWAJE_CD
+	         AND Z.RANK_CD = SS.RANK_CD) AS RANK_NM
+	
+	    FROM 
+	        AA_SUGANG_M SS
+	    INNER JOIN 
+	        AA_SEBUGWAJE_M SG 
+	    ON  
+	        SS.NYEONDO = SG.NYEONDO AND
+	        SS.GWAJEONG_GB = SG.GWAJEONG_GB AND
+	        SS.CHASU = SG.CHASU AND
+	        SS.GWAMOK_CD = SG.GWAMOK_CD AND
+	        SS.GWAJE_CD = SG.GWAJE_CD AND
+	        SS.SEBU_GWAJE_CD = SG.SEBU_GWAJE_CD
+	
+	    INNER JOIN 
+	        DC_HAKJEOK_M HJ 
+	    ON 
+	        SS.HAKBEON = HJ.HAKBEON
+	
+	    LEFT JOIN 
+	        RA_HAKGUNDAN_M HD 
+	    ON 
+	        HR.HAKGUNDAN_CD = HD.HAKGUNDAN_CD
+	
+	    INNER JOIN 
+	        AA_HUNRYEON_DAESANG_M HR 
+	    ON  
+	        SS.NYEONDO = HR.NYEONDO AND
+	        SS.GWAJEONG_GB = HR.GWAJEONG_GB AND
+	        SS.CHASU = HR.CHASU AND
+	        SS.HAKBEON = HR.HAKBEON
+	
+	    WHERE 
+		
+	        SS.NYEONDO = #{nyeondo}
+	        AND SS.GWAJEONG_GB = #{gwajeongGb}
+	        AND SS.CHASU = #{chasu}
+	        AND SS.GWAMOK_CD = #{gwamokCd}
+	        AND SS.GWAJE_CD = #{gwajeCd}
+	        AND SS.SEBU_GWAJE_CD = #{sebuGwajeCd}
+	        AND HD.GWONYEOK_GB = #{sD}
+	        AND HR.HAKGUNDAN_CD = #{sJ}
+	        AND HR.HAKGUNDAN_CD_SUB = #{sS}
+	        AND SS.HWAKJEONG_YN = #{sJECHUL_YN}
+	        AND HR.IPGYO_YN = 'Y'
+	        AND HR.IPGYO_SANGTAE IN ('10', '99')
+	
+	    ORDER BY 
+	        HJ.KNAME
+	</select>
 </mapper>

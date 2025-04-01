@@ -28,7 +28,6 @@ public class RegisterOncampusController {
     @Resource(name = "CommonService")
     private CommonService commonService;
 
-    // 
     @RequestMapping(value = "/assessment/assessment/grade/registerOncampus.do")
     public String businessNoticeMng(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
         // 사용자권한 처리
@@ -71,5 +70,18 @@ public class RegisterOncampusController {
         // }
 
         return registerOncampusService.selectHakgundanList(paramMap);
+    }
+    
+    
+    @RequestMapping(value = "/assessment/assessment/grade/registerOncampus/selectCandidatorList.do")
+    @ResponseBody
+    public ReturnHashMap selectCandidatorList(ParamMap paramMap, HttpServletRequest request) throws Exception {
+        // 사용자권한 처리
+        // Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+        // if (!isAuthenticated) {
+        //     throw new Exception("세션이 종료되었습니다.");
+        // }
+
+        return registerOncampusService.selectCandidatorList(paramMap);
     }
 }

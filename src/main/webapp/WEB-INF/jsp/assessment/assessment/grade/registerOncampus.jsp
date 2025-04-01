@@ -277,7 +277,7 @@
 		</div>
 		<div class="col-auto">
 			<button type="button" class="btn btn-sm btn-outline-primary w-10"
-				id="">
+				id="btnCandidator">
 				<i class="bx bx-search"></i> 조회
 			</button>
 		</div>
@@ -372,6 +372,7 @@
 	}
 	var registerOncampus = {
 		menuInfo : null,
+		panjeongMethod : null,
 		resizer01 : null,
 		resizer02 : null,
 		grid01 : null,
@@ -471,7 +472,7 @@
 				if (item) {
 					registerOncampus.drawRank(item);
 					registerOncampus.drawSebu(item);	
-					registerOncampus.drawRange(item);
+				
 
 					// // 학군단 1번째항목 분리학군단 1번쨰항목 제출여부 = 미제출 선택되게
 					// $('#registerOncampus').find("#s_gunyeokGb").prop("selectedIndex", 0);
@@ -557,7 +558,7 @@
 			registerOncampus.grid02.onSelectedRowsChanged.subscribe(function (e, args) {
 				var item = registerOncampus.dataView02.getItem(args.rows[0]);
 			});
-	7
+
 			registerOncampus.grid02.onDblClick.subscribe(function (e, args) {
 				var item = registerOncampus.dataView02.getItem(args.rows[0]);
 				if (item) {
@@ -681,6 +682,28 @@
 				})(resultList[i], i);
 			}
 		},
+		selectList04 : function() {
+			var ajaxOption = {
+				url : contextRoot + "/assessment/assessment/grade/registerOncampus/selectCandidatorList.do",
+				data : {
+					nyeondo: $('#registerOncampus').find("#s_year").val(),
+					gwajeongGb: $('#registerOncampus').find("#s_gwajeongGb").val(),
+					gwamokCd: $('#registerOncampus').find("#s_gwamokCd").val(),
+					gwajeCd: $('#registerOncampus').find("#s_gwajeCd").val(),
+					chasu: $('#registerOncampus').find("#s_hunryeonChasu").val(),
+					gunyeokGb: $('#registerOncampus').find("#s_gunyeokGb").val(),
+					hakgundanCd: $('#registerOncampus').find("#s_hakgundanCd").val(),
+					bunriHakgundanCd: $('#registerOncampus').find("#s_bunriHakgundanCd").val()
+				},
+				success : function(responseData) {
+					console.log(responseData);
+				},
+				error : function(error) {
+					console.log(error);
+				}
+			};
+			ajaxRequest(ajaxOption);
+		},
 		drawSebu : function(item) {
 			// 기존 텍스트 설정
 			console.log("drawSebu", item)
@@ -715,6 +738,7 @@
 					checkboxes.eq(index).prop('checked', true);
 				}
 			}
+			registerOncampus.panjeongMethod = item.panjeongMethod;
 			showInputForm(item.panjeongMethod)
 		},
 		drawRank : function(item) {
@@ -752,10 +776,6 @@
 			registerOncampus.grid02.invalidate();
 			registerOncampus.grid02.setActiveCell(0, 0);
 		},
-		drawRange : function(item) {
-			// selectDamdanglList(item);
-			// console.log("range item:", item);
-		}
 	}
 
 	function subScribeEvent(){
@@ -856,6 +876,9 @@
 		});
 		$('#registerOncampus').find("#btnSelect03").on("click", function() {
 			registerOncampus.selectList03();
+		});
+		$('#registerOncampus').find("#btnCandidator").on("click", function() {
+			registerOncampus.selectList04();
 		});
 	}
 
