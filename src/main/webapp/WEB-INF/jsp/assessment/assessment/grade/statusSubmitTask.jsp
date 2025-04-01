@@ -38,7 +38,7 @@
 				    </div>
 				    <div class="d-flex align-items-center gap-2 flex-fill">
 				      <input type="text" class="form-control form-control-sm text-center" name="s_gwamokCd" id="s_gwamokCd" title="과목코드" style="width: 200px;">
-				      <button type="button" class="btn btn-sm btn-outline-primary" id="btnSelect03">
+				      <button type="button" class="btn btn-sm btn-outline-primary" id="btnSelect02">
 				        <i class="bx bx-search"></i>
 				      </button>
 				      <input type="text" class="form-control form-control-sm text-center" name="s_gwamokNm" id="s_gwamokNm" style="width: 200px;">
@@ -84,6 +84,15 @@
 		    <!-- 첫 번째 리스트 -->
 		    <div id="assessmentStatusSubmitTask-myContainer01" class="d-flex flex-column">
 		      <div id="assessmentStatusSubmitTask-myGrid01" class="slick-container alpine-theme"></div>
+		      
+		    </div>
+		  </div>
+		  
+		  <!-- 오른쪽 컨테이너 -->
+		  <div class="col-sm-8 d-flex flex-column">
+		    <!-- 첫 번째 리스트 -->
+		    <div id="assessmentStatusSubmitTask-myContainer02" class="d-flex flex-column">
+		      <div id="assessmentStatusSubmitTask-myGrid02" class="slick-container alpine-theme"></div>
 		      
 		    </div>
 		  </div>
@@ -163,6 +172,10 @@ $(document).ready(function() {
 	// 조회
 	$("#assessmentStatusSubmitTask").find("#btnSelect01").on("click", function() {
 		assessmentStatusSubmitTask.selectList01();
+		assessmentStatusSubmitTask.selectList02();
+	});
+	$('#assessmentStatusSubmitTask').find("#btnSelect02").on("click", function() {
+		assessmentStatusSubmitTask.selectList02Modal();
 	});
 	
 	
@@ -215,6 +228,7 @@ var assessmentStatusSubmitTask = {
 	//---------------------------------------------------
 	initGridAll : function() {
 		assessmentStatusSubmitTask.initGrid01();
+		assessmentStatusSubmitTask.initGrid02();
 	},
 	
 	
@@ -251,6 +265,35 @@ var assessmentStatusSubmitTask = {
 	},
 	
 	
+	initGrid02: function() {
+	    if (assessmentStatusSubmitTask.dataView02) assessmentStatusSubmitTask.dataView02.destroy();
+	    if (assessmentStatusSubmitTask.grid02) assessmentStatusSubmitTask.grid02.destroy();
+
+	    // Define the columns to match the fields in the resultList
+	    assessmentStatusSubmitTask.columns02 = [
+	    	{ id: "no", name: "No.", field: "no", minWidth: 60, cssClass: "text-center", resizable: false, sortable: false, editor: Slick.Editors.Text },
+	    	{ id: "gwamokNm", name: "과목명", field: "gwamokNm", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
+	    	{ id: "sebuGwajeNmF", name: "세부과제", field: "sebuGwajeNmF", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
+	    	{ id: "pyeonggaMethodNm", name: "평가", field: "pyeonggaMethodNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
+	    	{ id: "baejeom", name: "점수", field: "baejeom", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
+		];
+
+	    // Instantiate SlickGrid and SlickDataView
+	    assessmentStatusSubmitTask.dataView02 = new Slick.Data.DataView({ inlineFilters: true });
+	    assessmentStatusSubmitTask.grid02 = new Slick.Grid("#assessmentStatusSubmitTask-myGrid02", assessmentStatusSubmitTask.dataView02, assessmentStatusSubmitTask.columns02, assessmentStatusSubmitTask.options02);
+	    assessmentStatusSubmitTask.grid02.setSelectionModel(new Slick.RowSelectionModel());
+
+	    // Resizer plugin for grid resizing
+	    assessmentStatusSubmitTask.resizer02 = new Slick.Plugins.Resizer({
+	        container: '#assessmentStatusSubmitTask-myContainer02',
+	        rightPadding: 0,
+	        bottomPadding: 90,
+	        minHeight: 180,
+	        minWidth: 300
+	    });
+	    assessmentStatusSubmitTask.grid02.registerPlugin(assessmentStatusSubmitTask.resizer02);
+		},
+		
 	
 	
 	
@@ -296,6 +339,58 @@ var assessmentStatusSubmitTask = {
 	    assessmentStatusSubmitTask.grid01.invalidate();
 	},
 	
+	
+	selectList02 : function() {
+	    var ajaxOption = {
+	        url : contextRoot + "/assessment/assessment/grade/selectStatusSubmitTaskList2.do",
+	        data : { 
+
+	        },
+	        success : assessmentStatusSubmitTask.selectListCallback02
+	    };
+	    ajaxRequest(ajaxOption);
+	},
+	
+	
+	selectListCallback02 : function(responseData, resultList) {
+	    console.log("응답 데이터_selectStatusSubmitTaskList2:", responseData);  // 응답 데이터 확인
+	    console.log("결과 리스트_selectStatusSubmitTaskList2:", resultList);    // 결과 리스트 확인
+       
+	    assessmentStatusSubmitTask.data02 = resultList;
+
+	    for (var i = 0; i < assessmentStatusSubmitTask.data02.length; i++) {
+
+	    	assessmentStatusSubmitTask.data02[i].stat = "R";
+	    	assessmentStatusSubmitTask.data02[i].id = "id_" + i;
+	    	assessmentStatusSubmitTask.data02[i].no = i + 1; // Set the "No." field for display
+	        
+	       
+	    }
+
+	    console.log("Mapped selectStatusSubmitTaskList2:", assessmentStatusSubmitTask.data02); // Check the final mapped data
+	    
+	    assessmentStatusSubmitTask.dataView02.beginUpdate();
+	    assessmentStatusSubmitTask.dataView02.setItems(assessmentStatusSubmitTask.data02);
+	    assessmentStatusSubmitTask.dataView02.endUpdate();
+	    
+	    assessmentStatusSubmitTask.grid02.setFocus();
+	    assessmentStatusSubmitTask.grid02.invalidate();
+	},
+	
+	
+	selectList02Modal : function() {
+		openModalPopup('searchSubjectModal');
+		$("#searchSubjectModal").find(".confirm").on("click", function(e) {
+			if (searchSubjectModal.setReturnItem()) {
+				var returnItem = searchSubjectModal.returnItem;
+				
+				// 과목 코드와 과목명 설정
+				$('#assessmentStatusSubmitTask').find("#s_gwamokCd").val(returnItem.gwamokCd);
+				$('#assessmentStatusSubmitTask').find("#s_gwamokNm").val(returnItem.gwamokNm);
+				closeModalPopup('searchSubjectModal');
+			}
+		});
+	},
 	
 };
 

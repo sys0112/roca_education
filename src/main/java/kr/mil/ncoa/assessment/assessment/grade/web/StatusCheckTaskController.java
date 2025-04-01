@@ -42,4 +42,20 @@ public class StatusCheckTaskController {
 		return "/assessment/assessment/grade/statusCheckTask";
 	}
 	
+	@RequestMapping(value ="/assessment/assessment/grade/selectStatusCheckTaskList.do")
+	public @ResponseBody ReturnHashMap selectStatusCheckTaskList(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+//		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+//		if (!isAuthenticated) {
+//			resultMap.put("resultCode", "-9999");
+//			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+//			return resultMap;
+//		}
+		
+		resultMap = statusCheckTaskService.selectStatusCheckTaskList(paramMap);
+		
+		return resultMap;
+	}
 }

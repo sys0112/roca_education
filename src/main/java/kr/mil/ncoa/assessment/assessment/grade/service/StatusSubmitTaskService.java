@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import egovframework.rte.fdl.security.userdetails.util.EgovUserDetailsHelper;
 import org.springframework.stereotype.Service;
 
 import egovframework.com.cmm.util.EgovHttpRequestHelper;
@@ -37,6 +38,7 @@ public class StatusSubmitTaskService {
 				paramMap.put("updateId", SessionUtil.getUserId());
 				// 수정 URI
 				paramMap.put("updatePg", EgovHttpRequestHelper.getRequestURI());
+
 				
 				
 			} catch (Exception e) {
@@ -44,6 +46,33 @@ public class StatusSubmitTaskService {
 			}
 			
 			List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectStatusSubmitTaskList", paramMap);
+
+			resultMap.put("resultList", resultList);
+
+			return resultMap;
+		}
+		
+
+	// LIST2 가져오기
+		public ReturnHashMap selectStatusSubmitTaskList2(ParamMap paramMap) {
+			ReturnHashMap resultMap = new ReturnHashMap();
+			
+			try {
+				// 사용자 IP
+				paramMap.put("updateIp", EgovHttpRequestHelper.getRequestIp());
+				// 사용자 ID
+				paramMap.put("inputId", SessionUtil.getUserId());
+				paramMap.put("updateId", SessionUtil.getUserId());
+				// 수정 URI
+				paramMap.put("updatePg", EgovHttpRequestHelper.getRequestURI());
+
+				
+				
+			} catch (Exception e) {
+				log.info("deleteAnnouncement error!");
+			}
+			
+			List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectStatusSubmitTaskList2", paramMap);
 
 			resultMap.put("resultList", resultList);
 
