@@ -77,34 +77,10 @@
 		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_psJungdae)">
 			and A.HIGH_CD = #{s_psJungdae}
 		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_psSodae)">
+			and A.HIGH_CD = #{s_psSodae}
+		</if>
 		order by DAEDAE_CD;
-	</select>
-
-	<!-- 교육대대 중대 소대 분대 리스트 가져오기-->
-	<select id="selectOrgaCodeList" parameterType="map" resultType="egovMap">
-		<choose>
-			<when test="gubun == '01'">
-				SELECT DISTINCT DAEDAE_CD as code, DAEDAE_NM as name
-				FROM AA_DAEDAE_M A
-				WHERE 1 = 1
-					AND A.DAEDAE_GB = #{gubun}
-					AND A.NYEONDO = #{s_year}
-					AND A.GWAJEONG_GB = #{s_gwajeongGb}
-					AND A.CHASU = #{s_chasu}
-				ORDER BY DAEDAE_NM
-			</when>
-			<otherwise>
-				SELECT DISTINCT DAEDAE_CD as code, DAEDAE_NM as name
-					FROM AA_DAEDAE_M A
-					WHERE 1 = 1
-						AND A.DAEDAE_CD = #{s_daedaeCd}
-						AND A.DAEDAE_GB = #{gubun}
-						AND A.NYEONDO = #{s_year}
-						AND A.GWAJEONG_GB = #{s_gwajeongGb}
-						AND A.CHASU = #{s_chasu}
-					ORDER BY DAEDAE_NM
-			</otherwise>
-		</choose>
 	</select>
 
 	<!-- 사용자 리스트 가져오기 -->

@@ -274,7 +274,7 @@
 			</select>
 		</div>
 		<div class="col-md-1 d-flex align-items-center gap-1" style="max-width: 200px;">
-			<input type="checkbox" class="form-check-input" id="checkboxId" name="checkboxName">
+			<input type="checkbox" class="form-check-input" id="yeoloeYn" name="yeoloeYn">
 			<label class="form-label text-nowrap" style="margin-bottom: 0;">열외자만 보기</label>
 		</div>
 		<div class="col-auto">
@@ -339,11 +339,13 @@
 					,s_year      : $('#registerOfficer').find("#s_year").val()
 					,s_gwajeongGb: $('#registerOfficer').find("#s_gwajeongGb").val(),
 					callbackFunc : function() {
-						$('#registerOfficer').find('#s_psDaedae').setOrgaCodeList({
-						gubun : '01',
-						s_year 	   : $('#registerOfficer').find("#s_year").val(),
-						s_gwajeongGb  : $('#registerOfficer').find("#s_gwajeongGb").val(),
-						s_chasu       : $('#registerOfficer').find("#s_hunryeonChasu").val(),
+						$('#registerOfficer').find('#s_psDaedae').setNdaeCodeList({
+							labelField:'daedaeNm',
+							valueField:'daedaeCd',
+							gubun : '01',
+							s_year 	   : $('#registerOfficer').find("#s_year").val(),
+							s_gwajeongGb  : $('#registerOfficer').find("#s_gwajeongGb").val(),
+							s_chasu       : $('#registerOfficer').find("#s_hunryeonChasu").val(),
 					}); 
 				}
 			});
@@ -394,8 +396,10 @@
 		});
 
 		$('#registerOfficer').find("#s_hunryeonChasu").on("change", function() {
-			$('#registerOfficer').find('#s_psDaedae').setOrgaCodeList({
-				gubun: '01',
+			$('#registerOfficer').find('#s_psDaedae').setNdaeCodeList({
+				labelField:'daedaeNm',
+				valueField:'daedaeCd',
+				daedae_gb: '01',
 				s_year: $('#registerOfficer').find("#s_year").val(),
 				s_gwajeongGb: $('#registerOfficer').find("#s_gwajeongGb").val(),
 				s_chasu: $('#registerOfficer').find("#s_hunryeonChasu").val()
@@ -403,30 +407,37 @@
 		});
 
 		$('#registerOfficer').find("#s_psDaedae").on("change", function() {
+			console.log("s_psDaedae");
 			const daedaeCd = $(this).val();
 			if (!daedaeCd) return; // 선택 안 했으면 스킵
 
 			// --- 반드시 선택된 후에만 ---
-			$('#registerOfficer').find('#s_psJungdae').setOrgaCodeList({
-				gubun: '02',
+			$('#registerOfficer').find('#s_psJungdae').setNdaeCodeList({
+				labelField:'daedaeNm',
+				valueField:'daedaeCd',
+				daedae_gb: '02',
 				s_year: $('#registerOfficer').find("#s_year").val(),
 				s_gwajeongGb: $('#registerOfficer').find("#s_gwajeongGb").val(),
 				s_chasu: $('#registerOfficer').find("#s_hunryeonChasu").val(),
-				s_daedaeCd: $('#s_psJungdae').find("#s_psDaedae").val(),
+				s_daedaeCd:$('#registerOfficer').find("#s_psDaedae").val(),
 			});
-			$('#registerOfficer').find('#s_psSodae').setOrgaCodeList({
-				gubun: '03',
+			$('#registerOfficer').find('#s_psSodae').setNdaeCodeList({
+				labelField:'daedaeNm',
+				valueField:'daedaeCd',
+				daedae_gb: '03',
 				s_year: $('#registerOfficer').find("#s_year").val(),
 				s_gwajeongGb: $('#registerOfficer').find("#s_gwajeongGb").val(),
 				s_chasu: $('#registerOfficer').find("#s_hunryeonChasu").val(),
-				s_daedaeCd:  $('#s_psJungdae').find("#s_psDaedae").val(),
+				s_daedaeCd: $('#registerOfficer').find("#s_psDaedae").val(),
 			});
-			$('#registerOfficer').find('#s_psBundae').setOrgaCodeList({
-				gubun: '04',
+			$('#registerOfficer').find('#s_psBundae').setNdaeCodeList({
+				labelField:'daedaeNm',
+				valueField:'daedaeCd',
+				daedae_gb: '04',
 				s_year: $('#registerOfficer').find("#s_year").val(),
 				s_gwajeongGb: $('#registerOfficer').find("#s_gwajeongGb").val(),
 				s_chasu: $('#registerOfficer').find("#s_hunryeonChasu").val(),
-				s_daedaeCd:  $('#s_psSodae').find("#s_psDaedae").val(),
+				s_daedaeCd: $('#registerOfficer').find("#s_psDaedae").val(),
 			});
 		});
 

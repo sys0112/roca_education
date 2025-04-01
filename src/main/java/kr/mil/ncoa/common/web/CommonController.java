@@ -60,16 +60,6 @@ public class CommonController {
 		return resultMap;
 	}
 
-	// 대대,중대,소대,분대 리스트 가져오기
-	@RequestMapping(value ="/common/selectOrgaCodeList.do")
-	public @ResponseBody ReturnHashMap selectOrgaCodeList(ParamMap paramMap) {
-		ReturnHashMap resultMap = new ReturnHashMap();
-		
-		resultMap = commonService.selectOrgaCodeList(paramMap);
-		
-		return resultMap;
-	}
-
 	// 사용자 리스트 가져오기
 	@RequestMapping(value ="/common/selectUserList.do")
 	public @ResponseBody ReturnHashMap selectUserList(ParamMap paramMap) {

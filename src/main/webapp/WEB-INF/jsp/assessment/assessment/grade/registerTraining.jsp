@@ -11,8 +11,25 @@
 	<fmt:formatDate value="${now}" pattern="yyyy-MM-dd" />
 </c:set>
 
-<div class="page-content gap-2 flex-fill h-100" id="registerTraining" style="padding: 10px 3px 3px 3px">
-	<!--breadcrumb-->	
+<div class="page-content gap-2" id="registerTraining"
+	style="padding: 10px 3px 3px 3px">
+	<!--breadcrumb-->
+	<div class="page-breadcrumb d-none d-sm-flex align-items-center mb-1">
+		<div class="">
+			<nav aria-label="breadcrumb">
+				<ol class="breadcrumb mb-0 p-0">
+					<li class="breadcrumb-item" style="font-size: 14px;"><i
+						class="bx bx-home-alt"></i></li>
+					<li class="breadcrumb-item" style="font-size: 14px;">${menuInfo.menuNm1}</li>
+					<li class="breadcrumb-item" style="font-size: 14px;">${menuInfo.menuNm2}</li>
+					<li class="breadcrumb-item" style="font-size: 14px;">${menuInfo.menuNm3}</li>
+					<li class="breadcrumb-item" style="font-size: 14px;">${menuInfo.menuNm}</li>
+				</ol>
+			</nav>
+		</div>
+	</div>
+	<!--end breadcrumb-->
+
 	<!-- 검색 영역 -->
 	<div class="card mb-1">
 		<div class="card-body d-flex flex-row gap-4" style="padding: 8px;">
@@ -20,11 +37,11 @@
 			<div class="d-flex flex-column align-items-left gap-2">
 				<!-- 윗줄 -->
 				<div class="d-flex flex-column gap-2 w-80">
-					<div class="d-flex flex-row align-items-center flex-wrap gap-2 w-100">
+					<div
+						class="d-flex flex-row align-items-center flex-wrap gap-2 w-100">
 						<div class="col-4 d-flex gap-2">
 							<input type="number" size="4" maxlength="4" value="${SYSDATE.substring(0, 4)}" class="form-control form-control-sm text-center" name="s_year" id="s_year" title="연도 입력" />
 							<select class="form-select form-select-sm" name="s_gwajeongGb" id="s_gwajeongGb" title="과정구분 선택">
-								<option value="" disabled selected hidden>과정구분</option>
 							</select>
 						</div>
 						<div class="d-flex align-items-center gap-2 flex-fill">
@@ -41,15 +58,14 @@
 					class="d-flex flex-row align-items-center flex-wrap gap-2 w-100">
 					<div class="col-sm-4">
 						<select class="form-select form-select-sm" name="s_hunryeonChasu" id="s_hunryeonChasu" title="훈련명 선택">
-							<option value="" disabled selected hidden>훈련명</option>
 						</select>
 					</div>
 					<div class="d-flex flex-row col-4 flex-fill gap-2">
-						<input type="text" class="form-control form-control-sm" name="s_gwamokCd" id="s_gwamokCd" placeholder="과목코드" title="과목코드">
+						<input type="text" class="form-control form-control-sm" name="s_gwamokCd" id="s_gwamokCd" placeholder="과목코드" title="과목코드" >
 						<button type="button" class="btn btn-sm btn-outline-primary" id="btnSelect02">
 							<i class="bx bx-search"></i>
 						</button>
-						<input type="text" class="form-control form-control-sm" name="s_gwamokNm" id="s_gwamokNm" placeholder="과목 이름" title="과목 이름"  readonly disabled tabindex="-1">
+						<input type="text" class="form-control form-control-sm" name="s_gwamokNm" id="s_gwamokNm" placeholder="과목 이름" title="과목 이름" readonly disabled tabindex="-1">
 					</div>
 				</div>
 			</div>
@@ -63,12 +79,12 @@
 		</div>
 	</div>
 	<!-- 리스트 영역 -->
-	<div class="card mb-1 flex-fill">
-		<div class="card-body d-flex flex-row gap-1" style="padding: 8px;">
-			<!-- 왼쪽 카드 - 6 -->
-			<div class="card col-7 overflow-scroll" style="padding: 8px; margin-bottom: 0">
+	<div class="card mb-1">
+		<div class="card-body d-flex flex-row gap-2" style="padding: 8px;">
+			<div class="card col-sm-6 overflow-scroll gap-2"
+				style="height: 200px; padding: 8px; margin-bottom: 0">
 				<div class="d-flex flex-row align-item-center">
-					<div class="d-flex flex-row flex-grow-1">
+					<div class="d-flex flex-row w-60">
 						<div class="font-14 text-primary">
 							<i class="bx bx-right-arrow"></i>
 						</div>
@@ -76,361 +92,760 @@
 							과목별 세부과제 <span class="text-danger">( 성적입력할 과제를 더블클릭하세요 )</span>
 						</div>
 					</div>
-					<div class="text-end" id="rowCnt01">총 0 건</div>
+					<div class="col-sm text-end w-10" id="rowCnt01">총 0 건</div>
 				</div>
-				<div class="row">
-					<div id="registerTraining-myContainer01">
+				<div class="row align-items-center">
+					<div class="col-sm-12" id="registerTraining-myContainer01">
 						<div id="registerTraining-myGrid01"
 							class="slick-container alpine-theme"></div>
 					</div>
 				</div>
 			</div>
-			<!-- 오른쪽 카드 - 4 -->
-			<div class="card col-5 overflow-scroll d-flex flex-column" style="padding: 8px; margin-bottom: 0">
-				<div class="d-flex flex-column align-item-center mb-2 gap-2">
-					<div class="d-flex flex-row align-item-center">
-						<div class="d-flex flex-row ">
-							<div class="font-14 text-primary">
-								<i class="bx bx-right-arrow"></i>
+
+			<div class="card col-sm-6 overflow-scroll gap-2"
+				style="height: 200px; padding: 8px; margin-bottom: 0">
+				<div class="d-flex flex-row align-items-center">
+					<div class="col-sm-6 d-flex">
+						<div class="font-14 text-primary">
+							<i class="bx bx-right-arrow"></i>
+						</div>
+						<div class="ms-1">등급조회</div>
+					</div>
+				</div>
+				<div class="row align-items-center">
+					<div class="col-sm-12" id="registerTraining-myContainer02">
+						<div id="registerTraining-myGrid02"
+							class="slick-container alpine-theme"></div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- 평가상세 -->
+	<div class="card mb-1 w-100" style="height: 120px;">
+		<div class="card-body d-flex align-items-center justify-content-center" style="padding:0;">
+			<div class="row g-0 w-100 h-100">
+				<!-- 왼쪽 열 -->
+				<div class="col-4 pe-2 d-flex flex-column gap-1">
+					<!-- 평가세부 라벨 -->
+					<div class="row g-0 h-100">
+						<div
+							class="col-4 fw-bold d-flex align-items-center justify-content-center"
+							style="background-color: #cfe2ff;">평가내용</div>
+						<div class="col-8 d-flex align-items-start ps-2 py-1" style="height: 100px;">
+							<div
+								id="pyeonggaNaeyong"
+								class="w-100 h-100"
+								style="overflow-y: auto; white-space: pre-wrap; padding: 5px; box-sizing: border-box;">
 							</div>
-							<div> 성적 입력대상 선택 </div>
 						</div>
 					</div>
-					<div class="d-flex flex-row align-items-start">
-						<table class="table table-bordered table-striped table-hover align-middle" style="max-width: 800px;">
-							<tbody>
-								<tr>
-									<td class="table-light" style="width: 100px; background-color: #f8f9fa !important;box-shadow: none;">미입력</td>
-									<td style="box-shadow:none">세부과제 성적이 입력되지 않은 상태</td>
-									<td style="box-shadow:none"></td>
-								</tr>
-								<tr>
-									<td class="table-light" style="width: 100px; background-color: #f8f9fa !important;">입력중</td>
-									<td style="box-shadow:none">세부과제 성적이 1명이라도 입력된 상태</td>
-									<td style="box-shadow:none"></td>
-								</tr>
-								<tr>
-									<td class="table-light" style="width: 100px; background-color: #f8f9fa !important; box-shadow: none;">성적공개</td>
-									<td style="box-shadow:none">세부과제 성적이 후보생에게 공개된 상태</td>
-									<td style="box-shadow:none">수정, 제출취소 및 기간변경 가능</td>
-								</tr>
-								<tr>
-									<td class="table-light" style="width: 100px; background-color: #f8f9fa !important;">최종제출</td>
-									<td style="box-shadow:none">과목성적과 평가결과 제출완료된 상태</td>
-									<td style="box-shadow:none">수정, 제출취소 및 기간변경 불가</td>
-								</tr>
-							</tbody>
-						</table>
-				    </div>
-					<div class="row align-items-center">
-						<div class="col-sm-12" id="graderegisterTraining-myContainer02">
-							<div id="registerTraining-myGrid02"
-								class="slick-container alpine-theme"></div>
+				</div>
+
+				<!-- 오른쪽 열 -->
+				<div class="col-8 ps-2 d-flex flex-column flex-fill">
+					<!-- 과제특성 -->
+					<div class="d-flex flex-column h-100">
+						<!-- 과제특성 행 -->
+						<div class="row g-0 flex-grow-1" style="height: calc(100%/ 3);">
+							<div
+								class="col-12 d-flex align-items-center h-100 flex-nowrap gap-2">
+								<label
+									class="fw-bold d-flex align-items-center justify-content-center h-100 gap-2"
+									style="background-color: #cfe2ff; width: 115px; box-sizing: border-box;">과제특성</label>
+								<div class="d-flex align-items-center flex-grow-1">
+									<div class="d-flex gap-4  flex-ROW">
+										<div class="form-check">
+											<input type="checkbox" class="form-check-input" style="box-sizing: border-box;">
+											<label class="form-check-label ms-2">L&T</label>
+										</div>
+										<div class="form-check">
+											<input type="checkbox" class="form-check-input" style="box-sizing: border-box;">
+											<label class="form-check-label ms-2">행동화</label>
+										</div>
+										<div class="form-check">
+											<input type="checkbox" class="form-check-input" style="box-sizing: border-box;">
+											<label class="form-check-label ms-2">토의</label>
+										</div>
+										<div class="form-check">
+											<input type="checkbox" class="form-check-input" style="box-sizing: border-box;">
+											<label class="form-check-label ms-2">과제물</label>
+										</div>
+										<div class="form-check">
+											<input type="checkbox" class="form-check-input" style="box-sizing: border-box;">
+											<label class="form-check-label ms-2">요약</label>
+										</div>
+										<div class="form-check">
+											<input type="checkbox" class="form-check-input" style="box-sizing: border-box;">
+											<label class="form-check-label ms-2">후행평가</label>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+
+						<!-- 평가제명 / 평가방법/ 가감점 사용 -->
+						<div class="row g-0 flex-grow-1" style="height: calc(100%/ 3);">
+							<div class="col-4 d-flex align-items-center h-100 flex-nowrap">
+								<label
+									class="fw-bold d-flex align-items-center justify-content-center h-100"
+									style="background-color: #cfe2ff; width: 115px; box-sizing: border-box;">평가배점</label>
+								<div class="d-flex align-items-center justify-content-center flex-grow-1">
+									<span id = "baejeom" class="ms-2"></span>
+								</div>
+							</div>
+							<div class="col-4 d-flex align-items-center h-100 flex-nowrap">
+								<label
+									class="fw-bold d-flex align-items-center justify-content-center h-100"
+									style="background-color: #cfe2ff; width: 115px; box-sizing: border-box;">평가방법</label>
+								<div class="d-flex align-items-center justify-content-center flex-grow-1">
+									<span id = "panjeongMethod" style="border: none; box-sizing: border-box;"> </span>
+								</div>
+							</div>
+							<div class="col-4 d-flex align-items-center h-100 flex-nowrap">
+								<label
+									class="fw-bold d-flex align-items-center justify-content-center h-100 gap-2"
+									style="background-color: #cfe2ff; width: 115px; box-sizing: border-box;">가감점사용</label>
+								<div class="d-flex align-items-center justify-content-center flex-grow-1 gap-2">
+									<input type="checkbox" class="form-check-input"
+										id="gamjeomUse" style="box-sizing: border-box;">
+									<span id = "gamjeomUseNm" style="box-sizing: border-box;"></span>
+								</div>
+							</div>
+						</div>
+
+						<!-- 평가구분 / 입력방법 / 가감점 기준-->
+						<div class="row g-0 flex-grow-1" style="height: calc(100%/ 3);">
+							<div class="col-4 d-flex align-items-center h-100 flex-nowrap">
+								<label
+									class="fw-bold d-flex align-items-center justify-content-center h-100"
+									style="background-color: #cfe2ff; width: 115px; box-sizing: border-box;">평가구분</label>
+								<div class="d-flex align-items-center justify-content-center flex-grow-1">
+									<span id="pyeonggaGb"></span>
+								</div>
+							</div>
+							<div class="col-4 d-flex align-items-center h-100 flex-nowrap">
+								<label
+									class="fw-bold d-flex align-items-center justify-content-center h-100"
+									style="background-color: #cfe2ff; width: 115px; box-sizing: border-box;">입력방법</label>
+								<div class="d-flex align-items-center justify-content-center flex-grow-1">
+									<span id="inputMethodNm"></span>
+								</div>
+							</div>
+							<div class="col-4 d-flex align-items-center h-100 flex-nowrap">
+								<label
+									class="fw-bold d-flex align-items-center justify-content-center h-100"
+									style="background-color: #cfe2ff; width: 115px; box-sizing: border-box;">가감점기준</label>
+									<div class="d-flex align-items-center justify-content-center flex-grow-1">
+									<span id="gamjeomScore"></span>
+								</div>
+							</div>
 						</div>
 					</div>
 				</div>
 			</div>
 		</div>
 	</div>
-	<script>	
-		$(document).ready(function() {
-					//---------------------------------------------------
-			// 이벤트 핸들러
-			//---------------------------------------------------
-			$('#registerTraining').find("#s_year").on("change", function(e) {
-			// 훈련명 select 설정
+	<!-- todo id name s_gwajeongGb-->
+	<div class="card card-body d-flex flex-row align-items-center justify-content-center gap-4 mb-2 w-100">
+		<div class="col-md-1 d-flex align-items-center gap-2">
+			<label class="form-label text-nowrap" style="margin-bottom: 0;">교육대대</label>
+			<select class="form-select form-select-sm w-100" name="s_psDaedae" id="s_psDaedae" title="교육대대">
+			</select>
+		</div>
+		<div class="col-md-1 d-flex align-items-center gap-2">
+			<label class="form-label text-nowrap" style="margin-bottom: 0;">중대</label>
+			<select class="form-select form-select-sm w-100" style="max-width: 300px;" name="s_psJungdae" id="s_psJungdae" title="중대">
+			</select>
+		</div>
+		<div class="col-md-1 d-flex align-items-center gap-2">
+			<label class="form-label text-nowrap" style="margin-bottom: 0;">소대</label>
+			<select class="form-select form-select-sm w-100" style="max-width: 300px;" name="s_psSodae" id="s_psSodae" title="소대">
+			</select>
+		</div>
+		<div class="col-md-1 d-flex align-items-center gap-2">
+			<label class="form-label text-nowrap" style="margin-bottom: 0;">분대</label>
+			<select class="form-select form-select-sm w-100" style="max-width: 300px;" name="s_psBundae" id="s_psBundae" title="분대">
+			</select>
+		</div>
+		<div class="col-md-1 d-flex align-items-center gap-2" style ="max-width: 200px;">
+			<label class="form-label text-nowrap" style="margin-bottom: 0;"">제출여부</label>
+			<select class="form-select form-select-sm w-100" style="max-width: 300px;" name="s_submitYn" id="s_submitYn" title="제출여부">
+			</select>
+		</div>
+		<div class="col-md-1 d-flex align-items-center gap-1" style="max-width: 200px;">
+			<input type="checkbox" class="form-check-input" id="yeoloeYn" name="yeoloeYn">
+			<label class="form-label text-nowrap" style="margin-bottom: 0;">열외자만 보기</label>
+		</div>
+		<div class="col-auto">
+			<button type="button" class="btn btn-sm btn-outline-primary w-10"
+				id="">
+				<i class="bx bx-search"></i> 조회
+			</button>
+		</div>
+	</div>
+	<div class="card mb-1 flex-fill">
+		<div class="card-body" style="padding: 8px;">
+			<div class="row align-items-center mb-2">
+				<div class="col-sm-6 d-flex">
+					<div class="font-14 text-primary">
+						<i class="bx bx-right-arrow"></i>
+					</div>
+					<div class="ms-1">후보생별 성적입력</div>
+				</div>
+				<div class="col-sm-5 text-end">
+					<button type="button"
+						class="font-14 btn btn-sm btn-outline-primary" id="btnSave01">
+						<i class="bx bx-save"></i>저장
+					</button>
+					<button type="button"
+						class="font-14 btn btn-sm btn-outline-primary" id="btnDelete01">
+						<i class="bx bx-eraser"></i>삭제
+					</button>
+					<button type="button"
+						class="font-14 btn btn-sm btn-outline-primary" id="btnPubilc01">
+						<i class="bx bx-book-add"></i>공개
+					</button>
+				</div>
+				<div class="col-sm text-end" id="rowCnt01">총 0 건</div>
+			</div>
+			<div class="row align-items-center">
+				<div class="col-sm d-flex" id="registerTraining-myContainer03">
+					<div id="registerTraining-myGrid03"
+						class="slick-container alpine-theme"></div>
+				</div>
+				<div id="registerTraining-pagination01" class="tui-pagination"></div>
+			</div>
+		</div>
+	</div>
+</div>
+<script>	
+	$(document).ready(function() {
+		// // 제출여부 select 설정
+		$('#registerTraining').find("#s_submitYn").empty(); // 기존 옵션 제거
+		$('#registerTraining').find("#s_submitYn").append(new Option("", ""));
+		$('#registerTraining').find("#s_submitYn").append(new Option("제출", "Y"));
+		$('#registerTraining').find("#s_submitYn").append(new Option("미제출", "N"));
+	
+		//---------------------------------------------------
+		// 이벤트 핸들러
+		//---------------------------------------------------
+		$('#registerTraining').find("#s_year").on("change", function(e) {
+		// 훈련명 select 설정
+			$('#registerTraining').find('#s_hunryeonChasu').setCommonCodeList({
+					url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+					,valueField  : 'chasu'
+					,labelField  : 'hunryeonNm'
+					,s_year      : $('#registerTraining').find("#s_year").val()
+					,s_gwajeongGb: $('#registerTraining').find("#s_gwajeongGb").val(),
+					callbackFunc : function() {
+						$('#registerTraining').find('#s_psDaedae').setNdaeCodeList({
+							labelField:'daedaeNm',
+							valueField:'daedaeCd',
+							gubun : '01',
+							s_year 	   : $('#registerTraining').find("#s_year").val(),
+							s_gwajeongGb  : $('#registerTraining').find("#s_gwajeongGb").val(),
+							s_chasu       : $('#registerTraining').find("#s_hunryeonChasu").val(),
+					}); 
+				}
+			});
+		});
+
+		$('#registerTraining').find('#s_gwajeongGb').setCommonCodeList({
+			daeCd  	 : 'DC010'
+			,item02		 : "Y"
+			,sayongYn 	 : "Y"
+			,item03		 : "110"
+			,callbackFunc : function() {
+				//훈련명 조회
 				$('#registerTraining').find('#s_hunryeonChasu').setCommonCodeList({
-						url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
-						,valueField  : 'chasu'
-						,labelField  : 'hunryeonNm'
-						,s_year      : $('#registerTraining').find("#s_year").val()
-						,s_gwajeongGb: $('#registerTraining').find("#s_gwajeongGb").val()
+					url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+					,valueField  : 'chasu'
+					,labelField  : 'hunryeonNm'
+					,s_year      : $('#registerTraining').find("#s_year").val()
+					,s_gwajeongGb: $('#registerTraining').find("#s_gwajeongGb").val()
 				});
-			});
-	
-			$('#registerTraining').find('#s_gwajeongGb').setCommonCodeList({
-				daeCd  	 : 'DC010'
-				,item02		 : "Y"
-				,sayongYn 	 : "Y"
-				,item03		 : "110"
-				,callbackFunc : function() {
-					//훈련명 조회
-					$('#registerTraining').find('#s_hunryeonChasu').setCommonCodeList({
-						url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
-						,valueField  : 'chasu'
-						,labelField  : 'hunryeonNm'
-						,s_year      : $('#registerTraining').find("#s_year").val()
-						,s_gwajeongGb: $('#registerTraining').find("#s_gwajeongGb").val()
-					});
-				}
-			});
-	
-			$('#registerTraining').find("#s_year").on("change", function(e) {
-				// 훈련명 select 설정
-				$('#registerTraining').find('#s_hunryeonChasu').setCommonCodeList({
-						url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
-						,valueField  : 'chasu'
-						,labelField  : 'hunryeonNm'
-						,s_year      : $('#registerTraining').find("#s_year").val()
-						,s_gwajeongGb: $('#registerTraining').find("#s_gwajeongGb").val()
-				});
-			});
-	
-			$('#registerTraining').find('#s_gwajeongGb').setCommonCodeList({
-				daeCd  	 : 'DC010'
-				,item02		 : "Y"
-				,sayongYn 	 : "Y"
-				,item03		 : "110"
-				,callbackFunc : function() {
-					//훈련명 조회
-					$('#registerTraining').find('#s_hunryeonChasu').setCommonCodeList({
-						url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
-						,valueField  : 'chasu'
-						,labelField  : 'hunryeonNm'
-						,s_year      : $('#registerTraining').find("#s_year").val()
-						,s_gwajeongGb: $('#registerTraining').find("#s_gwajeongGb").val()
-					});
-				}
-			});
-	
-	
-			// 조회
-			$('#registerTraining').find("#btnSelect01").on("click", function() {
-				registerTraining.selectList01();
-			});
-			$('#registerTraining').find("#btnSelect02").on("click", function() {
-				registerTraining.selectList02();
-			});
-			$('#registerTraining').find("#btnSelect03").on("click", function() {
-				registerTraining.selectList03();
-			});
-			function mergeFormatter(row, cell, value, columnDef, dataContext) {
-			// 첫 번째 행이 아니고, 이전 행의 gwamokNm과 동일하면 빈 문자열 반환
-				if (row > 0) {
-					var prevItem = registerTraining.dataView01.getItem(row - 1);
-					if (prevItem && prevItem.gwamokNm === value) {
-						return "";
-					}
-				}
-				// 첫 번째 행이거나 이전 행과 값이 다르면, 중앙 정렬하여 표시
-				return '<div style="text-align:center; vertical-align:middle;">' + value + '</div>';
 			}
-			var registerTraining = {
-				menuInfo : null,
-				resizer01 : null,
-				resizer02 : null,
-				grid01 : null,
-				grid02 : null,
-				dataView01 : null,
-				dataView02 : null,
-				data01 : {},
-				data02 : {},
-				columns01 : [],
-				columns02 : [],
-				options01 : {
-					editable: false,
-					enableAddRow: false,
-					enableCellNavigation: true,
-					enableColumnReorder: false,
-					forceFitColumns: true,
-					rowHeight: 30,
-					headerHeight: headerHeight,		// 헤더 높이 (멀티라인 헤더인 경우 headerHeight*2)
-				},
-				options02 : {
-					editable: true,
-					enableAddRow: false,
-					enableCellNavigation: true,
-					enableColumnReorder: false,
-					forceFitColumns: true,
-					rowHeight: 30,
-					headerHeight: headerHeight,		// 헤더 높이 (멀티라인 헤더인 경우 headerHeight*2)
-					createPreHeaderPanel: true,		// 헤더 grouping 사용하는 경우 사용되는 패널
-				},
+		});
+
+		$('#registerTraining').find("#s_year").on("change", function(e) {
+			$('#registerTraining').find('#s_hunryeonChasu').setCommonCodeList({
+					url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+					,valueField  : 'chasu'
+					,labelField  : 'hunryeonNm'
+					,s_year      : $('#registerTraining').find("#s_year").val()
+					,s_gwajeongGb: $('#registerTraining').find("#s_gwajeongGb").val()
+			});
+		});
+
+		$('#registerTraining').find('#s_gwajeongGb').setCommonCodeList({
+			daeCd  	 : 'DC010'
+			,item02		 : "Y"
+			,sayongYn 	 : "Y"
+			,item03		 : "110"
+			,callbackFunc : function() {
+				//훈련명 조회
+				$('#registerTraining').find('#s_hunryeonChasu').setCommonCodeList({
+					url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+					,valueField  : 'chasu'
+					,labelField  : 'hunryeonNm'
+					,s_year      : $('#registerTraining').find("#s_year").val()
+					,s_gwajeongGb: $('#registerTraining').find("#s_gwajeongGb").val()
+				});
+			}
+		});
+
+		$('#registerTraining').find("#s_hunryeonChasu").on("change", function() {
+			$('#registerTraining').find('#s_psDaedae').setNdaeCodeList({
+				labelField:'daedaeNm',
+				valueField:'daedaeCd',
+				daedae_gb: '01',
+				s_year: $('#registerTraining').find("#s_year").val(),
+				s_gwajeongGb: $('#registerTraining').find("#s_gwajeongGb").val(),
+				s_chasu: $('#registerTraining').find("#s_hunryeonChasu").val()
+			});
+		});
+
+		$('#registerTraining').find("#s_psDaedae").on("change", function() {
+			console.log("s_psDaedae");
+			const daedaeCd = $(this).val();
+			if (!daedaeCd) return; // 선택 안 했으면 스킵
+
+			// --- 반드시 선택된 후에만 ---
+			$('#registerTraining').find('#s_psJungdae').setNdaeCodeList({
+				labelField:'daedaeNm',
+				valueField:'daedaeCd',
+				daedae_gb: '02',
+				s_year: $('#registerTraining').find("#s_year").val(),
+				s_gwajeongGb: $('#registerTraining').find("#s_gwajeongGb").val(),
+				s_chasu: $('#registerTraining').find("#s_hunryeonChasu").val(),
+				s_daedaeCd:$('#registerTraining').find("#s_psDaedae").val(),
+			});
+			$('#registerTraining').find('#s_psSodae').setNdaeCodeList({
+				labelField:'daedaeNm',
+				valueField:'daedaeCd',
+				daedae_gb: '03',
+				s_year: $('#registerTraining').find("#s_year").val(),
+				s_gwajeongGb: $('#registerTraining').find("#s_gwajeongGb").val(),
+				s_chasu: $('#registerTraining').find("#s_hunryeonChasu").val(),
+				s_daedaeCd: $('#registerTraining').find("#s_psDaedae").val(),
+			});
+			$('#registerTraining').find('#s_psBundae').setNdaeCodeList({
+				labelField:'daedaeNm',
+				valueField:'daedaeCd',
+				daedae_gb: '04',
+				s_year: $('#registerTraining').find("#s_year").val(),
+				s_gwajeongGb: $('#registerTraining').find("#s_gwajeongGb").val(),
+				s_chasu: $('#registerTraining').find("#s_hunryeonChasu").val(),
+				s_daedaeCd: $('#registerTraining').find("#s_psDaedae").val(),
+			});
+		});
+
+		// 조회
+		$('#registerTraining').find("#btnSelect01").on("click", function() {
+			registerTraining.selectList01();
+		});
+		$('#registerTraining').find("#btnSelect02").on("click", function() {
+			registerTraining.selectList02();
+		});
+		$('#registerTraining').find("#btnSelect03").on("click", function() {
+			registerTraining.selectList03();
+		});
+		
+		function mergeFormatter(row, cell, value, columnDef, dataContext) {
+		// 첫 번째 행이 아니고, 이전 행의 gwamokNm과 동일하면 빈 문자열 반환
+			if (row > 0) {
+				var prevItem = registerTraining.dataView01.getItem(row - 1);
+				if (prevItem && prevItem.gwamokNm === value) {
+					return "";
+				}
+			}
+			// 첫 번째 행이거나 이전 행과 값이 다르면, 중앙 정렬하여 표시
+			return '<div style="text-align:center; vertical-align:middle;">' + value + '</div>';
+		}
+		var registerTraining = {
+			menuInfo : null,
+			resizer01 : null,
+			resizer02 : null,
+			grid01 : null,
+			grid02 : null,
+			dataView01 : null,
+			dataView02 : null,
+			data01 : {},
+			data02 : {},
+			columns01 : [],
+			columns02 : [],
+			options01 : {
+				editable: false,
+				enableAddRow: false,
+				enableCellNavigation: true,
+				enableColumnReorder: false,
+				forceFitColumns: true,
+				rowHeight: 30,
+				headerHeight: headerHeight,		// 헤더 높이 (멀티라인 헤더인 경우 headerHeight*2)
+			},
+			options02 : {
+				editable: true,
+				enableAddRow: false,
+				enableCellNavigation: true,
+				enableColumnReorder: false,
+				forceFitColumns: true,
+				rowHeight: 30,
+				headerHeight: headerHeight,		// 헤더 높이 (멀티라인 헤더인 경우 headerHeight*2)
+				createPreHeaderPanel: true,		// 헤더 grouping 사용하는 경우 사용되는 패널
+			},
+			
+			damdangGbList : [],
+			sodaeCdList : [],
+
+			initGrid01 : function() {
+				if (registerTraining.dataView01) registerTraining.dataView01.destroy();
+				if (registerTraining.grid01) registerTraining.grid01.destroy();
+
+				registerTraining.columns01 = [
+					{id: "no", name: "No.", field: "no", maxWidth: 40, cssClass: "text-center", resizable: false, sortable: false},
+
+					// 과목명 - 그룹핑
+					{id: "gwamokNm", name: "과목명", field: "gwamokNm", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false, formatter: mergeFormatter},
+
+					// 세부과제명으로 두 번째 열 변경
+					{id: "gwajeNm", name: "세부과제명", field: "gwajeNm", minWidth: 150, cssClass: "", resizable: true, sortable: false},
+
+					// 평가방법
+					{id: "panjeongMethod", name: "평가", field: "panjeongMethod", minWidth: 60, cssClass: "text-center", resizable: true, sortable: false,
+						formatter: function(row, cell, value, columnDef, dataContext) {
+							if(value == "01") return "절대평가";
+							else if(value == "02") return "상대평가";
+							else return "";
+						}
+					},
+					// 배점
+					{id: "baejeom", name: "점수", field: "baejeom", minWidth: 60, cssClass: "text-center", resizable: true, sortable: false}
+				];
+
+				// instantiate SlickGrid and SlickDataView
+				registerTraining.dataView01 = new Slick.Data.DataView({ inlineFilters: true });
+				registerTraining.grid01 = new Slick.Grid(
+					"#registerTraining-myGrid01", 
+					registerTraining.dataView01, 
+					registerTraining.columns01, 
+					registerTraining.options01
+				);
+				registerTraining.grid01.setSelectionModel(new Slick.RowSelectionModel());
+
+				registerTraining.resizer01 = new Slick.Plugins.Resizer({
+					container: '#registerTraining-myContainer01',
+					rightPadding: 0,
+					bottomPadding: 30,
+					minHeight: 180,
+					minWidth: 300
+				});
+				registerTraining.grid01.registerPlugin(registerTraining.resizer01);
+
+				// 총 건수 초기화
+				$('#registerTraining').find('#rowCnt01').text("총 0 건");
+
+				//---------------------------------------------------
+				// 그리드 이벤트 처리
+				//---------------------------------------------------
+				registerTraining.dataView01.onRowsOrCountChanged.subscribe(function (e, args) {
+					registerTraining.grid01.updateRowCount();
+					registerTraining.grid01.render();
+					$('#registerTraining').find('#rowCnt01').text("총 " + args.itemCount + " 건");
+				});
+
+				registerTraining.dataView01.onRowsChanged.subscribe(function (e, args) {
+					registerTraining.grid01.invalidateRows(args.rows);
+					registerTraining.grid01.render();
+				});
+
+				registerTraining.grid01.onDblClick.subscribe(function (e, args) {
+					var item = registerTraining.dataView01.getItem(args.row);
+					if (item) {
+						registerTraining.drawRank(item);
+						registerTraining.drawSebu(item);	
+						registerTraining.drawRange(item);
+
+						// 학군단 1번째항목 분리학군단 1번쨰항목 제출여부 = 미제출 선택되게
+						$('#registerTraining').find("#s_hakgundanCd").prop("selectedIndex", 1);
+						$('#registerTraining').find("#s_bunriHakgundanCd").prop("selectedIndex", 1);
+						$('#registerTraining').find("#s_submitYn").prop("selectedIndex", 2);
+					}
+				});
+			},
+			
+			initGrid02 : function(resultList) {
+				if (registerTraining.dataView02) registerTraining.dataView02.destroy();
+				if (registerTraining.grid02) registerTraining.grid02.destroy();
 				
-				damdangGbList : [],
-				sodaeCdList : [],
-	
-				initGrid01 : function() {
-					if (registerTraining.dataView01) registerTraining.dataView01.destroy();
-					if (registerTraining.grid01) registerTraining.grid01.destroy();
+				registerTraining.columns02 = [
+					{id: "no"			,name: "No."		,field: "no"			,maxWidth:  40	,cssClass: "text-center",resizable: false	,sortable: false},
+					{id: "rankCd"		,name: "등급코드"		,field: "rankCd"		,minWidth:  80	,cssClass: "text-center",resizable: true	,sortable: false},
+					{id: "rankNm"		,name: "등급명"		,field: "rankNm"		,minWidth: 100	,cssClass: ""			,resizable: true	,sortable: false	,editor: Slick.Editors.Text},
+					{id: "rankNaeyong"	,name: "등급별 평가기준"	,field: "rankNaeyong"	,minWidth: 200	,cssClass: ""			,resizable: true	,sortable: false	,editor: Slick.Editors.Text},
+					{id: "baejeomBiyul"	,name: "배점비율"		,field: "baejeomBiyul"	,minWidth:  80	,cssClass: "text-center",resizable: false	,sortable: false	,editor: Slick.Editors.Float	,inputFormat: "num-dot"},
+				];
 
-					registerTraining.columns01 = [
-						{ id: "no", name: "No.", field: "no", width: 40, cssClass: "text-center", resizable: false, sortable: false },
-						{ id: "gwamokNm", name: "과목명", field: "gwamokNm", width: 150, cssClass: "", resizable: true, sortable: false, formatter: mergeFormatter },
-						{ id: "gwajeNoNm", name: "세부과제", field: "gwajeNoNm", width: 250, cssClass: "", resizable: true, sortable: false },
-						{ id: "panjeongMethod", name: "평가", field: "panjeongMethod", width: 80, cssClass: "text-center", resizable: true, sortable: false,
-							formatter: function(row, cell, value, columnDef, dataContext) {
-								if(value == "01") return "절대평가";
-								else if(value == "02") return "상대평가";
-								else return "";
-							}
-						},
-						{ id: "baejeom", name: "점수", field: "baejeom", width: 60, cssClass: "text-center", resizable: true, sortable: false }
-					];
+				// instantiate SlickGrid and SlickDataView
+				registerTraining.dataView02 = new Slick.Data.DataView({ inlineFilters: true });
+				registerTraining.grid02 = new Slick.Grid("#registerTraining-myGrid02", registerTraining.dataView02, registerTraining.columns02, registerTraining.options02);
+				registerTraining.grid02.setSelectionModel(new Slick.RowSelectionModel());
 
-					// 컬럼 너비 합계 계산
-					var totalWidth = registerTraining.columns01.reduce(function(acc, col) {
-						return acc + (col.width || 0) +2;
-					}, 0);
-
-					// 그리드 옵션 수정
-					registerTraining.options01.forceFitColumns = false;  // 컬럼 너비 고정
-
-					// 컨테이너와 그리드 스타일 설정
-					var gridContainer = $("#registerTraining-myGrid01");
-					var parentContainer = $("#registerTraining-myContainer01");
-					
-					// 컨테이너 스타일 설정
-					parentContainer.css({
-						"width": totalWidth + "px",
-						"min-width": totalWidth + "px",
-						"max-width": totalWidth + "px",
-						"overflow": "hidden"
-					});
-					
-					gridContainer.css({
-						"width": totalWidth + "px",
-						"min-width": totalWidth + "px",
-						"max-width": totalWidth + "px"
-					});
-
-					// Grid 초기화
-					registerTraining.dataView01 = new Slick.Data.DataView({ inlineFilters: true });
-					registerTraining.grid01 = new Slick.Grid(
-						gridContainer[0], 
-						registerTraining.dataView01, 
-						registerTraining.columns01, 
-						registerTraining.options01
-					);
-
-					registerTraining.grid01.setSelectionModel(new Slick.RowSelectionModel());
-
-					// Resizer 플러그인 설정
-					registerTraining.resizer01 = new Slick.Plugins.Resizer({
-						container: '#registerTraining-myContainer01',
-						rightPadding: 0,
-						bottomPadding: 30,
-						minHeight: 180,
-						minWidth: totalWidth,
-						maxWidth: totalWidth
-					});
-					registerTraining.grid01.registerPlugin(registerTraining.resizer01);
-
-					// 총 건수 초기화
-					$('#registerTraining').find('#rowCnt01').text("총 0 건");
-
-					// 이벤트 핸들러는 기존 코드 유지
-					registerTraining.dataView01.onRowsOrCountChanged.subscribe(function (e, args) {
-						registerTraining.grid01.updateRowCount();
-						registerTraining.grid01.render();
-						$('#registerTraining').find('#rowCnt01').text("총 " + args.itemCount + " 건");
-					});
-
-					registerTraining.dataView01.onRowsChanged.subscribe(function (e, args) {
-						registerTraining.grid01.invalidateRows(args.rows);
-						registerTraining.grid01.render();
-					});
-
-					registerTraining.grid01.onSort.subscribe(function (e, args) {
-						var sortCol = args.sortCol.field;
-						registerTraining.dataView01.sort(comparer, args.sortAsc);
-					});
-
-					registerTraining.grid01.onCellChange.subscribe(function (e, args) {
-						if (args.item.stat == "R") registerTraining.dataView01.items[args.row].stat = "U";
-					});
-
-					registerTraining.grid01.onSelectedRowsChanged.subscribe(function (e, args) {
-						var item = registerTraining.dataView01.getItem(args.rows[0]);
-					});
-
-					registerTraining.grid01.onDblClick.subscribe(function (e, args) {
-						var item = registerTraining.dataView01.getItem(args.rows[0]);
-						if (item) {
-							console.log(item);
-						}
-					});
-				},
-	
-				initGridAll : function() {
-					this.initGrid01();
-					// registerTraining.initGrid02();
-				},
-	
-				//---------------------------------------------------
-				// 리스트 조회
-				//---------------------------------------------------
-				selectList01 : function() {
-					openModalPopup('searchUserModal');
-					$("#searchUserModal").find(".confirm").on("click", function(e) {
-						if (searchUserModal.setReturnItem()) {
-							var returnItem = searchUserModal.returnItem;
-							
-							// 사용자 ID와 이름 설정
-							$('#registerTraining').find("#s_userId").val(returnItem.userId);
-							$('#registerTraining').find("#s_userNm").val(returnItem.userNm);
-							closeModalPopup('searchUserModal');
-						}
-					});
-				},
-				selectList02 : function() {
-					openModalPopup('searchSubjectModal');
-					$("#searchSubjectModal").find(".confirm").on("click", function(e) {
-						if (searchSubjectModal.setReturnItem()) {
-							var returnItem = searchSubjectModal.returnItem;
-							
-							// 과목 코드와 과목명 설정
-							$('#registerTraining').find("#s_gwamokCd").val(returnItem.gwamokCd);
-							$('#registerTraining').find("#s_gwamokNm").val(returnItem.gwamokNm);
-							closeModalPopup('searchSubjectModal');
-						}
-					});
-				},
-				selectList03 : function() {
-					var ajaxOption = {
-						url : contextRoot + "/assessment/assessment/standard/registerChecklist/selectSubjectList.do",
-						data : {
-							s_year: $('#registerTraining').find("#s_year").val(),
-							s_gwajeongGb: $('#registerTraining').find("#s_gwajeongGb").val(),
-							s_hunryeonChasu: $('#registerTraining').find("#s_hunryeonChasu").val(),
-							adminYn: "${LoginUserVO.assessmentAdminYn}",
-							userId: "${LoginUserVO.userId}"
-						},
-						success : function(responseData) {
-							if (responseData && responseData.resultList) {
-								var resultList = responseData.resultList;
-								// 결과 데이터 처리
-								// NYEONDO, GWAJEONG_GB, CHASU, GWAMOK_CD, GWAJE_CD, GWAJE_NO, 
-								// GWAJE_NM, GWAJE_NO_NM, BAEJEOM, BIGO, GWAMOK_NM, PANJEONG_METHOD 사용 가능
-								registerTraining.selectList03Callback(responseData, resultList);
-							}
-						}
-					};
-					ajaxRequest(ajaxOption);
-				},
-				// resultList 데이터에 맞춰 그리드 행을 추가하는 콜백 함수
-				selectList03Callback : function(responseData, resultList) {
-					// 그리드 초기화
-					registerTraining.initGrid01();
-					
-					// 각 행에 필요한 값 추가 (stat, id, no, sort)
-					for (var i = 0; i < resultList.length; i++){
-						resultList[i].stat = "R";
-						resultList[i].id = "id_" + i;
-						resultList[i].no = i + 1;
-						resultList[i].sort = resultList[i].sort ? resultList[i].sort + "" : "";
-					}
-					
-					// DataView 업데이트
-					registerTraining.dataView01.beginUpdate();
-					registerTraining.dataView01.setItems(resultList);
-					registerTraining.dataView01.endUpdate();
-					
-					// 그리드에 포커스 및 활성 셀 설정
-					registerTraining.grid01.setFocus();
-					registerTraining.grid01.invalidate();
-					registerTraining.grid01.setActiveCell(0, 0);
+				var detailAreaHeight = $('#registerTraining').find('#detailArea').height();
+				registerTraining.resizer02 = new Slick.Plugins.Resizer({
+					container: '#registerTraining-myContainer02', // DOM element selector, can be an ID or a class name
+				
+					// optionally define some padding and dimensions
+					rightPadding: 0,    // defaults to 0
+					bottomPadding: 30,  // defaults to 20
+					minHeight: 100,     // defaults to 180
+					minWidth: 300,      // defaults to 300
+				
+					// you can also add some max values (none by default)
+					// maxHeight: 1000
+					// maxWidth: 2000
 				}
+				// the 2nd argument is an object and is optional
+				// you could pass fixed dimensions, you can pass both height/width or a single dimension (passing both would obviously disable the auto-resize completely)
+				// for example if we pass only the height (as shown below), it will use a fixed height but will auto-resize only the width
+				// { height: 300 }
+				);
+				registerTraining.grid02.registerPlugin(registerTraining.resizer02);
+				
+				// 총 건수 초기화
+				$('#registerTraining').find('#rowCnt02').text("총 0 건");
+				
+				// 헤더 grouping 함수 있는 경우 실행
+				if (registerTraining.createHeaderRow03) registerTraining.createHeaderRow03();	    
+
+				//---------------------------------------------------
+				// 그리드 이벤트 처리
+				//---------------------------------------------------
+				registerTraining.dataView02.onRowsOrCountChanged.subscribe(function (e, args) {
+					registerTraining.grid02.updateRowCount();
+					registerTraining.grid02.render();
+					
+					// 총 건수 표시
+					$('#registerTraining').find('#rowCnt02').text("총 " + args.itemCount + " 건");
+				});
+				
+				registerTraining.dataView02.onRowsChanged.subscribe(function (e, args) {
+					registerTraining.grid02.invalidateRows(args.rows);
+					registerTraining.grid02.render();
+				});
+				
+				registerTraining.grid02.onSort.subscribe(function (e, args) {
+					sortCol = args.sortCol.field;
+					
+					// using native sort with comparer
+					registerTraining.dataView02.sort(comparer, args.sortAsc);
+				});
+
+				registerTraining.grid02.onCellChange.subscribe(function (e, args) {
+					// 해당 Row의 stat="R" 이면 "U"로 변경
+					if (args.item.stat == "R") registerTraining.dataView02.items[args.row].stat = "U";
+				});
+				
+				registerTraining.grid02.onSelectedRowsChanged.subscribe(function (e, args) {
+					var item = registerTraining.dataView02.getItem(args.rows[0]);
+				});
+7
+				registerTraining.grid02.onDblClick.subscribe(function (e, args) {
+					var item = registerTraining.dataView02.getItem(args.rows[0]);
+					if (item) {
+						// registerTraining.selectList04(item);
+					}
+				});
+			},
+			initGridAll : function() {
+				this.initGrid01();
+				this.initGrid02();
+			},
+
+			//---------------------------------------------------
+			// 리스트 조회
+			//---------------------------------------------------
+			selectList01 : function() {
+				openModalPopup('searchUserModal');
+				$("#searchUserModal").find(".confirm").on("click", function(e) {
+					if (searchUserModal.setReturnItem()) {
+						var returnItem = searchUserModal.returnItem;
+						
+						// 사용자 ID와 이름 설정
+						$('#registerTraining').find("#s_userId").val(returnItem.userId);
+						$('#registerTraining').find("#s_userNm").val(returnItem.userNm);
+						closeModalPopup('searchUserModal');
+					}
+				});
+			},
+			selectList02 : function() {
+				openModalPopup('searchSubjectModal');
+				$("#searchSubjectModal").find(".confirm").on("click", function(e) {
+					if (searchSubjectModal.setReturnItem()) {
+						var returnItem = searchSubjectModal.returnItem;
+						
+						// 과목 코드와 과목명 설정
+						$('#registerTraining').find("#s_gwamokCd").val(returnItem.gwamokCd);
+						$('#registerTraining').find("#s_gwamokNm").val(returnItem.gwamokNm);
+						closeModalPopup('searchSubjectModal');
+					}
+				});
+			},
+			selectList03 : function() {
+				var hunryeonChasu = $('#registerTraining').find("#s_hunryeonChasu").val();
+				var gwamokCd = $('#registerTraining').find("#s_gwamokCd").val();
+
+				if (!hunryeonChasu) {
+					alert("훈련명을 선택하세요.");
+					$('#registerTraining').find("#s_hunryeonChasu").focus();
+					return;
+				}
+				// 조회 실행
+				var ajaxOption = {
+					url : contextRoot + "/assessment/assessment/standard/registerChecklist/selectSubjectList.do",
+					data : {
+						s_year: $('#registerTraining').find("#s_year").val(),
+						s_gwajeongGb: $('#registerTraining').find("#s_gwajeongGb").val(),
+						s_hunryeonChasu: hunryeonChasu,
+						adminYn: "${LoginUserVO.assessmentAdminYn}",
+						userId: "${LoginUserVO.userId}"
+					},
+					success : function(responseData) {
+						if (responseData && responseData.resultList) {
+							var resultList = responseData.resultList;
+							registerTraining.selectList03Callback(responseData, resultList);
+						}
+					}
+				};
+				ajaxRequest(ajaxOption);
+			},
+			//resultList 데이터에 맞춰 그리드 행을 추가하는 콜백 함수
+			selectList03Callback : function(responseData, resultList) {
+				registerTraining.initGrid01();
+				var count = 0;
+
+				for (var i = 0; i < resultList.length; i++) {
+					(function(item, idx) {
+						var ajaxOption = {
+							url : contextRoot + "/assessment/assessment/standard/registerChecklist/selectSubjectDetailList.do",
+							data : {
+								nyeondo   : $('#registerTraining').find("#s_year").val(),
+								gwajeongGb: $('#registerTraining').find("#s_gwajeongGb").val(),
+								chasu     : $('#registerTraining').find("#s_hunryeonChasu").val(),
+								gwamokCd  : item.gwamokCd,
+								gwajeCd   : item.gwajeCd
+							},
+							success : function(responseData) {
+								item.subList = responseData.resultList || [];
+								if(item.subList.length > 0){
+									item.sebuGwajeCd = item.subList[0].sebuGwajeCd;
+									item.subList.forEach(function(subItem) {
+										for (var key in subItem) {
+											if (subItem.hasOwnProperty(key)) {
+												item[key] = subItem[key];
+											}
+										}
+									});
+								} else {
+									item.sebuGwajeCd = "";  // 없을 경우 공백 처리
+								}
+								count++;
+
+								// 모든 세부과제가 다 불러졌을 때만 grid 갱신
+								if (count === resultList.length) {
+									for (var j = 0; j < resultList.length; j++){
+										resultList[j].stat = "R";	
+										resultList[j].id = "id_" + j;
+										resultList[j].no = j + 1;
+										resultList[j].sort = resultList[j].sort ? resultList[j].sort + "" : "";
+									}
+
+									registerTraining.dataView01.beginUpdate();
+									registerTraining.dataView01.setItems(resultList);
+									registerTraining.dataView01.endUpdate();
+									registerTraining.grid01.setFocus();
+									registerTraining.grid01.invalidate();
+									registerTraining.grid01.setActiveCell(0, 0);
+								}
+							}
+						};
+						ajaxRequest(ajaxOption);
+					})(resultList[i], i);
+				}
+			},
+			drawSebu : function(item) {
+				// 기존 텍스트 설정
+				$('#registerTraining').find("#pyeonggaNaeyong").text(item.pyeonggaNaeyong);
+				$('#registerTraining').find("#panjeongMethod").text(item.panjeongMethod == "01" ? "절대평가" : item.panjeongMethod == "02" ? "상대평가" : item.inputMethod);
+				$('#registerTraining').find("#baejeom").text(item.baejeom);
+				$('#registerTraining').find("#pyeonggaGbNm").prop("checked", item.pyeonggaGbNm === 'Y');
+				$('#registerTraining').find("#pyeonggaGb").text(item.pyeonggaGbNm === 'Y' ? '사용' : '미사용');
+				$('#registerTraining').find("#gamjeomScore").text(item.gamjeomJeomsu ? item.gamjeomJeomsu + "점" : '');
+				$('#registerTraining').find("#inputMethodNm").text(item.inputMethodNm);
+				$('#registerTraining').find("#gamjeomUse").prop("checked", item.gamjeomUse === 'Y');
+				$('#registerTraining').find("#gamjeomUseNm").text(item.gamjeomUse === 'Y' ? '사용' : '미사용');
+
+
+				// 모든 체크박스 초기화
+				const checkboxes = $('#registerTraining').find(".form-check-input");
+				checkboxes.prop('checked', false);
+
+				// gwajeTeukseong 값에 따라 해당 체크박스 체크
+				if (item.gwajeTeukseong) {
+					const checkboxMap = {
+						'01': 0, // L&T
+						'02': 1, // 행동화
+						'03': 2, // 토의
+						'04': 3, // 과제물
+						'05': 4  // 요약
+						// 후행평가는 별도 처리 필요시 '06': 5 추가
+					};
+
+					const index = checkboxMap[item.gwajeTeukseong];
+					if (index !== undefined) {
+						checkboxes.eq(index).prop('checked', true);
+					}
+				}
+			},
+			drawRank : function(item) {
+				var ajaxOption = {
+					url : contextRoot + "/assessment/assessment/standard/registerChecklist/selectRankList.do",
+					data : {
+						nyeondo   : $('#registerTraining').find("#s_year").val(),
+						gwajeongGb: $('#registerTraining').find("#s_gwajeongGb").val(),
+						chasu     : $('#registerTraining').find("#s_hunryeonChasu").val(),
+						gwamokCd  : item.gwamokCd,
+						gwajeCd   : item.gwajeCd,
+						sebuGwajeCd : item.sebuGwajeCd
+					},
+					success : function(responseData) {
+						registerTraining.drawRankCallback(responseData, responseData.resultList || []);
+					}
+				};
+				ajaxRequest(ajaxOption);
+			},
+
+			drawRankCallback : function(responseData, resultList) {
+				// console.log("rank item:", resultList);
+				registerTraining.initGrid02(resultList);   // resultList를 넘겨야 함
+
+				for (var j = 0; j < resultList.length; j++){
+					resultList[j].stat = "R";	
+					resultList[j].id = "id_" + j;
+					resultList[j].no = j + 1;
+				}
+
+				registerTraining.dataView02.beginUpdate();
+				registerTraining.dataView02.setItems(resultList);
+				registerTraining.dataView02.endUpdate();
+				registerTraining.grid02.setFocus();
+				registerTraining.grid02.invalidate();
+				registerTraining.grid02.setActiveCell(0, 0);
+			},
+			drawRange : function(item) {
+				// selectDamdanglList(item);
+				// console.log("range item:", item);
 			}
-		})
-	</script>
+		}
+	})
+</script>
