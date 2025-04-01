@@ -56,7 +56,7 @@
               and decode(Z.SODAE_CD, '00000000', HR.PS_JUNGDAE, substr(SODAE_CD, 1, 4) || '0000') = HR.PS_JUNGDAE
               and decode(Z.GWAJE_CD, '00', #{gwajeCd}, Z.GWAJE_CD) = #{gwajeCd}
               and decode(Z.SEBU_GWAJE_CD, '00000', #{sebuGwajeCd}, Z.SEBU_GWAJE_CD) = #{sebuGwajeCd}
-              and Z.USER_ID = #{sUserId}) and #{sUserId} <> '') or 1 = 1)
+              and Z.USER_ID = #{sUserId}) and #{sUserId} <![CDATA[ <> ]]> '') or 1 = 1)
       and HR.PS_SODAE = #{sSodaeCd}
       and HR.PS_BUNDAE = #{sBundaeCd}
       and ((exists (select *
@@ -69,7 +69,7 @@
               and decode(Z.SODAE_CD, '00000000', HR.PS_SODAE, substr(SODAE_CD, 1, 6) || '00') = HR.PS_SODAE
               and decode(Z.GWAJE_CD, '00', #{gwajeCd}, Z.GWAJE_CD) = #{gwajeCd}
               and decode(Z.SEBU_GWAJE_CD, '00000', #{sebuGwajeCd}, Z.SEBU_GWAJE_CD) = #{sebuGwajeCd}
-              and Z.USER_ID = #{sUserId}) and #{sUserId} <> '') or 1 = 1)
+              and Z.USER_ID = #{sUserId}) and #{sUserId} <![CDATA[ <> ]]> '') or 1 = 1)
       and SS.NYEONDO = SG.NYEONDO
       and SS.GWAJEONG_GB = SG.GWAJEONG_GB
       and SS.CHASU = SG.CHASU
@@ -180,5 +180,6 @@
       and HR.IPGYO_SANGTAE in ('10', '99')
       order by nvl(PS_DAEDAE, 'Z'), GYOBEON, SAGWAN_NO
     </otherwise>
+    </choose>
     </select>
 </mapper>
