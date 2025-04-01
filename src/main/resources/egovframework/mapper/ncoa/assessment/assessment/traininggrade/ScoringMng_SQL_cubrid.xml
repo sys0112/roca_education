@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+<mapper namespace="assessment.assessment.traininggrade">
+
+	<!-- 공지리스트 가져오기 -->
+	<select id="selectScoringMngList" parameterType="map" resultType="egovMap">
+			select NYEONDO
+			      ,GWAJEONG_GB
+			      ,CHASU
+			      ,TO_NUMBER(JUCHA) as JUCHA
+			      ,START_DT
+			      ,END_DT
+			      ,BIGO
+			      ,TO_NUMBER(JIPGYE_CHASU) as JIPGYE_CHASU
+			  from AA_SANGBEOL_JUCHA_M
+			 where 1 = 1
+			   and NYEONDO = #{s_year}
+			   and GWAJEONG_GB = #{s_gwajeongGb}
+			   and CHASU = #{s_chasu}
+			order by JUCHA
+	</select>
+	
+	<update id="saveScoringMng" parameterType="map">
+		<foreach collection="dataList" item="item" separator=";">
+			<if test='item.stat == "C"'>
+				insert into AA_SANGBEOL_JUCHA_M				
+				(
+					NYEONDO, GWAJEONG_GB, CHASU, JUCHA, UPDATE_ID, 
+					UPDATE_DT, UPDATE_PG, UPDATE_IP, INPUT_ID, INPUT_DT, 
+					START_DT, END_DT, BIGO, JIPGYE_CHASU
+				)
+				VALUES
+				(
+				    #{item.nyeondo},#{item.gwajeongGb},#{item.chasu}, LPAD(#{item.jucha}, 2, '0'), #{item.updateId} , 
+				    SYSTIMESTAMP, #{item.updatePg}, #{item.updateIp}, #{item.inputId}, SYSTIMESTAMP,
+				    #{item.startDt}, #{item.endDt}, #{item.bigo}, LPAD(#{item.jipgyeChasu}, 2, '0')
+				)
+			</if>
+			<if test='item.stat == "U"'>
+				update AA_SANGBEOL_JUCHA_M
+				   set UPDATE_ID = #{item.updateId}
+				      ,UPDATE_DT = SYSTIMESTAMP
+				      ,UPDATE_PG = #{item.updatePg}
+				      ,UPDATE_IP = #{item.updateIp}
+				      ,NYEONDO = #{item.nyeondo}
+				      ,GWAJEONG_GB = #{item.gwajeongGb}
+				      ,CHASU = #{item.chasu}
+				      ,JUCHA = #{item.jucha}
+				      ,START_DT = #{item.startDt}
+				      ,END_DT = #{item.endDt}
+				      ,JIPGYE_CHASU = LPAD(#{item.jipgyeChasu}, 2, '0')
+				      ,BIGO = #{item.bigo}
+				 where 1 = 1
+				   and NYEONDO = #{item.nyeondo}
+				   and GWAJEONG_GB = #{item.gwajeongGb}
+				   and CHASU = #{item.chasu}
+				   and LPAD(JUCHA, 2, '0') = LPAD(#{item.jucha}, 2, '0')
+			</if>
+		</foreach>
+	</update>
+
+	<!-- 주차 삭제 -->
+	<delete id="deleteScoringMng" parameterType="map" >
+			delete from AA_SANGBEOL_JUCHA_M
+			 where NYEONDO = #{nyeondo}
+			   and GWAJEONG_GB = #{gwajeongGb}
+			   and CHASU = #{chasu}
+			   and JUCHA = LPAD(#{jucha}, 2, '0')	
+	</delete>		
+	
+	<delete id="deleteBatchScoringMng" parameterType="map" >
+			delete from AA_SANGBEOL_JUCHA_M
+			 where NYEONDO = #{nyeondo}
+			   and GWAJEONG_GB = #{gwajeongGb}
+	</delete>		
+
+</mapper>

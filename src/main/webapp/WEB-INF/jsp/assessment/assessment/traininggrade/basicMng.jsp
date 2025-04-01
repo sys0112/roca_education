@@ -432,7 +432,7 @@ var traininggradeBasicMng = {
 
 			var item = traininggradeBasicMng.dataView01.getItem(args.row);
 			
-			console.log("choice : ", item);
+			//console.log("choice : ", item);
 			traininggradeBasicMng.choiceRow = item;
 	    	    	
 			// 신규(C) 아니면 return
@@ -464,7 +464,7 @@ var traininggradeBasicMng = {
 	//---------------------------------------------------
 	selectList01 : function() {
 		
-		console.log("call selectList01");
+//		console.log("call selectList01");
 
 		traininggradeBasicMng.nyeondo 		= $("#traininggradeBasicMng").find("#s_year").val();
 		traininggradeBasicMng.gwajeongGb 	= $("#traininggradeBasicMng").find("#s_gwajeongGb").val();
@@ -488,7 +488,7 @@ var traininggradeBasicMng = {
 		
 		traininggradeBasicMng.data01 = resultList;
 		
-		console.log("selectListCallback01 : ", resultList);
+//		console.log("selectListCallback01 : ", resultList);
 		
 		// stat, id, No. 설정
 		for (var i = 0; i < traininggradeBasicMng.data01.length; i++){
@@ -550,7 +550,7 @@ var traininggradeBasicMng = {
 	fetchData : async function (url, data, method = "POST") {
 	    try {
 	    	
-	    	console.log("data : ", data);
+//	    	console.log("data : ", data);
 	        const response = await fetch(url, {
 	            method: method,
 	            body: JSON.stringify(data) 
@@ -568,7 +568,7 @@ var traininggradeBasicMng = {
 	},
 	rowDelete01 : function() {
 		
-		console.log("call rowDelete01");
+//		console.log("call rowDelete01");
 		
 		if (traininggradeBasicMng.grid01.data.items.length == 0) {
 			warningModal.show("확인", "삭제할 데이터가 없습니다.");
@@ -590,8 +590,8 @@ var traininggradeBasicMng = {
 				return;
 			}
 			
-			console.log("1000000111 activeRow : " + activeRow);
-			console.log(traininggradeBasicMng.grid01.data.items[activeRow]);
+//			console.log("1000000111 activeRow : " + activeRow);
+//			console.log(traininggradeBasicMng.grid01.data.items[activeRow]);
 			
 			confirmModal.show("삭제확인", "[" + traininggradeBasicMng.grid01.data.items[activeRow].jucha + "주차]를 삭제 하시겠습니까?");
 			$("#confirmModal").find(".confirm").off("click").on("click", async function() {
@@ -817,10 +817,10 @@ var traininggradeBasicMng = {
 	},
 	
 	btnBatchCallback10 : function(responseData, resultList) {
-		console.log("responseData : ", responseData);
+//		console.log("responseData : ", responseData);
 		var cnt = responseData.resultCode;
 		
-		console.log("gogogo choice comform  : " + cnt)
+//		console.log("gogogo choice comform  : " + cnt)
  		if( cnt > 0 ) { //있는 경우 - 진행할지 여부 확인  - 진행으로 결정한 경우
  			confirmModal.show("삭제확인", "이미 생성된 주차가 있습니다.\n삭제 후 재생성하시겠습니까?");
  		
@@ -857,7 +857,7 @@ var traininggradeBasicMng = {
 					};
 					ajaxRequest(ajaxOption); 
 				});
- 				console.log("deleteInsertBatchMng.do out");
+// 				console.log("deleteInsertBatchMng.do out");
  			});	 			
  		}		
 		
