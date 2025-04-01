@@ -41,8 +41,8 @@ public class ScoringMngController {
 		return "assessment/assessment/traininggrade/scoringMng";
 	}
 
-	@RequestMapping(value = "/assessment/assessment/traininggrade/selectScoringMngList.do")
-	public @ResponseBody ReturnHashMap selectScoringMngList(ParamMap paramMap) {
+	@RequestMapping(value = "/assessment/assessment/traininggrade/selectScoringMngTitle.do")
+	public @ResponseBody ReturnHashMap selectScoringMngTitle(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
 //		 사용자권한 처리
@@ -53,7 +53,7 @@ public class ScoringMngController {
 			return resultMap;
 		}
 
-		resultMap = ScoringMngService.selectScoringMngList(paramMap);
+		resultMap = ScoringMngService.selectScoringMngTitle(paramMap);
 
 		return resultMap;
 	}

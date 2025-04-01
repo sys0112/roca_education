@@ -27,10 +27,10 @@ public class ScoringMngService {
 	private final String SQLNAMESPACE = "assessment.assessment.traininggrade.scoringMng";
 	
 	// 공지사항 리스트 가져오기
-	public ReturnHashMap selectScoringMngList(ParamMap paramMap) {
+	public ReturnHashMap selectScoringMngTitle(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 		
-		List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectScoringMngList", paramMap);
+		List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectScoringMngTitle", paramMap);
 
 		resultMap.put("resultList", resultList);
 

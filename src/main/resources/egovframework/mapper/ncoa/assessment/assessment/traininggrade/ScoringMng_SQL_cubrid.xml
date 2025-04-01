@@ -4,21 +4,24 @@
 <mapper namespace="assessment.assessment.traininggrade">
 
 	<!-- 공지리스트 가져오기 -->
-	<select id="selectScoringMngList" parameterType="map" resultType="egovMap">
-			select NYEONDO
-			      ,GWAJEONG_GB
-			      ,CHASU
-			      ,TO_NUMBER(JUCHA) as JUCHA
-			      ,START_DT
-			      ,END_DT
-			      ,BIGO
-			      ,TO_NUMBER(JIPGYE_CHASU) as JIPGYE_CHASU
-			  from AA_SANGBEOL_JUCHA_M
-			 where 1 = 1
-			   and NYEONDO = #{s_year}
-			   and GWAJEONG_GB = #{s_gwajeongGb}
-			   and CHASU = #{s_chasu}
-			order by JUCHA
+	<select id="selectScoringMngTitle" parameterType="map" resultType="egovMap">
+		select A.NYEONDO
+		      ,A.GWAJEONG_GB
+		      ,A.CHASU
+		      ,A.GWAMOK_CD
+		      ,B.GWAMOK_NM
+		      ,A.BAEJEOM
+		      ,A.BIGO
+		      ,A.PANJEONG_METHOD
+		      ,A.PANJEONG_METHOD as OLD_PANJEONG_METHOD
+		  from AA_GAESEOLGWAMOK_M A
+		  	  ,AA_GWAMOK_C B
+		 where 1 = 1
+		   and A.GWAMOK_CD = B.GWAMOK_CD
+		   and A.NYEONDO = #{s_year}
+		   and A.GWAJEONG_GB = #{s_gwajeong_gb}
+		   and A.CHASU = #{s_hunryeon_chasu}
+		   and A.GWAMOK_CD = #{g_gwamok_cd}
 	</select>
 	
 	<update id="saveScoringMng" parameterType="map">
