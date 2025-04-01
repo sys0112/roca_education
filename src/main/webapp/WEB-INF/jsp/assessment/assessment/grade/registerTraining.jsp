@@ -351,8 +351,6 @@
 								$('#registerTraining').find("#s_psJungdae").empty()
 								$('#registerTraining').find("#s_psSodae").empty()
 								$('#registerTraining').find("#s_psBundae").empty()
-
-								$('#registerTraining').find("#s_psDaedae").trigger('change');
 							}
 					}); 
 				}
@@ -416,7 +414,6 @@
 						$('#registerTraining').find("#s_psJungdae").empty()
 						$('#registerTraining').find("#s_psSodae").empty()
 						$('#registerTraining').find("#s_psBundae").empty()
-						$('#registerTraining').find("#s_psDaedae").trigger('change');
 					}
 				});
 		});
@@ -469,6 +466,8 @@
 			registerTraining.selectList03();
 		});
 		
+		$('#registerTraining').find("#s_psDaedae").trigger('change');
+								
 		function mergeFormatter(row, cell, value, columnDef, dataContext) {
 		// 첫 번째 행이 아니고, 이전 행의 gwamokNm과 동일하면 빈 문자열 반환
 			if (row > 0) {
