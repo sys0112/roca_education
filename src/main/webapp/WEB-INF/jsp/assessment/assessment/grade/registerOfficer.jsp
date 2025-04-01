@@ -339,6 +339,7 @@
 					,s_year      : $('#registerOfficer').find("#s_year").val()
 					,s_gwajeongGb: $('#registerOfficer').find("#s_gwajeongGb").val(),
 					callbackFunc : function() {
+						$('#registerOfficer').find('#s_psDaedae').empty()
 						$('#registerOfficer').find('#s_psDaedae').setNdaeCodeList({
 							labelField:'daedaeNm',
 							valueField:'daedaeCd',
@@ -346,6 +347,13 @@
 							s_year 	   : $('#registerOfficer').find("#s_year").val(),
 							s_gwajeongGb  : $('#registerOfficer').find("#s_gwajeongGb").val(),
 							s_chasu       : $('#registerOfficer').find("#s_hunryeonChasu").val(),
+							callbackFunc:function(){
+								$('#registerOfficer').find("#s_psJungdae").empty()
+								$('#registerOfficer').find("#s_psSodae").empty()
+								$('#registerOfficer').find("#s_psBundae").empty()
+
+								$('#registerOfficer').find("#s_psDaedae").trigger('change');
+							}
 					}); 
 				}
 			});
@@ -391,26 +399,35 @@
 					,labelField  : 'hunryeonNm'
 					,s_year      : $('#registerOfficer').find("#s_year").val()
 					,s_gwajeongGb: $('#registerOfficer').find("#s_gwajeongGb").val()
-				});
+				})
 			}
 		});
 
 		$('#registerOfficer').find("#s_hunryeonChasu").on("change", function() {
-			$('#registerOfficer').find('#s_psDaedae').setNdaeCodeList({
-				labelField:'daedaeNm',
-				valueField:'daedaeCd',
-				daedae_gb: '01',
-				s_year: $('#registerOfficer').find("#s_year").val(),
-				s_gwajeongGb: $('#registerOfficer').find("#s_gwajeongGb").val(),
-				s_chasu: $('#registerOfficer').find("#s_hunryeonChasu").val()
-			});
+			$('#registerOfficer').find('#s_psDaedae').empty()
+				$('#registerOfficer').find('#s_psDaedae').setNdaeCodeList({
+					labelField:'daedaeNm',
+					valueField:'daedaeCd',
+					gubun : '01',
+					s_year 	   : $('#registerOfficer').find("#s_year").val(),
+					s_gwajeongGb  : $('#registerOfficer').find("#s_gwajeongGb").val(),
+					s_chasu       : $('#registerOfficer').find("#s_hunryeonChasu").val(),
+					callbackFunc:function(){
+						$('#registerOfficer').find("#s_psJungdae").empty()
+						$('#registerOfficer').find("#s_psSodae").empty()
+						$('#registerOfficer').find("#s_psBundae").empty()
+						$('#registerOfficer').find("#s_psDaedae").trigger('change');
+					}
+				});
 		});
 
 		$('#registerOfficer').find("#s_psDaedae").on("change", function() {
-			console.log("s_psDaedae");
+			console.log("changed")
 			const daedaeCd = $(this).val();
 			if (!daedaeCd) return; // 선택 안 했으면 스킵
-
+			$('#registerOfficer').find('#s_psJungdae').empty()
+			$('#registerOfficer').find('#s_psSodae').empty()
+			$('#registerOfficer').find('#s_psBundae').empty()
 			// --- 반드시 선택된 후에만 ---
 			$('#registerOfficer').find('#s_psJungdae').setNdaeCodeList({
 				labelField:'daedaeNm',
@@ -440,6 +457,8 @@
 				s_daedaeCd: $('#registerOfficer').find("#s_psDaedae").val(),
 			});
 		});
+		
+		$('#registerOfficer').find("#s_psDaedae").on("change", updateJungdaeSodaeBundae);
 
 		// 조회
 		$('#registerOfficer').find("#btnSelect01").on("click", function() {
