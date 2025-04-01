@@ -442,9 +442,12 @@ $.fn.sethakgunCodeList = function(params) {
 		url : url,
 		data : { 
 			gubun : params.gubun
+			,gwonyeok_gb : params.gwonyeok_gb
+			,hakgundan_cd : params.hakgundan_cd
 		}, 
 		showsLoadingImage : false,
 		success : function (responseData, resultList) {
+			console.log(params.gubun,":",responseData)
 			var labelField = params.labelField || 'NAME';
 			var valueField = params.valueField || 'CODE';
 			

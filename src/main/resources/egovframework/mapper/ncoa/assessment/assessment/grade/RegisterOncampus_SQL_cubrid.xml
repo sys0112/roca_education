@@ -5,18 +5,18 @@
   <select id="selectHakgundanList" parameterType="map" resultType="egovMap">
       <choose>
         <when test="gubun == 'HAKGUNDAN'">
-          SELECT HR.HAKGUNDAN_CD AS CODE, RA.HAKGUNDAN_NM AS NAME
-          FROM AA_HUNRYEON_DAESANG_M HR
-          INNER JOIN RA_HAKGUNDAN_M RA
-          ON HR.HAKGUNDAN_CD = RA.HAKGUNDAN_CD
-          GROUP BY HR.HAKGUNDAN_CD, RA.HAKGUNDAN_NM
+          select HAKGUNDAN_CD, HAKGUNDAN_NM
+          from RA_HAKGUNDAN_M
+          where 1=1
+          and gwonyeok_gb = #{gwonyeok_gb}
+          and sayong_yn = 'Y'
         </when>
         <when test="gubun == 'BUNRI'">
-          SELECT HR.HAKGUNDAN_CD_SUB AS CODE, RA.HAKGUNDAN_NM AS NAME
-          FROM AA_HUNRYEON_DAESANG_M HR
-          INNER JOIN RA_HAKGUNDAN_M RA
-          ON HR.HAKGUNDAN_CD_SUB = RA.HAKGUNDAN_CD
-          GROUP BY HR.HAKGUNDAN_CD_SUB, RA.HAKGUNDAN_NM
+          select HAKGUNDAN_CD_SUB, HAKGUNDAN_NM_SUB
+          from RA_HAKGUNDAN_V
+          where 1=1
+          and gwonyeok_gb = #{gwonyeok_gb}
+          and hakgundan_cd = #{hakgundan_cd}
         </when>
       </choose>
   </select>

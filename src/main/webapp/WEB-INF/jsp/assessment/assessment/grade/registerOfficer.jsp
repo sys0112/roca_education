@@ -457,8 +457,6 @@
 				s_daedaeCd: $('#registerOfficer').find("#s_psDaedae").val(),
 			});
 		});
-		
-		$('#registerOfficer').find("#s_psDaedae").on("change", updateJungdaeSodaeBundae);
 
 		// 조회
 		$('#registerOfficer').find("#btnSelect01").on("click", function() {
@@ -583,9 +581,8 @@
 					if (item) {
 						registerOfficer.drawRank(item);
 						registerOfficer.drawSebu(item);	
-						registerOfficer.drawRange(item);
 
-						// 학군단 1번째항목 분리학군단 1번쨰항목 제출여부 = 미제출 선택되게
+
 						$('#registerOfficer').find("#s_hakgundanCd").prop("selectedIndex", 1);
 						$('#registerOfficer').find("#s_bunriHakgundanCd").prop("selectedIndex", 1);
 						$('#registerOfficer').find("#s_submitYn").prop("selectedIndex", 2);
@@ -825,6 +822,7 @@
 						checkboxes.eq(index).prop('checked', true);
 					}
 				}
+				drawCandidator(item);
 			},
 			drawRank : function(item) {
 				var ajaxOption = {
@@ -862,8 +860,7 @@
 				registerOfficer.grid02.setActiveCell(0, 0);
 			},
 			drawRange : function(item) {
-				// selectDamdanglList(item);
-				// console.log("range item:", item);
+				console.log("range item:", item);
 			}
 		}
 	})

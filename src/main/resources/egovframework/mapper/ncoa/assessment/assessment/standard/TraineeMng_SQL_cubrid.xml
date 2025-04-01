@@ -4,10 +4,21 @@
 <mapper namespace="assessment.assessment.standard.traineeMng">
 	<!-- 학군단 셀렉트 박스 리스트 가져오기 -->
 	<select id="selectHakgundanList" parameterType="map" resultType="egovMap">
-		select HAKGUNDAN_CD as code, HAKGUNDAN_NM as name
-		from RA_HAKGUNDAN_M
-		where 1 = 1
-		and SAYONG_YN = 'Y'
-		order by SORT_NUM
+		<choose>
+			<when test="gubun == 'HAKGUNDAN'">
+				select HAKGUNDAN_CD, HAKGUNDAN_NM
+					from RA_HAKGUNDAN_M
+					where 1=1
+					and GWONYEOK_GB = #{gwonyeok_gb}
+					and SAYONG_YN = 'Y'
+			</when>
+			<when test="gubun == 'BUNRI'">
+				select HAKGUNDAN_CD_SUB, HAKGUNDAN_NM_SUB
+					from RA_HAKGUNDAN_V
+					where 1=1
+					and GWONYEOK_GB = #{gwonyeok_gb}
+					and HAKGUNDAN_CD = #{hakgundan_cd}
+			</when>
+		</choose>
 	</select>
 </mapper>
