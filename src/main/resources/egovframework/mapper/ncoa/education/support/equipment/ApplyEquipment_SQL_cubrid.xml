@@ -53,10 +53,10 @@
 		</if>
 		   and A.SINCHEONG_DT between replace(#{s_sdate}, '-', '') and replace(#{s_edate}, '-', '')
 		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
-		   and A.GWAJEONG_GB = #{s_gwajeongGb}
+		   and A.HUNRYEON_GWAJEONG = #{s_gwajeongGb}
 		</if>
 		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_name)">
-		   and A.YONGDO like #{s_name}
+		   and A.YONGDO like '%' || #{s_name} || '%'
 		</if>
 		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jinhaengSangtae)">
 		   and A.JINHAENG_SANGTAE = #{s_jinhaengSangtae}
