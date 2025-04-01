@@ -669,6 +669,7 @@
 		},
 		drawSebu : function(item) {
 			// 기존 텍스트 설정
+			console.log("drawSebu", item)
 			$('#registerOncampus').find("#pyeonggaNaeyong").text(item.pyeonggaNaeyong);
 			$('#registerOncampus').find("#panjeongMethod").text(item.panjeongMethod == "01" ? "절대평가" : item.panjeongMethod == "02" ? "상대평가" : item.inputMethod);
 			$('#registerOncampus').find("#baejeom").text(item.baejeom);
@@ -764,7 +765,6 @@
 		}
 		
 		function loadGunyeokGb(){
-			console.log("loadGunyeokGb")
 			$('#registerOncampus').find('#s_gunyeokGb').empty();
 			$('#registerOncampus').find('#s_gunyeokGb').setCommonCodeList({
 				daeCd  	 : 'RA010',
@@ -817,6 +817,18 @@
 		$('#registerOncampus').find('#s_hakgundanCd').on("change", function(e) {
 			loadBunriHakgundanCd()
 		});
+
+		$('#registerOncampus').find('#s_gwajeongGb').setCommonCodeList({
+			daeCd  	 : 'DC010'
+			,item02		 : "Y"
+			,sayongYn 	 : "Y"
+			,item03		 : "110"
+			,callbackFunc : function() {
+				//훈련명 조회
+				loadTraining()
+			}
+		});
+		
 	}
 
 	function setClickBtnEnent(){

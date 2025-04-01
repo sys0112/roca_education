@@ -843,7 +843,6 @@
 			,sayongYn 	 : "Y"
 			,item03		 : "110"
 			,callbackFunc : function() {
-				//훈련명 조회
 				loadTraining()
 			}
 		});
