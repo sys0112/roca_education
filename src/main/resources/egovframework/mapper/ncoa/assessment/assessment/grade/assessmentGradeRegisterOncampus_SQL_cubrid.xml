@@ -96,10 +96,10 @@
 	        AND SS.GWAMOK_CD = #{gwamokCd}
 	        AND SS.GWAJE_CD = #{gwajeCd}
 	        AND SS.SEBU_GWAJE_CD = #{sebuGwajeCd}
-	        AND HD.GWONYEOK_GB = #{sD}
-	        AND HR.HAKGUNDAN_CD = #{sJ}
-	        AND HR.HAKGUNDAN_CD_SUB = #{sS}
-	        AND SS.HWAKJEONG_YN = #{sJECHUL_YN}
+	        AND HD.GWONYEOK_GB = #{gunyeokGb}
+	        AND HR.HAKGUNDAN_CD = #{hakgundanCd}
+	        AND HR.HAKGUNDAN_CD_SUB = #{bunriHakgundanCd}
+	        AND SS.HWAKJEONG_YN = #{sJeChulYn}
 	        AND HR.IPGYO_YN = 'Y'
 	        AND HR.IPGYO_SANGTAE IN ('10', '99')
 	

@@ -373,6 +373,9 @@
 	var registerOncampus = {
 		menuInfo : null,
 		panjeongMethod : null,
+		gwamokCd: null,
+		gwajeCd: null,
+		sebuGwajeCd: null,
 		resizer01 : null,
 		resizer02 : null,
 		grid01 : null,
@@ -467,18 +470,58 @@
 				registerOncampus.grid01.render();
 			});
 
+			// registerOncampus.grid01.onCellChange.subscribe(function (e, args) {
+			// 	registerOncampus.gwamokCd = item.gwamokCd;
+			// 	registerOncampus.gwajeCd = item.gwajeCd;
+			// 	registerOncampus.sebuGwajeCd = item.sebuGwajeCd;
+			// });
+
 			registerOncampus.grid01.onDblClick.subscribe(function (e, args) {
 				var item = registerOncampus.dataView01.getItem(args.row);
 				if (item) {
+					registerOncampus.gwamokCd = item.gwamokCd;
+					registerOncampus.gwajeCd = item.gwajeCd;
+					registerOncampus.sebuGwajeCd = item.sebuGwajeCd;
 					registerOncampus.drawRank(item);
 					registerOncampus.drawSebu(item);	
-				
 
-					// // 학군단 1번째항목 분리학군단 1번쨰항목 제출여부 = 미제출 선택되게
-					// $('#registerOncampus').find("#s_gunyeokGb").prop("selectedIndex", 0);
-					// $('#registerOncampus').find("#s_hakgundanCd").prop("selectedIndex", 0);
-					// $('#registerOncampus').find("#s_bunriHakgundanCd").prop("selectedIndex", 0);
-					// $('#registerOncampus').find("#s_submitYn").prop("selectedIndex", 2);
+					// 권역구분 설정
+					$('#registerOncampus').find('#s_gunyeokGb').empty();
+					$('#registerOncampus').find('#s_gunyeokGb').setCommonCodeList({
+						daeCd: 'RA010',
+						valueField: 'code',
+						labelField: 'name',
+						defaultValue: '',
+						callbackFunc: function() {
+							// 권역구분이 설정된 후 학군단 설정
+							$('#registerOncampus').find('#s_hakgundanCd').empty();
+							$('#registerOncampus').find('#s_hakgundanCd').sethakgunCodeList({
+								url: contextRoot + "/assessment/assessment/grade/selectHakgundanList.do",
+								gubun: 'HAKGUNDAN',
+								gwonyeok_gb: $('#registerOncampus').find('#s_gunyeokGb').val(),
+								valueField: 'hakgundanCd',
+								labelField: 'hakgundanNm',
+								defaultValue: '',
+								callbackFunc: function() {
+									// 학군단이 설정된 후 분리학군단 설정
+									$('#registerOncampus').find('#s_bunriHakgundanCd').empty();
+									$('#registerOncampus').find('#s_bunriHakgundanCd').sethakgunCodeList({
+										url: contextRoot + "/assessment/assessment/grade/selectHakgundanList.do",
+										gubun: 'BUNRI',
+										hakgundan_cd: $('#registerOncampus').find('#s_hakgundanCd').val(),
+										gwonyeok_gb: $('#registerOncampus').find('#s_gunyeokGb').val(),
+										valueField: 'hakgundanCdSub',
+										labelField: 'hakgundanNmSub',
+										defaultValue: '',
+										callbackFunc: function() {
+											// 모든 셀렉터가 설정된 후 제출여부를 "미제출"로 설정
+											$('#registerOncampus').find("#s_submitYn").prop('selectedIndex', 2);
+										}
+									});
+								}
+							});
+						}
+					});
 				}
 			});
 		},
@@ -559,12 +602,12 @@
 				var item = registerOncampus.dataView02.getItem(args.rows[0]);
 			});
 
-			registerOncampus.grid02.onDblClick.subscribe(function (e, args) {
-				var item = registerOncampus.dataView02.getItem(args.rows[0]);
-				if (item) {
-					// registerOncampus.selectList04(item);
-				}
-			});
+			// registerOncampus.grid02.onDblClick.subscribe(function (e, args) {
+			// 	var item = registerOncampus.dataView02.getItem(args.rows[0]);
+			// 	if (item) {
+			// 		// registerOncampus.selectList04(item);
+			// 	}
+			// });
 		},
 		initGridAll : function() {
 			this.initGrid01();
@@ -683,17 +726,34 @@
 			}
 		},
 		selectList04 : function() {
+			var param ={
+				nyeondo: $('#registerOncampus').find("#s_year").val(),
+				gwajeongGb: $('#registerOncampus').find("#s_gwajeongGb").val(),
+				gwamokCd: registerOncampus.gwamokCd,
+				gwajeCd: registerOncampus.gwajeCd,
+				sebuGwajeCd: registerOncampus.sebuGwajeCd,
+				chasu: $('#registerOncampus').find("#s_hunryeonChasu").val(),
+				gunyeokGb: $('#registerOncampus').find("#s_gunyeokGb").val(),
+				hakgundanCd: $('#registerOncampus').find("#s_hakgundanCd").val(),
+				bunriHakgundanCd: $('#registerOncampus').find("#s_bunriHakgundanCd").val(),
+				sJeChulYn: $('#registerOncampus').find("#s_submitYn").val()
+			}
+
+			console.log(param);
+
 			var ajaxOption = {
 				url : contextRoot + "/assessment/assessment/grade/registerOncampus/selectCandidatorList.do",
 				data : {
 					nyeondo: $('#registerOncampus').find("#s_year").val(),
 					gwajeongGb: $('#registerOncampus').find("#s_gwajeongGb").val(),
-					gwamokCd: $('#registerOncampus').find("#s_gwamokCd").val(),
-					gwajeCd: $('#registerOncampus').find("#s_gwajeCd").val(),
+					gwamokCd: registerOncampus.gwamokCd,
+					gwajeCd: registerOncampus.gwajeCd,
+					sebuGwajeCd: registerOncampus.sebuGwajeCd,
 					chasu: $('#registerOncampus').find("#s_hunryeonChasu").val(),
 					gunyeokGb: $('#registerOncampus').find("#s_gunyeokGb").val(),
 					hakgundanCd: $('#registerOncampus').find("#s_hakgundanCd").val(),
-					bunriHakgundanCd: $('#registerOncampus').find("#s_bunriHakgundanCd").val()
+					bunriHakgundanCd: $('#registerOncampus').find("#s_bunriHakgundanCd").val(),
+					sJeChulYn: $('#registerOncampus').find("#s_submitYn").val()
 				},
 				success : function(responseData) {
 					console.log(responseData);
@@ -808,7 +868,6 @@
 				defaultValue: '',
 			});
 		}
-
 		function loadHakgundanCd(){
 			$('#registerOncampus').find('#s_hakgundanCd').empty();
 			$('#registerOncampus').find('#s_hakgundanCd').sethakgunCodeList({
@@ -837,16 +896,19 @@
 		//---------------------------------------------------
 		$('#registerOncampus').find("#s_year").on("change", function(e) {
 			loadTraining()
-			loadGunyeokGb()
+			// loadGunyeokGb()
 		});	
 		
 		$('#registerOncampus').find("#s_hunryeonChasu").on("change", function(e){
 			// 권역구분 select 설정
 			loadGunyeokGb()
+			loadHakgundanCd()
+			loadBunriHakgundanCd()
 		})
 
 		$('#registerOncampus').find('#s_gunyeokGb').on("change", function(e) {
 			loadHakgundanCd()
+			loadBunriHakgundanCd()
 		});
 		
 		$('#registerOncampus').find('#s_hakgundanCd').on("change", function(e) {
