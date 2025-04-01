@@ -335,6 +335,7 @@
 					<label class="col-sm text-end" id="rowCnt01" style="margin-left :20px">총 0 건</label>
 				</div>
 			</div>
+
 			<div class="row align-items-center">
 				<div class="col-sm d-flex" id="registerOfficer-myContainer03">
 					<div id="registerOfficer-myGrid03"
@@ -364,26 +365,56 @@
 		$('#registerOfficer').find("#s_year").on("change", function(e) {
 		// 훈련명 select 설정
 			$('#registerOfficer').find('#s_hunryeonChasu').setCommonCodeList({
-					url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
-					,valueField  : 'chasu'
-					,labelField  : 'hunryeonNm'
-					,s_year      : $('#registerOfficer').find("#s_year").val()
-					,s_gwajeongGb: $('#registerOfficer').find("#s_gwajeongGb").val(),
-					callbackFunc : function() {
-						$('#registerOfficer').find('#s_psDaedae').empty()
-						$('#registerOfficer').find('#s_psDaedae').setNdaeCodeList({
-							labelField:'daedaeNm',
-							valueField:'daedaeCd',
-							gubun : '01',
-							s_year 	   : $('#registerOfficer').find("#s_year").val(),
-							s_gwajeongGb  : $('#registerOfficer').find("#s_gwajeongGb").val(),
-							s_chasu       : $('#registerOfficer').find("#s_hunryeonChasu").val(),
-							callbackFunc:function(){
-								$('#registerOfficer').find("#s_psJungdae").empty()
-								$('#registerOfficer').find("#s_psSodae").empty()
-								$('#registerOfficer').find("#s_psBundae").empty()
-
-							}
+				url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+				,valueField  : 'chasu'
+				,labelField  : 'hunryeonNm'
+				,s_year      : $('#registerOfficer').find("#s_year").val()
+				,s_gwajeongGb: $('#registerOfficer').find("#s_gwajeongGb").val(),
+				callbackFunc : function() {
+					$('#registerOfficer').find('#s_psDaedae').empty()
+					$('#registerOfficer').find('#s_psDaedae').setNdaeCodeList({
+						labelField:'daedaeNm',
+						valueField:'daedaeCd',
+						daedae_gb : '01',
+						s_year 	   : $('#registerOfficer').find("#s_year").val(),
+						s_gwajeongGb  : $('#registerOfficer').find("#s_gwajeongGb").val(),
+						s_chasu       : $('#registerOfficer').find("#s_hunryeonChasu").val(),
+						callbackFunc:function(){
+							$('#registerOfficer').find("#s_psJungdae").empty()
+							$('#registerOfficer').find("#s_psSodae").empty()
+							$('#registerOfficer').find("#s_psBundae").empty()
+							$('#registerOfficer').find('#s_psJungdae').setNdaeCodeList({
+								labelField:'daedaeNm',
+								valueField:'daedaeCd',
+								defaultValue:'',
+								daedae_gb: '02',
+								s_year: $('#registerOfficer').find("#s_year").val(),
+								s_gwajeongGb: $('#registerOfficer').find("#s_gwajeongGb").val(),
+								s_chasu: $('#registerOfficer').find("#s_hunryeonChasu").val(),
+								s_daedaeCd:$('#registerOfficer').find("#s_psDaedae").val(),
+							});
+							$('#registerOfficer').find('#s_psSodae').setNdaeCodeList({
+								labelField:'daedaeNm',
+								valueField:'daedaeCd',
+								daedae_gb: '03',
+								defaultValue:'',
+								s_year: $('#registerOfficer').find("#s_year").val(),
+								s_gwajeongGb: $('#registerOfficer').find("#s_gwajeongGb").val(),
+								s_chasu: $('#registerOfficer').find("#s_hunryeonChasu").val(),
+								s_daedaeCd: $('#registerOfficer').find("#s_psDaedae").val(),
+							});
+							$('#registerOfficer').find('#s_psBundae').setNdaeCodeList({
+								labelField:'daedaeNm',
+								valueField:'daedaeCd',
+								daedae_gb: '04',
+								defaultValue:'',
+								s_year: $('#registerOfficer').find("#s_year").val(),
+								s_gwajeongGb: $('#registerOfficer').find("#s_gwajeongGb").val(),
+								s_chasu: $('#registerOfficer').find("#s_hunryeonChasu").val(),
+								s_daedaeCd: $('#registerOfficer').find("#s_psDaedae").val(),
+							});
+							$('#registerOfficer').find("#s_submitYn").prop('selectedIndex', 2);
+						}
 					}); 
 				}
 			});
@@ -461,6 +492,7 @@
 			$('#registerOfficer').find('#s_psJungdae').setNdaeCodeList({
 				labelField:'daedaeNm',
 				valueField:'daedaeCd',
+				defaultValue:'',
 				daedae_gb: '02',
 				s_year: $('#registerOfficer').find("#s_year").val(),
 				s_gwajeongGb: $('#registerOfficer').find("#s_gwajeongGb").val(),
@@ -471,6 +503,7 @@
 				labelField:'daedaeNm',
 				valueField:'daedaeCd',
 				daedae_gb: '03',
+				defaultValue:'',
 				s_year: $('#registerOfficer').find("#s_year").val(),
 				s_gwajeongGb: $('#registerOfficer').find("#s_gwajeongGb").val(),
 				s_chasu: $('#registerOfficer').find("#s_hunryeonChasu").val(),
@@ -480,11 +513,13 @@
 				labelField:'daedaeNm',
 				valueField:'daedaeCd',
 				daedae_gb: '04',
+				defaultValue:'',
 				s_year: $('#registerOfficer').find("#s_year").val(),
 				s_gwajeongGb: $('#registerOfficer').find("#s_gwajeongGb").val(),
 				s_chasu: $('#registerOfficer').find("#s_hunryeonChasu").val(),
 				s_daedaeCd: $('#registerOfficer').find("#s_psDaedae").val(),
 			});
+			$('#registerOfficer').find("#s_submitYn").prop('selectedIndex', 2);
 		});
 
 		// 조회
@@ -498,8 +533,11 @@
 			registerOfficer.selectList03();
 		});
 		
+		$('#registerOfficer').find("#s_year").trigger('change');
+		$('#registerOfficer').find("#s_gwajeongGb").trigger('change');
+		$('#registerOfficer').find("#s_hunryeonChasu").trigger('change');
 		$('#registerOfficer').find("#s_psDaedae").trigger('change');
-
+								
 		function mergeFormatter(row, cell, value, columnDef, dataContext) {
 		// 첫 번째 행이 아니고, 이전 행의 gwamokNm과 동일하면 빈 문자열 반환
 			if (row > 0) {
@@ -612,11 +650,6 @@
 					if (item) {
 						registerOfficer.drawRank(item);
 						registerOfficer.drawSebu(item);	
-
-
-						$('#registerOfficer').find("#s_hakgundanCd").prop("selectedIndex", 1);
-						$('#registerOfficer').find("#s_bunriHakgundanCd").prop("selectedIndex", 1);
-						$('#registerOfficer').find("#s_submitYn").prop("selectedIndex", 2);
 					}
 				});
 			},
@@ -890,7 +923,7 @@
 				registerOfficer.grid02.invalidate();
 				registerOfficer.grid02.setActiveCell(0, 0);
 			},
-			drawRange : function(item) {
+			drawCandidator : function(item) {
 				console.log("range item:", item);
 			}
 		}

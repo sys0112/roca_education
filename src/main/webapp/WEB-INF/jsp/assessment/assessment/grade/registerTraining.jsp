@@ -335,7 +335,7 @@
 					<label class="col-sm text-end" id="rowCnt01" style="margin-left :20px">총 0 건</label>
 				</div>
 			</div>
-			
+
 			<div class="row align-items-center">
 				<div class="col-sm d-flex" id="registerTraining-myContainer03">
 					<div id="registerTraining-myGrid03"
@@ -365,25 +365,56 @@
 		$('#registerTraining').find("#s_year").on("change", function(e) {
 		// 훈련명 select 설정
 			$('#registerTraining').find('#s_hunryeonChasu').setCommonCodeList({
-					url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
-					,valueField  : 'chasu'
-					,labelField  : 'hunryeonNm'
-					,s_year      : $('#registerTraining').find("#s_year").val()
-					,s_gwajeongGb: $('#registerTraining').find("#s_gwajeongGb").val(),
-					callbackFunc : function() {
-						$('#registerTraining').find('#s_psDaedae').empty()
-						$('#registerTraining').find('#s_psDaedae').setNdaeCodeList({
-							labelField:'daedaeNm',
-							valueField:'daedaeCd',
-							gubun : '01',
-							s_year 	   : $('#registerTraining').find("#s_year").val(),
-							s_gwajeongGb  : $('#registerTraining').find("#s_gwajeongGb").val(),
-							s_chasu       : $('#registerTraining').find("#s_hunryeonChasu").val(),
-							callbackFunc:function(){
-								$('#registerTraining').find("#s_psJungdae").empty()
-								$('#registerTraining').find("#s_psSodae").empty()
-								$('#registerTraining').find("#s_psBundae").empty()
-							}
+				url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+				,valueField  : 'chasu'
+				,labelField  : 'hunryeonNm'
+				,s_year      : $('#registerTraining').find("#s_year").val()
+				,s_gwajeongGb: $('#registerTraining').find("#s_gwajeongGb").val(),
+				callbackFunc : function() {
+					$('#registerTraining').find('#s_psDaedae').empty()
+					$('#registerTraining').find('#s_psDaedae').setNdaeCodeList({
+						labelField:'daedaeNm',
+						valueField:'daedaeCd',
+						daedae_gb : '01',
+						s_year 	   : $('#registerTraining').find("#s_year").val(),
+						s_gwajeongGb  : $('#registerTraining').find("#s_gwajeongGb").val(),
+						s_chasu       : $('#registerTraining').find("#s_hunryeonChasu").val(),
+						callbackFunc:function(){
+							$('#registerTraining').find("#s_psJungdae").empty()
+							$('#registerTraining').find("#s_psSodae").empty()
+							$('#registerTraining').find("#s_psBundae").empty()
+							$('#registerTraining').find('#s_psJungdae').setNdaeCodeList({
+								labelField:'daedaeNm',
+								valueField:'daedaeCd',
+								defaultValue:'',
+								daedae_gb: '02',
+								s_year: $('#registerTraining').find("#s_year").val(),
+								s_gwajeongGb: $('#registerTraining').find("#s_gwajeongGb").val(),
+								s_chasu: $('#registerTraining').find("#s_hunryeonChasu").val(),
+								s_daedaeCd:$('#registerTraining').find("#s_psDaedae").val(),
+							});
+							$('#registerTraining').find('#s_psSodae').setNdaeCodeList({
+								labelField:'daedaeNm',
+								valueField:'daedaeCd',
+								daedae_gb: '03',
+								defaultValue:'',
+								s_year: $('#registerTraining').find("#s_year").val(),
+								s_gwajeongGb: $('#registerTraining').find("#s_gwajeongGb").val(),
+								s_chasu: $('#registerTraining').find("#s_hunryeonChasu").val(),
+								s_daedaeCd: $('#registerTraining').find("#s_psDaedae").val(),
+							});
+							$('#registerTraining').find('#s_psBundae').setNdaeCodeList({
+								labelField:'daedaeNm',
+								valueField:'daedaeCd',
+								daedae_gb: '04',
+								defaultValue:'',
+								s_year: $('#registerTraining').find("#s_year").val(),
+								s_gwajeongGb: $('#registerTraining').find("#s_gwajeongGb").val(),
+								s_chasu: $('#registerTraining').find("#s_hunryeonChasu").val(),
+								s_daedaeCd: $('#registerTraining').find("#s_psDaedae").val(),
+							});
+							$('#registerTraining').find("#s_submitYn").prop('selectedIndex', 2);
+						}
 					}); 
 				}
 			});
@@ -461,6 +492,7 @@
 			$('#registerTraining').find('#s_psJungdae').setNdaeCodeList({
 				labelField:'daedaeNm',
 				valueField:'daedaeCd',
+				defaultValue:'',
 				daedae_gb: '02',
 				s_year: $('#registerTraining').find("#s_year").val(),
 				s_gwajeongGb: $('#registerTraining').find("#s_gwajeongGb").val(),
@@ -471,6 +503,7 @@
 				labelField:'daedaeNm',
 				valueField:'daedaeCd',
 				daedae_gb: '03',
+				defaultValue:'',
 				s_year: $('#registerTraining').find("#s_year").val(),
 				s_gwajeongGb: $('#registerTraining').find("#s_gwajeongGb").val(),
 				s_chasu: $('#registerTraining').find("#s_hunryeonChasu").val(),
@@ -480,11 +513,13 @@
 				labelField:'daedaeNm',
 				valueField:'daedaeCd',
 				daedae_gb: '04',
+				defaultValue:'',
 				s_year: $('#registerTraining').find("#s_year").val(),
 				s_gwajeongGb: $('#registerTraining').find("#s_gwajeongGb").val(),
 				s_chasu: $('#registerTraining').find("#s_hunryeonChasu").val(),
 				s_daedaeCd: $('#registerTraining').find("#s_psDaedae").val(),
 			});
+			$('#registerTraining').find("#s_submitYn").prop('selectedIndex', 2);
 		});
 
 		// 조회
@@ -498,6 +533,9 @@
 			registerTraining.selectList03();
 		});
 		
+		$('#registerTraining').find("#s_year").trigger('change');
+		$('#registerTraining').find("#s_gwajeongGb").trigger('change');
+		$('#registerTraining').find("#s_hunryeonChasu").trigger('change');
 		$('#registerTraining').find("#s_psDaedae").trigger('change');
 								
 		function mergeFormatter(row, cell, value, columnDef, dataContext) {
@@ -612,10 +650,6 @@
 					if (item) {
 						registerTraining.drawRank(item);
 						registerTraining.drawSebu(item);	
-
-						$('#registerTraining').find("#s_hakgundanCd").prop("selectedIndex", 1);
-						$('#registerTraining').find("#s_bunriHakgundanCd").prop("selectedIndex", 1);
-						$('#registerTraining').find("#s_submitYn").prop("selectedIndex", 2);
 					}
 				});
 			},
