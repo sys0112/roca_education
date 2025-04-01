@@ -57,7 +57,7 @@
 				    </div>
 				    <div class="d-flex align-items-center gap-2 flex-fill">
 				      <input type="text" class="form-control form-control-sm text-center" name="s_sagwanNo" id="s_sagwanNo" title="성명/번호" style="width: 200px;">
-				      <button type="button" class="btn btn-sm btn-outline-primary" id="btnSelect02">
+				      <button type="button" class="btn btn-sm btn-outline-primary" id="btnSelect04">
 				        <i class="bx bx-search"></i>
 				      </button>
 				      <input type="text" class="form-control form-control-sm text-center" name="s_kname" id="s_kname" style="width: 200px;">
@@ -72,12 +72,14 @@
 				<div
 					class="d-flex flex-row align-items-center flex-wrap gap-2 w-100">
 					<div class="col-sm-4">
+						<label for="s_toesoYn" class="form-check-label">중도퇴소자</label>
 						<input class="form-check-input toggle-radio" type="radio" id="s_toesoYn" name="s_toesoYn" value="N">
 					</div>
 					<div class="d-flex flex-row col-4 flex-fill gap-2">
+						<label for="s_jechulYn" class="form-check-label">제출여부</label>
 						<input class="form-check-input toggle-radio" type="radio" id="s_jechulYn" name="s_jechulYn" value="N">
 					</div>
-					<div class="d-flex align-items-center gap-2 flex-fill ml-auto">
+					<div class="d-flex align-items-center gap-2 flex-fill">
 						<select class="form-select form-select-sm" name="s_psSodae" id="s_psSodae" title="소대" style="width: 120px;"></select>
 					</div>
 				</div>
@@ -252,6 +254,9 @@ $(document).ready(function() {
 	$("#assessmentInqueryBattalion").find("#btnSelect01").on("click", function() {
 		assessmentInqueryBattalion.selectList01();
 		assessmentInqueryBattalion.selectList02();
+	});
+	$('#assessmentInqueryBattalion').find("#btnSelect03").on("click", function() {
+		assessmentInqueryBattalion.selectList03();
 	});
 	
 	// 엑셀
@@ -466,6 +471,20 @@ var assessmentInqueryBattalion = {
 	    
 	    assessmentInqueryBattalion.grid02.setFocus();
 	    assessmentInqueryBattalion.grid02.invalidate();
+	},
+	
+	selectList03 : function() {
+		openModalPopup('searchSubjectModal');
+		$("#searchSubjectModal").find(".confirm").on("click", function(e) {
+			if (searchSubjectModal.setReturnItem()) {
+				var returnItem = searchSubjectModal.returnItem;
+				
+				// 과목 코드와 과목명 설정
+				$('#assessmentInqueryBattalion').find("#s_gwamokCd").val(returnItem.gwamokCd);
+				$('#assessmentInqueryBattalion').find("#s_gwamokNm").val(returnItem.gwamokNm);
+				closeModalPopup('searchSubjectModal');
+			}
+		});
 	},
 	
 	//---------------------------------------------------
