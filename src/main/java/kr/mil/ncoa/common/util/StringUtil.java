@@ -51,6 +51,10 @@ public class StringUtil {
 		return !org.springframework.util.StringUtils.isEmpty(s);
 	}
 
+	public static boolean isEmpty(String s) {
+		return org.springframework.util.StringUtils.isEmpty(s);
+	}
+
 	public static String withComma(Object str) {
 		try {
 			String retVal = String.valueOf(str);
