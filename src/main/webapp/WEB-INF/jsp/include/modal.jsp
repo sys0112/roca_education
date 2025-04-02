@@ -51,6 +51,9 @@
 	<!-- 교범 검색 모달 -->
 	<jsp:include page="../common/popup/searchManualPopup.jsp" />
 
+	<!-- 후보생 검색 모달 -->
+	<jsp:include page="../common/popup/searchCadetPopup.jsp" />
+
 	<!-- 로딩중 모달 -->
 	<div class="modal fade show preLoader" id="preLoader" tabindex="-1" style="display: none;">
 	    <div class="modal-dialog modal-dialog-centered modal-lg justify-content-center align-items-center flex-column">

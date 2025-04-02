@@ -41,7 +41,7 @@ public class CommonService {
 		return resultMap;
 	}
 	
-	// 공통코드 리스트 가져오기
+	// 대대 리스트 가져오기
 	public ReturnHashMap selectNdaeCodeList(ParamMap paramMap) {
 
 		ReturnHashMap resultMap = new ReturnHashMap();
@@ -95,6 +95,18 @@ public class CommonService {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
 		List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectManualList", paramMap);
+
+		resultMap.put("resultList", resultList);
+
+		return resultMap;
+	}
+
+	// 후보생 리스트 가져오기
+	public ReturnHashMap selectCadetList(ParamMap paramMap) {
+
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectCadetList", paramMap);
 
 		resultMap.put("resultList", resultList);
 

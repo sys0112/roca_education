@@ -252,6 +252,56 @@
 		order by A.GYOBEOM_NM
 	</select>
 
+	<!-- 후보생 리스트 가져오기 -->
+	<select id="selectCadetList" parameterType="map" resultType="egovMap">
+		select A.GWAJEONG_GB   	as GWAJEONG_GB
+			,  A.GISU			as GISU
+			,  A.SEONBAL_GISU	as SEONBAL_GISU
+			,  A.SAGWAN_NO	 	as SAGWAN_NO
+			,  A.KNAME		 	as KNAME
+			,  A.ENAME		 	as ENAME
+			,  A.CNAME		 	as CNAME
+			,  A.JUMIN_NO		as JUMIN_NO
+			,  A.HAKGUNDAN_CD	as HAKGUNDAN_CD
+			,  RA.HAKGUNDAN_NM  as HAKGUNDAN_NM
+			,  A.DAEHAK_CD	 	as DAEHAK_CD
+			,  A.HAKBEON		as HAKBEON
+			,  (select HAKGYO_NM 	from CS_HAKGYO_C 	where HAKGYO_CD 	= A.DAEHAK_CD 	) as DAEHAK_NM
+			,  A.HAKNYEON  		as HAKNYEON
+			,  substring(A.BIRTH_DT, 1, 4)||'-'||substring(A.BIRTH_DT, 5, 2)||'-'||substring(A.BIRTH_DT, 7) as BIRTH_DT
+			,  A.HAKGWA_CD  	as HAKGWA_CD
+			,  A.HAKGWA_NM  	as HAKGWA_NM
+			,  A.SEX_CD      	as SEX_CD
+			,  A.HAKJEOKSANGTAE  as HAKJEOKSANGTAE
+			,  RA.GWONYEOK_GB   as GWONYEOK_GB
+			,  (select CODE_NM from CS_COMMON_C where DAE_CD = 'RA010' and SO_CD = RA.GWONYEOK_GB 	) as GWONYEOK_GB_NM
+			,  (select CODE_NM from CS_COMMON_C where DAE_CD = 'DC010' and SO_CD = A.GWAJEONG_GB 	) as GWAJEONG_GB_NM
+			,  (select CODE_NM from CS_COMMON_C where DAE_CD = 'DC060' and SO_CD = A.HAKJEOKSANGTAE ) as HAKJEOKSANGTAE_NM
+			,  (select CODE_NM from CS_COMMON_C where DAE_CD = 'CS180' and SO_CD = A.SEX_CD ) as SEX_NM
+		  from DC_HAKJEOK_M A left outer  join 	  RA_HAKGUNDAN_M RA on A.HAKGUNDAN_CD = RA.HAKGUNDAN_CD
+		 where 1=1
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_sagwanNo)">
+		   and (trim(Replace(A.SAGWAN_NO,' ','')) like '%' || trim(Replace( #{s_sagwanNo} ,' ', '') )|| '%'
+		       or trim(Replace(A.KNAME,' ','')) like '%' || trim(Replace( #{s_sagwanNo} ,' ', '') )|| '%')
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+			and A.GWAJEONG_GB 	= #{s_gwajeongGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwonyeokGb)">
+			and RA.GWONYEOK_GB = #{s_gwonyeokGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hakjeoksangtae)">
+			and A.HAKJEOKSANGTAE= #{s_hakjeoksangtae}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hakgundanCd)">
+			and A.HAKGUNDAN_CD = #{s_hakgundanCd}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gisu)">
+			and A.GISU 		   = #{s_gisu}
+		</if>
+		order by A.HAKGUNDAN_CD , A.SAGWAN_NO
+	</select>
+
 	<!-- 엑셀 내려받기 용도 저장 -->
 	<insert id="saveExcelPurpose" parameterType="map">
 		insert into cs_log_export_m

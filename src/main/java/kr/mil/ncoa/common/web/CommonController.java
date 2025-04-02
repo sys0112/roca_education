@@ -132,6 +132,24 @@ public class CommonController {
 		return resultMap;
 	}
 
+	// 후보생 리스트 가져오기
+	@RequestMapping(value ="/common/selectCadetList.do")
+	public @ResponseBody ReturnHashMap selectCadetList(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = commonService.selectCadetList(paramMap);
+		
+		return resultMap;
+	}
+
 	// 엑셀 사용용도 저장
 	@RequestMapping(value ="/common/saveExcelPurpose.do")
 	public @ResponseBody ReturnHashMap saveExcelPurpose(ParamMap paramMap) {
