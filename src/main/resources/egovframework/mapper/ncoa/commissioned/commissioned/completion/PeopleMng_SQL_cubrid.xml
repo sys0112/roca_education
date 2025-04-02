@@ -53,6 +53,7 @@
 				and A.CHASU = #{s_hunryeonChasu}
 			</if>
 		order by SUNWI, KNAME
+		limit 200
 	</select>
 	
 	<!-- 토달 개수와 점수 체크 -->
@@ -107,21 +108,9 @@
 		</if>
 	</select>
 	
-	<!-- 대상자 생성 삭제 -->
-	<delete id="deleteSuryo" parameterType="map">
-		
+	<!-- 수료성적 삭제 -->
+	<delete id="deleteSuryoseongjeok" parameterType="map">
 		delete from GC_SURYOSEONGJEOK_M
-		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
-			where NYEONDO = #{s_year}
-		</if>
-		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
-			and GWAJEONG_GB = #{s_gwajeongGb}
-		</if>
-		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
-			and CHASU = #{s_hunryeonChasu}
-		</if>;
-		   
-		delete from GC_SURYODAESANG_M
 		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
 			where NYEONDO = #{s_year}
 		</if>
@@ -133,6 +122,20 @@
 		</if>;
 	</delete>
 	
+	<!-- 수료대상 삭제 -->
+	<delete id="deleteSuryodaesang" parameterType="map">
+		delete from GC_SURYODAESANG_M
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
+			where NYEONDO = #{s_year}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+			and GWAJEONG_GB = #{s_gwajeongGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
+			and CHASU = #{s_hunryeonChasu}
+		</if>
+	</delete>
+	<!-- 대상자 생성 -->
 	<insert id="createSuryo" parameterType="map">
 		insert into GC_SURYODAESANG_M
 		(
@@ -164,4 +167,80 @@
 			and A.CHASU = #{s_hunryeonChasu}
 		</if>
 	</insert>
+	
+	<!-- 성적집계  -->
+	<update id="totSeongjeok" parameterType="map">
+		insert into GC_SURYOSEONGJEOK_M
+		(
+			NYEONDO, GWAJEONG_GB, CHASU, HAKBEON,
+		    UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
+		    INPUT_ID, INPUT_DT,
+		    SUNWI, JEOMSU, MANJEOM, BIGO
+		)
+		select A.NYEONDO, A.GWAJEONG_GB, A.CHASU, A.HAKBEON,
+			   #{updateId}, SYSTIMESTAMP, #{updatePg}, #{updateIp},
+			   #{inputId}, SYSTIMESTAMP,
+			   0, 0, 0, ''
+		  from AA_HUNRYEON_DAESANG_M A
+	    <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
+			where NYEONDO = #{s_year}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+			and GWAJEONG_GB = #{s_gwajeongGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
+			and CHASU = #{s_hunryeonChasu}
+		</if>;
+		<!-- 성적 반영 -->
+		update GC_SURYOSEONGJEOK_M A
+		   set JEOMSU = (select nvl(sum(B.HWANSAN_JEOMSU), 0)
+	                      from AA_SEONGJEOKJIPGYE_M B
+	                     where 1 = 1
+						   and A.NYEONDO  = B.NYEONDO
+						   and A.GWAJEONG_GB = B.GWAJEONG_GB
+						   and A.CHASU = B.CHASU
+	                       and A.HAKBEON = B.HAKBEON)
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
+			where NYEONDO = #{s_year}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+			and GWAJEONG_GB = #{s_gwajeongGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
+			and CHASU = #{s_hunryeonChasu}
+		</if>;
+		
+		<!-- 순위 반영 -->
+		update GC_SURYOSEONGJEOK_M A
+		   set SUNWI = RANK() OVER(order by JEOMSU desc)
+		 where 1 = 1
+	    <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
+			and A.NYEONDO = #{s_year}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+			and A.GWAJEONG_GB = #{s_gwajeongGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
+			and A.CHASU = #{s_hunryeonChasu}
+		</if>;
+	</update>
+	
+	<!-- 수료대상자 저장 -->
+	<update id="savePeopleMng" parameterType="map">
+		<foreach collection="dataList" item="item" separator=" ">
+			<if test='item.stat == "U"'>
+				update GC_SURYODAESANG_M
+				   set UPDATE_ID = #{item.updateId},
+					   UPDATE_DT = SYSTIMESTAMP,
+					   UPDATE_PG = #{item.updatePg},
+					   UPDATE_IP = #{item.updateIp},
+					   GYEOLGWA_GB = #{item.gyeolgwaGb},
+					   BIGO = #{item.bigo}
+				 where NYEONDO = #{item.nyeondo}
+					 and GWAJEONG_GB = #{item.gwajeongGb}
+					 and CHASU = #{item.chasu}
+					 and HAKBEON = #{item.hakbeon};
+			</if>
+		</foreach>
+	</update>
 </mapper>

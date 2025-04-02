@@ -201,7 +201,7 @@ public class RegisterTaskService {
 
 		return resultMap;
 	}
-//  평가 과목, 과제, 세부과제 복사
+	//  평가 과목, 과제, 세부과제 복사
 	public ReturnHashMap checkCopyRegisterTask(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 		

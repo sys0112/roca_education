@@ -130,7 +130,7 @@ $(document).ready(function() {
 	// 그리드 SelectBox 목록 할당
 	//---------------------------------------------------
 	
-
+	commissionedPeopleMng.gyeolgwaList = ${gyeolgwaList};
 	//---------------------------------------------------
 	// 전체 그리드 초기화
 	//---------------------------------------------------
@@ -238,7 +238,7 @@ var commissionedPeopleMng = {
 			  	{id: "avgJeomsu"		,name: "학급평균"	,field: "avgJeomsu"			,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false},
 			  	{id: "sunwi"			,name: "서열"		,field: "sunwi"				,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false},
 			  	{id: "totInwon"			,name: "총원"		,field: "totInwon"			,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false},
-			  	{id: "select"			,name: "선택"		,field: "select"			,minWidth:  80	,cssClass: "text-center",resizable: false	,sortable: false,							formatter: Slick.Formatters.Checkmark,		editor: Slick.Editors.Checkbox },
+			  	{id: "selectYn"			,name: "선택"		,field: "selectYn"			,minWidth:  80	,cssClass: "text-center",resizable: false	,sortable: false,editor: Slick.Editors.Checkbox	,formatter: Slick.Formatters.Checkbox},
 			  	{id: "gyeolgwaGb"		,name: "수료결과"	,field: "gyeolgwaGb"		,minWidth:  80	,cssClass: "text-center",resizable: false	,sortable: false,editor: SelectEditor,		formatter: SelectFormatter	,dataSource: commissionedPeopleMng.gyeolgwaList	},
 			  	{id: "bigo"				,name: "비고"		,field: "bigo"			,minWidth:  60	,cssClass: ""			,resizable: true	,sortable: false	,editor: Slick.Editors.Text},
 			  	{id: "suryoDt"			,name: "수료일자"	,field: "suryoDt"			,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false},
@@ -273,8 +273,20 @@ var commissionedPeopleMng = {
 		    $('#commissionedPeopleMng').find('#rowCnt01').text("총 0 건");
 		    
 		    // 헤더 grouping 함수 있는 경우 실행
-		    if (commissionedPeopleMng.createHeaderRow01) commissionedPeopleMng.createHeaderRow01();	    
-
+		    //if (commissionedPeopleMng.createHeaderRow01) commissionedPeopleMng.createHeaderRow01();
+		    
+		    // 페이징 처리
+		    commissionedPeopleMng.pagination01 = new tui.Pagination('#commissionedPeopleMng-pagination01', {
+		        totalItems: 0,
+		        itemsPerPage: 20,
+		        visiblePages: 10
+		    });
+		    commissionedPeopleMng.dataView01.setPagingOptions({ pageSize: 20 });
+		    commissionedPeopleMng.pagination01.on('beforeMove', function(eventData) {
+				// 변경사항 반영
+				commissionedPeopleMng.grid01.getEditController().commitCurrentEdit();
+				commissionedPeopleMng.dataView01.setPagingOptions({ pageNum: eventData.page - 1 });
+		    });
 			//---------------------------------------------------
 			// 그리드 이벤트 처리
 			//---------------------------------------------------
@@ -284,6 +296,7 @@ var commissionedPeopleMng = {
 				
 				// 총 건수 표시
 				$('#commissionedPeopleMng').find('#rowCnt01').text("총 " + args.itemCount + " 건");
+				commissionedPeopleMng.pagination01.reset(args.itemCount);
 			});
 			
 			commissionedPeopleMng.dataView01.onRowsChanged.subscribe(function (e, args) {
@@ -296,10 +309,14 @@ var commissionedPeopleMng = {
 			    
 			 	// using native sort with comparer
 			    commissionedPeopleMng.dataView01.sort(comparer, args.sortAsc);
+			 	// 첫 페이지로 이동
+				commissionedPeopleMng.pagination01.movePageTo(1);
 			});
 
 			commissionedPeopleMng.grid01.onCellChange.subscribe(function (e, args) {
 				// 해당 Row의 stat="R" 이면 "U"로 변경
+				var activePage = commissionedPeopleMng.pagination01.getCurrentPage();
+				var activeRow = commissionedPeopleMng.grid01.activeRow + (commissionedPeopleMng.pagination01._options.itemsPerPage * (commissionedPeopleMng.pagination01.getCurrentPage() - 1));
 				if (args.item.stat == "R") commissionedPeopleMng.dataView01.items[args.row].stat = "U";
 			});
 			
@@ -341,6 +358,7 @@ var commissionedPeopleMng = {
 				commissionedPeopleMng.data01[i].id 	= "id_" + i;
 				commissionedPeopleMng.data01[i].no 	= i + 1;
 				commissionedPeopleMng.data01[i].sort 	= (commissionedPeopleMng.data01[i].sort) ? commissionedPeopleMng.data01[i].sort + "" : "";	// 숫자형 컬럼값 문자형으로 변환
+				commissionedPeopleMng.data01[i].selectYn = "N";
 			}
 			commissionedPeopleMng.dataView01.beginUpdate();
 			commissionedPeopleMng.dataView01.setItems(commissionedPeopleMng.data01);
@@ -357,7 +375,7 @@ var commissionedPeopleMng = {
 		// Excel 저장
 		//---------------------------------------------------
 		excel01 : function() {
-			if (commissionedPeopleMng.grid02.data.items.length == 0) {
+			if (commissionedPeopleMng.grid01.data.items.length == 0) {
 				warningModal.show("확인", "저장할 데이터가 없습니다.");
 			} else {
 							
@@ -370,7 +388,75 @@ var commissionedPeopleMng = {
 		// 일괄적용
 		//---------------------------------------------------
 		rowApply02 : function() {
+			// 변경사항 반영
+			commissionedPeopleMng.grid01.getEditController().commitCurrentEdit();
+			var items = commissionedPeopleMng.grid01.data.items;
+			const selectedCount = items.filter(item => item.selectYn === 'Y').length;
+			const sGubun = $('#commissionedPeopleMng').find("#s_gubun").val();
+			const sGubunNm = $('#commissionedPeopleMng').find("#s_gubun option:checked").text();
+			if (commissionedPeopleMng.grid01.data.items.length == 0) {
+				warningModal.show("확인", "조회된 자료가 없습니다.");
+			} else if (selectedCount <= 0) {
+				warningModal.show("확인", "선택된 내역이 없습니다.");
+			} else if (!sGubun || sGubun.trim() === ""){
+				warningModal.show("확인", "일괄적용하고자 하는 수료구분을 선택하세요.");
+			} else {
+				const message = "선택된 " + selectedCount + "건을 일괄" + sGubunNm + "처리하시겠습니까?\n(일괄적용 후 반드시 저장하세요)";
+				confirmModal.show("확인", message);
+		        $("#confirmModal").find(".confirm").off("click").on("click", function() {
+		        	for (var i = 0; i < items.length; i++) {
+						commissionedPeopleMng.grid01.scrollRowIntoView((items.length - (commissionedPeopleMng.pagination01._options.itemsPerPage * (commissionedPeopleMng.pagination01._getLastPage() - 1))) - 1);
+						commissionedPeopleMng.grid01.setActiveCell((commissionedPeopleMng.dataView01.items.length - (commissionedPeopleMng.pagination01._options.itemsPerPage * (commissionedPeopleMng.pagination01._getLastPage() - 1))) - 1, 1);
+
+						var activePage = parseInt(i / commissionedPeopleMng.pagination01._options.itemsPerPage) + 1;
+						var activeRow = i % commissionedPeopleMng.pagination01._options.itemsPerPage;
+						
+						commissionedPeopleMng.pagination01.movePageTo(activePage);
+						if (items[i].selectYn === "Y") {
+						    items[i].gyeolgwaGb = sGubun;
+						    items[i].stat = "U"; 
+						    commissionedPeopleMng.dataView01.updateItem(items[i].id, items[i]);
+						}
+					}
+		        });
+			}
 			
+		},
+		
+		//---------------------------------------------------
+		// Data 저장
+		//---------------------------------------------------
+		dataSave02 : function() {
+			// 변경사항 반영
+			commissionedPeopleMng.grid01.getEditController().commitCurrentEdit();
+
+			var data = commissionedPeopleMng.grid01.data.items;
+			//if (!commissionedPeopleMng.checkValid01(data)) return;
+			if (data.length == 0) {
+				warningModal.show("확인", "저장할 데이터가 없습니다.");
+				return;
+			}
+			
+			confirmModal.show("저장확인", "변경사항을 저장 하시겠습니까?");
+			$("#confirmModal").find(".confirm").off("click").on("click", function() {
+				var ajaxOption = {
+					url : contextRoot + "/commissioned/commissioned/completion/peopleMng/savePeopleMng.do",
+					data : {"dataList": JSON.stringify(data)},
+					success : commissionedPeopleMng.saveCallback01
+				};
+				ajaxRequest(ajaxOption);
+			});
+		},
+		saveCallback01 : function(responseData) {
+			if (responseData.resultCode == "0") {
+				alertModal.show("확인", responseData.resultMsg);
+				// 저장 성공이므로 재조회
+				setTimeout(function() {
+	                commissionedPeopleMng.selectList01();
+	            }, 100);
+			} else {
+				dangerModal.show("확인", responseData.resultMsg);
+			}
 		},
 		
 		//---------------------------------------------------
@@ -385,6 +471,7 @@ var commissionedPeopleMng = {
 		                s_year       : $('#commissionedPeopleMng').find("#s_year").val(),
 		                s_gwajeongGb : $('#commissionedPeopleMng').find("#s_gwajeongGb").val(),
 		                s_hunryeonChasu : $('#commissionedPeopleMng').find("#s_hunryeonChasu").val(),
+		                check 			: "Create"
 		            },
 		            type : "post",
 		            dataType : "json"
@@ -445,5 +532,80 @@ var commissionedPeopleMng = {
 		        dangerModal.show("오류", "대상자 생성 중 오류가 발생했습니다.");
 		    }
 		},
+		
+		//---------------------------------------------------
+		// 성적집계
+		//--------------------------------------------------- 
+		Seongjeok02 : async function() {
+		    try {
+		        var result = await $.ajax({
+		            url : contextRoot + "/commissioned/commissioned/completion/peopleMng/checkSuryo.do",
+		            data : {
+		                gwajeongGbNm : $('#commissionedPeopleMng').find("#s_gwajeongGb option:checked").text(),
+		                s_year       : $('#commissionedPeopleMng').find("#s_year").val(),
+		                s_gwajeongGb : $('#commissionedPeopleMng').find("#s_gwajeongGb").val(),
+		                s_hunryeonChasu : $('#commissionedPeopleMng').find("#s_hunryeonChasu").val(),
+		                check 			: "Seongjeok"
+		            },
+		            type : "post",
+		            dataType : "json"
+		        });
+
+		        await commissionedPeopleMng.SeongjeokCallback01(result);
+		    } catch (error) {
+		        console.error("성적집계 실패:", error);
+		        dangerModal.show("오류", "성적집계 중 오류가 발생했습니다.");
+		    }
+		},
+
+		SeongjeokCallback01 : function(responseData) {
+		    var activeRow01 = commissionedPeopleMng.grid01.activeRow;
+
+		    if (responseData.resultCode == "1") {
+		        confirmModal.show("확인", responseData.resultMsg);
+		        $("#confirmModal").find(".confirm").off("click").on("click", function(e) {
+		            e.currentTarget.blur();
+
+		            (async function() {
+		                try {
+		                    var result = await $.ajax({
+		                        url : contextRoot + "/commissioned/commissioned/completion/peopleMng/totSeongjeok.do",
+		                        data : {
+		                            gwajeongGbNm : $('#commissionedPeopleMng').find("#s_gwajeongGb option:checked").text(),
+		                            s_year       : $('#commissionedPeopleMng').find("#s_year").val(),
+		                            s_gwajeongGb : $('#commissionedPeopleMng').find("#s_gwajeongGb").val(),
+		                            s_hunryeonChasu : $('#commissionedPeopleMng').find("#s_hunryeonChasu").val(),
+		                        },
+		                        type : "post",
+		                        dataType : "json"
+		                    });
+		                    await commissionedPeopleMng.SeongjeokCallback02(result);
+		                } catch (error) {
+		                    console.error("성적집계 실패:", error);
+		                    dangerModal.show("오류", "성적집계 중 오류가 발생했습니다.");
+		                }
+		            })(); // 즉시실행 async 함수로 감싸줌
+		        });
+		    } else {
+		        dangerModal.show("확인", responseData.resultMsg);
+		    }
+		},
+
+		SeongjeokCallback02 : async function(responseData) {
+		    try {
+		        if (responseData.resultCode == "0") {
+		            await alertModal.show("확인", responseData.resultMsg);
+		            setTimeout(function() {
+		                commissionedPeopleMng.selectList01();
+		            }, 100);
+		        } else {
+		            await dangerModal.show("확인", responseData.resultMsg);
+		        }
+		    } catch (error) {
+		        console.error("성적집계 실패:", error);
+		        dangerModal.show("오류", "성적집계 중 오류가 발생했습니다.");
+		    }
+		},
+
 }
 </script>

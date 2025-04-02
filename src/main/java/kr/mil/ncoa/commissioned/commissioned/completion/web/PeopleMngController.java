@@ -32,6 +32,7 @@ public class PeopleMngController {
 	private CommonService commonService;
 	
 	// 과목별 교육샹 관리 
+	@SuppressWarnings("unchecked")
 	@RequestMapping(value ="/commissioned/commissioned/completion/peopleMng.do")
 	public String registerTask(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
 		// 사용자권한 처리
@@ -46,6 +47,15 @@ public class PeopleMngController {
 
 		// 메뉴정보 selectHakgundanList
 		model.addAttribute("menuInfo", CommonUtil.convertMapToJson( paramMap.getMap() ));
+		
+		// 수료결과  리스트 가져오기(AA210)
+	    paramMap.put("daeCd", "DC060");
+	    paramMap.put("item02", "Y");
+	    paramMap.put("sayongYn", "Y");
+	    ReturnHashMap gyeolgwaMap = commonService.selectCommonCodeList(paramMap);
+	    if (gyeolgwaMap != null && gyeolgwaMap.containsKey("resultList")) {
+	        model.addAttribute("gyeolgwaList", CommonUtil.convertListToJson((List<Map<String, Object>>) gyeolgwaMap.get("resultList")));
+	    }
         
         return "commissioned/commissioned/completion/peopleMng";
     }
@@ -85,7 +95,7 @@ public class PeopleMngController {
 		return resultMap;
 	}
 	
-	// 대상자 생성
+	// 대상자 생성 
 	@RequestMapping(value ="/commissioned/commissioned/completion/peopleMng/createSuryo.do")
 	public @ResponseBody ReturnHashMap createSuryo(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
@@ -99,6 +109,41 @@ public class PeopleMngController {
 		
 		resultMap = peopleMngService.createSuryo(paramMap);
 		
+		return resultMap;
+	}
+	
+	// 대상자 생성 
+	@RequestMapping(value ="/commissioned/commissioned/completion/peopleMng/totSeongjeok.do")
+	public @ResponseBody ReturnHashMap totSeongjeok(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = peopleMngService.totSeongjeok(paramMap);
+		
+		return resultMap;
+	}
+	
+	// 평가과목 저장
+	@RequestMapping(value ="/commissioned/commissioned/completion/peopleMng/savePeopleMng.do")
+	public @ResponseBody ReturnHashMap savePeopleMng(List<Map<String, Object>> paramMapList) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+
+		resultMap = peopleMngService.savePeopleMng(paramMapList);
+
 		return resultMap;
 	}
 
