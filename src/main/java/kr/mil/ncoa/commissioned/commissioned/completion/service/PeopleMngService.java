@@ -16,7 +16,7 @@ import kr.mil.ncoa.common.vo.ReturnHashMap;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
-@Service("commissionedPeopleMng")
+@Service("commissionedPeopleMngService")
 public class PeopleMngService {
 	
 	@Autowired

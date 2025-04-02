@@ -25,7 +25,7 @@ import kr.mil.ncoa.commissioned.commissioned.completion.service.PeopleMngService
 @Controller
 public class PeopleMngController {
 	
-	@Resource(name = "commissionedPeopleMng")
+	@Resource(name = "commissionedPeopleMngService")
 	private PeopleMngService peopleMngService;
 	
 	@Resource(name = "CommonService")
