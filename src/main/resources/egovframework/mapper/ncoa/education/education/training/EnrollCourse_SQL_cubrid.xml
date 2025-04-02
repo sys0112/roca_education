@@ -191,7 +191,7 @@
 			)
 			select  #{nyeondo}, #{gwajeongGb}, #{chasu}, #{item.hakbeon},
 				    #{updateId}, SYSTIMESTAMP, #{updatePg}, #{updateIp},
-				    #{item.inputId}, SYSTIMESTAMP,
+				    #{inputId}, SYSTIMESTAMP,
 				    UPPER(nvl(#{item.dsIpgyoYn},'N')), #{item.dsSayu}, HAKNYEON,
 				    decode(UPPER(nvl(#{item.dsIpgyoYn},'N')), 'Y', '01', 'N', '02', '')
 			from  DC_HAKJEOK_M
