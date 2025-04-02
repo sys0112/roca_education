@@ -72,7 +72,7 @@
           <div class="col-12 d-flex">
             <div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
             <div class="ms-1" style="display: flex; justify-content: space-between; align-items: center;">
-			    <span>과제별 성적입력현황</span>
+			    <span>과제별  성적입력현황</span>
 			    <span style="color: red; margin-left: 10px;">상세조회하고자 하는 세부과제를 더블클릭하세요</span>
 			</div>
 
@@ -88,6 +88,9 @@
 		    </div>
 		  </div>
 		  
+		  <div class="ms-1" style="display: flex; justify-content: space-between; align-items: center;">
+			    <span>대대별 입력현황</span>
+			</div>
 		  <!-- 오른쪽 컨테이너 -->
 		  <div class="col-sm-8 d-flex flex-column">
 		    <!-- 첫 번째 리스트 -->
@@ -262,6 +265,16 @@ var assessmentStatusSubmitTask = {
         minWidth: 300
     });
     assessmentStatusSubmitTask.grid01.registerPlugin(assessmentStatusSubmitTask.resizer01);
+    assessmentStatusSubmitTask.grid01.onClick.subscribe(function(e, args) {
+        console.log("✔ 행 클릭 이벤트 발생!");
+        var activeRow = args.row;
+        console.log("클릭된 행 번호:", activeRow);
+        console.log("선택된 행 데이터:", assessmentStatusSubmitTask.grid01.getDataItem(activeRow));
+
+        // 행 클릭 시 selectList02 함수 호출
+        assessmentStatusSubmitTask.selectList02(activeRow);
+    });
+    
 	},
 	
 	
@@ -272,10 +285,15 @@ var assessmentStatusSubmitTask = {
 	    // Define the columns to match the fields in the resultList
 	    assessmentStatusSubmitTask.columns02 = [
 	    	{ id: "no", name: "No.", field: "no", minWidth: 60, cssClass: "text-center", resizable: false, sortable: false, editor: Slick.Editors.Text },
-	    	{ id: "gwamokNm", name: "과목명", field: "gwamokNm", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
-	    	{ id: "sebuGwajeNmF", name: "세부과제", field: "sebuGwajeNmF", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
-	    	{ id: "pyeonggaMethodNm", name: "평가", field: "pyeonggaMethodNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
-	    	{ id: "baejeom", name: "점수", field: "baejeom", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
+	    	{ id: "daedaeNm", name: "교육대대", field: "daedaeNm", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
+	    	{ id: "daesangCnt", name: "입교", field: "daesangCnt", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
+	    	{ id: "inputCnt", name: "입력", field: "inputCnt", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
+	    	{ id: "yeoloeCnt", name: "예외", field: "yeoloeCnt", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
+	    	{ id: "hwakjeongYn", name: "상태", field: "hwakjeongYn", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
+	    	{ id: "hwakjeongDt", name: "공개처리일자", field: "hwakjeongDt", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
+	    	{ id: "inputCnt", name: "기간변경", field: "inputCnt", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
+	    	{ id: "gsStartDt", name: "시작일자", field: "gsStartDt", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
+	    	{ id: "gsEndDt", name: "종료일자", field: "gsEndDt", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
 		];
 
 	    // Instantiate SlickGrid and SlickDataView
@@ -340,11 +358,18 @@ var assessmentStatusSubmitTask = {
 	},
 	
 	
-	selectList02 : function() {
+	selectList02 : function(activeRow) {
 	    var ajaxOption = {
 	        url : contextRoot + "/assessment/assessment/grade/selectStatusSubmitTaskList2.do",
 	        data : { 
-
+	        	row_NYEONDO: assessmentStatusSubmitTask.grid01.data.items[activeRow].nyeondo,
+	        	row_GWAJEONG_GB: assessmentStatusSubmitTask.grid01.data.items[activeRow].gwajeongGb,
+			    row_CHASU: assessmentStatusSubmitTask.grid01.data.items[activeRow].chasu,
+			    row_GWAMOK_CD: assessmentStatusSubmitTask.grid01.data.items[activeRow].gwamokCd,
+			    row_GWAJE_CD: assessmentStatusSubmitTask.grid01.data.items[activeRow].gwajeCd,
+			    row_SEBU_GWAJE_CD: assessmentStatusSubmitTask.grid01.data.items[activeRow].sebuGwajeCd,
+	        	adminYn: "${LoginUserVO.assessmentAdminYn}",
+				userId: "${LoginUserVO.userId}"
 	        },
 	        success : assessmentStatusSubmitTask.selectListCallback02
 	    };

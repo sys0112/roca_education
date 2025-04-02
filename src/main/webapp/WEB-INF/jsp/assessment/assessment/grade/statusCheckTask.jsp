@@ -57,6 +57,12 @@
 				        <option value="" disabled selected hidden>권역구분</option>
 				      </select>
 				    </div>
+				    <div class="col-md-1 d-flex align-items-center gap-2">
+						<label class="form-label text-nowrap" style="margin-bottom: 0;">학군단</label>
+						<select class="form-select form-select-sm" style="max-width: 300px;" name="s_hakgundanCd" id="s_hakgundanCd"
+							title="학군단" >
+						</select>
+					</div>
 				  </div>
 			</div>   
 			<!-- 조회 버튼 영역 -->
@@ -93,8 +99,21 @@
 		  </div>
 		
 		  <!-- 오른쪽 여백 영역 (필요한 경우 추가) -->
-		  <div class="col-sm-4"></div>
+		 <div class="col-sm-4"></div>
 		</div>
+		
+		<div class="ms-1" style="display: flex; justify-content: space-between; align-items: center;">
+			    <span>대대별 성적확인내역</span>
+			    <span style="color: red; margin-left: 10px;">()상세조회할 내역을 클릭하세요</span>
+			</div>
+		  <!-- 오른쪽 컨테이너 -->
+		  <div class="col-sm-8 d-flex flex-column">
+		    <!-- 첫 번째 리스트 -->
+		    <div id="assessmentStatusSubmitTask-myContainer02" class="d-flex flex-column">
+		      <div id="assessmentStatusSubmitTask-myGrid02" class="slick-container alpine-theme"></div>
+		      
+		    </div>
+		  </div>
 
         
       </div>
@@ -172,7 +191,7 @@ $(document).ready(function() {
 		assessmentStatusCheckTask.selectList01();
 	});
 	$('#assessmentStatusCheckTask').find("#btnSelect02").on("click", function() {
-		assessmentStatusCheckTask.selectList02();
+		assessmentStatusCheckTask.selectList02Modal();
 	});
 	
 	
@@ -225,6 +244,7 @@ var assessmentStatusCheckTask = {
 	//---------------------------------------------------
 	initGridAll : function() {
 		assessmentStatusCheckTask.initGrid01();
+		assessmentStatusCheckTask.initGrid02();
 	},
 	
 	
@@ -258,7 +278,45 @@ var assessmentStatusCheckTask = {
         minWidth: 300
     });
     assessmentStatusCheckTask.grid01.registerPlugin(assessmentStatusCheckTask.resizer01);
+    assessmentStatusCheckTask.grid01.onClick.subscribe(function(e, args) {
+        console.log("✔ 행 클릭 이벤트 발생!");
+        var activeRow = args.row;
+        console.log("클릭된 행 번호:", activeRow);
+        console.log("선택된 행 데이터:", assessmentStatusCheckTask.grid01.getDataItem(activeRow));
+
+        // 행 클릭 시 selectList02 함수 호출
+        assessmentStatusCheckTask.selectList02(activeRow);
+    });
 	},
+	
+	
+	initGrid02: function() {
+	    if (assessmentStatusCheckTask.dataView02) assessmentStatusCheckTask.dataView02.destroy();
+	    if (assessmentStatusCheckTask.grid02) assessmentStatusCheckTask.grid02.destroy();
+
+	    // Define the columns to match the fields in the resultList
+	    assessmentStatusCheckTask.columns02 = [
+	    	{ id: "no", name: "No.", field: "no", minWidth: 60, cssClass: "text-center", resizable: false, sortable: false, editor: Slick.Editors.Text },
+	    	{ id: "daedaeNm", name: "교육대대", field: "daedaeNm", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
+	    	{ id: "daesangCnt", name: "입교", field: "daesangCnt", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
+	    	{ id: "inputCnt", name: "입력", field: "inputCnt", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
+		];
+
+	    // Instantiate SlickGrid and SlickDataView
+	    assessmentStatusCheckTask.dataView02 = new Slick.Data.DataView({ inlineFilters: true });
+	    assessmentStatusCheckTask.grid02 = new Slick.Grid("#assessmentStatusCheckTask-myGrid02", assessmentStatusCheckTask.dataView02, assessmentStatusCheckTask.columns02, assessmentStatusCheckTask.options02);
+	    assessmentStatusCheckTask.grid02.setSelectionModel(new Slick.RowSelectionModel());
+
+	    // Resizer plugin for grid resizing
+	    assessmentStatusCheckTask.resizer02 = new Slick.Plugins.Resizer({
+	        container: '#assessmentStatusCheckTask-myContainer02',
+	        rightPadding: 0,
+	        bottomPadding: 90,
+	        minHeight: 180,
+	        minWidth: 300
+	    });
+	    assessmentStatusCheckTask.grid02.registerPlugin(assessmentStatusCheckTask.resizer02);
+		},
 	
 	
 	
@@ -276,12 +334,12 @@ var assessmentStatusCheckTask = {
 	        	gwamokCd: $('#assessmentStatusCheckTask').find("#s_gwamokCd").val(),
 	        	gwajeonggb: $('#assessmentStatusCheckTask').find("#s_gwajeongGb").val(),
 	        },
-	        success : assessmentStatusCheckTask.selectListCallback02
+	        success : assessmentStatusCheckTask.selectListCallback01
 	    };
 	    ajaxRequest(ajaxOption);
 	},
 	
-	selectListCallback02 : function(responseData, resultList) {
+	selectListCallback01 : function(responseData, resultList) {
 	    console.log("응답 데이터_selectStatusCheckTaskList:", responseData);  // 응답 데이터 확인
 	    console.log("결과 리스트_selectStatusCheckTaskList:", resultList);    // 결과 리스트 확인
        
@@ -306,7 +364,48 @@ var assessmentStatusCheckTask = {
 	    assessmentStatusCheckTask.grid01.invalidate();
 	},
 	
+	//
 	selectList02 : function() {
+	    var ajaxOption = {
+	        url : contextRoot + "/assessment/assessment/grade/selectStatusCheckTaskList.do",
+	        data : { 
+	        	chasu: $('#assessmentStatusCheckTask').find("#s_hunryeonChasu").val(),
+	        	year: $('#assessmentStatusCheckTask').find("#s_year").val(),
+	        	gwamokCd: $('#assessmentStatusCheckTask').find("#s_gwamokCd").val(),
+	        	gwajeonggb: $('#assessmentStatusCheckTask').find("#s_gwajeongGb").val(),
+	        },
+	        success : assessmentStatusCheckTask.selectListCallback01
+	    };
+	    ajaxRequest(ajaxOption);
+	},
+	
+	selectListCallback01 : function(responseData, resultList) {
+	    console.log("응답 데이터_selectStatusCheckTaskList:", responseData);  // 응답 데이터 확인
+	    console.log("결과 리스트_selectStatusCheckTaskList:", resultList);    // 결과 리스트 확인
+       
+	    assessmentStatusCheckTask.data01 = resultList;
+
+	    for (var i = 0; i < assessmentStatusCheckTask.data01.length; i++) {
+
+	    	assessmentStatusCheckTask.data01[i].stat = "R";
+	    	assessmentStatusCheckTask.data01[i].id = "id_" + i;
+	    	assessmentStatusCheckTask.data01[i].no = i + 1; // Set the "No." field for display
+	        
+	       
+	    }
+
+	    console.log("Mapped selectStatusCheckTaskList:", assessmentStatusCheckTask.data01); // Check the final mapped data
+	    
+	    assessmentStatusCheckTask.dataView01.beginUpdate();
+	    assessmentStatusCheckTask.dataView01.setItems(assessmentStatusCheckTask.data01);
+	    assessmentStatusCheckTask.dataView01.endUpdate();
+	    
+	    assessmentStatusCheckTask.grid01.setFocus();
+	    assessmentStatusCheckTask.grid01.invalidate();
+	},
+	
+	
+	selectList02Modal : function() {
 		openModalPopup('searchSubjectModal');
 		$("#searchSubjectModal").find(".confirm").on("click", function(e) {
 			if (searchSubjectModal.setReturnItem()) {
