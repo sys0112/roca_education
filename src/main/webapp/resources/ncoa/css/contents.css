@@ -51,6 +51,10 @@ ul li {
   color: #fff;
   padding: 5px;
 }
+/* 버튼 disabled */
+.btn-disabled {
+	 background-color:#a1a1a1 !important;
+}
 
 /*
 .alpine-theme .slick-column-groupable {
