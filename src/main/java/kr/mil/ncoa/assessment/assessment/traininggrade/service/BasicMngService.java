@@ -24,7 +24,7 @@ public class BasicMngService {
 	@Autowired
 	private CommonDao commonDao;
 	
-	private final String SQLNAMESPACE = "assessment.assessment.traininggrade.basicMng";
+	private final String SQLNAMESPACE = "assessment.assessment.traininggrade.basicMng.";
 	
 	// 공지사항 리스트 가져오기
 	public ReturnHashMap selectBasicMngList(ParamMap paramMap) {

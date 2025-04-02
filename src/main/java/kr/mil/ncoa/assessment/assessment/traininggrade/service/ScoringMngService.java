@@ -24,7 +24,7 @@ public class ScoringMngService {
 	@Autowired
 	private CommonDao commonDao;
 	
-	private final String SQLNAMESPACE = "assessment.assessment.traininggrade.scoringMng";
+	private final String SQLNAMESPACE = "assessment.assessment.traininggrade.scoringMng.";
 	
 	// 공지사항 리스트 가져오기
 	public ReturnHashMap selectScoringMngTitle(ParamMap paramMap) {
