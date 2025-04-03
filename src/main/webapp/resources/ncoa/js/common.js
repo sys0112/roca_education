@@ -397,10 +397,10 @@ $.fn.setNdaeCodeList = function(params) {
 			}, 
 		showsLoadingImage : false,
 		success : function (responseData, resultList) {
-			var labelField = params.labelField || 'name';
-			var valueField = params.valueField || 'code';
+			var labelField = params.labelField || 'daedaeNm';
+			var valueField = params.valueField || 'daedaeCd';
 			
-			$.each(resultList, function(index, item) {
+			$.each(responseData.resultList, function(index, item) {
 				selectbox.append("<option value='" + item[valueField] + "'>" + item[labelField] + "</option>");
 			});
 		   

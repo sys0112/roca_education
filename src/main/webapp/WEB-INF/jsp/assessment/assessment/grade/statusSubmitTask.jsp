@@ -64,50 +64,33 @@
 		</div>
 	</div>
 </div>
-	  <!-- 평가과목 -->
-  <div class="col-12">
-    <div class="card mb-1">
-      <div class="card-body" style="padding: 8px;">
-        <div class="row align-items-center mb-2">
-          <div class="col-12 d-flex">
-            <div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
-            <div class="ms-1" style="display: flex; justify-content: space-between; align-items: center;">
-			    <span>과제별  성적입력현황</span>
-			    <span style="color: red; margin-left: 10px;">상세조회하고자 하는 세부과제를 더블클릭하세요</span>
-			</div>
-
+<!-- 평가과목 -->
+<div class="col-12">
+  <div class="card mb-1">
+    <div class="card-body" style="padding: 8px;">
+      <div class="row">
+        <!-- 왼쪽 컨테이너 -->
+        <div class="col-md-6 d-flex flex-column">
+          <span class="mb-2">과제별 성적입력현황</span>
+          <span style="color: red; margin-left: 10px;">상세조회하고자 하는 세부과제를 더블클릭하세요</span>
+          <div id="assessmentStatusSubmitTask-myContainer01" class="d-flex flex-column">
+            <div id="assessmentStatusSubmitTask-myGrid01" class="slick-container alpine-theme"></div>
           </div>
         </div>
-        <div class="row">
-		  <!-- 왼쪽 컨테이너 -->
-		  <div class="col-sm-8 d-flex flex-column">
-		    <!-- 첫 번째 리스트 -->
-		    <div id="assessmentStatusSubmitTask-myContainer01" class="d-flex flex-column">
-		      <div id="assessmentStatusSubmitTask-myGrid01" class="slick-container alpine-theme"></div>
-		      
-		    </div>
-		  </div>
-		  
-		  <div class="ms-1" style="display: flex; justify-content: space-between; align-items: center;">
-			    <span>대대별 입력현황</span>
-			</div>
-		  <!-- 오른쪽 컨테이너 -->
-		  <div class="col-sm-8 d-flex flex-column">
-		    <!-- 첫 번째 리스트 -->
-		    <div id="assessmentStatusSubmitTask-myContainer02" class="d-flex flex-column">
-		      <div id="assessmentStatusSubmitTask-myGrid02" class="slick-container alpine-theme"></div>
-		      
-		    </div>
-		  </div>
-		
-		  <!-- 오른쪽 여백 영역 (필요한 경우 추가) -->
-		  <div class="col-sm-4"></div>
-		</div>
-
         
+        <!-- 오른쪽 컨테이너 -->
+        <div class="col-md-6 d-flex flex-column">
+          <span class="mb-2">대대별 입력현황</span>
+          <div id="assessmentStatusSubmitTask-myContainer02" class="d-flex flex-column">
+            <div id="assessmentStatusSubmitTask-myGrid02" class="slick-container alpine-theme"></div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
+</div>
+
+  
 </div>
 
 

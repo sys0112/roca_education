@@ -71,14 +71,39 @@
 				<!-- 세 번째 줄 -->
 				<div
 					class="d-flex flex-row align-items-center flex-wrap gap-2 w-100">
-					<div class="col-sm-4">
-						<label for="s_toesoYn" class="form-check-label">중도퇴소자</label>
-						<input class="form-check-input toggle-radio" type="radio" id="s_toesoYn" name="s_toesoYn" value="N">
+					<div>
+						<label class="form-check-label">중도퇴소자</label>
 					</div>
-					<div class="d-flex flex-row col-4 flex-fill gap-2">
-						<label for="s_jechulYn" class="form-check-label">제출여부</label>
-						<input class="form-check-input toggle-radio" type="radio" id="s_jechulYn" name="s_jechulYn" value="N">
+					<div class="form-check form-check-inline">
+					    <input class="form-check-input toggle-radio" type="radio" id="s_toesoYn_Y" name="s_toesoYn" value="Y">
+					    <label class="form-check-label" for="s_toesoYn_Y">포함</label>
 					</div>
+					<div class="form-check form-check-inline">
+					    <input class="form-check-input toggle-radio" type="radio" id="s_toesoYn_N" name="s_toesoYn" value="N">
+					    <label class="form-check-label" for="s_toesoYn_N">미포함</label>
+					</div>
+					
+					<!-- 선택된 값을 저장할 hidden input -->
+					<input type="hidden" id="s_toesoYn" name="s_toesoYn" value="">
+					
+					<div>
+						<label class="form-check-label">제출여부</label>
+					</div>
+					<div class="form-check form-check-inline">
+					    <input class="form-check-input toggle-radio" type="radio" id="s_jechulYn_ALL" name="s_jechulYn" value="">
+					    <label class="form-check-label" for="s_jechulYn_ALL">전체</label>
+					</div>
+					<div class="form-check form-check-inline">
+					    <input class="form-check-input toggle-radio" type="radio" id="s_jechulYn_Y" name="s_jechulYn" value="Y">
+					    <label class="form-check-label" for="s_jechulYn_Y">제출</label>
+					</div>
+					<div class="form-check form-check-inline">
+					    <input class="form-check-input toggle-radio" type="radio" id="s_jechulYn_N" name="s_jechulYn" value="N">
+					    <label class="form-check-label" for="s_jechulYn_N">미제출</label>
+					</div>
+					
+					<!-- 선택된 값을 저장할 hidden input -->
+					<input type="hidden" id="s_jechulYn" name="s_jechulYn" value="">
 					<div class="d-flex align-items-center gap-2 flex-fill">
 						<select class="form-select form-select-sm" name="s_psSodae" id="s_psSodae" title="소대" style="width: 120px;"></select>
 					</div>
@@ -240,20 +265,25 @@ $(document).ready(function() {
 	
 	
 	$(document).ready(function() {
-	    $('input[name="s_jechulYn"]').on("click", function() {
-	        if ($(this).prop("checked")) {
-	            $(this).val("Y");
-	        } else {
-	            $(this).val("N");
-	        }
-	        console.log("선택된 값:", $(this).val());
+	    $('input[name="s_jechulYn"]').on("change", function() {
+	        let selectedValue = $("input[name='s_jechulYn']:checked").val();
+	        $("#s_jechulYn").val(selectedValue); // hidden input 값 업데이트
+	        console.log("선택된 값:", selectedValue);
 	    });
-    });
+	});
+	
+	
+	$(document).ready(function() {
+	    $('input[name="s_toesoYn"]').on("change", function() {
+	        let selectedValue = $("input[name='s_toesoYn']:checked").val();
+	        $("#s_toesoYn").val(selectedValue); // hidden input 값 업데이트
+	        console.log("선택된 값:", selectedValue);
+	    });
+	});
 	
 	// 조회
 	$("#assessmentInqueryBattalion").find("#btnSelect01").on("click", function() {
 		assessmentInqueryBattalion.selectList01();
-		assessmentInqueryBattalion.selectList02();
 	});
 	$('#assessmentInqueryBattalion').find("#btnSelect03").on("click", function() {
 		assessmentInqueryBattalion.selectList03();
@@ -313,7 +343,6 @@ var assessmentInqueryBattalion = {
 	//---------------------------------------------------
 	initGridAll : function() {
 		assessmentInqueryBattalion.initGrid01();
-		assessmentInqueryBattalion.initGrid02();
 	},
 	
 	
