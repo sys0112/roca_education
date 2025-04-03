@@ -367,6 +367,7 @@
 		gwamokCd: null,
 		gwajeCd: null,
 		sebuGwajeCd: null,
+		candidatorType: 'not rank',
 		isRank: false,
 		resizer01 : null,
 		resizer02 : null,
@@ -468,6 +469,7 @@
 					registerWarrant.gwamokCd = item.gwamokCd;
 					registerWarrant.gwajeCd = item.gwajeCd;
 					registerWarrant.sebuGwajeCd = item.sebuGwajeCd;
+					registerWarrant.candidatorType = item.candidatorType;
 					registerWarrant.drawRank(item);
 					registerWarrant.drawSebu(item);	
 				}
@@ -552,10 +554,89 @@
 
 		},
 
+		initGrid02 : function(resultList) {
+			if (registerWarrant.dataView02) registerWarrant.dataView02.destroy();
+			if (registerWarrant.grid02) registerWarrant.grid02.destroy();
+			
+			registerWarrant.columns02 = [
+				{id: "no"			,name: "No."		,field: "no"			,maxWidth:  40	,cssClass: "text-center",resizable: false	,sortable: false},
+				{id: "rankCd"		,name: "등급코드"		,field: "rankCd"		,minWidth:  80	,cssClass: "text-center",resizable: true	,sortable: false},
+				{id: "rankNm"		,name: "등급명"		,field: "rankNm"		,minWidth: 100	,cssClass: ""			,resizable: true	,sortable: false	,editor: Slick.Editors.Text},
+				{id: "rankNaeyong"	,name: "등급별 평가기준"	,field: "rankNaeyong"	,minWidth: 200	,cssClass: ""			,resizable: true	,sortable: false	,editor: Slick.Editors.Text},
+				{id: "baejeomBiyul"	,name: "배점비율"		,field: "baejeomBiyul"	,minWidth:  80	,cssClass: "text-center",resizable: false	,sortable: false	,editor: Slick.Editors.Float	,inputFormat: "num-dot"},
+			];
+
+			// instantiate SlickGrid and SlickDataView
+			registerWarrant.dataView02 = new Slick.Data.DataView({ inlineFilters: true });
+			registerWarrant.grid02 = new Slick.Grid("#registerWarrant-myGrid02", registerWarrant.dataView02, registerWarrant.columns02, registerWarrant.options02);
+			registerWarrant.grid02.setSelectionModel(new Slick.RowSelectionModel());
+
+			var detailAreaHeight = $('#registerWarrant').find('#detailArea').height();
+			registerWarrant.resizer02 = new Slick.Plugins.Resizer({
+				container: '#registerWarrant-myContainer02', // DOM element selector, can be an ID or a class name
+			
+				// optionally define some padding and dimensions
+				rightPadding: 0,    // defaults to 0
+				bottomPadding: 30,  // defaults to 20
+				minHeight: 100,     // defaults to 180
+				minWidth: 300,      // defaults to 300
+			
+				// you can also add some max values (none by default)
+				// maxHeight: 1000
+				// maxWidth: 2000
+			}
+			// the 2nd argument is an object and is optional
+			// you could pass fixed dimensions, you can pass both height/width or a single dimension (passing both would obviously disable the auto-resize completely)
+			// for example if we pass only the height (as shown below), it will use a fixed height but will auto-resize only the width
+			// { height: 300 }
+			);
+			registerWarrant.grid02.registerPlugin(registerWarrant.resizer02);
+			
+			// 총 건수 초기화
+			$('#registerWarrant').find('#rowCnt02').text("총 0 건");
+			
+			// 헤더 grouping 함수 있는 경우 실행
+			if (registerWarrant.createHeaderRow03) registerWarrant.createHeaderRow03();	    
+
+			//---------------------------------------------------
+			// 그리드 이벤트 처리
+			//---------------------------------------------------
+			registerWarrant.dataView02.onRowsOrCountChanged.subscribe(function (e, args) {
+				registerWarrant.grid02.updateRowCount();
+				registerWarrant.grid02.render();
+				
+				// 총 건수 표시
+				$('#registerWarrant').find('#rowCnt02').text("총 " + args.itemCount + " 건");
+			});
+			
+			registerWarrant.dataView02.onRowsChanged.subscribe(function (e, args) {
+				registerWarrant.grid02.invalidateRows(args.rows);
+				registerWarrant.grid02.render();
+			});
+			
+			registerWarrant.grid02.onSort.subscribe(function (e, args) {
+				sortCol = args.sortCol.field;
+				
+				// using native sort with comparer
+				registerWarrant.dataView02.sort(comparer, args.sortAsc);
+			});
+
+			registerWarrant.grid02.onCellChange.subscribe(function (e, args) {
+				// 해당 Row의 stat="R" 이면 "U"로 변경
+				if (args.item.stat == "R") registerWarrant.dataView02.items[args.row].stat = "U";
+			});
+			
+			registerWarrant.grid02.onSelectedRowsChanged.subscribe(function (e, args) {
+				var item = registerWarrant.dataView02.getItem(args.rows[0]);
+			});
+
+		},
+		
 		initGridAll : function() {
 			this.initGrid01();
 			this.initGrid02();
 		},
+		
 
 		//---------------------------------------------------
 		// 리스트 조회
@@ -682,8 +763,11 @@
 						sJungdaeCd: $('#registerWarrant').find("#s_psJungdae").val(),
 						sJeChulYn: $('#registerWarrant').find("#s_submitYn").val(),
 						sSodaeCd: $('#registerWarrant').find("#s_psSodae").val(),
-						sBundaeCd: $('#registerWarrant').find("#s_psBundae").val()
+						sBundaeCd: $('#registerWarrant').find("#s_psBundae").val(),
+						sUserId: $('#registerWarrant').find("#s_userId").val(),
+						type: registerWarrant.candidatorType
 					};
+
 			console.log("param:", param);
 
 			if(registerWarrant.inputMethod == "02"){
@@ -706,7 +790,16 @@
 					sJungdaeCd: $('#registerWarrant').find("#s_psJungdae").val(),
 					sJeChulYn: $('#registerWarrant').find("#s_submitYn").val(),
 					sSodaeCd: $('#registerWarrant').find("#s_psSodae").val(),
-					sBundaeCd: $('#registerWarrant').find("#s_psBundae").val()
+					sBundaeCd: $('#registerWarrant').find("#s_psBundae").val(),
+					type: registerWarrant.candidatorType
+					// nyeondo: '2020',
+					// gwaJeongGb: '111',
+					// chasu: '1',
+					// gwamokCd: '00016',
+					// gwajeCd: '04',
+					// sebuGwajeCd: '04002',
+					// sJeChulYn: 'Y',
+					// type: 'rank'
 				},
 				success : function(responseData) {
 					console.log("success:",responseData);
@@ -793,7 +886,7 @@
 		// }
 	}
 
-	var registerWarrantFunction ={
+	var registerWarrantFunction = {
 		mergeFormatter(row, cell, value, columnDef, dataContext) {
 		// 첫 번째 행이 아니고, 이전 행의 gwamokNm과 동일하면 빈 문자열 반환
 			if (row > 0) {
@@ -805,7 +898,6 @@
 			// 첫 번째 행이거나 이전 행과 값이 다르면, 중앙 정렬하여 표시
 			return '<div style="text-align:center; vertical-align:middle;">' + value + '</div>';
 		},
-		
 		//이벤트 감지 등록	
 		subScribeEvent(){	
 			$('#registerWarrant').find("#s_year").trigger('change');
@@ -828,7 +920,7 @@
 				,s_gwajeongGb: $('#registerWarrant').find("#s_gwajeongGb").val()
 			});
 		},
-		
+			
 		//대대불러오기
 		loadDaedae(){
 			$('#registerWarrant').find('#s_psDaedae').empty()
@@ -885,27 +977,9 @@
 		},
 
 		//데이터변화 처리
-		setOnchangeListner(registerWarrant){
+		setOnchangeListner(registerWarrant,registerWarrantFunction){
 			$('#registerWarrant').find("#s_year").on("change", function(e) {
-			// 훈련명 select 설정
-				$('#registerWarrant').find('#s_hunryeonChasu').setCommonCodeList({
-					url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
-					,valueField  : 'chasu'
-					,labelField  : 'hunryeonNm'
-					,s_year      : $('#registerWarrant').find("#s_year").val()
-					,s_gwajeongGb: $('#registerWarrant').find("#s_gwajeongGb").val(),
-					callbackFunc : function() {
-						loadDaedae()
-						loadJungdae()
-						loadSodae()
-						loadBundae()
-						$('#registerWarrant').find("#s_submitYn").prop('selectedIndex', 2);
-					}
-				});
-			});
-
-			$('#registerWarrant').find("#s_year").on("change", function(e) {
-				loadTraining()
+				registerWarrantFunction.loadTraining()
 			});
 
 			$('#registerWarrant').find('#s_gwajeongGb').setCommonCodeList({
@@ -915,7 +989,7 @@
 				,item03		 : "110"
 				,callbackFunc : function() {
 					//훈련명 조회
-					loadTraining()
+					registerWarrantFunction.loadTraining()
 				}
 			});
 
@@ -954,28 +1028,32 @@
 
 		showInputForm(panjeongMethod){
 			// 먼저 모든 폼 숨기기
-			$('#registerWarrant').find("#scoreForm").css("visibility", "hidden");
-			$('#registerWarrant').find("#gradeForm").css("visibility", "hidden");
-			$('#registerWarrant').find("#standardForm").css("visibility", "hidden");
-			$('#registerWarrant').find("#plusMinusForm").css("visibility", "hidden");
+			$('#registerWarrant').find("#scoreForm, #gradeForm, #standardForm, #plusMinusForm")
+			.css("visibility", "hidden")
+			.find("*")
+			.css("visibility", "hidden");
 
 			// 선택된 폼만 보이기
 			if(panjeongMethod == "01"){
+				registerWarrant.candidatorType = 'not rank';
 				$('#registerWarrant').find("#scoreForm")
 				.css("visibility", "visible")
 				.find("*")
 				.css("visibility", "visible")
 			}else if(panjeongMethod == "02"){
+				registerWarrant.candidatorType = 'rank';
 				$('#registerWarrant').find("#gradeForm")
 				.css("visibility", "visible")
 				.find("*")
 				.css("visibility", "visible")
 			}else if(panjeongMethod == "03"){
+				registerWarrant.candidatorType = 'not rank';
 				$('#registerWarrant').find("#standardForm")
 				.css("visibility", "visible")
 				.find("*")
 				.css("visibility", "visible")
 			}else if(panjeongMethod == "04"){
+				registerWarrant.candidatorType = 'not rank';
 				$('#registerWarrant').find("#plusMinusForm")
 				.css("visibility", "visible")
 				.find("*")
@@ -983,17 +1061,16 @@
 			}
 		}
 	}
-
 	//진입점
 	$(document).ready(function() {
 		registerWarrantFunction.subScribeEvent() // 이벤트 감지 등록
-		registerWarrantFunction.setOnchangeListner(registerWarrant) // 데이터 변화 처리
+		registerWarrantFunction.setOnchangeListner(registerWarrant,registerWarrantFunction) // 데이터 변화 처리
 		registerWarrantFunction.setClickBtnEnent(registerWarrant) // 버튼 클릭 이벤트 등록
 
-		$('#registerWarrant').find("#scoreForm").css("visibility", "hidden");
-		$('#registerWarrant').find("#gradeForm").css("visibility", "hidden");
-		$('#registerWarrant').find("#standardForm").css("visibility", "hidden");
-		$('#registerWarrant').find("#plusMinusForm").css("visibility", "hidden");
+		$('#registerWarrant').find("#scoreForm, #gradeForm, #standardForm, #plusMinusForm")
+        .css("visibility", "hidden")
+        .find("*")
+        .css("visibility", "hidden");
 
 		$('#registerWarrant').find("#s_submitYn").empty(); // 기존 옵션 제거
 		$('#registerWarrant').find("#s_submitYn").append(new Option("", ""));
