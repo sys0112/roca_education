@@ -955,8 +955,8 @@
 	//진입점
 	$(document).ready(function() {
 		//공통 변수 필요
-		subScribeEvent('#registerWrarrant','110') // 이벤트 감지 등록
-		setOnchangeListner('#registerWrarrant','110')
+		subScribeEvent('#registerWrarrant','410') // 이벤트 감지 등록
+		setOnchangeListner('#registerWrarrant','410')
 		
 		registerWrarrantFunction.setClickBtnEnent(registerWrarrant) // 버튼 클릭 이벤트 등록
 		
