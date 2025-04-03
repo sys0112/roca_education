@@ -59,9 +59,9 @@
 				    </div>
 				    <div class="col-md-1 d-flex align-items-center gap-2">
 						<label class="form-label text-nowrap" style="margin-bottom: 0;">학군단</label>
-						<select class="form-select form-select-sm" style="max-width: 300px;" name="s_hakgundanCd" id="s_hakgundanCd"
-							title="학군단" >
-						</select>
+						<select class="form-select form-select-sm" name="s_hakgundanCd" id="s_hakgundanCd" title="학군단 선택">
+				        	<option value="" disabled selected hidden>권역구분</option>
+				        </select>
 					</div>
 				  </div>
 			</div>   
@@ -76,49 +76,42 @@
 	</div>
 </div>
 
-   <div class="col-12">
-    <div class="card mb-1">
-      <div class="card-body" style="padding: 8px;">
-        <div class="row align-items-center mb-2">
-          <div class="col-12 d-flex">
-            <div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
-            <div class="ms-1" style="display: flex; justify-content: space-between; align-items: center;">
-			    <span>과제별 성적확인현황</span>
-			</div>
-
+<div class="col-12">
+  <div class="card mb-1">
+    <div class="card-body" style="padding: 8px;">
+      <div class="row">
+        <!-- 왼쪽 컨테이너 -->
+        <div class="col-md-6 d-flex flex-column">
+          <span class="mb-2">과제별 성적확인현황</span>
+          <div class="col-sm text-end" id="rowCnt01">총 0 건</div>
+          <div id="assessmentStatusCheckTask-myContainer01" class="d-flex flex-column">
+            <div id="assessmentStatusCheckTask-myGrid01" class="slick-container alpine-theme"></div>
           </div>
         </div>
-        <div class="row">
-		  <!-- 왼쪽 컨테이너 -->
-		  <div class="col-sm-8 d-flex flex-column">
-		    <!-- 첫 번째 리스트 -->
-		    <div id="assessmentStatusCheckTask-myContainer01" class="d-flex flex-column">
-		      <div id="assessmentStatusCheckTask-myGrid01" class="slick-container alpine-theme"></div>
-		      
-		    </div>
-		  </div>
-		
-		  <!-- 오른쪽 여백 영역 (필요한 경우 추가) -->
-		 <div class="col-sm-4"></div>
-		</div>
-		
-		<div class="ms-1" style="display: flex; justify-content: space-between; align-items: center;">
-			    <span>대대별 성적확인내역</span>
-			    <span style="color: red; margin-left: 10px;">()상세조회할 내역을 클릭하세요</span>
-			</div>
-		  <!-- 오른쪽 컨테이너 -->
-		  <div class="col-sm-8 d-flex flex-column">
-		    <!-- 첫 번째 리스트 -->
-		    <div id="assessmentStatusSubmitTask-myContainer02" class="d-flex flex-column">
-		      <div id="assessmentStatusSubmitTask-myGrid02" class="slick-container alpine-theme"></div>
-		      
-		    </div>
-		  </div>
-
         
+        <!-- 오른쪽 컨테이너1 -->
+        <div class="col-md-6 d-flex flex-column">
+          <span class="mb-2">대대별 성적확인내역</span>
+          <span style="color: red; margin-left: 10px;">상세조회할 내역을 클릭하세요</span>
+          <div id="assessmentStatusCheckTask-myContainer02" class="d-flex flex-column">
+            <div id="assessmentStatusCheckTask-myGrid02" class="slick-container alpine-theme"></div>
+          </div>
+        </div>
+        
+        <!-- 오른쪽 컨테이너2 -->
+        <div class="col-md-6 d-flex flex-column">
+          <span class="mb-2">후보생별 성적확인내역</span>
+          <div class="col-sm text-end" id="rowCnt02">총 0 건</div>
+          <div id="assessmentStatusCheckTask-myContainer03" class="d-flex flex-column">
+            <div id="assessmentStatusCheckTask-myGrid03" class="slick-container alpine-theme"></div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
+</div>
+
+
 </div>
 
 <script>
@@ -180,9 +173,23 @@ $(document).ready(function() {
    		} 
 	});  
 	
-	$('#assessmentStatusCheckTask').find('#s_gwonyeokGb').setCommonCodeList({
-	     daeCd  	 : 'RA010'
-	});  
+	// 권역구분
+    $('#assessmentStatusCheckTask').find('#s_gwonyeokGb').setCommonCodeList({
+	     daeCd       : 'RA010'
+	    ,optionLabel : "전체"
+	});
+	
+	 // 검색조건: 권역구분 변경
+	$('#assessmentStatusCheckTask').find('#s_gwonyeokGb').on("change", function(e) {
+		// 학군단 select 설정
+	    $('#assessmentStatusCheckTask').find('#s_hakgundanCd').setCommonCodeList({
+	        url  	     : contextRoot + "/rntc/rntc/mng/rntcMng/selectRntcList.do"
+	        ,valueField  : 'hakgundanCd'
+	        ,labelField  : 'hakgundanNm'
+	        ,s_gwonyeokGb: $('#assessmentStatusCheckTask').find("#s_gwonyeokGb").val()
+		    ,optionLabel : "전체"
+		});
+	});
 	
 	
 	
@@ -245,6 +252,7 @@ var assessmentStatusCheckTask = {
 	initGridAll : function() {
 		assessmentStatusCheckTask.initGrid01();
 		assessmentStatusCheckTask.initGrid02();
+		assessmentStatusCheckTask.initGrid03();
 	},
 	
 	
@@ -287,6 +295,20 @@ var assessmentStatusCheckTask = {
         // 행 클릭 시 selectList02 함수 호출
         assessmentStatusCheckTask.selectList02(activeRow);
     });
+    
+ 	// 총 건수 초기화
+    $('#assessmentStatusCheckTask').find('#rowCnt01').text("총 0 건");
+ 	
+  	//---------------------------------------------------
+	// 그리드 이벤트 처리
+	//---------------------------------------------------
+	assessmentStatusCheckTask.dataView01.onRowsOrCountChanged.subscribe(function (e, args) {
+		assessmentStatusCheckTask.grid01.updateRowCount();
+		assessmentStatusCheckTask.grid01.render();
+		
+		// 총 건수 표시
+		$('#assessmentStatusCheckTask').find('#rowCnt01').text("총 " + args.itemCount + " 건");
+	});
 	},
 	
 	
@@ -298,8 +320,12 @@ var assessmentStatusCheckTask = {
 	    assessmentStatusCheckTask.columns02 = [
 	    	{ id: "no", name: "No.", field: "no", minWidth: 60, cssClass: "text-center", resizable: false, sortable: false, editor: Slick.Editors.Text },
 	    	{ id: "daedaeNm", name: "교육대대", field: "daedaeNm", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
-	    	{ id: "daesangCnt", name: "입교", field: "daesangCnt", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
-	    	{ id: "inputCnt", name: "입력", field: "inputCnt", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
+	    	{ id: "hwakjeongYn", name: "확정", field: "hwakjeongYn", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false,
+	    	      editor: Slick.Editors.Checkbox, formatter: Slick.Formatters.Checkmark },
+	    	{ id: "allInwon", name: "전체", field: "allInwon", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
+	    	{ id: "okInwon", name: "이상없음", field: "okInwon", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
+	    	{ id: "jjInwon", name: "이의제기", field: "jjInwon", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
+	    	{ id: "noInwon", name: "미확인", field: "noInwon", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
 		];
 
 	    // Instantiate SlickGrid and SlickDataView
@@ -316,8 +342,64 @@ var assessmentStatusCheckTask = {
 	        minWidth: 300
 	    });
 	    assessmentStatusCheckTask.grid02.registerPlugin(assessmentStatusCheckTask.resizer02);
+	    assessmentStatusCheckTask.grid02.onClick.subscribe(function(e, args) {
+	        console.log("✔ 행 클릭 이벤트 발생!");
+	        var activeRow = args.row;
+	        console.log("클릭된 행 번호:", activeRow);
+	        console.log("선택된 행 데이터:", assessmentStatusCheckTask.grid02.getDataItem(activeRow));
+
+	        // 행 클릭 시 selectList02 함수 호출
+	        assessmentStatusCheckTask.selectList03(activeRow);
+	    });
 		},
 	
+		
+	initGrid03: function() {
+	    if (assessmentStatusCheckTask.dataView03) assessmentStatusCheckTask.dataView03.destroy();
+	    if (assessmentStatusCheckTask.grid03) assessmentStatusCheckTask.grid03.destroy();
+
+	    // Define the columns to match the fields in the resultList
+	    assessmentStatusCheckTask.columns03 = [
+	    	{ id: "gyobeon", name: "교번", field: "gyobeon", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
+	    	{ id: "sagwanNo", name: "후보생번호", field: "sagwanNo", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
+	    	{ id: "kname", name: "성명", field: "kname", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
+	    	{ id: "rankHwansan", name: "등급", field: "rankHwansan", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
+	    	{ id: "hwakinYnNm", name: "성적확인", field: "hwakinYnNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
+	    	{ id: "hwakinDt", name: "확인일자", field: "hwakinDt", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
+	    	{ id: "jeongjeongGbNm", name: "정정구분", field: "jeongjeongGbNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
+	    	{ id: "sincheongSayu", name: "이의제기사유", field: "sincheongSayu", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
+	    	{ id: "jeongjeongNaeyong", name: "이의신청결과", field: "jeongjeongNaeyong", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
+		];
+
+	    // Instantiate SlickGrid and SlickDataView
+	    assessmentStatusCheckTask.dataView03 = new Slick.Data.DataView({ inlineFilters: true });
+	    assessmentStatusCheckTask.grid03 = new Slick.Grid("#assessmentStatusCheckTask-myGrid03", assessmentStatusCheckTask.dataView03, assessmentStatusCheckTask.columns03, assessmentStatusCheckTask.options03);
+	    assessmentStatusCheckTask.grid03.setSelectionModel(new Slick.RowSelectionModel());
+
+	    // Resizer plugin for grid resizing
+	    assessmentStatusCheckTask.resizer03 = new Slick.Plugins.Resizer({
+	        container: '#assessmentStatusCheckTask-myContainer03',
+	        rightPadding: 0,
+	        bottomPadding: 90,
+	        minHeight: 180,
+	        minWidth: 300
+	    });
+	    assessmentStatusCheckTask.grid03.registerPlugin(assessmentStatusCheckTask.resizer03);
+		 // 총 건수 초기화
+	    $('#assessmentStatusCheckTask').find('#rowCnt02').text("총 0 건");
+	 	
+	  	//---------------------------------------------------
+		// 그리드 이벤트 처리
+		//---------------------------------------------------
+		assessmentStatusCheckTask.dataView03.onRowsOrCountChanged.subscribe(function (e, args) {
+			assessmentStatusCheckTask.grid03.updateRowCount();
+			assessmentStatusCheckTask.grid03.render();
+			
+			// 총 건수 표시
+			$('#assessmentStatusCheckTask').find('#rowCnt02').text("총 " + args.itemCount + " 건");
+		});
+	},
+		
 	
 	
 	
@@ -364,44 +446,93 @@ var assessmentStatusCheckTask = {
 	    assessmentStatusCheckTask.grid01.invalidate();
 	},
 	
-	//
-	selectList02 : function() {
+	
+	selectList02 : function(activeRow) {
 	    var ajaxOption = {
-	        url : contextRoot + "/assessment/assessment/grade/selectStatusCheckTaskList.do",
+	        url : contextRoot + "/assessment/assessment/grade/selectStatusCheckTaskList2.do",
 	        data : { 
-	        	chasu: $('#assessmentStatusCheckTask').find("#s_hunryeonChasu").val(),
-	        	year: $('#assessmentStatusCheckTask').find("#s_year").val(),
-	        	gwamokCd: $('#assessmentStatusCheckTask').find("#s_gwamokCd").val(),
-	        	gwajeonggb: $('#assessmentStatusCheckTask').find("#s_gwajeongGb").val(),
+	        	row_NYEONDO: assessmentStatusCheckTask.grid01.data.items[activeRow].nyeondo,
+	        	row_GWAJEONG_GB: assessmentStatusCheckTask.grid01.data.items[activeRow].gwajeongGb,
+			    row_CHASU: assessmentStatusCheckTask.grid01.data.items[activeRow].chasu,
+			    row_GWAMOK_CD: assessmentStatusCheckTask.grid01.data.items[activeRow].gwamokCd,
+			    row_GWAJE_CD: assessmentStatusCheckTask.grid01.data.items[activeRow].gwajeCd,
+			    row_SEBU_GWAJE_CD: assessmentStatusCheckTask.grid01.data.items[activeRow].sebuGwajeCd,
+	        	adminYn: "${LoginUserVO.assessmentAdminYn}",
+				userId: "${LoginUserVO.userId}"
 	        },
-	        success : assessmentStatusCheckTask.selectListCallback01
+	        success : assessmentStatusCheckTask.selectListCallback02
 	    };
 	    ajaxRequest(ajaxOption);
 	},
 	
-	selectListCallback01 : function(responseData, resultList) {
-	    console.log("응답 데이터_selectStatusCheckTaskList:", responseData);  // 응답 데이터 확인
-	    console.log("결과 리스트_selectStatusCheckTaskList:", resultList);    // 결과 리스트 확인
+	selectListCallback02 : function(responseData, resultList) {
+	    console.log("응답 데이터_selectStatusCheckTaskList2:", responseData);  // 응답 데이터 확인
+	    console.log("결과 리스트_selectStatusCheckTaskList2:", resultList);    // 결과 리스트 확인
        
-	    assessmentStatusCheckTask.data01 = resultList;
+	    assessmentStatusCheckTask.data02 = resultList;
 
-	    for (var i = 0; i < assessmentStatusCheckTask.data01.length; i++) {
+	    for (var i = 0; i < assessmentStatusCheckTask.data02.length; i++) {
 
-	    	assessmentStatusCheckTask.data01[i].stat = "R";
-	    	assessmentStatusCheckTask.data01[i].id = "id_" + i;
-	    	assessmentStatusCheckTask.data01[i].no = i + 1; // Set the "No." field for display
+	    	assessmentStatusCheckTask.data02[i].stat = "R";
+	    	assessmentStatusCheckTask.data02[i].id = "id_" + i;
+	    	assessmentStatusCheckTask.data02[i].no = i + 1; // Set the "No." field for display
 	        
 	       
 	    }
 
-	    console.log("Mapped selectStatusCheckTaskList:", assessmentStatusCheckTask.data01); // Check the final mapped data
+	    console.log("Mapped selectStatusCheckTaskList2:", assessmentStatusCheckTask.data02); // Check the final mapped data
 	    
-	    assessmentStatusCheckTask.dataView01.beginUpdate();
-	    assessmentStatusCheckTask.dataView01.setItems(assessmentStatusCheckTask.data01);
-	    assessmentStatusCheckTask.dataView01.endUpdate();
+	    assessmentStatusCheckTask.dataView02.beginUpdate();
+	    assessmentStatusCheckTask.dataView02.setItems(assessmentStatusCheckTask.data02);
+	    assessmentStatusCheckTask.dataView02.endUpdate();
 	    
-	    assessmentStatusCheckTask.grid01.setFocus();
-	    assessmentStatusCheckTask.grid01.invalidate();
+	    assessmentStatusCheckTask.grid02.setFocus();
+	    assessmentStatusCheckTask.grid02.invalidate();
+	},
+	
+	
+	selectList03 : function(activeRow) {
+	    var ajaxOption = {
+	        url : contextRoot + "/assessment/assessment/grade/selectStatusCheckTaskList3.do",
+	        data : { 
+	        	row_NYEONDO: assessmentStatusCheckTask.grid01.data.items[activeRow].nyeondo,
+	        	row_GWAJEONG_GB: assessmentStatusCheckTask.grid01.data.items[activeRow].gwajeongGb,
+			    row_CHASU: assessmentStatusCheckTask.grid01.data.items[activeRow].chasu,
+			    row_GWAMOK_CD: assessmentStatusCheckTask.grid01.data.items[activeRow].gwamokCd,
+			    row_GWAJE_CD: assessmentStatusCheckTask.grid01.data.items[activeRow].gwajeCd,
+			    row_SEBU_GWAJE_CD: assessmentStatusCheckTask.grid01.data.items[activeRow].sebuGwajeCd,
+			    row_DAEDAE_CD: assessmentStatusCheckTask.grid02.data.items[activeRow].daedaeCd,
+	        	adminYn: "${LoginUserVO.assessmentAdminYn}",
+				userId: "${LoginUserVO.userId}"
+	        },
+	        success : assessmentStatusCheckTask.selectListCallback03
+	    };
+	    ajaxRequest(ajaxOption);
+	},
+	
+	selectListCallback03 : function(responseData, resultList) {
+	    console.log("응답 데이터_selectStatusCheckTaskList3:", responseData);  // 응답 데이터 확인
+	    console.log("결과 리스트_selectStatusCheckTaskList3:", resultList);    // 결과 리스트 확인
+       
+	    assessmentStatusCheckTask.data03 = resultList;
+
+	    for (var i = 0; i < assessmentStatusCheckTask.data03.length; i++) {
+
+	    	assessmentStatusCheckTask.data03[i].stat = "R";
+	    	assessmentStatusCheckTask.data03[i].id = "id_" + i;
+	    	assessmentStatusCheckTask.data03[i].no = i + 1; // Set the "No." field for display
+	        
+	       
+	    }
+
+	    console.log("Mapped selectStatusCheckTaskList2:", assessmentStatusCheckTask.data03); // Check the final mapped data
+	    
+	    assessmentStatusCheckTask.dataView03.beginUpdate();
+	    assessmentStatusCheckTask.dataView03.setItems(assessmentStatusCheckTask.data03);
+	    assessmentStatusCheckTask.dataView03.endUpdate();
+	    
+	    assessmentStatusCheckTask.grid03.setFocus();
+	    assessmentStatusCheckTask.grid03.invalidate();
 	},
 	
 	

@@ -93,7 +93,8 @@
 							 <input type="text" class="form-control form-control-sm text-center" name="s_gwamokNm" id="s_gwamokNm">
 						</div>
 						<div class="d-flex align-items-center gap-2 flex-fill">
-							<select class="form-select form-select-sm" name="s_psDaedae" id="s_psDaedae" title="대대"></select>
+							<select class="form-select form-select-sm" name="s_psDaedae" id="s_psDaedae" title="대대">
+							</select>
 						</div>
 					</div>
 				</div>
@@ -122,12 +123,41 @@
 				
 				<div
 					class="d-flex flex-row align-items-center flex-wrap gap-2 w-100">
-					<div class="col-sm-4">
-						<input class="form-check-input toggle-radio" type="radio" id="s_toesoYn" name="s_toesoYn" value="N">
+					
+					<div>
+						<label class="form-check-label">중도퇴소자</label>
 					</div>
-					<div class="d-flex flex-row col-4 flex-fill gap-2">
-						<input class="form-check-input toggle-radio" type="radio" id="s_jechulYn" name="s_jechulYn" value="N">
+					<div class="form-check form-check-inline">
+					    <input class="form-check-input toggle-radio" type="radio" id="s_toesoYn_Y" name="s_toesoYn" value="Y">
+					    <label class="form-check-label" for="s_toesoYn_Y">포함</label>
 					</div>
+					<div class="form-check form-check-inline">
+					    <input class="form-check-input toggle-radio" type="radio" id="s_toesoYn_N" name="s_toesoYn" value="N">
+					    <label class="form-check-label" for="s_toesoYn_N">미포함</label>
+					</div>
+					
+					<!-- 선택된 값을 저장할 hidden input -->
+					<input type="hidden" id="s_toesoYn" name="s_toesoYn" value="">
+					
+					<div>
+						<label class="form-check-label">제출여부</label>
+					</div>
+					<div class="form-check form-check-inline">
+					    <input class="form-check-input toggle-radio" type="radio" id="s_jechulYn_ALL" name="s_jechulYn" value="">
+					    <label class="form-check-label" for="s_jechulYn_ALL">전체</label>
+					</div>
+					<div class="form-check form-check-inline">
+					    <input class="form-check-input toggle-radio" type="radio" id="s_jechulYn_Y" name="s_jechulYn" value="Y">
+					    <label class="form-check-label" for="s_jechulYn_Y">제출</label>
+					</div>
+					<div class="form-check form-check-inline">
+					    <input class="form-check-input toggle-radio" type="radio" id="s_jechulYn_N" name="s_jechulYn" value="N">
+					    <label class="form-check-label" for="s_jechulYn_N">미제출</label>
+					</div>
+					
+					<!-- 선택된 값을 저장할 hidden input -->
+					<input type="hidden" id="s_jechulYn" name="s_jechulYn" value="">
+										
 					<div class="d-flex flex-row col-4 flex-fill gap-2">
 						<select class="form-select form-select-sm" name="s_psSodae" id="s_psSodae" title="소대"></select>
 					</div>
@@ -152,6 +182,7 @@
           <div class="col-12 d-flex">
             <div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
             <div class="ms-1">과목별 성적조회</div>
+            <div class="col-sm text-end" id="rowCnt01">총 0 건</div>
           </div>
         </div>
         <div class="row align-items-center">
@@ -229,21 +260,10 @@ $(document).ready(function() {
 		    ,s_year 	   : $('#assessmentInquerySubject').find("#s_year").val()
 		    ,s_gwajeongGb  : $('#assessmentInquerySubject').find("#s_gwajeongGb").val()
 		    ,s_chasu       : $('#assessmentInquerySubject').find("#s_hunryeonChasu").val()
-		    	
-		   
+		    ,optionLabel   : "전체"	
 		});  
 	});	
 	
-	$('#assessmentInquerySubject').find("#s_hunryeonChasu").on("change", function(e) {
-		$('#assessmentInquerySubject').find('#s_psDaedae').setNdaeCodeList({
-			 daedae_gb     : '01'
-		    ,s_year 	   : $('#assessmentInquerySubject').find("#s_year").val()
-		    ,s_gwajeongGb  : $('#assessmentInquerySubject').find("#s_gwajeongGb").val()
-		    ,s_chasu       : $('#assessmentInquerySubject').find("#s_hunryeonChasu").val()
-		    	
-		   
-		});  
-	});	
 	
 	$('#assessmentInquerySubject').find("#s_psDaedae").on("change", function(e) {
 		$('#assessmentInquerySubject').find('#s_psJungdae').setNdaeCodeList({
@@ -252,7 +272,7 @@ $(document).ready(function() {
 		    ,s_gwajeongGb  : $('#assessmentInquerySubject').find("#s_gwajeongGb").val()
 		    ,s_chasu       : $('#assessmentInquerySubject').find("#s_hunryeonChasu").val()
 		    ,s_psDaedae    : $('#assessmentInquerySubject').find("#s_psDaedae").val() 	
-		   
+		    ,optionLabel   : "전체"
 		}); 
 	});	
 	
@@ -262,21 +282,31 @@ $(document).ready(function() {
 		    ,s_year 	   : $('#assessmentInquerySubject').find("#s_year").val()
 		    ,s_gwajeongGb  : $('#assessmentInquerySubject').find("#s_gwajeongGb").val()
 		    ,s_chasu       : $('#assessmentInquerySubject').find("#s_hunryeonChasu").val()
-		    ,s_psJungdae    : $('#assessmentInquerySubject').find("#s_psJungdae").val() 	
+		    ,s_psJungdae   : $('#assessmentInquerySubject').find("#s_psJungdae").val() 	
+		    ,optionLabel   : "전체"
 		}); 
 	});	
 	
 	
 	$(document).ready(function() {
-	    $('input[name="s_jechulYn"]').on("click", function() {
-	        if ($(this).prop("checked")) {
-	            $(this).val("Y");
-	        } else {
-	            $(this).val("N");
-	        }
-	        console.log("선택된 값:", $(this).val());
+	    $('input[name="s_jechulYn"]').on("change", function() {
+	        let selectedValue = $("input[name='s_jechulYn']:checked").val();
+	        $("#s_jechulYn").val(selectedValue); // hidden input 값 업데이트
+	        console.log("선택된 값:", selectedValue);
 	    });
-    });
+	});
+	
+	
+	$(document).ready(function() {
+	    $('input[name="s_toesoYn"]').on("change", function() {
+	        let selectedValue = $("input[name='s_toesoYn']:checked").val();
+	        $("#s_toesoYn").val(selectedValue); // hidden input 값 업데이트
+	        console.log("선택된 값:", selectedValue);
+	    });
+	});
+
+
+
 	
 	// 조회
 	$("#assessmentInquerySubject").find("#btnSelect01").on("click", function() {
@@ -382,6 +412,19 @@ var assessmentInquerySubject = {
         minWidth: 300
     });
     assessmentInquerySubject.grid01.registerPlugin(assessmentInquerySubject.resizer01);
+ 	// 총 건수 초기화
+    $('#assessmentInquerySubject').find('#rowCnt01').text("총 0 건");
+ 	
+  	//---------------------------------------------------
+	// 그리드 이벤트 처리
+	//---------------------------------------------------
+		assessmentInquerySubject.dataView01.onRowsOrCountChanged.subscribe(function (e, args) {
+		assessmentInquerySubject.grid01.updateRowCount();
+		assessmentInquerySubject.grid01.render();
+		
+		// 총 건수 표시
+		$('#assessmentInquerySubject').find('#rowCnt01').text("총 " + args.itemCount + " 건");
+	});
 	},
 	
 	

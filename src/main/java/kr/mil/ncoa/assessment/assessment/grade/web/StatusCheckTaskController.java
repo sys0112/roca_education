@@ -47,15 +47,50 @@ public class StatusCheckTaskController {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
 		// 사용자권한 처리
-//		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
-//		if (!isAuthenticated) {
-//			resultMap.put("resultCode", "-9999");
-//			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
-//			return resultMap;
-//		}
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
 		
 		resultMap = statusCheckTaskService.selectStatusCheckTaskList(paramMap);
 		
 		return resultMap;
 	}
+	
+	@RequestMapping(value ="/assessment/assessment/grade/selectStatusCheckTaskList2.do")
+	public @ResponseBody ReturnHashMap selectStatusCheckTaskList2(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = statusCheckTaskService.selectStatusCheckTaskList2(paramMap);
+		
+		return resultMap;
+	}
+	
+	@RequestMapping(value ="/assessment/assessment/grade/selectStatusCheckTaskList3.do")
+	public @ResponseBody ReturnHashMap selectStatusCheckTaskList3(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = statusCheckTaskService.selectStatusCheckTaskList3(paramMap);
+		
+		return resultMap;
+	}
+	
 }
