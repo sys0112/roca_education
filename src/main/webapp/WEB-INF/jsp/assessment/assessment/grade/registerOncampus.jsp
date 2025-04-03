@@ -1208,7 +1208,7 @@
 	$(document).ready(function() {
 		subScribeEvent() // 이벤트 감지 등록
 		setOnchangeListner(registerOncampus) // 데이터 변화 처리
-		setClickBtnEnent() // 버튼 클릭 이벤트 등록
+		setClickBtnEnent(registerOncampus) // 버튼 클릭 이벤트 등록
 
 		$('#registerOncampus').find("#scoreForm").css("visibility", "hidden");
 		$('#registerOncampus').find("#gradeForm").css("visibility", "hidden");
