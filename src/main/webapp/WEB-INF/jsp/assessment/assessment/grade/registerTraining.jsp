@@ -924,15 +924,15 @@
 			
 		//대대불러오기
 		loadDaedae(){
-		$('#registerTraining').find('#s_psDaedae').empty()
-		$('#registerTraining').find('#s_psDaedae').setNdaeCodeList({
-			labelField:'daedaeNm',
-			valueField:'daedaeCd',
-			gubun : '01',
-			s_year 	   : $('#registerTraining').find("#s_year").val(),
-			s_gwajeongGb  : $('#registerTraining').find("#s_gwajeongGb").val(),
-			s_chasu       : $('#registerTraining').find("#s_hunryeonChasu").val()
-		});
+			$('#registerTraining').find('#s_psDaedae').empty()
+			$('#registerTraining').find('#s_psDaedae').setNdaeCodeList({
+				labelField:'daedaeNm',
+				valueField:'daedaeCd',
+				gubun : '01',
+				s_year 	   : $('#registerTraining').find("#s_year").val(),
+				s_gwajeongGb  : $('#registerTraining').find("#s_gwajeongGb").val(),
+				s_chasu       : $('#registerTraining').find("#s_hunryeonChasu").val()
+			});
 		},
 		//중대 셀렉터 불러오기
 		loadJungdae(){
@@ -979,106 +979,88 @@
 
 		//데이터변화 처리
 		setOnchangeListner(registerTraining){
-		$('#registerTraining').find("#s_year").on("change", function(e) {
-		// 훈련명 select 설정
-			$('#registerTraining').find('#s_hunryeonChasu').setCommonCodeList({
-				url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
-				,valueField  : 'chasu'
-				,labelField  : 'hunryeonNm'
-				,s_year      : $('#registerTraining').find("#s_year").val()
-				,s_gwajeongGb: $('#registerTraining').find("#s_gwajeongGb").val(),
-				callbackFunc : function() {
-					loadDaedae()
-					loadJungdae()
-					loadSodae()
-					loadBundae()
-					$('#registerTraining').find("#s_submitYn").prop('selectedIndex', 2);
+			$('#registerTraining').find("#s_year").on("change", function(e) {
+				loadTraining()
+			});
+
+			$('#registerTraining').find('#s_gwajeongGb').setCommonCodeList({
+				daeCd  	 : 'DC010'
+				,item02		 : "Y"
+				,sayongYn 	 : "Y"
+				,item03		 : "110"
+				,callbackFunc : function() {
+					//훈련명 조회
+					loadTraining()
 				}
 			});
-		});
 
-		$('#registerTraining').find("#s_year").on("change", function(e) {
-			loadTraining()
-		});
+			$('#registerTraining').find("#s_hunryeonChasu").on("change", function() {
+				loadDaedae()
+				loadJungdae()
+				loadSodae()
+				loadBundae()
+				$('#registerTraining').find("#s_submitYn").prop('selectedIndex', 2);
+			});
 
-		$('#registerTraining').find('#s_gwajeongGb').setCommonCodeList({
-			daeCd  	 : 'DC010'
-			,item02		 : "Y"
-			,sayongYn 	 : "Y"
-			,item03		 : "110"
-			,callbackFunc : function() {
-				//훈련명 조회
-				loadTraining()
-			}
-		});
-
-		$('#registerTraining').find("#s_hunryeonChasu").on("change", function() {
-			loadDaedae()
-			loadJungdae()
-			loadSodae()
-			loadBundae()
-			$('#registerTraining').find("#s_submitYn").prop('selectedIndex', 2);
-		});
-
-		$('#registerTraining').find("#s_psDaedae").on("change", function() {
-			const daedaeCd = $(this).val();
-			if (!daedaeCd) return; // 선택 안 했으면 스킵
-			loadJungdae()
-			loadSodae()
-			loadBundae()
-			$('#registerTraining').find("#s_submitYn").prop('selectedIndex', 2);
-		});
+			$('#registerTraining').find("#s_psDaedae").on("change", function() {
+				const daedaeCd = $(this).val();
+				if (!daedaeCd) return; // 선택 안 했으면 스킵
+				loadJungdae()
+				loadSodae()
+				loadBundae()
+				$('#registerTraining').find("#s_submitYn").prop('selectedIndex', 2);
+			});
 		},
 
 		setClickBtnEnent(registerTraining){
-		$('#registerTraining').find("#btnSelect01").on("click", function() {
-			registerTraining.selectList01();
-		});
-		$('#registerTraining').find("#btnSelect02").on("click", function() {
-			registerTraining.selectList02();
-		});
-		$('#registerTraining').find("#btnSelect03").on("click", function() {
-			registerTraining.selectList03();
-		});
-		$('#registerTraining').find("#btnCandidator").on("click", function() {
-			registerTraining.selectList04();
-		});
+			$('#registerTraining').find("#btnSelect01").on("click", function() {
+				registerTraining.selectList01();
+			});
+			$('#registerTraining').find("#btnSelect02").on("click", function() {
+				registerTraining.selectList02();
+			});
+			$('#registerTraining').find("#btnSelect03").on("click", function() {
+				registerTraining.selectList03();
+			});
+			$('#registerTraining').find("#btnCandidator").on("click", function() {
+				registerTraining.selectList04();
+			});
 		},
 
 		showInputForm(panjeongMethod){
-	// 먼저 모든 폼 숨기기
-	$('#registerTraining').find("#scoreForm").css("visibility", "hidden");
-	$('#registerTraining').find("#gradeForm").css("visibility", "hidden");
-	$('#registerTraining').find("#standardForm").css("visibility", "hidden");
-	$('#registerTraining').find("#plusMinusForm").css("visibility", "hidden");
+			// 먼저 모든 폼 숨기기
+			$('#registerTraining').find("#scoreForm").css("visibility", "hidden");
+			$('#registerTraining').find("#gradeForm").css("visibility", "hidden");
+			$('#registerTraining').find("#standardForm").css("visibility", "hidden");
+			$('#registerTraining').find("#plusMinusForm").css("visibility", "hidden");
 
-	// 선택된 폼만 보이기
-	if(panjeongMethod == "01"){
-		registerTraining.candidatorType = 'not rank';
-		$('#registerTraining').find("#scoreForm")
-		.css("visibility", "visible")
-		.find("*")
-		.css("visibility", "visible")
-	}else if(panjeongMethod == "02"){
-		registerTraining.candidatorType = 'rank';
-		$('#registerTraining').find("#gradeForm")
-		.css("visibility", "visible")
-		.find("*")
-		.css("visibility", "visible")
-	}else if(panjeongMethod == "03"){
-		registerTraining.candidatorType = 'not rank';
-		$('#registerTraining').find("#standardForm")
-		.css("visibility", "visible")
-		.find("*")
-		.css("visibility", "visible")
-	}else if(panjeongMethod == "04"){
-		registerTraining.candidatorType = 'not rank';
-		$('#registerTraining').find("#plusMinusForm")
-		.css("visibility", "visible")
-		.find("*")
-		.css("visibility", "visible")
-	}
-	}
+			// 선택된 폼만 보이기
+			if(panjeongMethod == "01"){
+				registerTraining.candidatorType = 'not rank';
+				$('#registerTraining').find("#scoreForm")
+				.css("visibility", "visible")
+				.find("*")
+				.css("visibility", "visible")
+			}else if(panjeongMethod == "02"){
+				registerTraining.candidatorType = 'rank';
+				$('#registerTraining').find("#gradeForm")
+				.css("visibility", "visible")
+				.find("*")
+				.css("visibility", "visible")
+			}else if(panjeongMethod == "03"){
+				registerTraining.candidatorType = 'not rank';
+				$('#registerTraining').find("#standardForm")
+				.css("visibility", "visible")
+				.find("*")
+				.css("visibility", "visible")
+			}else if(panjeongMethod == "04"){
+				registerTraining.candidatorType = 'not rank';
+				$('#registerTraining').find("#plusMinusForm")
+				.css("visibility", "visible")
+				.find("*")
+				.css("visibility", "visible")
+			}
+		}
 	}
 	//진입점
 	$(document).ready(function() {

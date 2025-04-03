@@ -912,7 +912,7 @@
 				daeCd  	 : 'DC010'
 				,item02		 : "Y"
 				,sayongYn 	 : "Y"
-				,item03		 : "110"
+				,item03		 : "310"
 				,callbackFunc : function() {
 					//훈련명 조회
 					loadTraining()
