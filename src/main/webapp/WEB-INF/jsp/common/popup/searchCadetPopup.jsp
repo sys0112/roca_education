@@ -126,7 +126,7 @@ $(function() {
 
 		// 검색조건 있으면 조회
 		if ($("#searchCadetModal").find("input[name=s_sagwanNo]").val()) {
-			searchCadetModal.selectList();
+			//searchCadetModal.selectList();
 		} else {
 			// 그리드 초기화
 			searchCadetModal.initGrid();
