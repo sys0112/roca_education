@@ -302,6 +302,35 @@
 		order by A.HAKGUNDAN_CD , A.SAGWAN_NO
 	</select>
 
+	<!-- 현재 훈련정보 가져오기 -->
+	<select id="selectTrainingSchedule" parameterType="map" resultType="egovMap">
+		select decode(CUR_GB, null, 'N', 'Y') as CUR_YN
+		      ,decode(CUR_GB, null, to_char(now(), 'YYYY'), substring(CUR_GB, 1, 4)) as CUR_YEAR
+		      ,decode(CUR_GB, null, '', substring(CUR_GB, 5, 3)) as CUR_GWAJEONG
+		      ,decode(CUR_GB, null, '', substring(CUR_GB, 8)) as CUR_CHASU
+		from (
+			select max(NYEONDO || GWAJEONG_GB || CHASU) as CUR_GB
+			  from AA_HUNRYEON_ILJEONG_M
+			 where 1 = 1
+			 and TO_CHAR(SYSTIMESTAMP, 'YYYYMMDD') between START_DT and END_DT
+			 )
+	</select>
+	
+	<!-- 학군단 현재 훈련정보 가져오기 -->
+	<select id="selectTrainingScheduleRntc" parameterType="map" resultType="egovMap">
+		select decode(CUR_GB, null, 'N', 'Y') as CUR_YN
+		      ,decode(CUR_GB, null, to_char(now(), 'YYYY'), substring(CUR_GB, 1, 4)) as CUR_YEAR
+		      ,decode(CUR_GB, null, '', substring(CUR_GB, 5, 3)) as CUR_GWAJEONG
+		      ,decode(CUR_GB, null, '', substring(CUR_GB, 8)) as CUR_CHASU
+		from (
+			select max(NYEONDO || GWAJEONG_GB || CHASU) as CUR_GB
+			  from AA_HUNRYEON_ILJEONG_M
+			 where 1 = 1
+			 and TO_CHAR(SYSTIMESTAMP, 'YYYYMMDD') between START_DT and END_DT
+			 and GWAJEONG_GB = '111'
+			 )
+	</select>
+
 	<!-- 엑셀 내려받기 용도 저장 -->
 	<insert id="saveExcelPurpose" parameterType="map">
 		insert into cs_log_export_m

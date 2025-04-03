@@ -113,6 +113,30 @@ public class CommonService {
 		return resultMap;
 	}
 
+	// 현재 훈련정보 가져오기
+	public ReturnHashMap selectTrainingSchedule(ParamMap paramMap) {
+
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		EgovMap result = commonDao.selectOne(SQLNAMESPACE, "selectTrainingSchedule", paramMap);
+
+		resultMap.put("result", result);
+
+		return resultMap;
+	}
+
+	// 학군단 현재 훈련정보 가져오기
+	public ReturnHashMap selectTrainingScheduleRntc(ParamMap paramMap) {
+
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		EgovMap result = commonDao.selectOne(SQLNAMESPACE, "selectTrainingScheduleRntc", paramMap);
+
+		resultMap.put("result", result);
+
+		return resultMap;
+	}
+
 	// 엑셀 내려받기 용도 저장
 	public ReturnHashMap saveExcelPurpose(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
