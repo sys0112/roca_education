@@ -22,7 +22,7 @@
 								<input type="text" class="form-control form-control-sm" placeholder="교범명/번호 입력..." name="s_name" id="s_name" />
 							</div>
 							<div class="col-sm">
-								<button type="button" class="font-14 btn btn-sm btn-info" style="padding-top: 2px; padding-bottom: 2px;" name="btnSearch" id="btnSearch">검색</button>	
+								<button type="button" class="font-14 btn btn-sm btn-info btn-outline-primary" style="padding-top: 2px; padding-bottom: 2px;" name="btnSearch" id="btnSearch">검색</button>	
 							</div>
 						</div>
 						<div class="row align-items-center">

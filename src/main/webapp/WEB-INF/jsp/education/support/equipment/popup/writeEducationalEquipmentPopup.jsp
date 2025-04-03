@@ -33,7 +33,7 @@
 									<label for="jangbiCd" class="form-label">*교육장비</label>
 									<div class="input-group input-group-sm d-flex">
 										<input type="text" class="form-control form-control-sm text-center" name="jangbiCd" id="jangbiCd" />
-										<button type="button" class="font-14 btn btn-sm btn-info" style="padding-top: 2px; padding-bottom: 2px;" name="btnSearchEquipment" id="btnSearchEquipment">검색</button>
+										<button type="button" class="font-14 btn btn-sm btn-info btn-outline-primary" style="padding-top: 2px; padding-bottom: 2px;" name="btnSearchEquipment" id="btnSearchEquipment">검색</button>
 										<input type="text" class="form-control form-control-sm" name="jangbiNm" id="jangbiNm" disabled />
 									</div>
 									<div class="invalid-feedback"></div>

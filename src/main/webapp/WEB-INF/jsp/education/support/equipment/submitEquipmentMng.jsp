@@ -86,7 +86,7 @@
 						<div class="col-sm-3">
 							<div class="input-group input-group-sm">
 								<input type="text" class="form-control form-control-sm text-center" placeholder="성명 입력..." name="s_userId" id="s_userId" title="성명 입력" />
-								<button type="button" class="font-14 btn btn-sm btn-info" style="padding-top: 2px; padding-bottom: 2px;" name="s_btnSearchUser" id="s_btnSearchUser">검색</button>
+								<button type="button" class="font-14 btn btn-sm btn-info btn-outline-primary" style="padding-top: 2px; padding-bottom: 2px;" name="s_btnSearchUser" id="s_btnSearchUser">검색</button>
 								<input type="text" class="form-control form-control-sm text-center" name="s_userNm" id="s_userNm" disabled />
 							</div>
 						</div>

@@ -2134,12 +2134,19 @@ form select.error:focus {
   background-color: rgb(255 255 255 / 20%);
 }
 
-.nav-primary.nav-tabs .nav-link.active {
-  color: #008cff;
-
-  border-color: #008cff #008cff #fff;
+.nav-tabs .nav-link.active {
+  background-color: #274d92;
 }
-
+.nav-tabs .nav-link.active > div {
+  color: #fff;
+}
+.nav-tabs .nav-link {
+  border: 1px solid #d0d3da;
+  background-color: #f6f6f7;
+}
+.nav-tabs .nav-link > div {
+  color: #000;
+}
 .nav-danger.nav-tabs .nav-link.active {
   color: #f41127;
 

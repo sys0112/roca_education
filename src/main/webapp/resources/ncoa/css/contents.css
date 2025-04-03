@@ -52,8 +52,8 @@ ul li {
   padding: 5px;
 }
 /* 버튼 disabled */
-.btn-disabled {
-	 background-color:#a1a1a1 !important;
+.btn-info:disabled {
+  background-color: #a1a1a1 !important;
 }
 
 /*
@@ -135,31 +135,31 @@ ul li {
 }
 
 /* 파일업르도 진행바 */
- .progress {
-     position: relative;
-     width: 100%;
-     border: 1px solid #999;
-     height: 20px;
-     box-sizing: border-box;
-     
-     padding-left: 10px;
-     border-radius: 10px;
- }
+.progress {
+  position: relative;
+  width: 100%;
+  border: 1px solid #999;
+  height: 20px;
+  box-sizing: border-box;
 
- .bar {
-     background-color: #337ab7;
-     width: 0%;
-     height: 20px;
-     border-radius: 3px;
- }
+  padding-left: 10px;
+  border-radius: 10px;
+}
 
- .percent {
-     position: absolute;
-     display: inline-block;
-     top: 1px;
-     left: 48%;
-     color: #c7c7c7;
- }
+.bar {
+  background-color: #337ab7;
+  width: 0%;
+  height: 20px;
+  border-radius: 3px;
+}
+
+.percent {
+  position: absolute;
+  display: inline-block;
+  top: 1px;
+  left: 48%;
+  color: #c7c7c7;
+}
 
 /* 창 출력시 제외할 요소 */
 @media print {
@@ -378,6 +378,5 @@ header nav > img {
   margin-top: 5px;
 }
 
-.tabTitle{
-  
+.tabTitle {
 }

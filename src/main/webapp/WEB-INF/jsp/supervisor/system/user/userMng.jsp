@@ -37,7 +37,7 @@
 				<div class="col-sm-auto">
 					<div class="input-group input-group-sm d-flex">
 						<input type="text" class="form-control form-control-sm text-center" placeholder="소속 입력..." name="s_buseoCd" id="s_buseoCd" title="소속 입력" onChange="supervisorUserMng.initGridAll();" />
-						<button type="button" class="font-14 btn btn-sm btn-info" style="padding-top: 2px; padding-bottom: 2px;" name="s_btnSearchBuseo" id="s_btnSearchBuseo">검색</button>
+						<button type="button" class="font-14 btn btn-sm btn-info btn-outline-primary" style="padding-top: 2px; padding-bottom: 2px;" name="s_btnSearchBuseo" id="s_btnSearchBuseo">검색</button>
 						<input type="text" class="form-control form-control-sm text-center" name="s_buseoNm" id="s_buseoNm" disabled />
 					</div>
 				</div>
@@ -59,7 +59,7 @@
 				<div class="col-sm-auto">
 					<div class="input-group input-group-sm d-flex">
 						<input type="text" class="form-control form-control-sm text-center" placeholder="직책 입력..." name="s_jikchaekCd" id="s_jikchaekCd" title="직책 입력" onChange="supervisorUserMng.initGridAll();" />
-						<button type="button" class="font-14 btn btn-sm btn-info" style="padding-top: 2px; padding-bottom: 2px;" name="s_btnSearchJikchaek" id="s_btnSearchJikchaek">검색</button>
+						<button type="button" class="font-14 btn btn-sm btn-info btn-outline-primary" style="padding-top: 2px; padding-bottom: 2px;" name="s_btnSearchJikchaek" id="s_btnSearchJikchaek">검색</button>
 						<input type="text" class="form-control form-control-sm text-center" name="s_jikchaekNm" id="s_jikchaekNm" disabled />
 					</div>
 				</div>

@@ -22,7 +22,7 @@
 								<select class="form-select form-select-sm" name="s_sayongYn" id="s_jaejikGb" title="재직상태 선택"></select>
 							</div>
 							<div class="col-sm">
-								<button type="button" class="font-14 btn btn-sm btn-info" style="padding-top: 2px; padding-bottom: 2px;" name="btnSearch" id="btnSearch">검색</button>	
+								<button type="button" class="font-14 btn btn-sm btn-info btn-outline-primary" style="padding-top: 2px; padding-bottom: 2px;" name="btnSearch" id="btnSearch">검색</button>	
 							</div>
 						</div>
 					</div>

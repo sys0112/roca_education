@@ -51,7 +51,7 @@
 							</div>
 							<div class="col-sm">
 								<div class="" style="margin-bottom: 14px;">
-								<button type="button" class="font-14 btn btn-sm btn-info" style="padding-top: 2px; padding-bottom: 2px;" name="btnSearch" id="btnSearch">검색</button>	
+								<button type="button" class="font-14 btn btn-sm btn-info btn-outline-primary" style="padding-top: 2px; padding-bottom: 2px;" name="btnSearch" id="btnSearch">검색</button>	
 								</div>
 								<div class="">&nbsp;</div>
 							</div>
