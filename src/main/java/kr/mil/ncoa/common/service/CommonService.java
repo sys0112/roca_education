@@ -113,6 +113,18 @@ public class CommonService {
 		return resultMap;
 	}
 
+	// 학군단 리스트 가져오기
+	public ReturnHashMap selectRntcList(ParamMap paramMap) {
+
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectRntcList", paramMap);
+
+		resultMap.put("resultList", resultList);
+
+		return resultMap;
+	}
+
 	// 현재 훈련정보 가져오기
 	public ReturnHashMap selectTrainingSchedule(ParamMap paramMap) {
 

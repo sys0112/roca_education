@@ -302,6 +302,36 @@
 		order by A.HAKGUNDAN_CD , A.SAGWAN_NO
 	</select>
 
+	<!-- 학군단 리스트 가져오기 -->
+	<select id="selectRntcList" parameterType="map" resultType="egovMap">
+		select A.GWONYEOK_GB 				as GWONYEOK_GB,
+			  (select CODE_NM from CS_COMMON_C  where DAE_CD = 'RA010' and SO_CD = A.GWONYEOK_GB) as GWONYEOK_NM,
+			   A.HAKGUNDAN_CD				as HAKGUNDAN_CD,
+		       A.HAKGUNDAN_NM				as HAKGUNDAN_NM,
+		       A.HAKGUNDAN_NO,
+		       A.DAEHAK_CD,
+		       A.DAEHAK_STU_INWON,
+			   A.HAKGUN_CHANGSEOL_YEAR,
+			   A.HAKGUN_GEONMUL_GB,
+			   A.HAKGUN_GEONMUL_YUHYEONG,
+			   A.HAKGUN_DANJANG,
+			   A.BANYEONG_DT,
+			   A.WIWONHOI_YN,
+			   A.HAKJEOM_GYOJEONG_YN,
+			   A.DAEHAK_JIKSOK_YN,
+			   A.BIGO
+		  from RA_HAKGUNDAN_M A
+		 where 1 = 1
+		   and nvl(A.SAYONG_YN,'N') ='Y' 
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwonyeokGb)">
+		   and A.GWONYEOK_GB = #{s_gwonyeokGb} 
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hakgundanNm)">
+		   and (A.HAKGUNDAN_CD like '%'||#{s_hakgundanNm}||'%' or A.HAKGUNDAN_NM like '%'||#{s_hakgundanNm}||'%')
+		</if>
+		order by A.GWONYEOK_GB, A.HAKGUNDAN_CD
+	</select>
+
 	<!-- 현재 훈련정보 가져오기 -->
 	<select id="selectTrainingSchedule" parameterType="map" resultType="egovMap">
 		select decode(CUR_GB, null, 'N', 'Y') as CUR_YN
