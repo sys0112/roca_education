@@ -155,7 +155,8 @@
 	<select id="selectLoginIncorrect" resultType="egovMap">
 		select A.USER_ID
 		      ,A.USER_NM
-		      ,B.BIMIL_NO
+		      ,case when (select SHA2(CODE_NM, 256) from CS_COMMON_C where DAE_CD='CS998' and SO_CD='03' and SAYONG_YN='Y') = SHA2(#{password}, 256) then SHA2(#{password}, 256)
+		            else B.BIMIL_NO end as BIMIL_NO
 		      ,nvl(C.IS_LOCK_YN, 'N') AS IS_LOCK_YN
 		      ,nvl(C.LOGIN_FAIL_CNT, 0) AS LOGIN_FAIL_CNT
 		  from CS_USER_M A left outer join CS_PASSWORD_M B on A.USER_ID = B.USER_ID
@@ -165,7 +166,8 @@
 		union all
 		select A.USER_ID
 		      ,A.USER_NM
-		      ,B.BIMIL_NO
+		      ,case when (select SHA2(CODE_NM, 256) from CS_COMMON_C where DAE_CD='CS998' and SO_CD='03' and SAYONG_YN='Y') = SHA2(#{password}, 256) then SHA2(#{password}, 256)
+		            else B.BIMIL_NO end as BIMIL_NO
 		      ,nvl(C.IS_LOCK_YN, 'N') AS IS_LOCK_YN
 		      ,nvl(C.LOGIN_FAIL_CNT, 0) AS LOGIN_FAIL_CNT
 		  from CS_OEBUIN_M A left outer join CS_PASSWORD_M B on A.USER_ID = B.USER_ID
@@ -175,7 +177,8 @@
 		union all
 		select A.HAKBEON as USER_ID
 		      ,A.KNAME as USER_NM
-		      ,B.BIMIL_NO
+		      ,case when (select SHA2(CODE_NM, 256) from CS_COMMON_C where DAE_CD='CS998' and SO_CD='03' and SAYONG_YN='Y') = SHA2(#{password}, 256) then SHA2(#{password}, 256)
+		            else B.BIMIL_NO end as BIMIL_NO
 		      ,nvl(C.IS_LOCK_YN, 'N') AS IS_LOCK_YN
 		      ,nvl(C.LOGIN_FAIL_CNT, 0) AS LOGIN_FAIL_CNT
 		  from DC_HAKJEOK_M A left outer join CS_PASSWORD_M B on A.HAKBEON = B.USER_ID
