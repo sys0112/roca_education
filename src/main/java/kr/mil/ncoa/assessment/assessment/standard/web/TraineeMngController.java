@@ -47,21 +47,6 @@ public class TraineeMngController {
 
 		// 메뉴정보 selectHakgundanList
 		model.addAttribute("menuInfo", CommonUtil.convertMapToJson( paramMap.getMap() ));
-		
-		// 학군단 셀렉트 박스 가져오기
-	    ReturnHashMap hakgundanMap = traineeMngService.selectHakgundanList(paramMap);
-	    
-	    if (hakgundanMap != null && hakgundanMap.containsKey("resultList")) {
-	    	List<Map<String, Object>> resultList = (List<Map<String, Object>>) hakgundanMap.get("resultList");
-	    	// 대대 전체 항목 추가
-		    Map<String, Object> defaultItem = new HashMap<>();
-			defaultItem.put("code", "");
-			defaultItem.put("name", "전체");
-
-			resultList.add(0, defaultItem);  // 맨 앞에 추가
-			model.addAttribute("hakgundanList", CommonUtil.convertListToJson(resultList));
-
-	    }
 	    
 	    // 판정방법  리스트 가져오기(AA210)
 	    paramMap.put("daeCd", "EE050");
@@ -72,6 +57,23 @@ public class TraineeMngController {
         
         return "assessment/assessment/standard/traineeMng";
     }
+	
+	// 학군단 리스트 가져오기
+	@RequestMapping(value ="/assessment/assessment/standard/traineeMng/selectHakgundanList.do")
+	public @ResponseBody ReturnHashMap selectHakgundanList(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = traineeMngService.selectHakgundanList(paramMap);
+		return resultMap;
+	}
 	
 	// 평가과목 리스트 가져오기
 	@RequestMapping(value ="/assessment/assessment/standard/traineeMng/selectSubjectList.do")

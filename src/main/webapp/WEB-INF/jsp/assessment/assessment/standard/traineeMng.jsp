@@ -117,22 +117,12 @@ $(document).ready(function() {
     	}
 	});
 	// 학군단 셀렉트 박스 설정
-    const hakgundanList = ${hakgundanList}
-
-    const $hakgundanSelect = $('#assessmentTraineeMng').find('#s_hakgundanCd');
-
-	 // 초기화 (기존 옵션 제거)
-	 $hakgundanSelect.empty();
-	
-	 // 옵션 추가
-	 hakgundanList.forEach(function(item) {
-	     $hakgundanSelect.append(
-	         $('<option>', {
-	             value: item.code,
-	             text: item.name
-	         })
-	     );
-	 });
+    $('#assessmentTraineeMng').find('#s_hakgundanCd').setCommonCodeList({
+        url  : contextRoot + "/assessment/assessment/standard/traineeMng/selectHakgundanList.do"
+       ,code : 'hakgundanCd'
+       ,name : 'hakgundanNm'
+   ,optionLabel : "전체"
+   });
     
 	//---------------------------------------------------
 	// Form select 설정

@@ -24,7 +24,7 @@ public class TraineeMngService {
 
 	private final String SQLNAMESPACE = "assessment.assessment.standard.traineeMng.";
 	
-	// 교육대대 셀렉트 박스 리스트 가져오기
+	// 학군단 셀렉트 박스 리스트 가져오기
 	public ReturnHashMap selectHakgundanList(ParamMap paramMap) {
 
 		ReturnHashMap resultMap = new ReturnHashMap();
@@ -75,10 +75,11 @@ public class TraineeMngService {
 				paramMapList.get(i).put("updatePg", EgovHttpRequestHelper.getRequestURI());
 			}
 			
-			// 저장 처리
+			// 저장 처리 
 			Map<String, Object> paramMap = new HashMap<String, Object>();
 			paramMap.put("dataList", paramMapList);
 			resultCount = commonDao.insert(SQLNAMESPACE, "sendSugang", paramMap);
+			resultCount = commonDao.delete(SQLNAMESPACE, "deleteSugang", paramMap);
 			if (resultCount > 0) {
 				resultMap.put("resultCode", "0");
 				resultMap.put("resultMsg" , "일괄생성이 완료되었습니다.");
