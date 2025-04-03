@@ -53,6 +53,18 @@ public class EnrollCourseService {
 		return resultMap;
 	}
 
+	// 훈련대상자 입력기간 여부 가져오기
+	public ReturnHashMap selectAllowInput(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		
+		EgovMap result = commonDao.selectOne(SQLNAMESPACE, "selectAllowInput", paramMap);
+
+		resultMap.put("resultDetail", result);
+
+		return resultMap;
+	}
+
+
 	// 대상자 삭제
 	public ReturnHashMap deletePerson(List<Map<String, Object>> paramMapList) {
 		ReturnHashMap resultMap = new ReturnHashMap();
@@ -82,7 +94,7 @@ public class EnrollCourseService {
 			Map<String, Object> paramMap = new HashMap<String, Object>();
 			paramMap.put("dataList", paramMapList);
 			resultCount = commonDao.update(SQLNAMESPACE, "deletePerson", paramMap);
-			if (resultCount > 0) {
+			if (resultCount > -1) {
 				resultMap.put("resultCode", "0");
 				resultMap.put("resultMsg" , "저장 되었습니다.");
 			} else {
@@ -219,6 +231,37 @@ public class EnrollCourseService {
 			log.info("uploadExcel error!");
 		}
 		
+		return resultMap;
+	}
+	
+	// 일괄생성
+	public ReturnHashMap saveBatch(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		
+		int resultCount = 0;
+		
+		try {
+			// 사용자 IP
+			paramMap.put("updateIp", EgovHttpRequestHelper.getRequestIp());
+			// 사용자 ID
+			paramMap.put("inputId", SessionUtil.getUserId());
+			paramMap.put("updateId", SessionUtil.getUserId());
+			// 수정 URI
+			paramMap.put("updatePg", EgovHttpRequestHelper.getRequestURI());
+			
+			// 일괄생성 처리
+			resultCount = commonDao.update(SQLNAMESPACE, "saveBatch", paramMap);
+			if (resultCount > -1) {
+				resultMap.put("resultCode", "0");
+				resultMap.put("resultMsg" , "훈련대상자 일괄생성이 완료되었습니다.");
+			} else {
+				resultMap.put("resultCode", "-1");
+				resultMap.put("resultMsg" , "훈련대상자 일괄생성에 실패하였습니다.");
+			}
+		} catch (Exception e) {
+			log.info("saveBatch error!");
+		}
+
 		return resultMap;
 	}
 }

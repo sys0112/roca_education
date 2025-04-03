@@ -74,6 +74,17 @@
 		</if>
 	</select>
 	
+	<!-- 훈련대상자 입력기간 여부 가져오기 -->
+	<select id="selectAllowInput" parameterType="map" resultType="egovMap">
+		select decode(count(*), 0, 'N', 'Y') as ALLOW_YN
+		from AA_HUNRYEON_ILJEONG_M
+		where 1=1
+		and   NYEONDO = #{nyeondo}
+		and   GWAJEONG_GB = #{gwajeongGb}
+		and   CHASU = #{chasu}
+		and TO_CHAR(SYSDATE, 'YYYYMMDD') between INPUT_START_DT and INPUT_END_DT
+	</select>
+	
 	<!-- 입교 처리된 대상자인지 체크 -->
 	<select id="checkCount" parameterType="map" resultType="int">
 		select count(*)
@@ -107,6 +118,25 @@
 		select HAKBEON
 		  from DC_HAKJEOK_M
 		 where SAGWAN_NO = #{sagwanNo}
+	</select>
+
+	<!-- 일괄생성: 입교처리된 대상자 있는지 확인 -->
+	<select id="checkCountBatch" parameterType="map" resultType="int">
+		select count(*)
+		  from AA_HUNRYEON_DAESANG_M HD
+	     where 1 = 1
+	       and HD.NYEONDO = #{nyeondo}
+	       and HD.GWAJEONG_GB = #{gwajeongGb}
+	       and HD.CHASU = #{chasu}
+	       and HD.IPGYO_YN = 'Y'
+	       and HD.HAKGUNDAN_CD = #{s_hakgundanCd}
+	       and exists (select *
+	     			   from DC_HAKJEOK_M Z
+	     			  where 1 = 1
+	     			    and Z.GWAJEONG_GB = #{gwajeongGb}
+	     			    and Z.HAKJEOKSANGTAE = '11' /* 재학 */
+	     			    and Z.GISU = #{s_gisu}
+	     			    and Z.HAKBEON = HD.HAKBEON)
 	</select>
 
 	<!-- 대상자 삭제 -->
@@ -197,5 +227,102 @@
 			from  DC_HAKJEOK_M
 			where HAKBEON = #{item.hakbeon};
 		</foreach>
+	</update>
+
+	<!-- 일괄생성 -->
+	<update id="saveBatch" parameterType="map">
+		<choose>
+			<when test='gwajeongGb == "111"'>
+				delete from AA_HUNRYEON_DAESANG_M
+				 where 1 = 1
+				   and NYEONDO = #{nyeondo}
+				   and GWAJEONG_GB = #{gwajeongGb}
+				   and CHASU = #{chasu}
+				   and HAKBEON in (select HAKBEON
+				   					 from DC_HAKJEOK_M
+				   					where 1 = 1
+				   					  and GWAJEONG_GB = #{gwajeongGb}
+				   					  and HAKJEOKSANGTAE = '11' /* 재학 */
+				   					  and GISU = #{s_gisu}
+				   					  and HAKGUNDAN_CD = #{s_hakgundanCd});
+				   					  
+				delete from AA_GWAMOK_ISU_M
+				 where 1 = 1
+				   and NYEONDO = #{nyeondo}
+				   and GWAJEONG_GB = #{gwajeongGb}
+				   and CHASU = #{chasu}
+				   and HAKBEON in (select HAKBEON
+				   					 from DC_HAKJEOK_M
+				   					where 1 = 1
+				   					  and GWAJEONG_GB = #{gwajeongGb}
+				   					  and HAKJEOKSANGTAE = '11' /* 재학 */
+				   					  and GISU = #{s_gisu}
+				   					  and HAKGUNDAN_CD = #{s_hakgundanCd});
+				   					  
+				insert into AA_HUNRYEON_DAESANG_M
+				(
+				    NYEONDO , GWAJEONG_GB , CHASU, HAKBEON ,
+				    UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
+				    INPUT_ID, INPUT_DT,
+				    DS_IPGYO_YN, DS_SAYU, HAKGUNDAN_CD, HAKGUNDAN_CD_SUB,
+				    IPGYO_SANGTAE
+				)
+				select #{nyeondo}, #{gwajeongGb}, #{chasu}, HAKBEON,
+					   #{updateId}, SYSTIMESTAMP, #{updatePg}, #{updateIp},
+					   #{inputId}, SYSTIMESTAMP,
+					   'Y', '', HAKGUNDAN_CD, HAKGUNDAN_CD_SUB,
+					   '01'
+				  from DC_HAKJEOK_M
+				 where 1 = 1
+				   and GWAJEONG_GB = #{gwajeongGb}
+				   and HAKJEOKSANGTAE = '11' /* 재학 */
+				   and GISU = #{s_gisu}
+				   and HAKGUNDAN_CD = #{s_hakgundanCd};
+	    	</when>
+		    <otherwise>
+				delete from AA_HUNRYEON_DAESANG_M
+				 where 1 = 1
+				   and NYEONDO = #{nyeondo}
+				   and GWAJEONG_GB = #{gwajeongGb}
+				   and CHASU = #{chasu}
+				   and HAKBEON in (select HAKBEON
+				   					 from DC_HAKJEOK_M
+				   					where 1 = 1
+				   					  and GWAJEONG_GB = #{gwajeongGb}
+				   					  and HAKJEOKSANGTAE = '11' /* 재학 */
+				   					  and GISU = #{s_gisu});
+		
+				delete from AA_GWAMOK_ISU_M
+				 where 1 = 1
+				   and NYEONDO = #{nyeondo}
+				   and GWAJEONG_GB = #{gwajeongGb}
+				   and CHASU = #{chasu}
+				   and HAKBEON in (select HAKBEON
+				   					 from DC_HAKJEOK_M
+				   					where 1 = 1
+				   					  and GWAJEONG_GB = #{gwajeongGb}
+				   					  and HAKJEOKSANGTAE = '11' /* 재학 */
+				   					  and GISU = #{s_gisu});
+		
+				insert into AA_HUNRYEON_DAESANG_M
+				(
+				    NYEONDO , GWAJEONG_GB , CHASU, HAKBEON ,
+				    UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
+				    INPUT_ID, INPUT_DT,
+				    DS_IPGYO_YN, DS_SAYU, HAKGUNDAN_CD, HAKGUNDAN_CD_SUB,
+				    IPGYO_SANGTAE
+				)
+				select #{nyeondo}, #{gwajeongGb}, #{chasu}, HAKBEON,
+					   #{updateId}, SYSTIMESTAMP, #{updatePg}, #{updateIp},
+					   #{inputId}, SYSTIMESTAMP,
+					   'Y', '', HAKGUNDAN_CD, HAKGUNDAN_CD_SUB,
+					   '01'
+				  from DC_HAKJEOK_M
+				 where 1 = 1
+				   and GWAJEONG_GB = #{gwajeongGb}
+				   and HAKJEOKSANGTAE = '11' /* 재학 */
+				   and GISU = #{s_gisu};
+		    </otherwise>
+	    </choose>
 	</update>
 </mapper>

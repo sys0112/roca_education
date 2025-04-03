@@ -48,6 +48,9 @@ public class EnrollCourseController {
 		// 메뉴정보
 		model.addAttribute("menuInfo", CommonUtil.convertMapToJson( paramMap.getMap() ));
 		
+		// 현재 훈련정보
+		model.addAttribute("TrainingSchedule", CommonUtil.convertMapToJson( commonService.selectTrainingSchedule(paramMap) ).get("result"));
+		
 		return "/education/education/training/enrollCourse";
 	}
 
@@ -83,6 +86,24 @@ public class EnrollCourseController {
 		}
 		
 		resultMap = enrollCourseService.selectPersonList(paramMap);
+		
+		return resultMap;
+	}
+
+	// 훈련대상자 입력기간 여부 가져오기
+	@RequestMapping(value ="/education/education/training/enrollCourse/selectAllowInput.do")
+	public @ResponseBody ReturnHashMap selectAllowInput(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = enrollCourseService.selectAllowInput(paramMap);
 		
 		return resultMap;
 	}
@@ -142,4 +163,21 @@ public class EnrollCourseController {
 		return resultMap;
 	}
 	
+	// 일괄생성
+	@RequestMapping(value ="/education/education/training/enrollCourse/saveBatch.do")
+	public @ResponseBody ReturnHashMap saveBatch(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = enrollCourseService.saveBatch(paramMap);
+		
+		return resultMap;
+	}
 }

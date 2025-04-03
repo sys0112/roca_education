@@ -10,8 +10,8 @@
 	<fmt:formatDate value="${now}" pattern="yyyy-MM-dd"/>
 </c:set>
 
-<!-- 교육장비/교보재 사용신청 상세보기 모달 -->
-<%//<jsp:include page="./popup/detailApplyEquipmentPopup2.jsp" /> %>
+<!-- 일괄생성 모달 -->
+<jsp:include page="./popup/batchEnrollCoursePopup.jsp" />
 
 <div class="page-content" id="educationEnrollCourse" style="padding: 10px 3px 3px 3px">
 	<!--breadcrumb-->
@@ -35,7 +35,7 @@
 		<div class="card-body" style="padding: 8px;">
 			<div class="row align-items-center">
 				<div class="col-sm-1">
-					<input type="number" size="4" maxlength="4" value="${SYSDATE.substring(0, 4)}" class="form-control form-control-sm text-center" name="s_year" id="s_year" title="연도 입력" />
+					<input type="number" size="4" maxlength="4" value="${TrainingSchedule.curYear}" class="form-control form-control-sm text-center" name="s_year" id="s_year" title="연도 입력" />
 				</div>
 				<div class="col-sm-auto">
 					<select class="form-select form-select-sm" name="s_gwajeongGb" id="s_gwajeongGb" title="과정구분 선택"></select>
@@ -58,9 +58,11 @@
 					<div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
 					<div class="ms-1">훈련일정</div>
 				</div>
+				<!--  
 				<div class="col-sm-auto">
 					<div>(대상자 조회 : 더블클릭)</div>
 				</div>
+				-->
 				<div class="col-sm text-end" id="rowCnt01">총 0 건</div>
 			</div>
 			<div class="row align-items-center mb-2">
@@ -91,11 +93,11 @@
 				</div>
 				<div class="col-sm-auto text-end">
 					<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnBatch"><i class="bx bx-layer-plus"></i>일괄생성</button>
-					<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnAdd01"><i class="bx bx-book-add"></i>신규</button>									
+					<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnAdd02"><i class="bx bx-book-add"></i>신규</button>									
 					<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnDownloadForm"><i class="bx bx-download"></i>양식다운로드</button>
 					<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnUploadExcel"><i class="bx bx-upload"></i>엑셀업로드</button>
-					<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnSave01"><i class="bx bx-save"></i>저장</button>									
-					<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnDelete01"><i class="bx bx-eraser"></i>삭제</button>									
+					<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnSave02"><i class="bx bx-save"></i>저장</button>									
+					<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnDelete02"><i class="bx bx-eraser"></i>삭제</button>									
 				</div>
 				<div class="col-sm text-end" id="rowCnt01">총 0 건</div>
 			</div>
@@ -143,6 +145,15 @@ $(document).ready(function() {
 	     daeCd       : 'DC010'
 	    ,sayongYn	 : 'Y'
 	    ,item02	 	 : 'Y'
+	    ,callbackFunc : function() {
+	    	// 훈련기간인 경우
+	    	if ("${trainingSchedule.curYn}" == "Y") $('#educationEnrollCourse').find('#s_gwajeongGb').val("${trainingSchedule.curGwajeong}");
+	    	// 학군단 훈육관인 경우
+	    	if ("${LoginUserVO.rntcYn}" == "Y") {
+	    		$('#educationEnrollCourse').find('#s_gwajeongGb').val("111");
+	    		$('#educationEnrollCourse').find('#s_gwajeongGb').attr("disabled", true);	// 비활성화
+	    	}
+	    }
 	});
 	// 훈련구분
     $('#educationEnrollCourse').find('#s_hunryeonGb').setCommonCodeList({
@@ -154,6 +165,13 @@ $(document).ready(function() {
     $('#educationEnrollCourse').find('#s_gwonyeokGb').setCommonCodeList({
 	     daeCd       : 'RA010'
 	    ,optionLabel : "전체"
+	    ,callbackFunc : function() {
+	    	// 학군단 훈육관인 경우
+	    	if ("${LoginUserVO.rntcYn}" == "Y") {
+	    		$('#educationEnrollCourse').find('#s_gwonyeokGb').val("");
+	    		$('#educationEnrollCourse').find('#s_gwonyeokGb').attr("disabled", true);	// 비활성화
+	    	}
+	    }
 	});
 	// 학군단
     $('#educationEnrollCourse').find('#s_hakgundanCd').setCommonCodeList({
@@ -162,6 +180,13 @@ $(document).ready(function() {
         ,labelField  : 'hakgundanNm'
         ,s_gwonyeokGb: $('#educationEnrollCourse').find("#s_gwonyeokGb").val()
 	    ,optionLabel : "전체"
+	    ,callbackFunc : function() {
+	    	// 학군단 훈육관인 경우
+	    	if ("${LoginUserVO.rntcYn}" == "Y") {
+	    		$('#educationEnrollCourse').find('#s_hakgundanCd').val("${LoginUserVO.buseoCd.substring(2)}");
+	    		$('#educationEnrollCourse').find('#s_hakgundanCd').attr("disabled", true);	// 비활성화
+	    	}
+	    }
 	});
 
 	//---------------------------------------------------
@@ -182,6 +207,7 @@ $(document).ready(function() {
 			$('#educationEnrollCourse').find('#searchSub').removeClass("d-none");
 		} else {
 			$('#educationEnrollCourse').find('#searchSub').addClass("d-none");
+			$('#educationEnrollCourse').find('#s_hakgundanCd').val("");
 		}
 	});
 	// 검색조건: 권역구분 변경
@@ -195,6 +221,11 @@ $(document).ready(function() {
 		    ,optionLabel : "전체"
 		});
 	});
+	// 검색조건: 학군단 변경
+	$('#educationEnrollCourse').find('#s_hakgundanCd').on("change", function(e) {
+		// 전체 그리드 초기화
+		educationEnrollCourse.initGridAll();
+	});
 
 	// 조회
 	$('#educationEnrollCourse').find("#btnSelect01").on("click", function() {
@@ -206,13 +237,28 @@ $(document).ready(function() {
 	});
 	// 엑셀업로드
 	$('#educationEnrollCourse').find("#btnUploadExcel").on("click", function() {
-		$("#educationEnrollCourse").find("#uploadFile").trigger("click");
+		// 입력기간 확인 및 함수실행
+		educationEnrollCourse.allowInputYn(educationEnrollCourse.uploadFile);
 	});
-
-	
-	// 불출처리
+	// 신규
+	$('#educationEnrollCourse').find("#btnAdd02").on("click", function() {
+		// 입력기간 확인 및 함수실행
+		educationEnrollCourse.allowInputYn(educationEnrollCourse.rowAdd02);
+	});
+	// 저장
+	$('#educationEnrollCourse').find("#btnSave02").on("click", function() {
+		// 입력기간 확인 및 함수실행
+		educationEnrollCourse.allowInputYn(educationEnrollCourse.dataSave02);
+	});
+	// 삭제
+	$('#educationEnrollCourse').find("#btnDelete02").on("click", function() {
+		// 입력기간 확인 및 함수실행
+		educationEnrollCourse.allowInputYn(educationEnrollCourse.rowDelete02);
+	});
+	// 일괄생성
 	$('#educationEnrollCourse').find("#btnBatch").on("click", function() {
-		educationEnrollCourse.batch();
+		// 입력기간 확인 및 함수실행
+		educationEnrollCourse.allowInputYn(educationEnrollCourse.batch);
 	});
 
 	//---------------------------------------------------
@@ -348,26 +394,6 @@ var educationEnrollCourse = {
 	},
 
 	//---------------------------------------------------
-	// Formatter 함수
-	//---------------------------------------------------
-	TaskNameFormatter01 : function(row, cell, value, columnDef, dataContext) {
-		if (value == null || value == undefined || dataContext === undefined) { return ""; }
-
-		// 장비/교보재명 컬럼 링크표시
-		if (columnDef.field == "jangbiNm") {
-			return `<a href="#">\${value}</a>`;
-		}
-	},
-	TaskNameFormatter03 : function(row, cell, value, columnDef, dataContext) {
-		if (value == null || value == undefined || dataContext === undefined) { return ""; }
-
-		// 구분 컬럼 볼드체
-		if (columnDef.field == "gbNm") {
-			return `<b>\${value}</b>`;
-		}
-	},
-
-	//---------------------------------------------------
 	// 전체 그리드 초기화 
 	//---------------------------------------------------
 	initGridAll : function() {
@@ -472,21 +498,7 @@ var educationEnrollCourse = {
 		educationEnrollCourse.grid01.onClick.subscribe(function (e, args) {
 			// 변경사항 반영
 			educationEnrollCourse.grid01.getEditController().commitCurrentEdit();
-
 			var item = educationEnrollCourse.dataView01.getItem(args.row);
-	    	    	
-	    	// 장비/교보재명
-	    	if (args.cell == 5) {
-	    		//---------------------------------------------------
-	    		// 교육장비/교보재 사용신청 상세보기 팝업
-	    		//---------------------------------------------------
-	    		// 파라미터 설정
-	    		item.stat = "V";
-	    		//detailApplyEquipmentModal2.paramItem = item;
-
-	    		// 교육장비/교보재 사용신청 상세보기 모달 열기
-	    		//openModalPopup("detailApplyEquipmentModal2");
-	    	}
 		});
 	},
 
@@ -576,6 +588,23 @@ var educationEnrollCourse = {
 		educationEnrollCourse.grid02.onCellChange.subscribe(function (e, args) {
 			// 해당 Row의 stat="R" 이면 "U"로 변경
 			if (args.item.stat == "R") educationEnrollCourse.dataView02.items[args.row].stat = "U";
+			
+			// 입교여부 변경
+			if (args.column.id =="dsIpgyoYn") {
+				if (args.item.dsIpgyoYn == "Y") {
+					// 입교
+					educationEnrollCourse.dataView02.items[args.row].dsSayu = "";
+				} else {
+					// 미입교
+					educationEnrollCourse.dataView02.items[args.row].dsSayu = "";
+					educationEnrollCourse.dataView02.items[args.row].gwamokIsuYn = "";
+					educationEnrollCourse.dataView02.items[args.row].bigo = "";
+				}
+			}
+			// 비고 변경
+			if (args.column.id =="bigo") {
+				if (args.item.bigo != "") educationEnrollCourse.dataView02.items[args.row].gwamokIsuYn = "N";
+			}
 		});
 		
 		// 헤더 grouping 관련 다시 그리기
@@ -583,10 +612,32 @@ var educationEnrollCourse = {
 			educationEnrollCourse.createHeaderRow02();
 		});
 
+		// KeyDown 이벤트 처리
+		educationEnrollCourse.grid02.onKeyDown.subscribe(function (e, args) {
+			if (e.keyCode == 13) {
+				// 변경사항 반영
+				educationEnrollCourse.grid02.getEditController().commitCurrentEdit();
+				var item = educationEnrollCourse.dataView02.getItem(args.row);
+				
+				// 후보생 검색 실행
+				if (args.cell == 3) educationEnrollCourse.searchCadet02(item);
+			}
+		});
+		
 		// 클릭 이벤트 처리
 		educationEnrollCourse.grid02.onClick.subscribe(function (e, args) {
 			// 변경사항 반영
-			educationEnrollCourse.grid02.getEditController().commitCurrentEdit();
+			educationEnrollCourse.grid02.getEditController().commitCurrentEdit();			
+			var item = educationEnrollCourse.dataView02.getItem(args.row);
+
+			// 후보생 검색 버튼
+			if (args.cell == 4) {
+			  	if (e.getNativeEvent().target.classList.contains("btnSearch")) {
+			  		// 버튼 클릭인 경우는 전체 검색
+			  		educationEnrollCourse.searchCadet02(item, "all");
+			  	}
+			}
+			
 		});
 	},
 	
@@ -594,6 +645,18 @@ var educationEnrollCourse = {
 	// 리스트 조회
 	//---------------------------------------------------
 	selectList01 : function() {
+		// 전체 그리드 초기화
+		educationEnrollCourse.initGridAll();
+		
+		// 학군사관(111)인 경우 학군단 확인
+		if ($("#educationEnrollCourse").find("#s_gwajeongGb").val() == "111" && $("#educationEnrollCourse").find("#s_hakgundanCd").val() == "") {
+			warningModal.show("확인", "학군단을 반드시 선택해 주십시오.");
+			$("#warningModal").find(".confirm").off("click").on("click", function() {
+				$('#educationEnrollCourse').find('#s_hakgundanCd').focus();
+			});
+			return;
+		}
+		
 		var ajaxOption = {
 			url : contextRoot + "/education/education/training/enrollCourse/selectTrainingList.do",
 			data : {
@@ -660,76 +723,242 @@ var educationEnrollCourse = {
 	},
 
 	//---------------------------------------------------
-	// 불출처리
+	// Row 추가
 	//---------------------------------------------------
-	batch : function() {
+	rowAdd02 : function() {
+		var activeRow = educationEnrollCourse.grid01.activeRow;		// 그리드01 현재 Row
+		var item01 = educationEnrollCourse.grid01.data.items[activeRow];
+		
+		if(!item01) {
+			warningModal.show("확인", "훈련일정을 선택해 주십시오.");
+			return;
+		};
+
 		var item = {
-			s_userId : $("#educationEnrollCourse").find("#s_userId").val(),
-			s_userNm : $("#educationEnrollCourse").find("#s_userNm").val(),
-			sincheongNo : educationEnrollCourse.grid01.data.items[educationEnrollCourse.grid01.activeRow].sincheongNo,
-			userId		: "${LoginUserVO.userId}",
-			userNm		: "${LoginUserVO.userNm}",
-			jikchaekCd	: "${LoginUserVO.jikchaekCd}",
-			gyegeupCd	: "${LoginUserVO.gyegeupCd}",
-			buseoCd		: "${LoginUserVO.buseoCd}",
-		}
+				stat		: "C",
+				id			: "id_" + (new Date()).getTime(),
+				nyeondo		: item01.nyeondo,
+				gwajeongGb	: item01.gwajeongGb,
+				chasu		: item01.chasu,
+				dsIpgyoYn	: "Y",
+				btnSearch	: "검색",		// 버튼의 텍스트로 사용할 문구 설정
+				};
+		educationEnrollCourse.dataView02.beginUpdate();
+		educationEnrollCourse.dataView02.addItem(item);
+		educationEnrollCourse.dataView02.endUpdate();
+
+		educationEnrollCourse.grid02.setFocus();
+		educationEnrollCourse.grid02.invalidate();
 		
-		if (educationEnrollCourse.grid01.data.items.length == 0) {
-			warningModal.show("확인", "조회된 자료가 없습니다.");
+		// 마지막 Row로 이동
+		educationEnrollCourse.grid02.scrollRowIntoView(educationEnrollCourse.dataView02.items.length - 1);
+		educationEnrollCourse.grid02.setActiveCell(educationEnrollCourse.dataView02.items.length - 1, 3);	// 후보생번호
+	},
+
+	//---------------------------------------------------
+	// Row 삭제
+	//---------------------------------------------------
+	rowDelete02 : function() {
+		var data = [];
+		var items = educationEnrollCourse.grid02.data.rows;
+		
+		var selctedIdx = educationEnrollCourse.grid02.getSelectedRows();
+		
+		// 선택한 데이터 담기
+		for (var i = 0; i < selctedIdx.length; i++) {
+			data.push(items[selctedIdx[i]]);
+		}
+
+		if (data.length == 0) {
+			warningModal.show("확인", "삭제할 데이터가 없습니다.");
 			return;
 		}
-		if (educationEnrollCourse.grid02.data.items.length == 0) {
-			warningModal.show("확인", "조회된 자료가 없습니다.");
-			return;
-		}
-		
-		if (item.userId == "" || item.userNm == "") {
-			warningModal.show("확인", "수령관을 올바르게 하십시오.");
-			$("#warningModal").find(".confirm").off("click").on("click", function() {
-				$('#educationEnrollCourse').find('#s_userId').focus();
-			});
-			return;
-		}
-		
-		confirmModal.show("저장확인", "장비불출 처리하시겠습니까?");
+
+		confirmModal.show("저장확인", "선택한 " + data.length + "명의 후보생을 훈련대상자에서 삭제하시겠습니까?");
 		$("#confirmModal").find(".confirm").off("click").on("click", function() {
 			var ajaxOption = {
-				url : contextRoot + "/education/support/equipment/submitEquipmentMng/saveBatch.do",
-				data : item,
-				success : educationEnrollCourse.batchCallback
+				url : contextRoot + "/education/education/training/enrollCourse/deletePerson.do",
+				data : {"dataList": JSON.stringify(data)},
+				success : educationEnrollCourse.deleteCallback02
 			};
 			ajaxRequest(ajaxOption);
 		});
 	},
-	batchCallback : function(responseData) {
+	deleteCallback02 : function(responseData) {
 		if (responseData.resultCode == "0") {
 			alertModal.show("확인", responseData.resultMsg);
-			// 저장 성공이므로 재조회
-			educationEnrollCourse.selectList01();
+
+			// 삭제 성공이므로 재조회
+			var activeRow = educationEnrollCourse.grid01.activeRow;		// 그리드01 현재 Row
+			var item = educationEnrollCourse.grid01.data.items[activeRow];
+			educationEnrollCourse.selectList02(item);
 		} else {
 			dangerModal.show("확인", responseData.resultMsg);
 		}
 	},
+		
+	//---------------------------------------------------
+	// Data 저장
+	//---------------------------------------------------
+	dataSave02 : function() {
+		// 변경사항 반영
+		educationEnrollCourse.grid02.getEditController().commitCurrentEdit();
 
-	//---------------------------------------------------
-	// 불출처리 : 수령관 검색
-	//---------------------------------------------------
-	searchUser : function() {
-		// 성명 입력값 있으면 사용자 검색창 조회조건 설정
-		if ($('#educationEnrollCourse').find('#s_userId').val().trim() != "") {
-			$("#searchUserModal").find("#s_userNm").val($('#educationEnrollCourse').find('#s_userId').val().trim());
+		var data = [];
+		if (!educationEnrollCourse.checkValid02(data)) return;
+		
+		if (data.length == 0) {
+			warningModal.show("확인", "저장할 데이터가 없습니다.");
+			return;
 		}
 
-		// 부서검색 모달 열기
-		openModalPopup("searchUserModal");
+		confirmModal.show("저장확인", "입영훈련대상자를 저장하시겠습니까?");
+		$("#confirmModal").find(".confirm").off("click").on("click", function() {
+			var ajaxOption = {
+				url : contextRoot + "/education/education/training/enrollCourse/savePerson.do",
+				data : {"dataList": JSON.stringify(data)},
+				success : educationEnrollCourse.saveCallback02
+			};
+			ajaxRequest(ajaxOption);
+		});
+	},
+	saveCallback02 : function(responseData) {
+		if (responseData.resultCode == "0") {
+			alertModal.show("확인", responseData.resultMsg);
+			
+			// 저장 성공이므로 재조회
+			var activeRow = educationEnrollCourse.grid01.activeRow;		// 그리드01 현재 Row
+			var item = educationEnrollCourse.grid01.data.items[activeRow];
+			educationEnrollCourse.selectList02(item);
+		} else {
+			dangerModal.show("확인", responseData.resultMsg);
+		}
+	},
+	
+	//---------------------------------------------------
+	// 데이터 유효성 체크
+	//---------------------------------------------------
+	checkValid02 : function(data) {
+		var items = educationEnrollCourse.grid02.data.items;
+		for (var i = 0; i < items.length; i++) {
+			educationEnrollCourse.grid02.scrollRowIntoView(items.length - 1);
+			educationEnrollCourse.grid02.setActiveCell(items.length - 1, 0);
+
+			if (items[i].stat == "C" || items[i].stat == "U") {
+				// 한글명
+				if (items[i].kname == null || items[i].kname.trim() === "") {
+					warningModal.show("확인", "후보생을 검색해 주십시오.");
+					$("#warningModal").find(".confirm").off("click").on("click", function() {
+						educationEnrollCourse.grid02.scrollRowIntoView(i);
+						educationEnrollCourse.grid02.setActiveCell(i, 3);	// 후보생번호
+					});
+					return false;
+				}
+				// 입교여부
+				if (items[i].dsIpgyoYn == null || items[i].dsIpgyoYn.trim() === "") {
+					warningModal.show("확인", "입교여부를 선택 하십시오.");
+					$("#warningModal").find(".confirm").off("click").on("click", function() {
+						educationEnrollCourse.grid02.scrollRowIntoView(i);
+						educationEnrollCourse.grid02.setActiveCell(i, 10);
+					});
+					return false;
+				}
+				// 미입교인 경우 미입교사유 확인
+				if (items[i].dsIpgyoYn == "N" && (items[i].dsSayu == null || items[i].dsSayu.trim() === "")) {
+					warningModal.show("확인", "미입교사유를 입력 하십시오.");
+					$("#warningModal").find(".confirm").off("click").on("click", function() {
+						educationEnrollCourse.grid02.scrollRowIntoView(i);
+						educationEnrollCourse.grid02.setActiveCell(i, 11);
+					});
+					return false;
+				}
+				// 기타사항 등록시 과목이수자여부 확인
+				if (!(items[i].bigo == null || items[i].bigo.trim() === "") && items[i].gwamokIsuYn == "Y") {
+					warningModal.show("확인", "기타사항이 등록되었을 경우 과목미이수자로 선택할 수 없습니다.");
+					$("#warningModal").find(".confirm").off("click").on("click", function() {
+						educationEnrollCourse.grid02.scrollRowIntoView(i);
+						educationEnrollCourse.grid02.setActiveCell(i, 11);
+					});
+					return false;
+				}
+				
+				// 학군단 코드/명 추가
+				items[i].s_hakgundanCd = $("#educationEnrollCourse").find("#s_hakgundanCd").val();
+				items[i].s_hakgundanNm = $("#educationEnrollCourse").find("#s_hakgundanCd :selected").text();
+				
+				data.push(items[i]);
+			}
+		}
 		
-		$("#searchUserModal").find(".confirm").off("click").on("click", function() {
-			if (!searchUserModal.setReturnItem()) return;
+		return true;
+	},
+	
+	//---------------------------------------------------
+	// 일괄생성
+	//---------------------------------------------------
+	batch : function() {
+		// 학군사관(111)인 경우 학군단 확인
+		if ($("#educationEnrollCourse").find("#s_gwajeongGb").val() == "111" && $("#educationEnrollCourse").find("#s_hakgundanCd").val() == "") {
+			warningModal.show("확인", "일괄생성하고자 하는 학군단을 선택 하십시오.");
+			$("#warningModal").find(".confirm").off("click").on("click", function() {
+				$('#educationEnrollCourse').find('#s_hakgundanCd').focus();
+			});
+			return;
+		}
+		
+		// 그리드01 확인
+		if (educationEnrollCourse.grid01.data.items.length == 0) {
+			warningModal.show("확인", "대상자를 생성할 훈련일정이 없습니다.");
+			return;
+		}
+				
+		// 파라미터 설정
+		var activeRow = educationEnrollCourse.grid01.activeRow;		// 그리드01 현재 Row
+		var item = educationEnrollCourse.grid01.data.items[activeRow];
+		item.s_hakgundanCd = $("#educationEnrollCourse").find("#s_hakgundanCd").val();	// 학군단코드 추가
+		batchEnrollCourseModal.paramItem = item;
+		
+		// 일괄생성 모달 열기
+		openModalPopup("batchEnrollCourseModal");
+	},
+
+	//---------------------------------------------------
+	// 그리드02 : 후보생 검색
+	//---------------------------------------------------
+	searchCadet02 : function(item, all) {
+		item.gwonyeokGb = $("#educationEnrollCourse").find("#s_gwonyeokGb").val()		// 권역 추가
+		item.hakgundanCd = $("#educationEnrollCourse").find("#s_hakgundanCd").val()		// 학군단 추가
+		
+		// 파라미터 설정
+		searchCadetModal.paramItem = item;
+		
+		// 후보생번호 입력값 있으면 후보생 검색창 조회조건 설정
+		if (item.sagwanNo && all != "all") {
+			$("#searchCadetModal").find("#s_sagwanNo").val(item.sagwanNo);
+		}
+
+		// 후보생 검색 모달 열기
+		openModalPopup("searchCadetModal");
+		
+		$("#searchCadetModal").find(".confirm").off("click").on("click", function() {
+			if (!searchCadetModal.setReturnItem()) return;
 			
-			$('#educationEnrollCourse').find('#s_userId').val(searchUserModal.returnItem.userId);
-			$('#educationEnrollCourse').find('#s_userNm').val(searchUserModal.returnItem.userNm);
+			item.sagwanNo = searchCadetModal.returnItem.sagwanNo;
+			item.kname = searchCadetModal.returnItem.kname;
+			item.hakbeon = searchCadetModal.returnItem.hakbeon;
+			item.gisu = searchCadetModal.returnItem.gisu;
+			item.hakgwaNm = searchCadetModal.returnItem.hakgwaNm;
+			item.haknyeon = searchCadetModal.returnItem.haknyeon;
+			item.birthDt = searchCadetModal.returnItem.birthDt;
+			item.sexNm = searchCadetModal.returnItem.sexNm;
+			if (item.stat == "R") item.stat = "U";
+			educationEnrollCourse.dataView02.updateItem(item.id, item);
 			
-			closeModalPopup("searchUserModal");
+			var activeRow = educationEnrollCourse.grid02.activeRow;
+			educationEnrollCourse.grid02.scrollRowIntoView(activeRow);
+			educationEnrollCourse.grid02.setActiveCell(activeRow, 10);	// 입교여부
+			
+			closeModalPopup("searchCadetModal");
 		});
 	},
 
@@ -762,6 +991,13 @@ var educationEnrollCourse = {
 			},
 		};
 		exportExcelForGridCallback(responseData);
+	},
+	
+	//---------------------------------------------------
+	// 파일선택버튼 실행
+	//---------------------------------------------------
+	uploadFile : function() {
+		$("#educationEnrollCourse").find("#uploadFile").trigger("click");
 	},
 	
 	//---------------------------------------------------
@@ -826,5 +1062,46 @@ var educationEnrollCourse = {
 			}
 		});
 	},
+	
+	//---------------------------------------------------
+	// 양식다운로드
+	//---------------------------------------------------
+	allowInputYn : async function(func, param) {
+		var activeRow = educationEnrollCourse.grid01.activeRow;		// 그리드01 현재 Row
+		var item = educationEnrollCourse.grid01.data.items[activeRow];
+		
+		// 훈련대상자 입력기간 여부 가져오기
+		var result = await $.ajax({
+			url : contextRoot + "/education/education/training/enrollCourse/selectAllowInput.do",
+			data : item,
+			type : "post",
+			dataType : "json"
+		});
+
+		//----------------------------------------
+		// 세션 종료 체크
+		//----------------------------------------
+		if (result.resultCode == '-9999') {
+			dangerModal.show("시스템 알림", responseData.resultMsg);
+			$("#dangerModal").find(".confirm").off("click").on("click", function() {
+				location.href= contextRoot + "/";
+			});	
+			return;
+		}
+		
+		// 최고관리자인 경우 입력가능
+		if ("${LoginUserVO.adminYn}" == "Y") {
+			func();
+			return true;
+		}
+
+		if (result.resultDetail.allowYn == "Y") {
+			func();
+			return true;
+		} else {
+			dangerModal.show("시스템 알림", "대상자 입력기간이 아닙니다.");
+			return false;
+		}
+	}
 };
 </script>
