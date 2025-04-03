@@ -402,6 +402,17 @@
 		damdangGbList : [],
 		sodaeCdList : [],
 
+		mergeFormatter : function(row, cell, value, columnDef, dataContext) {
+		// 첫 번째 행이 아니고, 이전 행의 gwamokNm과 동일하면 빈 문자열 반환
+			if (row > 0) {
+				var prevItem = registerSpecial.dataView01.getItem(row - 1);
+				if (prevItem && prevItem.gwamokNm === value) {
+					return "";
+				};
+			}
+			// 첫 번째 행이거나 이전 행과 값이 다르면, 중앙 정렬하여 표시
+			return '<div style="text-align:center; vertical-align:middle">' + value + '</div>';
+		},
 		initGrid01 : function() {
 			if (registerSpecial.dataView01) registerSpecial.dataView01.destroy();
 			if (registerSpecial.grid01) registerSpecial.grid01.destroy();
@@ -410,7 +421,7 @@
 				{id: "no", name: "No.", field: "no", maxWidth: 40, cssClass: "text-center", resizable: false, sortable: false},
 
 				// 과목명 - 그룹핑
-				{id: "gwamokNm", name: "과목명", field: "gwamokNm", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false, formatter: mergeFormatter},
+				{id: "gwamokNm", name: "과목명", field: "gwamokNm", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false, formatter: registerSpecial.mergeFormatter},
 
 				// 세부과제명으로 두 번째 열 변경
 				{id: "gwajeNm", name: "세부과제명", field: "gwajeNm", minWidth: 150, cssClass: "", resizable: true, sortable: false},
@@ -887,129 +898,6 @@
 	}
 
 	var registerSpecialFunction = {
-		mergeFormatter(row, cell, value, columnDef, dataContext) {
-		// 첫 번째 행이 아니고, 이전 행의 gwamokNm과 동일하면 빈 문자열 반환
-			if (row > 0) {
-				var prevItem = registerSpecial.dataView01.getItem(row - 1);
-				if (prevItem && prevItem.gwamokNm === value) {
-					return "";
-				}
-			}
-			// 첫 번째 행이거나 이전 행과 값이 다르면, 중앙 정렬하여 표시
-			return '<div style="text-align:center; vertical-align:middle;">' + value + '</div>';
-		},
-		//이벤트 감지 등록	
-		subScribeEvent(){	
-			$('#registerSpecial').find("#s_year").trigger('change');
-			$('#registerSpecial').find("#s_gwajeongGb").trigger('change');
-			$('#registerSpecial').find("#s_hunryeonChasu").trigger('change');
-			$('#registerSpecial').find("#s_psDaedae").trigger('change');
-		},
-
-		//InputMethod 에따라 보이게
-		//function showInput(){}
-
-		//훈련명 셀렉터 불러오기
-		loadTraining(){
-			$('#registerSpecial').find('#s_hunryeonChasu').empty()
-			$('#registerSpecial').find('#s_hunryeonChasu').setCommonCodeList({
-				url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
-				,valueField  : 'chasu'
-				,labelField  : 'hunryeonNm'
-				,s_year      : $('#registerSpecial').find("#s_year").val()
-				,s_gwajeongGb: $('#registerSpecial').find("#s_gwajeongGb").val()
-			});
-		},
-			
-		//대대불러오기
-		loadDaedae(){
-			$('#registerSpecial').find('#s_psDaedae').empty()
-			$('#registerSpecial').find('#s_psDaedae').setNdaeCodeList({
-				labelField:'daedaeNm',
-				valueField:'daedaeCd',
-				gubun : '01',
-				s_year 	   : $('#registerSpecial').find("#s_year").val(),
-				s_gwajeongGb  : $('#registerSpecial').find("#s_gwajeongGb").val(),
-				s_chasu       : $('#registerSpecial').find("#s_hunryeonChasu").val()
-			});
-		},
-		//중대 셀렉터 불러오기
-		loadJungdae(){
-			$('#registerSpecial').find('#s_psJungdae').empty()
-			$('#registerSpecial').find('#s_psJungdae').setNdaeCodeList({
-				labelField:'daedaeNm',
-				valueField:'daedaeCd',
-				defaultValue:'',
-				daedae_gb: '02',
-				s_year: $('#registerSpecial').find("#s_year").val(),
-				s_gwajeongGb: $('#registerSpecial').find("#s_gwajeongGb").val(),
-				s_chasu: $('#registerSpecial').find("#s_hunryeonChasu").val(),
-				s_daedaeCd:$('#registerSpecial').find("#s_psDaedae").val(),
-			});
-		},
-		//소대 셀렉터 불러오기
-		loadSodae(){
-			$('#registerSpecial').find('#s_psSodae').empty()
-			$('#registerSpecial').find('#s_psSodae').setNdaeCodeList({
-				labelField:'daedaeNm',
-				valueField:'daedaeCd',
-				daedae_gb: '03',
-				defaultValue:'',
-				s_year: $('#registerSpecial').find("#s_year").val(),
-				s_gwajeongGb: $('#registerSpecial').find("#s_gwajeongGb").val(),
-				s_chasu: $('#registerSpecial').find("#s_hunryeonChasu").val(),
-				s_daedaeCd: $('#registerSpecial').find("#s_psDaedae").val(),
-			});
-		},
-		//분대 셀렉터 불러오기
-		loadBundae(){
-			$('#registerSpecial').find('#s_psBundae').empty()
-			$('#registerSpecial').find('#s_psBundae').setNdaeCodeList({
-				labelField:'daedaeNm',
-				valueField:'daedaeCd',
-				daedae_gb: '04',
-				defaultValue:'',
-				s_year: $('#registerSpecial').find("#s_year").val(),
-				s_gwajeongGb: $('#registerSpecial').find("#s_gwajeongGb").val(),
-				s_chasu: $('#registerSpecial').find("#s_hunryeonChasu").val(),
-				s_daedaeCd: $('#registerSpecial').find("#s_psDaedae").val(),
-			});
-		},
-
-		//데이터변화 처리
-		setOnchangeListner(registerSpecial,registerSpecialFunction){
-			$('#registerSpecial').find("#s_year").on("change", function(e) {
-				registerSpecialFunction.loadTraining()
-			});
-
-			$('#registerSpecial').find('#s_gwajeongGb').setCommonCodeList({
-				daeCd  	 : 'DC010'
-				,item02		 : "Y"
-				,sayongYn 	 : "Y"
-				,item03		 : "310"
-				,callbackFunc : function() {
-					//훈련명 조회
-					registerSpecialFunction.loadTraining()
-				}
-			});
-
-			$('#registerSpecial').find("#s_hunryeonChasu").on("change", function() {
-				loadDaedae()
-				loadJungdae()
-				loadSodae()
-				loadBundae()
-				$('#registerSpecial').find("#s_submitYn").prop('selectedIndex', 2);
-			});
-
-			$('#registerSpecial').find("#s_psDaedae").on("change", function() {
-				const daedaeCd = $(this).val();
-				if (!daedaeCd) return; // 선택 안 했으면 스킵
-				loadJungdae()
-				loadSodae()
-				loadBundae()
-				$('#registerSpecial').find("#s_submitYn").prop('selectedIndex', 2);
-			});
-		},
 
 		setClickBtnEnent(registerSpecial){
 			$('#registerSpecial').find("#btnSelect01").on("click", function() {
@@ -1028,10 +916,7 @@
 
 		showInputForm(panjeongMethod){
 			// 먼저 모든 폼 숨기기
-			$('#registerSpecial').find("#scoreForm, #gradeForm, #standardForm, #plusMinusForm")
-			.css("visibility", "hidden")
-			.find("*")
-			.css("visibility", "hidden");
+			hideInputForm()
 
 			// 선택된 폼만 보이기
 			if(panjeongMethod == "01"){
@@ -1059,18 +944,22 @@
 				.find("*")
 				.css("visibility", "visible")
 			}
+		},
+		hideInputForm(){
+			$('#registerSpecial').find("#scoreForm, #gradeForm, #standardForm, #plusMinusForm")
+			.css("visibility", "hidden")
+			.find("*")
+			.css("visibility", "hidden");
 		}
 	}
 	//진입점
 	$(document).ready(function() {
-		registerSpecialFunction.subScribeEvent() // 이벤트 감지 등록
-		registerSpecialFunction.setOnchangeListner(registerSpecial,registerSpecialFunction) // 데이터 변화 처리
+		subScribeEvent('#registerSpecial','310') // 이벤트 감지 등록
+		setOnchangeListner('#registerSpecial','310')
+		
 		registerSpecialFunction.setClickBtnEnent(registerSpecial) // 버튼 클릭 이벤트 등록
-
-		$('#registerSpecial').find("#scoreForm, #gradeForm, #standardForm, #plusMinusForm")
-        .css("visibility", "hidden")
-        .find("*")
-        .css("visibility", "hidden");
+		
+		registerSpecialFunction.hideInputForm()
 
 		$('#registerSpecial').find("#s_submitYn").empty(); // 기존 옵션 제거
 		$('#registerSpecial').find("#s_submitYn").append(new Option("", ""));

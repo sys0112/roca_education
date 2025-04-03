@@ -414,7 +414,7 @@
 				{id: "no", name: "No.", field: "no", maxWidth: 40, cssClass: "text-center", resizable: false, sortable: false},
 
 				// 과목명 - 그룹핑
-				{id: "gwamokNm", name: "과목명", field: "gwamokNm", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false, formatter: mergeFormatter},
+				{id: "gwamokNm", name: "과목명", field: "gwamokNm", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false, formatter: registerOncampusFunction.mergeFormatter},
 
 				// 세부과제명으로 두 번째 열 변경
 				{id: "gwajeNm", name: "세부과제명", field: "gwajeNm", minWidth: 150, cssClass: "", resizable: true, sortable: false},
@@ -1207,8 +1207,8 @@
 	}
 	//진입점
 	$(document).ready(function() {
-		registerOncampusFunction.subScribeEvent() // 이벤트 감지 등록
-		registerOncampusFunction.setOnchangeListner(registerOncampus,registerOncampusFunction) // 데이터 변화 처리
+		subScribeEvent() // 이벤트 감지 등록
+		setOnchangeListner("#registerOncampus") // 데이터 변화 처리
 		registerOncampusFunction.setClickBtnEnent(registerOncampus) // 버튼 클릭 이벤트 등록
 
 		registerOncampusFunction.hideInputForm();
