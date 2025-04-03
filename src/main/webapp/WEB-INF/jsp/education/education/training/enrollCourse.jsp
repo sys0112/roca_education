@@ -175,7 +175,7 @@ $(document).ready(function() {
 	});
 	// 학군단
     $('#educationEnrollCourse').find('#s_hakgundanCd').setCommonCodeList({
-        url  	     : contextRoot + "/rntc/rntc/mng/rntcMng/selectRntcList.do"
+        url  	     : contextRoot + "/common/selectRntcList.do"
         ,valueField  : 'hakgundanCd'
         ,labelField  : 'hakgundanNm'
         ,s_gwonyeokGb: $('#educationEnrollCourse').find("#s_gwonyeokGb").val()
@@ -214,7 +214,7 @@ $(document).ready(function() {
 	$('#educationEnrollCourse').find('#s_gwonyeokGb').on("change", function(e) {
 		// 학군단 select 설정
 	    $('#educationEnrollCourse').find('#s_hakgundanCd').setCommonCodeList({
-	        url  	     : contextRoot + "/rntc/rntc/mng/rntcMng/selectRntcList.do"
+	        url  	     : contextRoot + "/common/selectRntcList.do"
 	        ,valueField  : 'hakgundanCd'
 	        ,labelField  : 'hakgundanNm'
 	        ,s_gwonyeokGb: $('#educationEnrollCourse').find("#s_gwonyeokGb").val()

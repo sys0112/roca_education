@@ -1,6 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 
-<!-- 과정별 시간 편성 및 배점 복사 모달 -->
+<!-- 교육훈련대상자 일괄생성 모달 -->
 <div class="modal fade" id="batchEnrollCourseModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
 	<div class="modal-dialog modal-dialog-centered modal">
 		<div class="modal-content">
@@ -26,7 +26,7 @@
 						<div class="row mb-3">
 							<div class="col-sm-8">
 								<label for="s_gwajeongGb" class="form-label">학군단</label>
-								<select class="form-select form-select-sm" name="s_hakgundanCd" id="s_hakgundanCd" title="학군단 선택"></select>
+								<select class="form-select form-select-sm" name="s_hakgundanCd" id="s_hakgundanCd" title="학군단 선택" disabled></select>
 							</div>
 							<div class="col-sm-4">
 								<label for="s_gisu" class="form-label">기수</label>
@@ -53,7 +53,7 @@ $(function() {
 		//---------------------------------------------------
 		// 학군단
 	    $('#batchEnrollCourseModal').find('#s_hakgundanCd').setCommonCodeList({
-	        url  	     : contextRoot + "/rntc/rntc/mng/rntcMng/selectRntcList.do"
+	        url  	     : contextRoot + "/common/selectRntcList.do"
 	        ,valueField  : 'hakgundanCd'
 	        ,labelField  : 'hakgundanNm'
 	        ,sayongYn	 : 'Y'
@@ -78,7 +78,7 @@ $(function() {
 });
 
 //==================================================
-// 과정별 시간 편성 및 배점 복사 모달 인스턴스 변수
+// 교육훈련대상자 일괄생성 모달 인스턴스 변수
 //==================================================
 var batchEnrollCourseModal = {
 	//---------------------------------------------------
