@@ -184,25 +184,31 @@ $(function() {
 // 커스텀 confirm 유틸
 function showConfirmAsync(title, message) {
 	return new Promise((resolve, reject) => {
-		// 모달 제목/내용 세팅
 		const $confirmModal = $("#confirmModal");
+
+		// 항상 기존 이벤트 제거
+		$confirmModal.find(".confirm").off("click");
+		$confirmModal.find(".cancel, .btn-close, .btn-secondary").off("click");
+
+		// 텍스트 세팅
 		$confirmModal.find(".modal-title").text(title);
 		$confirmModal.find(".modal-body").html(message);
 
-		// 기존 이벤트 제거 후 재등록
-		$confirmModal.find(".confirm").off("click").on("click", function () {
+		// 이벤트 등록
+		$confirmModal.find(".confirm").on("click", function () {
 			$confirmModal.modal("hide");
-			resolve(true); // 확인 클릭 시 resolve
+			resolve(true);
 		});
-		$confirmModal.find(".cancel, .btn-close, .btn-secondary").off("click").on("click", function () {
+		$confirmModal.find(".cancel, .btn-close, .btn-secondary").on("click", function () {
 			$confirmModal.modal("hide");
-			reject(false); // 취소 클릭 시 reject
+			reject(false);
 		});
 
-		// 모달 띄우기
+		// 모달 열기
 		$confirmModal.modal("show");
 	});
 }
+
 
 
 //==================================================
@@ -238,7 +244,6 @@ var copyRegisterTaskModal = {
 	//---------------------------------------------------
 	confirm : async function() {
 		const $modal = $('#copyRegisterTaskModal');
-		
 		// 값 설정
 		$modal.find('#s_gwajeongGbNm').val($modal.find('#s_gwajeongGb option:checked').text());
 		$modal.find('#c_gwajeongGbNm').val($modal.find('#c_gwajeongGb option:checked').text());
@@ -267,32 +272,41 @@ var copyRegisterTaskModal = {
 	},
 	CopyRegisterTaskCallback01 : async function(responseData) {
 		const $modal = $('#copyRegisterTaskModal');
-		if (responseData.resultCode === "1") {
+		if (responseData.resultCode === "0") {
 			try {
-				await showConfirmAsync("확인", responseData.resultMsg);
-
-				const result = await $.ajax({
+				const copyResult = await $.ajax({
 					url : contextRoot + "/assessment/assessment/standard/registerTask/copyRegisterTask.do",
 					data: $modal.find('#copyRegisterTaskForm').serializeFormData(),
 					type : "post",
 					dataType : "json"
 				});
-
-				await copyRegisterTaskModal.CopyRegisterTaskCallback02(result);
+				
+				await copyRegisterTaskModal.CopyRegisterTaskCallback02(copyResult);
 
 			} catch (error){
 				console.error("대상자 생성 실패:", error);
 		        dangerModal.show("오류", "대상자 생성 중 오류가 발생했습니다.");
 			}
-		} else if (responseData.resultCode === "0") {
-			const result = await $.ajax({
-				url : contextRoot + "/assessment/assessment/standard/registerTask/copyRegisterTask.do",
-				data: $modal.find('#copyRegisterTaskForm').serializeFormData(),
-				type : "post",
-				dataType : "json"
-			});
-			await copyRegisterTaskModal.CopyRegisterTaskCallback02(result);
-		} else if (responseData.resultCode === "-1") {
+		} else if (responseData.resultCode === "1") {
+			
+			try {
+				const confirmed = await showConfirmAsync("확인", responseData.resultMsg);
+		        if (confirmed) {
+		            const copyResult = await $.ajax({
+		                url : contextRoot + "/assessment/assessment/standard/registerTask/copyRegisterTask.do",
+		                data: $modal.find('#copyRegisterTaskForm').serializeFormData(),
+		                type : "post",
+		                dataType : "json"
+		            });
+		            await copyRegisterTaskModal.CopyRegisterTaskCallback02(copyResult);
+		        }
+
+
+			} catch (error){
+				console.error("대상자 생성 실패:", error);
+		        dangerModal.show("오류", "대상자 생성 중 오류가 발생했습니다.");
+			}
+		} else {
 			dangerModal.show("확인", responseData.resultMsg);
 		}
 	},
@@ -300,9 +314,9 @@ var copyRegisterTaskModal = {
 		try {
 	        if (responseData.resultCode == "0") {
 	            await alertModal.show("확인", responseData.resultMsg);
-	            setTimeout(function() {
-	                commissionedPeopleMng.selectList01();
-	            }, 100);
+	            //setTimeout(function() {
+	            //	assessmentRegisterTask.selectList01();
+	            //}, 100);
 	        } else {
 	            await dangerModal.show("확인", responseData.resultMsg);
 	        }

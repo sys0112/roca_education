@@ -109,6 +109,7 @@ $(document).ready(function() {
 	     daeCd  	 : 'DC010'
 	    ,sayongYn 	 : "Y"
 	    ,item02		 : "Y"
+	    ,item07		 : "N"
 	    ,callbackFunc : function() {
 	    	// 훈련명 조회
 		    $('#commissionedProcessing').find('#s_hunryeonChasu').setCommonCodeList({
@@ -130,7 +131,7 @@ $(document).ready(function() {
 	//---------------------------------------------------
 	// 그리드 SelectBox 목록 할당
 	//---------------------------------------------------
-
+	commissionedProcessing.gyeolgwaList = ${gyeolgwaList};
 	//---------------------------------------------------
 	// 전체 그리드 초기화
 	//---------------------------------------------------
@@ -342,7 +343,7 @@ commissionedProcessing = {
 			commissionedProcessing.data01[i].sort 	= (commissionedProcessing.data01[i].sort) ? commissionedProcessing.data01[i].sort + "" : "";	// 숫자형 컬럼값 문자형으로 변환
 		}
 		commissionedProcessing.dataView01.beginUpdate();
-		commissionedProcessing.dataView01.setItems(commissionedPeopleMng.data01);
+		commissionedProcessing.dataView01.setItems(commissionedProcessing.data01);
 		commissionedProcessing.dataView01.endUpdate();
 		
 		commissionedProcessing.grid01.setFocus();
@@ -350,6 +351,84 @@ commissionedProcessing = {
 		
 		// 첫번째 Row 선택
 		commissionedProcessing.grid01.setActiveCell(0, 0);
+	},
+	
+	//---------------------------------------------------
+	// Data 저장
+	//---------------------------------------------------
+	dataSave02 : async function() {
+		if ($('#commissionedProcessing').find('#s_date').val() == null || $('#commissionedProcessing').find('#s_date').val() === "") {
+			warningModal.show("확인", "처리일자를 올바르게 입력하여주세요.");
+			$("#warningModal").find(".confirm").off("click").on("click", function() {
+				$('#commissionedProcessing').find('#s_date').focus();
+			});
+			return;
+		}
+		try {
+	        var result = await $.ajax({
+	            url : contextRoot + "/commissioned/commissioned/completion/processing/checkSuryo.do",
+	            data : {
+	                gwajeongGbNm : $('#commissionedProcessing').find("#s_gwajeongGb option:checked").text(),
+	                s_year       : $('#commissionedProcessing').find("#s_year").val(),
+	                s_gwajeongGb : $('#commissionedProcessing').find("#s_gwajeongGb").val(),
+	                s_hunryeonChasu : $('#commissionedProcessing').find("#s_hunryeonChasu").val(),
+	            },
+	            type : "post",
+	            dataType : "json"
+	        });
+
+	        await commissionedProcessing.saveCallback01(result);
+	    } catch (error) {
+	        console.error("대상자 생성 실패:", error);
+	        dangerModal.show("오류", "대상자 생성 중 오류가 발생했습니다.");
+	    }
+	},
+	saveCallback01 : function(responseData) {
+		if (responseData.resultCode == "1") {
+	        confirmModal.show("확인", responseData.resultMsg);
+	        $("#confirmModal").find(".confirm").off("click").on("click", function(e) {
+	            e.currentTarget.blur();
+
+	            (async function() {
+	                try {
+	                    var result = await $.ajax({
+	                        url : contextRoot + "/commissioned/commissioned/completion/processing/saveSuryo.do",
+	                        data : {
+	                            gwajeongGbNm : $('#commissionedProcessing').find("#s_gwajeongGb option:checked").text(),
+	                            s_year       : $('#commissionedProcessing').find("#s_year").val(),
+	                            s_gwajeongGb : $('#commissionedProcessing').find("#s_gwajeongGb").val(),
+	                            s_hunryeonChasu : $('#commissionedProcessing').find("#s_hunryeonChasu").val(),
+	                            s_date		 : $('#commissionedProcessing').find('#s_date').val()
+	                        },
+	                        type : "post",
+	                        dataType : "json"
+	                    });
+	                    await commissionedProcessing.saveCallback02(result);
+	                } catch (error) {
+	                    console.error("대상자 생성 실패:", error);
+	                    dangerModal.show("오류", "대상자 생성 중 오류가 발생했습니다.");
+	                }
+	            })(); // 즉시실행 async 함수로 감싸줌
+	        });
+	    } else {
+	        dangerModal.show("확인", responseData.resultMsg);
+	    }
+	},
+	
+	saveCallback02 : async function(responseData) {
+	    try {
+	        if (responseData.resultCode == "0") {
+	            await alertModal.show("확인", responseData.resultMsg);
+	            setTimeout(function() {
+	            	commissionedProcessing.selectList01();
+	            }, 100);
+	        } else {
+	            await dangerModal.show("확인", responseData.resultMsg);
+	        }
+	    } catch (error) {
+	        console.error("대상자 생성 실패:", error);
+	        dangerModal.show("오류", "대상자 생성 중 오류가 발생했습니다.");
+	    }
 	},
 }
 </script>

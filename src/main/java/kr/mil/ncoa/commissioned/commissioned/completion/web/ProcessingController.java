@@ -31,6 +31,7 @@ public class ProcessingController {
 	private CommonService commonService;
 	
 	// 수료처리 화면
+	@SuppressWarnings("unchecked")
 	@RequestMapping(value ="/commissioned/commissioned/completion/processing.do")
 	public String registerTask(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
 		// 사용자권한 처리
@@ -45,11 +46,20 @@ public class ProcessingController {
 
 		// 메뉴정보 selectHakgundanList
 		model.addAttribute("menuInfo", CommonUtil.convertMapToJson( paramMap.getMap() ));
+		
+		// 수료결과  리스트 가져오기(AA210)
+	    paramMap.put("daeCd", "DC060");
+	    paramMap.put("item02", "Y");
+	    paramMap.put("sayongYn", "Y");
+	    ReturnHashMap gyeolgwaMap = commonService.selectCommonCodeList(paramMap);
+	    if (gyeolgwaMap != null && gyeolgwaMap.containsKey("resultList")) {
+	        model.addAttribute("gyeolgwaList", CommonUtil.convertListToJson((List<Map<String, Object>>) gyeolgwaMap.get("resultList")));
+	    }
         
         return "commissioned/commissioned/completion/processing";
     }
 	
-	// 평가과목 리스트 가져오기 
+	// 평가과목 리스트 가져오기
 	@RequestMapping(value ="/commissioned/commissioned/completion/processing/selectSuryoList.do")
 	public @ResponseBody ReturnHashMap selectSuryoList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
@@ -63,6 +73,40 @@ public class ProcessingController {
 		}
 		
 		resultMap = processingService.selectSuryoList(paramMap);
+		
+		return resultMap;
+	}
+	
+	// 추료처리 전 체크 
+	@RequestMapping(value ="/commissioned/commissioned/completion/processing/checkSuryo.do")
+	public @ResponseBody ReturnHashMap checkSuryo(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = processingService.checkSuryo(paramMap);
+		
+		return resultMap;
+	}
+	
+	// 대상자 생성 
+	@RequestMapping(value ="/commissioned/commissioned/completion/processing/saveSuryo.do")
+	public @ResponseBody ReturnHashMap saveSuryo(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = processingService.saveSuryo(paramMap);
 		
 		return resultMap;
 	}
