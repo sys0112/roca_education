@@ -141,7 +141,7 @@ $(document).ready(function() {
 	//---------------------------------------------------
 	// 전체 그리드 초기화
 	//---------------------------------------------------
-	//commissionedResultMng.initGridAll();
+	commissionedResultMng.initGridAll();
 
 	//---------------------------------------------------
 	// 이벤트 핸들러
@@ -197,7 +197,8 @@ var commissionedResultMng = {
 			enableColumnReorder: false,
 			forceFitColumns: true,
 			rowHeight: 30,
-			headerHeight: headerHeight,
+			headerHeight: headerHeight*2,	// 헤더 높이 (멀티라인 헤더인 경우 headerHeight*2)
+			createPreHeaderPanel: true,		// 헤더 grouping 사용하는 경우 true (default: false)
 		},
 		options02 : {
 			editable: true,
@@ -211,6 +212,179 @@ var commissionedResultMng = {
 		initGridAll : function() {
 			commissionedResultMng.initGrid01();
 			commissionedResultMng.initGrid02();
+		},
+		
+		//---------------------------------------------------
+		// 헤더 Grouping 함수
+		//---------------------------------------------------
+		createHeaderRow01 : function() {
+			var header = commissionedResultMng.grid01.getHeader();
+		    var headerColumnWidthDiff = commissionedResultMng.grid01.getHeaderColumnWidthDiff();
+		    const columns = commissionedResultMng.grid01.getColumns();
+	
+			var preHeaderPanelElm = commissionedResultMng.grid01.getPreHeaderPanel();
+		    preHeaderPanelElm.innerHTML = "";
+		    preHeaderPanelElm.className = "slick-header-columns";
+		    preHeaderPanelElm.style.left = "-1000px";
+		    preHeaderPanelElm.style.width = `\${commissionedResultMng.grid01.getHeadersWidth()}px`;
+		    preHeaderPanelElm.parentElement.classList.add("slick-header");
+		    preHeaderPanelElm.parentElement.classList.add("slick-group-header");
+		    preHeaderPanelElm.parentElement.classList.remove("slick-preheader-panel");
+		    
+		    var m, headerElm, lastColumnGroup = '', widthTotal = 0, mergeStartInfo = [];
+	
+		    for (var i = 0; i < columns.length; i++) {
+		    	m = columns[i];
+		    	
+		    	if ($("#commissionedResultMng").find("#" + m.id + "_colspan")[0]) {
+		    		header.removeChild($("#commissionedResultMng").find("#" + m.id + "_colspan")[0]);
+		    	}
+		    	
+	    		if (m) {
+	        		if (lastColumnGroup === m.columnGroup && i>0) {
+	          			widthTotal += m.width;
+	          			headerElm.style.width = `\${widthTotal - headerColumnWidthDiff}px`;
+	        		} else {
+	            		widthTotal = m.width;
+			            headerElm = document.createElement("div");
+			            headerElm.className = "slick-group-header-span slick-group-header-cell slick-header-column";
+			            headerElm.style.width = `\${m.width - headerColumnWidthDiff}px`;
+			            headerElm.dataset.group = m.columnGroup || "";
+		
+			            const spanElm = document.createElement("span");
+			            spanElm.className = "slick-column-name";
+			            spanElm.textContent = m.columnGroupText || "";
+			            headerElm.appendChild(spanElm);
+			            if (spanElm.textContent == "") headerElm.classList.remove("slick-group-header-span");
+			            preHeaderPanelElm.appendChild(headerElm);
+			        }
+			        
+	        		// 헤더 Merge 처리 시작
+			        if (i>0 && m.headerColspan && lastColumnGroup != m.columnGroup) {
+			        	// 병합 대상 첫번째 컬럼 정보
+			        	var info = {"id": m.id, "left": $("#"+ commissionedResultMng.grid01.getHeaderColumn(m.id).id).position().left};
+			        	mergeStartInfo.push(info);
+			        }
+			        
+			        if (m.headerColspan && (i == (columns.length-1) || m.columnGroup != columns[i+1].columnGroup)) {
+			        	var mergeCol = headerElm.cloneNode(true);
+			        	mergeCol.id = m.id + "_colspan";
+			        	//mergeCol.classList.remove("slick-group-header-span");
+			        	mergeCol.style.position = "absolute";
+			        	//mergeCol.style.backgroundColor = "var(--alpine-header-bg-color,#f8f8f8)";
+			        	mergeCol.style.left = mergeStartInfo.pop().left + "px";
+			        	header.appendChild(mergeCol);
+			        }
+			        
+			        if (m.headerColspan) {
+			        	// 헤더 Merge 대상 컬럼인 경우  height, top 조정
+			        	$("#"+ commissionedResultMng.grid01.getHeaderColumn(m.id).id)[0].style.height = headerHeight + "px";
+			        	$("#"+ commissionedResultMng.grid01.getHeaderColumn(m.id).id)[0].style.top = headerHeight + "px";
+			        }
+			        // 헤더 Merge 처리 끝
+	
+			        lastColumnGroup = m.columnGroup;
+	    		}
+	    	}
+		},
+		initGridAll : function() {
+			commissionedResultMng.initGrid01();
+			commissionedResultMng.initGrid02();
+		},
+		
+		//---------------------------------------------------
+		// grid01, dataView01 초기화 
+		//---------------------------------------------------
+		initGrid01 : function() {
+			if (commissionedResultMng.dataView01) commissionedResultMng.dataView01.destroy();
+			if (commissionedResultMng.grid01) commissionedResultMng.grid01.destroy();
+
+			commissionedResultMng.columns01 = [
+			  	{id: "byeonggwaNm"		,name: "구분"	,field: "byeonggwaNm"		,maxWidth:  100	,cssClass: "text-center"			,resizable: false	,sortable: false},
+			  	{id: "baejeongInwon"	,name: "배정"		,field: "baejeongInwon"	,minWidth: 60	,cssClass: "text-center"						,resizable: true	,sortable: false, columnGroup: "인원", columnGroupText: "인원",headerColspan: true},
+			  	{id: "hopeInwon"	,name: "1희망"		,field: "hopeInwon"	,minWidth: 60	,cssClass: "text-center",resizable: true	,sortable: false, columnGroup: "인원", columnGroupText: "인원",headerColspan: true},
+			  	{id: "rstInwon"	,name: "선정"		,field: "rstInwon"	,minWidth:  60	,cssClass: "text-center",resizable: true	,sortable: false, columnGroup: "인원", columnGroupText: "인원",headerColspan: true},
+			];
+
+			// instantiate SlickGrid and SlickDataView
+			commissionedResultMng.dataView01 = new Slick.Data.DataView({ inlineFilters: true });
+			commissionedResultMng.grid01 = new Slick.Grid("#commissionedResultMng-myGrid01", commissionedResultMng.dataView01, commissionedResultMng.columns01, commissionedResultMng.options01);
+			commissionedResultMng.grid01.setSelectionModel(new Slick.RowSelectionModel());
+
+			commissionedResultMng.resizer01 = new Slick.Plugins.Resizer({
+		    	container: '#commissionedResultMng-myContainer01', // DOM element selector, can be an ID or a class name
+
+		        // optionally define some padding and dimensions
+		        rightPadding: 0,    // defaults to 0
+		        bottomPadding: 30,  // defaults to 20
+		        minHeight: 180,     // defaults to 180
+		        minWidth: 300,      // defaults to 300
+
+		        // you can also add some max values (none by default)
+		        // maxHeight: 1000
+		        // maxWidth: 2000
+		    }
+		    // the 2nd argument is an object and is optional
+		    // you could pass fixed dimensions, you can pass both height/width or a single dimension (passing both would obviously disable the auto-resize completely)
+		    // for example if we pass only the height (as shown below), it will use a fixed height but will auto-resize only the width
+		    // { height: 300 }
+		  	);
+			
+			commissionedResultMng.grid01.registerPlugin(commissionedResultMng.resizer01);
+		  	
+			// 총 건수 초기화
+		    $('#commissionedResultMng').find('#rowCnt01').text("총 0 건");
+		    
+		    // 헤더 grouping 함수 있는 경우 실행
+		    if (commissionedResultMng.createHeaderRow01) commissionedResultMng.createHeaderRow01();	    
+
+			//---------------------------------------------------
+			// 그리드 이벤트 처리
+			//---------------------------------------------------
+			commissionedResultMng.dataView01.onRowsOrCountChanged.subscribe(function (e, args) {
+				commissionedResultMng.grid01.updateRowCount();
+				commissionedResultMng.grid01.render();
+				
+				// 총 건수 표시
+				$('#commissionedResultMng').find('#rowCnt01').text("총 " + args.itemCount + " 건");
+			});
+			
+			commissionedResultMng.dataView01.onRowsChanged.subscribe(function (e, args) {
+				commissionedResultMng.grid01.invalidateRows(args.rows);
+				commissionedResultMng.grid01.render();
+			});
+			
+			commissionedResultMng.grid01.onSort.subscribe(function (e, args) {
+			    sortCol = args.sortCol.field;
+			    
+			 	// using native sort with comparer
+			    commissionedResultMng.dataView01.sort(comparer, args.sortAsc);
+			});
+			
+
+			commissionedResultMng.grid01.onCellChange.subscribe(function (e, args) {
+				// 해당 Row의 stat="R" 이면 "U"로 변경
+				if (args.item.stat == "R") commissionedResultMng.dataView01.items[args.row].stat = "U";
+			});
+			
+			
+			
+			commissionedResultMng.grid01.onClick.subscribe(function (e, args) {
+			});
+			
+			commissionedResultMng.grid01.onSelectedRowsChanged.subscribe(function (e, args) {
+				var item = commissionedResultMng.dataView01.getItem(args.rows[0]);
+				
+		    	// 세부과제목록 조회
+				
+			});
+			
+			// 헤더 grouping 관련 다시 그리기
+			commissionedResultMng.grid01.onRendered.subscribe(function (e, args) {
+				setTimeout(function() {
+					commissionedResultMng.createHeaderRow01();
+				}, 10);
+			});
 		},
 }
 </script>
