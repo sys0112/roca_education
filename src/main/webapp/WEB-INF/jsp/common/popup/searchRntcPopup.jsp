@@ -17,8 +17,8 @@
 							<div class="col-sm-auto">
 								<select class="form-select form-select-sm" name="s_gwonyeokGb" id="s_gwonyeokGb" title="권역 선택"></select>
 							</div>
-							<div class="col-sm-2 text-end" style="padding-right: 0px;">학군단</div>
-							<div class="col-sm-auto">
+							<div class="col-sm-auto text-end" style="padding-right: 0px;">학군단</div>
+							<div class="col-sm-4">
 								<input type="text" class="form-control form-control-sm" placeholder="학군단 입력..." name="s_hakgundanNm" id="s_hakgundanNm" />
 							</div>
 							<div class="col-sm">
@@ -63,7 +63,7 @@ $(function() {
 		// 검색조건 select 설정
 		//---------------------------------------------------
 		// 권역
-	    $('#educationEnrollCourse').find('#s_gwonyeokGb').setCommonCodeList({
+	    $('#searchRntcModal').find('#s_gwonyeokGb').setCommonCodeList({
 		     daeCd       : 'RA010'
 		    ,sayongYn	 : "Y"
 		    ,optionLabel : "전체"
