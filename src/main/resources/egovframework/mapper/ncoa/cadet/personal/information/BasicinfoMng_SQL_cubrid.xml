@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+ 
+<mapper namespace="cadet.personal.information.basicinfoMng">
+
+	<!-- 후보생 리스트 가져오기 -->
+	<select id="selectCadetList" parameterType="map" resultType="egovMap">
+		select  GWONYEOK_GB_NM
+				  , HAKGUNDAN_NM
+				  , HAKGUNDAN_CD
+				  , SAGWAN_NO
+				  , SAGWAN_NO as SAGWAN_NO_ORG
+				  , HAKBEON
+				  , KNAME
+				  , CRYPTO_DEC('pattern7',JUMIN_NO, '', 0)  as JUMIN_NO
+				  , IPHAK_DT
+				  , SEX_CD
+				  , GYEYEOL_NM
+				  , SEONBAL_GB
+				  , DAEHAK_NM
+				  , HAKGWA_NM
+				  , HYEOLAEK_TYPE
+				  , HYEOLAEK_TYPE_RH
+				  , POST_NO
+				  , JUSO
+				  , HTEL
+				  , GISU
+				  , SEONBAL_GISU
+				  , GUN_JANGHAK_YN
+				  , GWAJEONG_NM
+				  , GWAJEONG_GB
+				  , HAKNYEON
+				  , HAKJEOKSANGTAE
+				  , BIGO
+				  , SINJANG
+				  , GUNBEON
+		from (
+			select (select CODE_NM from CS_COMMON_C where DAE_CD='RA010' and SO_CD  = H.GWONYEOK_GB) as GWONYEOK_GB_NM
+				  , H.HAKGUNDAN_NM
+				  , HJ.HAKGUNDAN_CD
+				  , HJ.GWAJEONG_GB
+				  , HJ.SAGWAN_NO
+				  , HJ.HAKBEON
+				  , HJ.KNAME
+				  , CRYPTO_DEC('pattern7',HJ.JUMIN_NO, '', 0)  as JUMIN_NO
+				  /* , to_char(to_date(decode(HJ.IPHAK_DT, '00000000', null, '', null, HJ.IPHAK_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as IPHAK_DT */
+				  , substring(HJ.IPHAK_DT, 1, 4)||'-'||substring(HJ.IPHAK_DT, 5, 2)||'-'||substring(HJ.IPHAK_DT, 7) as IPHAK_DT
+				  , HJ.SEX_CD
+				  , (select CODE_NM from CS_COMMON_C where DAE_CD = 'DC130' and SO_CD = HJ.GYEYEOL_GB) as GYEYEOL_NM
+				  , HJ.SEONBAL_GB
+				  , HJ.DAEHAK_NM
+				  , HJ.HAKGWA_NM
+				  , (select CODE_NM from CS_COMMON_C where DAE_CD = 'CS250' and SO_CD = SS.HYEOLAEK_TYPE) as HYEOLAEK_TYPE
+				  , (select CODE_NM from CS_COMMON_C where DAE_CD = 'CS255' and SO_CD = SS.HYEOLAEK_TYPE_RH) as HYEOLAEK_TYPE_RH
+				  , SS.POST_NO
+				  , SS.JUSO1||SS.JUSO2 as JUSO
+				  , SS.HTEL
+				  , HJ.GISU
+				  , HJ.SEONBAL_GISU
+				  , HJ.GUN_JANGHAK_YN
+				  , (select CODE_NM from CS_COMMON_C where DAE_CD = 'DC010' and SO_CD = HJ.GWAJEONG_GB ) as GWAJEONG_NM
+				  , HJ.HAKNYEON
+				  , HJ.BIGO
+				  , (select CODE_NM from CS_COMMON_C where DAE_CD = 'DC060' and SO_CD = HJ.HAKJEOKSANGTAE) as HAKJEOKSANGTAE
+				  , SS.SINJANG
+				  , HJ.GUNBEON
+			from DC_HAKJEOK_M HJ left outer join RA_HAKGUNDAN_M H 		 on HJ.HAKGUNDAN_CD 	= H.HAKGUNDAN_CD
+								 left outer join DC_SINSANG_M SS		 on HJ.HAKBEON			= SS.HAKBEON
+			where 1 = 1
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+			and HJ.GWAJEONG_GB		= #{s_gwajeongGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hakgundanCd)">
+			and HJ.HAKGUNDAN_CD		= #{s_hakgundanCd}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gisu)">
+			and HJ.GISU				= #{s_gisu}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_kname)">
+			and HJ.KNAME like '%' || #{s_kname} || '%'
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_sexCd)">
+			and HJ.SEX_CD 			= #{s_sexCd}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hakjeoksangtae)">
+			and instr(#{s_hakjeoksangtae}, HJ.HAKJEOKSANGTAE ) > 0 
+		</if>
+		)
+		order by GWAJEONG_GB, HAKGUNDAN_CD, GISU, HAKJEOKSANGTAE, SAGWAN_NO
+	</select>
+	
+	<!-- 훈련대상자 생성 체크 -->
+	<select id="checkCount1" parameterType="map" resultType="int">
+		select count(*)
+		  from AA_HUNRYEON_DAESANG_M
+		 where HAKBEON = #{hakbeon}
+	</select>
+
+	<!-- 수강정보 생성 체크 -->
+	<select id="checkCount2" parameterType="map" resultType="int">
+		select count(*)
+		  from AA_SUGANG_M
+		 where HAKBEON = #{hakbeon}
+	</select>
+
+	<!-- 성적정보 생성 체크 -->
+	<select id="checkCount3" parameterType="map" resultType="int">
+		select count(*)
+		  from AA_SEONGJEOK_M
+		 where HAKBEON = #{hakbeon}
+	</select>
+	
+	<!-- 후보생 삭제 -->
+	<delete id="deleteCadet" parameterType="map">
+		delete from CS_PASSWORD_M where USER_ID = #{hakbeon};
+		delete from DC_HAKRYEOK_M		where HAKBEON = #{hakbeon};
+		delete from DC_GYEONGRYEOK_M	where HAKBEON = #{hakbeon};
+		delete from DC_GAJOK_M			where HAKBEON = #{hakbeon};
+		delete from DC_GYOU_M			where HAKBEON = #{hakbeon};
+		delete from DC_GITA_M			where HAKBEON = #{hakbeon};
+		delete from DC_BYEONDONG_M		where HAKBEON = #{hakbeon};
+		delete from DC_SANGBEOL_M		where HAKBEON = #{hakbeon};
+		delete from DC_JAGYEOK_M 		where HAKBEON = #{hakbeon};
+		delete from DC_SINSANG_M		where HAKBEON = #{hakbeon};
+		delete from DC_SAJIN_M 			where HAKBEON = #{hakbeon};
+		delete from DC_DAEHAK_SEONGJEOK_M	where HAKBEON = #{hakbeon};
+		delete from RA_HAKGUN_MYEONDAM_M 	where HAKBEON = #{hakbeon};
+		delete from DC_HAKJEOK_M 		where HAKBEON = #{hakbeon};
+	</delete>	
+
+	<!-- 후보생번호 존재 체크 -->
+	<select id="checkExist" parameterType="map" resultType="int">
+		select count(*)
+		  from DC_HAKJEOK_M
+		 where SAGWAN_NO = #{sagwanNo}
+	</select>	
+
+	<!-- 신규 학번 가져오기 -->
+	<select id="selectNewHakbeon" parameterType="map" resultType="String">
+		select (select ITEM04||substr(to_char(now(),'YYYY'),3) from CS_COMMON_C where DAE_CD = 'DC010' and SO_CD = #{gwajeongGb})||LPAD(nvl(max(substr(HAKBEON,4)),0)+1 ,4,'0') as NEW_HAKBEON
+		  from DC_HAKJEOK_M
+		 where substr(HAKBEON,1,3) = (select ITEM04||substr(to_char(now(),'YYYY'),3) from CS_COMMON_C where DAE_CD = 'DC010' and SO_CD = #{gwajeongGb})
+	</select>
+
+	<!-- 학군사관 신규 후보생번호 가져오기 -->
+	<select id="selectNewSagwanNo111" parameterType="map" resultType="String">
+		select LPAD(#{gisu}, 3, '0') || #{hakgundanCd} || #{sexCd} ||LPAD (nvl(max(substr( Replace(SAGWAN_NO,'-','') , -2)), 0) + 1, 2, '0') as NEW_SAGWAN_NO
+		  from DC_HAKJEOK_M
+		 where GISU = #{gisu}
+		   and HAKGUNDAN_CD = #{hakgundanCd}
+		   and SEX_CD = #{sexCd}
+	</select>
+
+	<!-- 학군사관 이외 신규 후보생번호 가져오기 -->
+	<select id="selectNewSagwanNo" parameterType="map" resultType="String">
+		select LPAD(#{gisu}, 3, '0') || (select ITEM06 from CS_COMMON_C where DAE_CD = 'DC010' and SO_CD = #{gwajeongGb})
+		       || #{sexCd} ||LPAD (nvl(max(substr( Replace(SAGWAN_NO,'-','') , -3)), 0) + 1, 3, '0') as NEW_SAGWAN_NO
+		  from DC_HAKJEOK_M
+		 where GISU = #{gisu}
+		   and GWAJEONG_GB = #{gwajeongGb}
+		   and SEX_CD = #{sexCd}
+	</select>
+
+	<!-- 주민번호 중복 체크 -->
+	<select id="checkJuminNo" parameterType="map" resultType="int">
+		select count(*)
+		  from DC_HAKJEOK_M
+		 where JUMIN_NO = CRYPTO_ENC('pattern7', Replace(#{juminNo},'-'), '')
+	</select>	
+
+	<!-- 후보생 신규 저장 -->
+	<insert id="insertCadet" parameterType="map">
+		/* 학적 입력 */
+		insert into DC_HAKJEOK_M(
+			HAKBEON
+		  , SAGWAN_NO
+		  , GWAJEONG_GB
+		  , HAKGUNDAN_CD
+		  , GISU
+		  , SEONBAL_GISU
+		  , KNAME
+		  , DAEHAK_NM
+		  , HAKGWA_NM
+		  , SEX_CD
+		  , JUMIN_NO
+		  , BIRTH_DT
+		  , HAKJEOKSANGTAE
+		  , BIMIL_NO
+		  , IPHAK_DT
+		  , SEONBAL_GB
+		  , gun_janghak_yn
+		  , INPUT_ID
+		  , INPUT_DT
+		  , UPDATE_ID
+		  , UPDATE_DT
+		  , UPDATE_PG
+		  , UPDATE_IP
+		  , INPUT_IP
+		  , BIGO
+		  , HAKGUNDAN_CD_SUB
+		  , GUNBEON
+		)values(
+		   #{newHakbeon}
+		 , #{newSagwanNo}
+		 , #{gwajeongGb}
+		 , #{hakgundanCd}
+		 , #{gisu}
+		 , #{seonbalGisu}
+		 , #{kname}
+		 , #{daehakNm}
+		 , #{hakgwaNm}
+		 , #{sexCd}
+		 , CRYPTO_ENC('pattern7', Replace(#{juminNo},'-'), '')
+		 , case when substr(#{juminNo}, 1,1) >= 6 then '19'||substr(#{juminNo}, 1,6)
+		 										  else '20'||substr(#{juminNo}, 1,6) end
+		 , '11'
+		 , SHA2('!'||substr(#{juminNo},1,6)||'@', 256)
+		 , replace(#{iphakDt}, '-', '')
+		 , #{seonbalGb}
+		 , #{gunJanghakYn}
+		 , #{inputId}
+		 , SYSTIMESTAMP
+		 , #{updateId}
+		 , SYSTIMESTAMP
+		 , #{updatePg}
+		 , #{updateIp}
+		 , #{updateIp}
+		 , #{bigo}
+		 , #{hakgundanCd}
+		 , #{gunbeon}
+		);
+		
+		/* 신상 입력 */
+		insert into DC_SINSANG_M( HAKBEON )  values( #{newHakbeon} );
+		
+		/* 비밀번호 입력 */
+		insert into CS_PASSWORD_M(
+			USER_ID
+		  , BIMIL_NO
+		  , CHOGI_YN
+		  , CHOGI_DT
+		  , INPUT_ID
+		  , INPUT_DT
+		  , UPDATE_ID
+		  , UPDATE_DT
+		  , UPDATE_PG
+		  , UPDATE_IP
+		  , INPUT_IP
+		  , CHG_DT
+		  , CHG_WOLSU
+		  , CHG_YEJEONG_DT
+		)values(
+		   #{newHakbeon}
+		 , SHA2('!'||substr(#{juminNo},1,6)||'@', 256)
+		 , 'Y'
+		 , TO_CHAR(SYSDATE,'YYYYMMDD')
+		 , #{inputId}
+		 , SYSTIMESTAMP
+		 , #{updateId}
+		 , SYSTIMESTAMP
+		 , #{updatePg}
+		 , #{updateIp}
+		 , #{updateIp}
+	     , SYSTIMESTAMP
+	     , (select TO_NUMBER(CODE_NM) from CS_COMMON_C where DAE_CD = 'CS998' and SO_CD = '01')
+	     , TO_CHAR(ADD_MONTHS(SYSTIMESTAMP, (select TO_NUMBER(CODE_NM) from CS_COMMON_C where DAE_CD = 'CS998' and SO_CD = '01')), 'YYYYMMDD')
+		);
+	</insert>
+	
+	<!-- 후보생 수정 -->
+	<update id="updateCadet" parameterType="map">
+		update DC_HAKJEOK_M
+			set SEONBAL_GB		= #{seonbalGb}
+			 , SEX_CD			= #{sexCd}
+			 , GISU				= #{gisu}
+			 , SEONBAL_GISU		= #{seonbalGisu}
+			 , IPHAK_DT			= replace(#{iphakDt}, '-', '')
+			 , DAEHAK_NM		= #{daehakNm}
+			 , HAKGWA_NM		= #{hakgwaNm}
+			 , gun_janghak_yn	= #{gunJanghakYn}
+			 , BIGO			 	= #{bigo}
+			 , HAKGUNDAN_CD		= #{hakgundanCd}
+			 , HAKGUNDAN_CD_SUB	= #{hakgundanCd}
+			 , SAGWAN_NO 		= Replace(#{sagwanNo},'-','')
+			 , UPDATE_ID		= #{updateId}
+			 , UPDATE_DT		= SYSTIMESTAMP
+			 , UPDATE_PG		= #{updatePg}
+			 , UPDATE_IP		= #{updateIp}
+			 , GUNBEON 			= #{gunbeon}
+		where HAKBEON = #{hakbeon};
+	</update>	
+
+</mapper>
