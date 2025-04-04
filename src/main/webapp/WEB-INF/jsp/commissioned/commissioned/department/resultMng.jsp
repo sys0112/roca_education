@@ -197,9 +197,7 @@ var commissionedResultMng = {
 			enableColumnReorder: false,
 			forceFitColumns: true,
 			rowHeight: 30,
-			headerHeight: 30,	// 헤더 높이 (멀티라인 헤더인 경우 headerHeight*2)
-			createPreHeaderPanel: true,	
-			preHeaderPanelHeight: 30,   // 멀티헤더 높이 추가
+			headerHeight: headerHeight,
 		},
 		options02 : {
 			editable: true,
@@ -207,8 +205,7 @@ var commissionedResultMng = {
 			enableCellNavigation: true,
 			enableColumnReorder: false,
 			forceFitColumns: true,
-			rowHeight: 30,
-			headerHeight: headerHeight,		// 헤더 높이 (멀티라인 헤더인 경우 headerHeight*2)
+			headerHeight: headerHeight,
 		},
 				
 		initGridAll : function() {

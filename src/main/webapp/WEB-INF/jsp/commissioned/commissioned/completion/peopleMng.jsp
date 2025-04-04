@@ -207,11 +207,87 @@ var commissionedPeopleMng = {
 			enableColumnReorder: false,
 			forceFitColumns: true,
 			rowHeight: 30,
-			headerHeight: headerHeight,		// 헤더 높이 (멀티라인 헤더인 경우 headerHeight*2)
+			headerHeight: headerHeight * 2,		// 헤더 높이 (멀티라인 헤더인 경우 headerHeight*2)
+			createPreHeaderPanel: true,		// 헤더 grouping 사용하는 경우 사용되는 패널)
 		},
-		
+		// 체크박스 행 선택기 할당 변수
+		checkboxSelector01 : null,
 		// 그리드 SelectBox 목록 저장할 변수
 		gyeolgwaList : [],
+		
+		//---------------------------------------------------
+		// 헤더 Grouping 함수
+		//---------------------------------------------------
+		createHeaderRow01 : function() {
+			var header = commissionedPeopleMng.grid01.getHeader();
+		    var headerColumnWidthDiff = commissionedPeopleMng.grid01.getHeaderColumnWidthDiff();
+		    const columns = commissionedPeopleMng.grid01.getColumns();
+		    
+			var preHeaderPanelElm = commissionedPeopleMng.grid01.getPreHeaderPanel();
+		    preHeaderPanelElm.innerHTML = "";
+		    preHeaderPanelElm.className = "slick-header-columns";
+		    preHeaderPanelElm.style.left = "-1000px";
+		    preHeaderPanelElm.style.width = `\${commissionedPeopleMng.grid01.getHeadersWidth()}px`;
+		    preHeaderPanelElm.parentElement.classList.add("slick-header");
+		    preHeaderPanelElm.parentElement.classList.add("slick-group-header");
+		    preHeaderPanelElm.parentElement.classList.remove("slick-preheader-panel");
+		    
+		    var m, headerElm, lastColumnGroup = '', widthTotal = 0, mergeStartInfo = [];
+
+		    for (var i = 0; i < columns.length; i++) {
+		    	m = columns[i];
+		    	
+		    	if ($("#commissionedPeopleMng").find("#" + m.id + "_colspan")[0]) {
+		    		header.removeChild($("#commissionedPeopleMng").find("#" + m.id + "_colspan")[0]);
+		    	}
+		    	
+	    		if (m) {
+	        		if (lastColumnGroup === m.columnGroup && i>0) {
+	          			widthTotal += m.width;
+	          			headerElm.style.width = `\${widthTotal - headerColumnWidthDiff}px`;
+	        		} else {
+	            		widthTotal = m.width;
+			            headerElm = document.createElement("div");
+			            headerElm.className = "slick-group-header-span slick-group-header-cell slick-header-column";
+			            headerElm.style.width = `\${m.width - headerColumnWidthDiff}px`;
+			            headerElm.dataset.group = m.columnGroup || "";
+		
+			            const spanElm = document.createElement("span");
+			            spanElm.className = "slick-column-name";
+			            spanElm.textContent = m.columnGroupText || "";
+			            headerElm.appendChild(spanElm);
+			            if (spanElm.textContent == "") headerElm.classList.remove("slick-group-header-span");
+			            preHeaderPanelElm.appendChild(headerElm);
+			        }
+			        
+	        		// 헤더 Merge 처리 시작
+			        if (i>0 && m.headerColspan && lastColumnGroup != m.columnGroup) {
+			        	// 병합 대상 첫번째 컬럼 정보
+			        	var info = {"id": m.id, "left": $("#"+ commissionedPeopleMng.grid01.getHeaderColumn(m.id).id).position().left};
+			        	mergeStartInfo.push(info);
+			        }
+			        
+			        if (m.headerColspan && (i == (columns.length-1) || m.columnGroup != columns[i+1].columnGroup)) {
+			        	var mergeCol = headerElm.cloneNode(true);
+			        	mergeCol.id = m.id + "_colspan";
+			        	//mergeCol.classList.remove("slick-group-header-span");
+			        	mergeCol.style.position = "absolute";
+			        	//mergeCol.style.backgroundColor = "var(--alpine-header-bg-color,#f8f8f8)";
+			        	mergeCol.style.left = mergeStartInfo.pop().left + "px";
+			        	header.appendChild(mergeCol);
+			        }
+			        
+			        if (m.headerColspan) {
+			        	// 헤더 Merge 대상 컬럼인 경우  height, top 조정
+			        	$("#"+ commissionedPeopleMng.grid01.getHeaderColumn(m.id).id)[0].style.height = headerHeight + "px";
+			        	$("#"+ commissionedPeopleMng.grid01.getHeaderColumn(m.id).id)[0].style.top = headerHeight + "px";
+			        }
+			        // 헤더 Merge 처리 끝
+
+			        lastColumnGroup = m.columnGroup;
+	    		}
+	    	}
+		},
 		
 		initGridAll : function() {
 			commissionedPeopleMng.initGrid01();
@@ -221,16 +297,19 @@ var commissionedPeopleMng = {
 			if (commissionedPeopleMng.dataView01) commissionedPeopleMng.dataView01.destroy();
 			if (commissionedPeopleMng.grid01) commissionedPeopleMng.grid01.destroy();
 			
+			// checkboxSelector 생성
+			var checkboxColumn = new Slick.CheckboxSelectColumn({ cssClass: "text-center" });
+			var columnDef = checkboxColumn.getColumnDefinition();
+			columnDef.columnGroup = "수료정보";
+			columnDef.columnGroupText = "수료정보";
+			columnDef.headerColspan = true;
+			commissionedPeopleMng.checkboxSelector01 = checkboxColumn;
 			commissionedPeopleMng.columns01 = [
 			  	{id: "no"				,name: "No."	,field: "no"				,maxWidth: 40	,cssClass: "text-center",resizable: false	,sortable: false},
-			  	{id: "nyeondo"			,name: "연도"		,field: "nyeondo"			,minWidth: 100	,hidden: true},
-			  	{id: "gwajeongGb"		,name: "과정구분"	,field: "gwajeongGb"		,minWidth: 100	,hidden: true},
-			  	{id: "chasu"			,name: "훈련명"	,field: "chasu"				,minWidth: 100	,hidden: true},
-			  	{id: "hakbeon"			,name: "학점"		,field: "hakbeon"			,minWidth: 100	,hidden: true},
 			  	{id: "gwajeongNm"		,name: "과정"		,field: "gwajeongNm"		,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false},
 			  	{id: "gjsu"				,name: "기수"		,field: "gjsu"				,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false},
 			  	{id: "sagwanNo"			,name: "후보생번호",field: "sagwanNo"			,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false},
-			  	{id: "knme"				,name: "성명"		,field: "gwajeongNm"		,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false},
+			  	{id: "knme"				,name: "성명"		,field: "knme"				,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false},
 			  	{id: "sexNm"			,name: "성별"		,field: "sexNm"				,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false},
 			  	{id: "birthDt"			,name: "생년원일"	,field: "birthDt"			,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false},
 			  	{id: "ipgyoSangtaeNm"	,name: "입교상태"	,field: "ipgyoSangtaeNm"	,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false},
@@ -238,16 +317,17 @@ var commissionedPeopleMng = {
 			  	{id: "avgJeomsu"		,name: "학급평균"	,field: "avgJeomsu"			,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false},
 			  	{id: "sunwi"			,name: "서열"		,field: "sunwi"				,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false},
 			  	{id: "totInwon"			,name: "총원"		,field: "totInwon"			,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false},
-			  	{id: "selectYn"			,name: "선택"		,field: "selectYn"			,minWidth:  80	,cssClass: "text-center",resizable: false	,sortable: false,editor: Slick.Editors.Checkbox	,formatter: Slick.Formatters.Checkbox},
-			  	{id: "gyeolgwaGb"		,name: "수료결과"	,field: "gyeolgwaGb"		,minWidth:  80	,cssClass: "text-center",resizable: false	,sortable: false,editor: SelectEditor,		formatter: SelectFormatter	,dataSource: commissionedPeopleMng.gyeolgwaList	},
-			  	{id: "bigo"				,name: "비고"		,field: "bigo"			,minWidth:  60	,cssClass: ""			,resizable: true	,sortable: false	,editor: Slick.Editors.Text},
-			  	{id: "suryoDt"			,name: "수료일자"	,field: "suryoDt"			,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false},
+			  	columnDef,
+			  	{id: "gyeolgwaGb"		,name: "수료결과"	,field: "gyeolgwaGb"		,minWidth:  80	,cssClass: "text-center",resizable: false	,sortable: false,columnGroup: "수료정보"	,columnGroupText: "수료정보"		,headerColspan: true,editor: SelectEditor,		formatter: SelectFormatter	,dataSource: commissionedPeopleMng.gyeolgwaList},
+			  	{id: "bigo"				,name: "비고"		,field: "bigo"			,minWidth:  60	,cssClass: ""			,resizable: true	,sortable: false	,columnGroup: "수료정보"	,columnGroupText: "수료정보"		,headerColspan: true,editor: Slick.Editors.Text},
+			  	{id: "suryoDt"			,name: "수료일자"	,field: "suryoDt"			,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false,columnGroup: "수료정보"	,columnGroupText: "수료정보"		,headerColspan: true},
 			];
 			
 			// instantiate SlickGrid and SlickDataView
 			commissionedPeopleMng.dataView01 = new Slick.Data.DataView({ inlineFilters: true });
 			commissionedPeopleMng.grid01 = new Slick.Grid("#commissionedPeopleMng-myGrid01", commissionedPeopleMng.dataView01, commissionedPeopleMng.columns01, commissionedPeopleMng.options01);
 			commissionedPeopleMng.grid01.setSelectionModel(new Slick.RowSelectionModel());
+			commissionedPeopleMng.grid01.registerPlugin(commissionedPeopleMng.checkboxSelector01);
 
 			commissionedPeopleMng.resizer01 = new Slick.Plugins.Resizer({
 		    	container: '#commissionedPeopleMng-myContainer01', // DOM element selector, can be an ID or a class name
@@ -268,12 +348,6 @@ var commissionedPeopleMng = {
 		    // { height: 300 }
 		  	);
 			commissionedPeopleMng.grid01.registerPlugin(commissionedPeopleMng.resizer01);
-		  	
-			// 총 건수 초기화
-		    $('#commissionedPeopleMng').find('#rowCnt01').text("총 0 건");
-		    
-		    // 헤더 grouping 함수 있는 경우 실행
-		    //if (commissionedPeopleMng.createHeaderRow01) commissionedPeopleMng.createHeaderRow01();
 		    
 		    // 페이징 처리
 		    commissionedPeopleMng.pagination01 = new tui.Pagination('#commissionedPeopleMng-pagination01', {
@@ -287,6 +361,13 @@ var commissionedPeopleMng = {
 				commissionedPeopleMng.grid01.getEditController().commitCurrentEdit();
 				commissionedPeopleMng.dataView01.setPagingOptions({ pageNum: eventData.page - 1 });
 		    });
+		    
+		 	// 총 건수 초기화
+		    $('#commissionedPeopleMng').find('#rowCnt01').text("총 0 건");
+		    
+		    // 헤더 grouping 함수 있는 경우 실행
+		    if (commissionedPeopleMng.createHeaderRow01) commissionedPeopleMng.createHeaderRow01();
+		    
 			//---------------------------------------------------
 			// 그리드 이벤트 처리
 			//---------------------------------------------------
@@ -312,7 +393,7 @@ var commissionedPeopleMng = {
 			 	// 첫 페이지로 이동
 				commissionedPeopleMng.pagination01.movePageTo(1);
 			});
-
+			
 			commissionedPeopleMng.grid01.onCellChange.subscribe(function (e, args) {
 				// 해당 Row의 stat="R" 이면 "U"로 변경
 				var activePage = commissionedPeopleMng.pagination01.getCurrentPage();
@@ -320,13 +401,20 @@ var commissionedPeopleMng = {
 				if (args.item.stat == "R") commissionedPeopleMng.dataView01.items[args.row].stat = "U";
 			});
 			
+			// 헤더 grouping 관련 다시 그리기
+			commissionedPeopleMng.grid01.onRendered.subscribe(function (e, args) {
+				setTimeout(() => {
+					commissionedPeopleMng.createHeaderRow01();
+				}, 10);
+			});
+			
 			commissionedPeopleMng.grid01.onClick.subscribe(function (e, args) {
 			});
 			
 			commissionedPeopleMng.grid01.onSelectedRowsChanged.subscribe(function (e, args) {
 				var item = commissionedPeopleMng.dataView01.getItem(args.rows[0]);
-				
 			});
+			
 		},
 		
 		//---------------------------------------------------

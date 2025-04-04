@@ -59,27 +59,23 @@ public class TraineeMngService {
 	}
 	
 	// 과목별 교육생 리스트 생성
-	public ReturnHashMap sendSugang(List<Map<String, Object>> paramMapList) {
+	public ReturnHashMap createSugang(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 		
 		int resultCount = 0;
 
 		try {
-			for (int i = 0; i < paramMapList.size(); i++) {
-				// 사용자 IP
-				paramMapList.get(i).put("updateIp", EgovHttpRequestHelper.getRequestIp());
-				// 사용자 ID
-				paramMapList.get(i).put("inputId", SessionUtil.getUserId());
-				paramMapList.get(i).put("updateId", SessionUtil.getUserId());
-				// 수정 URI
-				paramMapList.get(i).put("updatePg", EgovHttpRequestHelper.getRequestURI());
-			}
+			// 사용자 IP
+			paramMap.put("updateIp", EgovHttpRequestHelper.getRequestIp());
+			// 사용자 ID
+			paramMap.put("inputId", SessionUtil.getUserId());
+			paramMap.put("updateId", SessionUtil.getUserId());
+			// 수정 URI
+			paramMap.put("updatePg", EgovHttpRequestHelper.getRequestURI());
 			
 			// 저장 처리 
-			Map<String, Object> paramMap = new HashMap<String, Object>();
-			paramMap.put("dataList", paramMapList);
-			resultCount = commonDao.insert(SQLNAMESPACE, "sendSugang", paramMap);
-			resultCount = commonDao.delete(SQLNAMESPACE, "deleteSugang", paramMap);
+			resultCount = commonDao.insert(SQLNAMESPACE, "createSugang", paramMap);
+			resultCount = commonDao.insert(SQLNAMESPACE, "createSugangIsu", paramMap);
 			if (resultCount > 0) {
 				resultMap.put("resultCode", "0");
 				resultMap.put("resultMsg" , "일괄생성이 완료되었습니다.");
@@ -87,8 +83,9 @@ public class TraineeMngService {
 				resultMap.put("resultCode", "-1");
 				resultMap.put("resultMsg" , "일괄생성에 실패하였습니다.");
 			}
+			resultCount = commonDao.delete(SQLNAMESPACE, "deleteSugang", paramMap);
 		} catch (Exception e) {
-			log.info("saveRegisterTask error!");
+			log.info("sendSugang error!");
 		}
 
 		return resultMap;

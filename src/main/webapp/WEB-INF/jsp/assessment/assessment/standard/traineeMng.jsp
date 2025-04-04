@@ -170,7 +170,7 @@ $(document).ready(function() {
 	});
 	// 일괄생성
 	$("#assessmentTraineeMng").find("#btnBatch01").on("click", function() {
-		assessmentTraineeMng.btnBatch01();
+		assessmentTraineeMng.Create02();
 	});
 
 	//---------------------------------------------------
@@ -198,9 +198,8 @@ var assessmentTraineeMng = {
 			enableColumnReorder: false,
 			forceFitColumns: true,
 			rowHeight: 30,
-			headerHeight: 30,	// 헤더 높이 (멀티라인 헤더인 경우 headerHeight*2)
-			createPreHeaderPanel: true,	
-			preHeaderPanelHeight: 30,   // 멀티헤더 높이 추가
+			headerHeight: headerHeight*2,	// 헤더 높이 (멀티라인 헤더인 경우 headerHeight*2)
+			createPreHeaderPanel: true,		// 헤더 grouping 사용하는 경우 true (default: false)
 		},
 		options02 : {
 			editable: true,
@@ -214,11 +213,86 @@ var assessmentTraineeMng = {
 		
 		ipgyoSangtaeList : [],
 		
+		
+		
+		//---------------------------------------------------
+		// 헤더 Grouping 함수
+		//---------------------------------------------------
+		createHeaderRow01 : function() {
+			var header = assessmentTraineeMng.grid01.getHeader();
+		    var headerColumnWidthDiff = assessmentTraineeMng.grid01.getHeaderColumnWidthDiff();
+		    const columns = assessmentTraineeMng.grid01.getColumns();
+	
+			var preHeaderPanelElm = assessmentTraineeMng.grid01.getPreHeaderPanel();
+		    preHeaderPanelElm.innerHTML = "";
+		    preHeaderPanelElm.className = "slick-header-columns";
+		    preHeaderPanelElm.style.left = "-1000px";
+		    preHeaderPanelElm.style.width = `\${assessmentTraineeMng.grid01.getHeadersWidth()}px`;
+		    preHeaderPanelElm.parentElement.classList.add("slick-header");
+		    preHeaderPanelElm.parentElement.classList.add("slick-group-header");
+		    preHeaderPanelElm.parentElement.classList.remove("slick-preheader-panel");
+		    
+		    var m, headerElm, lastColumnGroup = '', widthTotal = 0, mergeStartInfo = [];
+	
+		    for (var i = 0; i < columns.length; i++) {
+		    	m = columns[i];
+		    	
+		    	if ($("#assessmentTraineeMng").find("#" + m.id + "_colspan")[0]) {
+		    		header.removeChild($("#assessmentTraineeMng").find("#" + m.id + "_colspan")[0]);
+		    	}
+		    	
+	    		if (m) {
+	        		if (lastColumnGroup === m.columnGroup && i>0) {
+	          			widthTotal += m.width;
+	          			headerElm.style.width = `\${widthTotal - headerColumnWidthDiff}px`;
+	        		} else {
+	            		widthTotal = m.width;
+			            headerElm = document.createElement("div");
+			            headerElm.className = "slick-group-header-span slick-group-header-cell slick-header-column";
+			            headerElm.style.width = `\${m.width - headerColumnWidthDiff}px`;
+			            headerElm.dataset.group = m.columnGroup || "";
+		
+			            const spanElm = document.createElement("span");
+			            spanElm.className = "slick-column-name";
+			            spanElm.textContent = m.columnGroupText || "";
+			            headerElm.appendChild(spanElm);
+			            if (spanElm.textContent == "") headerElm.classList.remove("slick-group-header-span");
+			            preHeaderPanelElm.appendChild(headerElm);
+			        }
+			        
+	        		// 헤더 Merge 처리 시작
+			        if (i>0 && m.headerColspan && lastColumnGroup != m.columnGroup) {
+			        	// 병합 대상 첫번째 컬럼 정보
+			        	var info = {"id": m.id, "left": $("#"+ assessmentTraineeMng.grid01.getHeaderColumn(m.id).id).position().left};
+			        	mergeStartInfo.push(info);
+			        }
+			        
+			        if (m.headerColspan && (i == (columns.length-1) || m.columnGroup != columns[i+1].columnGroup)) {
+			        	var mergeCol = headerElm.cloneNode(true);
+			        	mergeCol.id = m.id + "_colspan";
+			        	//mergeCol.classList.remove("slick-group-header-span");
+			        	mergeCol.style.position = "absolute";
+			        	//mergeCol.style.backgroundColor = "var(--alpine-header-bg-color,#f8f8f8)";
+			        	mergeCol.style.left = mergeStartInfo.pop().left + "px";
+			        	header.appendChild(mergeCol);
+			        }
+			        
+			        if (m.headerColspan) {
+			        	// 헤더 Merge 대상 컬럼인 경우  height, top 조정
+			        	$("#"+ assessmentTraineeMng.grid01.getHeaderColumn(m.id).id)[0].style.height = headerHeight + "px";
+			        	$("#"+ assessmentTraineeMng.grid01.getHeaderColumn(m.id).id)[0].style.top = headerHeight + "px";
+			        }
+			        // 헤더 Merge 처리 끝
+	
+			        lastColumnGroup = m.columnGroup;
+	    		}
+	    	}
+		},
 		initGridAll : function() {
 			assessmentTraineeMng.initGrid01();
 			assessmentTraineeMng.initGrid02();
 		},
-
+		
 		//---------------------------------------------------
 		// grid01, dataView01 초기화 
 		//---------------------------------------------------
@@ -228,10 +302,9 @@ var assessmentTraineeMng = {
 
 			assessmentTraineeMng.columns01 = [
 			  	{id: "no"		,name: "No."	,field: "no"		,maxWidth:  40	,cssClass: "text-center"			,resizable: false	,sortable: false},
-			  	{id: "gwamokCd"	,name: "과목코드"	,field: "gwamokCd"	,minWidth: 60	,hidden: true},
-			  	{id: "gwamokNm"	,name: "과목"		,field: "gwamokNm"	,minWidth: 200	,cssClass: ""						,resizable: true	,sortable: false},
-			  	{id: "tInwon"	,name: "전체"		,field: "tInwon"	,minWidth: 40	,cssClass: "text-center group-inwon",resizable: true	,sortable: false, columnGroup: "인원", columnGroupText: "인원", headerColspan: true},
-			  	{id: "sInwon"	,name: "교육"		,field: "sInwon"	,minWidth:  40	,cssClass: "text-center group-inwon",resizable: true	,sortable: false, columnGroup: "인원", columnGroupText: "인원", headerColspan: true},
+			  	{id: "gwamokNm"	,name: "과목"		,field: "gwamokNm"	,minWidth: 150	,cssClass: ""						,resizable: true	,sortable: false},
+			  	{id: "tInwon"	,name: "전체"		,field: "tInwon"	,minWidth: 60	,cssClass: "text-center",resizable: true	,sortable: false, columnGroup: "인원", columnGroupText: "인원",headerColspan: true},
+			  	{id: "sInwon"	,name: "교육"		,field: "sInwon"	,minWidth:  60	,cssClass: "text-center",resizable: true	,sortable: false, columnGroup: "인원", columnGroupText: "인원",headerColspan: true},
 			];
 
 			// instantiate SlickGrid and SlickDataView
@@ -264,7 +337,7 @@ var assessmentTraineeMng = {
 		    $('#assessmentTraineeMng').find('#rowCnt01').text("총 0 건");
 		    
 		    // 헤더 grouping 함수 있는 경우 실행
-		    //if (assessmentTraineeMng.createHeaderRow01) assessmentTraineeMng.createHeaderRow01();	    
+		    if (assessmentTraineeMng.createHeaderRow01) assessmentTraineeMng.createHeaderRow01();	    
 
 			//---------------------------------------------------
 			// 그리드 이벤트 처리
@@ -290,12 +363,12 @@ var assessmentTraineeMng = {
 			});
 			
 
-			
-			
 			assessmentTraineeMng.grid01.onCellChange.subscribe(function (e, args) {
 				// 해당 Row의 stat="R" 이면 "U"로 변경
 				if (args.item.stat == "R") assessmentTraineeMng.dataView01.items[args.row].stat = "U";
 			});
+			
+			
 			
 			assessmentTraineeMng.grid01.onClick.subscribe(function (e, args) {
 			});
@@ -307,6 +380,13 @@ var assessmentTraineeMng = {
 				setTimeout(function() {
 					assessmentTraineeMng.selectList02(item);
 				}, 100);
+			});
+			
+			// 헤더 grouping 관련 다시 그리기
+			assessmentTraineeMng.grid01.onRendered.subscribe(function (e, args) {
+				setTimeout(function() {
+					assessmentTraineeMng.createHeaderRow01();
+				}, 10);
 			});
 		},
 		
@@ -324,11 +404,11 @@ var assessmentTraineeMng = {
 			  	{id: "gwajeCd"			,name: "과제코드"		,field: "gwajeCd"			,minWidth: 100	,hidden: true},
 			  	{id: "sebuGwajeCd"		,name: "세부과제코드"	,field: "sebuGwajeCd"		,minWidth: 100	,hidden: true},
 			  	{id: "sagwanNo"			,name: "후보생번호"	,field: "sagwanNo"			,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false},
-			  	{id: "btnSearchHakjeok"	,name: "검색"			,field: "btnSearchUser"		,maxWidth: 	40	,cssClass: "text-center",resizable: false	,sortable: false,		formatter: Slick.Formatters.ButtonSearch},
 			  	{id: "kName"			,name: "성명"			,field: "kName"				,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false},
 			  	{id: "hakgundanNm"		,name: "소속"			,field: "hakgundanNm"		,minWidth: 400	,cssClass: ""			,resizable: true	,sortable: false},
 			  	{id: "gisu"				,name: "기수"			,field: "gisu"				,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false},
 			  	{id: "hwansanJeomsu"	,name: "최종점수"		,field: "hwansanJeomsu"		,minWidth:  80	,cssClass: "text-center",resizable: false	,sortable: false,							formatter: Slick.Formatters.Checkmark,		editor: Slick.Editors.Checkbox },
+			  	{id: "hwakjeongYn"		,name: "확정"			,field: "hwakjeongYn"		,minWidth:  80	,cssClass: "text-center",resizable: false	,sortable: false,editor: Slick.Editors.Checkbox	,formatter: Slick.Formatters.Checkbox},
 			  	{id: "ipgyoSangtae"		,name: "입교상태"		,field: "ipgyoSangtae"		,minWidth:  80	,cssClass: "text-center",resizable: false	,sortable: false,editor: SelectEditor,		formatter: SelectFormatter	,dataSource: assessmentTraineeMng.ipgyoSangtaeList	},	
 			];
 
@@ -422,7 +502,6 @@ var assessmentTraineeMng = {
 			assessmentTraineeMng.initGrid01();
 			
 			assessmentTraineeMng.data01 = resultList;
-			
 			// stat, id, No. 설정
 			for (var i = 0; i < assessmentTraineeMng.data01.length; i++){
 				assessmentTraineeMng.data01[i].stat 	= "R";
@@ -479,6 +558,33 @@ var assessmentTraineeMng = {
 			
 			// 첫번째 Row 선택
 			assessmentTraineeMng.grid02.setActiveCell(0, 0);
+		},
+		
+		//---------------------------------------------------
+		// 대상자 생성
+		//--------------------------------------------------- 
+		Create02 : function() {
+			var ajaxOption = {
+					url : contextRoot + "/assessment/assessment/standard/traineeMng/createSugang.do",
+					data : {
+						s_year			: $('#assessmentTraineeMng').find("#s_year").val(),
+						s_gwajeongGb	: $('#assessmentTraineeMng').find("#s_gwajeongGb").val(),
+						s_hunryeonChasu	: $('#assessmentTraineeMng').find("#s_hunryeonChasu").val(),
+						adminYn			: "${LoginUserVO.assessmentAdminYn}",
+						userId			: "${LoginUserVO.userId}",
+					},
+					success : assessmentTraineeMng.Create02Callback
+				};
+				ajaxRequest(ajaxOption);
+		},
+		Create02Callback : function(responseData) {
+			if (responseData.resultCode == "0") {
+				alertModal.show("확인", responseData.resultMsg);
+				// 저장 성공이므로 재조회
+				assessmentTraineeMng.selectList01();
+			} else {
+				dangerModal.show("확인", responseData.resultMsg);
+			}
 		},
 }
 </script>

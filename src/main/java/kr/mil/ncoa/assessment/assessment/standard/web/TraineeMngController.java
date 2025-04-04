@@ -93,7 +93,7 @@ public class TraineeMngController {
 		return resultMap;
 	}
 	
-	// 과목별 교육생 리스트 가져오기
+	// 과목별 교육생 리스트 가져오기 /assessment/assessment/standard/traineeMng/createSugang.do
 	@RequestMapping(value ="/assessment/assessment/standard/traineeMng/selectSugangList.do")
 	public @ResponseBody ReturnHashMap selectSugangList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
@@ -110,4 +110,22 @@ public class TraineeMngController {
 		
 		return resultMap;
 	}
+	
+	// 과목별 교육생 리스트 가져오기 
+	@RequestMapping(value ="/assessment/assessment/standard/traineeMng/createSugang.do")
+		public @ResponseBody ReturnHashMap createSugang(ParamMap paramMap) {
+			ReturnHashMap resultMap = new ReturnHashMap();
+	
+			// 사용자권한 처리
+			Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+			if (!isAuthenticated) {
+				resultMap.put("resultCode", "-9999");
+				resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+				return resultMap;
+			}
+			
+			resultMap = traineeMngService.createSugang(paramMap);
+			
+			return resultMap;
+		}
 }

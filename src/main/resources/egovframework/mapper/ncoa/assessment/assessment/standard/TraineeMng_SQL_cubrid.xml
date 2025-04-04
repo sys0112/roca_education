@@ -168,9 +168,8 @@
 		order by KNAME
 	</select>
 	
-	<!-- 평가과목 저장 -->
-	<insert id="sendSugang" parameterType="map">
-		<foreach collection="dataList" item="item" separator=" ">
+	<!-- 일괄생성 -->
+	<insert id="createSugangIsu" parameterType="map">
 			insert into AA_SUGANG_M
 			(
 			    NYEONDO, GWAJEONG_GB, CHASU,
@@ -185,11 +184,11 @@
 			      ,B.GWAJE_CD
 			      ,B.SEBU_GWAJE_CD
 			      ,A.HAKBEON
-			      ,#{item.updateId}
+			      ,#{updateId}
 			      ,SYSTIMESTAMP
-			      ,#{item.updatePg}
-			      ,#{item.updateIp}
-			      ,#{item.inputId}
+			      ,#{updatePg}
+			      ,#{updateIp}
+			      ,#{inputId}
 			      ,SYSTIMESTAMP
 			      ,'N' as HWAKJEONG_YN
 			      ,'N' as LAST_HWAKJEONG_YN
@@ -217,8 +216,9 @@
 			                      and Z.HAKBEON = A.HAKBEON)
 			   and nvl(A.IPGYO_SANGTAE, '01') = '10'
 			   and nvl(A.GWAMOK_ISU_YN, 'N') = 'N'
-			   and A.WITAK_YN = 'N';
-			   
+			   and A.WITAK_YN = 'N'
+	</insert>
+	<insert id="createSugang" parameterType="map">
 	   insert into AA_SUGANG_M
 		(
 		    NYEONDO, GWAJEONG_GB, CHASU,
@@ -233,11 +233,11 @@
 		      ,B.GWAJE_CD
 		      ,B.SEBU_GWAJE_CD
 		      ,A.HAKBEON
-		      ,#{item.updateId}
+		      ,#{updateId}
 		      ,SYSTIMESTAMP
-		      ,#{item.updatePg}
-		      ,#{item.updateIp}
-		      ,#{item.inputId}
+		      ,#{updatePg}
+		      ,#{updateIp}
+		      ,#{inputId}
 		      ,SYSTIMESTAMP
 		      ,'N' as HWAKJEONG_YN
 		      ,'N' as LAST_HWAKJEONG_YN
@@ -272,8 +272,7 @@
 		                      and Z.HAKBEON = A.HAKBEON)
 		   and nvl(A.IPGYO_SANGTAE, '01') = '10'
 		   and nvl(A.GWAMOK_ISU_YN, 'N') = 'Y'
-		   and A.WITAK_YN = 'N';
-		</foreach>
+		   and A.WITAK_YN = 'N'
 	</insert>
 	
 	<!-- 훈련일정 삭제  -->
