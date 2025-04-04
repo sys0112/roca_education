@@ -193,7 +193,46 @@ function setInputFormat() {
 	  	}
 	  	e.target.value = result;
 	});
+	
+	// 주민등록번호 입력
+	$(".ssn").off("input").on("input", function(e) {
+		var val = e.target.value;
+	
+	  	e.target.value = formatSocialSecurityNumber(val);
+	});
 }
+
+//----------------------------------------------
+// 주민등록번호 포맷
+//----------------------------------------------
+function formatSocialSecurityNumber(str) {
+	let originStr = str;
+	let maskingStr;
+
+	if (checkNull(originStr) == true) {
+		return originStr;
+	}
+
+	if (originStr.length >= 14) {
+		return originStr;
+	}
+
+	originStr = originStr.replace(/([^0-9])/g, "");
+	maskingStr = originStr.replace(/(\d{6})(\d{7})/, "$1-$2");
+
+	return maskingStr;
+}
+
+// null 체크
+function checkNull(str) {
+	if (typeof str == "undefined" || str == null || str == "") {
+		return true;
+	}
+	else {
+		return false;
+	}
+}
+
 
 
 /** AJAX 함수 시작 */
