@@ -15,7 +15,7 @@
       this.init();
     }
     init() {
-      this.navOnLR = this.args.grid.getOptions().editorCellNavOnLRKeys, this.input = Utils.createDomElement("input", { type: "text", className: `editor-text ${this.args.column.inputFormat}` }, this.args.container), setInputFormat(), this.input.addEventListener("keydown", this.navOnLR ? handleKeydownLRNav : handleKeydownLRNoNav), this.input.focus(), this.input.select(), this.args.compositeEditorOptions && this.input.addEventListener("change", this.onChange.bind(this));
+      this.navOnLR = this.args.grid.getOptions().editorCellNavOnLRKeys, this.input = Utils.createDomElement("input", { type: "text", className: `editor-text ${this.args.column.inputFormat}`, maxLength: `${this.args.column.maxLength}` }, this.args.container), setInputFormat(), this.input.addEventListener("keydown", this.navOnLR ? handleKeydownLRNav : handleKeydownLRNoNav), this.input.focus(), this.input.select(), this.args.compositeEditorOptions && this.input.addEventListener("change", this.onChange.bind(this));
     }
     onChange() {
       var _a, _b;
