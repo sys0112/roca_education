@@ -978,7 +978,7 @@
 				}
 			}
 			registerOncampus.panjeongMethod = item.panjeongMethod;
-			showInputForm(item.panjeongMethod)
+			showInputForm('#registerOncampus',item.panjeongMethod)
 
 			// inputMethod 값 저장
 			registerOncampus.inputMethod = item.inputMethod;
@@ -1142,37 +1142,6 @@
 			$('#registerOncampus').find("#btnCandidator").on("click", function() {
 			registerOncampus.selectList04();
 			});
-		},
-		hideInputForm(){
-			$('#registerOncampus').find("#scoreForm, #gradeForm, #standardForm, #plusMinusForm")
-			.css("visibility", "hidden")
-			.find("*")
-			.css("visibility", "hidden");
-		},
-		showInputForm(panjeongMethod){
-			// 먼저 모든 폼 숨기기
-			registerOncampusFunction.hideInputForm();
-
-			// 선택된 폼만 보이기
-			if(panjeongMethod == "01"){
-			registerOncampus.candidatorType = 'not rank';
-			$('#registerOncampus').find("#scoreForm")
-			.css("visibility", "visible")
-			.find("*")
-			.css("visibility", "visible")
-			}else if(panjeongMethod == "02"){
-			registerOncampus.candidatorType = 'rank';
-			$('#registerOncampus').find("#gradeForm")
-			.css("visibility", "visible")
-			.find("*")
-			.css("visibility", "visible")
-			}else if(panjeongMethod == "03"){
-			registerOncampus.candidatorType = 'not rank';
-			$('#registerOncampus').find("#standardForm")
-			.css("visibility", "visible")
-			.find("*")
-			.css("visibility", "visible")
-		}
 		}
 	}
 	//진입점
@@ -1181,7 +1150,7 @@
 		setOnchangeListner("#registerOncampus") // 데이터 변화 처리
 		registerOncampusFunction.setClickBtnEnent(registerOncampus) // 버튼 클릭 이벤트 등록
 
-		registerOncampusFunction.hideInputForm();
+		hideInputForm('#registerOncampus');
 
 		// // 제출여부 select 설정
 		$('#registerOncampus').find("#s_submitYn").empty(); // 기존 옵션 제거

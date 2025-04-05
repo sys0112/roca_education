@@ -825,7 +825,7 @@
 				}
 			}
 			registerWrarrant.panjeongMethod = item.panjeongMethod;
-			showInputForm(item.panjeongMethod)
+			showInputForm('#registerWrarrant',item.panjeongMethod)
 		},
 		drawRank : function(item) {
 			var ajaxOption = {
@@ -882,44 +882,6 @@
 			$('#registerWrarrant').find("#btnCandidator").on("click", function() {
 				registerWrarrant.selectList04();
 			});
-		},
-
-		showInputForm(panjeongMethod){
-			// 먼저 모든 폼 숨기기
-			hideInputForm()
-
-			// 선택된 폼만 보이기
-			if(panjeongMethod == "01"){
-				registerWrarrant.candidatorType = 'not rank';
-				$('#registerWrarrant').find("#scoreForm")
-				.css("visibility", "visible")
-				.find("*")
-				.css("visibility", "visible")
-			}else if(panjeongMethod == "02"){
-				registerWrarrant.candidatorType = 'rank';
-				$('#registerWrarrant').find("#gradeForm")
-				.css("visibility", "visible")
-				.find("*")
-				.css("visibility", "visible")
-			}else if(panjeongMethod == "03"){
-				registerWrarrant.candidatorType = 'not rank';
-				$('#registerWrarrant').find("#standardForm")
-				.css("visibility", "visible")
-				.find("*")
-				.css("visibility", "visible")
-			}else if(panjeongMethod == "04"){
-				registerWrarrant.candidatorType = 'not rank';
-				$('#registerWrarrant').find("#plusMinusForm")
-				.css("visibility", "visible")
-				.find("*")
-				.css("visibility", "visible")
-			}
-		},
-		hideInputForm(){
-			$('#registerWrarrant').find("#scoreForm, #gradeForm, #standardForm, #plusMinusForm")
-			.css("visibility", "hidden")
-			.find("*")
-			.css("visibility", "hidden");
 		}
 	}
 	//진입점
@@ -930,7 +892,7 @@
 		
 		registerWrarrantFunction.setClickBtnEnent(registerWrarrant) // 버튼 클릭 이벤트 등록
 		
-		registerWrarrantFunction.hideInputForm()
+		hideInputForm('#registerWrarrant')
 
 		$('#registerWrarrant').find("#s_submitYn").empty(); // 기존 옵션 제거
 		$('#registerWrarrant').find("#s_submitYn").append(new Option("", ""));

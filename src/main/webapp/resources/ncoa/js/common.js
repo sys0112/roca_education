@@ -1235,3 +1235,24 @@ function subjectSelectClickEvent(pageId){
 		}
 	});
 }
+
+
+function showInputForm(pageId,panjeongMethod){
+	// 먼저 모든 폼 숨기기
+	hideInputForm(pageId)
+	// 선택된 폼만 보이기
+	if(panjeongMethod == "01"){
+		$(pageId).find("#scoreForm").css("visibility", "visible").find("*").css("visibility", "visible")
+	}else if(panjeongMethod == "02"){
+		$(pageId).find("#gradeForm").css("visibility", "visible").find("*").css("visibility", "visible")
+	}else if(panjeongMethod == "03"){
+		$(pageId).find("#standardForm").css("visibility", "visible").find("*").css("visibility", "visible")
+	}else if(panjeongMethod == "04"){
+		registerTraining.candidatorType = 'not rank';
+		$(pageId).find("#plusMinusForm").css("visibility", "visible").find("*").css("visibility", "visible")
+	}
+}
+
+function hideInputForm(pageId){
+	$(pageId).find("#scoreForm, #gradeForm, #standardForm, #plusMinusForm").css("visibility", "hidden").find("*").css("visibility", "hidden");
+}
