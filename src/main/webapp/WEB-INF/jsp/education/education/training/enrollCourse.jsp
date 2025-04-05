@@ -1064,7 +1064,7 @@ var educationEnrollCourse = {
 	},
 	
 	//---------------------------------------------------
-	// 양식다운로드
+	// 입력기간 체크
 	//---------------------------------------------------
 	allowInputYn : async function(func, param) {
 		var activeRow = educationEnrollCourse.grid01.activeRow;		// 그리드01 현재 Row

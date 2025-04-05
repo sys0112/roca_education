@@ -30,7 +30,7 @@
 							</div>
 							<div class="col-sm-4">
 								<label for="s_gisu" class="form-label">기수</label>
-								<input type="text" class="form-control form-control-sm text-center only-num" placeholder="기준기수 입력..." name="s_gisu" id="s_gisu" title="기준기수 입력" />
+								<input type="text" class="form-control form-control-sm text-center only-num" placeholder="기수 입력..." name="s_gisu" id="s_gisu" title="기수 입력" />
 							</div>
 						</div>
 					</div>
