@@ -1208,3 +1208,30 @@ function setOnchangeListner(pageId,item03){
 	loadGwajeongGb()
 }
 
+function userSelectClickEvent(pageId){
+	openModalPopup('searchUserModal');
+	$("#searchUserModal").find(".confirm").on("click", function(e) {
+		if (searchUserModal.setReturnItem()) {
+			var returnItem = searchUserModal.returnItem;
+			
+			// 사용자 ID와 이름 설정
+			$(pageId).find("#s_userId").val(returnItem.userId);
+			$(pageId).find("#s_userNm").val(returnItem.userNm);
+			closeModalPopup('searchUserModal');
+		}
+	});
+}
+
+function subjectSelectClickEvent(pageId){
+	openModalPopup('searchSubjectModal');
+	$("#searchSubjectModal").find(".confirm").on("click", function(e) {
+		if (searchSubjectModal.setReturnItem()) {
+			var returnItem = searchSubjectModal.returnItem;
+			
+			// 과목 코드와 과목명 설정
+			$(pageId).find("#s_gwamokCd").val(returnItem.gwamokCd);
+			$(pageId).find("#s_gwamokNm").val(returnItem.gwamokNm);
+			closeModalPopup('searchSubjectModal');
+		}
+	});
+}

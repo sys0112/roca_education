@@ -648,36 +648,6 @@
 			this.initGrid02();
 		},
 		
-
-		//---------------------------------------------------
-		// 리스트 조회
-		//---------------------------------------------------
-		selectList01 : function() {
-			openModalPopup('searchUserModal');
-			$("#searchUserModal").find(".confirm").on("click", function(e) {
-				if (searchUserModal.setReturnItem()) {
-					var returnItem = searchUserModal.returnItem;
-					
-					// 사용자 ID와 이름 설정
-					$('#registerTraining').find("#s_userId").val(returnItem.userId);
-					$('#registerTraining').find("#s_userNm").val(returnItem.userNm);
-					closeModalPopup('searchUserModal');
-				}
-			});
-		},
-		selectList02 : function() {
-			openModalPopup('searchSubjectModal');
-			$("#searchSubjectModal").find(".confirm").on("click", function(e) {
-				if (searchSubjectModal.setReturnItem()) {
-					var returnItem = searchSubjectModal.returnItem;
-					
-					// 과목 코드와 과목명 설정
-					$('#registerTraining').find("#s_gwamokCd").val(returnItem.gwamokCd);
-					$('#registerTraining').find("#s_gwamokNm").val(returnItem.gwamokNm);
-					closeModalPopup('searchSubjectModal');
-				}
-			});
-		},
 		selectList03 : function() {
 			var hunryeonChasu = $('#registerTraining').find("#s_hunryeonChasu").val();
 			var gwamokCd = $('#registerTraining').find("#s_gwamokCd").val();
@@ -901,10 +871,10 @@
 
 		setClickBtnEnent(registerTraining){
 			$('#registerTraining').find("#btnSelect01").on("click", function() {
-				registerTraining.selectList01();
+				userSelectClickEvent('#registerTraining');
 			});
 			$('#registerTraining').find("#btnSelect02").on("click", function() {
-				registerTraining.selectList02();
+				subjectSelectClickEvent('#registerTraining');
 			});
 			$('#registerTraining').find("#btnSelect03").on("click", function() {
 				registerTraining.selectList03();
@@ -945,6 +915,7 @@
 				.css("visibility", "visible")
 			}
 		},
+
 		hideInputForm(){
 			$('#registerTraining').find("#scoreForm, #gradeForm, #standardForm, #plusMinusForm")
 			.css("visibility", "hidden")
@@ -952,13 +923,13 @@
 			.css("visibility", "hidden");
 		}
 	}
+
 	//진입점
 	$(document).ready(function() {
 		subScribeEvent('#registerTraining','110') // 이벤트 감지 등록
 		setOnchangeListner('#registerTraining','110')
 		
 		registerTrainingFunction.setClickBtnEnent(registerTraining) // 버튼 클릭 이벤트 등록
-		
 		registerTrainingFunction.hideInputForm()
 
 		$('#registerTraining').find("#s_submitYn").empty(); // 기존 옵션 제거

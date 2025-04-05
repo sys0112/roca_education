@@ -647,37 +647,6 @@
 			this.initGrid01();
 			this.initGrid02();
 		},
-		
-
-		//---------------------------------------------------
-		// 리스트 조회
-		//---------------------------------------------------
-		selectList01 : function() {
-			openModalPopup('searchUserModal');
-			$("#searchUserModal").find(".confirm").on("click", function(e) {
-				if (searchUserModal.setReturnItem()) {
-					var returnItem = searchUserModal.returnItem;
-					
-					// 사용자 ID와 이름 설정
-					$('#registerOfficer').find("#s_userId").val(returnItem.userId);
-					$('#registerOfficer').find("#s_userNm").val(returnItem.userNm);
-					closeModalPopup('searchUserModal');
-				}
-			});
-		},
-		selectList02 : function() {
-			openModalPopup('searchSubjectModal');
-			$("#searchSubjectModal").find(".confirm").on("click", function(e) {
-				if (searchSubjectModal.setReturnItem()) {
-					var returnItem = searchSubjectModal.returnItem;
-					
-					// 과목 코드와 과목명 설정
-					$('#registerOfficer').find("#s_gwamokCd").val(returnItem.gwamokCd);
-					$('#registerOfficer').find("#s_gwamokNm").val(returnItem.gwamokNm);
-					closeModalPopup('searchSubjectModal');
-				}
-			});
-		},
 		selectList03 : function() {
 			var hunryeonChasu = $('#registerOfficer').find("#s_hunryeonChasu").val();
 			var gwamokCd = $('#registerOfficer').find("#s_gwamokCd").val();
@@ -901,10 +870,10 @@
 
 		setClickBtnEnent(registerOfficer){
 			$('#registerOfficer').find("#btnSelect01").on("click", function() {
-				registerOfficer.selectList01();
+				userSelectClickEvent('#registerOfficer');
 			});
 			$('#registerOfficer').find("#btnSelect02").on("click", function() {
-				registerOfficer.selectList02();
+				subjectSelectClickEvent('#registerOfficer');
 			});
 			$('#registerOfficer').find("#btnSelect03").on("click", function() {
 				registerOfficer.selectList03();
