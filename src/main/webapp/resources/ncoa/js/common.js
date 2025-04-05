@@ -1208,3 +1208,88 @@ function setOnchangeListner(pageId,item03){
 	loadGwajeongGb()
 }
 
+function userSelectClickEvent(pageId){
+	openModalPopup('searchUserModal');
+	$("#searchUserModal").find(".confirm").on("click", function(e) {
+		if (searchUserModal.setReturnItem()) {
+			var returnItem = searchUserModal.returnItem;
+			
+			// 사용자 ID와 이름 설정
+			$(pageId).find("#s_userId").val(returnItem.userId);
+			$(pageId).find("#s_userNm").val(returnItem.userNm);
+			closeModalPopup('searchUserModal');
+		}
+	});
+}
+
+function subjectSelectClickEvent(pageId){
+	openModalPopup('searchSubjectModal');
+	$("#searchSubjectModal").find(".confirm").on("click", function(e) {
+		if (searchSubjectModal.setReturnItem()) {
+			var returnItem = searchSubjectModal.returnItem;
+			
+			// 과목 코드와 과목명 설정
+			$(pageId).find("#s_gwamokCd").val(returnItem.gwamokCd);
+			$(pageId).find("#s_gwamokNm").val(returnItem.gwamokNm);
+			closeModalPopup('searchSubjectModal');
+		}
+	});
+}
+
+function showInputForm(pageId,panjeongMethod){
+	// 먼저 모든 폼 숨기기
+	hideInputForm(pageId)
+	// 선택된 폼만 보이기
+	if(panjeongMethod == "01"){
+		$(pageId).find("#scoreForm").css("visibility", "visible").find("*").css("visibility", "visible")
+	}else if(panjeongMethod == "02"){
+		$(pageId).find("#gradeForm").css("visibility", "visible").find("*").css("visibility", "visible")
+	}else if(panjeongMethod == "03"){
+		$(pageId).find("#standardForm").css("visibility", "visible").find("*").css("visibility", "visible")
+	}else if(panjeongMethod == "04"){
+		registerTraining.candidatorType = 'not rank';
+		$(pageId).find("#plusMinusForm").css("visibility", "visible").find("*").css("visibility", "visible")
+	}
+}
+
+function hideInputForm(pageId){
+	$(pageId).find("#scoreForm, #gradeForm, #standardForm, #plusMinusForm").css("visibility", "hidden").find("*").css("visibility", "hidden");
+}
+
+//세부과제 목록 slick grid 그리기
+function sebuSubjectOnclickEvent(pageId,item) {
+	// 기존 텍스트 설정
+	$(pageId).find("#pyeonggaNaeyong").text(item.pyeonggaNaeyong);
+	$(pageId).find("#panjeongMethod").text(item.panjeongMethod == "01" ? "절대평가" : item.panjeongMethod == "02" ? "상대평가" : item.inputMethod);
+	$(pageId).find("#baejeom").text(item.baejeom);
+	$(pageId).find("#pyeonggaGbNm").prop("checked", item.pyeonggaGbNm === 'Y');
+	$(pageId).find("#pyeonggaGb").text(item.pyeonggaGbNm === 'Y' ? '사용' : '미사용');
+	$(pageId).find("#gamjeomScore").text(item.gamjeomJeomsu ? item.gamjeomJeomsu + "점" : '');
+	$(pageId).find("#inputMethodNm").text(item.inputMethodNm);
+	$(pageId).find("#gamjeomUse").prop("checked", item.gamjeomUse === 'Y');
+	$(pageId).find("#gamjeomUseNm").text(item.gamjeomUse === 'Y' ? '사용' : '미사용');
+
+
+	// 모든 체크박스 초기화
+	const checkboxes = $(pageId).find(".form-check-input");
+	checkboxes.prop('checked', false);
+
+	// gwajeTeukseong 값에 따라 해당 체크박스 체크
+	if (item.gwajeTeukseong) {
+		const checkboxMap = {
+			'01': 0, // L&T
+			'02': 1, // 행동화
+			'03': 2, // 토의
+			'04': 3, // 과제물
+			'05': 4  // 요약
+			// 후행평가는 별도 처리 필요시 '06': 5 추가
+		};
+
+		const index = checkboxMap[item.gwajeTeukseong];
+		if (index !== undefined) {
+			checkboxes.eq(index).prop('checked', true);
+		}
+	}
+	$(pageId).find("#panjeongMethod").text(item.panjeongMethod == "01" ? "절대평가" : item.panjeongMethod == "02" ? "상대평가" : item.inputMethod);
+	showInputForm(pageId,item.panjeongMethod)
+}

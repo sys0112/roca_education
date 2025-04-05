@@ -482,89 +482,10 @@
 					registerWrarrant.sebuGwajeCd = item.sebuGwajeCd;
 					registerWrarrant.candidatorType = item.candidatorType;
 					registerWrarrant.drawRank(item);
-					registerWrarrant.drawSebu(item);	
+					sebuSubjectOnclickEvent('#registerWrarrant',item);	
 				}
 			});
 		},
-		
-		initGrid02 : function(resultList) {
-			if (registerWrarrant.dataView02) registerWrarrant.dataView02.destroy();
-			if (registerWrarrant.grid02) registerWrarrant.grid02.destroy();
-			
-			registerWrarrant.columns02 = [
-				{id: "no"			,name: "No."		,field: "no"			,maxWidth:  40	,cssClass: "text-center",resizable: false	,sortable: false},
-				{id: "rankCd"		,name: "등급코드"		,field: "rankCd"		,minWidth:  80	,cssClass: "text-center",resizable: true	,sortable: false},
-				{id: "rankNm"		,name: "등급명"		,field: "rankNm"		,minWidth: 100	,cssClass: ""			,resizable: true	,sortable: false	,editor: Slick.Editors.Text},
-				{id: "rankNaeyong"	,name: "등급별 평가기준"	,field: "rankNaeyong"	,minWidth: 200	,cssClass: ""			,resizable: true	,sortable: false	,editor: Slick.Editors.Text},
-				{id: "baejeomBiyul"	,name: "배점비율"		,field: "baejeomBiyul"	,minWidth:  80	,cssClass: "text-center",resizable: false	,sortable: false	,editor: Slick.Editors.Float	,inputFormat: "num-dot"},
-			];
-
-			// instantiate SlickGrid and SlickDataView
-			registerWrarrant.dataView02 = new Slick.Data.DataView({ inlineFilters: true });
-			registerWrarrant.grid02 = new Slick.Grid("#registerWrarrant-myGrid02", registerWrarrant.dataView02, registerWrarrant.columns02, registerWrarrant.options02);
-			registerWrarrant.grid02.setSelectionModel(new Slick.RowSelectionModel());
-
-			var detailAreaHeight = $('#registerWrarrant').find('#detailArea').height();
-			registerWrarrant.resizer02 = new Slick.Plugins.Resizer({
-				container: '#registerWrarrant-myContainer02', // DOM element selector, can be an ID or a class name
-			
-				// optionally define some padding and dimensions
-				rightPadding: 0,    // defaults to 0
-				bottomPadding: 30,  // defaults to 20
-				minHeight: 100,     // defaults to 180
-				minWidth: 300,      // defaults to 300
-			
-				// you can also add some max values (none by default)
-				// maxHeight: 1000
-				// maxWidth: 2000
-			}
-			// the 2nd argument is an object and is optional
-			// you could pass fixed dimensions, you can pass both height/width or a single dimension (passing both would obviously disable the auto-resize completely)
-			// for example if we pass only the height (as shown below), it will use a fixed height but will auto-resize only the width
-			// { height: 300 }
-			);
-			registerWrarrant.grid02.registerPlugin(registerWrarrant.resizer02);
-			
-			// 총 건수 초기화
-			$('#registerWrarrant').find('#rowCnt02').text("총 0 건");
-			
-			// 헤더 grouping 함수 있는 경우 실행
-			if (registerWrarrant.createHeaderRow03) registerWrarrant.createHeaderRow03();	    
-
-			//---------------------------------------------------
-			// 그리드 이벤트 처리
-			//---------------------------------------------------
-			registerWrarrant.dataView02.onRowsOrCountChanged.subscribe(function (e, args) {
-				registerWrarrant.grid02.updateRowCount();
-				registerWrarrant.grid02.render();
-				
-				// 총 건수 표시
-				$('#registerWrarrant').find('#rowCnt02').text("총 " + args.itemCount + " 건");
-			});
-			
-			registerWrarrant.dataView02.onRowsChanged.subscribe(function (e, args) {
-				registerWrarrant.grid02.invalidateRows(args.rows);
-				registerWrarrant.grid02.render();
-			});
-			
-			registerWrarrant.grid02.onSort.subscribe(function (e, args) {
-				sortCol = args.sortCol.field;
-				
-				// using native sort with comparer
-				registerWrarrant.dataView02.sort(comparer, args.sortAsc);
-			});
-
-			registerWrarrant.grid02.onCellChange.subscribe(function (e, args) {
-				// 해당 Row의 stat="R" 이면 "U"로 변경
-				if (args.item.stat == "R") registerWrarrant.dataView02.items[args.row].stat = "U";
-			});
-			
-			registerWrarrant.grid02.onSelectedRowsChanged.subscribe(function (e, args) {
-				var item = registerWrarrant.dataView02.getItem(args.rows[0]);
-			});
-
-		},
-
 		initGrid02 : function(resultList) {
 			if (registerWrarrant.dataView02) registerWrarrant.dataView02.destroy();
 			if (registerWrarrant.grid02) registerWrarrant.grid02.destroy();
@@ -648,36 +569,6 @@
 			this.initGrid02();
 		},
 		
-
-		//---------------------------------------------------
-		// 리스트 조회
-		//---------------------------------------------------
-		selectList01 : function() {
-			openModalPopup('searchUserModal');
-			$("#searchUserModal").find(".confirm").on("click", function(e) {
-				if (searchUserModal.setReturnItem()) {
-					var returnItem = searchUserModal.returnItem;
-					
-					// 사용자 ID와 이름 설정
-					$('#registerWrarrant').find("#s_userId").val(returnItem.userId);
-					$('#registerWrarrant').find("#s_userNm").val(returnItem.userNm);
-					closeModalPopup('searchUserModal');
-				}
-			});
-		},
-		selectList02 : function() {
-			openModalPopup('searchSubjectModal');
-			$("#searchSubjectModal").find(".confirm").on("click", function(e) {
-				if (searchSubjectModal.setReturnItem()) {
-					var returnItem = searchSubjectModal.returnItem;
-					
-					// 과목 코드와 과목명 설정
-					$('#registerWrarrant').find("#s_gwamokCd").val(returnItem.gwamokCd);
-					$('#registerWrarrant').find("#s_gwamokNm").val(returnItem.gwamokNm);
-					closeModalPopup('searchSubjectModal');
-				}
-			});
-		},
 		selectList03 : function() {
 			var hunryeonChasu = $('#registerWrarrant').find("#s_hunryeonChasu").val();
 			var gwamokCd = $('#registerWrarrant').find("#s_gwamokCd").val();
@@ -821,42 +712,6 @@
 			};
 			ajaxRequest(ajaxOption);
 		},
-		drawSebu : function(item) {
-			// 기존 텍스트 설정
-			$('#registerWrarrant').find("#pyeonggaNaeyong").text(item.pyeonggaNaeyong);
-			$('#registerWrarrant').find("#panjeongMethod").text(item.panjeongMethod == "01" ? "절대평가" : item.panjeongMethod == "02" ? "상대평가" : item.inputMethod);
-			$('#registerWrarrant').find("#baejeom").text(item.baejeom);
-			$('#registerWrarrant').find("#pyeonggaGbNm").prop("checked", item.pyeonggaGbNm === 'Y');
-			$('#registerWrarrant').find("#pyeonggaGb").text(item.pyeonggaGbNm === 'Y' ? '사용' : '미사용');
-			$('#registerWrarrant').find("#gamjeomScore").text(item.gamjeomJeomsu ? item.gamjeomJeomsu + "점" : '');
-			$('#registerWrarrant').find("#inputMethodNm").text(item.inputMethodNm);
-			$('#registerWrarrant').find("#gamjeomUse").prop("checked", item.gamjeomUse === 'Y');
-			$('#registerWrarrant').find("#gamjeomUseNm").text(item.gamjeomUse === 'Y' ? '사용' : '미사용');
-
-
-			// 모든 체크박스 초기화
-			const checkboxes = $('#registerWrarrant').find(".form-check-input");
-			checkboxes.prop('checked', false);
-
-			// gwajeTeukseong 값에 따라 해당 체크박스 체크
-			if (item.gwajeTeukseong) {
-				const checkboxMap = {
-					'01': 0, // L&T
-					'02': 1, // 행동화
-					'03': 2, // 토의
-					'04': 3, // 과제물
-					'05': 4  // 요약
-					// 후행평가는 별도 처리 필요시 '06': 5 추가
-				};
-
-				const index = checkboxMap[item.gwajeTeukseong];
-				if (index !== undefined) {
-					checkboxes.eq(index).prop('checked', true);
-				}
-			}
-			registerWrarrant.panjeongMethod = item.panjeongMethod;
-			showInputForm(item.panjeongMethod)
-		},
 		drawRank : function(item) {
 			var ajaxOption = {
 				url : contextRoot + "/assessment/assessment/standard/registerChecklist/selectRankList.do",
@@ -874,7 +729,6 @@
 			};
 			ajaxRequest(ajaxOption);
 		},
-
 		drawRankCallback : function(responseData, resultList) {
 			// console.log("rank item:", resultList);
 			registerWrarrant.initGrid02(resultList);   // resultList를 넘겨야 함
@@ -901,10 +755,10 @@
 
 		setClickBtnEnent(registerWrarrant){
 			$('#registerWrarrant').find("#btnSelect01").on("click", function() {
-				registerWrarrant.selectList01();
+				userSelectClickEvent('#registerWrarrant');
 			});
 			$('#registerWrarrant').find("#btnSelect02").on("click", function() {
-				registerWrarrant.selectList02();
+				subjectSelectClickEvent('#registerWrarrant');
 			});
 			$('#registerWrarrant').find("#btnSelect03").on("click", function() {
 				registerWrarrant.selectList03();
@@ -912,44 +766,6 @@
 			$('#registerWrarrant').find("#btnCandidator").on("click", function() {
 				registerWrarrant.selectList04();
 			});
-		},
-
-		showInputForm(panjeongMethod){
-			// 먼저 모든 폼 숨기기
-			hideInputForm()
-
-			// 선택된 폼만 보이기
-			if(panjeongMethod == "01"){
-				registerWrarrant.candidatorType = 'not rank';
-				$('#registerWrarrant').find("#scoreForm")
-				.css("visibility", "visible")
-				.find("*")
-				.css("visibility", "visible")
-			}else if(panjeongMethod == "02"){
-				registerWrarrant.candidatorType = 'rank';
-				$('#registerWrarrant').find("#gradeForm")
-				.css("visibility", "visible")
-				.find("*")
-				.css("visibility", "visible")
-			}else if(panjeongMethod == "03"){
-				registerWrarrant.candidatorType = 'not rank';
-				$('#registerWrarrant').find("#standardForm")
-				.css("visibility", "visible")
-				.find("*")
-				.css("visibility", "visible")
-			}else if(panjeongMethod == "04"){
-				registerWrarrant.candidatorType = 'not rank';
-				$('#registerWrarrant').find("#plusMinusForm")
-				.css("visibility", "visible")
-				.find("*")
-				.css("visibility", "visible")
-			}
-		},
-		hideInputForm(){
-			$('#registerWrarrant').find("#scoreForm, #gradeForm, #standardForm, #plusMinusForm")
-			.css("visibility", "hidden")
-			.find("*")
-			.css("visibility", "hidden");
 		}
 	}
 	//진입점
@@ -960,7 +776,7 @@
 		
 		registerWrarrantFunction.setClickBtnEnent(registerWrarrant) // 버튼 클릭 이벤트 등록
 		
-		registerWrarrantFunction.hideInputForm()
+		hideInputForm('#registerWrarrant')
 
 		$('#registerWrarrant').find("#s_submitYn").empty(); // 기존 옵션 제거
 		$('#registerWrarrant').find("#s_submitYn").append(new Option("", ""));
