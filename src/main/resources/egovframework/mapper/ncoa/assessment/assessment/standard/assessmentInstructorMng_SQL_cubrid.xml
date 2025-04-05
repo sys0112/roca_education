@@ -280,4 +280,82 @@
 		 and SODAE_CD = #{sodaeCd}
 		 and USER_ID = #{userId}
 	</delete>
+	
+	<!-- 기준 과정, 과제 존재하는지 체크 -->
+	<select id="checkGijunGwajeCount" parameterType="map" resultType="int">
+		select count(*)
+		  from AA_GWAJE_GYOGWAN_M
+		 where 1=1
+		   and NYEONDO = #{s_year}
+		   and GWAJEONG_GB = #{s_gwajeongGb}
+		   and CHASU = #{s_hunryeonChasu}
+	</select>
+	
+	<!-- 복사 과정, 과제 존재하는지 체크 -->
+	<select id="checkCopyGwajeCount" parameterType="map" resultType="int">
+		select count(*)
+		  from AA_GAESEOLGWAMOK_M
+		 where 1=1
+		   and NYEONDO = #{c_year}
+		   and GWAJEONG_GB = #{c_gwajeongGb}
+		   and CHASU = #{c_hunryeonChasu}
+	</select>
+	
+	<!-- 과제 복사 삭제  -->
+	<delete id="deleteCopyGwaje" parameterType="map">
+		<!--과정교관 삭제-->
+		delete from AA_GWAJE_GYOGWAN_M
+		 where 1=1
+		   and NYEONDO = #{c_year}
+		   and GWAJEONG_GB = #{c_gwajeongGb}
+		   and CHASU = #{c_hunryeonChasu};
+		 
+	</delete>
+	
+	<!-- 과제 복사  -->
+	<update id="CopyGwaje" parameterType="map">
+		<!--평가 담당교관 복사-->
+		insert into AA_GWAJE_GYOGWAN_M
+		(
+		    NYEONDO,
+			GWAJEONG_GB,
+			CHASU,
+			GWAMOK_CD,
+			GWAJE_CD,
+			SEBU_GWAJE_CD,
+			USER_ID,
+			SODAE_CD,
+			UPDATE_ID,
+			UPDATE_DT,
+			UPDATE_PG,
+			UPDATE_IP,
+			INPUT_ID,
+			INPUT_DT,
+			DAEPYO_YN,
+			GYEGEUP_CD,
+			BIGO
+		)
+		select  #{c_year},
+				#{c_gwajeongGb},
+				#{c_hunryeonChasu},
+				GWAMOK_CD,
+				GWAJE_CD,
+				SEBU_GWAJE_CD,
+				USER_ID,
+				SODAE_CD,
+		        #{updateId},
+				SYSTIMESTAMP,
+				#{updatePg},
+				#{updateIp},
+				#{inputId},
+				SYSTIMESTAMP,
+				DAEPYO_YN,
+				GYEGEUP_CD,
+				BIGO
+		from AA_GWAJE_GYOGWAN_M
+		where 1=1
+		and NYEONDO = #{s_year}
+	    and GWAJEONG_GB = #{s_gwajeongGb}
+	    and CHASU = #{s_hunryeonChasu}
+	</update>
 </mapper>

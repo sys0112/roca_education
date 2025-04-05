@@ -11,7 +11,7 @@
 </c:set>
 
 <!-- 평가 과목, 과제, 세부과제 복사 모달 -->
-<jsp:include page="./popup/copyRegisterTask.jsp" />
+<jsp:include page="./popup/copyInstructorMng.jsp" />
 
 <div class="page-content" id="assessmentInstructorMng" style="padding: 10px 3px 3px 3px">
 	<!--breadcrumb-->
@@ -736,6 +736,24 @@ var assessmentInstructorMng = {
 				exportExcelForGrid("대대별 담당교관 목록", assessmentInstructorMng.grid02.getColumns(), assessmentInstructorMng.dataView02.getItems(), assessmentInstructorMng.menuInfo);
 			
 			}
+		},
+		
+		//---------------------------------------------------
+		// 복사
+		//---------------------------------------------------
+		copy01: async function () {
+		    // 모달 열면서 값 세팅
+		    copyInstructorMngModal.setParamItem({
+		        g_year: $("#assessmentInstructorMng").find("#s_year").val(),
+		        g_gwajeongGb: $("#assessmentInstructorMng").find("#s_gwajeongGb").val(),
+		        g_hunryeonChasu: $("#assessmentInstructorMng").find("#s_hunryeonChasu").val(),
+		    });
+		
+		    await openModalPopup("copyInstructorMngModal");
+		    
+		    setTimeout(() => {
+		        $('#copyInstructorMngModal').modal('show'); // 강제 show
+		    }, 100);
 		},
 }
 	
