@@ -155,7 +155,7 @@
 			    HAKGUNDAN_CD_SUB, HAKGUNDAN_CD, IPGYO_SANGTAE
 			    
 			)
-			select  #{nyeondo}, #{gwajeongGb}, #{chasu}, #{item.hakbeon},
+			select  #{s_year}, #{s_gwajeongGb}, #{s_chasu}, #{item.hakbeon},
 				    #{updateId}, SYSTIMESTAMP, #{updatePg}, #{updateIp},
 				    #{inputId}, SYSTIMESTAMP,
 				    UPPER(nvl(#{item.dsIpgyoYn},'N')), #{item.dsSayu}, HAKNYEON,
@@ -280,4 +280,16 @@
 		    </otherwise>
 	    </choose>
 	</update>
+	
+	<!-- 훈련대상자 입력기간 여부 가져오기 -->
+	<select id="selectAllowInput" parameterType="map" resultType="egovMap">
+		select decode(count(*), 0, 'N', 'Y') as ALLOW_YN
+		from AA_HUNRYEON_ILJEONG_M
+		where 1=1
+		and   NYEONDO = #{s_year}
+		and   GWAJEONG_GB = #{s_gwajeongGb}
+		and   CHASU = #{s_chasu}
+		and TO_CHAR(SYSDATE, 'YYYYMMDD') between INPUT_START_DT and INPUT_END_DT
+	</select>
+	
 </mapper>

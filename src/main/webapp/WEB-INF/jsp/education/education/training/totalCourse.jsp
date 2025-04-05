@@ -924,8 +924,7 @@ var educationTotalCourse = {
 	// 엑셀업로드
 	//---------------------------------------------------
 	uploadExcel : function() {
-		var activeRow = educationTotalCourse.grid01.activeRow;		// 그리드01 현재 Row
-		var item = educationTotalCourse.grid01.data.items[activeRow];
+		var item = $('#educationTotalCourse').find('#searchForm').serializeFormData()
 		
 		var regexp = new RegExp("(.*?)\.(xls|xlsx$)");
 		var maxSize = 1048576*10; // 10MB
@@ -987,12 +986,11 @@ var educationTotalCourse = {
 	// 입력기간 체크
 	//---------------------------------------------------
 	allowInputYn : async function(func, param) {
-		var activeRow = educationTotalCourse.grid01.activeRow;		// 그리드01 현재 Row
-		var item = educationTotalCourse.grid01.data.items[activeRow];
+		var item = $('#educationTotalCourse').find('#searchForm').serializeFormData()
 		
 		// 훈련대상자 입력기간 여부 가져오기
 		var result = await $.ajax({
-			url : contextRoot + "/education/education/training/enrollCourse/selectAllowInput.do",
+			url : contextRoot + "/education/education/training/totalCourse/selectAllowInput.do",
 			data : item,
 			type : "post",
 			dataType : "json"

@@ -42,6 +42,16 @@ public class TotalCourseService {
 		return resultMap;
 	}
 
+	// 훈련대상자 입력기간 여부 가져오기
+	public ReturnHashMap selectAllowInput(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		
+		EgovMap result = commonDao.selectOne(SQLNAMESPACE, "selectAllowInput", paramMap);
+
+		resultMap.put("resultDetail", result);
+
+		return resultMap;
+	}
 	// 대상자 삭제
 	public ReturnHashMap deletePerson(List<Map<String, Object>> paramMapList) {
 		ReturnHashMap resultMap = new ReturnHashMap();

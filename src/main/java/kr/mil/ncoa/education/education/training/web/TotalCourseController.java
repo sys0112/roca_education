@@ -71,6 +71,25 @@ public class TotalCourseController {
 		
 		return resultMap;
 	}
+	
+	// 훈련대상자 입력기간 여부 가져오기
+	@RequestMapping(value ="/education/education/training/totalCourse/selectAllowInput.do")
+	public @ResponseBody ReturnHashMap selectAllowInput(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = totalCourseService.selectAllowInput(paramMap);
+		
+		return resultMap;
+	}
+	
 	// 대상자 삭제
 	@RequestMapping(value ="/education/education/training/totalCourse/deletePerson.do")
 	public @ResponseBody ReturnHashMap deletePerson(List<Map<String, Object>> paramMapList) {
