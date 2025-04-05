@@ -49,7 +49,7 @@
 				, HJ.KNAME
 				, HJ.GISU
 				, HD.HAKNYEON
-				, to_char(to_date(decode(HJ.BIRTH_DT, '00000000', null, '', null, HJ.BIRTH_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as BIRTH_DT
+				, substring(HJ.BIRTH_DT, 1, 4)||'-'||substring(HJ.BIRTH_DT, 5, 2)||'-'||substring(HJ.IPHAK_DT, 7) as BIRTH_DT
 				, HD.GWAMOK_ISU_YN
 				, HD.BIGO
 				, HD.WITAK_YN
