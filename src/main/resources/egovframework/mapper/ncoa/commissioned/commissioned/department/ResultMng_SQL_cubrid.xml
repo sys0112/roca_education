@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+<mapper namespace="commissioned.commissioned.department.resultMng">
+	<!-- 병과병 인원 리스트 가져오기 -->
+	<select id="selectByeonggwaList" parameterType="map" resultType="egovMap">
+		select A.SO_CD as BYEONGGWA_CD
+		      ,A.CODE_NM as BYEONGGWA_NM
+		      ,nvl(B.BAEJEONG_INWON, 0) as BAEJEONG_INWON
+		      ,nvl(H.HOPE_INWON, 0) as HOPE_INWON
+		      ,nvl(R.RST_INWON, 0) as RST_INWON
+		  from CS_COMMON_C A left outer join (select BYEONGGWA_CD
+		                                            ,BAEJEONG_INWON
+		                                        from GC_BYEONGGWAINWON_C
+		                                       where 1 = 1
+		                                       	<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
+													and NYEONDO = #{s_year}
+												</if>
+												<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+													and GWAJEONG_GB = #{s_gwajeongGb}
+												</if>
+		                                         ) B on A.SO_CD = B.BYEONGGWA_CD
+		                     left outer join (select JIMANG_CD1
+		                                            ,count(*) as HOPE_INWON
+		                                        from GC_BYEONGGWASINCHEONG_M
+		                                       where 1 = 1
+		                                        <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
+													and NYEONDO = #{s_year}
+												</if>
+												<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+													and GWAJEONG_GB = #{s_gwajeongGb}
+												</if>
+		                                         and nvl(JECHUL_YN, 'N') = 'Y'
+		                                   group by JIMANG_CD1) H on A.SO_CD = H.JIMANG_CD1
+		                     left outer join (select RST_BYEONGGWA_CD
+		                                            ,count(*) as RST_INWON
+		                                        from GC_BYEONGGWASINCHEONG_M
+		                                       where 1 = 1
+		                                        <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
+													and NYEONDO = #{s_year}
+												</if>
+												<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+													and GWAJEONG_GB = #{s_gwajeongGb}
+												</if>
+		                                   group by RST_BYEONGGWA_CD) R on A.SO_CD = R.RST_BYEONGGWA_CD
+		 where 1 = 1
+		   and A.DAE_CD = 'GC010'
+		   and A.SAYONG_YN = 'Y'
+		union all
+		select '' as BYEONGGWA_CD
+		      ,'전체' as BYEONGGWA_NM
+		      ,sum(nvl(A.BAEJEONG_INWON, 0)) as BAEJEONG_INWON
+		      ,sum(nvl(A.HOPE_INWON, 0)) as HOPE_INWON
+		      ,sum(nvl(A.RST_INWON, 0)) as RST_INWON
+		  from (select sum(nvl(BAEJEONG_INWON, 0)) as BAEJEONG_INWON
+		              ,0 as HOPE_INWON
+		              ,0 as RST_INWON
+		          from GC_BYEONGGWAINWON_C
+		         where 1 = 1
+		           and NYEONDO = '2019'
+		           and GWAJEONG_GB = '111'
+		        union all
+		        select 0
+		              ,count(*) as HOPE_INWON
+		              ,0
+		          from GC_BYEONGGWASINCHEONG_M
+		         where 1 = 1
+		           and NYEONDO = '2019'
+		           and GWAJEONG_GB = '111'
+		           and nvl(JECHUL_YN, 'N') = 'Y'
+		        union all
+		        select 0
+		              ,0
+		              ,count(*) as RST_INWON
+		          from GC_BYEONGGWASINCHEONG_M
+		         where 1 = 1
+		           and NYEONDO = '2019'
+		           and GWAJEONG_GB = '111'
+		           and nvl(HWAKJEONG_YN, 'N') = 'Y') A
+		 where 1 = 1
+		order by BYEONGGWA_CD
+	</select>
+	
+	<!-- 병과분류 리스트 가져오기 -->
+	<select id="selectByeonggwaSincheongList" parameterType="map" resultType="egovMap">
+		select  A.NYEONDO
+			   ,A.GWAJEONG_GB
+			   ,A.HAKBEON
+			   ,C.SAGWAN_NO
+			   ,C.KNAME
+			   ,A.HAKGUNDAN_CD
+			   ,H.HAKGUNDAN_NM
+			   ,C.SEX_CD
+			   ,(select CODE_NM from CS_COMMON_C where DAE_CD = 'CS180' and SO_CD = C.SEX_CD) as SEX_NM
+			   ,C.BIRTH_DT
+			   ,C.HAKGWA_NM
+			   ,A.JECHUL_YN
+			   ,A.JIMANG_CD1
+			   ,A.JIMANG_CD2
+			   ,A.JIMANG_CD3
+			   ,A.JIMANG_CD4
+			   ,A.JIMANG_CD5
+			   ,A.JIMANG_CD6
+			   ,B.JEONGONG_BR_NM as JU_JEONGONG_NM
+			   ,(select CODE_NM from CS_COMMON_C where DAE_CD = 'GC010' and SO_CD = A.JIMANG_CD1) as JIMANG_NM1
+			   ,(select CODE_NM from CS_COMMON_C where DAE_CD = 'GC010' and SO_CD = A.JIMANG_CD2) as JIMANG_NM2
+			   ,(select CODE_NM from CS_COMMON_C where DAE_CD = 'GC010' and SO_CD = A.JIMANG_CD3) as JIMANG_NM3
+			   ,(select CODE_NM from CS_COMMON_C where DAE_CD = 'GC010' and SO_CD = A.JIMANG_CD4) as JIMANG_NM4
+			   ,(select CODE_NM from CS_COMMON_C where DAE_CD = 'GC010' and SO_CD = A.JIMANG_CD5) as JIMANG_NM5
+			   ,(select CODE_NM from CS_COMMON_C where DAE_CD = 'GC010' and SO_CD = A.JIMANG_CD6) as JIMANG_NM6
+			   ,case when A.SINCHEONG_DT = '' then '+' else '*' end as INPUT_YN
+			   ,case when trim(A.JIMANG_CD1) = '' or
+			              trim(A.JIMANG_CD2) = '' or
+			              trim(A.JIMANG_CD3) = '' or
+			              trim(A.JIMANG_CD4) = '' or
+			              trim(A.JIMANG_CD5) = '' or
+			              trim(A.JIMANG_CD6) = '' then 'N' else 'Y'
+				end JIMANG_YN
+			   ,A.JECHUL_YN
+			   ,A.RST_BYEONGGWA_CD
+		  from GC_BYEONGGWASINCHEONG_M A left outer join RA_HAKGUNDAN_M H on A.HAKGUNDAN_CD = H.HAKGUNDAN_CD
+		  								 left outer join DC_HAKJEOK_M C on A.HAKBEON = C.HAKBEON
+		  								 left outer join GC_JEONGONG_C B on B.NYEONDO = '9999' and A.JU_JEONGONG_CD = B.JEONGONG_BR_CD
+		
+		 where 1 = 1
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
+			and A.NYEONDO = #{s_year}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+			and A.GWAJEONG_GB = #{s_gwajeongGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hakgundanCd)">
+			and A.HAKGUNDAN_CD = #{s_hakgundanCd}
+		</if>
+		order by KNAME, BIRTH_DT
+	</select>
+</mapper>

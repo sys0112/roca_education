@@ -20,16 +20,19 @@ import kr.mil.ncoa.common.util.CommonUtil;
 import kr.mil.ncoa.common.vo.ParamMap;
 import kr.mil.ncoa.common.vo.ReturnHashMap;
 
+import kr.mil.ncoa.commissioned.commissioned.department.service.ResultMngService;
+
 @Controller
 public class ResultMngController {
 	
-	//@Resource(name = "commissionedProcessingService")
-	//private ProcessingService processingService;
+	@Resource(name = "commissionedResultMngService")
+	private ResultMngService resultMngService;
 	
 	@Resource(name = "CommonService")
 	private CommonService commonService;
 	
-	// 수료처리 화면
+	// 수료처리 화면 
+	@SuppressWarnings("unchecked")
 	@RequestMapping(value ="/commissioned/commissioned/department/resultMng.do")
 	public String registerTask(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
 		// 사용자권한 처리
@@ -45,6 +48,50 @@ public class ResultMngController {
 		// 메뉴정보
 		model.addAttribute("menuInfo", CommonUtil.convertMapToJson( paramMap.getMap() ));
 		
+		// 배정병과  리스트 가져오기(GC010)
+	    paramMap.put("daeCd", "GC010");
+	    paramMap.put("sayongYn", "Y");
+	    ReturnHashMap rstByeonggwaCdMap = commonService.selectCommonCodeList(paramMap);
+	    if (rstByeonggwaCdMap != null && rstByeonggwaCdMap.containsKey("resultList")) {
+	        model.addAttribute("rstByeonggwaCdList", CommonUtil.convertListToJson((List<Map<String, Object>>) rstByeonggwaCdMap.get("resultList")));
+	    }
+		
         return "commissioned/commissioned/department/resultMng";
     }
+	
+	// 병과병 인원 리스트 가져오기
+	@RequestMapping(value ="/commissioned/commissioned/department/resultMng/selectByeonggwaList.do")
+	public @ResponseBody ReturnHashMap selectByeonggwaList(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = resultMngService.selectByeonggwaList(paramMap);
+		
+		return resultMap;
+	}
+	
+	// 병과분류 리스트 가져오기
+	@RequestMapping(value ="/commissioned/commissioned/department/resultMng/selectByeonggwaSincheongList.do")
+	public @ResponseBody ReturnHashMap selectByeonggwaSincheongList(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = resultMngService.selectByeonggwaSincheongList(paramMap);
+		
+		return resultMap;
+	}
 }

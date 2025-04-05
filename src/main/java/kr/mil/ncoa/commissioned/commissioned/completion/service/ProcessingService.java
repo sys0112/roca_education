@@ -24,7 +24,7 @@ public class ProcessingService {
 	
 	private final String SQLNAMESPACE = "commissioned.commissioned.completion.processing.";
 	
-	// 평가과목 리스트 가져오기 checkSuryo
+	// 평가과목 리스트 가져오기
 	public ReturnHashMap selectSuryoList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 		

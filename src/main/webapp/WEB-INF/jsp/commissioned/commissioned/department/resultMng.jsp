@@ -138,6 +138,7 @@ $(document).ready(function() {
 	//---------------------------------------------------
 	// 그리드 SelectBox 목록 할당
 	//---------------------------------------------------
+	commissionedResultMng.rstByeonggwaCdList = ${rstByeonggwaCdList};	// 배정병과
 	//---------------------------------------------------
 	// 전체 그리드 초기화
 	//---------------------------------------------------
@@ -208,7 +209,12 @@ var commissionedResultMng = {
 			forceFitColumns: true,
 			headerHeight: headerHeight,
 		},
-				
+		
+		// 체크박스 행 선택기 할당 변수
+		checkboxSelector01 : null,
+		
+		rstByeonggwaCdList : [],
+		
 		initGridAll : function() {
 			commissionedResultMng.initGrid01();
 			commissionedResultMng.initGrid02();
@@ -375,7 +381,10 @@ var commissionedResultMng = {
 			commissionedResultMng.grid01.onSelectedRowsChanged.subscribe(function (e, args) {
 				var item = commissionedResultMng.dataView01.getItem(args.rows[0]);
 				
-		    	// 세부과제목록 조회
+				// 세부과제목록 조회
+				setTimeout(function() {
+					commissionedResultMng.selectList02(item);
+				}, 100);
 				
 			});
 			
@@ -385,6 +394,202 @@ var commissionedResultMng = {
 					commissionedResultMng.createHeaderRow01();
 				}, 10);
 			});
+		},
+		
+		initGrid02 : function() {
+			if (commissionedResultMng.dataView02) commissionedResultMng.dataView02.destroy();
+			if (commissionedResultMng.grid02) commissionedResultMng.grid02.destroy();
+			
+			// checkboxSelector 생성
+			commissionedResultMng.checkboxSelector01 = new Slick.CheckboxSelectColumn({ cssClass: "text-center" });
+
+			commissionedResultMng.columns02 = [
+			  	{id: "no"			,name: "No."		,field: "no"				,maxWidth:  40	,cssClass: "text-center",resizable: false	,sortable: false},
+			  	{id: "sagwanNo"		,name: "후보생번호"		,field: "sagwanNo"			,minWidth:  60	,cssClass: "text-center",resizable: true	,sortable: false},
+			  	{id: "kname"		,name: "성명"			,field: "kname"				,minWidth: 100	,cssClass: ""			,resizable: true	,sortable: false},
+			  	{id: "hakgundanNm"	,name: "소속"			,field: "hakgundanNm"		,minWidth:  60	,cssClass: "text-center",resizable: true	,sortable: false},
+			  	{id: "jujeongongNm"	,name: "전공학과명"		,field: "jujeongongNm"		,minWidth:  60	,cssClass: ""			,resizable: true	,sortable: false},
+			  	commissionedResultMng.checkboxSelector01.getColumnDefinition(),
+			  	{id: "rstByeonggwaCd",name: "배정병과"		,field: "rstByeonggwaCd"	,minWidth:  60	,cssClass: ""			,resizable: true	,sortable: false	,formatter: SelectFormatter	,dataSource: commissionedResultMng.rstByeonggwaCdList},
+			  	{id: "jechulYn"		,name: "제출"			,field: "jechulYn"				,minWidth:  60	,cssClass: ""			,resizable: true	,sortable: false,formatter: Slick.Formatters.Checkmark,		editor: Slick.Editors.Checkbox},
+			  	{id: "jimangNm1"	,name: "1희망"		,field: "jimangNm1"				,minWidth:  60	,cssClass: ""			,resizable: true	,sortable: false},
+			  	{id: "jimangNm2"	,name: "2희망"		,field: "jimangNm2"				,minWidth:  60	,cssClass: ""			,resizable: true	,sortable: false},
+			  	{id: "jimangNm3"	,name: "3희망"		,field: "jimangNm3"				,minWidth:  60	,cssClass: ""			,resizable: true	,sortable: false},
+			  	{id: "jimangNm4"	,name: "4희망"		,field: "jimangNm4"				,minWidth:  60	,cssClass: ""			,resizable: true	,sortable: false},
+			  	{id: "jimangNm5"	,name: "5희망"		,field: "jimangNm5"				,minWidth:  60	,cssClass: ""			,resizable: true	,sortable: false},
+			  	{id: "jimangNm6"	,name: "6희망"		,field: "jimangNm6"				,minWidth:  60	,cssClass: ""			,resizable: true	,sortable: false},
+			];
+
+			// instantiate SlickGrid and SlickDataView
+			commissionedResultMng.dataView02 = new Slick.Data.DataView({ inlineFilters: true });
+			commissionedResultMng.grid02 = new Slick.Grid("#commissionedResultMng-myGrid02", commissionedResultMng.dataView02, commissionedResultMng.columns02, commissionedResultMng.options02);
+			commissionedResultMng.grid02.setSelectionModel(new Slick.RowSelectionModel());
+			commissionedResultMng.grid02.registerPlugin(commissionedResultMng.checkboxSelector01);
+
+			commissionedResultMng.resizer02 = new Slick.Plugins.Resizer({
+			 	container: '#commissionedResultMng-myContainer02', // DOM element selector, can be an ID or a class name
+			
+			     // optionally define some padding and dimensions
+			     rightPadding: 0,    // defaults to 0
+			     bottomPadding: 30,  // defaults to 20
+			     minHeight: 100,     // defaults to 180
+			     minWidth: 300,      // defaults to 300
+			
+			     // you can also add some max values (none by default)
+			     // maxHeight: 1000
+			     // maxWidth: 2000
+			 }
+			 // the 2nd argument is an object and is optional
+			 // you could pass fixed dimensions, you can pass both height/width or a single dimension (passing both would obviously disable the auto-resize completely)
+			 // for example if we pass only the height (as shown below), it will use a fixed height but will auto-resize only the width
+			 // { height: 300 }
+			);
+			commissionedResultMng.grid02.registerPlugin(commissionedResultMng.resizer02);
+			
+			// 총 건수 초기화
+		    $('#commissionedResultMng').find('#rowCnt02').text("총 0 건");	    
+
+			//---------------------------------------------------
+			// 그리드 이벤트 처리
+			//---------------------------------------------------
+			commissionedResultMng.dataView02.onRowsOrCountChanged.subscribe(function (e, args) {
+				commissionedResultMng.grid02.updateRowCount();
+				commissionedResultMng.grid02.render();
+				
+				// 총 건수 표시
+				$('#commissionedResultMng').find('#rowCnt02').text("총 " + args.itemCount + " 건");
+			});
+			
+			commissionedResultMng.dataView02.onRowsChanged.subscribe(function (e, args) {
+				commissionedResultMng.grid02.invalidateRows(args.rows);
+				commissionedResultMng.grid02.render();
+			});
+			
+			commissionedResultMng.grid02.onSort.subscribe(function (e, args) {
+			    sortCol = args.sortCol.field;
+			    
+			 	// using native sort with comparer
+			    commissionedResultMng.dataView02.sort(comparer, args.sortAsc);
+			});
+
+			commissionedResultMng.grid02.onCellChange.subscribe(function (e, args) {
+				// 해당 Row의 stat="R" 이면 "U"로 변경
+				if (args.item.stat == "R") commissionedResultMng.dataView02.items[args.row].stat = "U";
+			});
+			
+			commissionedResultMng.grid02.onSelectedRowsChanged.subscribe(function (e, args) {
+				var item = commissionedResultMng.dataView02.getItem(args.rows[0]);
+			});
+		},
+		
+		//---------------------------------------------------
+		// 리스트 조회
+		//---------------------------------------------------
+		selectList01 : function() {
+			var ajaxOption = {
+					url : contextRoot + "/commissioned/commissioned/department/resultMng/selectByeonggwaList.do",
+					data : {
+						s_year			: $('#commissionedResultMng').find("#s_year").val(),
+						s_gwajeongGb	: $('#commissionedResultMng').find("#s_gwajeongGb").val(),
+						adminYn			: "${LoginUserVO.assessmentAdminYn}",
+						userId			: "${LoginUserVO.userId}",
+					},
+					success : commissionedResultMng.selectListCallback01
+				};
+				ajaxRequest(ajaxOption);
+		},
+		selectListCallback01 : function(responseData, resultList) {
+			// 그리드 초기화
+			commissionedResultMng.initGrid01();
+			
+			commissionedResultMng.data01 = resultList;
+			// stat, id, No. 설정
+			for (var i = 0; i < commissionedResultMng.data01.length; i++){
+				commissionedResultMng.data01[i].stat 	= "R";
+				commissionedResultMng.data01[i].id 	= "id_" + i;
+				commissionedResultMng.data01[i].no 	= i + 1;
+				commissionedResultMng.data01[i].sort 	= (commissionedResultMng.data01[i].sort) ? commissionedResultMng.data01[i].sort + "" : "";	// 숫자형 컬럼값 문자형으로 변환
+			}
+			commissionedResultMng.dataView01.beginUpdate();
+			commissionedResultMng.dataView01.setItems(commissionedResultMng.data01);
+			commissionedResultMng.dataView01.endUpdate();
+			
+			commissionedResultMng.grid01.setFocus();
+			commissionedResultMng.grid01.invalidate();
+			
+			// 첫번째 Row 선택
+			commissionedResultMng.grid01.setActiveCell(0, 0);
+		},
+		
+		selectList02 : function(item) {
+			var ajaxOption = {
+					url : contextRoot + "/commissioned/commissioned/department/resultMng/selectByeonggwaSincheongList.do",
+					data : {
+						s_year        : $('#commissionedResultMng').find("#s_year").val(),
+						s_gwajeongGb  : $('#commissionedResultMng').find("#s_gwajeongGb").val(),
+						s_hakgundanCd : $('#commissionedResultMng').find("#s_hakgundanCd").val()
+					},
+					success : commissionedResultMng.selectListCallback02
+				};
+				ajaxRequest(ajaxOption);
+		},
+		selectListCallback02 : function(responseData, resultList) {
+			// 그리드 초기화
+			commissionedResultMng.initGrid02();
+			
+			commissionedResultMng.data02 = resultList;
+			
+			// stat, id, No. 설정
+			for (var i = 0; i < commissionedResultMng.data02.length; i++){
+				commissionedResultMng.data02[i].stat 	= "R";
+				commissionedResultMng.data02[i].id 		= "id_" + i;
+				commissionedResultMng.data02[i].no 		= i + 1;
+				commissionedResultMng.data02[i].sort 	= (commissionedResultMng.data02[i].sort) ? commissionedResultMng.data02[i].sort + "" : "";	// 숫자형 컬럼값 문자형으로 변환
+			}
+			commissionedResultMng.dataView02.beginUpdate();
+			commissionedResultMng.dataView02.setItems(commissionedResultMng.data02);
+			commissionedResultMng.dataView02.endUpdate();
+			
+			commissionedResultMng.grid02.setFocus();
+			commissionedResultMng.grid02.invalidate();
+			
+			// 첫번째 Row 선택
+			commissionedResultMng.grid02.setActiveCell(0, 0);
+		},
+		
+		//---------------------------------------------------
+		// 일괄적용
+		//---------------------------------------------------
+		rowApply02 : function() {
+			// 변경사항 반영
+			commissionedResultMng.grid02.getEditController().commitCurrentEdit();
+			var items = commissionedResultMng.grid02.data.items;
+			var selctedIdx = commissionedResultMng.grid02.getSelectedRows();
+			const selectedCount = selctedIdx.length;
+			const sjechulGb = $('#commissionedResultMng').find("#s_jechulGb").val();
+			const sjechulGbNm = $('#commissionedResultMng').find("#s_jechulGb option:checked").text();
+			if (commissionedResultMng.grid02.data.items.length == 0) {
+				warningModal.show("확인", "조회된 자료가 없습니다.");
+			} else if (selectedCount <= 0) {
+				warningModal.show("확인", "선택된 내역이 없습니다.");
+			} else if (!sGubun || sGubun.trim() === ""){
+				warningModal.show("확인", "일괄적용하고자 하는 병과구분을 선택하세요.");
+			} else {
+				const message = "선택된 " + selectedCount + "건을 일괄" + sjechulGbNm + "처리하시겠습니까?\n(일괄적용 후 반드시 저장하세요)";
+				confirmModal.show("확인", message);
+		        $("#confirmModal").find(".confirm").off("click").on("click", function() {
+		        	for (var i = 0; i < selctedIdx.length; i++) {
+						
+						const idx = selctedIdx[i];  // 선택된 인덱스 값
+						if (idx >= 0 && items[idx]) {
+						    items[idx].rstByeonggwaCd = sGubun;
+						    items[idx].stat = "U"; 
+						    commissionedResultMng.dataView02.updateItem(items[idx].id, items[idx]);
+						}
+					}
+		        });
+			}
+			
 		},
 }
 </script>

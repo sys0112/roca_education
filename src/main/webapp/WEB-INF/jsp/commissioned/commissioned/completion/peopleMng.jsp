@@ -298,7 +298,7 @@ var commissionedPeopleMng = {
 			if (commissionedPeopleMng.grid01) commissionedPeopleMng.grid01.destroy();
 			
 			// checkboxSelector 생성
-			var checkboxColumn = new Slick.CheckboxSelectColumn({ cssClass: "text-center" });
+			var checkboxColumn = new Slick.CheckboxSelectColumn({ cssClass: "text-center"});
 			var columnDef = checkboxColumn.getColumnDefinition();
 			columnDef.columnGroup = "수료정보";
 			columnDef.columnGroupText = "수료정보";
@@ -479,7 +479,8 @@ var commissionedPeopleMng = {
 			// 변경사항 반영
 			commissionedPeopleMng.grid01.getEditController().commitCurrentEdit();
 			var items = commissionedPeopleMng.grid01.data.items;
-			const selectedCount = items.filter(item => item.selectYn === 'Y').length;
+			var selctedIdx = commissionedPeopleMng.grid01.getSelectedRows();
+			const selectedCount = selctedIdx.length;
 			const sGubun = $('#commissionedPeopleMng').find("#s_gubun").val();
 			const sGubunNm = $('#commissionedPeopleMng').find("#s_gubun option:checked").text();
 			if (commissionedPeopleMng.grid01.data.items.length == 0) {
@@ -492,18 +493,13 @@ var commissionedPeopleMng = {
 				const message = "선택된 " + selectedCount + "건을 일괄" + sGubunNm + "처리하시겠습니까?\n(일괄적용 후 반드시 저장하세요)";
 				confirmModal.show("확인", message);
 		        $("#confirmModal").find(".confirm").off("click").on("click", function() {
-		        	for (var i = 0; i < items.length; i++) {
-						commissionedPeopleMng.grid01.scrollRowIntoView((items.length - (commissionedPeopleMng.pagination01._options.itemsPerPage * (commissionedPeopleMng.pagination01._getLastPage() - 1))) - 1);
-						commissionedPeopleMng.grid01.setActiveCell((commissionedPeopleMng.dataView01.items.length - (commissionedPeopleMng.pagination01._options.itemsPerPage * (commissionedPeopleMng.pagination01._getLastPage() - 1))) - 1, 1);
-
-						var activePage = parseInt(i / commissionedPeopleMng.pagination01._options.itemsPerPage) + 1;
-						var activeRow = i % commissionedPeopleMng.pagination01._options.itemsPerPage;
+		        	for (var i = 0; i < selctedIdx.length; i++) {
 						
-						commissionedPeopleMng.pagination01.movePageTo(activePage);
-						if (items[i].selectYn === "Y") {
-						    items[i].gyeolgwaGb = sGubun;
-						    items[i].stat = "U"; 
-						    commissionedPeopleMng.dataView01.updateItem(items[i].id, items[i]);
+						const idx = selctedIdx[i];  // 선택된 인덱스 값
+						if (idx >= 0 && items[idx]) {
+						    items[idx].gyeolgwaGb = sGubun;
+						    items[idx].stat = "U"; 
+						    commissionedPeopleMng.dataView01.updateItem(items[idx].id, items[idx]);
 						}
 					}
 		        });
