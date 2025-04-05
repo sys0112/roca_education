@@ -249,6 +249,14 @@ public class EnrollCourseService {
 			// 수정 URI
 			paramMap.put("updatePg", EgovHttpRequestHelper.getRequestURI());
 			
+			// 입교처리된 대상자 있는지 확인
+			resultCount = commonDao.selectOne(SQLNAMESPACE, "checkCountBatch", paramMap);
+			if (resultCount > 0) {
+				resultMap.put("resultCode", "-1");
+				resultMap.put("resultMsg" , "이미 입교처리된 대상자가 있습니다.");
+				return resultMap;
+			}
+
 			// 일괄생성 처리
 			resultCount = commonDao.update(SQLNAMESPACE, "saveBatch", paramMap);
 			if (resultCount > -1) {
