@@ -482,87 +482,9 @@
 					registerSpecial.sebuGwajeCd = item.sebuGwajeCd;
 					registerSpecial.candidatorType = item.candidatorType;
 					registerSpecial.drawRank(item);
-					registerSpecial.drawSebu(item);	
+					sebuSubjectOnclickEvent('#registerSpecial',item);	
 				}
 			});
-		},
-		
-		initGrid02 : function(resultList) {
-			if (registerSpecial.dataView02) registerSpecial.dataView02.destroy();
-			if (registerSpecial.grid02) registerSpecial.grid02.destroy();
-			
-			registerSpecial.columns02 = [
-				{id: "no"			,name: "No."		,field: "no"			,maxWidth:  40	,cssClass: "text-center",resizable: false	,sortable: false},
-				{id: "rankCd"		,name: "등급코드"		,field: "rankCd"		,minWidth:  80	,cssClass: "text-center",resizable: true	,sortable: false},
-				{id: "rankNm"		,name: "등급명"		,field: "rankNm"		,minWidth: 100	,cssClass: ""			,resizable: true	,sortable: false	,editor: Slick.Editors.Text},
-				{id: "rankNaeyong"	,name: "등급별 평가기준"	,field: "rankNaeyong"	,minWidth: 200	,cssClass: ""			,resizable: true	,sortable: false	,editor: Slick.Editors.Text},
-				{id: "baejeomBiyul"	,name: "배점비율"		,field: "baejeomBiyul"	,minWidth:  80	,cssClass: "text-center",resizable: false	,sortable: false	,editor: Slick.Editors.Float	,inputFormat: "num-dot"},
-			];
-
-			// instantiate SlickGrid and SlickDataView
-			registerSpecial.dataView02 = new Slick.Data.DataView({ inlineFilters: true });
-			registerSpecial.grid02 = new Slick.Grid("#registerSpecial-myGrid02", registerSpecial.dataView02, registerSpecial.columns02, registerSpecial.options02);
-			registerSpecial.grid02.setSelectionModel(new Slick.RowSelectionModel());
-
-			var detailAreaHeight = $('#registerSpecial').find('#detailArea').height();
-			registerSpecial.resizer02 = new Slick.Plugins.Resizer({
-				container: '#registerSpecial-myContainer02', // DOM element selector, can be an ID or a class name
-			
-				// optionally define some padding and dimensions
-				rightPadding: 0,    // defaults to 0
-				bottomPadding: 30,  // defaults to 20
-				minHeight: 100,     // defaults to 180
-				minWidth: 300,      // defaults to 300
-			
-				// you can also add some max values (none by default)
-				// maxHeight: 1000
-				// maxWidth: 2000
-			}
-			// the 2nd argument is an object and is optional
-			// you could pass fixed dimensions, you can pass both height/width or a single dimension (passing both would obviously disable the auto-resize completely)
-			// for example if we pass only the height (as shown below), it will use a fixed height but will auto-resize only the width
-			// { height: 300 }
-			);
-			registerSpecial.grid02.registerPlugin(registerSpecial.resizer02);
-			
-			// 총 건수 초기화
-			$('#registerSpecial').find('#rowCnt02').text("총 0 건");
-			
-			// 헤더 grouping 함수 있는 경우 실행
-			if (registerSpecial.createHeaderRow03) registerSpecial.createHeaderRow03();	    
-
-			//---------------------------------------------------
-			// 그리드 이벤트 처리
-			//---------------------------------------------------
-			registerSpecial.dataView02.onRowsOrCountChanged.subscribe(function (e, args) {
-				registerSpecial.grid02.updateRowCount();
-				registerSpecial.grid02.render();
-				
-				// 총 건수 표시
-				$('#registerSpecial').find('#rowCnt02').text("총 " + args.itemCount + " 건");
-			});
-			
-			registerSpecial.dataView02.onRowsChanged.subscribe(function (e, args) {
-				registerSpecial.grid02.invalidateRows(args.rows);
-				registerSpecial.grid02.render();
-			});
-			
-			registerSpecial.grid02.onSort.subscribe(function (e, args) {
-				sortCol = args.sortCol.field;
-				
-				// using native sort with comparer
-				registerSpecial.dataView02.sort(comparer, args.sortAsc);
-			});
-
-			registerSpecial.grid02.onCellChange.subscribe(function (e, args) {
-				// 해당 Row의 stat="R" 이면 "U"로 변경
-				if (args.item.stat == "R") registerSpecial.dataView02.items[args.row].stat = "U";
-			});
-			
-			registerSpecial.grid02.onSelectedRowsChanged.subscribe(function (e, args) {
-				var item = registerSpecial.dataView02.getItem(args.rows[0]);
-			});
-
 		},
 
 		initGrid02 : function(resultList) {
@@ -789,42 +711,6 @@
 				}
 			};
 			ajaxRequest(ajaxOption);
-		},
-		drawSebu : function(item) {
-			// 기존 텍스트 설정
-			$('#registerSpecial').find("#pyeonggaNaeyong").text(item.pyeonggaNaeyong);
-			$('#registerSpecial').find("#panjeongMethod").text(item.panjeongMethod == "01" ? "절대평가" : item.panjeongMethod == "02" ? "상대평가" : item.inputMethod);
-			$('#registerSpecial').find("#baejeom").text(item.baejeom);
-			$('#registerSpecial').find("#pyeonggaGbNm").prop("checked", item.pyeonggaGbNm === 'Y');
-			$('#registerSpecial').find("#pyeonggaGb").text(item.pyeonggaGbNm === 'Y' ? '사용' : '미사용');
-			$('#registerSpecial').find("#gamjeomScore").text(item.gamjeomJeomsu ? item.gamjeomJeomsu + "점" : '');
-			$('#registerSpecial').find("#inputMethodNm").text(item.inputMethodNm);
-			$('#registerSpecial').find("#gamjeomUse").prop("checked", item.gamjeomUse === 'Y');
-			$('#registerSpecial').find("#gamjeomUseNm").text(item.gamjeomUse === 'Y' ? '사용' : '미사용');
-
-
-			// 모든 체크박스 초기화
-			const checkboxes = $('#registerSpecial').find(".form-check-input");
-			checkboxes.prop('checked', false);
-
-			// gwajeTeukseong 값에 따라 해당 체크박스 체크
-			if (item.gwajeTeukseong) {
-				const checkboxMap = {
-					'01': 0, // L&T
-					'02': 1, // 행동화
-					'03': 2, // 토의
-					'04': 3, // 과제물
-					'05': 4  // 요약
-					// 후행평가는 별도 처리 필요시 '06': 5 추가
-				};
-
-				const index = checkboxMap[item.gwajeTeukseong];
-				if (index !== undefined) {
-					checkboxes.eq(index).prop('checked', true);
-				}
-			}
-			registerSpecial.panjeongMethod = item.panjeongMethod;
-			showInputForm('#registerSpecial',item.panjeongMethod)
 		},
 		drawRank : function(item) {
 			var ajaxOption = {

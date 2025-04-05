@@ -482,7 +482,7 @@
 					registerTraining.sebuGwajeCd = item.sebuGwajeCd;
 					registerTraining.candidatorType = item.candidatorType;
 					registerTraining.drawRank(item);
-					registerTraining.drawSebu(item);	
+					sebuSubjectOnclickEvent('#registerTraining',item);	
 				}
 			});
 		},
@@ -710,42 +710,6 @@
 				}
 			};
 			ajaxRequest(ajaxOption);
-		},
-		drawSebu : function(item) {
-			// 기존 텍스트 설정
-			$('#registerTraining').find("#pyeonggaNaeyong").text(item.pyeonggaNaeyong);
-			$('#registerTraining').find("#panjeongMethod").text(item.panjeongMethod == "01" ? "절대평가" : item.panjeongMethod == "02" ? "상대평가" : item.inputMethod);
-			$('#registerTraining').find("#baejeom").text(item.baejeom);
-			$('#registerTraining').find("#pyeonggaGbNm").prop("checked", item.pyeonggaGbNm === 'Y');
-			$('#registerTraining').find("#pyeonggaGb").text(item.pyeonggaGbNm === 'Y' ? '사용' : '미사용');
-			$('#registerTraining').find("#gamjeomScore").text(item.gamjeomJeomsu ? item.gamjeomJeomsu + "점" : '');
-			$('#registerTraining').find("#inputMethodNm").text(item.inputMethodNm);
-			$('#registerTraining').find("#gamjeomUse").prop("checked", item.gamjeomUse === 'Y');
-			$('#registerTraining').find("#gamjeomUseNm").text(item.gamjeomUse === 'Y' ? '사용' : '미사용');
-
-
-			// 모든 체크박스 초기화
-			const checkboxes = $('#registerTraining').find(".form-check-input");
-			checkboxes.prop('checked', false);
-
-			// gwajeTeukseong 값에 따라 해당 체크박스 체크
-			if (item.gwajeTeukseong) {
-				const checkboxMap = {
-					'01': 0, // L&T
-					'02': 1, // 행동화
-					'03': 2, // 토의
-					'04': 3, // 과제물
-					'05': 4  // 요약
-					// 후행평가는 별도 처리 필요시 '06': 5 추가
-				};
-
-				const index = checkboxMap[item.gwajeTeukseong];
-				if (index !== undefined) {
-					checkboxes.eq(index).prop('checked', true);
-				}
-			}
-			registerTraining.panjeongMethod = item.panjeongMethod;
-			showInputForm('#registerTraining',item.panjeongMethod)
 		},
 		drawRank : function(item) {
 			var ajaxOption = {

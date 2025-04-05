@@ -480,7 +480,7 @@
 					registerOncampus.gwajeCd = item.gwajeCd;
 					registerOncampus.sebuGwajeCd = item.sebuGwajeCd;
 					registerOncampus.drawRank(item);
-					registerOncampus.drawSebu(item);	
+					sebuSubjectOnclickEvent('#registerOncampus',item);	
 
 					// 권역구분 설정
 					$('#registerOncampus').find('#s_gunyeokGb').empty();
@@ -943,54 +943,6 @@
 			
 			// Grid 업데이트
 			registerOncampus.grid03.invalidate();
-		},
-		drawSebu : function(item) {
-			// 기존 텍스트 설정
-			$('#registerOncampus').find("#pyeonggaNaeyong").text(item.pyeonggaNaeyong);
-			$('#registerOncampus').find("#panjeongMethod").text(item.panjeongMethod == "01" ? "절대평가" : item.panjeongMethod == "02" ? "상대평가" : item.inputMethod);
-			$('#registerOncampus').find("#baejeom").text(item.baejeom);
-			$('#registerOncampus').find("#pyeonggaGbNm").prop("checked", item.pyeonggaGbNm === 'Y');
-			$('#registerOncampus').find("#pyeonggaGb").text(item.pyeonggaGbNm === 'Y' ? '사용' : '미사용');
-			$('#registerOncampus').find("#gamjeomScore").text(item.gamjeomJeomsu ? item.gamjeomJeomsu + "점" : '');
-			$('#registerOncampus').find("#inputMethodNm").text(item.inputMethodNm);
-			$('#registerOncampus').find("#gamjeomUse").prop("checked", item.gamjeomUse === 'Y');
-			$('#registerOncampus').find("#gamjeomUseNm").text(item.gamjeomUse === 'Y' ? '사용' : '미사용');
-
-
-			// 모든 체크박스 초기화
-			const checkboxes = $('#registerOncampus').find(".form-check-input");
-			checkboxes.prop('checked', false);
-
-			// gwajeTeukseong 값에 따라 해당 체크박스 체크
-			if (item.gwajeTeukseong) {
-				const checkboxMap = {
-					'01': 0, // L&T
-					'02': 1, // 행동화
-					'03': 2, // 토의
-					'04': 3, // 과제물
-					'05': 4  // 요약
-					// 후행평가는 별도 처리 필요시 '06': 5 추가
-				};
-
-				const index = checkboxMap[item.gwajeTeukseong];
-				if (index !== undefined) {
-					checkboxes.eq(index).prop('checked', true);
-				}
-			}
-			registerOncampus.panjeongMethod = item.panjeongMethod;
-			showInputForm('#registerOncampus',item.panjeongMethod)
-
-			// inputMethod 값 저장
-			registerOncampus.inputMethod = item.inputMethod;
-			
-			// grid03 다시 초기화하여 헤더 텍스트 업데이트
-			if (registerOncampus.grid03) {
-				registerOncampus.initGrid03();
-				// 만약 데이터가 이미 있다면 다시 렌더링
-				if (registerOncampus.dataView03 && registerOncampus.dataView03.getItems().length > 0) {
-					registerOncampus.grid03.invalidate();
-				}
-			}
 		},
 		drawRank : function(item) {
 			var ajaxOption = {
