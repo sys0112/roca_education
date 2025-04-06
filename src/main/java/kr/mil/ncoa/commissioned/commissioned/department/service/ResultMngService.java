@@ -47,5 +47,40 @@ public class ResultMngService {
 		return resultMap;
 		
 	}
+	
+	// 병과분류 저장
+	public ReturnHashMap saveResultMng(List<Map<String, Object>> paramMapList) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		
+		int resultCount = 0;
+
+		try {
+			for (int i = 0; i < paramMapList.size(); i++) {
+				// 사용자 IP
+				paramMapList.get(i).put("updateIp", EgovHttpRequestHelper.getRequestIp());
+				// 사용자 ID
+				paramMapList.get(i).put("inputId", SessionUtil.getUserId());
+				paramMapList.get(i).put("updateId", SessionUtil.getUserId());
+				// 수정 URI
+				paramMapList.get(i).put("updatePg", EgovHttpRequestHelper.getRequestURI());
+			}
+			
+			// 저장 처리
+			Map<String, Object> paramMap = new HashMap<String, Object>();
+			paramMap.put("dataList", paramMapList);
+			resultCount = commonDao.update(SQLNAMESPACE, "saveResultMng", paramMap);
+			if (resultCount > 0) {
+				resultMap.put("resultCode", "0");
+				resultMap.put("resultMsg" , "저장 되었습니다.");
+			} else {
+				resultMap.put("resultCode", "-1");
+				resultMap.put("resultMsg" , "저장에 실패하였습니다.");
+			}
+		} catch (Exception e) {
+			log.info("saveResultMng error!");
+		}
+
+		return resultMap;
+	}
 
 }

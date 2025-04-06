@@ -591,5 +591,38 @@ var commissionedResultMng = {
 			}
 			
 		},
+		
+		//---------------------------------------------------
+		// Data 저장
+		//---------------------------------------------------
+		dataSave02 : function() {
+			// 변경사항 반영
+			commissionedResultMng.grid02.getEditController().commitCurrentEdit();
+			var items = commissionedResultMng.grid02.data.items;
+			
+			if (commissionedResultMng.grid02.data.items.length == 0) {
+				warningModal.show("확인", "저장할 데이터가 없습니다.");
+				return;
+			}
+
+			confirmModal.show("저장확인", "병과분류 결과를 저장 하시겠습니까?");
+			$("#confirmModal").find(".confirm").off("click").on("click", function() {
+				var ajaxOption = {
+					url : contextRoot + "/commissioned/commissioned/department/resultMng/saveResultMng.do",
+					data : {"dataList": JSON.stringify(data)},
+					success : commissionedResultMng.saveCallback01
+				};
+				ajaxRequest(ajaxOption);
+			});
+		},
+		saveCallback01 : function(responseData) {
+			if (responseData.resultCode == "0") {
+				alertModal.show("확인", responseData.resultMsg);
+				// 저장 성공이므로 재조회
+				commissionedResultMng.selectList01();
+			} else {
+				dangerModal.show("확인", responseData.resultMsg);
+			}
+		},
 }
 </script>

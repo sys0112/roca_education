@@ -134,4 +134,23 @@
 		</if>
 		order by KNAME, BIRTH_DT
 	</select>
+	
+	<!-- 병과분류 저장 -->
+	<update id="saveResultMng" parameterType="map">
+		<foreach collection="dataList" item="item" separator=" ">
+			<if test='item.stat == "U"'>
+				update GC_BYEONGGWASINCHEONG_M
+		            set
+		                UPDATE_ID = #{item.updateId},
+					    UPDATE_DT = SYSTIMESTAMP,
+					    UPDATE_PG = #{item.updatePg},
+					    UPDATE_IP = #{item.updateIp}
+		                RST_BYEONGGWA_CD = #{item.rstByeonggwaCd}
+		            where
+		                NYEONDO = #{item.nyeondo}
+	                	and GWAJEONG_GB = #{item.gwajeongGb}
+	                	and HAKBEON = #{item.hakbeon}
+			</if>
+		</foreach>
+	</update>
 </mapper>

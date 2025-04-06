@@ -77,7 +77,7 @@ public class ResultMngController {
 		return resultMap;
 	}
 	
-	// 병과분류 리스트 가져오기
+	// 병과분류 리스트 가져오기 
 	@RequestMapping(value ="/commissioned/commissioned/department/resultMng/selectByeonggwaSincheongList.do")
 	public @ResponseBody ReturnHashMap selectByeonggwaSincheongList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
@@ -92,6 +92,24 @@ public class ResultMngController {
 		
 		resultMap = resultMngService.selectByeonggwaSincheongList(paramMap);
 		
+		return resultMap;
+	}
+	
+	// 병과분류 저장
+	@RequestMapping(value ="/commissioned/commissioned/department/resultMng/saveResultMng.do")
+	public @ResponseBody ReturnHashMap saveResultMng(List<Map<String, Object>> paramMapList) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+
+		resultMap = resultMngService.saveResultMng(paramMapList);
+
 		return resultMap;
 	}
 }
