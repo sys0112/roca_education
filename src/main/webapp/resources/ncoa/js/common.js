@@ -1248,7 +1248,6 @@ function showInputForm(pageId,panjeongMethod){
 	}else if(panjeongMethod == "03"){
 		$(pageId).find("#standardForm").css("visibility", "visible").find("*").css("visibility", "visible")
 	}else if(panjeongMethod == "04"){
-		registerTraining.candidatorType = 'not rank';
 		$(pageId).find("#plusMinusForm").css("visibility", "visible").find("*").css("visibility", "visible")
 	}
 }
