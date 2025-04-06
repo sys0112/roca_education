@@ -380,6 +380,7 @@ $.fn.setCommonCodeList = function(params) {
 				,s_jangbiGb		: params.s_jangbiGb
 				,s_gyobeomGb	: params.s_gyobeomGb
 				,s_gwonyeokGb	: params.s_gwonyeokGb
+				,s_hunryeonGb	: params.s_hunryeonGb
 			},
 		showsLoadingImage : false,
 		success : function (responseData, resultList) {
