@@ -654,38 +654,37 @@
 			/*
 			
 			*/
-			const param = {
-						nyeondo: $('#registerTraining').find("#s_year").val(),
-						gwajeongGb: $('#registerTraining').find("#s_gwajeongGb").val(),
-						chasu: $('#registerTraining').find("#s_hunryeonChasu").val(),
-						gwamokCd: registerTraining.gwamokCd,
-						gwajeCd: registerTraining.gwajeCd,
-						sebuGwajeCd: registerTraining.sebuGwajeCd,
-						sJeChulYn: $('#registerTraining').find("#s_submitYn").val(),
-						sDaedaeCd: $('#registerTraining').find("#s_psDaedae").val(),
-						sJungdaeCd: $('#registerTraining').find("#s_psJungdae").val(),
-						sSodaeCd: $('#registerTraining').find("#s_psSodae").val(),
-						sBundaeCd: $('#registerTraining').find("#s_psBundae").val(),
-						sUserId: $('#registerTraining').find("#s_userId").val(),
+			// const param = {
+			// 			nyeondo: $('#registerTraining').find("#s_year").val(),
+			// 			gwajeongGb: $('#registerTraining').find("#s_gwajeongGb").val(),
+			// 			chasu: $('#registerTraining').find("#s_hunryeonChasu").val(),
+			// 			gwamokCd: registerTraining.gwamokCd,
+			// 			gwajeCd: registerTraining.gwajeCd,
+			// 			sebuGwajeCd: registerTraining.sebuGwajeCd,
+			// 			sJeChulYn: $('#registerTraining').find("#s_submitYn").val(),
+			// 			sDaedaeCd: $('#registerTraining').find("#s_psDaedae").val(),
+			// 			sBundaeCd: $('#registerTraining').find("#s_psBundae").val(),
+			// 			sUserId: $('#registerTraining').find("#s_userId").val(),
 
 						
-					};
+			// 		};
 			const testParam = {
 				nyeondo: "2020",
 				gwaJeongGb: "111",
 				chasu: "1",
-				gwamokCd: "00016",         
-				gwajeCd: "00",              
-				sebuGwajeCd: "00000",       
+				gwamokCd: "00010",
+				gwajeCd: "03",
+				sebuGwajeCd: "03001",
 				sJeChulYn: "N",
-				sDaedaeCd: "01000000",
-				sJungdaeCd: "01010000",
-				sSodaeCd: "01010100",
-				sBundaeCd: "01010101",
-				sUserId: ""                
+				sDaedaeCd: "09000000",
+				sJungdaeCd: "09020000",
+				sSodaeCd: "09020100",
+				sBundaeCd: "09020101",
+				sUserId: ""  // 필요 시 담당자 아이디 (USER_ID) 입력
 			};
+
 			// console.log("param:", param);
-			console.log("test param:", param);
+			console.log("test param:", testParam);
 
 			// if(registerTraining.inputMethod == "02"){
 			// 	registerTraining.isRank = true;
