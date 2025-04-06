@@ -1,0 +1,469 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+<mapper namespace="education.education.status.classSubjectCompletion">
+
+	<!-- 학군사관 입영훈련 과목 이수현황 가져오기 -->
+	<select id="selectCompleteList" parameterType="map" resultType="egovMap">
+		select HJ.HAKBEON
+		      ,HJ.SAGWAN_NO
+		      ,HJ.KNAME
+		      ,HJ.GISU
+		      ,HJ.SEONBAL_GISU
+		      ,HJ.HAKGUNDAN_CD
+		      ,RA.HAKGUNDAN_NM
+		      ,RA.GWONYEOK_GB
+		      ,GY.GWONYEOK_NM
+		      ,RA.SORT_NUM
+		      ,HJ.HAKJEOKSANGTAE
+		      ,HJ.SEX_CD
+		      ,1 as INWON
+		      ,(select CODE_NM
+		          from CS_COMMON_C
+		         where DAE_CD = 'DC060'
+		           and SO_CD = HJ.HAKJEOKSANGTAE) as HAKJEOKSANGTAE_NM
+		      ,SEX_CD
+		      ,(select CODE_YAKEO_NM
+		          from CS_COMMON_C
+		         where DAE_CD = 'CS180'
+		           and SO_CD = HJ.SEX_CD) as SEX_NM
+		      ,case when length(HI.G01_YN) > 0 then '○' else '×' end as G01_YN
+		      ,case when length(HI.G02_YN) > 0 then '○' else '×' end as G02_YN
+		      ,case when length(HI.G03_YN) > 0 then '○' else '×' end as G03_YN
+		      ,case when length(HI.G04_YN) > 0 then '○' else '×' end as G04_YN
+		      ,case when length(HI.G05_YN) > 0 then '○' else '×' end as G05_YN
+		      ,case when length(HI.G06_YN) > 0 then '○' else '×' end as G06_YN
+		      ,case when length(HI.G07_YN) > 0 then '○' else '×' end as G07_YN
+		      ,case when length(HI.G08_YN) > 0 then '○' else '×' end as G08_YN
+		      ,case when length(HI.G09_YN) > 0 then '○' else '×' end as G09_YN
+		      ,case when length(HI.G10_YN) > 0 then '○' else '×' end as G10_YN
+		      ,case when length(HI.G11_YN) > 0 then '○' else '×' end as G11_YN
+		      ,case when length(HI.G12_YN) > 0 then '○' else '×' end as G12_YN
+		      ,case when length(HI.G13_YN) > 0 then '○' else '×' end as G13_YN
+		      ,case when length(HI.G14_YN) > 0 then '○' else '×' end as G14_YN
+		      ,case when length(HI.G15_YN) > 0 then '○' else '×' end as G15_YN
+		      ,case when length(HI.J01_YN) > 0 then '○' else '×' end as J01_YN
+		      ,case when length(HI.J02_YN) > 0 then '○' else '×' end as J02_YN
+		      ,case when length(HI.J03_YN) > 0 then '○' else '×' end as J03_YN
+		      ,case when length(HI.J04_YN) > 0 then '○' else '×' end as J04_YN
+		      ,case when length(HI.J05_YN) > 0 then '○' else '×' end as J05_YN
+		      ,case when length(HI.J06_YN) > 0 then '○' else '×' end as J06_YN
+		      ,case when length(HI.J07_YN) > 0 then '○' else '×' end as J07_YN
+		      ,case when length(HI.J08_YN) > 0 then '○' else '×' end as J08_YN
+		      ,case when length(HI.J09_YN) > 0 then '○' else '×' end as J09_YN
+		      ,case when length(HI.J10_YN) > 0 then '○' else '×' end as J10_YN
+		      ,case when length(HI.J11_YN) > 0 then '○' else '×' end as J11_YN
+		      ,case when length(HI.J12_YN) > 0 then '○' else '×' end as J12_YN
+		      ,case when length(HI.J13_YN) > 0 then '○' else '×' end as J13_YN
+		      ,case when length(HI.J14_YN) > 0 then '○' else '×' end as J14_YN
+		      ,case when length(HI.J15_YN) > 0 then '○' else '×' end as J15_YN
+		      ,case when length(HI.Y01_YN) > 0 then '○' else '×' end as Y01_YN
+		      ,case when length(HI.Y02_YN) > 0 then '○' else '×' end as Y02_YN
+		      ,case when length(HI.Y03_YN) > 0 then '○' else '×' end as Y03_YN
+		      ,case when length(HI.Y04_YN) > 0 then '○' else '×' end as Y04_YN
+		      ,case when length(HI.Y05_YN) > 0 then '○' else '×' end as Y05_YN
+		      ,case when length(HI.Y06_YN) > 0 then '○' else '×' end as Y06_YN
+		      ,case when length(HI.Y07_YN) > 0 then '○' else '×' end as Y07_YN
+		      ,case when length(HI.Y08_YN) > 0 then '○' else '×' end as Y08_YN
+		      ,case when length(HI.Y09_YN) > 0 then '○' else '×' end as Y09_YN
+		      ,case when length(HI.Y10_YN) > 0 then '○' else '×' end as Y10_YN
+		      ,case when length(HI.Y11_YN) > 0 then '○' else '×' end as Y11_YN
+		      ,case when length(HI.Y12_YN) > 0 then '○' else '×' end as Y12_YN
+		      ,case when length(HI.Y13_YN) > 0 then '○' else '×' end as Y13_YN
+		      ,case when length(HI.Y14_YN) > 0 then '○' else '×' end as Y14_YN
+		      ,case when length(HI.Y15_YN) > 0 then '○' else '×' end as Y15_YN
+		      
+		      ,case when nvl(G.G_A_CNT, 0) > 0 then
+		      			 GREATEST(nvl(G.G_A_CNT, 0) -
+					      			 ( case when length(HI.G01_YN) > 0 then 1 else 0 end +
+								       case when length(HI.G02_YN) > 0 then 1 else 0 end +
+								       case when length(HI.G03_YN) > 0 then 1 else 0 end +
+								       case when length(HI.G04_YN) > 0 then 1 else 0 end +
+								       case when length(HI.G05_YN) > 0 then 1 else 0 end +
+								       case when length(HI.G06_YN) > 0 then 1 else 0 end +
+								       case when length(HI.G07_YN) > 0 then 1 else 0 end +
+								       case when length(HI.G08_YN) > 0 then 1 else 0 end +
+								       case when length(HI.G09_YN) > 0 then 1 else 0 end +
+								       case when length(HI.G10_YN) > 0 then 1 else 0 end +
+								       case when length(HI.G11_YN) > 0 then 1 else 0 end +
+								       case when length(HI.G12_YN) > 0 then 1 else 0 end +
+								       case when length(HI.G13_YN) > 0 then 1 else 0 end +
+								       case when length(HI.G14_YN) > 0 then 1 else 0 end +
+								       case when length(HI.G15_YN) > 0 then 1 else 0 end), 0)
+		      		else 0
+		       end as G_N_CNT
+		      
+		      ,case when nvl(G.J_A_CNT, 0) > 0 then
+		      			 GREATEST(nvl(G.J_A_CNT, 0) -
+					      			 ( case when length(HI.J01_YN) > 0 then 1 else 0 end +
+								       case when length(HI.J02_YN) > 0 then 1 else 0 end +
+								       case when length(HI.J03_YN) > 0 then 1 else 0 end +
+								       case when length(HI.J04_YN) > 0 then 1 else 0 end +
+								       case when length(HI.J05_YN) > 0 then 1 else 0 end +
+								       case when length(HI.J06_YN) > 0 then 1 else 0 end +
+								       case when length(HI.J07_YN) > 0 then 1 else 0 end +
+								       case when length(HI.J08_YN) > 0 then 1 else 0 end +
+								       case when length(HI.J09_YN) > 0 then 1 else 0 end +
+								       case when length(HI.J10_YN) > 0 then 1 else 0 end +
+								       case when length(HI.J11_YN) > 0 then 1 else 0 end +
+								       case when length(HI.J12_YN) > 0 then 1 else 0 end +
+								       case when length(HI.J13_YN) > 0 then 1 else 0 end +
+								       case when length(HI.J14_YN) > 0 then 1 else 0 end +
+								       case when length(HI.J15_YN) > 0 then 1 else 0 end), 0)
+		      		else 0
+		       end as J_N_CNT
+		      
+		      ,case when nvl(G.Y_A_CNT, 0) > 0 then
+		      			 GREATEST(nvl(G.Y_A_CNT, 0) -
+					      			 ( case when length(HI.Y01_YN) > 0 then 1 else 0 end +
+								       case when length(HI.Y02_YN) > 0 then 1 else 0 end +
+								       case when length(HI.Y03_YN) > 0 then 1 else 0 end +
+								       case when length(HI.Y04_YN) > 0 then 1 else 0 end +
+								       case when length(HI.Y05_YN) > 0 then 1 else 0 end +
+								       case when length(HI.Y06_YN) > 0 then 1 else 0 end +
+								       case when length(HI.Y07_YN) > 0 then 1 else 0 end +
+								       case when length(HI.Y08_YN) > 0 then 1 else 0 end +
+								       case when length(HI.Y09_YN) > 0 then 1 else 0 end +
+								       case when length(HI.Y10_YN) > 0 then 1 else 0 end +
+								       case when length(HI.Y11_YN) > 0 then 1 else 0 end +
+								       case when length(HI.Y12_YN) > 0 then 1 else 0 end +
+								       case when length(HI.Y13_YN) > 0 then 1 else 0 end +
+								       case when length(HI.Y14_YN) > 0 then 1 else 0 end +
+								       case when length(HI.Y15_YN) > 0 then 1 else 0 end), 0)
+		      		else 0
+		       end as Y_N_CNT
+		       
+		      ,G.G_A_CNT
+		      ,G.J_A_CNT
+		      ,G.Y_A_CNT
+		      
+		      ,case when length(HI.G01_YN) > 0 then 1 else 0 end as G01_ORG
+		      ,case when length(HI.G02_YN) > 0 then 1 else 0 end as G02_ORG
+		      ,case when length(HI.G03_YN) > 0 then 1 else 0 end as G03_ORG
+		      ,case when length(HI.G04_YN) > 0 then 1 else 0 end as G04_ORG
+		      ,case when length(HI.G05_YN) > 0 then 1 else 0 end as G05_ORG
+		      ,case when length(HI.G06_YN) > 0 then 1 else 0 end as G06_ORG
+		      ,case when length(HI.G07_YN) > 0 then 1 else 0 end as G07_ORG
+		      ,case when length(HI.G08_YN) > 0 then 1 else 0 end as G08_ORG
+		      ,case when length(HI.G09_YN) > 0 then 1 else 0 end as G09_ORG
+		      ,case when length(HI.G10_YN) > 0 then 1 else 0 end as G10_ORG
+		      ,case when length(HI.G11_YN) > 0 then 1 else 0 end as G11_ORG
+		      ,case when length(HI.G12_YN) > 0 then 1 else 0 end as G12_ORG
+		      ,case when length(HI.G13_YN) > 0 then 1 else 0 end as G13_ORG
+		      ,case when length(HI.G14_YN) > 0 then 1 else 0 end as G14_ORG
+		      ,case when length(HI.G15_YN) > 0 then 1 else 0 end as G15_ORG
+		      
+		      ,case when length(HI.J01_YN) > 0 then 1 else 0 end as J01_ORG
+		      ,case when length(HI.J02_YN) > 0 then 1 else 0 end as J02_ORG
+		      ,case when length(HI.J03_YN) > 0 then 1 else 0 end as J03_ORG
+		      ,case when length(HI.J04_YN) > 0 then 1 else 0 end as J04_ORG
+		      ,case when length(HI.J05_YN) > 0 then 1 else 0 end as J05_ORG
+		      ,case when length(HI.J06_YN) > 0 then 1 else 0 end as J06_ORG
+		      ,case when length(HI.J07_YN) > 0 then 1 else 0 end as J07_ORG
+		      ,case when length(HI.J08_YN) > 0 then 1 else 0 end as J08_ORG
+		      ,case when length(HI.J09_YN) > 0 then 1 else 0 end as J09_ORG
+		      ,case when length(HI.J10_YN) > 0 then 1 else 0 end as J10_ORG
+		      ,case when length(HI.J11_YN) > 0 then 1 else 0 end as J11_ORG
+		      ,case when length(HI.J12_YN) > 0 then 1 else 0 end as J12_ORG
+		      ,case when length(HI.J13_YN) > 0 then 1 else 0 end as J13_ORG
+		      ,case when length(HI.J14_YN) > 0 then 1 else 0 end as J14_ORG
+		      ,case when length(HI.J15_YN) > 0 then 1 else 0 end as J15_ORG
+		      
+		      ,case when length(HI.Y01_YN) > 0 then 1 else 0 end as Y01_ORG
+		      ,case when length(HI.Y02_YN) > 0 then 1 else 0 end as Y02_ORG
+		      ,case when length(HI.Y03_YN) > 0 then 1 else 0 end as Y03_ORG
+		      ,case when length(HI.Y04_YN) > 0 then 1 else 0 end as Y04_ORG
+		      ,case when length(HI.Y05_YN) > 0 then 1 else 0 end as Y05_ORG
+		      ,case when length(HI.Y06_YN) > 0 then 1 else 0 end as Y06_ORG
+		      ,case when length(HI.Y07_YN) > 0 then 1 else 0 end as Y07_ORG
+		      ,case when length(HI.Y08_YN) > 0 then 1 else 0 end as Y08_ORG
+		      ,case when length(HI.Y09_YN) > 0 then 1 else 0 end as Y09_ORG
+		      ,case when length(HI.Y10_YN) > 0 then 1 else 0 end as Y10_ORG
+		      ,case when length(HI.Y11_YN) > 0 then 1 else 0 end as Y11_ORG
+		      ,case when length(HI.Y12_YN) > 0 then 1 else 0 end as Y12_ORG
+		      ,case when length(HI.Y13_YN) > 0 then 1 else 0 end as Y13_ORG
+		      ,case when length(HI.Y14_YN) > 0 then 1 else 0 end as Y14_ORG
+		      ,case when length(HI.Y15_YN) > 0 then 1 else 0 end as Y15_ORG
+		  from DC_HAKJEOK_M HJ
+		      ,AA_GWAJEONG_ISU_M HI
+		      ,RA_HAKGUNDAN_M RA
+		      ,(select SO_CD as GWONYEOK_GB
+				      ,CODE_NM as GWONYEOK_NM
+				      ,Sort AS GWONYEOK_SORT
+				  from CS_COMMON_C
+				 where 1 = 1
+				   and DAE_CD = 'RA010') GY
+			  ,(select A.GISU
+			  	      ,sum(decode(HUNRYEON_GWAJEONG, '10', 1, 0)) as G_A_CNT
+			  		  ,sum(decode(HUNRYEON_GWAJEONG, '31', 1, 0)) as J_A_CNT
+			  		  ,sum(decode(HUNRYEON_GWAJEONG, '32', 1, 0)) as Y_A_CNT
+			      from AA_GYOYUKGWAJEONG_M A
+			      	  ,AA_GWAMOK_C B
+			     where 1 = 1
+			       and A.GWAMOK_CD = B.GWAMOK_CD
+			       and A.GWAJEONG_GB = '111'
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gisu)">
+			       and A.GISU = #{s_gisu}
+		</if>
+			  group by A.GISU) G
+		 where 1 = 1
+		   and HJ.HAKBEON = HI.HAKBEON(+)
+		   and HJ.GISU = G.GISU(+)
+		   and HJ.HAKGUNDAN_CD = RA.HAKGUNDAN_CD
+		   and RA.GWONYEOK_GB = GY.GWONYEOK_GB
+		   and HJ.GWAJEONG_GB = '111'
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gisu)">
+		   and HJ.GISU = #{s_gisu}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hakjeoksangtae)">
+		   and instr(#{s_hakjeoksangtae}, HJ.HAKJEOKSANGTAE) > 0
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwonyeokGb)">
+		   and RA.GWONYEOK_GB = #{s_gwonyeokGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hakgundanCd)">
+		   and HJ.HAKGUNDAN_CD = #{s_hakgundanCd}
+		</if>
+		order by GWONYEOK_SORT, RA.SORT_NUM, RA.HAKGUNDAN_CD, HJ.SAGWAN_NO
+	</select>
+	
+	
+	
+	
+	<!-- 대상자 삭제 -->
+	<delete id="deletePerson" parameterType="map">
+		<foreach collection="dataList" item="item" separator=" ">
+			delete from AA_HUNRYEON_DAESANG_M
+			 where NYEONDO = #{item.nyeondo}
+			 and GWAJEONG_GB = #{item.gwajeongGb}
+			 and CHASU = #{item.chasu}
+			 and HAKBEON = #{item.hakbeon};
+
+			delete from AA_GWAMOK_ISU_M
+			 where NYEONDO = #{item.nyeondo}
+			 and GWAJEONG_GB = #{item.gwajeongGb}
+			 and CHASU = #{item.chasu}
+			 and HAKBEON = #{item.hakbeon};
+		</foreach>
+	</delete>	
+
+	<!-- 등록된 대상자인지 체크 -->
+	<select id="checkExist" parameterType="map" resultType="int">
+		select count(*)
+		  from AA_HUNRYEON_DAESANG_M
+		 where NYEONDO = #{nyeondo}
+		   and GWAJEONG_GB = #{gwajeongGb}
+		   and CHASU = #{chasu}
+		   and HAKBEON = #{hakbeon}
+	</select>
+
+	<!-- 대상자 저장 -->
+	<update id="savePerson" parameterType="map">
+		<foreach collection="dataList" item="item" separator=" ">
+			<if test='item.stat == "C"'>
+			insert into AA_HUNRYEON_DAESANG_M
+			(
+			    NYEONDO , GWAJEONG_GB , CHASU, HAKBEON ,
+			    UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
+			    INPUT_ID, INPUT_DT,
+			    DS_IPGYO_YN, DS_SAYU, HAKNYEON,
+			    HAKGUNDAN_CD, HAKGUNDAN_CD_SUB,
+			    IPGYO_SANGTAE, GWAMOK_ISU_YN, BIGO, WITAK_YN
+			)
+			values
+			(
+			    #{item.nyeondo}, #{item.gwajeongGb}, #{item.chasu}, #{item.hakbeon},
+			    #{item.updateId}, SYSTIMESTAMP, #{item.updatePg}, #{item.updateIp},
+			    #{item.inputId}, SYSTIMESTAMP,
+			    #{item.dsIpgyoYn}, #{item.dsSayu}, #{item.haknyeon},
+			    (select HAKGUNDAN_CD from DC_HAKJEOK_M where HAKBEON = #{item.hakbeon}),
+			    (select HAKGUNDAN_CD_SUB from DC_HAKJEOK_M where HAKBEON = #{item.hakbeon}),
+			    decode(#{item.dsIpgyoYn}, 'Y', '01', 'N', '02', ''), #{item.gwamokIsuYn}, #{item.bigo},
+			    #{item.witakYn}
+			);
+			</if>
+			<if test='item.stat == "U"'>
+				update AA_HUNRYEON_DAESANG_M
+				   set DS_IPGYO_YN = #{item.dsIpgyoYn}
+				      ,DS_SAYU = #{item.dsSayu}
+				      ,UPDATE_ID = #{item.updateId}
+				      ,UPDATE_DT = SYSTIMESTAMP
+				      ,UPDATE_PG = #{item.updatePg}
+				      ,UPDATE_IP = #{item.updateIp}
+				      ,GWAMOK_ISU_YN = #{item.gwamokIsuYn}
+				      ,BIGO = #{item.bigo}
+				      ,WITAK_YN = #{item.witakYn}
+				      ,IPGYO_SANGTAE = case when IPGYO_YN = 'Y' THEN IPGYO_SANGTAE else decode(#{item.dsIpgyoYn}, 'Y', '01', 'N', '02', '') end
+				 where NYEONDO = #{item.nyeondo}
+				 and GWAJEONG_GB = #{item.gwajeongGb}
+				 and CHASU = #{item.chasu}
+				 and HAKBEON = #{item.hakbeon};
+			
+				<if test='item.gwamokIsuYn == "N"'>
+					delete from AA_GWAMOK_ISU_M
+					 where NYEONDO = #{item.nyeondo}
+					 and GWAJEONG_GB = #{item.gwajeongGb}
+					 and CHASU = #{item.chasu}
+					 and HAKBEON = #{item.hakbeon};
+				</if>
+			</if>
+		</foreach>
+	</update>	
+
+	<!-- 후보생번호로 학번 가져오기 -->
+	<select id="selectHakbeon" parameterType="map" resultType="String">
+		select HAKBEON
+		  from DC_HAKJEOK_M
+		 where SAGWAN_NO = #{sagwanNo}
+	</select>
+
+	<!-- 엑셀 업로드 -->
+	<update id="uploadExcel" parameterType="map">
+		<foreach collection="dataList" item="item" separator=" ">
+			insert into AA_HUNRYEON_DAESANG_M
+			(
+			    NYEONDO , GWAJEONG_GB , CHASU, HAKBEON ,
+			    UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
+			    INPUT_ID, INPUT_DT,
+			    DS_IPGYO_YN, DS_SAYU, HAKNYEON
+			    HAKGUNDAN_CD_SUB, HAKGUNDAN_CD, IPGYO_SANGTAE
+			    
+			)
+			select  #{s_year}, #{s_gwajeongGb}, #{s_chasu}, #{item.hakbeon},
+				    #{updateId}, SYSTIMESTAMP, #{updatePg}, #{updateIp},
+				    #{inputId}, SYSTIMESTAMP,
+				    UPPER(nvl(#{item.dsIpgyoYn},'N')), #{item.dsSayu}, HAKNYEON,
+				     HAKGUNDAN_CD_SUB, HAKGUNDAN_CD, decode(UPPER(nvl(#{item.dsIpgyoYn},'N')), 'Y', '01', 'N', '02', '')
+			from  DC_HAKJEOK_M
+			where HAKBEON = #{item.hakbeon};
+		</foreach>
+	</update>
+
+	<!-- 일괄생성: 입교처리된 대상자 있는지 확인 -->
+	<select id="checkCountBatch" parameterType="map" resultType="int">
+		select count(*)
+		  from AA_HUNRYEON_DAESANG_M HD
+	     where 1 = 1
+	       and HD.NYEONDO = #{nyeondo}
+	       and HD.GWAJEONG_GB = #{gwajeongGb}
+	       and HD.CHASU = #{chasu}
+	       and HD.IPGYO_YN = 'Y'
+	       and HD.HAKGUNDAN_CD = #{s_hakgundanCd}
+	       and exists (select *
+	     			   from DC_HAKJEOK_M Z
+	     			  where 1 = 1
+	     			    and Z.GWAJEONG_GB = #{gwajeongGb}
+	     			    and Z.HAKJEOKSANGTAE = '11' /* 재학 */
+	     			    and Z.GISU = #{s_gisu}
+	     			    and Z.HAKBEON = HD.HAKBEON)
+	</select>
+
+	<!-- 일괄생성 -->
+	<update id="saveBatch" parameterType="map">
+		<choose>
+			<when test='gwajeongGb == "111"'>
+				delete from AA_HUNRYEON_DAESANG_M
+				 where 1 = 1
+				   and NYEONDO = #{s_year}
+				   and GWAJEONG_GB = #{s_gwajeongGb}
+				   and CHASU = #{s_chasu}
+				   and HAKBEON in (select HAKBEON
+				   					 from DC_HAKJEOK_M
+				   					where 1 = 1
+				   					  and GWAJEONG_GB = #{s_gwajeongGb}
+				   					  and HAKJEOKSANGTAE = '11' /* 재학 */
+				   					  and GISU = #{s_gisu}
+				   					  and HAKGUNDAN_CD = #{s_hakgundanCd});
+				   					  
+				delete from AA_GWAMOK_ISU_M
+				 where 1 = 1
+				   and NYEONDO = #{s_year}
+				   and GWAJEONG_GB = #{s_gwajeongGb}
+				   and CHASU = #{s_chasu}
+				   and HAKBEON in (select HAKBEON
+				   					 from DC_HAKJEOK_M
+				   					where 1 = 1
+				   					  and GWAJEONG_GB = #{s_gwajeongGb}
+				   					  and HAKJEOKSANGTAE = '11' /* 재학 */
+				   					  and GISU = #{s_gisu}
+				   					  and HAKGUNDAN_CD = #{s_hakgundanCd});
+				   					  
+				insert into AA_HUNRYEON_DAESANG_M
+				(
+				    NYEONDO , GWAJEONG_GB , CHASU, HAKBEON ,
+				    UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
+				    INPUT_ID, INPUT_DT,
+				    DS_IPGYO_YN, DS_SAYU, HAKGUNDAN_CD, HAKGUNDAN_CD_SUB,
+				    IPGYO_SANGTAE
+				)
+				select #{s_year}, #{s_gwajeongGb}, #{s_chasu}, HAKBEON,
+					   #{updateId}, SYSTIMESTAMP, #{updatePg}, #{updateIp},
+					   #{inputId}, SYSTIMESTAMP,
+					   'Y', '', HAKGUNDAN_CD, HAKGUNDAN_CD_SUB,
+					   '01'
+				  from DC_HAKJEOK_M
+				 where 1 = 1
+				   and GWAJEONG_GB = #{s_gwajeongGb}
+				   and HAKJEOKSANGTAE = '11' /* 재학 */
+				   and GISU = #{s_gisu}
+				   and HAKGUNDAN_CD = #{s_hakgundanCd};
+	    	</when>
+		    <otherwise>
+				delete from AA_HUNRYEON_DAESANG_M
+				 where 1 = 1
+				   and NYEONDO = #{s_year}
+				   and GWAJEONG_GB = #{s_gwajeongGb}
+				   and CHASU = #{s_chasu}
+				   and HAKBEON in (select HAKBEON
+				   					 from DC_HAKJEOK_M
+				   					where 1 = 1
+				   					  and GWAJEONG_GB = #{s_gwajeongGb}
+				   					  and HAKJEOKSANGTAE = '11' /* 재학 */
+				   					  and GISU = #{s_gisu});
+		
+				delete from AA_GWAMOK_ISU_M
+				 where 1 = 1
+				   and NYEONDO = #{s_year}
+				   and GWAJEONG_GB = #{s_gwajeongGb}
+				   and CHASU = #{s_chasu}
+				   and HAKBEON in (select HAKBEON
+				   					 from DC_HAKJEOK_M
+				   					where 1 = 1
+				   					  and GWAJEONG_GB = #{s_gwajeongGb}
+				   					  and HAKJEOKSANGTAE = '11' /* 재학 */
+				   					  and GISU = #{s_gisu});
+		
+				insert into AA_HUNRYEON_DAESANG_M
+				(
+				    NYEONDO , GWAJEONG_GB , CHASU, HAKBEON ,
+				    UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
+				    INPUT_ID, INPUT_DT,
+				    DS_IPGYO_YN, DS_SAYU, HAKGUNDAN_CD, HAKGUNDAN_CD_SUB,
+				    IPGYO_SANGTAE
+				)
+				select #{s_year}, #{s_gwajeongGb}, #{s_chasu}, HAKBEON,
+					   #{updateId}, SYSTIMESTAMP, #{updatePg}, #{updateIp},
+					   #{inputId}, SYSTIMESTAMP,
+					   'Y', '', HAKGUNDAN_CD, HAKGUNDAN_CD_SUB,
+					   '01'
+				  from DC_HAKJEOK_M
+				 where 1 = 1
+				   and GWAJEONG_GB = #{s_gwajeongGb}
+				   and HAKJEOKSANGTAE = '11' /* 재학 */
+				   and GISU = #{s_gisu};
+		    </otherwise>
+	    </choose>
+	</update>
+	
+	<!-- 훈련대상자 입력기간 여부 가져오기 -->
+	<select id="selectAllowInput" parameterType="map" resultType="egovMap">
+		select decode(count(*), 0, 'N', 'Y') as ALLOW_YN
+		from AA_HUNRYEON_ILJEONG_M
+		where 1=1
+		and   NYEONDO = #{s_year}
+		and   GWAJEONG_GB = #{s_gwajeongGb}
+		and   CHASU = #{s_chasu}
+		and TO_CHAR(SYSDATE, 'YYYYMMDD') between INPUT_START_DT and INPUT_END_DT
+	</select>
+	
+</mapper>

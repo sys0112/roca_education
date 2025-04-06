@@ -1,0 +1,1013 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+<mapper namespace="education.education.training.totalEnlistTraining">
+
+	<!-- 훈련일정별 인원 집계 리스트 가져오기 -->
+	<select id="selectScheduleTotalList" parameterType="map" resultType="egovMap">
+		select A.NYEONDO
+		      ,A.GWAJEONG_GB
+		      ,A.CHASU
+		      ,A.HUNRYEON_NM
+		      ,case when B.GISU is not null then B.GISU
+		      		else null
+		       end as GISU
+		      ,case when B.GISU_NM is not null then B.GISU_NM
+		      		else '합 계'
+		       end as GISU_NM
+		      ,B.ALL_INWON
+		      ,B.M_INWON
+		      ,B.W_INWON
+		      ,A.NYEONDO || A.GWAJEONG_GB || A.HAKNYEON || LPAD(A.BIGO, 5, '0') || A.CHASU as PK_COL
+		
+		      ,GI.A_INWON as GI_A_INWON
+		      ,GI.M_INWON as GI_M_INWON
+		      ,GI.W_INWON as GI_W_INWON
+		
+		      ,IY.A_INWON as IY_A_INWON
+		      ,IY.M_INWON as IY_M_INWON
+		      ,IY.W_INWON as IY_W_INWON
+		
+		      ,YU.A_INWON as YU_A_INWON
+		      ,YU.M_INWON as YU_M_INWON
+		      ,YU.W_INWON as YU_W_INWON
+		
+		      ,HY.A_INWON as HY_A_INWON
+		      ,HY.M_INWON as HY_M_INWON
+		      ,HY.W_INWON as HY_W_INWON
+		
+		      ,MI.A_INWON as MI_A_INWON
+		      ,MI.M_INWON as MI_M_INWON
+		      ,MI.W_INWON as MI_W_INWON
+		
+		      ,JD.A_INWON as JD_A_INWON
+		      ,JD.M_INWON as JD_M_INWON
+		      ,JD.W_INWON as JD_W_INWON
+		  from AA_HUNRYEON_ILJEONG_M A
+		      ,(select A.NYEONDO
+		              ,A.GWAJEONG_GB
+		              ,A.CHASU
+		              ,HJ.GISU
+		              ,case when nvl(HJ.GISU, '') = '' then '미지정' else HJ.GISU || '기' end as GISU_NM
+		              ,count(*) as ALL_INWON
+		              ,count(decode(HJ.SEX_CD, '1', A.HAKBEON, null)) as M_INWON
+		              ,count(decode(HJ.SEX_CD, '2', A.HAKBEON, null)) as W_INWON
+		          from AA_HUNRYEON_DAESANG_M A, DC_HAKJEOK_M HJ
+		         where 1 = 1
+		           and A.HAKBEON = HJ.HAKBEON
+		           and A.NYEONDO = #{s_year}
+		           and A.GWAJEONG_GB = #{s_gwajeongGb}
+		           and A.DS_IPGYO_YN = 'Y'
+		      group by A.NYEONDO, A.GWAJEONG_GB, A.CHASU, HJ.GISU
+		     union all
+		        select A.NYEONDO
+		              ,A.GWAJEONG_GB
+		              ,A.CHASU
+		              ,null as GISU
+		              ,'합 계' as GISU_NM
+		              ,count(*) as A_INWON
+		              ,count(decode(HJ.SEX_CD, '1', A.HAKBEON, null)) as M_INWON
+		              ,count(decode(HJ.SEX_CD, '2', A.HAKBEON, null)) as W_INWON
+		          from AA_HUNRYEON_DAESANG_M A, DC_HAKJEOK_M HJ
+		         where 1 = 1
+		           and A.HAKBEON = HJ.HAKBEON
+		           and A.NYEONDO = #{s_year}::option.S_YEAR
+		           and A.GWAJEONG_GB = #{s_gwajeongGb}
+		           and A.DS_IPGYO_YN = 'Y'
+		      group by A.NYEONDO, A.GWAJEONG_GB, A.CHASU) B
+		      ,(select A.NYEONDO
+		              ,A.GWAJEONG_GB
+		              ,A.CHASU
+		              ,HJ.GISU
+		              ,count(*) as A_INWON
+		              ,count(decode(HJ.SEX_CD, '1', A.HAKBEON, null)) as M_INWON
+		              ,count(decode(HJ.SEX_CD, '2', A.HAKBEON, null)) as W_INWON
+		          from AA_HUNRYEON_DAESANG_M A, DC_HAKJEOK_M HJ
+		         where 1 = 1
+		           and A.HAKBEON = HJ.HAKBEON
+		           and A.NYEONDO = #{s_year}
+		           and A.GWAJEONG_GB = #{s_gwajeongGb}
+		           and A.DS_IPGYO_YN = 'Y'
+		           and A.GWAMOK_ISU_YN = 'Y'
+		      group by A.NYEONDO, A.GWAJEONG_GB, A.CHASU) GI
+		      ,(select A.NYEONDO
+		              ,A.GWAJEONG_GB
+		              ,A.CHASU
+		              ,HJ.GISU
+		              ,count(*) as A_INWON
+		              ,count(decode(HJ.SEX_CD, '1', A.HAKBEON, null)) as M_INWON
+		              ,count(decode(HJ.SEX_CD, '2', A.HAKBEON, null)) as W_INWON
+		          from AA_HUNRYEON_DAESANG_M A, DC_HAKJEOK_M HJ
+		         where 1 = 1
+		           and A.HAKBEON = HJ.HAKBEON
+		           and A.NYEONDO = #{s_year}
+		           and A.GWAJEONG_GB = #{s_gwajeongGb}
+		           and A.BIGO = '1'
+		      group by A.NYEONDO, A.GWAJEONG_GB, A.CHASU) IY
+		      ,(select A.NYEONDO
+		              ,A.GWAJEONG_GB
+		              ,A.CHASU
+		              ,HJ.GISU
+		              ,count(*) as A_INWON
+		              ,count(decode(HJ.SEX_CD, '1', A.HAKBEON, null)) as M_INWON
+		              ,count(decode(HJ.SEX_CD, '2', A.HAKBEON, null)) as W_INWON
+		          from AA_HUNRYEON_DAESANG_M A, DC_HAKJEOK_M HJ
+		         where 1 = 1
+		           and A.HAKBEON = HJ.HAKBEON
+		           and A.NYEONDO = #{s_year}
+		           and A.GWAJEONG_GB = #{s_gwajeongGb}
+		           and A.BIGO = '2'
+		      group by A.NYEONDO, A.GWAJEONG_GB, A.CHASU) YU
+		      ,(select A.NYEONDO
+		              ,A.GWAJEONG_GB
+		              ,A.CHASU
+		              ,HJ.GISU
+		              ,count(*) as A_INWON
+		              ,count(decode(HJ.SEX_CD, '1', A.HAKBEON, null)) as M_INWON
+		              ,count(decode(HJ.SEX_CD, '2', A.HAKBEON, null)) as W_INWON
+		          from AA_HUNRYEON_DAESANG_M A, DC_HAKJEOK_M HJ
+		         where 1 = 1
+		           and A.HAKBEON = HJ.HAKBEON
+		           and A.NYEONDO = #{s_year}
+		           and A.GWAJEONG_GB = #{s_gwajeongGb}
+		           and A.BIGO = '3'
+		      group by A.NYEONDO, A.GWAJEONG_GB, A.CHASU) HY
+		      ,(select A.NYEONDO
+		              ,A.GWAJEONG_GB
+		              ,A.CHASU
+		              ,count(*) as A_INWON
+		              ,count(decode(HJ.SEX_CD, '1', A.HAKBEON, null)) as M_INWON
+		              ,count(decode(HJ.SEX_CD, '2', A.HAKBEON, null)) as W_INWON
+		          from AA_HUNRYEON_DAESANG_M A, DC_HAKJEOK_M HJ
+		         where 1 = 1
+		           and A.HAKBEON = HJ.HAKBEON
+		           and A.NYEONDO = #{s_year}
+		           and A.GWAJEONG_GB = #{s_gwajeongGb}
+		           and nvl(A.DS_IPGYO_YN, 'N') = 'N'
+		      group by A.NYEONDO, A.GWAJEONG_GB, A.CHASU) MI
+		      ,(select A.NYEONDO
+		              ,A.GWAJEONG_GB
+		              ,A.CHASU
+		              ,count(*) as A_INWON
+		              ,count(decode(HJ.SEX_CD, '1', A.HAKBEON, null)) as M_INWON
+		              ,count(decode(HJ.SEX_CD, '2', A.HAKBEON, null)) as W_INWON
+		          from AA_HUNRYEON_DAESANG_M A, DC_HAKJEOK_M HJ
+		         where 1 = 1
+		           and A.HAKBEON = HJ.HAKBEON
+		           and A.NYEONDO = #{s_year}
+		           and A.GWAJEONG_GB = #{s_gwajeongGb}
+		           and A.IPGYO_YN = 'Y'
+		           and A.IPGYO_SANGTAE = '91'
+		      group by A.NYEONDO, A.GWAJEONG_GB, A.CHASU) JD
+		 where 1 = 1
+		   and A.NYEONDO = B.NYEONDO(+)
+		   and A.GWAJEONG_GB = B.GWAJEONG_GB(+)
+		   and A.CHASU = B.CHASU(+)
+		
+		   and A.NYEONDO = GI.NYEONDO(+)
+		   and A.GWAJEONG_GB = GI.GWAJEONG_GB(+)
+		   and A.CHASU = GI.CHASU(+)
+		
+		   and A.NYEONDO = IY.NYEONDO(+)
+		   and A.GWAJEONG_GB = IY.GWAJEONG_GB(+)
+		   and A.CHASU = IY.CHASU(+)
+		
+		   and A.NYEONDO = YU.NYEONDO(+)
+		   and A.GWAJEONG_GB = YU.GWAJEONG_GB(+)
+		   and A.CHASU = YU.CHASU(+)
+		
+		   and A.NYEONDO = HY.NYEONDO(+)
+		   and A.GWAJEONG_GB = HY.GWAJEONG_GB(+)
+		   and A.CHASU = HY.CHASU(+)
+		
+		   and A.NYEONDO = MI.NYEONDO(+)
+		   and A.GWAJEONG_GB = MI.GWAJEONG_GB(+)
+		   and A.CHASU = MI.CHASU(+)
+		
+		   and A.NYEONDO = JD.NYEONDO(+)
+		   and A.GWAJEONG_GB = JD.GWAJEONG_GB(+)
+		   and A.CHASU = JD.CHASU(+)
+		
+		   and A.NYEONDO = #{s_year}
+		   and A.GWAJEONG_GB = #{s_gwajeongGb}
+		   and A.HUNRYEON_GB = #{s_hunryeonGb}
+	</select>
+
+	<!-- 학군단별 인원 집계 리스트 가져오기 -->
+	<select id="selectRntcTotalList" parameterType="map" resultType="egovMap">
+		select A.GWONYEOK_GB
+		      ,A.HAKGUNDAN_CD
+		      ,A.HAKGUNDAN_NM
+		      ,A.GWONYEOK_YN
+		      ,A.SORT_NUM
+		      ,A.PK_COL
+		      ,A.HUNRYEON_NM
+		      ,B.IN_INWON as IN_INWON
+		      ,B.IN_M_INWON as IN_M_INWON
+		      ,B.IN_W_INWON as IN_W_INWON
+		      ,B.NO_INWON as NO_INWON
+		      ,B.NO_M_INWON as NO_M_INWON
+		      ,B.NO_W_INWON as NO_W_INWON
+		  from (select GWONYEOK_GB
+		              ,HAKGUNDAN_CD
+		              ,HAKGUNDAN_NM
+		              ,GWONYEOK_YN
+		              ,SORT_NUM
+		              ,PK_COL
+		              ,HUNRYEON_NM
+		          from (select GWONYEOK_GB
+		                      ,HAKGUNDAN_CD
+		                      ,HAKGUNDAN_NM
+		                      ,GWONYEOK_YN
+		                      ,SORT_NUM
+		                  from RA_HAKGUNDAN_M
+		                 where 1 = 1
+		                   and SAYONG_YN = 'Y') M
+		              ,(select NYEONDO || GWAJEONG_GB || CHASU as PK_COL
+		                      ,HUNRYEON_NM
+		                  from AA_HUNRYEON_ILJEONG_M
+		                 where NYEONDO = #{s_year}
+		                   and GWAJEONG_GB = #{s_gwajeongGb}
+		                   and HUNRYEON_GB = #{s_hunryeonGb})
+		        where 1 = 1) A
+		      ,(select A.NYEONDO || A.GWAJEONG_GB || A.CHASU as PK_COL
+		              ,A.HAKGUNDAN_CD
+		              ,count(decode(nvl(DS_IPGYO_YN, 'N'), 'Y', A.HAKBEON, null)) as IN_INWON
+		              ,count(decode(nvl(DS_IPGYO_YN, 'N'), 'N', A.HAKBEON, null)) as NO_INWON
+		              ,count(case when nvl(DS_IPGYO_YN, 'N') = 'Y' and HJ.SEX_CD = '1' then A.HAKBEON else null end) as IN_M_INWON
+		              ,count(case when nvl(DS_IPGYO_YN, 'N') = 'Y' and HJ.SEX_CD = '2' then A.HAKBEON else null end) as IN_W_INWON
+		              ,count(case when nvl(DS_IPGYO_YN, 'N') = 'N' and HJ.SEX_CD = '1' then A.HAKBEON else null end) as NO_M_INWON
+		              ,count(case when nvl(DS_IPGYO_YN, 'N') = 'N' and HJ.SEX_CD = '2' then A.HAKBEON else null end) as NO_W_INWON
+		          from AA_HUNRYEON_DAESANG_M A, DC_HAKJEOK_M HJ
+		         where 1 = 1
+		           and A.HAKBEON = HJ.HAKBEON
+		           and A.NYEONDO = #{s_year}
+		           and A.GWAJEONG_GB = #{s_gwajeongGb}
+		      group by A.NYEONDO, A.GWAJEONG_GB, A.CHASU, A.HAKGUNDAN_CD) B
+		 where 1 = 1
+		   and A.PK_COL = B.PK_COL(+)
+		   and A.HAKGUNDAN_CD = B.HAKGUNDAN_CD(+)
+	</select>
+	
+	<!-- 학군단별 인원현황 리스트 가져오기 -->
+	<select id="selectRntcList" parameterType="map" resultType="egovMap">
+		select A.GWONYEOK_GB
+			  ,A.HAKGUNDAN_CD
+			  ,A.HAKGUNDAN_NM
+			  ,A.GWONYEOK_YN
+		      ,case when B.GISU is not null then B.GISU
+		              else null
+		       end as GISU
+		      ,case when B.GISU_NM is not null then B.GISU_NM
+		              else '합 계'
+		       end as GISU_NM
+		
+		      ,B.ALL_INWON
+		      ,B.M_INWON
+		      ,B.W_INWON
+		
+		      ,GI.A_INWON as GI_A_INWON
+		      ,GI.M_INWON as GI_M_INWON
+		      ,GI.W_INWON as GI_W_INWON
+		
+		      ,IY.A_INWON as IY_A_INWON
+		      ,IY.M_INWON as IY_M_INWON
+		      ,IY.W_INWON as IY_W_INWON
+		
+		      ,YU.A_INWON as YU_A_INWON
+		      ,YU.M_INWON as YU_M_INWON
+		      ,YU.W_INWON as YU_W_INWON
+		
+		      ,HY.A_INWON as HY_A_INWON
+		      ,HY.M_INWON as HY_M_INWON
+		      ,HY.W_INWON as HY_W_INWON
+		
+		      ,MI.A_INWON as MI_A_INWON
+		      ,MI.M_INWON as MI_M_INWON
+		      ,MI.W_INWON as MI_W_INWON
+		  from (select GWONYEOK_GB, HAKGUNDAN_CD, HAKGUNDAN_NM, GWONYEOK_YN, SORT_NUM
+		          from RA_HAKGUNDAN_M
+		         where 1 = 1
+		           and SAYONG_YN = 'Y') A
+		      ,(select A.HAKGUNDAN_CD
+		              ,HJ.GISU
+		              ,case when nvl(HJ.GISU, '') = '' then '미지정' else HJ.GISU || '기' end as GISU_NM
+		              ,count(*) as ALL_INWON
+		              ,count(decode(HJ.SEX_CD, '1', A.HAKBEON, null)) as M_INWON
+		              ,count(decode(HJ.SEX_CD, '2', A.HAKBEON, null)) as W_INWON
+		          from AA_HUNRYEON_DAESANG_M A, DC_HAKJEOK_M HJ
+		         where 1 = 1
+		           and A.HAKBEON = HJ.HAKBEON
+		           and A.NYEONDO = #{nyeondo}
+		           and A.GWAJEONG_GB = #{gwajeongGb}
+		           and A.CHASU = #{chasu}
+		           and A.DS_IPGYO_YN = 'Y'
+		      group by A.HAKGUNDAN_CD, HJ.GISU
+		     union all
+		        select A.HAKGUNDAN_CD
+		              ,null as GISU
+		              ,'합 계' as GISU_NM
+		              ,count(*) as A_INWON
+		              ,count(decode(HJ.SEX_CD, '1', A.HAKBEON, null)) as M_INWON
+		              ,count(decode(HJ.SEX_CD, '2', A.HAKBEON, null)) as W_INWON
+		          from AA_HUNRYEON_DAESANG_M A, DC_HAKJEOK_M HJ
+		         where 1 = 1
+		           and A.HAKBEON = HJ.HAKBEON
+		           and A.NYEONDO = #{nyeondo}
+		           and A.GWAJEONG_GB = #{gwajeongGb}
+		           and A.CHASU = #{chasu}
+		           and A.DS_IPGYO_YN = 'Y'
+		      group by A.HAKGUNDAN_CD) B
+		      ,(select A.HAKGUNDAN_CD
+		              ,count(*) as A_INWON
+		              ,count(decode(HJ.SEX_CD, '1', A.HAKBEON, null)) as M_INWON
+		              ,count(decode(HJ.SEX_CD, '2', A.HAKBEON, null)) as W_INWON
+		          from AA_HUNRYEON_DAESANG_M A, DC_HAKJEOK_M HJ
+		         where 1 = 1
+		           and A.HAKBEON = HJ.HAKBEON
+		           and A.NYEONDO = #{nyeondo}
+		           and A.GWAJEONG_GB = #{gwajeongGb}
+		           and A.CHASU = #{chasu}
+		           and A.DS_IPGYO_YN = 'Y'
+		           and A.GWAMOK_ISU_YN = 'Y'
+		      group by A.HAKGUNDAN_CD) GI
+		      ,(select A.HAKGUNDAN_CD
+		      		  ,count(*) as A_INWON
+		              ,count(decode(HJ.SEX_CD, '1', A.HAKBEON, null)) as M_INWON
+		              ,count(decode(HJ.SEX_CD, '2', A.HAKBEON, null)) as W_INWON
+		          from AA_HUNRYEON_DAESANG_M A, DC_HAKJEOK_M HJ
+		         where 1 = 1
+		           and A.HAKBEON = HJ.HAKBEON
+		           and A.NYEONDO = #{nyeondo}
+		           and A.GWAJEONG_GB = #{gwajeongGb}
+		           and A.CHASU = #{chasu}
+		           and A.BIGO = '1'
+		      group by A.HAKGUNDAN_CD) IY
+		      ,(select A.HAKGUNDAN_CD
+		      		  ,count(*) as A_INWON
+		              ,count(decode(HJ.SEX_CD, '1', A.HAKBEON, null)) as M_INWON
+		              ,count(decode(HJ.SEX_CD, '2', A.HAKBEON, null)) as W_INWON
+		          from AA_HUNRYEON_DAESANG_M A, DC_HAKJEOK_M HJ
+		         where 1 = 1
+		           and A.HAKBEON = HJ.HAKBEON
+		           and A.NYEONDO = #{nyeondo}
+		           and A.GWAJEONG_GB = #{gwajeongGb}
+		           and A.CHASU = #{chasu}
+		           and A.BIGO = '2'
+		      group by A.HAKGUNDAN_CD) YU
+		      ,(select A.HAKGUNDAN_CD
+		      		  ,count(*) as A_INWON
+		              ,count(decode(HJ.SEX_CD, '1', A.HAKBEON, null)) as M_INWON
+		              ,count(decode(HJ.SEX_CD, '2', A.HAKBEON, null)) as W_INWON
+		          from AA_HUNRYEON_DAESANG_M A, DC_HAKJEOK_M HJ
+		         where 1 = 1
+		           and A.HAKBEON = HJ.HAKBEON
+		           and A.NYEONDO = #{nyeondo}
+		           and A.GWAJEONG_GB = #{gwajeongGb}
+		           and A.CHASU = #{chasu}
+		           and A.BIGO = '3'
+		      group by A.HAKGUNDAN_CD) HY
+		      ,(select A.HAKGUNDAN_CD
+		              ,count(*) as A_INWON
+		              ,count(decode(HJ.SEX_CD, '1', A.HAKBEON, null)) as M_INWON
+		              ,count(decode(HJ.SEX_CD, '2', A.HAKBEON, null)) as W_INWON
+		          from AA_HUNRYEON_DAESANG_M A, DC_HAKJEOK_M HJ
+		         where 1 = 1
+		           and A.HAKBEON = HJ.HAKBEON
+		           and A.NYEONDO = #{nyeondo}
+		           and A.GWAJEONG_GB = #{gwajeongGb}
+		           and A.CHASU = #{chasu}
+		           and nvl(A.DS_IPGYO_YN, 'N') = 'N'
+		      group by A.HAKGUNDAN_CD) MI
+		 where 1 = 1
+		   and A.HAKGUNDAN_CD = B.HAKGUNDAN_CD(+)
+		   and A.HAKGUNDAN_CD = GI.HAKGUNDAN_CD(+)
+		   and A.HAKGUNDAN_CD = IY.HAKGUNDAN_CD(+)
+		   and A.HAKGUNDAN_CD = YU.HAKGUNDAN_CD(+)
+		   and A.HAKGUNDAN_CD = HY.HAKGUNDAN_CD(+)
+		   and A.HAKGUNDAN_CD = MI.HAKGUNDAN_CD(+)
+		   and A.GWONYEOK_GB = #{s_gwonyeokGb}
+		   and A.HAKGUNDAN_CD = #{s_hakgundanCd}
+		order by A.GWONYEOK_GB, A.SORT_NUM, A.HAKGUNDAN_CD
+	</select>
+	
+	<!-- 후보생 리스트 가져오기 -->
+	<select id="selectCadetList" parameterType="map" resultType="egovMap">
+		select A.HAKBEON
+		      ,HJ.SAGWAN_NO
+		      ,HJ.KNAME
+		      ,HJ.GISU
+		      ,HJ.SEONBAL_GISU
+		      ,HJ.HAKNYEON
+		      ,RA.GWONYEOK_GB
+		      ,A.HAKGUNDAN_CD
+		      ,A.HAKGUNDAN_CD_SUB
+		      ,HJ.SEX_CD
+		      ,decode(HJ.SEX_CD, '1', '남', '2', '여') as SEX_NM
+		      ,substring(HJ.BIRTH_DT, 1, 4)||'-'||substring(HJ.BIRTH_DT, 5, 2)||'-'||substring(HJ.BIRTH_DT, 7) as BIRTH_DT
+		      ,A.DS_IPGYO_YN
+		      ,A.DS_SAYU
+		      ,A.GWAMOK_ISU_YN
+		      ,A.BIGO
+		      ,A.IPGYO_YN
+		      ,A.GITA_SAYU
+		      ,to_char(to_date(decode(A.TOESO_DT, '00000000', null, '', null, A.TOESO_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as TOESO_DT
+		  from AA_HUNRYEON_DAESANG_M A, DC_HAKJEOK_M HJ, RA_HAKGUNDAN_M RA
+		 where 1 = 1
+		   and A.HAKBEON = HJ.HAKBEON
+		   and A.HAKGUNDAN_CD = RA.HAKGUNDAN_CD(+)
+		   and A.NYEONDO = #{nyeondo}
+		   and A.GWAJEONG_GB = #{gwajeongGb}
+		   and A.CHASU = #{chasu}
+		   and RA.GWONYEOK_GB = #{s_gwonyeokGb}
+		   and A.HAKGUNDAN_CD = #{s_hakgundanCd}
+		   and A.BIGO = #{s_gita}
+		   and A.IPGYO_SANGTAE = #{s_ipgyoSangtae}
+		order by RA.GWONYEOK_GB, RA.SORT_NUM, A.HAKGUNDAN_CD, A.HAKGUNDAN_CD_SUB, HJ.SAGWAN_NO
+	</select>
+
+	<!-- 과목미이수자 리스트 가져오기 -->
+	<select id="selectIncompleteList" parameterType="map" resultType="egovMap">
+		select A.HAKBEON
+		      ,HJ.SAGWAN_NO
+		      ,HJ.KNAME
+		      ,HJ.GISU
+		      ,HJ.SEONBAL_GISU
+		      ,HJ.HAKNYEON
+		      ,RA.GWONYEOK_GB
+		      ,A.HAKGUNDAN_CD
+		      ,A.HAKGUNDAN_CD_SUB
+		      ,HJ.SEX_CD
+		      ,decode(HJ.SEX_CD, '1', '남', '2', '여') as SEX_NM
+		      ,substring(HJ.BIRTH_DT, 1, 4)||'-'||substring(HJ.BIRTH_DT, 5, 2)||'-'||substring(HJ.BIRTH_DT, 7) as BIRTH_DT
+		      ,A.DS_IPGYO_YN
+		      ,A.DS_SAYU
+		      ,A.GWAMOK_ISU_YN
+		      ,A.BIGO
+		      ,A.IPGYO_YN
+		      ,nvl(C.CNT, 0) as CNT
+		      ,C.GWAMOK_NM
+		  from AA_HUNRYEON_DAESANG_M A
+		      ,DC_HAKJEOK_M HJ
+		      ,RA_HAKGUNDAN_M RA
+		      ,(select A.NYEONDO
+		              ,A.GWAJEONG_GB
+		              ,A.CHASU
+		              ,A.HAKBEON
+		              ,count(*) as CNT
+		              ,GROUP_CONCAT(GWAMOK_NM) as GWAMOK_NM
+		          from AA_GWAMOK_ISU_M A, AA_GWAMOK_C B
+		         where 1 = 1
+		           and A.GWAMOK_CD = B.GWAMOK_CD
+		           and A.NYEONDO = #{nyeondo}
+		           and A.GWAJEONG_GB = #{gwajeongGb}
+		           and A.CHASU = #{chasu}
+		      group by A.NYEONDO, A.GWAJEONG_GB, A.CHASU, A.HAKBEON) C
+		 where 1 = 1
+		   and A.HAKBEON = HJ.HAKBEON
+		   and A.HAKGUNDAN_CD = RA.HAKGUNDAN_CD(+)
+		   and A.NYEONDO = C.NYEONDO(+)
+		   and A.GWAJEONG_GB = C.GWAJEONG_GB(+)
+		   and A.CHASU = C.CHASU(+)
+		   and A.HAKBEON = C.HAKBEON(+)
+		   and A.NYEONDO = #{nyeondo}
+		   and A.GWAJEONG_GB = #{gwajeongGb}
+		   and A.CHASU = #{chasu}
+		   and nvl(A.DS_IPGYO_YN, 'N') = 'Y'
+		   and nvl(A.GWAMOK_ISU_YN, 'N') = 'Y'
+		order by RA.GWONYEOK_GB, RA.SORT_NUM, A.HAKGUNDAN_CD, A.HAKGUNDAN_CD_SUB, HJ.SAGWAN_NO
+	</select>
+	
+	<!-- 권역별 인원현황 리스트 가져오기 -->
+	<select id="selectAreaList" parameterType="map" resultType="egovMap">
+		select A.GWONYEOK_GB
+		      ,case when B.GISU is not null then B.GISU
+		              else null
+		       end as GISU
+		      ,case when B.GISU_NM is not null then B.GISU_NM
+		              else '합 계'
+		       end as GISU_NM
+		
+		      ,B.ALL_INWON
+		      ,B.M_INWON
+		      ,B.W_INWON
+		
+		      ,GI.A_INWON as GI_A_INWON
+		      ,GI.M_INWON as GI_M_INWON
+		      ,GI.W_INWON as GI_W_INWON
+		
+		      ,IY.A_INWON as IY_A_INWON
+		      ,IY.M_INWON as IY_M_INWON
+		      ,IY.W_INWON as IY_W_INWON
+		
+		      ,YU.A_INWON as YU_A_INWON
+		      ,YU.M_INWON as YU_M_INWON
+		      ,YU.W_INWON as YU_W_INWON
+		
+		      ,HY.A_INWON as HY_A_INWON
+		      ,HY.M_INWON as HY_M_INWON
+		      ,HY.W_INWON as HY_W_INWON
+		
+		      ,MI.A_INWON as MI_A_INWON
+		      ,MI.M_INWON as MI_M_INWON
+		      ,MI.W_INWON as MI_W_INWON
+		  from (select SO_CD as GWONYEOK_GB, SORT as SORT_NUM
+		          from CS_COMMON_C
+		         where 1 = 1
+		           and DAE_CD = 'RA010'
+		           and SAYONG_YN = 'Y') A
+		      ,(select R.GWONYEOK_GB
+		              ,HJ.GISU
+		              ,case when nvl(HJ.GISU, '') = '' then '미지정' else HJ.GISU || '기' end as GISU_NM
+		              ,count(*) as ALL_INWON
+		              ,count(decode(HJ.SEX_CD, '1', A.HAKBEON, null)) as M_INWON
+		              ,count(decode(HJ.SEX_CD, '2', A.HAKBEON, null)) as W_INWON
+		          from AA_HUNRYEON_DAESANG_M A, DC_HAKJEOK_M HJ, RA_HAKGUNDAN_M R
+		         where 1 = 1
+		           and A.HAKGUNDAN_CD = R.HAKGUNDAN_CD
+		           and A.HAKBEON = HJ.HAKBEON
+		           and A.NYEONDO = #{nyeondo}
+		           and A.GWAJEONG_GB = #{gwajeongGb}
+		           and A.CHASU = #{chasu}
+		           and A.DS_IPGYO_YN = 'Y'
+		      group by R.GWONYEOK_GB, HJ.GISU
+		     union all
+		        select R.GWONYEOK_GB
+		              ,null as GISU
+		              ,'합 계' as GISU_NM
+		              ,count(*) as A_INWON
+		              ,count(decode(HJ.SEX_CD, '1', A.HAKBEON, null)) as M_INWON
+		              ,count(decode(HJ.SEX_CD, '2', A.HAKBEON, null)) as W_INWON
+		          from AA_HUNRYEON_DAESANG_M A, DC_HAKJEOK_M HJ, RA_HAKGUNDAN_M R
+		         where 1 = 1
+		           and A.HAKGUNDAN_CD = R.HAKGUNDAN_CD
+		           and A.HAKBEON = HJ.HAKBEON
+		           and A.NYEONDO = #{nyeondo}
+		           and A.GWAJEONG_GB = #{gwajeongGb}
+		           and A.CHASU = #{chasu}
+		           and A.DS_IPGYO_YN = 'Y'
+		      group by R.GWONYEOK_GB) B
+		      ,(select R.GWONYEOK_GB
+		              ,count(*) as A_INWON
+		              ,count(decode(HJ.SEX_CD, '1', A.HAKBEON, null)) as M_INWON
+		              ,count(decode(HJ.SEX_CD, '2', A.HAKBEON, null)) as W_INWON
+		          from AA_HUNRYEON_DAESANG_M A, DC_HAKJEOK_M HJ, RA_HAKGUNDAN_M R
+		         where 1 = 1
+		           and A.HAKGUNDAN_CD = R.HAKGUNDAN_CD
+		           and A.HAKBEON = HJ.HAKBEON
+		           and A.NYEONDO = #{nyeondo}
+		           and A.GWAJEONG_GB = #{gwajeongGb}
+		           and A.CHASU = #{chasu}
+		           and A.DS_IPGYO_YN = 'Y'
+		           and A.GWAMOK_ISU_YN = 'Y'
+		      group by R.GWONYEOK_GB) GI
+		      ,(select R.GWONYEOK_GB
+		      		  ,count(*) as A_INWON
+		              ,count(decode(HJ.SEX_CD, '1', A.HAKBEON, null)) as M_INWON
+		              ,count(decode(HJ.SEX_CD, '2', A.HAKBEON, null)) as W_INWON
+		          from AA_HUNRYEON_DAESANG_M A, DC_HAKJEOK_M HJ, RA_HAKGUNDAN_M R
+		         where 1 = 1
+		           and A.HAKGUNDAN_CD = R.HAKGUNDAN_CD
+		           and A.HAKBEON = HJ.HAKBEON
+		           and A.NYEONDO = #{nyeondo}
+		           and A.GWAJEONG_GB = #{gwajeongGb}
+		           and A.CHASU = #{chasu}
+		           and A.BIGO = '1'
+		      group by R.GWONYEOK_GB) IY
+		      ,(select R.GWONYEOK_GB
+		      		  ,count(*) as A_INWON
+		              ,count(decode(HJ.SEX_CD, '1', A.HAKBEON, null)) as M_INWON
+		              ,count(decode(HJ.SEX_CD, '2', A.HAKBEON, null)) as W_INWON
+		          from AA_HUNRYEON_DAESANG_M A, DC_HAKJEOK_M HJ, RA_HAKGUNDAN_M R
+		         where 1 = 1
+		           and A.HAKGUNDAN_CD = R.HAKGUNDAN_CD
+		           and A.HAKBEON = HJ.HAKBEON
+		           and A.NYEONDO = #{nyeondo}
+		           and A.GWAJEONG_GB = #{gwajeongGb}
+		           and A.CHASU = #{chasu}
+		           and A.BIGO = '2'
+		      group by R.GWONYEOK_GB) YU
+		      ,(select R.GWONYEOK_GB
+		      		  ,count(*) as A_INWON
+		              ,count(decode(HJ.SEX_CD, '1', A.HAKBEON, null)) as M_INWON
+		              ,count(decode(HJ.SEX_CD, '2', A.HAKBEON, null)) as W_INWON
+		          from AA_HUNRYEON_DAESANG_M A, DC_HAKJEOK_M HJ, RA_HAKGUNDAN_M R
+		         where 1 = 1
+		           and A.HAKGUNDAN_CD = R.HAKGUNDAN_CD
+		           and A.HAKBEON = HJ.HAKBEON
+		           and A.NYEONDO = #{nyeondo}
+		           and A.GWAJEONG_GB = #{gwajeongGb}
+		           and A.CHASU = #{chasu}
+		           and A.BIGO = '3'
+		      group by R.GWONYEOK_GB) HY
+		      ,(select R.GWONYEOK_GB
+		              ,count(*) as A_INWON
+		              ,count(decode(HJ.SEX_CD, '1', A.HAKBEON, null)) as M_INWON
+		              ,count(decode(HJ.SEX_CD, '2', A.HAKBEON, null)) as W_INWON
+		          from AA_HUNRYEON_DAESANG_M A, DC_HAKJEOK_M HJ, RA_HAKGUNDAN_M R
+		         where 1 = 1
+		           and A.HAKGUNDAN_CD = R.HAKGUNDAN_CD
+		           and A.HAKBEON = HJ.HAKBEON
+		           and A.NYEONDO = #{nyeondo}
+		           and A.GWAJEONG_GB = #{gwajeongGb}
+		           and A.CHASU = #{chasu}
+		           and nvl(A.DS_IPGYO_YN, 'N') = 'N'
+		      group by R.GWONYEOK_GB) MI
+		 where 1 = 1
+		   and A.GWONYEOK_GB = B.GWONYEOK_GB(+)
+		   and A.GWONYEOK_GB = GI.GWONYEOK_GB(+)
+		   and A.GWONYEOK_GB = IY.GWONYEOK_GB(+)
+		   and A.GWONYEOK_GB = YU.GWONYEOK_GB(+)
+		   and A.GWONYEOK_GB = HY.GWONYEOK_GB(+)
+		   and A.GWONYEOK_GB = MI.GWONYEOK_GB(+)
+		   and A.GWONYEOK_GB = #{s_gwonyeokGb}
+		order by A.GWONYEOK_GB, SORT_NUM
+	</select>
+	
+	<!-- 미지정 리스트 가져오기 -->
+	<select id="selectUnspecifiedList" parameterType="map" resultType="egovMap">
+		select HJ.HAKBEON
+		      ,HJ.SAGWAN_NO
+		      ,HJ.KNAME
+		      ,HJ.GISU
+		      ,HJ.SEONBAL_GISU
+		      ,HJ.HAKNYEON
+		      ,RA.GWONYEOK_GB
+		      ,HJ.HAKGUNDAN_CD
+		      ,HJ.HAKGUNDAN_CD_SUB
+		      ,HJ.SEX_CD
+		      ,HJ.HAKJEOKSANGTAE
+		      ,decode(HJ.SEX_CD, '1', '남', '2', '여') as SEX_NM
+		      ,substring(HJ.BIRTH_DT, 1, 4)||'-'||substring(HJ.BIRTH_DT, 5, 2)||'-'||substring(HJ.BIRTH_DT, 7) as BIRTH_DT
+		  from DC_HAKJEOK_M HJ, RA_HAKGUNDAN_M RA
+		 where 1 = 1
+		   and HJ.HAKGUNDAN_CD = RA.HAKGUNDAN_CD(+)
+		   and not exists (select *
+		   					 from AA_HUNRYEON_DAESANG_M A
+		   					 	 ,AA_HUNRYEON_ILJEONG_M Z
+		   					where Z.NYEONDO = A.NYEONDO
+		   					  and Z.GWAJEONG_GB = A.GWAJEONG_GB
+		   					  and Z.CHASU = A.CHASU
+		   					  and Z.NYEONDO = #{nyeondo}
+		   					  and Z.GWAJEONG_GB = #{gwajeongGb}
+		   					  and Z.HUNRYEON_GB = #{s_hunryeonGb}
+		   					  and A.HAKBEON = HJ.HAKBEON)
+		   and HJ.GWAJEONG_GB = #{s_gwajeongGb}
+		   and RA.GWONYEOK_GB = #{s_gwonyeokGb}
+		   and RA.HAKGUNDAN_CD = #{s_hakgundanCd}
+		   and HJ.HAKJEOKSANGTAE = #{s_hakjeoksangtae}
+		   and HJ.HAKJEOKSANGTAE not in('21', '31')
+		order by RA.GWONYEOK_GB, RA.SORT_NUM, HJ.HAKGUNDAN_CD, HJ.HAKGUNDAN_CD_SUB, HJ.SAGWAN_NO
+	</select>
+	
+	<!-- 중복 등록자 리스트 가져오기 -->
+	<select id="selectDupList" parameterType="map" resultType="egovMap">
+		select HJ.HAKBEON
+		      ,HJ.SAGWAN_NO
+		      ,HJ.KNAME
+		      ,HJ.GISU
+		      ,HJ.SEONBAL_GISU
+		      ,HJ.HAKNYEON
+		      ,RA.GWONYEOK_GB
+		      ,HJ.HAKGUNDAN_CD
+		      ,HJ.HAKGUNDAN_CD_SUB
+		      ,HJ.SEX_CD
+		      ,HJ.HAKJEOKSANGTAE
+		      ,decode(HJ.SEX_CD, '1', '남', '2', '여') as SEX_NM
+		      ,substring(HJ.BIRTH_DT, 1, 4)||'-'||substring(HJ.BIRTH_DT, 5, 2)||'-'||substring(HJ.BIRTH_DT, 7) as BIRTH_DT
+		      ,RA.SORT_NUM
+		      ,count(*) as CNT
+		      ,GROUP_CONCAT(Z.HUNRYEON_NM SEPARATOR ', ') as HUNRYEON_NM
+		  from DC_HAKJEOK_M HJ, RA_HAKGUNDAN_M RA
+		  	  ,AA_HUNRYEON_DAESANG_M A
+		 	  ,AA_HUNRYEON_ILJEONG_M Z
+		 where Z.NYEONDO = A.NYEONDO
+		   and Z.GWAJEONG_GB = A.GWAJEONG_GB
+		   and Z.CHASU = A.CHASU
+		   and Z.NYEONDO = #{nyeondo}
+		   and Z.GWAJEONG_GB = #{gwajeongGb}
+		   and Z.HUNRYEON_GB = #{s_hunryeonGb}
+		   and A.HAKBEON = HJ.HAKBEON
+		   and HJ.HAKGUNDAN_CD = RA.HAKGUNDAN_CD(+)
+		   and HJ.GWAJEONG_GB = #{s_gwajeongGb}
+		   and RA.GWONYEOK_GB = #{s_gwonyeokGb}
+		   and RA.HAKGUNDAN_CD = #{s_hakgundanCd}
+		   and HJ.HAKJEOKSANGTAE = #{s_hakjeoksangtae}
+		group by HJ.HAKBEON
+		      ,HJ.SAGWAN_NO
+		      ,HJ.KNAME
+		      ,HJ.GISU
+		      ,HJ.SEONBAL_GISU
+		      ,HJ.HAKNYEON
+		      ,RA.GWONYEOK_GB
+		      ,HJ.HAKGUNDAN_CD
+		      ,HJ.HAKGUNDAN_CD_SUB
+		      ,HJ.SEX_CD
+		      ,HJ.HAKJEOKSANGTAE
+		      ,RA.SORT_NUM
+		      ,decode(HJ.SEX_CD, '1', '남', '2', '여')
+		      ,substring(HJ.BIRTH_DT, 1, 4)||'-'||substring(HJ.BIRTH_DT, 5, 2)||'-'||substring(HJ.BIRTH_DT, 7)
+		having count(*) > 1
+		order by RA.GWONYEOK_GB, RA.SORT_NUM, HJ.HAKGUNDAN_CD, HJ.HAKGUNDAN_CD_SUB, HJ.SAGWAN_NO
+	</select>
+	
+	<!-- 대대별 인원 집계 리스트 가져오기 -->
+	<select id="selectbattalionList" parameterType="map" resultType="egovMap">
+		select A.NYEONDO
+		      ,A.GWAJEONG_GB
+		      ,A.CHASU
+		      ,A.DAEDAE_CD
+		      ,A.DAEDAE_NM
+		      ,A.DAEDAE_GB
+		      ,nvl(B.M_INWON, 0) as M_INWON
+		      ,nvl(B.W_INWON, 0) as W_INWON
+		      ,nvl(B.A_INWON, 0) as A_INWON
+		  from AA_DAEDAE_M A
+		      ,(select HD.NYEONDO
+		              ,HD.GWAJEONG_GB
+		              ,HD.CHASU
+		              ,HD.PS_DAEDAE
+		              ,sum(decode(HJ.SEX_CD, '1', 1, 0)) as M_INWON
+		              ,sum(decode(HJ.SEX_CD, '2', 1, 0)) as W_INWON
+		              ,count(*) as A_INWON
+		          from AA_HUNRYEON_DAESANG_M HD
+		              ,DC_HAKJEOK_M HJ
+		              ,RA_HAKGUNDAN_M D
+		         where 1 = 1
+		           and HD.HAKBEON = HJ.HAKBEON
+		           and HJ.HAKGUNDAN_CD = D.HAKGUNDAN_CD(+)
+		           and HD.NYEONDO = #{nyeondo}
+		           and HD.GWAJEONG_GB = #{gwajeongGb}
+		           and HD.CHASU = #{chasu}
+		      group by HD.NYEONDO, HD.GWAJEONG_GB, HD.CHASU, HD.PS_DAEDAE
+		     union all
+		        select HD.NYEONDO
+		              ,HD.GWAJEONG_GB
+		              ,HD.CHASU
+		              ,HD.PS_JUNGDAE
+		              ,sum(decode(HJ.SEX_CD, '1', 1, 0)) as M_INWON
+		              ,sum(decode(HJ.SEX_CD, '2', 1, 0)) as W_INWON
+		              ,count(*) as A_INWON
+		          from AA_HUNRYEON_DAESANG_M HD
+		              ,DC_HAKJEOK_M HJ
+		              ,RA_HAKGUNDAN_M D
+		         where 1 = 1
+		           and HD.HAKBEON = HJ.HAKBEON
+		           and HJ.HAKGUNDAN_CD = D.HAKGUNDAN_CD(+)
+		           and HD.NYEONDO = #{nyeondo}
+		           and HD.GWAJEONG_GB = #{gwajeongGb}
+		           and HD.CHASU = #{chasu}
+		      group by HD.NYEONDO, HD.GWAJEONG_GB, HD.CHASU, HD.PS_JUNGDAE) B
+		 where A.NYEONDO = B.NYEONDO(+)
+		   and A.GWAJEONG_GB = B.GWAJEONG_GB(+)
+		   and A.CHASU = B.CHASU(+)
+		   and A.DAEDAE_CD = B.PS_DAEDAE(+)
+		   and A.NYEONDO = #{nyeondo}
+		   and A.GWAJEONG_GB = #{gwajeongGb}
+		   and A.CHASU = #{chasu}
+		   and A.DAEDAE_GB in ('01', '02')
+		   and ((#{s_selGb} = '01' and A.DAEDAE_GB = '01')
+		    or  (#{s_selGb} = '02' and 1 = 1))
+		order by A.DAEDAE_CD
+	</select>	
+	
+		
+	
+	
+	<!-- 대상자 삭제 -->
+	<delete id="deletePerson" parameterType="map">
+		<foreach collection="dataList" item="item" separator=" ">
+			delete from AA_HUNRYEON_DAESANG_M
+			 where NYEONDO = #{item.nyeondo}
+			 and GWAJEONG_GB = #{item.gwajeongGb}
+			 and CHASU = #{item.chasu}
+			 and HAKBEON = #{item.hakbeon};
+
+			delete from AA_GWAMOK_ISU_M
+			 where NYEONDO = #{item.nyeondo}
+			 and GWAJEONG_GB = #{item.gwajeongGb}
+			 and CHASU = #{item.chasu}
+			 and HAKBEON = #{item.hakbeon};
+		</foreach>
+	</delete>	
+
+	<!-- 등록된 대상자인지 체크 -->
+	<select id="checkExist" parameterType="map" resultType="int">
+		select count(*)
+		  from AA_HUNRYEON_DAESANG_M
+		 where NYEONDO = #{nyeondo}
+		   and GWAJEONG_GB = #{gwajeongGb}
+		   and CHASU = #{chasu}
+		   and HAKBEON = #{hakbeon}
+	</select>
+
+	<!-- 대상자 저장 -->
+	<update id="savePerson" parameterType="map">
+		<foreach collection="dataList" item="item" separator=" ">
+			<if test='item.stat == "C"'>
+			insert into AA_HUNRYEON_DAESANG_M
+			(
+			    NYEONDO , GWAJEONG_GB , CHASU, HAKBEON ,
+			    UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
+			    INPUT_ID, INPUT_DT,
+			    DS_IPGYO_YN, DS_SAYU, HAKNYEON,
+			    HAKGUNDAN_CD, HAKGUNDAN_CD_SUB,
+			    IPGYO_SANGTAE, GWAMOK_ISU_YN, BIGO, WITAK_YN
+			)
+			values
+			(
+			    #{item.nyeondo}, #{item.gwajeongGb}, #{item.chasu}, #{item.hakbeon},
+			    #{item.updateId}, SYSTIMESTAMP, #{item.updatePg}, #{item.updateIp},
+			    #{item.inputId}, SYSTIMESTAMP,
+			    #{item.dsIpgyoYn}, #{item.dsSayu}, #{item.haknyeon},
+			    (select HAKGUNDAN_CD from DC_HAKJEOK_M where HAKBEON = #{item.hakbeon}),
+			    (select HAKGUNDAN_CD_SUB from DC_HAKJEOK_M where HAKBEON = #{item.hakbeon}),
+			    decode(#{item.dsIpgyoYn}, 'Y', '01', 'N', '02', ''), #{item.gwamokIsuYn}, #{item.bigo},
+			    #{item.witakYn}
+			);
+			</if>
+			<if test='item.stat == "U"'>
+				update AA_HUNRYEON_DAESANG_M
+				   set DS_IPGYO_YN = #{item.dsIpgyoYn}
+				      ,DS_SAYU = #{item.dsSayu}
+				      ,UPDATE_ID = #{item.updateId}
+				      ,UPDATE_DT = SYSTIMESTAMP
+				      ,UPDATE_PG = #{item.updatePg}
+				      ,UPDATE_IP = #{item.updateIp}
+				      ,GWAMOK_ISU_YN = #{item.gwamokIsuYn}
+				      ,BIGO = #{item.bigo}
+				      ,WITAK_YN = #{item.witakYn}
+				      ,IPGYO_SANGTAE = case when IPGYO_YN = 'Y' THEN IPGYO_SANGTAE else decode(#{item.dsIpgyoYn}, 'Y', '01', 'N', '02', '') end
+				 where NYEONDO = #{item.nyeondo}
+				 and GWAJEONG_GB = #{item.gwajeongGb}
+				 and CHASU = #{item.chasu}
+				 and HAKBEON = #{item.hakbeon};
+			
+				<if test='item.gwamokIsuYn == "N"'>
+					delete from AA_GWAMOK_ISU_M
+					 where NYEONDO = #{item.nyeondo}
+					 and GWAJEONG_GB = #{item.gwajeongGb}
+					 and CHASU = #{item.chasu}
+					 and HAKBEON = #{item.hakbeon};
+				</if>
+			</if>
+		</foreach>
+	</update>	
+
+	<!-- 후보생번호로 학번 가져오기 -->
+	<select id="selectHakbeon" parameterType="map" resultType="String">
+		select HAKBEON
+		  from DC_HAKJEOK_M
+		 where SAGWAN_NO = #{sagwanNo}
+	</select>
+
+	<!-- 엑셀 업로드 -->
+	<update id="uploadExcel" parameterType="map">
+		<foreach collection="dataList" item="item" separator=" ">
+			insert into AA_HUNRYEON_DAESANG_M
+			(
+			    NYEONDO , GWAJEONG_GB , CHASU, HAKBEON ,
+			    UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
+			    INPUT_ID, INPUT_DT,
+			    DS_IPGYO_YN, DS_SAYU, HAKNYEON
+			    HAKGUNDAN_CD_SUB, HAKGUNDAN_CD, IPGYO_SANGTAE
+			    
+			)
+			select  #{s_year}, #{s_gwajeongGb}, #{s_chasu}, #{item.hakbeon},
+				    #{updateId}, SYSTIMESTAMP, #{updatePg}, #{updateIp},
+				    #{inputId}, SYSTIMESTAMP,
+				    UPPER(nvl(#{item.dsIpgyoYn},'N')), #{item.dsSayu}, HAKNYEON,
+				     HAKGUNDAN_CD_SUB, HAKGUNDAN_CD, decode(UPPER(nvl(#{item.dsIpgyoYn},'N')), 'Y', '01', 'N', '02', '')
+			from  DC_HAKJEOK_M
+			where HAKBEON = #{item.hakbeon};
+		</foreach>
+	</update>
+
+	<!-- 일괄생성: 입교처리된 대상자 있는지 확인 -->
+	<select id="checkCountBatch" parameterType="map" resultType="int">
+		select count(*)
+		  from AA_HUNRYEON_DAESANG_M HD
+	     where 1 = 1
+	       and HD.NYEONDO = #{nyeondo}
+	       and HD.GWAJEONG_GB = #{gwajeongGb}
+	       and HD.CHASU = #{chasu}
+	       and HD.IPGYO_YN = 'Y'
+	       and HD.HAKGUNDAN_CD = #{s_hakgundanCd}
+	       and exists (select *
+	     			   from DC_HAKJEOK_M Z
+	     			  where 1 = 1
+	     			    and Z.GWAJEONG_GB = #{gwajeongGb}
+	     			    and Z.HAKJEOKSANGTAE = '11' /* 재학 */
+	     			    and Z.GISU = #{s_gisu}
+	     			    and Z.HAKBEON = HD.HAKBEON)
+	</select>
+
+	<!-- 일괄생성 -->
+	<update id="saveBatch" parameterType="map">
+		<choose>
+			<when test='gwajeongGb == "111"'>
+				delete from AA_HUNRYEON_DAESANG_M
+				 where 1 = 1
+				   and NYEONDO = #{s_year}
+				   and GWAJEONG_GB = #{s_gwajeongGb}
+				   and CHASU = #{s_chasu}
+				   and HAKBEON in (select HAKBEON
+				   					 from DC_HAKJEOK_M
+				   					where 1 = 1
+				   					  and GWAJEONG_GB = #{s_gwajeongGb}
+				   					  and HAKJEOKSANGTAE = '11' /* 재학 */
+				   					  and GISU = #{s_gisu}
+				   					  and HAKGUNDAN_CD = #{s_hakgundanCd});
+				   					  
+				delete from AA_GWAMOK_ISU_M
+				 where 1 = 1
+				   and NYEONDO = #{s_year}
+				   and GWAJEONG_GB = #{s_gwajeongGb}
+				   and CHASU = #{s_chasu}
+				   and HAKBEON in (select HAKBEON
+				   					 from DC_HAKJEOK_M
+				   					where 1 = 1
+				   					  and GWAJEONG_GB = #{s_gwajeongGb}
+				   					  and HAKJEOKSANGTAE = '11' /* 재학 */
+				   					  and GISU = #{s_gisu}
+				   					  and HAKGUNDAN_CD = #{s_hakgundanCd});
+				   					  
+				insert into AA_HUNRYEON_DAESANG_M
+				(
+				    NYEONDO , GWAJEONG_GB , CHASU, HAKBEON ,
+				    UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
+				    INPUT_ID, INPUT_DT,
+				    DS_IPGYO_YN, DS_SAYU, HAKGUNDAN_CD, HAKGUNDAN_CD_SUB,
+				    IPGYO_SANGTAE
+				)
+				select #{s_year}, #{s_gwajeongGb}, #{s_chasu}, HAKBEON,
+					   #{updateId}, SYSTIMESTAMP, #{updatePg}, #{updateIp},
+					   #{inputId}, SYSTIMESTAMP,
+					   'Y', '', HAKGUNDAN_CD, HAKGUNDAN_CD_SUB,
+					   '01'
+				  from DC_HAKJEOK_M
+				 where 1 = 1
+				   and GWAJEONG_GB = #{s_gwajeongGb}
+				   and HAKJEOKSANGTAE = '11' /* 재학 */
+				   and GISU = #{s_gisu}
+				   and HAKGUNDAN_CD = #{s_hakgundanCd};
+	    	</when>
+		    <otherwise>
+				delete from AA_HUNRYEON_DAESANG_M
+				 where 1 = 1
+				   and NYEONDO = #{s_year}
+				   and GWAJEONG_GB = #{s_gwajeongGb}
+				   and CHASU = #{s_chasu}
+				   and HAKBEON in (select HAKBEON
+				   					 from DC_HAKJEOK_M
+				   					where 1 = 1
+				   					  and GWAJEONG_GB = #{s_gwajeongGb}
+				   					  and HAKJEOKSANGTAE = '11' /* 재학 */
+				   					  and GISU = #{s_gisu});
+		
+				delete from AA_GWAMOK_ISU_M
+				 where 1 = 1
+				   and NYEONDO = #{s_year}
+				   and GWAJEONG_GB = #{s_gwajeongGb}
+				   and CHASU = #{s_chasu}
+				   and HAKBEON in (select HAKBEON
+				   					 from DC_HAKJEOK_M
+				   					where 1 = 1
+				   					  and GWAJEONG_GB = #{s_gwajeongGb}
+				   					  and HAKJEOKSANGTAE = '11' /* 재학 */
+				   					  and GISU = #{s_gisu});
+		
+				insert into AA_HUNRYEON_DAESANG_M
+				(
+				    NYEONDO , GWAJEONG_GB , CHASU, HAKBEON ,
+				    UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
+				    INPUT_ID, INPUT_DT,
+				    DS_IPGYO_YN, DS_SAYU, HAKGUNDAN_CD, HAKGUNDAN_CD_SUB,
+				    IPGYO_SANGTAE
+				)
+				select #{s_year}, #{s_gwajeongGb}, #{s_chasu}, HAKBEON,
+					   #{updateId}, SYSTIMESTAMP, #{updatePg}, #{updateIp},
+					   #{inputId}, SYSTIMESTAMP,
+					   'Y', '', HAKGUNDAN_CD, HAKGUNDAN_CD_SUB,
+					   '01'
+				  from DC_HAKJEOK_M
+				 where 1 = 1
+				   and GWAJEONG_GB = #{s_gwajeongGb}
+				   and HAKJEOKSANGTAE = '11' /* 재학 */
+				   and GISU = #{s_gisu};
+		    </otherwise>
+	    </choose>
+	</update>
+	
+	<!-- 훈련대상자 입력기간 여부 가져오기 -->
+	<select id="selectAllowInput" parameterType="map" resultType="egovMap">
+		select decode(count(*), 0, 'N', 'Y') as ALLOW_YN
+		from AA_HUNRYEON_ILJEONG_M
+		where 1=1
+		and   NYEONDO = #{s_year}
+		and   GWAJEONG_GB = #{s_gwajeongGb}
+		and   CHASU = #{s_chasu}
+		and TO_CHAR(SYSDATE, 'YYYYMMDD') between INPUT_START_DT and INPUT_END_DT
+	</select>
+	
+</mapper>
