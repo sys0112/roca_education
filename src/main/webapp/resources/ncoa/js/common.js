@@ -387,6 +387,9 @@ $.fn.setCommonCodeList = function(params) {
 			var labelField = params.labelField || 'name';
 			var valueField = params.valueField || 'code';
 			
+			// 조회값 파라미터에 셋팅 (caller에서 참조할 수 있도록)
+			params.dataList = resultList;
+
 			$.each(resultList, function(index, item) {
 				selectbox.append("<option value='" + item[valueField] + "'>" + item[labelField] + "</option>");
 			});
