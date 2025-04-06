@@ -651,7 +651,9 @@
 			}
 		},
 		selectList04 : function() {
+			/*
 			
+			*/
 			const param = {
 						nyeondo: $('#registerTraining').find("#s_year").val(),
 						gwajeongGb: $('#registerTraining').find("#s_gwajeongGb").val(),
@@ -662,46 +664,38 @@
 						sJeChulYn: $('#registerTraining').find("#s_submitYn").val(),
 						sDaedaeCd: $('#registerTraining').find("#s_psDaedae").val(),
 						sJungdaeCd: $('#registerTraining').find("#s_psJungdae").val(),
-						sJeChulYn: $('#registerTraining').find("#s_submitYn").val(),
 						sSodaeCd: $('#registerTraining').find("#s_psSodae").val(),
 						sBundaeCd: $('#registerTraining').find("#s_psBundae").val(),
 						sUserId: $('#registerTraining').find("#s_userId").val(),
-						type: registerTraining.candidatorType
+
+						
 					};
+			const testParam = {
+				nyeondo: "2020",
+				gwaJeongGb: "111",
+				chasu: "1",
+				gwamokCd: "00016",         
+				gwajeCd: "00",              
+				sebuGwajeCd: "00000",       
+				sJeChulYn: "N",
+				sDaedaeCd: "01000000",
+				sJungdaeCd: "01010000",
+				sSodaeCd: "01010100",
+				sBundaeCd: "01010101",
+				sUserId: ""                
+			};
+			// console.log("param:", param);
+			console.log("test param:", param);
 
-			console.log("param:", param);
-
-			if(registerTraining.inputMethod == "02"){
-				registerTraining.isRank = true;
-			}else{
-				registerTraining.isRank = false;
-			}
+			// if(registerTraining.inputMethod == "02"){
+			// 	registerTraining.isRank = true;
+			// }else{
+			// 	registerTraining.isRank = false;
+			// }
 
 			var ajaxOption = {
 				url : contextRoot + "/assessment/assessment/grade/registerTraining/selectCandidatorList.do",
-				data : {
-					nyeondo: $('#registerTraining').find("#s_year").val(),
-					gwajeongGb: $('#registerTraining').find("#s_gwajeongGb").val(),
-					chasu: $('#registerTraining').find("#s_hunryeonChasu").val(),
-					gwamokCd: registerTraining.gwamokCd,
-					gwajeCd: registerTraining.gwajeCd,
-					includeRankNm: registerTraining.isRank,
-					sebuGwajeCd: registerTraining.sebuGwajeCd,
-					sDaedaeCd: $('#registerTraining').find("#s_psDaedae").val(),
-					sJungdaeCd: $('#registerTraining').find("#s_psJungdae").val(),
-					sJeChulYn: $('#registerTraining').find("#s_submitYn").val(),
-					sSodaeCd: $('#registerTraining').find("#s_psSodae").val(),
-					sBundaeCd: $('#registerTraining').find("#s_psBundae").val(),
-					type: registerTraining.candidatorType
-					// nyeondo: '2020',
-					// gwaJeongGb: '111',
-					// chasu: '1',
-					// gwamokCd: '00016',
-					// gwajeCd: '04',
-					// sebuGwajeCd: '04002',
-					// sJeChulYn: 'Y',
-					// type: 'rank'
-				},
+				data : testParam,
 				success : function(responseData) {
 					console.log("success:",responseData);
 				},
