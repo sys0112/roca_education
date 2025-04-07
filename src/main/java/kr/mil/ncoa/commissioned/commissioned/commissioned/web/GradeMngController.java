@@ -61,7 +61,7 @@ public class GradeMngController {
 	
 	// 임관성적 리스트 가져오기
 	@RequestMapping(value ="/commissioned/commissioned/commissioned/gradeMng/selectImgwanList.do")
-	public @ResponseBody ReturnHashMap selectSubjectList(ParamMap paramMap) {
+	public @ResponseBody ReturnHashMap selectImgwanList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
 		// 사용자권한 처리

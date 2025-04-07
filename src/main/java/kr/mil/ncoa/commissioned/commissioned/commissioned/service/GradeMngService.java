@@ -23,7 +23,7 @@ public class GradeMngService {
 
 	private final String SQLNAMESPACE = "commissioned.commissioned.commissioned.gradeMng.";
 	
-	// 과정별 평가과목 리스트 가져오기
+	// 임관성적 리스트 가져오기
 	public ReturnHashMap selectImgwanList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 		

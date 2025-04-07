@@ -119,6 +119,7 @@ $(document).ready(function() {
 	     daeCd  	 : 'DC010'
 	    ,sayongYn 	 : "Y"
 	    ,item02		 : "Y"
+    	,item07		 : "Y"
 	    ,callbackFunc : function() {
 	    	// 훈련명 조회
 		    $('#commissionedGradeMng').find('#s_hunryeonChasu').setCommonCodeList({
@@ -346,7 +347,7 @@ var commissionedGradeMng = {
 		commissionedGradeMng.grid01.setSelectionModel(new Slick.RowSelectionModel({ selectActiveRow: false }));
 
 		commissionedGradeMng.resizer01 = new Slick.Plugins.Resizer({
-		 	container: '#educationTotalCourse-myContainer01', // DOM element selector, can be an ID or a class name
+		 	container: '#commissionedGradeMng-myContainer01', // DOM element selector, can be an ID or a class name
 		
 		     // optionally define some padding and dimensions
 		     rightPadding: 0,    // defaults to 0
@@ -491,6 +492,19 @@ var commissionedGradeMng = {
 		
 		// 첫번째 Row 선택
 		commissionedGradeMng.grid01.setActiveCell(0, 0);
+	},
+	
+	//---------------------------------------------------
+	// Excel 저장
+	//---------------------------------------------------
+	excel01 : function() {
+		if (commissionedGradeMng.grid01.data.items.length == 0) {
+			warningModal.show("확인", "저장할 데이터가 없습니다.");
+		} else {
+						
+			exportExcelForGrid("임관성적 리스트", commissionedGradeMng.grid01.getColumns(), commissionedGradeMng.dataView01.getItems(), commissionedGradeMng.menuInfo);
+		
+		}
 	},
 }
 </script>
