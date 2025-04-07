@@ -90,7 +90,7 @@
 						<div class="ms-1">훈련일정별 인원 집계</div>
 					</div>
 				</div>
-				<div class="col-sm text-end" id="rowCnt01">총 0 건</div>
+				<div class="col-sm text-end" id="rowCnt02">총 0 건</div>
 			</div>
 			<div class="row align-items-center">
 				<div class="col-sm d-flex" id="educationRegisterEnlistTraining-myContainer02">

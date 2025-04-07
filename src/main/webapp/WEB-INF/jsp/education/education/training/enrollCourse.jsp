@@ -99,7 +99,7 @@
 					<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnSave02"><i class="bx bx-save"></i>저장</button>									
 					<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnDelete02"><i class="bx bx-eraser"></i>삭제</button>									
 				</div>
-				<div class="col-sm text-end" id="rowCnt01">총 0 건</div>
+				<div class="col-sm text-end" id="rowCnt02">총 0 건</div>
 			</div>
 			<div class="row align-items-center">
 				<div class="col-sm d-flex" id="educationEnrollCourse-myContainer02">
