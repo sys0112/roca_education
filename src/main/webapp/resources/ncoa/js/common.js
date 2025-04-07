@@ -515,6 +515,8 @@ $.fn.sethakgunCodeList = function(params) {
 // form 입력 데이터를 오브젝트로 반환
 $.fn.serializeFormData = function() {
 	var form = $(this);
+	// disabled 제거
+	var disabled = form.find(":input:disabled").removeAttr("disabled");
     var arr = form.serializeArray();
     var data = {};
     
@@ -528,6 +530,9 @@ $.fn.serializeFormData = function() {
     		data[el.name] += "," + el.value;
     	}
     });
+
+	// disabled 복원
+	disabled.attr("disabled", "disabled");
 
     return data;
 }
