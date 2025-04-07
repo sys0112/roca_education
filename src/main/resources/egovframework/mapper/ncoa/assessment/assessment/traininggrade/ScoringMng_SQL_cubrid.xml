@@ -37,122 +37,211 @@
 	</select>
 	
 	
+
+	<update id="saveScoringMng" parameterType="map">
+		<foreach collection="dataList" item="item" separator=";">
+			<if test='item.gwamokJeokyongYn == "Y"'>
+				<if test='item.gwamokStat == "+"'>
+					INSERT INTO AA_GAESEOLGWAMOK_M
+					(
+					    NYEONDO, GWAJEONG_GB, CHASU, GWAMOK_CD,
+					    UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
+					    INPUT_ID, INPUT_DT,
+					    BAEJEOM, BIGO
+					)
+					VALUES
+					(
+					    #{item.nyeondo}, #{item.gwajeongGb}, #{item.chasu}, #{item.gwamokCd},
+						#{item.updateId} ,SYSTIMESTAMP, #{item.updatePg}, #{item.updateIp}, #{item.inputId}, SYSTIMESTAMP,		    
+					    #{item.bejeom}, #{item.bigo}
+					)	
+					<if test='item.gwamokCd == "00056"'>
+						INSERT INTO AA_GWAJE_M
+						(
+						    NYEONDO, GWAJEONG_GB, CHASU,
+						    GWAMOK_CD, GWAJE_CD,
+						    UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
+						    INPUT_ID, INPUT_DT,
+						    GWAJE_NO, GWAJE_NM, BAEJEOM, BIGO
+						)
+						VALUES
+						(
+						    #{s_year}, #{s_gwajeongGb}, #{s_hunryeonChasu},
+						    #{row_gwamokCd},
+						    (SELECT LPAD(NVL(MAX(GWAJE_CD), 0) + 1, 2, '0')
+						       FROM AA_GWAJE_M
+						      WHERE NYEONDO = #{item.nyeondo}
+						        AND GWAJEONG_GB = #{item.gwajeongGb}
+						        AND CHASU = #{item.chasu}
+						        AND GWAMOK_CD = #{item.gwamokCd}),
+							#{item.updateId} ,SYSTIMESTAMP, #{item.updatePg}, #{item.updateIp}, #{item.inputId}, SYSTIMESTAMP,
+						    1, #{item.gwamokNm}, #{item.baejeom}, #{item.bigo}
+						)			
+					</if>					
+				</if>
+				<if test='item.gwamokStat != "+"'>
+					UPDATE AA_GAESEOLGWAMOK_M
+					   SET UPDATE_ID = #{item.updateId}
+					      ,UPDATE_DT = SYSTIMESTAMP
+					      ,UPDATE_PG = #{item.updatePg}
+					      ,UPDATE_IP = #{item.updateIp}
+					      ,BAEJEOM = #{item.baejeom}
+					      ,BIGO = #{item.bigo}
+					 WHERE 1 = 1
+					   AND NYEONDO = #{item.nyeondo}
+					   AND GWAJEONG_GB = #{item.gwajeongGb}
+					   AND CHASU = #{item.chasu}
+					   AND GWAMOK_CD = #{item.gwamokCd}			
+					   
+					<if test='item.gwamokCd == "00056"'>
+					    UPDATE AA_GWAJE_M
+					       SET BAEJEOM = #{item.baejeom}
+					          ,BIGO = #{item.bigo}
+					          ,UPDATE_ID = #{item.updateId}
+					          ,UPDATE_DT = SYSTIMESTAMP
+					          ,UPDATE_PG = #{item.updatePg}
+					          ,UPDATE_IP = #{item.updateIp}
+					     WHERE 1 = 1
+					       AND NYEONDO = #{item.nyeondo}
+					       AND GWAJEONG_GB = #{item.gwajeongGb}
+					       AND CHASU = #{item.chasu}
+					       AND GWAMOK_CD = #{item.gwamokCd}		
+					</if>					   	
+				</if>						
+
+			</if>
+			<if test='item.gwamokJeokyongYn == "N"'>
+				<if test='item.gwamokCd == "00033"'>
+					delete from AA_SANGBEOL_RANK_M
+					 where 1 = 1
+				       AND NYEONDO = #{item.nyeondo}
+				       AND GWAJEONG_GB = #{item.gwajeongGb}
+				       AND CHASU = #{item.chasu}					
+				</if>
+				<if test='item.gwamokCd == "00036"'>
+					delete from AA_HAENGGUN_RANK_M
+						 where 1 = 1
+				       AND NYEONDO = #{item.nyeondo}
+				       AND GWAJEONG_GB = #{item.gwajeongGb}
+				       AND CHASU = #{item.chasu}			
+				</if>	
+				<if test='item.gwamokCd == "00039"'>
+					delete from AA_CHERYEOK_GIJUN_M
+						 where 1 = 1
+				       AND NYEONDO = #{item.nyeondo}
+				       AND GWAJEONG_GB = #{item.gwajeongGb}
+				       AND CHASU = #{item.chasu}
+				</if>			
+				<if test='item.gwamokCd == "00056"'>
+					delete from AA_GWAJE_M
+						 where 1 = 1
+				       AND NYEONDO = #{item.nyeondo}
+				       AND GWAJEONG_GB = #{item.gwajeongGb}
+				       AND CHASU = #{item.chasu}
+				       AND GWAMOK_CD = #{item.gwamokCd}	  
+				</if>	
+				
+				delete from AA_GAESEOLGWAMOK_M
+					 where 1 = 1
+			       AND NYEONDO = #{item.nyeondo}
+			       AND GWAJEONG_GB = #{item.gwajeongGb}
+			       AND CHASU = #{item.chasu}
+			       AND GWAMOK_CD = #{item.gwamokCd}	 													
+
+			</if>
+		</foreach>
+	</update>	
+		
+
+	<!-- 모달창 타이틀 가져오기 -->
+	<select id="selectScoreMngModal" parameterType="map" resultType="egovMap">
+		select A.NYEONDO
+		      ,A.GWAJEONG_GB
+		      ,A.CHASU
+		      ,A.GWAMOK_CD
+		      ,B.GWAMOK_NM
+		      ,A.BAEJEOM
+		      ,A.BIGO
+		      ,A.PANJEONG_METHOD
+		      ,A.PANJEONG_METHOD as OLD_PANJEONG_METHOD
+		  from AA_GAESEOLGWAMOK_M A
+		  	  ,AA_GWAMOK_C B
+		 where 1 = 1
+		   and A.GWAMOK_CD = B.GWAMOK_CD
+		   and A.NYEONDO = #{nyeondo}
+		   and A.GWAJEONG_GB = #{gwajeongGb}
+		   and A.CHASU = #{chasu}
+		   and A.GWAMOK_CD = #{gwamokCd}
+	</select>
 	
+	<!-- 모달창 리스트 가져오기 -->
+	<select id="selectScoreMngModalList" parameterType="map" resultType="egovMap">
+		select SO_CD
+		      ,CODE_NM
+		      ,B.BAEJEOM_BIYUL
+		      ,case when B.RANK_CD is not null then '*'
+		            else '+'
+		       end as INPUT_STAT
+		      ,round((select BAEJEOM
+				        from AA_GAESEOLGWAMOK_M Z
+				       where Z.NYEONDO = #{nyeondo}
+						 and Z.GWAJEONG_GB = #{gwajeongGb}
+						 and Z.CHASU = #{chasu}
+						 and Z.GWAMOK_CD = #{gwamokCd}) * (B.BAEJEOM_BIYUL / 100), 3) as HS_JEOMSU
+		  from CS_COMMON_C A
+		  	   left outer join AA_HAENGGUN_RANK_M B on A.SO_CD = B.RANK_CD
+				   and B.NYEONDO = #{nyeondo}
+				   and B.GWAJEONG_GB = #{gwajeongGb}
+				   and B.CHASU = #{chasu}
+		 where 1 = 1
+		   and DAE_CD = 'AA997'
+		   and ITEM03 = #{panjeongMethod}
+		   and SAYONG_YN = 'Y'
+		order by SORT, SO_CD
+	</select>	
 	
-	<insert  id="insertScoringMngi000" parameterType="map">
-		INSERT INTO AA_GAESEOLGWAMOK_M
-		(
-		    NYEONDO, GWAJEONG_GB, CHASU, GWAMOK_CD,
-		    UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
-		    INPUT_ID, INPUT_DT,
-		    BAEJEOM, BIGO
-		)
-		VALUES
-		(
-		    #{s_year}, #{s_gwajeongGb}, #{s_hunryeonChasu}, #{s_gamokCd},
-			#{updateId} ,SYSTIMESTAMP, #{updatePg}, #{updateIp}, #{inputId}, SYSTIMESTAMP,		    
-		    #{s_bejeom}, #{s_bigo}
-		)
-	</insert>	
+	<update id="saveScoringMngModal" parameterType="map">
 	
-	<insert id="insertScoringMngi056" parameterType="map">
+		update AA_GAESEOLGWAMOK_M
+		   set PANJEONG_METHOD = #{panjeongMethod}
+		where 1 = 1
+		   and NYEONDO = #{nyeondo}
+		   and GWAJEONG_GB = #{gwajeongGb}
+		   and CHASU = #{chasu}
+		   and GWAMOK_CD = #{gwamokCd};
 	
-		INSERT INTO AA_GWAJE_M
-		(
-		    NYEONDO, GWAJEONG_GB, CHASU,
-		    GWAMOK_CD, GWAJE_CD,
-		    UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
-		    INPUT_ID, INPUT_DT,
-		    GWAJE_NO, GWAJE_NM, BAEJEOM, BIGO
-		)
-		VALUES
-		(
-		    #{s_year}, #{s_gwajeongGb}, #{s_hunryeonChasu},
-		    #{row_gwamokCd},
-		    (SELECT LPAD(NVL(MAX(GWAJE_CD), 0) + 1, 2, '0')
-		       FROM AA_GWAJE_M
-		      WHERE NYEONDO = #{s_year}
-		        AND GWAJEONG_GB = #{s_gwajeongGb}
-		        AND CHASU = #{s_hunryeonChasu}
-		        AND GWAMOK_CD = #{s_gwamokCd}),
-			#{updateId} ,SYSTIMESTAMP, #{updatePg}, #{updateIp}, #{inputId}, SYSTIMESTAMP,
-		    1, #{s_gwamokNm}, #{s_baejeom}, #{s_bigo}
-		)	
-	</insert>
-	
-	<update id="updateScoringMngu000" parameterType="map">
-		UPDATE AA_GAESEOLGWAMOK_M
-		   SET UPDATE_ID = #{updateId}
-		      ,UPDATE_DT = SYSTIMESTAMP
-		      ,UPDATE_PG = #{updatePg}
-		      ,UPDATE_IP = #{updateIp}
-		      ,BAEJEOM = #{s_baejeom}
-		      ,BIGO = #{s_bigo}
-		 WHERE 1 = 1
-		   AND NYEONDO = #{s_year}
-		   AND GWAJEONG_GB = #{s_gwajeongGb}
-		   AND CHASU = #{s_chasu}
-		   AND GWAMOK_CD = #{s_gwamokCd}
+	    DELETE FROM AA_HAENGGUN_RANK_M
+	    WHERE 1 = 1
+	      AND NYEONDO = #{nyeondo}
+	      AND GWAJEONG_GB = #{gwajeongGb}
+	      AND CHASU = #{chasu};
+	      
 	</update>	
 	
-	<update id="updateScoringMngu056" parameterType="map">
-	    UPDATE AA_GWAJE_M
-	       SET BAEJEOM = #{s_baejeom}
-	          ,BIGO = #{s_bigo}
-	          ,UPDATE_ID = #{updateId}
-	          ,UPDATE_DT = SYSTIMESTAMP
-	          ,UPDATE_PG = #{updatePg}
-	          ,UPDATE_IP = #{updateIp}
-	     WHERE 1 = 1
-	       AND NYEONDO = #{s_year}
-	       AND GWAJEONG_GB = #{s_gwajeongGb}
-	       AND CHASU = #{s_chasu}
-	       AND GWAMOK_CD = #{s_gwamokCd}
+	<update id="saveScoringMngModalList" parameterType="map">
+	    <foreach collection="dataList" item="item" separator=";">
+	        INSERT INTO AA_HAENGGUN_RANK_M
+	        (
+	            NYEONDO, GWAJEONG_GB, CHASU,
+	            RANK_CD,
+	            UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
+	            INPUT_ID, INPUT_DT,
+	            BAEJEOM_BIYUL
+	        )
+	        VALUES
+	        (
+	            #{item.nyeondo}, #{item.gwajeongGb}, #{item.chasu},
+	            #{item.soCd},
+	            #{item.updateId}, SYSTIMESTAMP, #{item.updatePg}, #{item.updateIp},
+	            #{item.inputId}, SYSTIMESTAMP,
+	            #{item.baejeomBiyul}
+	        )
+	    </foreach>
 	</update>
 	
-
-	<!-- 주차 삭제 -->
-	<delete id="deleteScoringMngd033" parameterType="map" >
-		delete from AA_SANGBEOL_RANK_M
-		 where 1 = 1
-	       AND NYEONDO = #{s_year}
-	       AND GWAJEONG_GB = #{s_gwajeongGb}
-	       AND CHASU = #{s_hunryeonChasu}
-	</delete>		
-	
-	<delete id="deleteScoringMngd036" parameterType="map" >
-		delete from AA_HAENGGUN_RANK_M
-			 where 1 = 1
-	       AND NYEONDO = #{s_year}
-	       AND GWAJEONG_GB = #{s_gwajeongGb}
-	       AND CHASU = #{s_hunryeonChasu}
-	</delete>	
-	
-	<delete id="deleteScoringMngd039" parameterType="map" >
-		delete from AA_CHERYEOK_GIJUN_M
-			 where 1 = 1
-	       AND NYEONDO = #{s_year}
-	       AND GWAJEONG_GB = #{s_gwajeongGb}
-	       AND CHASU = #{s_hunryeonChasu}
-	</delete>	
-	
-	<delete id="deleteScoringMngd056" parameterType="map" >
-		delete from AA_GWAJE_M
-			 where 1 = 1
-	       AND NYEONDO = #{s_year}
-	       AND GWAJEONG_GB = #{s_gwajeongGb}
-	       AND CHASU = #{s_hunryeonChasu}
-	       AND GWAMOK_CD = #{s_gwamokCd}	       
-	</delete>
-	
-	<delete id="deleteScoringMngd555" parameterType="map" >
-		delete from AA_GAESEOLGWAMOK_M
-			 where 1 = 1
-	       AND NYEONDO = #{s_year}
-	       AND GWAJEONG_GB = #{s_gwajeongGb}
-	       AND CHASU = #{s_hunryeonChasu}
-	       AND GWAMOK_CD = #{s_gwamokCd}	       
-	</delete>	
-		
+	<!-- 
+	ALTER TABLE AA_HAENGGUN_RANK_M MODIFY RANK_CD VARCHAR(6);
+	ALTER TABLE AA_HAENGGUN_RANK_M MODIFY UPDATE_PG VARCHAR(200);
+	 -->
 
 </mapper>
