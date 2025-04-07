@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+<mapper namespace="commissioned.commissioned.commissioned.gradeMng">
+	<!-- 임관성적 리스트 가져오기 -->
+	<select id="selectImgwanList" parameterType="map" resultType="egovMap">
+		select A.NYEONDO
+		      ,A.GWAJEONG_GB
+		      ,A.HAKBEON
+		      ,B.SAGWAN_NO
+		      ,B.KNAME
+		      ,A.GISU
+		      ,A.GWONYEOK_GB
+		      ,A.HAKGUNDAN_CD
+		      ,H.HAKGUNDAN_NM
+		      ,A.DAEHAK_CD
+		      ,A.DAEHAK_NM
+		      ,A.JEOE_YN
+		      ,A.JEOE_SAYU
+		      ,A.IMPYEONG_RST
+		      ,A.IMPYEONG_GWAMOK
+		      ,A.JEOKBU_DAESANG_YN
+		      ,A.JEOKBU_RST
+		      ,A.SINWON_RST
+		      ,A.SINGEOM_RST
+		      ,A.JOLEOP_RST
+		      ,A.BYEONGGWA_CD
+		      ,A.GUNBEON
+		      ,A.GYEOLGWA_GB
+		      ,A.MARINE_YN
+		      ,A.IMGWAN_GYEGEUP
+		      ,A.BIGO
+		      ,C.SUNWI
+		      ,C.JEOMSU
+		      ,C.MANJEOM
+		      ,C.GR3_SUM_IPYEONG
+		      ,C.GR4_SUM_IPYEONG
+		      ,C.GR3_WIN_IPYEONG
+		      ,C.GR4_WIN_IPYEONG
+		      ,C.GR3_FIR_GYONAE
+		      ,C.GR4_FIR_GYONAE
+		      ,C.GR3_SEC_GYONAE
+		      ,C.GR4_SEC_GYONAE
+		      ,C.GUNSA_JEOMSU
+		  from GC_IMGWANDAESANG_M A left outer join DC_HAKJEOK_M B on A.HAKBEON = B.HAKBEON
+		                             left outer join GC_IMGWANSEONGJEOK_M C on A.NYEONDO = C.NYEONDO and A.GWAJEONG_GB = C.GWAJEONG_GB and A.HAKBEON = C.HAKBEON
+		                             left outer join RA_HAKGUNDAN_M H on A.HAKGUNDAN_CD = H.HAKGUNDAN_CD
+		 where 1 = 1
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
+			and A.NYEONDO = #{s_year}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+			and A.GWAJEONG_GB = #{s_gwajeongGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwonyeokGb)">
+			and A.GWONYEOK_GB= #{s_gwonyeokGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hakgundanCd)">
+			and A.HAKGUNDAN_CD = #{s_hakgundanCd}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jeoeYn)">
+			and A.JEOE_YN = #{s_jeoeYn}
+		</if>
+		order by A.GWONYEOK_GB, A.HAKGUNDAN_CD, KNAME
+	</select>
+</mapper>

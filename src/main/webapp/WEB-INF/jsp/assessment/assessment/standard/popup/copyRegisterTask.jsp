@@ -78,7 +78,6 @@ $(function() {
 	// 모달 팝업 열림 이벤트
 	$("#copyRegisterTaskModal").on('shown.bs.modal', function() {
 		const param = copyRegisterTaskModal.paramItem;
-		console.log(param);
 		// 1. input 값 세팅
 		$('#s_year').val(param.g_year);
 		$('#s_gwajeongGb').val(param.g_gwajeongGb).trigger('change');
@@ -241,7 +240,6 @@ var copyRegisterTaskModal = {
 	// 확인 버튼
 	//---------------------------------------------------
 	confirm : async function() {
-		console.log("시작");
 		const $modal = $('#copyRegisterTaskModal');
 		// 값 설정
 		$modal.find('#s_gwajeongGbNm').val($modal.find('#s_gwajeongGb option:checked').text());
@@ -273,10 +271,8 @@ var copyRegisterTaskModal = {
 	    }
 	},
 	CopyRegisterTaskCallback01 : async function(responseData) {
-		console.log("responseData : ", responseData);
 		const $modal = $('#copyRegisterTaskModal');
 		if (responseData.resultCode == "0") {
-			console.log("0");
 			try {
 				const copyResult = await $.ajax({
 					url : contextRoot + "/assessment/assessment/standard/registerTask/copyRegisterTask.do",
@@ -292,7 +288,6 @@ var copyRegisterTaskModal = {
 		        dangerModal.show("오류", "대상자 생성 중 오류가 발생했습니다.");
 			}
 		} else if (responseData.resultCode == "1") {
-			console.log("1");
 			try {
 				$("#confirmModal").modal("hide"); // 혹시 안 닫혀 있으면 닫기
 				
@@ -311,7 +306,6 @@ var copyRegisterTaskModal = {
 		        dangerModal.show("오류", "대상자 생성 중 오류가 발생했습니다.");
 			}
 		} else {
-			console.log("2");
 			dangerModal.show("확인", responseData.resultMsg);
 		}
 	},
