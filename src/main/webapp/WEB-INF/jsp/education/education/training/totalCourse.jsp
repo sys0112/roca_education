@@ -591,7 +591,11 @@ var educationTotalCourse = {
 	//---------------------------------------------------
 	selectList01 : function() {
 		var item = $('#educationTotalCourse').find('#searchForm').serializeFormData()
-		
+
+		// disabled input 수동 설정
+		item.s_gwonyeokGb = $('#educationTotalCourse').find('#s_gwonyeokGb').val();
+		item.s_hakgundanCd = $('#educationTotalCourse').find('#s_hakgundanCd').val();
+
 		// 검색조건: 훈련명
 		if (item.s_chasu == "") {
 			warningModal.show("확인", "훈련명을 선택 하십시오.");
@@ -635,7 +639,11 @@ var educationTotalCourse = {
 	//---------------------------------------------------
 	rowAdd01 : function() {
 		var item = $('#educationTotalCourse').find('#searchForm').serializeFormData()
-		
+
+		// disabled input 수동 설정
+		item.s_gwonyeokGb = $('#educationTotalCourse').find('#s_gwonyeokGb').val();
+		item.s_hakgundanCd = $('#educationTotalCourse').find('#s_hakgundanCd').val();
+
 		// 검색조건: 훈련명
 		if (item.s_chasu == "") {
 			warningModal.show("확인", "훈련명을 선택 하십시오.");
@@ -812,7 +820,12 @@ var educationTotalCourse = {
 	//---------------------------------------------------
 	batch : function() {
 		// 파라미터 설정
-		var item = $('#educationTotalCourse').find('#searchForm').serializeFormData()
+		var item = $('#educationTotalCourse').find('#searchForm').serializeFormData();
+		
+		// disabled input 수동 설정
+		item.s_gwonyeokGb = $('#educationTotalCourse').find('#s_gwonyeokGb').val();
+		item.s_hakgundanCd = $('#educationTotalCourse').find('#s_hakgundanCd').val();
+		
 		batchTotalCourseModal.paramItem = item;
 		
 		// 일괄생성 모달 열기
@@ -924,8 +937,12 @@ var educationTotalCourse = {
 	// 엑셀업로드
 	//---------------------------------------------------
 	uploadExcel : function() {
-		var item = $('#educationTotalCourse').find('#searchForm').serializeFormData()
+		var item = $('#educationTotalCourse').find('#searchForm').serializeFormData();
 		
+		// disabled input 수동 설정
+		item.s_gwonyeokGb = $('#educationTotalCourse').find('#s_gwonyeokGb').val();
+		item.s_hakgundanCd = $('#educationTotalCourse').find('#s_hakgundanCd').val();
+
 		var regexp = new RegExp("(.*?)\.(xls|xlsx$)");
 		var maxSize = 1048576*10; // 10MB
 		
@@ -986,8 +1003,12 @@ var educationTotalCourse = {
 	// 입력기간 체크
 	//---------------------------------------------------
 	allowInputYn : async function(func, param) {
-		var item = $('#educationTotalCourse').find('#searchForm').serializeFormData()
-		
+		var item = $('#educationTotalCourse').find('#searchForm').serializeFormData();
+
+		// disabled input 수동 설정
+		item.s_gwonyeokGb = $('#educationTotalCourse').find('#s_gwonyeokGb').val();
+		item.s_hakgundanCd = $('#educationTotalCourse').find('#s_hakgundanCd').val();
+
 		// 훈련대상자 입력기간 여부 가져오기
 		var result = await $.ajax({
 			url : contextRoot + "/education/education/training/totalCourse/selectAllowInput.do",

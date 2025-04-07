@@ -195,9 +195,10 @@ $(document).ready(function() {
 		educationRegisterEnlistTraining.initGridAll();
 
 		// 검색조건: 훈련명 설정
-		var item = $('#educationRegisterEnlistTraining').find('#searchForm').serializeFormData()
+		var item = $('#educationRegisterEnlistTraining').find('#searchForm').serializeFormData();
 		// disabled input 수동 설정
 		item.s_gwajeongGb = $('#educationRegisterEnlistTraining').find('#s_gwajeongGb').val();
+		item.s_hakgundanCd = $('#educationRegisterEnlistTraining').find('#s_hakgundanCd').val();
 		var params = {
            	url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
            	,valueField  : 'sValue'
@@ -567,10 +568,11 @@ var educationRegisterEnlistTraining = {
 	// 리스트 조회
 	//---------------------------------------------------
 	selectList01 : function() {
-		var item = $('#educationRegisterEnlistTraining').find('#searchForm').serializeFormData()
+		var item = $('#educationRegisterEnlistTraining').find('#searchForm').serializeFormData();
 		
 		// disabled input 수동 설정
 		item.s_gwajeongGb = $('#educationRegisterEnlistTraining').find('#s_gwajeongGb').val();
+		item.s_hakgundanCd = $('#educationRegisterEnlistTraining').find('#s_hakgundanCd').val();
 		
 		// 검색조건: 훈련구분
 		if (item.s_hunryeonGb == "") {
@@ -621,10 +623,11 @@ var educationRegisterEnlistTraining = {
 	},
 
 	selectList02 : function() {
-		var item = $('#educationRegisterEnlistTraining').find('#searchForm').serializeFormData()
+		var item = $('#educationRegisterEnlistTraining').find('#searchForm').serializeFormData();
 		
 		// disabled input 수동 설정
 		item.s_gwajeongGb = $('#educationRegisterEnlistTraining').find('#s_gwajeongGb').val();
+		item.s_hakgundanCd = $('#educationRegisterEnlistTraining').find('#s_hakgundanCd').val();
 
 		var ajaxOption = {
 				url : contextRoot + "/education/education/training/registerEnlistTraining/selectTotalList.do",
