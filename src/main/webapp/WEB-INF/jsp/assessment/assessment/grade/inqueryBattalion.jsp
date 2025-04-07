@@ -353,16 +353,17 @@ var assessmentInqueryBattalion = {
     if (assessmentInqueryBattalion.dataView01) assessmentInqueryBattalion.dataView01.destroy();
     if (assessmentInqueryBattalion.grid01) assessmentInqueryBattalion.grid01.destroy();
 
+ 
+
     // Define the columns to match the fields in the resultList
-    assessmentInqueryBattalion.columns01 = [
-    	{ id: "no", name: "No.", field: "no", minWidth: 60, cssClass: "text-center", resizable: false, sortable: false, editor: Slick.Editors.Text },
-    	{ id: "gyobeon", name: "교번", field: "gyobeon", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
-    	{ id: "kname", name: "성명", field: "kname", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
-    	{ id: "sagwanNo", name: "후보생번호", field: "sagwanNo", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
-    	{ id: "hakgundanNm", name: "학군단", field: "hakgundanNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
-    	{ id: "toesoYnNm", name: "중도퇴소", field: "toesoYnNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
-    	{ id: "hwansanJeomsu", name: "환산산점수", field: "hwansanJeomsu", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
-	];
+    //assessmentInqueryBattalion.columns01 = [
+    //	{ id: "no", name: "No.", field: "no", minWidth: 60, cssClass: "text-center", resizable: false, sortable: false, editor: Slick.Editors.Text },
+    //	{ id: "gyobeon", name: "교번", field: "gyobeon", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
+    //	{ id: "kname", name: "성명", field: "kname", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
+    //	{ id: "sagwanNo", name: "후보생번호", field: "sagwanNo", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
+    //	{ id: "hakgundanNm", name: "학군단", field: "hakgundanNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
+    //	{ id: "toesoYnNm", name: "중도퇴소", field: "toesoYnNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
+	//];
 
     // Instantiate SlickGrid and SlickDataView
     assessmentInqueryBattalion.dataView01 = new Slick.Data.DataView({ inlineFilters: true });
@@ -381,33 +382,6 @@ var assessmentInqueryBattalion = {
 	},
 	
 	
-	initGrid02: function() {
-	    if (assessmentInqueryBattalion.dataView02) assessmentInqueryBattalion.dataView02.destroy();
-	    if (assessmentInqueryBattalion.grid02) assessmentInqueryBattalion.grid02.destroy();
-
-	    // Define the columns to match the fields in the resultList
-	    assessmentInqueryBattalion.columns02 = [
-	    	{ id: "no", name: "No.", field: "no", minWidth: 60, cssClass: "text-center", resizable: false, sortable: false, editor: Slick.Editors.Text },
-	    	{ id: "gyobeon", name: "교번", field: "gyobeon", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
-	    	{ id: "kname", name: "성명", field: "kname", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
-	    	{ id: "sagwanNo", name: "후보생번호", field: "sagwanNo", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
-		];
-
-	    // Instantiate SlickGrid and SlickDataView
-	    assessmentInqueryBattalion.dataView02 = new Slick.Data.DataView({ inlineFilters: true });
-	    assessmentInqueryBattalion.grid02 = new Slick.Grid("#assessmentInqueryBattalion-myGrid02", assessmentInqueryBattalion.dataView02, assessmentInqueryBattalion.columns02, assessmentInqueryBattalion.options02);
-	    assessmentInqueryBattalion.grid02.setSelectionModel(new Slick.RowSelectionModel());
-
-	    // Resizer plugin for grid resizing
-	    assessmentInqueryBattalion.resizer02 = new Slick.Plugins.Resizer({
-	        container: '#assessmentInqueryBattalion-myContainer02',
-	        rightPadding: 0,
-	        bottomPadding: 90,
-	        minHeight: 180,
-	        minWidth: 300
-	    });
-	    assessmentInqueryBattalion.grid02.registerPlugin(assessmentInqueryBattalion.resizer02);
-		},
 	
 	
 	//---------------------------------------------------
@@ -437,6 +411,22 @@ var assessmentInqueryBattalion = {
 	    console.log("결과 리스트_selectInqueryBattalionList1:", resultList);    // 결과 리스트 확인
        
 	    assessmentInqueryBattalion.data01 = resultList;
+	    
+	    const transposedData = [];
+	    
+	    const fields = [
+	    	{ id: "no", name: "No.", field: "no", minWidth: 60, cssClass: "text-center", resizable: false, sortable: false, editor: Slick.Editors.Text },
+	    	{ id: "gyobeon", name: "교번", field: "gyobeon", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
+	    	{ id: "kname", name: "성명", field: "kname", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
+	    	{ id: "sagwanNo", name: "후보생번호", field: "sagwanNo", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
+	    	{ id: "hakgundanNm", name: "학군단", field: "hakgundanNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
+	    	{ id: "toesoYnNm", name: "중도퇴소", field: "toesoYnNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
+	    	{ id: "gwamokNm", name: "gwamokNm", field: "gwamokNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
+	    	{ id: "gwajeNo", name: "gwajeNo", field: "gwajeNo", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
+	    	{ id: "sebuGwajeNo", name: "sebuGwajeNo", field: "sebuGwajeNo", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
+	    	{ id: "hwansanJeomsu", name: "환산점수", field: "hwansanJeomsu", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
+	    ];
+	    
 
 	    for (var i = 0; i < assessmentInqueryBattalion.data01.length; i++) {
 
@@ -446,9 +436,33 @@ var assessmentInqueryBattalion = {
 	        
 	       
 	    }
+	    
+	    fields.forEach(field => {
+	        const row = { id: field.name }; // 첫 번째 열: 항목 이름
+	        for (let i = 0; i < resultList.length; i++) {
+	            row[`name${i+1}`] = resultList[i][field.id];
+	        }
+	        transposedData.push(row);
+	    });
+	    
+	    // 전치된 컬럼 정의
+	    const columns = [{ id: "항목", name: "항목", field: "항목", minWidth: 100, cssClass: "text-center" }];
+	    for (let i = 0; i < transposedData.length; i++) {
+	        columns.push({
+	            id: `학생${i+1}`,
+	            name: `${i+1}번`,
+	            field: `학생${i+1}`,
+	            minWidth: 100,
+	            cssClass: "text-center"
+	        });
+	    }
+	    
+	    console.log("transposedData:", transposedData);
+	    console.log("columns:", columns);
 
 	    console.log("Mapped selectInquerySubjectList1:", assessmentInqueryBattalion.data01); // Check the final mapped data
 	    
+	    assessmentInqueryBattalion.columns01 = 
 	    assessmentInqueryBattalion.dataView01.beginUpdate();
 	    assessmentInqueryBattalion.dataView01.setItems(assessmentInqueryBattalion.data01);
 	    assessmentInqueryBattalion.dataView01.endUpdate();
@@ -458,49 +472,6 @@ var assessmentInqueryBattalion = {
 	},
 	
 	
-	selectList02 : function() {
-	    var ajaxOption = {
-	        url : contextRoot + "/assessment/assessment/grade/selectInqueryBattalionList2.do",
-	        data : { 
-	        	chasu: $('#assessmentInqueryBattalion').find("#s_hunryeonChasu").val(),
-	        	year: $('#assessmentInqueryBattalion').find("#s_year").val(),
-	        	gwamokCd: $('#assessmentInqueryBattalion').find("#s_gwamokCd").val(),
-	        	gwajeonggb: $('#assessmentInqueryBattalion').find("#s_gwajeongGb").val(),
-	        	s_psDaedae: $('#assessmentInqueryBattalion').find("#s_psDaedae").val(),
-	        	s_psJungdae: $('#assessmentInqueryBattalion').find("#s_psJungdae").val(),
-	        	s_psSodae: $('#assessmentInqueryBattalion').find("#s_psSodae").val(),
-	        	s_jechulYn: $('#assessmentInqueryBattalion').find("#s_jechulYn").val(),
-	        	s_toesoYn: $('#assessmentInqueryBattalion').find("#s_toesoYn").val(),
-	        },
-	        success : assessmentInqueryBattalion.selectListCallback02
-	    };
-	    ajaxRequest(ajaxOption);
-	},
-	
-	selectListCallback02 : function(responseData, resultList) {
-	    console.log("응답 데이터_selectInqueryBattalionList2:", responseData);  // 응답 데이터 확인
-	    console.log("결과 리스트_selectInqueryBattalionList2:", resultList);    // 결과 리스트 확인
-       
-	    assessmentInqueryBattalion.data02 = resultList;
-
-	    for (var i = 0; i < assessmentInqueryBattalion.data02.length; i++) {
-
-	    	assessmentInqueryBattalion.data02[i].stat = "R";
-	    	assessmentInqueryBattalion.data02[i].id = "id_" + i;
-	    	assessmentInqueryBattalion.data02[i].no = i + 1; // Set the "No." field for display
-	        
-	       
-	    }
-
-	    console.log("Mapped selectInquerySubjectList2:", assessmentInqueryBattalion.data02); // Check the final mapped data
-	    
-	    assessmentInqueryBattalion.dataView02.beginUpdate();
-	    assessmentInqueryBattalion.dataView02.setItems(assessmentInqueryBattalion.data02);
-	    assessmentInqueryBattalion.dataView02.endUpdate();
-	    
-	    assessmentInqueryBattalion.grid02.setFocus();
-	    assessmentInqueryBattalion.grid02.invalidate();
-	},
 	
 	selectList03 : function() {
 		openModalPopup('searchSubjectModal');

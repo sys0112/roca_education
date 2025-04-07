@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+<mapper namespace="assessment.assessment.report">
+
+	<!-- 리스트1 가져오기 -->
+	<select id="selectInqueryRntcList" parameterType="map" resultType="egovMap">
+			select GWONYEOK_GB
+			      ,HAKGUNDAN_CD
+			      ,HAKGUNDAN_NM
+			      ,SORT_NUM
+			      ,INWON
+			      ,H_AVG
+			      ,G_AVG
+			      ,ALL_AVG
+			      ,H_RANK
+			  from (select GWONYEOK_GB
+					      ,HAKGUNDAN_CD
+					      ,HAKGUNDAN_NM
+					      ,SORT_NUM
+					      ,INWON
+					      ,H_AVG
+					      ,G_AVG
+					      ,ALL_AVG
+					      ,RANK() over(order by H_AVG desc) as H_RANK
+					  from (select H.GWONYEOK_GB
+							      ,B.HAKGUNDAN_CD
+							      ,H.HAKGUNDAN_NM
+							      ,H.SORT_NUM
+							      ,count(*) as INWON
+							      ,round(avg(A.JEOMSU), 3) as H_AVG
+							      ,round(avg(A.JEOMSU) OVER(PARTITION by H.GWONYEOK_GB), 3) as G_AVG
+							      ,round(avg(A.JEOMSU) OVER(PARTITION by B.GWAJEONG_GB), 3) as ALL_AVG
+							  from AA_SEONGJEOKJIPGYE_M A, AA_HUNRYEON_DAESANG_M B, DC_HAKJEOK_M C
+							      ,RA_HAKGUNDAN_M H
+							 where 1 = 1
+							   and A.NYEONDO = B.NYEONDO
+							   and A.GWAJEONG_GB = B.GWAJEONG_GB
+							   and A.CHASU = B.CHASU
+							   and A.HAKBEON = B.HAKBEON
+							   and A.HAKBEON = C.HAKBEON
+							   and B.HAKGUNDAN_CD = H.HAKGUNDAN_CD(+)
+							    <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
+								    and A.NYEONDO = #{s_year}
+								</if>
+								<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeonggb)">
+									and A.GWAJEONG_GB = #{s_gwajeonggb}
+								</if>
+								<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_chasu)">
+									and A.CHASU = #{s_chasu}
+								</if>
+							   and B.IPGYO_YN = 'Y'
+							   and B.IPGYO_SANGTAE not in('01', '02', '91')
+							group by H.GWONYEOK_GB, B.HAKGUNDAN_CD, H.HAKGUNDAN_NM, H.SORT_NUM))
+			 where 1 = 1
+			   <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwonyeokGb)">
+					and GWONYEOK_GB = #{s_gwonyeokGb}
+				</if>
+				<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hakgundanCd)">
+					and HAKGUNDAN_CD = #{s_hakgundanCd}
+				</if>
+			order by SORT_NUM, GWONYEOK_GB;
+
+	</select>
+
+
+	
+	
+</mapper>

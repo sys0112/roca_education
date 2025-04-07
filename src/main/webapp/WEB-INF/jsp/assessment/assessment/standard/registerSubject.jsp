@@ -33,10 +33,14 @@
 
 				</div>
 				<div class="col-sm-3">
-					<input type="text" class="form-control form-control-sm" placeholder="과정구분" name="s_gwajeong_gb" id="s_gwajeong_gb" title="과정구분" />
+					<select class="form-select form-select-sm" name="s_gwajeong_gb" id="s_gwajeong_gb" title="과정구분 선택">
+						<option value="" disabled selected hidden>과정구분</option>
+					</select>
 				</div>
 				<div class="col-sm-3">
-					<input type="text" class="form-control form-control-sm" placeholder="훈련명" name="s_hunryeon_chasu" id="s_hunryeon_chasu" title="훈련명" />
+					<select class="form-select form-select-sm" name="s_hunryeon_chasu" id="s_hunryeon_chasu" title="훈련명 선택">
+						<option value="" disabled selected hidden>훈련명</option>
+					</select>
 				</div>
 				<div class="col-sm-auto">
 					<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnSelect01"><i class="bx bx-search"></i>조회</button>									
@@ -127,6 +131,46 @@ $(document).ready(function() {
 	//---------------------------------------------------
 	// 이벤트 핸들러
 	//---------------------------------------------------
+	
+	 $('#assessmentRegisterSubject').find("#s_year").on("change", function(e) {
+		// 훈련명 select 설정
+	    $('#assessmentRegisterSubject').find('#s_hunryeon_chasu').setCommonCodeList({
+	        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+	        ,valueField  : 'chasu'
+	        ,labelField  : 'hunryeonNm'
+	        ,s_year      : $('#assessmentRegisterSubject').find("#s_year").val()
+	        ,s_gwajeongGb: $('#assessmentRegisterSubject').find("#s_gwajeong_gb").val()
+		});
+	});  
+	// 검색조건: 과정구분 변경
+	 $('#assessmentRegisterSubject').find("#s_gwajeong_gb").on("change", function(e) {
+		// 훈련명 select 설정
+	    $('#assessmentRegisterSubject').find('#s_hunryeon_chasu').setCommonCodeList({
+	        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+	        ,valueField  : 'chasu'
+	        ,labelField  : 'hunryeonNm'
+	        ,s_year      : $('#assessmentRegisterSubject').find("#s_year").val()
+	        ,s_gwajeongGb: $('#assessmentRegisterSubject').find("#s_gwajeong_gb").val()
+		});
+	}); 
+	
+	$('#assessmentRegisterSubject').find('#s_gwajeong_gb').setCommonCodeList({
+	     daeCd  	 : 'DC010'
+	    ,sayongYn 	 : "Y"
+	    ,item02		 : "Y"
+	     ,callbackFunc : function() {
+	    	// 훈련명 조회
+		    $('#assessmentRegisterSubject').find('#s_hunryeon_chasu').setCommonCodeList({
+		        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+		        ,valueField  : 'chasu'
+		        ,labelField  : 'hunryeonNm'
+		        ,s_year      : $('#assessmentRegisterSubject').find("#s_year").val()
+		        ,s_gwajeongGb: $('#assessmentRegisterSubject').find("#s_gwajeong_gb").val()
+			});
+   		} 
+	});  
+	
+	
 	// 조회
 	$("#assessmentRegisterSubject").find("#btnSelect01").on("click", function() {
 		assessmentRegisterSubject.selectList01();

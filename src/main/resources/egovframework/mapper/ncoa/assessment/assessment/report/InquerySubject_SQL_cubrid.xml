@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+<mapper namespace="assessment.assessment.report">
+
+	<!-- 리스트1 가져오기 -->
+	<select id="selectInquerySubjectList" parameterType="map" resultType="egovMap">
+			select M.GWAMOK_CD
+			      ,GM.GWAMOK_NM
+			      ,GM.GWAMOK_GB
+			      ,(select CODE_NM
+			          from CS_COMMON_C
+			         where DAE_CD = 'AA010'
+			           and SO_CD = GM.GWAMOK_GB) as GWAMOK_GB_NM
+			      ,S.INWON_CNT
+			      ,S.AVG_JEOMSU
+			      ,(select count(*) as CNT
+			          from AA_SEBUGWAJE_M Z
+			         where Z.NYEONDO = M.NYEONDO
+			           and Z.GWAJEONG_GB = M.GWAJEONG_GB
+			           and Z.CHASU = M.CHASU
+			           and Z.GWAMOK_CD = M.GWAMOK_CD) as SG_CNT
+			  from AA_GAESEOLGWAMOK_M M
+			      ,AA_GWAMOK_C GM
+			      ,(select   A.NYEONDO
+			                ,A.GWAJEONG_GB
+			                ,A.CHASU
+			                ,A.GWAMOK_CD
+			                ,count(distinct A.HAKBEON) as INWON_CNT
+			                ,avg(A.JEOMSU) as AVG_JEOMSU
+			            from (select A.NYEONDO
+			                        ,A.GWAJEONG_GB
+			                        ,A.CHASU
+			                        ,A.GWAMOK_CD
+			                        ,C.HAKGUNDAN_NM
+			                        ,B.HAKGUNDAN_CD
+			                        ,C.GWONYEOK_GB
+			                        ,A.HAKBEON
+			                        ,B.GISU
+			                        ,B.KNAME
+			                        ,B.SAGWAN_NO
+			                        ,B.BIRTH_DT
+			                        ,B.SEX_CD
+			                        ,A.JEOMSU
+			                        ,(select CODE_NM
+			                            from CS_COMMON_C
+			                           where DAE_CD = 'CS180'
+			                             and SO_CD = B.SEX_CD) as SEX_NM
+			                    from (select   A.NYEONDO
+			                                  ,A.GWAJEONG_GB
+			                                  ,A.CHASU
+			                                  ,A.GWAMOK_CD
+			                                  ,A.HAKBEON
+			                                  ,sum(nvl(A.JEOMSU, 0)) as JEOMSU
+			                              from AA_SEONGJEOK_M A
+			                             where 
+			                             <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
+										    A.NYEONDO = #{s_year}
+										 </if>
+										 <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeonggb)">
+										 	and A.GWAJEONG_GB = #{s_gwajeonggb}
+										 </if>
+									   	 <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_chasu)">
+											and A.CHASU = #{s_chasu}
+										 </if>
+			                          group by A.NYEONDO
+			                                  ,A.GWAJEONG_GB
+			                                  ,A.CHASU
+			                                  ,A.HAKBEON) A
+			                        ,DC_HAKJEOK_M B
+			                        ,RA_HAKGUNDAN_M C
+			                   where 1 = 1
+			                     and A.HAKBEON = B.HAKBEON
+			                     and B.HAKGUNDAN_CD = C.HAKGUNDAN_CD(+)) A
+			        group by A.NYEONDO
+			                ,A.GWAJEONG_GB
+			                ,A.CHASU
+			                ,A.GWAMOK_CD) S
+			 where 1 = 1
+			   and M.NYEONDO = S.NYEONDO(+)
+			   and M.GWAJEONG_GB = S.GWAJEONG_GB(+)
+			   and M.CHASU = S.CHASU(+)
+			   and M.GWAMOK_CD = S.GWAMOK_CD(+)
+			   and M.GWAMOK_CD = GM.GWAMOK_CD
+			     <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
+				    and M.NYEONDO = #{s_year}
+				 </if>
+				 <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeonggb)">
+				 	and M.GWAJEONG_GB = #{s_gwajeonggb}
+				 </if>
+			   	 <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_chasu)">
+					and M.CHASU = #{s_chasu}
+				 </if>
+			order by GM.GWAMOK_GB, M.GWAMOK_CD;
+
+	</select>
+	
+	
+	<!-- 리스트2 가져오기 -->
+	<select id="selectInquerySubjectList2" parameterType="map" resultType="egovMap">
+			select A.HAKGUNDAN_NM
+     			  ,A.HAKGUNDAN_CD
+			      ,A.GWONYEOK_GB
+			      ,A.HAKBEON
+			      ,A.GISU
+			      ,A.SAGWAN_NO
+			      ,A.KNAME
+			      ,A.BIRTH_DT
+			      ,A.SEX_CD
+			      ,A.JEOMSU
+			      ,A.SEX_NM
+			      ,S1.ALL_INWON
+			      ,S1.ALL_AVG
+			      ,S2.G_AVG
+			      ,S3.H_AVG
+			  from (select A.NYEONDO, A.GWAJEONG_GB, A.CHASU
+			  			  ,C.HAKGUNDAN_NM
+					      ,B.HAKGUNDAN_CD
+					      ,C.GWONYEOK_GB
+					      ,A.HAKBEON
+					      ,B.GISU
+					      ,B.KNAME
+					      ,B.SAGWAN_NO
+					      ,B.BIRTH_DT
+					      ,B.SEX_CD
+					      ,A.JEOMSU
+					      ,(select CODE_NM
+					      	  from CS_COMMON_C
+					      	 where DAE_CD = 'CS180'
+					      	   and SO_CD = B.SEX_CD ) as SEX_NM
+					  from (select A.NYEONDO
+					              ,A.GWAJEONG_GB
+					              ,A.CHASU
+					              ,A.HAKBEON
+					              ,sum(nvl(A.JEOMSU, 0)) as JEOMSU
+					          from AA_SEONGJEOK_M A
+					         where 
+					           <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
+								    A.NYEONDO = #{s_year}
+								</if>
+								<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeonggb)">
+									and A.GWAJEONG_GB = #{s_gwajeonggb}
+								</if>
+								<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_chasu)">
+									and A.CHASU = #{s_chasu}
+								</if>
+					           and A.GWAMOK_CD = #{row_GWAMOK_CD}
+					      group by A.NYEONDO, A.GWAJEONG_GB, A.CHASU, A.HAKBEON) A
+					      ,DC_HAKJEOK_M B
+					      ,RA_HAKGUNDAN_M C
+					 where 1 = 1
+					   and A.HAKBEON = B.HAKBEON
+					   and B.HAKGUNDAN_CD = C.HAKGUNDAN_CD(+)
+					   LIMIT 200) A
+			      ,(select A.NYEONDO, A.GWAJEONG_GB, A.CHASU, count(distinct A.HAKBEON) as ALL_INWON, avg(A.JEOMSU) as ALL_AVG
+					  from (select A.NYEONDO
+					              ,A.GWAJEONG_GB
+					              ,A.CHASU
+					              ,A.HAKBEON
+					              ,sum(nvl(A.JEOMSU, 0)) as JEOMSU
+					          from AA_SEONGJEOK_M A
+					         where 
+					           <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
+								    A.NYEONDO = #{s_year}
+								</if>
+								<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeonggb)">
+									and A.GWAJEONG_GB = #{s_gwajeonggb}
+								</if>
+								<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_chasu)">
+									and A.CHASU = #{s_chasu}
+								</if>
+					           and A.GWAMOK_CD = #{row_GWAMOK_CD}
+					      group by A.NYEONDO, A.GWAJEONG_GB, A.CHASU, A.HAKBEON) A
+					group by A.NYEONDO, A.GWAJEONG_GB, A.CHASU
+					LIMIT 200) S1
+			      ,(select A.NYEONDO, A.GWAJEONG_GB, A.CHASU, C.GWONYEOK_GB, avg(A.JEOMSU) as G_AVG
+					  from (select A.NYEONDO
+					              ,A.GWAJEONG_GB
+					              ,A.CHASU
+					              ,A.HAKBEON
+					              ,sum(nvl(A.JEOMSU, 0)) as JEOMSU
+					          from AA_SEONGJEOK_M A
+					         where 
+					           <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
+								    A.NYEONDO = #{s_year}
+								</if>
+								<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeonggb)">
+									and A.GWAJEONG_GB = #{s_gwajeonggb}
+								</if>
+								<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_chasu)">
+									and A.CHASU = #{s_chasu}
+								</if>
+					           and A.GWAMOK_CD = #{row_GWAMOK_CD}
+					      group by A.NYEONDO, A.GWAJEONG_GB, A.CHASU, A.HAKBEON) A left outer join DC_HAKJEOK_M B on A.HAKBEON = B.HAKBEON
+					      left outer join RA_HAKGUNDAN_M C on B.HAKGUNDAN_CD = C.HAKGUNDAN_CD
+					group by A.NYEONDO, A.GWAJEONG_GB, A.CHASU, C.GWONYEOK_GB
+					LIMIT 200) S2
+				  ,(select A.NYEONDO, A.GWAJEONG_GB, A.CHASU, B.HAKGUNDAN_CD, avg(A.JEOMSU) as H_AVG
+					  from (select A.NYEONDO
+					              ,A.GWAJEONG_GB
+					              ,A.CHASU
+					              ,A.HAKBEON
+					              ,sum(nvl(A.JEOMSU, 0)) as JEOMSU
+					          from AA_SEONGJEOK_M A
+					         where 
+					           <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
+								    A.NYEONDO = #{s_year}
+								</if>
+								<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeonggb)">
+									and A.GWAJEONG_GB = #{s_gwajeonggb}
+								</if>
+								<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_chasu)">
+									and A.CHASU = #{s_chasu}
+								</if>
+					           and A.GWAMOK_CD = #{row_GWAMOK_CD}
+					      group by A.NYEONDO, A.GWAJEONG_GB, A.CHASU, A.HAKBEON) A left outer join DC_HAKJEOK_M B on A.HAKBEON = B.HAKBEON
+					group by A.NYEONDO, A.GWAJEONG_GB, A.CHASU, B.HAKGUNDAN_CD
+					LIMIT 200) S3
+			 where 1 = 1
+			   and A.NYEONDO = S1.NYEONDO(+)
+			   and A.GWAJEONG_GB = S1.GWAJEONG_GB(+)
+			   and A.CHASU = S1.CHASU(+)
+			   and A.NYEONDO = S2.NYEONDO(+)
+			   and A.GWAJEONG_GB = S2.GWAJEONG_GB(+)
+			   and A.CHASU = S2.CHASU(+)
+			   and A.GWONYEOK_GB = S2.GWONYEOK_GB(+)
+			   and A.NYEONDO = S3.NYEONDO(+)
+			   and A.GWAJEONG_GB = S3.GWAJEONG_GB(+)
+			   and A.CHASU = S3.CHASU(+)
+			   and A.HAKGUNDAN_CD = S3.HAKGUNDAN_CD(+)
+			   <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwonyeokGb)">
+					and A.GWONYEOK_GB = #{s_gwonyeokGb}
+				</if>
+				<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hakgundanCd)">
+					and A.HAKGUNDAN_CD = #{s_hakgundanCd}
+				</if>
+			order by A.HAKGUNDAN_CD, A.KNAME
+			LIMIT 200;
+	</select>
+
+
+	
+	
+</mapper>
