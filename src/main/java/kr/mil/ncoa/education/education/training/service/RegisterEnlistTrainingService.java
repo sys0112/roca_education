@@ -1,23 +1,16 @@
 package kr.mil.ncoa.education.education.training.service;
 
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.apache.poi.openxml4j.opc.OPCPackage;
-import org.apache.poi.xssf.usermodel.XSSFRow;
-import org.apache.poi.xssf.usermodel.XSSFSheet;
-import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import org.springframework.web.multipart.MultipartFile;
 
 import egovframework.com.cmm.util.EgovHttpRequestHelper;
 import egovframework.rte.psl.dataaccess.util.EgovMap;
 import kr.mil.ncoa.common.dao.CommonDao;
 import kr.mil.ncoa.common.util.SessionUtil;
-import kr.mil.ncoa.common.util.StringUtil;
 import kr.mil.ncoa.common.vo.ParamMap;
 import kr.mil.ncoa.common.vo.ReturnHashMap;
 import lombok.extern.slf4j.Slf4j;
