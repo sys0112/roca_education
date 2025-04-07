@@ -578,10 +578,12 @@ var educationInqueryEnlistTraining = {
 	// 리스트 조회
 	//---------------------------------------------------
 	selectList01 : function() {
-		var item = $('#educationInqueryEnlistTraining').find('#searchForm').serializeFormData()
+		var item = $('#educationInqueryEnlistTraining').find('#searchForm').serializeFormData();
 		
 		// disabled input 수동 설정
 		item.s_gwajeongGb = $('#educationInqueryEnlistTraining').find('#s_gwajeongGb').val();
+		item.s_gwonyeokGb = $('#educationInqueryEnlistTraining').find('#s_gwonyeokGb').val();
+		item.s_hakgundanCd = $('#educationInqueryEnlistTraining').find('#s_hakgundanCd').val();
 		
 		// 검색조건: 훈련구분 확인
 		if ($("#educationInqueryEnlistTraining").find("#s_hunryeonGb").val() == "") {
