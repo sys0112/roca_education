@@ -24,6 +24,7 @@
 		      ,to_char(to_date(decode(CHONG_END_DT, '00000000', null, '', null, CHONG_END_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as CHONG_END_DT
 		      ,HAKNYEON
 		      ,W_DAEDAE_YN
+		      ,NYEONDO || '|' || GWAJEONG_GB || '|' || CHASU as S_VALUE
 		  from AA_HUNRYEON_ILJEONG_M
 		 where 1 = 1
 		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
