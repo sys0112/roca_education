@@ -1083,7 +1083,7 @@ function setOnchangeListner(pageId,item03){
 		$(pageId).find('#s_psDaedae').setNdaeCodeList({
 			labelField:'daedaeNm',
 			valueField:'daedaeCd',
-			gubun : '01',
+			daedae_gb : '01',
 			s_year 	   : $(pageId).find("#s_year").val(),
 			s_gwajeongGb  : $(pageId).find("#s_gwajeongGb").val(),
 			s_chasu       : $(pageId).find("#s_hunryeonChasu").val()

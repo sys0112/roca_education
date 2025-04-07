@@ -93,7 +93,7 @@
 			</div>
 		</div>
 		<div class="card col-sm-6 gap-2 d-flex flex-row w-100 justify-content-between" style="padding: 8px; margin-bottom: 0">
-			<div class="row col-sm-4 gap-2" style="padding: 8px; margin-bottom: 0">
+			<div class="row col-sm-6 gap-2" style="padding: 8px; margin-bottom: 0">
 				<div class="d-flex flex-row align-items-center">
 					<div class="col-sm-6 d-flex">
 						<div class="font-14 text-primary">
@@ -102,43 +102,44 @@
 						<div class="ms-1">과목별 평가 점검표 조회</div>
 					</div>
 				</div>
-				<div class="d-flex flex-fill col-sm-12" style="height:200px;" style="padding: 8px; margin-bottom: 0">
-					<table class="table table-bordered h-100 m-0" style="table-layout: fixed;">
-						<tbody style="height: 100%;">
-						  
-						  <!-- 과제명 + 평가배점 -->
-						  <tr style="height: 20%;">
-							<th style="width: 115px; background-color: #cfe2ff;" class="text-center align-middle">과제명</th>
-							<td class="align-middle">
-							  <span id="taskName" class="ms-2 w-100 d-inline-block"></span>
-							</td>
-							<th style="width: 115px; background-color: #cfe2ff;" class="text-center align-middle">평가배점</th>
-							<td class="align-middle">
-							  <span id="score" class="ms-2 w-100 d-inline-block"></span>
-							</td>
-						  </tr>
-						  
-						  <!-- 입력방법 -->
-						  <tr style="height: 20%;">
-							<th style="width: 115px; background-color: #cfe2ff;" class="text-center align-middle">입력방법</th>
-							<td colspan="3" class="align-middle">
-							  <span id="inputMethod" class="ms-2 w-100 d-inline-block"></span>
-							</td>
-						  </tr>
-					  
-						  <!-- 평가기준 -->
-						  <tr style="height: 60%;">
-							<th style="width: 115px; background-color: #cfe2ff;" class="text-center align-middle">평가기준</th>
-							<td colspan="3" class="align-middle">
-							  <span id="evaluationCriteria" class="ms-2 w-100 d-inline-block"></span>
-							</td>
-						  </tr>
-					  
-						</tbody>
-					</table>
+				<div class="col-sm-12" style="height:200px" style="padding: 8px; margin-bottom: 0">
+					<div class="d-flex flex-fill align-items-center justify-content-center h-100" style="padding:0;">
+						<div class="d-flex flex-column flex-fill">	
+							<div class="col-4 d-flex align-items-center w-100 flex-nowrap">
+								<div class="col-4 d-flex align-items-center w-80 h-100 flex-nowrap">
+									<label class="fw-bold d-flex align-items-center justify-content-center h-100" style="background-color: #cfe2ff; width: 115px; box-sizing: border-box;">평가배점</label>
+									<div class="d-flex align-items-center justify-content-center flex-grow-1">
+										<span id = "baejeom" class="ms-2"></span>
+									</div>
+								</div>
+								<div class="col-4 d-flex align-items-center w-20 h-100 flex-nowrap">
+									<label class="fw-bold d-flex align-items-center justify-content-center h-100" style="background-color: #cfe2ff; width: 115px; box-sizing: border-box;">평가배점</label>
+									<div class="d-flex align-items-center justify-content-center flex-grow-1">
+										<span id = "baejeom" class="ms-2"></span>
+									</div>
+								</div>
+							</div>
+							<div class="col-4 d-flex align-items-center h-100 flex-nowrap">
+								<label
+									class="fw-bold d-flex align-items-center justify-content-center h-100"
+									style="background-color: #cfe2ff; width: 115px; box-sizing: border-box;">평가방법</label>
+								<div class="d-flex align-items-center justify-content-center flex-grow-1">
+									<span id = "panjeongMethod" style="border: none; box-sizing: border-box;"> </span>
+								</div>
+							</div>
+							<div class="col-4 d-flex align-items-center h-100 flex-nowrap">
+								<label
+									class="fw-bold d-flex align-items-center justify-content-center h-100"
+									style="background-color: #cfe2ff; width: 115px; box-sizing: border-box;">평가방법</label>
+								<div class="d-flex align-items-center justify-content-center flex-grow-1">
+									<span id = "panjeongMethod" style="border: none; box-sizing: border-box;"> </span>
+								</div>
+							</div>
+						</div>
+					</div>
 				</div>	
 			</div>
-			<div class="row col-sm-8 gap-2" style="padding: 8px; margin-bottom: 0">
+			<div class="row col-sm-6 gap-2" style="padding: 8px; margin-bottom: 0">
 				<div class="d-flex flex-row align-items-center">
 					<div class="col-sm-6 d-flex">
 						<div class="font-14 text-primary">

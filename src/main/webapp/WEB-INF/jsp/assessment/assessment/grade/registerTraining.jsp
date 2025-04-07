@@ -247,7 +247,7 @@
 		</div>
 	</div>
 	<!-- todo id name s_gwajeongGb-->
-	<div class="card card-body d-flex flex-row align-items-center justify-content-center gap-4 mb-2 w-100">
+	<div class="card card-body d-flex flex-row align-items-center justify-content-center gap-4 mb-2 w-100" style="overflow: visible !important;position: relative !important;z-index: 10;">
 		<div class="col-md-1 d-flex align-items-center gap-2">
 			<label class="form-label text-nowrap" style="margin-bottom: 0;">교육대대</label>
 			<select class="form-select form-select-sm w-100" name="s_psDaedae" id="s_psDaedae" title="교육대대">

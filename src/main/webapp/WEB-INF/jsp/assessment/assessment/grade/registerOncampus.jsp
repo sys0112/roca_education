@@ -247,26 +247,22 @@
 		</div>
 	</div>
 	<!-- todo id name s_gwajeongGb-->
-	<div
-		class="card card-body d-flex flex-row align-items-center justify-content-center gap-4 mb-2 w-100">
+	<div class="card card-body d-flex flex-row align-items-center justify-content-center gap-4 mb-2 w-100">
 		<div class="col-md-1 d-flex align-items-center gap-2">
 			<label class="form-label text-nowrap" style="margin-bottom: 0;">권역구분</label>
-			<select class="form-select form-select-sm" name="s_gunyeokGb" id="s_gunyeokGb"
-				title="권역구분" style="max-width: 300px;">
+			<select class="form-select form-select-sm" name="s_gunyeokGb" id="s_gunyeokGb" title="권역구분" style="max-width: 300px;">
 				
 			</select>
 		</div>
 		<div class="col-md-1 d-flex align-items-center gap-2">
 			<label class="form-label text-nowrap" style="margin-bottom: 0;">학군단</label>
-			<select class="form-select form-select-sm" style="max-width: 300px;" name="s_hakgundanCd" id="s_hakgundanCd"
-				title="학군단" >
+			<select class="form-select form-select-sm" style="max-width: 300px;" name="s_hakgundanCd" id="s_hakgundanCd" title="학군단" >
 				
 			</select>
 		</div>
 		<div class="col-md-1 d-flex align-items-center gap-2">
 			<label class="form-label text-nowrap" style="margin-bottom: 0;">분리학군단</label>
-			<select class="form-select form-select-sm" style="max-width: 300px;" name="s_bunriHakgundanCd" id="s_bunriHakgundanCd"
-				title="분리학군단">
+			<select class="form-select form-select-sm" style="max-width: 300px;" name="s_bunriHakgundanCd" id="s_bunriHakgundanCd" title="분리학군단">
 				
 			</select>
 		</div>
