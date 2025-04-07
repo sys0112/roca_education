@@ -196,6 +196,8 @@ $(document).ready(function() {
 
 		// 검색조건: 훈련명 설정
 		var item = $('#educationRegisterEnlistTraining').find('#searchForm').serializeFormData()
+		// disabled input 수동 설정
+		item.s_gwajeongGb = $('#educationRegisterEnlistTraining').find('#s_gwajeongGb').val();
 		var params = {
            	url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
            	,valueField  : 'sValue'
@@ -620,6 +622,9 @@ var educationRegisterEnlistTraining = {
 
 	selectList02 : function() {
 		var item = $('#educationRegisterEnlistTraining').find('#searchForm').serializeFormData()
+		
+		// disabled input 수동 설정
+		item.s_gwajeongGb = $('#educationRegisterEnlistTraining').find('#s_gwajeongGb').val();
 
 		var ajaxOption = {
 				url : contextRoot + "/education/education/training/registerEnlistTraining/selectTotalList.do",
