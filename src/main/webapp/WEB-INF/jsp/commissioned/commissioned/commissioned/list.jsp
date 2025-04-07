@@ -236,7 +236,7 @@ var commissionedList = {
 
 		commissionedList.columns01 = [
 		  	{id: "no"				,name: "No."							,field: "no"			,maxWidth:  40	,cssClass: "text-center",resizable: false	,sortable: false},
-		  	{id: "gwajeongGb"		,name: "권역구분"							,field: "gwajeongGb"	,minWidth: 120	,cssClass: ""			,resizable: true	,sortable: false	,formatter: SelectFormatter	,dataSource: commissionedList.gwajeongGbList},
+		  	{id: "gwajeongGb"		,name: "과정구분"							,field: "gwajeongGb"	,minWidth: 120	,cssClass: ""			,resizable: true	,sortable: false	,formatter: SelectFormatter	,dataSource: commissionedList.gwajeongGbList},
 		  	{id: "sagwanNo"			,name: "후보생번호"						,field: "sagwanNo"		,minWidth: 120	,cssClass: ""			,resizable: true	,sortable: false},
 		  	{id: "kname"			,name: "성명"								,field: "kname"			,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false},
 		  	{id: "cname"			,name: "한자이름"							,field: "cname"			,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false},

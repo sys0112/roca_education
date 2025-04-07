@@ -28,9 +28,8 @@ public class PeopleMngService {
 	public ReturnHashMap selectSuryoList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 		
-		@SuppressWarnings("unused")
+		//토달 개수와 점수 체크
 		List<EgovMap> resultCountList = commonDao.selectList(SQLNAMESPACE, "selectSuryoCountAndAvg", paramMap);
-		System.out.println("resultCountList : " + resultCountList);
 		EgovMap countAndAvgMap = resultCountList.get(0);
 		
 		paramMap.put("totCnt", countAndAvgMap.get("vTotCnt"));

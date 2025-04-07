@@ -33,7 +33,7 @@ public class ListController {
 	// 임관지원 연명부 화면 
 	@SuppressWarnings("unchecked")
 	@RequestMapping(value ="/commissioned/commissioned/commissioned/list.do")
-	public String registerTask(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
+	public String commissionedList(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
 		// 사용자권한 처리
 		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
 		if (!isAuthenticated) {

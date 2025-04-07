@@ -34,7 +34,7 @@ public class GradeMngController {
 	// 임관성적관리 화면 
 	@SuppressWarnings("unchecked")
 	@RequestMapping(value ="/commissioned/commissioned/commissioned/gradeMng.do")
-	public String registerTask(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
+	public String GradeMng(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
 		// 사용자권한 처리
 		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
 		if (!isAuthenticated) {
@@ -48,7 +48,7 @@ public class GradeMngController {
 		// 메뉴정보
 		model.addAttribute("menuInfo", CommonUtil.convertMapToJson( paramMap.getMap() ));
 		
-		// 권역구분 리스트 가져오기(AA040)
+		// 권역구분 리스트 가져오기(RA010)
 		paramMap.put("daeCd", "RA010");
 		paramMap.put("sayongYn", "Y");
 		ReturnHashMap gwonyeokGbMap = commonService.selectCommonCodeList(paramMap);

@@ -27,6 +27,13 @@ public class ListService {
 	public ReturnHashMap selectImgwanList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 		
+		//토달 개수와 점수 체크
+		List<EgovMap> resultCountList = commonDao.selectList(SQLNAMESPACE, "selectImgwanCountAndAvg", paramMap);
+		EgovMap countAndAvgMap = resultCountList.get(0);
+		
+		paramMap.put("totCnt", countAndAvgMap.get("vTotCnt"));
+	    paramMap.put("totJeomsu", countAndAvgMap.get("vTotJeomsu"));
+		
 		List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectImgwanList", paramMap);
 
 		resultMap.put("resultList", resultList);

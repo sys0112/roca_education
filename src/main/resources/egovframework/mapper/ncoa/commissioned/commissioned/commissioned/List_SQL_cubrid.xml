@@ -35,6 +35,12 @@
 		      ,C.SUNWI
 		      ,C.JEOMSU
 		      ,C.MANJEOM
+		     <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(totJeomsu)">
+				,#{totJeomsu} as AVG_JEOMSU
+			</if>
+		     <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(totCnt)">
+				,#{totCnt} as AVG_INWON
+			</if>
 			  ,(select CODE_YAKEO_NM from CS_COMMON_C where DAE_CD = 'CS250' and SO_CD = S.HYEOLAEK_TYPE) ||
 	       (select trim(ITEM01) from CS_COMMON_C where DAE_CD = 'CS255' and SO_CD = S.HYEOLAEK_TYPE_RH) as HYEOLAEK_TYPE
 	      ,S.HYEOLAEK_TYPE_RH
@@ -56,5 +62,18 @@
 			and A.HAKGUNDAN_CD = #{s_hakgundanCd}
 		</if>
 		order by decode(nvl(SUNWI, 0), 0, 999999, SUNWI), JEOMSU, KNAME
+	</select>
+	
+	<!-- 토달 개수와 점수 체크 -->
+	<select id="selectImgwanCountAndAvg" parameterType="map" resultType="egovMap">
+		select count(*) as V_TOT_CNT
+		  ,avg(JEOMSU) as V_TOT_JEOMSU
+	  from GC_IMGWANSEONGJEOK_M
+	    <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
+			where NYEONDO = #{s_year}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+			and GWAJEONG_GB = #{s_gwajeongGb}
+		</if>
 	</select>
 </mapper>
