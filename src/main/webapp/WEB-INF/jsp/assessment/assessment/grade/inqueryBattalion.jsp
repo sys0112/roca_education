@@ -141,12 +141,8 @@
 		    <!-- 첫 번째 리스트 -->
 		    <div id="assessmentInqueryBattalion-myContainer01" class="d-flex flex-column">
 		      <div id="assessmentInqueryBattalion-myGrid01" class="slick-container alpine-theme"></div>
-		      
-		      <!-- 두 번째 리스트 (왼쪽 아래 배치) -->
-		      <div id="assessmentInqueryBattalion-myContainer02" class="d-flex mt-2">
-		        <div id="assessmentInqueryBattalion-myGrid02" class="slick-container alpine-theme"></div>
-		      </div>
 		    </div>
+		    <div id="assessmentInqueryBattalion-horizontalGrid01" style="width:100%; height:300px;"></div>
 		  </div>
 		
 		  <!-- 오른쪽 여백 영역 (필요한 경우 추가) -->
@@ -356,15 +352,21 @@ var assessmentInqueryBattalion = {
  
 
     // Define the columns to match the fields in the resultList
-    //assessmentInqueryBattalion.columns01 = [
-    //	{ id: "no", name: "No.", field: "no", minWidth: 60, cssClass: "text-center", resizable: false, sortable: false, editor: Slick.Editors.Text },
-    //	{ id: "gyobeon", name: "교번", field: "gyobeon", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
-    //	{ id: "kname", name: "성명", field: "kname", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
-    //	{ id: "sagwanNo", name: "후보생번호", field: "sagwanNo", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
-    //	{ id: "hakgundanNm", name: "학군단", field: "hakgundanNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
-    //	{ id: "toesoYnNm", name: "중도퇴소", field: "toesoYnNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
-	//];
+    assessmentInqueryBattalion.columns01 = [
+    	{ id: "no", name: "No.", field: "no", minWidth: 60, cssClass: "text-center", resizable: false, sortable: false, editor: Slick.Editors.Text },
+    	{ id: "gyobeon", name: "교번", field: "gyobeon", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
+    	{ id: "kname", name: "성명", field: "kname", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
+    	{ id: "sagwanNo", name: "후보생번호", field: "sagwanNo", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
+    	{ id: "hakgundanNm", name: "학군단", field: "hakgundanNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
+    	{ id: "toesoYnNm", name: "중도퇴소", field: "toesoYnNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
+    	{ id: "gwamokNm", name: "gwamokNm", field: "gwamokNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
+    	{ id: "gwajeNo", name: "gwajeNo", field: "gwajeNo", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
+    	{ id: "sebuGwajeNo", name: "sebuGwajeNo", field: "sebuGwajeNo", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
+    	{ id: "hwansanJeomsu", name: "환산점수", field: "hwansanJeomsu", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
+	];
 
+
+    
     // Instantiate SlickGrid and SlickDataView
     assessmentInqueryBattalion.dataView01 = new Slick.Data.DataView({ inlineFilters: true });
     assessmentInqueryBattalion.grid01 = new Slick.Grid("#assessmentInqueryBattalion-myGrid01", assessmentInqueryBattalion.dataView01, assessmentInqueryBattalion.columns01, assessmentInqueryBattalion.options01);
@@ -412,20 +414,45 @@ var assessmentInqueryBattalion = {
        
 	    assessmentInqueryBattalion.data01 = resultList;
 	    
-	    const transposedData = [];
+	    const fields = ["gwamokNm", "gwajeNo", "sebuGwajeNo", "hwansanJeomsu"];
+
+		 // 가로 데이터 구성 (학생 기준으로 행 생성)
+		 const horizontalData = resultList.map((item, index) => {
+		   const row = { name: item.kname || `학생${index + 1}` };
+		   fields.forEach(field => {
+		     row[field] = item[field];
+		   });
+		   return row;
+		 });
+
+		 
+		 console.log("horizontalData:", horizontalData);
+	
+		 // 컬럼 구성
+		 const columns = [
+		   { id: "field", name: "", field: "field", minWidth: 120 }
+		 ];
+	
+		 resultList.forEach(item => {
+		   columns.push({
+		     id: item.kname,
+		     name: item.kname,
+		     field: item.kname,
+		     minWidth: 120
+		   });
+		 });
+		 
+
 	    
-	    const fields = [
-	    	{ id: "no", name: "No.", field: "no", minWidth: 60, cssClass: "text-center", resizable: false, sortable: false, editor: Slick.Editors.Text },
-	    	{ id: "gyobeon", name: "교번", field: "gyobeon", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
-	    	{ id: "kname", name: "성명", field: "kname", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
-	    	{ id: "sagwanNo", name: "후보생번호", field: "sagwanNo", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
-	    	{ id: "hakgundanNm", name: "학군단", field: "hakgundanNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
-	    	{ id: "toesoYnNm", name: "중도퇴소", field: "toesoYnNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
-	    	{ id: "gwamokNm", name: "gwamokNm", field: "gwamokNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
-	    	{ id: "gwajeNo", name: "gwajeNo", field: "gwajeNo", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
-	    	{ id: "sebuGwajeNo", name: "sebuGwajeNo", field: "sebuGwajeNo", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
-	    	{ id: "hwansanJeomsu", name: "환산점수", field: "hwansanJeomsu", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
-	    ];
+	    console.log("columns:", columns);
+	
+		 // SlickGrid 생성
+		 const horizontalGrid = new Slick.Grid("#assessmentInqueryBattalion-horizontalGrid01", horizontalData, columns, {
+		   enableColumnReorder: false
+		 });
+
+	    
+	    
 	    
 
 	    for (var i = 0; i < assessmentInqueryBattalion.data01.length; i++) {
@@ -434,35 +461,8 @@ var assessmentInqueryBattalion = {
 	    	assessmentInqueryBattalion.data01[i].id = "id_" + i;
 	    	assessmentInqueryBattalion.data01[i].no = i + 1; // Set the "No." field for display
 	        
-	       
 	    }
 	    
-	    fields.forEach(field => {
-	        const row = { id: field.name }; // 첫 번째 열: 항목 이름
-	        for (let i = 0; i < resultList.length; i++) {
-	            row[`name${i+1}`] = resultList[i][field.id];
-	        }
-	        transposedData.push(row);
-	    });
-	    
-	    // 전치된 컬럼 정의
-	    const columns = [{ id: "항목", name: "항목", field: "항목", minWidth: 100, cssClass: "text-center" }];
-	    for (let i = 0; i < transposedData.length; i++) {
-	        columns.push({
-	            id: `학생${i+1}`,
-	            name: `${i+1}번`,
-	            field: `학생${i+1}`,
-	            minWidth: 100,
-	            cssClass: "text-center"
-	        });
-	    }
-	    
-	    console.log("transposedData:", transposedData);
-	    console.log("columns:", columns);
-
-	    console.log("Mapped selectInquerySubjectList1:", assessmentInqueryBattalion.data01); // Check the final mapped data
-	    
-	    assessmentInqueryBattalion.columns01 = 
 	    assessmentInqueryBattalion.dataView01.beginUpdate();
 	    assessmentInqueryBattalion.dataView01.setItems(assessmentInqueryBattalion.data01);
 	    assessmentInqueryBattalion.dataView01.endUpdate();
