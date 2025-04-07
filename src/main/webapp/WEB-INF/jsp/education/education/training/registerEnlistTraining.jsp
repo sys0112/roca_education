@@ -567,6 +567,9 @@ var educationRegisterEnlistTraining = {
 	selectList01 : function() {
 		var item = $('#educationRegisterEnlistTraining').find('#searchForm').serializeFormData()
 		
+		// disabled input 수동 설정
+		item.s_gwajeongGb = $('#educationRegisterEnlistTraining').find('#s_gwajeongGb').val();
+		
 		// 검색조건: 훈련구분
 		if (item.s_hunryeonGb == "") {
 			warningModal.show("확인", "훈련구분을 반드시 선택해 주십시오.");
