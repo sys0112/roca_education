@@ -218,7 +218,7 @@ $(document).ready(function() {
    		    }
 		};
 		$('#educationRegisterEnlistTraining').find('#s_value').setCommonCodeList(params);
-});
+	});
 	// 검색조건: 학군단 변경
 	$('#educationRegisterEnlistTraining').find('#s_hakgundanCd').on("change", function(e) {
 		// 전체 그리드 초기화
