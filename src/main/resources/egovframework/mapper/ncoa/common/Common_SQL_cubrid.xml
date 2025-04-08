@@ -332,6 +332,15 @@
 		order by A.GWONYEOK_GB, A.HAKGUNDAN_CD
 	</select>
 
+	<!-- 분리학군단 리스트 가져오기 -->
+	<select id="selectRntcSubList" parameterType="map" resultType="egovMap">
+		select HAKGUNDAN_CD_SUB, HAKGUNDAN_NM_SUB
+		from RA_HAKGUNDAN_V
+		where 1 = 1
+		and HAKGUNDAN_CD = #{s_hakgundanCd}
+		order by HAKGUNDAN_CD_SUB
+	</select>
+
 	<!-- 현재 훈련정보 가져오기 -->
 	<select id="selectTrainingSchedule" parameterType="map" resultType="egovMap">
 		select decode(CUR_GB, null, 'N', 'Y') as CUR_YN
