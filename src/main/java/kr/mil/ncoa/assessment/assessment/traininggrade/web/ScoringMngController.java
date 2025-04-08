@@ -95,6 +95,23 @@ public class ScoringMngController {
 		return resultMap;
 	}	
 	
+	@RequestMapping(value = "/assessment/assessment/traininggrade/selectScoreMngModal02.do")
+	public @ResponseBody ReturnHashMap selectScoreMngModal02(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+//		 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg", "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+
+		resultMap = ScoringMngService.selectScoreMngModal02(paramMap);
+
+		return resultMap;
+	}	
+	
 	@RequestMapping(value = "/assessment/assessment/traininggrade/selectScoreMngModalList.do")
 	public @ResponseBody ReturnHashMap selectScoreMngModalList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
@@ -108,6 +125,61 @@ public class ScoringMngController {
 		}
 
 		resultMap = ScoringMngService.selectScoreMngModalList(paramMap);
+
+		return resultMap;
+	}		
+	
+	@RequestMapping(value = "/assessment/assessment/traininggrade/selectScoreMngModalList02.do")
+	public @ResponseBody ReturnHashMap selectScoreMngModalList02(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+//		 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg", "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+
+		resultMap = ScoringMngService.selectScoreMngModalList02(paramMap);
+
+		return resultMap;
+	}	
+	
+	@RequestMapping(value = "/assessment/assessment/traininggrade/saveScoringMngModal02.do")
+	public @ResponseBody ReturnHashMap saveScoringMngModal02(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg", "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		//System.out.println(CommonUtil.mapListToString(paramMapList));
+		
+		resultMap = ScoringMngService.saveScoringMngModal02(paramMap);
+
+		return resultMap;
+	}		
+	
+	@RequestMapping(value = "/assessment/assessment/traininggrade/saveScoringMngModalList02.do")
+	public @ResponseBody ReturnHashMap saveScoringMngModalList02(List<Map<String, Object>> paramMapList) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg", "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		//System.out.println(CommonUtil.mapListToString(paramMapList));
+		
+		resultMap = ScoringMngService.saveScoringMngModalList02(paramMapList);
 
 		return resultMap;
 	}		
