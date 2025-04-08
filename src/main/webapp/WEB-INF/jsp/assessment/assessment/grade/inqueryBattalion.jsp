@@ -1,4 +1,7 @@
-<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+ 
+		 
+		 
+		<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
 <%@ taglib prefix="ui" uri="http://egovframework.gov/ctl/ui"%>
 <%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
@@ -142,7 +145,6 @@
 		    <div id="assessmentInqueryBattalion-myContainer01" class="d-flex flex-column">
 		      <div id="assessmentInqueryBattalion-myGrid01" class="slick-container alpine-theme"></div>
 		    </div>
-		    <div id="assessmentInqueryBattalion-horizontalGrid01" style="width:100%; height:300px;"></div>
 		  </div>
 		
 		  <!-- 오른쪽 여백 영역 (필요한 경우 추가) -->
@@ -338,7 +340,6 @@ var assessmentInqueryBattalion = {
 	// 전체 그리드 초기화 
 	//---------------------------------------------------
 	initGridAll : function() {
-		assessmentInqueryBattalion.initGrid01();
 	},
 	
 	
@@ -349,8 +350,6 @@ var assessmentInqueryBattalion = {
     if (assessmentInqueryBattalion.dataView01) assessmentInqueryBattalion.dataView01.destroy();
     if (assessmentInqueryBattalion.grid01) assessmentInqueryBattalion.grid01.destroy();
 
- 
-
     // Define the columns to match the fields in the resultList
     assessmentInqueryBattalion.columns01 = [
     	{ id: "no", name: "No.", field: "no", minWidth: 60, cssClass: "text-center", resizable: false, sortable: false, editor: Slick.Editors.Text },
@@ -359,12 +358,39 @@ var assessmentInqueryBattalion = {
     	{ id: "sagwanNo", name: "후보생번호", field: "sagwanNo", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
     	{ id: "hakgundanNm", name: "학군단", field: "hakgundanNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
     	{ id: "toesoYnNm", name: "중도퇴소", field: "toesoYnNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
-    	{ id: "gwamokNm", name: "gwamokNm", field: "gwamokNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
-    	{ id: "gwajeNo", name: "gwajeNo", field: "gwajeNo", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
-    	{ id: "sebuGwajeNo", name: "sebuGwajeNo", field: "sebuGwajeNo", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
     	{ id: "hwansanJeomsu", name: "환산점수", field: "hwansanJeomsu", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
 	];
+    
+     // gwajeNo 값을 배열로 가정
+    const gwajeNos = assessmentInqueryBattalion.gwajeNos || [];
 
+
+    
+    console.log("🔍 gwajeNos 값 확인:", gwajeNos);
+
+
+    
+    // 각 gwajeNo를 컬럼으로 변환해서 추가
+    const gwajeColumns = gwajeNos.map(no => ({
+        id: no,
+        name: no,
+        field: no,
+        minWidth: 120,
+        cssClass: "text-center",
+        resizable: true,
+        sortable: false,
+        editor: Slick.Editors.Text
+    }));
+
+    // 기존 컬럼 + 동적 gwaje 컬럼들 결합
+    assessmentInqueryBattalion.columns01 = [
+        ...assessmentInqueryBattalion.columns01,
+        ...gwajeColumns
+    ];
+		 
+
+    
+    
 
     
     // Instantiate SlickGrid and SlickDataView
@@ -414,45 +440,69 @@ var assessmentInqueryBattalion = {
        
 	    assessmentInqueryBattalion.data01 = resultList;
 	    
-	    const fields = ["gwamokNm", "gwajeNo", "sebuGwajeNo", "hwansanJeomsu"];
+	    // ? 중복 제거 로직 추가 (kname 기준)
+	    //const seenNames = new Set();
+	    //assessmentInqueryBattalion.data01 = assessmentInqueryBattalion.data01.filter(item => {
+	    //    if (seenNames.has(item.kname)) {
+	    //        return false;
+	    //    } else {
+	    //        seenNames.add(item.kname);
+	    //        return true;
+	    //    }
+	   // });
+	  
+	  	const dataList = Array.isArray(resultList) ? resultList : [];
 
-		 // 가로 데이터 구성 (학생 기준으로 행 생성)
-		 const horizontalData = resultList.map((item, index) => {
-		   const row = { name: item.kname || `학생${index + 1}` };
-		   fields.forEach(field => {
-		     row[field] = item[field];
-		   });
-		   return row;
-		 });
+		const gwajeSet = new Set();
+		
+		for (const row of dataList) {
+		    if (row.gwajeNo) {
+		        row.gwajeNo.split(",").map(s => s.trim()).forEach(item => gwajeSet.add(item));
+		    }
+		}
+		
+		assessmentInqueryBattalion.gwajeNos = Array.from(gwajeSet);  // 👈 이렇게 전역 객체에 저장
+		console.log("gwajeNos:", assessmentInqueryBattalion.gwajeNos);
+		
+		
+		const groupedData = {};
+	    dataList.forEach(row => {
+	        const name = row.kname;
+	        if (!groupedData[name]) {
+	            groupedData[name] = {};
+	        }
 
-		 
-		 console.log("horizontalData:", horizontalData);
-	
-		 // 컬럼 구성
-		 const columns = [
-		   { id: "field", name: "", field: "field", minWidth: 120 }
-		 ];
-	
-		 resultList.forEach(item => {
-		   columns.push({
-		     id: item.kname,
-		     name: item.kname,
-		     field: item.kname,
-		     minWidth: 120
-		   });
-		 });
-		 
+	        if (row.gwajeNo) {
+	            const gwajes = row.gwajeNo.split(",").map(s => s.trim());
+	            gwajes.forEach((gwaje, i) => {
+	                groupedData[name][gwaje] = row.hwansanJeomsu; // 환산점수
+	            });
+	        }
+	    });
 
+	    assessmentInqueryBattalion.groupedData = groupedData;
 	    
-	    console.log("columns:", columns);
-	
-		 // SlickGrid 생성
-		 const horizontalGrid = new Slick.Grid("#assessmentInqueryBattalion-horizontalGrid01", horizontalData, columns, {
-		   enableColumnReorder: false
-		 });
+	    console.log("이름별 환산점수 매핑:", groupedData);
+	    
+	    
+	 // 최종 그리드용 데이터 구성
+	    const gwajeNos = assessmentInqueryBattalion.gwajeNos || [];
+	 
+	    const gridData = Object.entries(groupedData).map(([kname, scoreMap]) => {
+	        const row = { kname };
+	        gwajeNos.forEach(gwaje => {
+	            row[gwaje] = scoreMap[gwaje] || ""; // 없으면 빈칸
+	        });
+	        return row;
+	    });
 
+	    assessmentInqueryBattalion.gridData = gridData;
 	    
+	    console.log("최종 그리드용 매핑:", gridData);
 	    
+		
+		// ✅ 여기서 initGrid01 실행
+	    assessmentInqueryBattalion.initGrid01();
 	    
 
 	    for (var i = 0; i < assessmentInqueryBattalion.data01.length; i++) {
@@ -464,6 +514,7 @@ var assessmentInqueryBattalion = {
 	    }
 	    
 	    assessmentInqueryBattalion.dataView01.beginUpdate();
+	    //assessmentInqueryBattalion.dataView01.setItems(data);
 	    assessmentInqueryBattalion.dataView01.setItems(assessmentInqueryBattalion.data01);
 	    assessmentInqueryBattalion.dataView01.endUpdate();
 	    
