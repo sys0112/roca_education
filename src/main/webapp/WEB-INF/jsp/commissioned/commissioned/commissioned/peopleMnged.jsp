@@ -242,11 +242,15 @@ $(document).ready(function() {
 	});
 	// 임관성적반영
 	$('#commissionedPeopleMnged').find("#btnCreate02").on("click", function() {
-		commissionedPeopleMnged.Create03();
+		commissionedPeopleMnged.Create02();
 	});
 	// 임관종합평가 반영
 	$('#commissionedPeopleMnged').find("#btnCreate03").on("click", function() {
 		commissionedPeopleMnged.Create03();
+	});
+	// 저장
+	$('#commissionedPeopleMnged').find("#btnSave02").on("click", function() {
+		commissionedPeopleMnged.dataSave02();
 	});
 });
 
@@ -409,14 +413,14 @@ var commissionedPeopleMnged = {
 		  	{id: "hakgundanNm"		,name: "학군단"							,field: "hakgundanNm"	,minWidth: 120	,cssClass: ""			,resizable: true	,sortable: false},
 		  	{id: "gisu"				,name: "기수"								,field: "gisu"			,minWidth:  60	,cssClass: "text-center",resizable: true	,sortable: false},
 		  	{id: "jeoeYn"			,name: "대상여부"							,field: "jeoeYn"		,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false	,columnGroup: "임관대상"		,columnGroupText: "임관대상"	,headerColspan: true,editor: Slick.Editors.Checkbox	,formatter: Slick.Formatters.Checkbox},
-		  	{id: "jeoeSayu"			,name: "제외사유"							,field: "jeoeSayu"		,minWidth:  60	,cssClass: "text-center",resizable: true	,sortable: false	,columnGroup: "임관대상"		,columnGroupText: "임관대상"	,headerColspan: true},
+		  	{id: "jeoeSayu"			,name: "제외사유"							,field: "jeoeSayu"		,minWidth:  60	,cssClass: "text-center",resizable: true	,sortable: false	,columnGroup: "임관대상"		,columnGroupText: "임관대상"	,headerColspan: true	,editor: Slick.Editors.Text},
 		  	{id: "impyeongRst"		,name: "결과"								,field: "impyeongRst"	,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false	,columnGroup: "임관종합평가"	,columnGroupText: "임관종합평가"	,headerColspan: true	,formatter: SelectFormatter	,dataSource: commissionedPeopleMnged.impyeongRstList},
-		  	{id: "impyeonggwamok"	,name: "불합격과목"						,field: "impyeonggwamok",minWidth: 200	,cssClass: ""			,resizable: true	,sortable: false	,columnGroup: "임관종합평가"	,columnGroupText: "임관종합평가"	,headerColspan: true},
-		  	{id: "jeokbuDaesangYn"	,name: "임관적부 심의대상"					,field: "jeokbuDaesangYn",minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false	,columnGroup: "임관자격심의"	,columnGroupText: "임관자격심의"	,headerColspan: true	,formatter: SelectFormatter	,dataSource: commissionedPeopleMnged.jeokbuDaesangYnList},
+		  	{id: "impyeonggwamok"	,name: "불합격과목"							,field: "impyeonggwamok",minWidth: 200	,cssClass: ""			,resizable: true	,sortable: false	,columnGroup: "임관종합평가"	,columnGroupText: "임관종합평가"	,headerColspan: true},
+		  	{id: "jeokbuDaesangYn"	,name: "임관적부 심의대상"					,field: "jeokbuDaesangYn",minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false	,columnGroup: "임관자격심의"	,columnGroupText: "임관자격심의"	,headerColspan: true	,editor: SelectEditor	,formatter: SelectFormatter	,dataSource: commissionedPeopleMnged.jeokbuDaesangYnList},
 		  	{id: "jeokbuRst"		,name: "임관적부 심의"						,field: "jeokbuRst"		,minWidth:  60	,cssClass: "text-center",resizable: true	,sortable: false	,columnGroup: "임관자격심의"	,columnGroupText: "임관자격심의"	,headerColspan: true	,formatter: SelectFormatter	,dataSource: commissionedPeopleMnged.jeokbuRstList},
-		  	{id: "sinwonRst"		,name: "신원조사"							,field: "sinwonRst"		,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false	,columnGroup: "임관자격심의"	,columnGroupText: "임관자격심의"	,headerColspan: true	,formatter: SelectFormatter	,dataSource: commissionedPeopleMnged.sinwonRstList},
-		  	{id: "singeomRst"		,name: "신체검사"							,field: "singeomRst"	,minWidth: 200	,cssClass: ""			,resizable: true	,sortable: false	,columnGroup: "임관자격심의"	,columnGroupText: "임관자격심의"	,headerColspan: true	,formatter: SelectFormatter	,dataSource: commissionedPeopleMnged.singeomRstList},
-		  	{id: "joleopRst"		,name: "졸업사정"							,field: "joleopRst"		,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false	,columnGroup: "임관자격심의"	,columnGroupText: "임관자격심의"	,headerColspan: true	,formatter: SelectFormatter	,dataSource: commissionedPeopleMnged.joleopRstList},
+		  	{id: "sinwonRst"		,name: "신원조사"							,field: "sinwonRst"		,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false	,columnGroup: "임관자격심의"	,columnGroupText: "임관자격심의"	,headerColspan: true	,editor: SelectEditor	,formatter: SelectFormatter	,dataSource: commissionedPeopleMnged.sinwonRstList},
+		  	{id: "singeomRst"		,name: "신체검사"							,field: "singeomRst"	,minWidth: 200	,cssClass: ""			,resizable: true	,sortable: false	,columnGroup: "임관자격심의"	,columnGroupText: "임관자격심의"	,headerColspan: true	,editor: SelectEditor	,formatter: SelectFormatter	,dataSource: commissionedPeopleMnged.singeomRstList},
+		  	{id: "joleopRst"		,name: "졸업사정"							,field: "joleopRst"		,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false	,columnGroup: "임관자격심의"	,columnGroupText: "임관자격심의"	,headerColspan: true	,editor: SelectEditor	,formatter: SelectFormatter	,dataSource: commissionedPeopleMnged.joleopRstList},
 		  	{id: "jeomsu"			,name: "점수"								,field: "jeomsu"		,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false	,columnGroup: "임관성적"		,columnGroupText: "임관성적"	,headerColspan: true},
 		  	{id: "avgJeomsu"		,name: "학급평균"							,field: "avgJeomsu"		,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false	,columnGroup: "임관성적"		,columnGroupText: "임관성적"	,headerColspan: true},
 		  	{id: "sunwi"			,name: "서열"								,field: "sunwi"			,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false	,columnGroup: "임관성적"		,columnGroupText: "임관성적"	,headerColspan: true},
@@ -595,13 +599,12 @@ var commissionedPeopleMnged = {
 		}
 	    try {
 	        var result = await $.ajax({
-	            url : contextRoot + "/commissioned/commissioned/completion/peopleMng/checkSuryo.do",
+	            url : contextRoot + "/commissioned/commissioned/commissioned/peopleMng/checkImgwan.do",
 	            data : {
 	                gwajeongGbNm : $('#commissionedPeopleMnged').find("#s_gwajeongGb option:checked").text(),
 	                s_year       : $('#commissionedPeopleMnged').find("#s_year").val(),
 	                s_gwajeongGb : $('#commissionedPeopleMnged').find("#s_gwajeongGb").val(),
 	                s_hunryeonChasu : $('#commissionedPeopleMnged').find("#s_gisu").val(),
-	                check 			: "Create01"
 	            },
 	            type : "post",
 	            dataType : "json"
@@ -624,12 +627,12 @@ var commissionedPeopleMnged = {
 	            (async function() {
 	                try {
 	                    var result = await $.ajax({
-	                        url : contextRoot + "/commissioned/commissioned/completion/peopleMng/createSuryo.do",
+	                        url : contextRoot + "/commissioned/commissioned/commissioned/peopleMng/createImgwan.do",
 	                        data : {
 	                            gwajeongGbNm : $('#commissionedPeopleMnged').find("#s_gwajeongGb option:checked").text(),
 	                            s_year       : $('#commissionedPeopleMnged').find("#s_year").val(),
 	                            s_gwajeongGb : $('#commissionedPeopleMnged').find("#s_gwajeongGb").val(),
-	                            s_hunryeonChasu : $('#commissionedPeopleMnged').find("#s_gisu").val(),
+	                            s_gisu : $('#commissionedPeopleMnged').find("#s_gisu").val(),
 	                        },
 	                        type : "post",
 	                        dataType : "json"
@@ -660,6 +663,181 @@ var commissionedPeopleMnged = {
 	        console.error("대상자 생성 실패:", error);
 	        dangerModal.show("오류", "대상자 생성 중 오류가 발생했습니다.");
 	    }
+	},
+	Create02 : async function() {
+		// 변경사항 반영
+		commissionedPeopleMnged.grid01.getEditController().commitCurrentEdit();
+		
+	    try {
+	        var result = await $.ajax({
+	            url : contextRoot + "/commissioned/commissioned/commissioned/peopleMng/checkImgwanseongjeok.do",
+	            data : {
+	                gwajeongGbNm : $('#commissionedPeopleMnged').find("#s_gwajeongGb option:checked").text(),
+	                s_year       : $('#commissionedPeopleMnged').find("#s_year").val(),
+	                s_gwajeongGb : $('#commissionedPeopleMnged').find("#s_gwajeongGb").val(),
+	            },
+	            type : "post",
+	            dataType : "json"
+	        });
+
+	        await commissionedPeopleMnged.CreateCallback03(result);
+	    } catch (error) {
+	        console.error("임관성적반영 실패:", error);
+	        dangerModal.show("오류", "임관성적반영 중 오류가 발생했습니다.");
+	    }
+	},
+	CreateCallback03 : function(responseData) {
+	    var activeRow01 = commissionedPeopleMnged.grid01.activeRow;
+
+	    if (responseData.resultCode == "1") {
+	        confirmModal.show("확인", responseData.resultMsg);
+	        $("#confirmModal").find(".confirm").off("click").on("click", function(e) {
+	            e.currentTarget.blur();
+
+	            (async function() {
+	                try {
+	                    var result = await $.ajax({
+	                        url : contextRoot + "/commissioned/commissioned/commissioned/peopleMng/createImgwanseongjeok.do",
+	                        data : {
+	                            gwajeongGbNm : $('#commissionedPeopleMnged').find("#s_gwajeongGb option:checked").text(),
+	                            s_year       : $('#commissionedPeopleMnged').find("#s_year").val(),
+	                            s_gwajeongGb : $('#commissionedPeopleMnged').find("#s_gwajeongGb").val(),
+	                        },
+	                        type : "post",
+	                        dataType : "json"
+	                    });
+	                    await commissionedPeopleMnged.CreateCallback04(result);
+	                } catch (error) {
+	                    console.error("임관성적반영 실패:", error);
+	                    dangerModal.show("오류", "임관성적반영 중 오류가 발생했습니다.");
+	                }
+	            })(); // 즉시실행 async 함수로 감싸줌
+	        });
+	    } else {
+	        dangerModal.show("확인", responseData.resultMsg);
+	    }
+	},
+
+	CreateCallback04 : async function(responseData) {
+	    try {
+	        if (responseData.resultCode == "0") {
+	            await alertModal.show("확인", responseData.resultMsg);
+	            setTimeout(function() {
+	            	commissionedPeopleMnged.selectList01();
+	            }, 100);
+	        } else {
+	            await dangerModal.show("확인", responseData.resultMsg);
+	        }
+	    } catch (error) {
+	        console.error("임관성적반영 실패:", error);
+	        dangerModal.show("오류", "임관성적반영 중 오류가 발생했습니다.");
+	    }
+	},
+	Create03 : async function() {
+		// 변경사항 반영
+		commissionedPeopleMnged.grid01.getEditController().commitCurrentEdit();
+		
+	    try {
+	        var result = await $.ajax({
+	            url : contextRoot + "/commissioned/commissioned/commissioned/peopleMng/checkImgwanRst.do",
+	            data : {
+	                gwajeongGbNm : $('#commissionedPeopleMnged').find("#s_gwajeongGb option:checked").text(),
+	                s_year       : $('#commissionedPeopleMnged').find("#s_year").val(),
+	                s_gwajeongGb : $('#commissionedPeopleMnged').find("#s_gwajeongGb").val(),
+	            },
+	            type : "post",
+	            dataType : "json"
+	        });
+
+	        await commissionedPeopleMnged.CreateCallback05(result);
+	    } catch (error) {
+	        console.error("임관성적반영 실패:", error);
+	        dangerModal.show("오류", "임관성적반영 중 오류가 발생했습니다.");
+	    }
+	},
+	CreateCallback05 : function(responseData) {
+	    var activeRow01 = commissionedPeopleMnged.grid01.activeRow;
+
+	    if (responseData.resultCode == "1") {
+	        confirmModal.show("확인", responseData.resultMsg);
+	        $("#confirmModal").find(".confirm").off("click").on("click", function(e) {
+	            e.currentTarget.blur();
+
+	            (async function() {
+	                try {
+	                    var result = await $.ajax({
+	                        url : contextRoot + "/commissioned/commissioned/commissioned/peopleMng/createImgwanRst.do",
+	                        data : {
+	                            gwajeongGbNm : $('#commissionedPeopleMnged').find("#s_gwajeongGb option:checked").text(),
+	                            s_year       : $('#commissionedPeopleMnged').find("#s_year").val(),
+	                            s_gwajeongGb : $('#commissionedPeopleMnged').find("#s_gwajeongGb").val(),
+	                        },
+	                        type : "post",
+	                        dataType : "json"
+	                    });
+	                    await commissionedPeopleMnged.CreateCallback06(result);
+	                } catch (error) {
+	                    console.error("임관성적반영 실패:", error);
+	                    dangerModal.show("오류", "임관성적반영 중 오류가 발생했습니다.");
+	                }
+	            })(); // 즉시실행 async 함수로 감싸줌
+	        });
+	    } else {
+	        dangerModal.show("확인", responseData.resultMsg);
+	    }
+	},
+
+	CreateCallback06 : async function(responseData) {
+	    try {
+	        if (responseData.resultCode == "0") {
+	            await alertModal.show("확인", responseData.resultMsg);
+	            setTimeout(function() {
+	            	commissionedPeopleMnged.selectList01();
+	            }, 100);
+	        } else {
+	            await dangerModal.show("확인", responseData.resultMsg);
+	        }
+	    } catch (error) {
+	        console.error("임관성적반영 실패:", error);
+	        dangerModal.show("오류", "임관성적반영 중 오류가 발생했습니다.");
+	    }
+	},
+	
+	//---------------------------------------------------
+	// Data 저장
+	//---------------------------------------------------
+	dataSave02 : function() {
+		// 변경사항 반영
+		commissionedPeopleMnged.grid01.getEditController().commitCurrentEdit();
+		var items = commissionedPeopleMnged.grid01.data.items;
+		
+		if (items.length == 0) {
+			warningModal.show("확인", "저장할 데이터가 없습니다.");
+			return;
+		}
+		const statCount = items.filter(item => item.stat === 'U').length;
+		if (statCount <= 0) {
+			warningModal.show("확인", "저장할 데이터가 없습니다.");
+			return;
+		}
+		confirmModal.show("저장확인", "변경사항을 저장 하시겠습니까?");
+		$("#confirmModal").find(".confirm").off("click").on("click", function() {
+			var ajaxOption = {
+				url : contextRoot + "/commissioned/commissioned/commissioned/peopleMng/savePeopleMng.do",
+				data : {"dataList": JSON.stringify(items)},
+				success : commissionedPeopleMnged.saveCallback01
+			};
+			ajaxRequest(ajaxOption);
+		});
+	},
+	saveCallback01 : function(responseData) {
+		if (responseData.resultCode == "0") {
+			alertModal.show("확인", responseData.resultMsg);
+			// 저장 성공이므로 재조회
+			commissionedPeopleMnged.selectList01();
+		} else {
+			dangerModal.show("확인", responseData.resultMsg);
+		}
 	},
 }
 </script>

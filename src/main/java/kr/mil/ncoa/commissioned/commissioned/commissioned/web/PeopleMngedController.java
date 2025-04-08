@@ -84,4 +84,124 @@ public class PeopleMngedController {
 		
 		return resultMap;
 	}
+	
+	// 대상자 생성 전 체크 
+	@RequestMapping(value ="/commissioned/commissioned/commissioned/peopleMng/checkImgwan.do")
+	public @ResponseBody ReturnHashMap checkImgwan(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = peopleMngedService.checkImgwan(paramMap);
+		
+		return resultMap;
+	}
+	
+	// 대상자 생성 
+	@RequestMapping(value ="/commissioned/commissioned/commissioned/peopleMng/createImgwan.do")
+	public @ResponseBody ReturnHashMap createImgwan(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = peopleMngedService.createImgwan(paramMap);
+		
+		return resultMap;
+	}
+	
+	// 임관성적반영 전 체크 
+	@RequestMapping(value ="/commissioned/commissioned/commissioned/peopleMng/checkImgwanseongjeok.do")
+	public @ResponseBody ReturnHashMap checkImgwanseongjeok(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = peopleMngedService.checkImgwanseongjeok(paramMap);
+		
+		return resultMap;
+	}
+	
+	// 임관성적반영
+	@RequestMapping(value ="/commissioned/commissioned/commissioned/peopleMng/createImgwanseongjeok.do")
+	public @ResponseBody ReturnHashMap createImgwanseongjeok(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = peopleMngedService.createImgwanseongjeok(paramMap);
+		
+		return resultMap;
+	}
+	
+	// 임관종합평가 반영 전 체크 
+	@RequestMapping(value ="/commissioned/commissioned/commissioned/peopleMng/checkImgwanRst.do")
+	public @ResponseBody ReturnHashMap checkImgwanRst(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = peopleMngedService.checkImgwanRst(paramMap);
+		
+		return resultMap;
+	}
+	
+	// 임관종합평가 반영 
+	@RequestMapping(value ="/commissioned/commissioned/commissioned/peopleMng/createImgwanRst.do")
+	public @ResponseBody ReturnHashMap createImgwanRst(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = peopleMngedService.createImgwanRst(paramMap);
+		
+		return resultMap;
+	}
+	
+	// 임관대상자 저장
+	@RequestMapping(value ="/commissioned/commissioned/commissioned/peopleMng/savePeopleMng.do")
+	public @ResponseBody ReturnHashMap savePeopleMng(List<Map<String, Object>> paramMapList) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+
+		resultMap = peopleMngedService.savePeopleMng(paramMapList);
+
+		return resultMap;
+	}
 }
