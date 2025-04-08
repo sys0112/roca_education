@@ -189,7 +189,7 @@ $(document).ready(function() {
 		item.s_hakgundanCd = $('#educationIncompletionPersonMng').find('#s_hakgundanCd').val();
 		var params = {
            	url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
-           	,valueField  : 'sValue'
+           	,valueField  : 'chasu'
            	,labelField  : 'hunryeonNm'
            	,s_year		 : item.s_year
            	,s_gwajeongGb: item.s_gwajeongGb
@@ -220,7 +220,7 @@ $(document).ready(function() {
 		item.s_hakgundanCd = $('#educationIncompletionPersonMng').find('#s_hakgundanCd').val();
 		var params = {
            	url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
-           	,valueField  : 'sValue'
+           	,valueField  : 'chasu'
            	,labelField  : 'hunryeonNm'
            	,s_year		 : item.s_year
            	,s_gwajeongGb: item.s_gwajeongGb
@@ -243,7 +243,7 @@ $(document).ready(function() {
 		item.s_hakgundanCd = $('#educationIncompletionPersonMng').find('#s_hakgundanCd').val();
 		var params = {
            	url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
-           	,valueField  : 'sValue'
+           	,valueField  : 'chasu'
            	,labelField  : 'hunryeonNm'
            	,s_year		 : item.s_year
            	,s_gwajeongGb: item.s_gwajeongGb
