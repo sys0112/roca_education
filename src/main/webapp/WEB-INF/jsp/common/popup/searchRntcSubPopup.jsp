@@ -211,11 +211,13 @@ var searchRntcSubModal = {
 
 		// 리턴값 설정
 		searchRntcSubModal.returnItem = {
-			hakgundanCd : gridCommon.data.items[activeRow].hakgundanCd,
-			hakgundanNm : gridCommon.data.items[activeRow].hakgundanNm,
-			gwonyeokGb 	: gridCommon.data.items[activeRow].gwonyeokGb,
-			gwonyeokGbNm: gridCommon.data.items[activeRow].gwonyeokNm,
-			daehakCd	: gridCommon.data.items[activeRow].daehakCd,
+			hakgundanCd    : gridCommon.data.items[activeRow].hakgundanCd,
+			hakgundanNm    : gridCommon.data.items[activeRow].hakgundanNm,
+			gwonyeokGb 	   : gridCommon.data.items[activeRow].gwonyeokGb,
+			gwonyeokGbNm   : gridCommon.data.items[activeRow].gwonyeokNm,
+			daehakCd	   : gridCommon.data.items[activeRow].daehakCd,
+			hakgundanCdSub : gridCommon.data.items[activeRow].hakgundanCdSub,
+			hakgundanNmSub : gridCommon.data.items[activeRow].hakgundanNmSub,
 		};
 		
 		return true;
