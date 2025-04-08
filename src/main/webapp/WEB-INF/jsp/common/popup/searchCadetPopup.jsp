@@ -99,13 +99,13 @@ $(function() {
 	 	    ,sayongYn	 : 'Y'
  		    ,item02	 	 : 'Y'
 	      	,optionLabel : '전체'
-	      	,defaultValue: searchCadetModal.paramItem.gwajeongGb		// 파라미터의 과정구분 값으로 설정
+	      	,defaultValue: `\${(searchCadetModal.paramItem.gwajeongGb) ? searchCadetModal.paramItem.gwajeongGb : ""}`	// 파라미터의 과정구분 값으로 설정
 		});
 		// 권역
 	    $('#searchCadetModal').find('#s_gwonyeokGb').setCommonCodeList({
 		     daeCd       : 'RA010'
 		    ,optionLabel : "전체"
-	      	,defaultValue: searchCadetModal.paramItem.gwonyeokGb		// 파라미터의 권역 값으로 설정
+	      	,defaultValue: `\${(searchCadetModal.paramItem.gwonyeokGb) ? searchCadetModal.paramItem.gwonyeokGb : ""}`	// 파라미터의 권역 값으로 설정
 		});
 		// 학적상태
 	    $('#searchCadetModal').find('#s_hakjeoksangtae').setCommonCodeList({
@@ -121,7 +121,7 @@ $(function() {
 	        ,labelField  : 'hakgundanNm'
 	        ,s_gwonyeokGb: $('#searchCadetModal').find("#s_gwonyeokGb").val()
 		    ,optionLabel : "전체"
-	      	,defaultValue: searchCadetModal.paramItem.hakgundanCd		// 파라미터의 학군단 값으로 설정
+	      	,defaultValue: `\${(searchCadetModal.paramItem.hakgundanCd) ? searchCadetModal.paramItem.hakgundanCd : ""}`		// 파라미터의 학군단 값으로 설정
 		});
 
 		// 검색조건 있으면 조회
@@ -169,9 +169,14 @@ $(function() {
 //==================================================
 var searchCadetModal = {
 	//---------------------------------------------------
+	// 파라미터 저장 변수
+	//---------------------------------------------------
+	paramItem : {},
+
+	//---------------------------------------------------
 	// 리턴값 저장 변수
 	//---------------------------------------------------
-	returnItem : null,
+	returnItem : {},
 		
 	//---------------------------------------------------
 	// 그리드 초기화
@@ -332,7 +337,8 @@ var searchCadetModal = {
 		$("#searchCadetModal").find("#s_hakjeoksangtae").val(""),
 		$("#searchCadetModal").find("#s_hakgundanCd").val(""),
 		$("#searchCadetModal").find("#s_sagwanNo").val(""),
-		searchCadetModal.returnItem = null;
+		searchCadetModal.paramItem = {};
+		searchCadetModal.returnItem = {};
 	}
 };
 	
