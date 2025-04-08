@@ -358,7 +358,6 @@ var assessmentInqueryBattalion = {
     	{ id: "sagwanNo", name: "후보생번호", field: "sagwanNo", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
     	{ id: "hakgundanNm", name: "학군단", field: "hakgundanNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
     	{ id: "toesoYnNm", name: "중도퇴소", field: "toesoYnNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
-    	{ id: "hwansanJeomsu", name: "환산점수", field: "hwansanJeomsu", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
 	];
     
      // gwajeNo 값을 배열로 가정
@@ -367,6 +366,8 @@ var assessmentInqueryBattalion = {
 
     
     console.log("🔍 gwajeNos 값 확인:", gwajeNos);
+    
+    const gtest = ["ㅋㅋㅋ", "ㅋㅋㅋ", "ㅋㅋㅋ"]
 
 
     
@@ -381,11 +382,23 @@ var assessmentInqueryBattalion = {
         sortable: false,
         editor: Slick.Editors.Text
     }));
+    
+    const testColumns = gtest.map(te => ({
+        id: te,
+        name: te,
+        field: te,
+        minWidth: 120,
+        cssClass: "text-center",
+        resizable: true,
+        sortable: false,
+        editor: Slick.Editors.Text
+    }));
 
     // 기존 컬럼 + 동적 gwaje 컬럼들 결합
     assessmentInqueryBattalion.columns01 = [
         ...assessmentInqueryBattalion.columns01,
-        ...gwajeColumns
+        ...gwajeColumns,
+        ...testColumns
     ];
 		 
 
@@ -441,15 +454,15 @@ var assessmentInqueryBattalion = {
 	    assessmentInqueryBattalion.data01 = resultList;
 	    
 	    // ? 중복 제거 로직 추가 (kname 기준)
-	    //const seenNames = new Set();
-	    //assessmentInqueryBattalion.data01 = assessmentInqueryBattalion.data01.filter(item => {
-	    //    if (seenNames.has(item.kname)) {
-	    //        return false;
-	    //    } else {
-	    //        seenNames.add(item.kname);
-	    //        return true;
-	    //    }
-	   // });
+	    const seenNames = new Set();
+	    assessmentInqueryBattalion.data01 = assessmentInqueryBattalion.data01.filter(item => {
+	        if (seenNames.has(item.kname)) {
+	            return false;
+	        } else {
+	            seenNames.add(item.kname);
+	            return true;
+	        }
+	    });
 	  
 	  	const dataList = Array.isArray(resultList) ? resultList : [];
 
@@ -506,6 +519,23 @@ var assessmentInqueryBattalion = {
 	    
 
 	    for (var i = 0; i < assessmentInqueryBattalion.data01.length; i++) {
+	    	
+	    	const dataItem = assessmentInqueryBattalion.data01[i];
+	        
+	        // 현재 항목의 kname과 일치하는 gridData 객체 찾기
+	        const matchedGrid = gridData.find(g => g.kname === dataItem.kname);
+	        
+	        if (matchedGrid) {
+	            // 컬럼 name 들과 매칭되는 값들을 dataItem에 넣어줌
+	            for (const col of assessmentInqueryBattalion.columns01) {
+	                const fieldName = col.name;
+	                if (matchedGrid.hasOwnProperty(fieldName)) {
+	                    dataItem[fieldName] = matchedGrid[fieldName];
+	                }
+	            }
+	        }
+	        
+	        console.log("112:");
 
 	    	assessmentInqueryBattalion.data01[i].stat = "R";
 	    	assessmentInqueryBattalion.data01[i].id = "id_" + i;
