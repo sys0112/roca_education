@@ -801,7 +801,7 @@ var commissionedPlanMng = {
 		
 	},
 	//---------------------------------------------------
-	// Data 저장
+	// Data   저장
 	//---------------------------------------------------
 	dataSave02 : function() {
 		// 그리드01 변경사항 반영
@@ -826,7 +826,7 @@ var commissionedPlanMng = {
 			var param = data[0];							// 마스터 데이터
 			param.dataList = JSON.stringify(dataDetail);	// 디테일 데이터
 			var ajaxOption = {
-				url : contextRoot + "/assessment/assessment/standard/registerChecklist/saveSubjectDetail.do",
+				url : contextRoot + "/commissioned/commissioned/comprehensive/planMng/saveSubjectDetail.do",
 				data : param,
 				success : commissionedPlanMng.saveCallback02
 			};
