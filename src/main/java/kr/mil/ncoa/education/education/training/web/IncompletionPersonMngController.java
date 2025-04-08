@@ -104,4 +104,23 @@ public class IncompletionPersonMngController {
 
 		return resultMap;
 	}
+
+	// 엑셀 저장용 데이터 가져오기
+	@RequestMapping(value ="/education/education/training/incompletionPersonMng/selectDataForExcel.do")
+	public @ResponseBody ReturnHashMap selectDataForExcel(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = incompletionPersonMngService.selectDataForExcel(paramMap);
+		
+		return resultMap;
+	}
+	
 }

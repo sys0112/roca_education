@@ -98,6 +98,8 @@
 	</div>	
 	
 	<!-- 양식다운로드용 그리드 -->
+	<div id="educationIncompletionPersonMng-downloadExcelGrid" class="d-none"></div>
+	<!-- 양식다운로드용 그리드 -->
 	<div id="educationIncompletionPersonMng-downloadFormGrid" class="d-none"></div>
 	<!-- 파일 선택 실행용-->
 	<input type="file" name="uploadFile" id="uploadFile" class="d-none" accept=".xls,.xlsx," onchange="educationIncompletionPersonMng.uploadExcel();" />		
@@ -654,11 +656,51 @@ var educationIncompletionPersonMng = {
 	// Excel 저장
 	//---------------------------------------------------
 	excel01 : function() {
-		if (educationIncompletionPersonMng.grid01.data.items.length == 0) {
-			warningModal.show("확인", "저장할 데이터가 없습니다.");
-		} else {
-			exportExcelForGrid("훈련일정별인원집계", educationIncompletionPersonMng.grid01.getColumns(), educationIncompletionPersonMng.dataView01.getItems(), educationIncompletionPersonMng.menuInfo);
-		}
+		// 엑셀다운로드용 그리드 관련 변수
+		var downloadExcelGrid = null;
+		var downloadExcelDataView = null;
+		var downloadExcelOptions = [];
+		var downloadExcelData = [];
+		var downloadExcelColumns = [
+		  	{id: "no"				,name: "No."	,field: "no"			},
+		  	{id: "hunryeonNm"		,name: "훈련명"	,field: "hunryeonNm"	},
+		  	{id: "sagwanNo"			,name: "후보생번호",field: "sagwanNo"		},
+		  	{id: "kname"			,name: "성명"		,field: "kname"			},
+		  	{id: "hakgundanNmSub"	,name: "학군단"	,field: "hakgundanNmSub"},
+		  	{id: "gwamokCnt"		,name: "선택과목수",field: "gwamokCnt"		},
+		  	{id: "gwamokNms"		,name: "과목명"	,field: "gwamokNms"		},
+		];
+		
+		// 그리드 설정
+		downloadExcelDataView = new Slick.Data.DataView({ inlineFilters: true });
+		downloadExcelGrid = new Slick.Grid("#educationIncompletionPersonMng-downloadExcelGrid", downloadExcelDataView, downloadExcelColumns, downloadExcelOptions);
+		
+		var item = $('#educationIncompletionPersonMng').find('#searchForm').serializeFormData()
+ 
+		var ajaxOption = {
+				url : contextRoot + "/education/education/training/incompletionPersonMng/selectDataForExcel.do",
+				data : item,
+				success : function (responseData, resultList) {
+					downloadExcelData = resultList;
+					
+					// stat, id, No. 설정
+					for (var i = 0; i < downloadExcelData.length; i++){
+						downloadExcelData[i].id   = "id_" + i;
+						downloadExcelData[i].no   = i + 1;
+					}
+					downloadExcelDataView.beginUpdate();
+					downloadExcelDataView.setItems(downloadExcelData);
+					downloadExcelDataView.endUpdate();
+					
+					// 엑셀 저장
+					if (downloadExcelGrid.data.items.length == 0) {
+						warningModal.show("확인", "저장할 데이터가 없습니다.");
+					} else {
+						exportExcelForGrid("후보생별선택과목리스트", downloadExcelGrid.getColumns(), downloadExcelDataView.getItems(), educationIncompletionPersonMng.menuInfo);
+					}
+				}
+			};
+			ajaxRequest(ajaxOption);
 	},
 };
 </script>

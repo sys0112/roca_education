@@ -86,4 +86,15 @@ public class IncompletionPersonMngService {
 
 		return resultMap;
 	}
+
+	// 엑셀 저장용 데이터 가져오기
+	public ReturnHashMap selectDataForExcel(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		
+		List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectDataForExcel", paramMap);
+
+		resultMap.put("resultList", resultList);
+
+		return resultMap;
+	}
 }

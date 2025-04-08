@@ -142,4 +142,68 @@
 		</foreach>
 	</update>	
 
+	<!-- 엑셀 저장용 데이터 가져오기 -->
+	<select id="selectDataForExcel" parameterType="map" resultType="egovMap">
+		select HR.NYEONDO
+		      ,HR.GWAJEONG_GB
+		      ,HR.CHASU
+		      ,HR.HAKBEON
+		      ,HS.HUNRYEON_NM
+		      ,HJ.KNAME
+		      ,HJ.SAGWAN_NO
+		      ,HJ.SEX_CD
+		      ,HJ.BIRTH_DT
+		      ,HR.GWAMOK_ISU_YN
+		      ,HR.BIGO
+		      ,HR.HAKGUNDAN_CD_SUB
+		      ,H.HAKGUNDAN_NM_SUB
+		      ,HR.IPGYO_YN
+		      ,(select count(*)
+		          from AA_GWAMOK_ISU_M Z1, AA_GAESEOLGWAMOK_M Z2
+		         where Z1.NYEONDO = Z2.NYEONDO
+		           and Z1.GWAJEONG_GB = Z2.GWAJEONG_GB
+		           and Z1.CHASU = Z2.CHASU
+		           and Z1.GWAMOK_CD = Z2.GWAMOK_CD
+		           and Z1.HAKBEON = HR.HAKBEON
+		           and Z1.NYEONDO = HR.NYEONDO
+		           and Z1.GWAJEONG_GB = HR.GWAJEONG_GB
+		           and Z1.CHASU = HR.CHASU) as GWAMOK_CNT
+		       ,(select group_concat(Z3.GWAMOK_NM)
+		          from AA_GWAMOK_ISU_M Z1, AA_GAESEOLGWAMOK_M Z2, AA_GWAMOK_C Z3
+		         where Z1.NYEONDO = Z2.NYEONDO
+		           and Z1.GWAJEONG_GB = Z2.GWAJEONG_GB
+		           and Z1.CHASU = Z2.CHASU
+		           and Z1.GWAMOK_CD = Z2.GWAMOK_CD
+		           and Z2.GWAMOK_CD = Z3.GWAMOK_CD
+		           and Z1.HAKBEON = HR.HAKBEON
+		           and Z1.NYEONDO = HR.NYEONDO
+		           and Z1.GWAJEONG_GB = HR.GWAJEONG_GB
+		           and Z1.CHASU = HR.CHASU) as GWAMOK_NMS
+		  from AA_HUNRYEON_DAESANG_M HR, AA_HUNRYEON_ILJEONG_M HS, DC_HAKJEOK_M HJ
+		      ,RA_HAKGUNDAN_V H
+		 where 1 = 1
+		   and HR.HAKBEON = HJ.HAKBEON
+		   and HR.NYEONDO = HS.NYEONDO
+		   and HR.GWAJEONG_GB = HS.GWAJEONG_GB
+		   and HR.CHASU = HS.CHASU
+		   and HR.HAKGUNDAN_CD_SUB = H.HAKGUNDAN_CD_SUB(+)
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
+		   and HR.NYEONDO = #{s_year}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+		   and HR.GWAJEONG_GB = #{s_gwajeongGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonGb)">
+		   and HS.HUNRYEON_GB = #{s_hunryeonGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_value)">
+		   and HR.CHASU = #{s_value}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hakgundanCd)">
+		   and HR.HAKGUNDAN_CD = #{s_hakgundanCd}
+		</if>
+		   and nvl(HR.DS_IPGYO_YN, 'N') = 'Y'
+		   and nvl(HR.GWAMOK_ISU_YN, 'N') = 'Y'
+		order by HR.NYEONDO, HR.GWAJEONG_GB, HR.CHASU, HJ.SAGWAN_NO
+	</select>
 </mapper>
