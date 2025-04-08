@@ -765,9 +765,6 @@ var commissionedPlanMng = {
 	            return;
 	        }
 	    }
-		//if (commissionedPlanMng.grid01.data.items.length < 1) {
-		//	commissionedPlanMng.selectList01();
-		//}
 		// 세부과제 목록에 이미 추가된 row 있는지 확인
 		var items = commissionedPlanMng.grid01.data.items;
 		var count = items.reduce((acc, curr) => {
@@ -802,6 +799,151 @@ var commissionedPlanMng = {
 		$('#commissionedPlanMng').find('#detailForm').setDataToForm(commissionedPlanMng.dataView01.items[commissionedPlanMng.dataView01.items.length - 1]);
 		$('#commissionedPlanMng').find('#detailForm').find('#pyeonggaNm').focus();
 		
+	},
+	//---------------------------------------------------
+	// Data 저장
+	//---------------------------------------------------
+	dataSave02 : function() {
+		// 그리드01 변경사항 반영
+		commissionedPlanMng.grid01.getEditController().commitCurrentEdit();
+		// Form 요소 변경사항 그리드에 반영
+		commissionedPlanMng.formDataToGrid();
+		// 그리드03 변경사항 반영
+		commissionedPlanMng.grid03.getEditController().commitCurrentEdit();
+
+		var data01 = [], data02 = [], dataDetail = [];
+		if (!commissionedPlanMng.checkValid02(data01)) return;
+        if (!commissionedPlanMng.checkValid03(data02)) return;
+		if (!commissionedPlanMng.checkValid04(dataDetail)) return;
+		
+		if ((data.length + dataDetail.length) == 0) {
+			warningModal.show("확인", "저장할 데이터가 없습니다.");
+			return;
+		}
+
+		confirmModal.show("저장확인", "변경사항을 저장 하시겠습니까?");
+		$("#confirmModal").find(".confirm").off("click").on("click", function() {
+			var param = data[0];							// 마스터 데이터
+			param.dataList = JSON.stringify(dataDetail);	// 디테일 데이터
+			var ajaxOption = {
+				url : contextRoot + "/assessment/assessment/standard/registerChecklist/saveSubjectDetail.do",
+				data : param,
+				success : commissionedPlanMng.saveCallback02
+			};
+			ajaxRequest(ajaxOption);
+		});
+	},
+	saveCallback02 : function(responseData) {
+		if (responseData.resultCode == "0") {
+			alertModal.show("확인", responseData.resultMsg);
+			// 저장 성공이므로 재조회
+			commissionedPlanMng.selectList01();
+		} else {
+			dangerModal.show("확인", responseData.resultMsg);
+		}
+	},
+	//---------------------------------------------------
+	// 데이터 유효성 체크
+	//---------------------------------------------------
+    checkValid02 : function(data) {
+		// 그리드01 현재 Row
+		var activeRow01 = commissionedPlanMng.grid01.activeRow;
+		var items = commissionedPlanMng.grid01.data.items;
+		
+		if (items[activeRow01].stat == "C" || items[activeRow01].stat == "U") {
+			// 평가명
+			if (items[activeRow01].pyeonggaNm == null || items[activeRow01].pyeonggaNm.trim() === "") {
+                warningModal.show("확인", "평가명을 입력하세요.");
+				$("#warningModal").find(".confirm").off("click").on("click", function() {
+					$('#commissionedPlanMng').find('#detailForm').find('#pyeonggaNm').focus();
+				});
+                return false;
+            }
+            // 평가세부계획
+            if (!items[activeRow01].sebuNaeyong || items[activeRow01].sebuNaeyong.trim() === "") {
+                warningModal.show("확인", "평가세부계획을 입력하세요.");
+				$("#warningModal").find(".confirm").off("click").on("click", function() {
+					$('#commissionedPlanMng').find('#detailForm').find('#sebuNaeyong').focus();
+				});
+                return false;
+            }
+
+			data.push(items[activeRow01]);
+		}
+		
+		return true;
+	},
+	checkValid03 : function(data) {
+		// 그리드02 현재 Row
+		var activeRow02 = commissionedPlanMng.grid03.activeRow;
+		var items = commissionedPlanMng.grid03.data.items;
+		
+		for (var i = 0; i < items.length; i++) {
+			commissionedPlanMng.grid03.scrollRowIntoView(items.length - 1);
+			commissionedPlanMng.grid03.setActiveCell(items.length - 1, 0);
+
+			if (items[i].stat == "C" || items[i].stat == "U") {
+                // 평가구분
+                if (!items[i].pyeonggaGb || items[i].pyeonggaGb.trim() === "") {
+                    warningModal.show("확인", "평가구분을 선택 하십시오.");
+                    $("#warningModal").find(".confirm").off("click").on("click", function() {
+						commissionedPlanMng.grid03.scrollRowIntoView(i);
+						commissionedPlanMng.grid03.setActiveCell(i, 1);
+					});
+                    return false;
+                }
+
+                // 평가구분 중복 검사
+                var count = items.reduce(function(acc, curr) {
+                    if (curr["pyeonggaGb"] === items[i].pyeonggaGb) {
+                        return (acc + 1);
+                    }
+                    return acc;
+                }, 0);
+                if (count > 1) {
+                    warningModal.show("확인", "평가구분이 중복되었습니다.");
+                    $("#warningModal").find(".confirm").off("click").on("click", function() {
+                        commissionedPlanMng.grid03.scrollRowIntoView(i);
+                        commissionedPlanMng.grid03.setActiveCell(i, 1);
+                    });
+                    return false;
+                }
+
+                // 시작일자 유효성 검사
+                if (!items[i].startDt || !isValidDate(items[i].startDt)) {
+                    warningModal.show("확인", "평가 시작일자를 올바르게 입력하여주세요.");
+                    $("#warningModal").find(".confirm").off("click").on("click", function() {
+                        commissionedPlanMng.grid03.scrollRowIntoView(i);
+                        commissionedPlanMng.grid03.setActiveCell(i, 2);
+                    });
+                    return false;
+                }
+
+                // 종료일자 유효성 검사
+                if (!items[i].endDt || !isValidDate(items[i].endDt)) {
+                    warningModal.show("확인", "평가 종료일자를 올바르게 입력하여주세요.");
+                    $("#warningModal").find(".confirm").off("click").on("click", function() {
+                        commissionedPlanMng.grid03.scrollRowIntoView(i);
+                        commissionedPlanMng.grid03.setActiveCell(i, 3);
+                    });
+                    return false;
+                }
+
+                // 평가기간 유효성 검사
+                if (new Date(items[i].startDt) > new Date(items[i].endDt)) {
+                    warningModal.show("확인", "평가기간을 올바르게 입력하여주세요.");
+                    $("#warningModal").find(".confirm").off("click").on("click", function() {
+                        commissionedPlanMng.grid03.scrollRowIntoView(i);
+                        commissionedPlanMng.grid03.setActiveCell(i, 3);
+                    });
+                    return false;
+                }
+				
+				data.push(items[i]);
+			}
+		}
+		
+		return true;
 	},
 }
 </script>
