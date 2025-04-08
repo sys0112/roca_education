@@ -30,7 +30,7 @@ public class IncompletionPersonMngController {
 
 	// 과목미이수자 관리 화면
 	@RequestMapping(value = {"/education/education/training/incompletionPersonMng.do"})
-	public String enrollCourse(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
+	public String incompletionPersonMng(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
 
 		// 사용자권한 처리
 		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
