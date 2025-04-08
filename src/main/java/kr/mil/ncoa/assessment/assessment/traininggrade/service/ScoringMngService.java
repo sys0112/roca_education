@@ -116,6 +116,17 @@ public class ScoringMngService {
 		return resultMap;
 	}	
 	
+	// 모달창02 타이틀값 가져오기
+	public ReturnHashMap selectScoreMngModal02(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		
+		List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectScoreMngModal02", paramMap);
+
+		resultMap.put("resultList", resultList);
+
+		return resultMap;
+	}		
+	
 	// 모달창 리스트 가져오기
 	public ReturnHashMap selectScoreMngModalList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
@@ -126,6 +137,17 @@ public class ScoringMngService {
 
 		return resultMap;
 	}
+	
+	// 모달창 리스트 가져오기
+	public ReturnHashMap selectScoreMngModalList02(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		
+		List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectScoreMngModalList02", paramMap);
+
+		resultMap.put("resultList", resultList);
+
+		return resultMap;
+	}	
 	
 	public ReturnHashMap saveScoringMngModal(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
@@ -140,8 +162,6 @@ public class ScoringMngService {
 			paramMap.put("updateId", SessionUtil.getUserId());
 			// 수정 URI
 			paramMap.put("updatePg", EgovHttpRequestHelper.getRequestURI());
-			
-
 			
 			// 삭제 처리
 			resultCount = commonDao.delete(SQLNAMESPACE, "saveScoringMngModal", paramMap);
@@ -163,6 +183,75 @@ public class ScoringMngService {
 
 		return resultMap;
 	}	
+	
+	public ReturnHashMap saveScoringMngModal02(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		
+		int resultCount = 0;
+		
+		try {
+			// 사용자 IP
+			paramMap.put("updateIp", EgovHttpRequestHelper.getRequestIp());
+			// 사용자 ID
+			paramMap.put("inputId", SessionUtil.getUserId());
+			paramMap.put("updateId", SessionUtil.getUserId());
+			// 수정 URI
+			paramMap.put("updatePg", EgovHttpRequestHelper.getRequestURI());
+			
+			// 삭제 처리
+			resultCount = commonDao.delete(SQLNAMESPACE, "saveScoringMngModal02", paramMap);
+			if (resultCount > 0) {
+				resultMap.put("resultCode", "1");
+				resultMap.put("resultMsg" , "1차 수정 되었습니다. ");
+				
+//				List<Map<String, Object>> pMapList = (List<Map<String, Object>>) paramMap.get("dataList"); 
+				
+				//this.saveScoringMngModalList(paramMap);
+				
+			} else {
+				resultMap.put("resultCode", "-1");
+				resultMap.put("resultMsg" , "1차 수정에 실패하였습니다. ");
+			}
+		} catch (Exception e) {
+			log.info("saveScoringMngModal02 error!");
+		}
+
+		return resultMap;
+	}	
+	
+	public ReturnHashMap saveScoringMngModalList02(List<Map<String, Object>> paramMapList) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		
+		int resultCount = 0;
+		
+		try {
+			for (int i = 0; i < paramMapList.size(); i++) {
+				// 사용자 IP
+				paramMapList.get(i).put("updateIp", EgovHttpRequestHelper.getRequestIp());
+				// 사용자 ID
+				paramMapList.get(i).put("inputId", SessionUtil.getUserId());
+				paramMapList.get(i).put("updateId", SessionUtil.getUserId());
+				// 수정 URI
+				paramMapList.get(i).put("updatePg", EgovHttpRequestHelper.getRequestURI());
+			}
+			
+			// 저장 처리
+			Map<String, Object> paramMap = new HashMap<String, Object>();
+			paramMap.put("dataList", paramMapList);
+			resultCount = commonDao.update(SQLNAMESPACE, "saveScoringMngModalList02", paramMap);
+			if (resultCount > 0) {
+				resultMap.put("resultCode", "1");
+				resultMap.put("resultMsg" , "2차 수정 되었습니다.");
+			} else {
+				resultMap.put("resultCode", "-1");
+				resultMap.put("resultMsg" , "2차 수정에 실패하였습니다.");
+			}
+		} catch (Exception e) {
+			log.info("saveScoringMngModalList02 error!");
+		}
+
+		return resultMap;
+	}		
 	
 	public ReturnHashMap saveScoringMngModalList(List<Map<String, Object>> paramMapList) {
 		ReturnHashMap resultMap = new ReturnHashMap();

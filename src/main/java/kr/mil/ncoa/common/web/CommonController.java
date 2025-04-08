@@ -168,6 +168,24 @@ public class CommonController {
 		return resultMap;
 	}
 
+	// 분리학군단 리스트 가져오기
+	@RequestMapping(value ="/common/selectRntcSubList.do")
+	public @ResponseBody ReturnHashMap selectRntcSubList(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = commonService.selectRntcSubList(paramMap);
+		
+		return resultMap;
+	}
+
 	// 현재 훈련정보 가져오기
 	@RequestMapping(value ="/common/selectTrainingSchedule.do")
 	public @ResponseBody ReturnHashMap selectTrainingSchedule(ParamMap paramMap) {

@@ -12,6 +12,7 @@
 
 <!-- 배점등록 모달 -->
 <jsp:include page="./popup/scoringMngPopup.jsp" />
+<jsp:include page="./popup/scoringMngPopup02.jsp" />
 
 <div class="page-content" id="traininggradeScoringMng" style="padding: 10px 3px 3px 3px">
 	<!--breadcrumb-->
@@ -489,39 +490,67 @@ var traininggradeScoringMng = {
 	//---------------------------------------------------
 	searchScoreMng01 : function(item) {
 		// 부서검색 모달 열기
-
-		$("#searchScoreMngModal").data("item", item);
+		var gmCd = item.gwamokCd
 		
-		$('#searchScoreMngModal').find("#nyeondo").val(item.nyeondo);
-		$('#searchScoreMngModal').find("#gwajeongGbNm").val(item.gwamokGbNm);
-		$('#searchScoreMngModal').find("#hunryeonNm").val( traininggradeScoringMng.hunryeonNm );
-		$('#searchScoreMngModal').find("#gwamokCd").val(item.gwamokCd);
-		$('#searchScoreMngModal').find("#gwamokNm").val(item.gwamokNm);
-		$('#searchScoreMngModal').find("#baejeom").val(item.baejeom);
-		$('#searchScoreMngModal').find("#gwajeongGb").val(item.gwajeongGb);
-		$('#searchScoreMngModal').find("#chasu").val(item.chasu);
-		
-		openModalPopup("searchScoreMngModal");
-		
-		$("#searchScoreMngModal").find(".confirm").off("click").on("click", function() {
+		if( gmCd == '00033' ) {
 			
-		//if (!searchScoringMngModal.setReturnItem()) return;
+			
+			$("#searchScoreMngModal02").data("item", item);
+			
+			$('#searchScoreMngModal02').find("#nyeondo").val(item.nyeondo);
+			$('#searchScoreMngModal02').find("#gwajeongGbNm").val(item.gwamokGbNm);
+			$('#searchScoreMngModal02').find("#hunryeonNm").val( traininggradeScoringMng.hunryeonNm );
+			$('#searchScoreMngModal02').find("#gwamokCd").val(item.gwamokCd);
+			$('#searchScoreMngModal02').find("#gwamokNm").val(item.gwamokNm);
+			$('#searchScoreMngModal02').find("#baejeom").val(item.baejeom);
+			$('#searchScoreMngModal02').find("#gwajeongGb").val(item.gwajeongGb);
+			$('#searchScoreMngModal02').find("#chasu").val(item.chasu);			
+			
+			openModalPopup("searchScoreMngModal02");
+			
+			$("#searchScoreMngModal02").find(".confirm").off("click").on("click", function() {
+				
+				// 현재 페이지 변수
+				var activePage = mgr.pagination01._currentPage;
+				
+				if (item.stat == "R") item.stat = "U";
+				console.log("scoringMng -- searchScoreMngModal02 : ", item);
+				mgr.dataView01.updateItem(item.id, item);
+				
+				// 현재 페이지로 이동
+				mgr.pagination01.movePageTo(activePage);
+				
+				closeModalPopup("searchScoreMngModal02");
+			});				
+		} else {
+			
+			$("#searchScoreMngModal").data("item", item);
+			
+			$('#searchScoreMngModal').find("#nyeondo").val(item.nyeondo);
+			$('#searchScoreMngModal').find("#gwajeongGbNm").val(item.gwamokGbNm);
+			$('#searchScoreMngModal').find("#hunryeonNm").val( traininggradeScoringMng.hunryeonNm );
+			$('#searchScoreMngModal').find("#gwamokCd").val(item.gwamokCd);
+			$('#searchScoreMngModal').find("#gwamokNm").val(item.gwamokNm);
+			$('#searchScoreMngModal').find("#baejeom").val(item.baejeom);
+			$('#searchScoreMngModal').find("#gwajeongGb").val(item.gwajeongGb);
+			$('#searchScoreMngModal').find("#chasu").val(item.chasu);			
+			
+			openModalPopup("searchScoreMngModal");
+			
+			$("#searchScoreMngModal").find(".confirm").off("click").on("click", function() {
+				// 현재 페이지 변수
+				var activePage = mgr.pagination01._currentPage;
 
-			// 현재 페이지 변수
-			var activePage = mgr.pagination01._currentPage;
-			
-			//item.buseoCd = searchScoreMngModal.returnItem.buseoCd;
-			//item.buseoNm = searchScoreMngModal.returnItem.buseoNm;
-
-			if (item.stat == "R") item.stat = "U";
-			console.log("scoringMng -- searchScoreMngModal : ", item);
-			mgr.dataView01.updateItem(item.id, item);
-			
-			// 현재 페이지로 이동
-			mgr.pagination01.movePageTo(activePage);
-			
-			closeModalPopup("searchScoreMngModal");
-		});
+				if (item.stat == "R") item.stat = "U";
+				console.log("scoringMng -- searchScoreMngModal : ", item);
+				mgr.dataView01.updateItem(item.id, item);
+				
+				// 현재 페이지로 이동
+				mgr.pagination01.movePageTo(activePage);
+				
+				closeModalPopup("searchScoreMngModal");
+			});			
+		}
 	},	
 	
 	//---------------------------------------------------
