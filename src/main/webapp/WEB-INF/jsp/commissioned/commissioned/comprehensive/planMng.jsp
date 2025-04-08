@@ -1,0 +1,807 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
+<%@ taglib prefix="ui" uri="http://egovframework.gov/ctl/ui"%>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
+<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt"%>
+
+<%-- 오늘날짜 yyyy-MM-dd --%>
+<c:set var="now" value="<%=new java.util.Date() %>"/>
+<c:set var="SYSDATE">
+	<fmt:formatDate value="${now}" pattern="yyyy-MM-dd"/>
+</c:set>
+
+<div class="page-content" id="commissionedPlanMng" style="padding: 10px 3px 3px 3px">
+	<!--breadcrumb-->
+	<div class="page-breadcrumb d-none d-sm-flex align-items-center mb-1">
+		<div class="">
+			<nav aria-label="breadcrumb">
+				<ol class="breadcrumb mb-0 p-0">
+					<li class="breadcrumb-item" style="font-size: 14px;"><i class="bx bx-home-alt"></i></li>
+					<li class="breadcrumb-item" style="font-size: 14px;">${menuInfo.menuNm1}</li>
+					<li class="breadcrumb-item" style="font-size: 14px;">${menuInfo.menuNm2}</li>
+					<li class="breadcrumb-item" style="font-size: 14px;">${menuInfo.menuNm3}</li>
+					<li class="breadcrumb-item" style="font-size: 14px;">${menuInfo.menuNm}</li>
+				</ol>
+			</nav>
+		</div>
+	</div>
+	<!--end breadcrumb-->
+
+	<!-- 검색 영역 -->
+	<div class="card mb-1">
+		<div class="card-body" style="padding: 8px;">
+			<div class="row align-items-center">
+				<div class="col-sm-1">
+					<input type="number" size="4" maxlength="4" value="${SYSDATE.substring(0, 4)}" class="form-control form-control-sm text-center" name="s_year" id="s_year" title="연도 입력" />
+				</div>
+				<div class="col-sm-auto">
+					<select class="form-select form-select-sm" name="s_gwajeongGb" id="s_gwajeongGb" title="과정구분 선택"></select>
+				</div>
+				<div class="col-sm-auto">
+					<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnSelect01"><i class="bx bx-search"></i>조회</button>								
+				</div>
+			</div>
+		</div>
+	</div>
+	
+	<!-- 리스트 영역 -->
+	<div class="card mb-1">
+		<div class="card-body" style="padding: 8px;">
+			<div class="row">
+				<div class="col-sm-4">
+					<div class="row align-items-center mb-2">
+						<div class="col-sm-6 d-flex">
+							<div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
+							<div class="ms-1">임관종합평가 계획</div>
+						</div>
+					</div>
+					<div class="row align-items-center">
+						<div class="col-sm-12 d-flex" id="commissionedPlanMng-myContainer01">
+							<div id="commissionedPlanMng-myGrid01" class="slick-container alpine-theme"></div>
+						</div>
+					</div>
+				</div>
+				<div class="col-sm-8">
+					<div class="row align-items-center mb-2">
+						<div class="col-sm-6 text-end">
+							<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnAdd02"><i class="bx bx-book-add"></i>신규</button>									
+							<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnSave02"><i class="bx bx-save"></i>저장</button>									
+							<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnDelete02"><i class="bx bx-eraser"></i>삭제</button>									
+						</div>
+					</div>
+					<!-- 그리드와 동기화할 폼 영역 -->
+					<div class="row align-items-center" id="detailArea">
+						<form class="col-sm-12" name="detailForm" id="detailForm">
+							<input type="hidden" name="id" id="id" />
+							<input type="hidden" name="stat" id="stat" />
+							<!-- SQL 모든 컬럼 존재해야 함 -->
+							<input type="hidden" name="nyeondo" id="nyeondo" />
+							<input type="hidden" name="gwajeongGb" id="gwajeongGb" />
+							<input type="hidden" name="chasu" id="chasu" />
+							<table class="table table-bordered border-secondary-subtle text-center align-middle">
+								<tr>
+									<td class="table-primary">*평가명</td>
+									<td>
+										<input type="text" class="form-control form-control-sm num-only text-center" name="pyeonggaNm" id="pyeonggaNm" readonly />
+									</td>
+									<td class="table-primary">확정여부</td>
+									<td class="text-start">
+										<c:forEach var="item" items="${hwakjeongYnList}">
+										<input type="radio" class="form-check-input" name="hwakjeongYn" id="hwakjeongYn${item.code}" value="${item.code}" />
+										<label class="form-check-label" for="hwakjeongYn${item.code}">${item.name}&nbsp;&nbsp;</label>
+										</c:forEach>
+									</td>
+								</tr>
+								<tr>
+									<td class="table-primary" style="width: 120px;">*평가세부계획</td>
+									<td colspan="7">
+										<textarea class="form-control form-control-sm" name="sebuNaeyong" id="sebuNaeyong" rows="4"></textarea>
+									</td>
+								</tr>
+							</table>
+						</form>
+					</div>
+					<div class="row align-items-center mb-2">
+						<div class="col-sm-6 d-flex">
+							<div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
+							<div class="ms-1">첨부파일 (파일을 선택하신 후 반드시 저장하세요)</div>
+						</div>
+						<div class="col-sm-6 text-end">
+							<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnNew03"><i class="bx bx-save"></i>파일첨부</button>									
+							<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnDelete03"><i class="bx bx-eraser"></i>파일삭제</button>
+							<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnDown03"><i class="bx bx-save"></i>다운로드</button>									
+						</div>
+						<div class="col-sm text-end" id="rowCnt02">총 0 건</div>
+					</div>
+					<div class="row align-items-center">
+						<div class="row">
+							<div class="col-sm-12" id="commissionedPlanMng-myContainer02">
+								<div id="commissionedPlanMng-myGrid02" class="slick-container alpine-theme"></div>
+							</div>
+						</div>
+					</div>
+					<div class="row align-items-center mb-2">
+						<div class="col-sm-6 d-flex">
+							<div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
+							<div class="ms-1">차수별 임관종합평가 일정관리</div>
+						</div>
+						<div class="col-sm-5 text-end">
+							<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnAdd04"><i class="bx bx-plus"></i>행추가</button>
+							<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnDelete04"><i class="bx bx-minus"></i>행삭제</button>									
+						</div>
+						<div class="col-sm text-end" id="rowCnt03">총 0 건</div>
+					</div>
+					<div class="row align-items-center">
+						<div class="row">
+							<div class="col-sm-12" id="commissionedPlanMng-myContainer03">
+								<div id="commissionedPlanMng-myGrid03" class="slick-container alpine-theme"></div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>		
+</div>
+
+<script>
+
+$(document).ready(function() {
+	//---------------------------------------------------
+	// 메뉴정보 설정
+	//---------------------------------------------------
+	commissionedPlanMng.menuInfo = ${menuInfo};
+	
+	
+	//---------------------------------------------------
+	// 검색조건 SelectBox 설정
+	//---------------------------------------------------
+	
+	// 과정구분
+	$('#commissionedPlanMng').find('#s_gwajeongGb').setCommonCodeList({
+	     daeCd  	 : 'DC010'
+	    ,sayongYn 	 : "Y"
+	    ,item02		 : "Y"
+    	,item09		 : "Y"
+	    ,callbackFunc : function() {
+	    	// 훈련명 조회
+		    $('#commissionedPlanMng').find('#s_hunryeonChasu').setCommonCodeList({
+		        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+		        ,valueField  : 'chasu'
+		        ,labelField  : 'hunryeonNm'
+		        ,s_year      : $('#commissionedPlanMng').find("#s_year").val()
+		        ,s_gwajeongGb: $('#commissionedPlanMng').find("#s_gwajeongGb").val()
+			});
+   		}
+	});
+	
+	//---------------------------------------------------
+	// 그리드 SelectBox 목록 할당
+	//---------------------------------------------------
+	commissionedPlanMng.hwakjeongYnList = ${hwakjeongYnList};
+	commissionedPlanMng.pyeonggaGbList = ${pyeonggaGbList};
+	
+	//---------------------------------------------------
+	// 전체 그리드 초기화
+	//---------------------------------------------------
+	commissionedPlanMng.initGridAll();
+	
+	//---------------------------------------------------
+	// 이벤트 핸들러
+	//---------------------------------------------------
+	// 검색조건: 연도 변경
+	$('#commissionedPlanMng').find("#s_year").on("change", function(e) {
+		// 훈련명 select 설정
+	    $('#commissionedPlanMng').find('#s_hunryeonChasu').setCommonCodeList({
+	        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+	        ,valueField  : 'chasu'
+	        ,labelField  : 'hunryeonNm'
+	        ,s_year      : $('#commissionedPlanMng').find("#s_year").val()
+	        ,s_gwajeongGb: $('#commissionedPlanMng').find("#s_gwajeongGb").val()
+		});
+	});
+	
+	// 조회
+	$('#commissionedPlanMng').find("#btnSelect01").on("click", function() {
+		commissionedPlanMng.selectList01();
+	});
+	// 신규
+	$('#commissionedPlanMng').find("#btnAdd02").on("click", function() {
+		commissionedPlanMng.rowAdd02();
+	});
+	// 저장
+	$('#commissionedPlanMng').find("#btnSave02").on("click", function() {
+		commissionedPlanMng.dataSave02();
+	});
+	// 삭제
+	$('#commissionedPlanMng').find("#btnDelete02").on("click", function() {
+		commissionedPlanMng.rowDelete02();
+	});
+	// 파일첨부
+	$('#commissionedPlanMng').find("#btnNew03").on("click", function() {
+		commissionedPlanMng.fileNew03();
+	});
+	// 파일삭제
+	$('#commissionedPlanMng').find("#btnDelete02").on("click", function() {
+		commissionedPlanMng.fileDelete03();
+	});
+	// 저장
+	$('#commissionedPlanMng').find("#btnDown03").on("click", function() {
+		commissionedPlanMng.fileDown03();
+	});
+	// 행추가
+	$('#commissionedPlanMng').find("#btnAdd04").on("click", function() {
+		commissionedPlanMng.rowAdd04();
+	});
+	// 행삭제
+	$('#commissionedPlanMng').find("#btnDelete04").on("click", function() {
+		commissionedPlanMng.rowDelete04();
+	});
+});
+
+var commissionedPlanMng = {
+	//---------------------------------------------------
+	// 페이지 변수
+	//---------------------------------------------------
+	menuInfo : null,
+	resizer01 : null,
+	resizer02 : null,
+	resizer03 : null,
+	grid01 : null,
+	grid02 : null,
+	grid03 : null,
+	dataView01 : null,
+	dataView02 : null,
+	dataView03 : null,
+	data01 : {},
+	data02 : {},
+	data03 : {},
+	columns01 : [],
+	columns02 : [],
+	columns03 : [],
+	options01 : {
+		editable: false,
+		enableAddRow: false,
+		enableCellNavigation: true,
+		enableColumnReorder: false,
+		forceFitColumns: true,
+		rowHeight: 30,
+		headerHeight: headerHeight,		// 헤더 높이 (멀티라인 헤더인 경우 headerHeight*2)
+		createPreHeaderPanel: true,		// 헤더 grouping 사용하는 경우 사용되는 패널
+	},
+	options02 : {
+		editable: false,
+		enableAddRow: false,
+		enableCellNavigation: true,
+		enableColumnReorder: false,
+		forceFitColumns: true,
+		rowHeight: 30,
+		headerHeight: headerHeight,		// 헤더 높이 (멀티라인 헤더인 경우 headerHeight*2)
+		createPreHeaderPanel: true,		// 헤더 grouping 사용하는 경우 사용되는 패널
+	},
+	options03 : {
+		editable: true,
+		enableAddRow: false,
+		enableCellNavigation: true,
+		enableColumnReorder: false,
+		forceFitColumns: true,
+		rowHeight: 30,
+		headerHeight: headerHeight*2,		// 헤더 높이 (멀티라인 헤더인 경우 headerHeight*2)
+		createPreHeaderPanel: true,		// 헤더 grouping 사용하는 경우 사용되는 패널
+	},
+	
+	// 그리드 SelectBox 목록 저장할 변수
+	hwakjeongYnList : [],
+	pyeonggaGbList : [],
+	
+	//---------------------------------------------------
+	// Form 요소 변경사항 그리드에 반영
+	//---------------------------------------------------
+	formDataToGrid : function() {
+		// 해당 데이터의 stat="R" 이면 "U"로 변경
+		if ($('#commissionedPlanMng').find('#detailForm').find('#stat').val() == "R") $('#commissionedPlanMng').find('#detailForm').find('#stat').val('U');
+
+		commissionedPlanMng.dataView01.updateItem($('#commissionedPlanMng').find('#detailForm').find('#id').val() , $('#commissionedPlanMng').find('#detailForm').serializeFormData());
+		commissionedPlanMng.grid01.render();
+	},
+	
+	//---------------------------------------------------
+	// 헤더 Grouping 함수
+	//---------------------------------------------------
+	createHeaderRow01 : function() {
+		var header = commissionedPlanMng.grid03.getHeader();
+	    var headerColumnWidthDiff = commissionedPlanMng.grid03.getHeaderColumnWidthDiff();
+	    const columns = commissionedPlanMng.grid03.getColumns();
+
+		var preHeaderPanelElm = commissionedPlanMng.grid03.getPreHeaderPanel();
+	    preHeaderPanelElm.innerHTML = "";
+	    preHeaderPanelElm.className = "slick-header-columns";
+	    preHeaderPanelElm.style.left = "-1000px";
+	    preHeaderPanelElm.style.width = `\${commissionedPlanMng.grid03.getHeadersWidth()}px`;
+	    preHeaderPanelElm.parentElement.classList.add("slick-header");
+	    preHeaderPanelElm.parentElement.classList.add("slick-group-header");
+	    preHeaderPanelElm.parentElement.classList.remove("slick-preheader-panel");
+	    
+	    var m, headerElm, lastColumnGroup = '', widthTotal = 0, mergeStartInfo = [];
+
+	    for (var i = 0; i < columns.length; i++) {
+	    	m = columns[i];
+	    	
+	    	if ($("#commissionedPlanMng").find("#" + m.id + "_colspan")[0]) {
+	    		header.removeChild($("#commissionedPlanMng").find("#" + m.id + "_colspan")[0]);
+	    	}
+	    	
+    		if (m) {
+        		if (lastColumnGroup === m.columnGroup && i>0) {
+          			widthTotal += m.width;
+          			headerElm.style.width = `\${widthTotal - headerColumnWidthDiff}px`;
+        		} else {
+            		widthTotal = m.width;
+		            headerElm = document.createElement("div");
+		            headerElm.className = "slick-group-header-span slick-group-header-cell slick-header-column";
+		            headerElm.style.width = `\${m.width - headerColumnWidthDiff}px`;
+		            headerElm.dataset.group = m.columnGroup || "";
+	
+		            const spanElm = document.createElement("span");
+		            spanElm.className = "slick-column-name";
+		            spanElm.textContent = m.columnGroupText || "";
+		            headerElm.appendChild(spanElm);
+		            if (spanElm.textContent == "") headerElm.classList.remove("slick-group-header-span");
+		            preHeaderPanelElm.appendChild(headerElm);
+		        }
+		        
+        		// 헤더 Merge 처리 시작
+		        if (i>0 && m.headerColspan && lastColumnGroup != m.columnGroup) {
+		        	// 병합 대상 첫번째 컬럼 정보
+		        	var info = {"id": m.id, "left": $("#"+ commissionedPlanMng.grid03.getHeaderColumn(m.id).id).position().left};
+		        	mergeStartInfo.push(info);
+		        }
+		        
+		        if (m.headerColspan && (i == (columns.length-1) || m.columnGroup != columns[i+1].columnGroup)) {
+		        	var mergeCol = headerElm.cloneNode(true);
+		        	mergeCol.id = m.id + "_colspan";
+		        	//mergeCol.classList.remove("slick-group-header-span");
+		        	mergeCol.style.position = "absolute";
+		        	//mergeCol.style.backgroundColor = "var(--alpine-header-bg-color,#f8f8f8)";
+		        	mergeCol.style.left = mergeStartInfo.pop().left + "px";
+		        	header.appendChild(mergeCol);
+		        }
+		        
+		        if (m.headerColspan) {
+		        	// 헤더 Merge 대상 컬럼인 경우  height, top 조정
+		        	$("#"+ commissionedPlanMng.grid03.getHeaderColumn(m.id).id)[0].style.height = headerHeight + "px";
+		        	$("#"+ commissionedPlanMng.grid03.getHeaderColumn(m.id).id)[0].style.top = headerHeight + "px";
+		        }
+		        // 헤더 Merge 처리 끝		        
+
+		        lastColumnGroup = m.columnGroup;
+    		}
+    	}
+	},
+	
+	//---------------------------------------------------
+	// 전체 그리드 초기화 
+	//---------------------------------------------------
+	initGridAll : function() {
+		commissionedPlanMng.initGrid01();
+		commissionedPlanMng.initGrid02();
+		commissionedPlanMng.initGrid03();
+	},
+	
+	//---------------------------------------------------
+	// grid01, dataView01 초기화 
+	//---------------------------------------------------
+	initGrid01 : function() {
+		if (commissionedPlanMng.dataView01) commissionedPlanMng.dataView01.destroy();
+		if (commissionedPlanMng.grid01) commissionedPlanMng.grid01.destroy();
+
+		commissionedPlanMng.columns01 = [
+		  	{id: "no"			,name: "No."	,field: "no"			,maxWidth:  40	,cssClass: "text-center",resizable: false	,sortable: false},
+		  	{id: "pyeonggaNm"	,name: "평가명"	,field: "pyeonggaNm"	,minWidth: 100	,cssClass: ""			,resizable: true	,sortable: false},
+		  	{id: "hwakjeongYn"	,name: "확정여부"	,field: "hwakjeongYn"	,minWidth: 40	,cssClass: ""			,resizable: true	,sortable: false,formatter: Slick.Formatters.Checkmark},
+		];
+
+		// instantiate SlickGrid and SlickDataView
+		commissionedPlanMng.dataView01 = new Slick.Data.DataView({ inlineFilters: true });
+		commissionedPlanMng.grid01 = new Slick.Grid("#commissionedPlanMng-myGrid01", commissionedPlanMng.dataView01, commissionedPlanMng.columns01, commissionedPlanMng.options01);
+		commissionedPlanMng.grid01.setSelectionModel(new Slick.RowSelectionModel());
+
+		commissionedPlanMng.resizer01 = new Slick.Plugins.Resizer({
+	    	container: '#commissionedPlanMng-myContainer01', // DOM element selector, can be an ID or a class name
+
+	        // optionally define some padding and dimensions
+	        rightPadding: 0,    // defaults to 0
+	        bottomPadding: 30,  // defaults to 20
+	        minHeight: 180,     // defaults to 180
+	        minWidth: 300,      // defaults to 300
+
+	        // you can also add some max values (none by default)
+	        // maxHeight: 1000
+	        // maxWidth: 2000
+	    }
+	    // the 2nd argument is an object and is optional
+	    // you could pass fixed dimensions, you can pass both height/width or a single dimension (passing both would obviously disable the auto-resize completely)
+	    // for example if we pass only the height (as shown below), it will use a fixed height but will auto-resize only the width
+	    // { height: 300 }
+	  	);
+		commissionedPlanMng.grid01.registerPlugin(commissionedPlanMng.resizer01);
+	  	
+		// 총 건수 초기화
+	    $('#commissionedPlanMng').find('#rowCnt01').text("총 0 건");
+	    
+
+		//---------------------------------------------------
+		// 그리드 이벤트 처리
+		//---------------------------------------------------
+		commissionedPlanMng.dataView01.onRowsOrCountChanged.subscribe(function (e, args) {
+			commissionedPlanMng.grid01.updateRowCount();
+			commissionedPlanMng.grid01.render();
+			
+			// 총 건수 표시
+			$('#commissionedPlanMng').find('#rowCnt01').text("총 " + args.itemCount + " 건");
+		});
+		
+		commissionedPlanMng.dataView01.onRowsChanged.subscribe(function (e, args) {
+			commissionedPlanMng.grid01.invalidateRows(args.rows);
+			commissionedPlanMng.grid01.render();
+		});
+		
+		commissionedPlanMng.grid01.onSort.subscribe(function (e, args) {
+		    sortCol = args.sortCol.field;
+		    
+		 	// using native sort with comparer
+		    commissionedPlanMng.dataView01.sort(comparer, args.sortAsc);
+		});
+
+		commissionedPlanMng.grid01.onCellChange.subscribe(function (e, args) {
+			// 해당 Row의 stat="R" 이면 "U"로 변경
+			if (args.item.stat == "R") commissionedPlanMng.dataView01.items[args.row].stat = "U";
+		});
+		
+		commissionedPlanMng.grid01.onClick.subscribe(function (e, args) {
+		});
+		
+		commissionedPlanMng.grid01.onSelectedRowsChanged.subscribe(function (e, args) {
+			var item = commissionedPlanMng.dataView01.getItem(args.rows[0]);
+			// 현재 Row의 상세정보 표출
+			$('#commissionedPlanMng').find('#detailForm').setDataToForm(item);
+			setTimeout(function() {
+				commissionedPlanMng.selectList02(item);
+			}, 300);
+			commissionedPlanMng.selectList03(item);
+		});
+	},
+	
+	//---------------------------------------------------
+	// grid02, dataView02 초기화 
+	//---------------------------------------------------
+	initGrid02 : function() {
+		if (commissionedPlanMng.dataView02) commissionedPlanMng.dataView02.destroy();
+		if (commissionedPlanMng.grid02) commissionedPlanMng.grid02.destroy();
+
+		commissionedPlanMng.columns02 = [
+		  	{id: "no"				,name: "No."	,field: "no"				,maxWidth:  40	,cssClass: "text-center",resizable: false	,sortable: false},
+		  	{id: "fileRealNm"		,name: "파일명"	,field: "fileRealNm"		,minWidth: 160	,cssClass: "text-center",resizable: true	,sortable: false},
+		  	{id: "fileSize"			,name: "파일크기"	,field: "fileSize"			,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false},
+		];
+
+		// instantiate SlickGrid and SlickDataView
+		commissionedPlanMng.dataView02 = new Slick.Data.DataView({ inlineFilters: true });
+		commissionedPlanMng.grid02 = new Slick.Grid("#commissionedPlanMng-myGrid02", commissionedPlanMng.dataView02, commissionedPlanMng.columns02, commissionedPlanMng.options02);
+		commissionedPlanMng.grid02.setSelectionModel(new Slick.RowSelectionModel());
+	
+		var detailAreaHeight = $('#commissionedPlanMng').find('#detailArea').height();
+		commissionedPlanMng.resizer02 = new Slick.Plugins.Resizer({
+		 	container: '#commissionedPlanMng-myContainer02', // DOM element selector, can be an ID or a class name
+		
+		     // optionally define some padding and dimensions
+		     rightPadding: 0,    // defaults to 0
+		     bottomPadding: 23 + detailAreaHeight + 300, // defaults to 20
+		     minHeight: 180,     // defaults to 180
+		     minWidth: 300,      // defaults to 300
+		
+		     // you can also add some max values (none by default)
+		     // maxHeight: 1000
+		     // maxWidth: 2000
+		 }
+		 // the 2nd argument is an object and is optional
+		 // you could pass fixed dimensions, you can pass both height/width or a single dimension (passing both would obviously disable the auto-resize completely)
+		 // for example if we pass only the height (as shown below), it will use a fixed height but will auto-resize only the width
+		 // { height: 300 }
+		);
+		commissionedPlanMng.grid02.registerPlugin(commissionedPlanMng.resizer02);
+		
+		// 총 건수 초기화
+	    $('#commissionedPlanMng').find('#rowCnt02').text("총 0 건");
+	    
+	    // 헤더 grouping 함수 있는 경우 실행
+	    if (commissionedPlanMng.createHeaderRow02) commissionedPlanMng.createHeaderRow02();	    
+
+		//---------------------------------------------------
+		// 그리드 이벤트 처리
+		//---------------------------------------------------
+		commissionedPlanMng.dataView02.onRowsOrCountChanged.subscribe(function (e, args) {
+			commissionedPlanMng.grid02.updateRowCount();
+			commissionedPlanMng.grid02.render();
+			
+			// 총 건수 표시
+			$('#commissionedPlanMng').find('#rowCnt02').text("총 " + args.itemCount + " 건");
+		});
+		
+		commissionedPlanMng.dataView02.onRowsChanged.subscribe(function (e, args) {
+			commissionedPlanMng.grid02.invalidateRows(args.rows);
+			commissionedPlanMng.grid02.render();
+		});
+		
+		commissionedPlanMng.grid02.onSort.subscribe(function (e, args) {
+		    sortCol = args.sortCol.field;
+		    
+		 	// using native sort with comparer
+		    commissionedPlanMng.dataView02.sort(comparer, args.sortAsc);
+		});
+
+		commissionedPlanMng.grid02.onCellChange.subscribe(function (e, args) {
+			// 해당 Row의 stat="R" 이면 "U"로 변경
+			if (args.item.stat == "R") commissionedPlanMng.dataView02.items[args.row].stat = "U";
+		});
+		
+		
+		commissionedPlanMng.grid02.onSelectedRowsChanged.subscribe(function (e, args) {
+			var item = commissionedPlanMng.dataView02.getItem(args.rows[0]);
+			
+	    	// 세부과제목록 조회
+			
+		});
+	},
+	
+	//---------------------------------------------------
+	// grid03, dataView03 초기화 
+	//---------------------------------------------------
+	initGrid03 : function() {
+		if (commissionedPlanMng.dataView03) commissionedPlanMng.dataView03.destroy();
+		if (commissionedPlanMng.grid03) commissionedPlanMng.grid03.destroy();
+
+		commissionedPlanMng.columns03 = [
+		  	{id: "no"			,name: "No."		,field: "no"			,maxWidth:  40	,cssClass: "text-center",resizable: false	,sortable: false},
+		  	{id: "pyeonggaGb"	,name: "*평가구분"		,field: "pyeonggaGb"	,minWidth:  80	,cssClass: "text-center",resizable: true	,sortable: false	,formatter: SelectFormatter	,dataSource: commissionedPlanMng.pyeonggaGbList},
+		  	{id: "startDt"		,name: "시작일자"		,field: "startDt"		,minWidth: 100	,cssClass: ""			,resizable: true	,sortable: false	,editor: Slick.Editors.Flatpickr	,columnGroup: "*평가기간"	,columnGroupText: "*평가기간"	,headerColspan: true},
+		  	{id: "endDt"		,name: "종료일자"		,field: "endDt"			,minWidth:  60	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Flatpickr	,columnGroup: "*평가기간"	,columnGroupText: "*평가기간"	,headerColspan: true},
+		  	{id: "sebuNaeyong"	,name: "평가계획"		,field: "sebuNaeyong"	,minWidth:  60	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Text},
+		  	{id: "bigo"			,name: "비고"			,field: "bigo"			,minWidth: 200	,cssClass: ""			,resizable: true	,sortable: false	,editor: Slick.Editors.Text},
+		];
+
+		// instantiate SlickGrid and SlickDataView
+		commissionedPlanMng.dataView03 = new Slick.Data.DataView({ inlineFilters: true });
+		commissionedPlanMng.grid03 = new Slick.Grid("#commissionedPlanMng-myGrid03", commissionedPlanMng.dataView03, commissionedPlanMng.columns03, commissionedPlanMng.options03);
+		commissionedPlanMng.grid03.setSelectionModel(new Slick.RowSelectionModel());
+
+		var detailAreaHeight = $('#commissionedPlanMng').find('#detailArea').height();
+		commissionedPlanMng.resizer03 = new Slick.Plugins.Resizer({
+		 	container: '#commissionedPlanMng-myContainer03', // DOM element selector, can be an ID or a class name
+		
+		     // optionally define some padding and dimensions
+		     rightPadding: 0,    // defaults to 0
+		     bottomPadding: 30,  // defaults to 20
+		     minHeight: 180,     // defaults to 180
+		     minWidth: 300,      // defaults to 300
+		
+		     // you can also add some max values (none by default)
+		     // maxHeight: 1000
+		     // maxWidth: 2000
+		 }
+		 // the 2nd argument is an object and is optional
+		 // you could pass fixed dimensions, you can pass both height/width or a single dimension (passing both would obviously disable the auto-resize completely)
+		 // for example if we pass only the height (as shown below), it will use a fixed height but will auto-resize only the width
+		 // { height: 300 }
+		);
+		commissionedPlanMng.grid03.registerPlugin(commissionedPlanMng.resizer03);
+		
+		// 총 건수 초기화
+	    $('#commissionedPlanMng').find('#rowCnt03').text("총 0 건");
+	    
+	    // 헤더 grouping 함수 있는 경우 실행
+	    if (commissionedPlanMng.createHeaderRow01) commissionedPlanMng.createHeaderRow01();	    
+
+		//---------------------------------------------------
+		// 그리드 이벤트 처리
+		//---------------------------------------------------
+		commissionedPlanMng.dataView03.onRowsOrCountChanged.subscribe(function (e, args) {
+			commissionedPlanMng.grid03.updateRowCount();
+			commissionedPlanMng.grid03.render();
+			
+			// 총 건수 표시
+			$('#commissionedPlanMng').find('#rowCnt03').text("총 " + args.itemCount + " 건");
+		});
+		
+		commissionedPlanMng.dataView03.onRowsChanged.subscribe(function (e, args) {
+			commissionedPlanMng.grid03.invalidateRows(args.rows);
+			commissionedPlanMng.grid03.render();
+		});
+		
+		commissionedPlanMng.grid03.onSort.subscribe(function (e, args) {
+		    sortCol = args.sortCol.field;
+		    
+		 	// using native sort with comparer
+		    commissionedPlanMng.dataView03.sort(comparer, args.sortAsc);
+		});
+
+		commissionedPlanMng.grid03.onCellChange.subscribe(function (e, args) {
+			// 해당 Row의 stat="R" 이면 "U"로 변경
+			if (args.item.stat == "R") commissionedPlanMng.dataView03.items[args.row].stat = "U";
+		});
+		
+		commissionedPlanMng.grid03.onSelectedRowsChanged.subscribe(function (e, args) {
+			var item = commissionedPlanMng.dataView03.getItem(args.rows[0]);
+		});
+		
+		// 헤더 grouping 관련 다시 그리기
+		commissionedPlanMng.grid01.onRendered.subscribe(function (e, args) {
+			commissionedPlanMng.createHeaderRow01();
+		});
+	},
+	
+	//---------------------------------------------------
+	// 리스트 조회
+	//---------------------------------------------------
+	selectList01 : function() {
+		return new Promise((resolve, reject) => {
+	        var ajaxOption = {
+	            url : contextRoot + "/commissioned/commissioned/comprehensive/planMng/selectIpChasuList.do",
+	            data : {
+	                s_year: $('#commissionedPlanMng').find("#s_year").val(),
+	                s_gwajeongGb: $('#commissionedPlanMng').find("#s_gwajeongGb").val(),
+	                adminYn: "${LoginUserVO.assessmentAdminYn}",
+	                userId: "${LoginUserVO.userId}",
+	            },
+	            success : function(responseData, resultList) {
+	                commissionedPlanMng.selectListCallback01(responseData, resultList);
+	                resolve(resultList);
+	            },
+	            error: function(xhr, status, error) {
+	                reject(error);
+	            }
+	        };
+	        ajaxRequest(ajaxOption);
+	    });
+	},
+	selectListCallback01 : function(responseData, resultList) {
+		// 그리드 초기화
+		commissionedPlanMng.initGrid01();
+		
+		commissionedPlanMng.data01 = resultList;
+		
+		// stat, id, No. 설정
+		for (var i = 0; i < commissionedPlanMng.data01.length; i++){
+			commissionedPlanMng.data01[i].stat 	= "R";
+			commissionedPlanMng.data01[i].id 	= "id_" + i;
+			commissionedPlanMng.data01[i].no 	= i + 1;
+			commissionedPlanMng.data01[i].sort 	= (commissionedPlanMng.data01[i].sort) ? commissionedPlanMng.data01[i].sort + "" : "";	// 숫자형 컬럼값 문자형으로 변환
+		}
+		commissionedPlanMng.dataView01.beginUpdate();
+		commissionedPlanMng.dataView01.setItems(commissionedPlanMng.data01);
+		commissionedPlanMng.dataView01.endUpdate();
+		
+		commissionedPlanMng.grid01.setFocus();
+		commissionedPlanMng.grid01.invalidate();
+		
+		// 첫번째 Row 선택
+		commissionedPlanMng.grid01.setActiveCell(0, 0);
+	},
+	
+	selectList02 : function(item) {
+		item.sTableId = "GC_IP_CHASU_M";
+		var ajaxOption = {
+				url : contextRoot + "/commissioned/commissioned/comprehensive/planMng/selectFileList.do",
+				data : item,
+				success : commissionedPlanMng.selectListCallback02
+			};
+			ajaxRequest(ajaxOption);
+	},
+	selectListCallback02 : function(responseData, resultList) {
+		// 그리드 초기화
+		commissionedPlanMng.initGrid02();
+		
+		commissionedPlanMng.data02 = resultList;
+		
+		// stat, id, No. 설정
+		for (var i = 0; i < commissionedPlanMng.data02.length; i++){
+			commissionedPlanMng.data02[i].stat 	= "R";
+			commissionedPlanMng.data02[i].id 		= "id_" + i;
+			commissionedPlanMng.data02[i].no 		= i + 1;
+			commissionedPlanMng.data02[i].sort 	= (commissionedPlanMng.data02[i].sort) ? commissionedPlanMng.data02[i].sort + "" : "";	// 숫자형 컬럼값 문자형으로 변환
+		}
+		commissionedPlanMng.dataView02.beginUpdate();
+		commissionedPlanMng.dataView02.setItems(commissionedPlanMng.data02);
+		commissionedPlanMng.dataView02.endUpdate();
+		
+		commissionedPlanMng.grid02.setFocus();
+		commissionedPlanMng.grid02.invalidate();
+		
+		// 첫번째 Row 선택
+		commissionedPlanMng.grid02.setActiveCell(0, 0);
+	},
+	
+	selectList03 : function(item) {
+		var ajaxOption = {
+				url : contextRoot + "/commissioned/commissioned/comprehensive/planMng/selectIpIljeongList.do",
+				data : item,
+				success : commissionedPlanMng.selectListCallback03
+			};
+			ajaxRequest(ajaxOption);
+	},
+	selectListCallback03 : function(responseData, resultList) {
+		// 그리드 초기화
+		commissionedPlanMng.initGrid03();
+		
+		commissionedPlanMng.data03 = resultList;
+		
+		// stat, id, No. 설정
+		for (var i = 0; i < commissionedPlanMng.data03.length; i++){
+			commissionedPlanMng.data03[i].stat	= "R";
+			commissionedPlanMng.data03[i].id 	= "id_" + i;
+			commissionedPlanMng.data03[i].no 	= i + 1;
+			commissionedPlanMng.data03[i].sort 	= (commissionedPlanMng.data03[i].sort) ? commissionedPlanMng.data03[i].sort + "" : "";	// 숫자형 컬럼값 문자형으로 변환
+		}
+		commissionedPlanMng.dataView03.beginUpdate();
+		commissionedPlanMng.dataView03.setItems(commissionedPlanMng.data03);
+		commissionedPlanMng.dataView03.endUpdate();
+		
+		commissionedPlanMng.grid03.setFocus();
+		commissionedPlanMng.grid03.invalidate();
+		
+		// 첫번째 Row 선택
+		commissionedPlanMng.grid03.setActiveCell(0, 0);
+	},
+	
+	//---------------------------------------------------
+	// Row 추가
+	//---------------------------------------------------
+	rowAdd02 : async function() {
+		if (commissionedPlanMng.grid01.data.items.length < 1) {
+	        try {
+	            await commissionedPlanMng.selectList01();
+	        } catch (error) {
+	            warningModal.show("에러", "데이터 조회 실패: " + error);
+	            return;
+	        }
+	    }
+		//if (commissionedPlanMng.grid01.data.items.length < 1) {
+		//	commissionedPlanMng.selectList01();
+		//}
+		// 세부과제 목록에 이미 추가된 row 있는지 확인
+		var items = commissionedPlanMng.grid01.data.items;
+		var count = items.reduce((acc, curr) => {
+			if (curr["stat"] == "C") {
+				return (acc + 1);
+			}
+			return acc;
+		}, 0);
+		if (count > 0) {
+			warningModal.show("확인", "이미 추가된 행이 있습니다.");
+			return;
+		}
+		// 그리드01 현재 Row
+		var activeRow01 = commissionedPlanMng.grid01.activeRow;
+		var item = {
+				stat		: "C",
+				id			: "id_" + (new Date()).getTime(),
+				hwakjeongYn	: "N"
+				};
+		commissionedPlanMng.dataView01.beginUpdate();
+		commissionedPlanMng.dataView01.addItem(item);
+		commissionedPlanMng.dataView01.endUpdate();
+
+		commissionedPlanMng.grid01.setFocus();
+		commissionedPlanMng.grid01.invalidate();
+		
+		// 마지막 Row로 이동
+		commissionedPlanMng.grid01.scrollRowIntoView(commissionedPlanMng.dataView01.items.length - 1);
+		commissionedPlanMng.grid01.setActiveCell(commissionedPlanMng.dataView01.items.length - 1, 0);
+		
+		// detailForm에 값 표출
+		$('#commissionedPlanMng').find('#detailForm').setDataToForm(commissionedPlanMng.dataView01.items[commissionedPlanMng.dataView01.items.length - 1]);
+		$('#commissionedPlanMng').find('#detailForm').find('#pyeonggaNm').focus();
+		
+	},
+}
+</script>
