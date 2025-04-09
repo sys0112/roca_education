@@ -118,9 +118,9 @@ var searchRntcSubModal = {
 		optionsCommon.createPreHeaderPanel = true;		// 헤더 grouping 사용하는 경우 사용되는 패널
 
 		columnsCommon = [
-		  	{id: "no"			,name: "No."	,field: "no"			,maxWidth:  60	,resizable: false	,sortable: false	,cssClass: 'text-center'},
-		  	{id: "gwonyeokNm"	,name: "권역"		,field: "gwonyeokNm"	,minWidth:  80	,resizable: true	,sortable: false	,cssClass: 'text-center'},
-		  	{id: "hakgundanNm"	,name: "학군단"	,field: "hakgundanNm"	,minWidth: 200	,resizable: true	,sortable: false},
+		  	{id: "no"				,name: "No."	,field: "no"			,maxWidth:  60	,resizable: false	,sortable: false	,cssClass: 'text-center'},
+		  	{id: "gwonyeokNm"		,name: "권역"		,field: "gwonyeokNm"	,minWidth:  80	,resizable: true	,sortable: false	,cssClass: 'text-center'},
+		  	{id: "hakgundanNmSub"	,name: "학군단"	,field: "hakgundanNmSub",minWidth: 200	,resizable: true	,sortable: false},
 		];
 
 		// instantiate SlickGrid and SlickDataView
