@@ -382,7 +382,6 @@ $.fn.setCommonCodeList = function(params) {
 				,s_gwonyeokGb	: params.s_gwonyeokGb
 				,s_hunryeonGb	: params.s_hunryeonGb
 				,s_hakgundanCd	: params.s_hakgundanCd
-				,daedae_gb 		: params.daedae_gb
 	            ,s_chasu	    : params.s_chasu
 				,s_psDaedae	    : params.s_psDaedae
 				,s_psJungdae	: params.s_psJungdae
