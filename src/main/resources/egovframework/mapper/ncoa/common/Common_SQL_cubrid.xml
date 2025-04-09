@@ -300,6 +300,7 @@
 			and A.GISU 		   = #{s_gisu}
 		</if>
 		order by A.HAKGUNDAN_CD , A.SAGWAN_NO
+		LIMIT 200
 	</select>
 
 	<!-- 학군단 리스트 가져오기 -->
