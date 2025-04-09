@@ -11,8 +11,11 @@ import javax.servlet.http.HttpSession;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.ModelMap;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestPart;
 import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.multipart.MultipartFile;
 
 import egovframework.com.cmm.util.EgovUserDetailsHelper;
 import kr.mil.ncoa.common.service.CommonService;
@@ -30,6 +33,8 @@ public class PlanMngController {
 	
 	@Resource(name = "commissionedPlanMngService")
 	private PlanMngService planMngService;
+	
+	static final String FILE_PATH = "planmng/";
 	
 	// 코드관리 화면 
 	@SuppressWarnings("unchecked")
@@ -127,5 +132,41 @@ public class PlanMngController {
 		
 		return resultMap;
 	}
+	
+	// 파일 업로드
+	@PostMapping(value ="/commissioned/commissioned/comprehensive/planMng/uploadFile.do")
+	public @ResponseBody ReturnHashMap uploadFile(@RequestPart(value = "jsonData") Map<String, Object> paramMap,
+			                                      @RequestPart(value = "file", required = false) MultipartFile file) {
+		ReturnHashMap resultMap = new ReturnHashMap();
 
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = commonService.uploadFile(file, FILE_PATH, paramMap.get("fileId").toString());
+
+		return resultMap;
+	}
+
+	// 상세내역 저장
+	@RequestMapping(value ="/commissioned/commissioned/comprehensive/planMng/savePlanMng.do")
+	public @ResponseBody ReturnHashMap savePlanMng(ParamMap paramMap, List<Map<String, Object>> paramMapList) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		System.out.println("---------------시작-----------------------");
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = planMngService.savePlanMng(paramMap, paramMapList);
+
+		return resultMap;
+	}
 }

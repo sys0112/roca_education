@@ -102,24 +102,18 @@
 						</form>
 					</div>
 					<div class="row align-items-center mb-2">
-						<div class="col-sm-6 d-flex">
-							<div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
-							<div class="ms-1">첨부파일 (파일을 선택하신 후 반드시 저장하세요)</div>
-						</div>
-						<div class="col-sm-6 text-end">
-							<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnNew03"><i class="bx bx-save"></i>파일첨부</button>									
-							<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnDelete03"><i class="bx bx-eraser"></i>파일삭제</button>
-							<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnDown03"><i class="bx bx-save"></i>다운로드</button>									
-						</div>
-						<div class="col-sm text-end" id="rowCnt02">총 0 건</div>
-					</div>
-					<div class="row align-items-center">
-						<div class="row">
-							<div class="col-sm-12" id="commissionedPlanMng-myContainer02">
-								<div id="commissionedPlanMng-myGrid02" class="slick-container alpine-theme"></div>
+						<input type="hidden" name="fileId" id="fileId" />
+						<div class="col-sm-12">
+							<label for="uploadfile" class="form-label">첨부파일 (파일을 선택하신 후 반드시 저장하세요)</label>
+							<div class="form-control">
+								<div id="fileList"></div>
+		                        <input class="form-control form-control-sm mb-1" type="file" id="uploadFile" name="uploadFile" onchange="commissionedPlanMng.uploadFile();" /> 
+		                        <div class="progress">
+								    <div class="bar"></div>
+								    <div class="percent">0%</div>
+								</div>
 							</div>
 						</div>
-					</div>
 					<div class="row align-items-center mb-2">
 						<div class="col-sm-6 d-flex">
 							<div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
@@ -152,7 +146,6 @@ $(document).ready(function() {
 	//---------------------------------------------------
 	commissionedPlanMng.menuInfo = ${menuInfo};
 	
-	
 	//---------------------------------------------------
 	// 검색조건 SelectBox 설정
 	//---------------------------------------------------
@@ -174,6 +167,9 @@ $(document).ready(function() {
 			});
    		}
 	});
+	
+	// 첨부파일 리스트 가져오기
+	commissionedPlanMng.selectFileList();
 	
 	//---------------------------------------------------
 	// 그리드 SelectBox 목록 할당
@@ -217,25 +213,13 @@ $(document).ready(function() {
 	$('#commissionedPlanMng').find("#btnDelete02").on("click", function() {
 		commissionedPlanMng.rowDelete02();
 	});
-	// 파일첨부
-	$('#commissionedPlanMng').find("#btnNew03").on("click", function() {
-		commissionedPlanMng.fileNew03();
-	});
-	// 파일삭제
-	$('#commissionedPlanMng').find("#btnDelete02").on("click", function() {
-		commissionedPlanMng.fileDelete03();
-	});
-	// 저장
-	$('#commissionedPlanMng').find("#btnDown03").on("click", function() {
-		commissionedPlanMng.fileDown03();
-	});
 	// 행추가
 	$('#commissionedPlanMng').find("#btnAdd04").on("click", function() {
-		commissionedPlanMng.rowAdd04();
+		commissionedPlanMng.rowAdd03();
 	});
 	// 행삭제
 	$('#commissionedPlanMng').find("#btnDelete04").on("click", function() {
-		commissionedPlanMng.rowDelete04();
+		commissionedPlanMng.rowDelete03();
 	});
 });
 
@@ -384,7 +368,7 @@ var commissionedPlanMng = {
 	//---------------------------------------------------
 	initGridAll : function() {
 		commissionedPlanMng.initGrid01();
-		commissionedPlanMng.initGrid02();
+		//commissionedPlanMng.initGrid02();
 		commissionedPlanMng.initGrid03();
 	},
 	
@@ -466,9 +450,9 @@ var commissionedPlanMng = {
 			// 현재 Row의 상세정보 표출
 			$('#commissionedPlanMng').find('#detailForm').setDataToForm(item);
 			setTimeout(function() {
-				commissionedPlanMng.selectList02(item);
+				commissionedPlanMng.selectList03(item);
 			}, 300);
-			commissionedPlanMng.selectList03(item);
+			//commissionedPlanMng.selectList02(item);
 		});
 	},
 	
@@ -563,7 +547,7 @@ var commissionedPlanMng = {
 
 		commissionedPlanMng.columns03 = [
 		  	{id: "no"			,name: "No."		,field: "no"			,maxWidth:  40	,cssClass: "text-center",resizable: false	,sortable: false},
-		  	{id: "pyeonggaGb"	,name: "*평가구분"		,field: "pyeonggaGb"	,minWidth:  80	,cssClass: "text-center",resizable: true	,sortable: false	,formatter: SelectFormatter	,dataSource: commissionedPlanMng.pyeonggaGbList},
+		  	{id: "pyeonggaGb"	,name: "*평가구분"		,field: "pyeonggaGb"	,minWidth:  80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: SelectEditor	,formatter: SelectFormatter	,dataSource: commissionedPlanMng.pyeonggaGbList},
 		  	{id: "startDt"		,name: "시작일자"		,field: "startDt"		,minWidth: 100	,cssClass: ""			,resizable: true	,sortable: false	,editor: Slick.Editors.Flatpickr	,columnGroup: "*평가기간"	,columnGroupText: "*평가기간"	,headerColspan: true},
 		  	{id: "endDt"		,name: "종료일자"		,field: "endDt"			,minWidth:  60	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Flatpickr	,columnGroup: "*평가기간"	,columnGroupText: "*평가기간"	,headerColspan: true},
 		  	{id: "sebuNaeyong"	,name: "평가계획"		,field: "sebuNaeyong"	,minWidth:  60	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Text},
@@ -804,29 +788,30 @@ var commissionedPlanMng = {
 	// Data   저장
 	//---------------------------------------------------
 	dataSave02 : function() {
-		// 그리드01 변경사항 반영
-		commissionedPlanMng.grid01.getEditController().commitCurrentEdit();
 		// Form 요소 변경사항 그리드에 반영
 		commissionedPlanMng.formDataToGrid();
 		// 그리드03 변경사항 반영
 		commissionedPlanMng.grid03.getEditController().commitCurrentEdit();
 
-		var data01 = [], data02 = [], dataDetail = [];
-		if (!commissionedPlanMng.checkValid02(data01)) return;
-        if (!commissionedPlanMng.checkValid03(data02)) return;
-		if (!commissionedPlanMng.checkValid04(dataDetail)) return;
+		var data = [], dataDetail = [];
+		if (!commissionedPlanMng.checkValid02(data)) return;
+        if (!commissionedPlanMng.checkValid03(dataDetail)) return;
 		
 		if ((data.length + dataDetail.length) == 0) {
 			warningModal.show("확인", "저장할 데이터가 없습니다.");
 			return;
 		}
-
+		var fileIdData = { fileId: $("#commissionedPlanMng").find("#fileId").val() };
+		console.log("data : ",data);
+		console.log("dataDetail : ",dataDetail);
+		console.log("fileIdData : ",fileIdData);
 		confirmModal.show("저장확인", "변경사항을 저장 하시겠습니까?");
 		$("#confirmModal").find(".confirm").off("click").on("click", function() {
 			var param = data[0];							// 마스터 데이터
+			param.fileId = $("#commissionedPlanMng").find("#fileId").val(); // fileId 추가
 			param.dataList = JSON.stringify(dataDetail);	// 디테일 데이터
 			var ajaxOption = {
-				url : contextRoot + "/commissioned/commissioned/comprehensive/planMng/saveSubjectDetail.do",
+				url : contextRoot + "/commissioned/commissioned/comprehensive/planMng/savePlanMng.do",
 				data : param,
 				success : commissionedPlanMng.saveCallback02
 			};
@@ -874,8 +859,6 @@ var commissionedPlanMng = {
 		return true;
 	},
 	checkValid03 : function(data) {
-		// 그리드02 현재 Row
-		var activeRow02 = commissionedPlanMng.grid03.activeRow;
 		var items = commissionedPlanMng.grid03.data.items;
 		
 		for (var i = 0; i < items.length; i++) {
@@ -910,7 +893,7 @@ var commissionedPlanMng = {
                 }
 
                 // 시작일자 유효성 검사
-                if (!items[i].startDt || !isValidDate(items[i].startDt)) {
+                if (items[i].startDt == null || items[i].startDt.trim() === "") {
                     warningModal.show("확인", "평가 시작일자를 올바르게 입력하여주세요.");
                     $("#warningModal").find(".confirm").off("click").on("click", function() {
                         commissionedPlanMng.grid03.scrollRowIntoView(i);
@@ -920,7 +903,7 @@ var commissionedPlanMng = {
                 }
 
                 // 종료일자 유효성 검사
-                if (!items[i].endDt || !isValidDate(items[i].endDt)) {
+                if (items[i].endDt == null || items[i].endDt.trim() === "") {
                     warningModal.show("확인", "평가 종료일자를 올바르게 입력하여주세요.");
                     $("#warningModal").find(".confirm").off("click").on("click", function() {
                         commissionedPlanMng.grid03.scrollRowIntoView(i);
@@ -930,7 +913,7 @@ var commissionedPlanMng = {
                 }
 
                 // 평가기간 유효성 검사
-                if (new Date(items[i].startDt) > new Date(items[i].endDt)) {
+                if (items[i].startDt.replace(/-/g, "") > items[i].endDt.replace(/-/g, "")) {
                     warningModal.show("확인", "평가기간을 올바르게 입력하여주세요.");
                     $("#warningModal").find(".confirm").off("click").on("click", function() {
                         commissionedPlanMng.grid03.scrollRowIntoView(i);
@@ -944,6 +927,169 @@ var commissionedPlanMng = {
 		}
 		
 		return true;
+	},
+	
+	//---------------------------------------------------
+	// 첨부파일 리스트 가져오기
+	//---------------------------------------------------
+	selectFileList: function() {
+		// 첨부파일 input 클리어
+		$("#commissionedPlanMng").find("#uploadFile").val("");
+		
+		var ajaxOption = {
+			url : contextRoot + "/common/selectFileList.do",
+			data : {
+				fileId: $("#commissionedPlanMng").find("#fileId").val()
+			},
+			success : commissionedPlanMng.selectFileListCallback
+		};
+		ajaxRequest(ajaxOption);
+	},
+	selectFileListCallback : function(responseData, resultList) {
+		var html = "";
+		for (var i=0; i < resultList.length; i++) {
+			html += `<div class="font-14 mb-1">`;
+			html += `<a href="#" onclick="javascript:location.href='\${contextRoot}/cmm/fms/FileDown.do?atchFileId=\${resultList[i].atchFileId}&fileSn=\${resultList[i].fileSn}';">\${resultList[i].orignlFileNm}</a> (\${resultList[i].fileMg.replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",")} byte)&nbsp;&nbsp;`;
+			html += `<button type="button" class="font-14 btn btn-outline-info" style="padding-top: 2px; padding-bottom: 2px;" onClick="commissionedPlanMng.deleteFile('\${resultList[i].atchFileId}','\${resultList[i].fileSn}','\${resultList[i].orignlFileNm}')">파일삭제</button>`;
+			html += `</div>`;
+		}
+		$("#commissionedPlanMng").find("#fileList").html(html);
+	},
+
+	//---------------------------------------------------
+	// 첨부파일 업로드
+	//---------------------------------------------------
+	uploadFile : function() {
+		var regexp = new RegExp("(.*?)\.(png|jpg|jpeg|gif|bmp|hwp|xls|xlsx|doc|docx|pdf|ppt|pptx|txt|hwp|hwpx|cell$)");
+		var maxSize = 1048576*10; // 10MB
+		
+		var formData = new FormData();
+		var jsonData = { fileId: $("#commissionedPlanMng").find("#fileId").val() };
+		var inputFile = $("#commissionedPlanMng").find("#uploadFile");
+		var files = inputFile[0].files;
+		
+		if (files.length == 0) return;
+		
+		// 확장자, 사이즈 검사
+		if(!regexp.test(files[0].name)){
+			warningModal.show("확인", "해당 종류의 파일은 업로드할 수 없습니다.");
+			return;
+		}
+		if(files[0].size > maxSize){
+			warningModal.show("확인", "파일 용량이 10MB를 초과하였습니다.");
+			return;
+		}
+		
+		formData.append("file", files[0]);
+		formData.append("jsonData", new Blob([JSON.stringify(jsonData)], {type: "application/json"}));
+		
+	    var bar = $('.bar');
+	    var percent = $('.percent');
+
+		var ajaxReq = $.ajax({
+			url : contextRoot + "/commissioned/commissioned/comprehensive/planMng/uploadFile.do",
+			processData : false,
+			contentType : false,
+			data : formData,
+			type : 'POST',
+			xhr : function() {
+				//Get XmlHttpRequest object
+				var xhr = $.ajaxSettings.xhr();
+
+				//Set onprogress event handler 
+				xhr.upload.onprogress = function(event) {
+					var percentVal = Math.round((event.loaded / event.total) * 100);
+		            bar.width(percentVal + '%');
+		            percent.html(percentVal + '%');
+		            if(percentVal > 48){
+		            	percent.css('color', 'white');
+		            }
+
+				};
+				return xhr;
+			},
+			beforeSend : function(xhr) {
+				//Reset alert message and progress bar
+	            var percentVal = '0%';
+	            bar.width(percentVal);
+	            percent.html(percentVal);
+			},
+			success : function(responseData){
+				//----------------------------------------
+				// 세션 종료 체크
+				//----------------------------------------
+				if (responseData.resultCode == '-9999') {
+					dangerModal.show("시스템 알림", responseData.resultMsg);
+					$("#dangerModal").find(".confirm").off("click").on("click", function() {
+						location.href= contextRoot + "/";
+					});	
+					return;
+				}
+				
+				// 파일ID 설정
+				$("#commissionedPlanMng").find("#fileId").val(responseData.fileId);
+				
+				// 첨부파일 리스트 가져오기
+				commissionedPlanMng.selectFileList();
+			}
+		});
+		
+		// Called on success of file upload
+		ajaxReq.done(function(xhr) {
+			$('.progress').html('파일이 정상 업로드 되었습니다.');
+		});
+
+		// Called on failure of file upload
+		ajaxReq.fail(function(xhr) {
+			$('.progress').html('파일이 업로드중 오류가 발생 하였습니다.');
+		});
+	},
+
+	//---------------------------------------------------
+	// 첨부파일 삭제
+	//---------------------------------------------------
+	deleteFile: function(fileId, fileSn, orignlFileNm) {
+		confirmModal.show("삭제확인", "선택하신 '" + orignlFileNm +"'을 삭제 하시겠습니까?\n삭제 후 복구가 불가합니다.");
+		$("#confirmModal").find(".confirm").off("click").on("click", function() {
+			var ajaxOption = {
+				url : contextRoot + "/cmm/fms/deleteFileInfs.do",
+				data : {
+					atchFileId: fileId,
+					fileSn: fileSn
+				},
+				success : commissionedPlanMng.deleteFileCallback
+			};
+			ajaxRequest(ajaxOption);
+		});
+	},
+	deleteFileCallback : function(responseData, resultList) {
+		// 첨부파일 리스트 가져오기
+		commissionedPlanMng.selectFileList();
+	},
+	
+	//---------------------------------------------------
+	// 행 추가
+	//---------------------------------------------------
+	rowAdd03 : function() {
+		// 그리드01 현재 Row
+		var activeRow01 = commissionedPlanMng.grid01.activeRow;
+		var item = {
+				stat			: "C",
+				id				: "id_" + (new Date()).getTime(),
+				nyeondo			: commissionedPlanMng.grid01.data.items[activeRow01].nyeondo,		// 연도
+				gwajeongGb		: commissionedPlanMng.grid01.data.items[activeRow01].gwajeongGb,	// 과정구분
+				chasu			: commissionedPlanMng.grid01.data.items[activeRow01].chasu,			// 차수
+				};
+		commissionedPlanMng.dataView03.beginUpdate();
+		commissionedPlanMng.dataView03.addItem(item);
+		commissionedPlanMng.dataView03.endUpdate();
+
+		commissionedPlanMng.grid03.setFocus();
+		commissionedPlanMng.grid03.invalidate();
+		
+		// 마지막 Row로 이동
+		commissionedPlanMng.grid03.scrollRowIntoView(commissionedPlanMng.dataView03.items.length - 1);
+		commissionedPlanMng.grid03.setActiveCell(commissionedPlanMng.dataView03.items.length - 1, 2);
 	},
 }
 </script>
