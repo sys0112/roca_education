@@ -166,9 +166,9 @@ public class CommonService {
 
 		ReturnHashMap resultMap = new ReturnHashMap();
 
-		EgovMap result = commonDao.selectOne(SQLNAMESPACE, "selectDaedaeList", paramMap);
+		List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectDaedaeList", paramMap);
 
-		resultMap.put("result", result);
+		resultMap.put("resultList", resultList);
 
 		return resultMap;
 	}
@@ -178,14 +178,14 @@ public class CommonService {
 
 		ReturnHashMap resultMap = new ReturnHashMap();
 
-		EgovMap result = commonDao.selectOne(SQLNAMESPACE, "selectJungdaeList", paramMap);
+		List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectJungdaeList", paramMap);
 
-		resultMap.put("result", result);
+		resultMap.put("resultList", resultList);
 
 		return resultMap;
 	}
 
-	// 엑셀 내려받기 용도 저장
+	// 엑셀 내려받기 용도 저장 
 	public ReturnHashMap saveExcelPurpose(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 		
