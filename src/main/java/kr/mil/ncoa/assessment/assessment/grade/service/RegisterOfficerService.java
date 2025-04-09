@@ -17,18 +17,11 @@ import kr.mil.ncoa.common.vo.ReturnHashMap;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
-@Service("RegisterOfficerService")
+@Service("assessmentRegisterOfficerService")
 public class RegisterOfficerService {
 
     @Autowired
     private CommonDao commonDao;
 
-    private final String SQLNAMESPACE = "assessment.assessment.grade.";
-    
-    public ReturnHashMap selectCandidatorList(ParamMap paramMap) {
-        ReturnHashMap resultMap = new ReturnHashMap();
-        List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectCandidatorList", paramMap);
-        resultMap.put("resultList", resultList);
-        return resultMap;
-    }
+    private final String SQLNAMESPACE = "assessment.assessment.grade.registerOfficer";
 }

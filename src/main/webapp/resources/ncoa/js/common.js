@@ -1151,7 +1151,7 @@ function setOnchangeListner(pageId,item03){
 	function loadHakgundanCd(){
 		$(pageId).find('#s_hakgundanCd').empty();
 		$(pageId).find('#s_hakgundanCd').sethakgunCodeList({
-			url: contextRoot + "/assessment/assessment/grade/selectHakgundanList.do",  
+			url: contextRoot + "/common/selectRntcList.do",  
 			gubun		 : 'HAKGUNDAN',
 			gwonyeok_gb : $('#registerOncampus').find('#s_gunyeokGb').val(),
 			valueField  : 'hakgundanCd',
@@ -1163,7 +1163,7 @@ function setOnchangeListner(pageId,item03){
 	function loadBunriHakgundanCd(){
 		$('#registerOncampus').find('#s_bunriHakgundanCd').empty();
 		$('#registerOncampus').find('#s_bunriHakgundanCd').sethakgunCodeList({
-			url: contextRoot + "/assessment/assessment/grade/selectHakgundanList.do",
+			url: contextRoot + "/common/selectRntcSubList.do",
 			gubun		 : 'BUNRI',
 			hakgundan_cd : $('#registerOncampus').find('#s_hakgundanCd').val(),
 			gwonyeok_gb : $('#registerOncampus').find('#s_gunyeokGb').val(),

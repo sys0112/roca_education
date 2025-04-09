@@ -23,19 +23,5 @@ public class InqueryIndivisualService {
     @Autowired
     private CommonDao commonDao;
 
-    private final String SQLNAMESPACE = "assessment.assessment.grade.";
-
-    // public ReturnHashMap selectGwajeongUp(ParamMap paramMap) {
-    //     ReturnHashMap resultMap = new ReturnHashMap();
-    //     List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectGwajeongUp", paramMap);
-    //     resultMap.put("resultList", resultList);
-    //     return resultMap;
-    // }
-
-    public ReturnHashMap selectCandidatorList(ParamMap paramMap) {
-        ReturnHashMap resultMap = new ReturnHashMap();
-        List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectCandidatorList", paramMap);
-        resultMap.put("resultList", resultList);
-        return resultMap;
-    }
+    private final String SQLNAMESPACE = "assessment.assessment.grade.inqueryIndivisual";
 }

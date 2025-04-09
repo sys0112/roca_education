@@ -11,7 +11,7 @@
 	<fmt:formatDate value="${now}" pattern="yyyy-MM-dd" />
 </c:set>
 
-<div class="page-content gap-2" id="registerOncampus"
+<div class="page-content gap-2" id="assessmentRegisterOncampus"
 	style="padding: 10px 3px 3px 3px">
 	<!--breadcrumb-->
 	<div class="page-breadcrumb d-none d-sm-flex align-items-center mb-1">
@@ -95,8 +95,8 @@
 					<div class="col-sm text-end" id="rowCnt01" style="width:100px;">총 0 건</div>
 				</div>
 				<div class="row align-items-center">
-					<div class="col-sm-12" id="registerOncampus-myContainer01">
-						<div id="registerOncampus-myGrid01"
+					<div class="col-sm-12" id="assessmentRegisterOncampus-myContainer01">
+						<div id="assessmentRegisterOncampus-myGrid01"
 							class="slick-container alpine-theme"></div>
 					</div>
 				</div>
@@ -113,8 +113,8 @@
 					</div>
 				</div>
 				<div class="row align-items-center">
-					<div class="col-sm-12" id="registerOncampus-myContainer02">
-						<div id="registerOncampus-myGrid02"
+					<div class="col-sm-12" id="assessmentRegisterOncampus-myContainer02">
+						<div id="assessmentRegisterOncampus-myGrid02"
 							class="slick-container alpine-theme"></div>
 					</div>
 				</div>
@@ -351,16 +351,16 @@
 			</div>
 			
 			<div class="row align-items-center">
-				<div class="col-sm d-flex" id="registerOncampus-myContainer03">
-					<div id="registerOncampus-myGrid03" class="slick-container alpine-theme"></div>
+				<div class="col-sm d-flex" id="assessmentRegisterOncampus-myContainer03">
+					<div id="assessmentRegisterOncampus-myGrid03" class="slick-container alpine-theme"></div>
 				</div>
-				<div id="registerOncampus-pagination01" class="tui-pagination"></div>
+				<div id="assessmentRegisterOncampus-pagination01" class="tui-pagination"></div>
 			</div>
 		</div>
 	</div>
 </div>
 <script>	
-	var registerOncampus = {
+	var assessmentRegisterOncampus = {
 		menuInfo : null,
 		panjeongMethod : null,
 		gwamokCd: null,
@@ -403,14 +403,14 @@
 		inputMethod: null,
 
 		initGrid01 : function() {
-			if (registerOncampus.dataView01) registerOncampus.dataView01.destroy();
-			if (registerOncampus.grid01) registerOncampus.grid01.destroy();
+			if (assessmentRegisterOncampus.dataView01) assessmentRegisterOncampus.dataView01.destroy();
+			if (assessmentRegisterOncampus.grid01) assessmentRegisterOncampus.grid01.destroy();
 
-			registerOncampus.columns01 = [
+			assessmentRegisterOncampus.columns01 = [
 				{id: "no", name: "No.", field: "no", maxWidth: 40, cssClass: "text-center", resizable: false, sortable: false},
 
 				// 과목명 - 그룹핑
-				{id: "gwamokNm", name: "과목명", field: "gwamokNm", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false, formatter: registerOncampusFunction.mergeFormatter},
+				{id: "gwamokNm", name: "과목명", field: "gwamokNm", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false, formatter: assessmentRegisterOncampusFunction.mergeFormatter},
 
 				// 세부과제명으로 두 번째 열 변경
 				{id: "gwajeNm", name: "세부과제명", field: "gwajeNm", minWidth: 150, cssClass: "", resizable: true, sortable: false},
@@ -428,87 +428,87 @@
 			];
 
 			// instantiate SlickGrid and SlickDataView
-			registerOncampus.dataView01 = new Slick.Data.DataView({ inlineFilters: true });
-			registerOncampus.grid01 = new Slick.Grid(
-				"#registerOncampus-myGrid01", 
-				registerOncampus.dataView01, 
-				registerOncampus.columns01, 
-				registerOncampus.options01
+			assessmentRegisterOncampus.dataView01 = new Slick.Data.DataView({ inlineFilters: true });
+			assessmentRegisterOncampus.grid01 = new Slick.Grid(
+				"#assessmentRegisterOncampus-myGrid01", 
+				assessmentRegisterOncampus.dataView01, 
+				assessmentRegisterOncampus.columns01, 
+				assessmentRegisterOncampus.options01
 			);
-			registerOncampus.grid01.setSelectionModel(new Slick.RowSelectionModel());
+			assessmentRegisterOncampus.grid01.setSelectionModel(new Slick.RowSelectionModel());
 
-			registerOncampus.resizer01 = new Slick.Plugins.Resizer({
-				container: '#registerOncampus-myContainer01',
+			assessmentRegisterOncampus.resizer01 = new Slick.Plugins.Resizer({
+				container: '#assessmentRegisterOncampus-myContainer01',
 				rightPadding: 0,
 				bottomPadding: 30,
 				minHeight: 180,
 				minWidth: 300
 			});
-			registerOncampus.grid01.registerPlugin(registerOncampus.resizer01);
+			assessmentRegisterOncampus.grid01.registerPlugin(assessmentRegisterOncampus.resizer01);
 
 			// 총 건수 초기화
-			$('#registerOncampus').find('#rowCnt01').text("총 0 건");
+			$('#assessmentRegisterOncampus').find('#rowCnt01').text("총 0 건");
 
 			//---------------------------------------------------
 			// 그리드 이벤트 처리
 			//---------------------------------------------------
-			registerOncampus.dataView01.onRowsOrCountChanged.subscribe(function (e, args) {
-				registerOncampus.grid01.updateRowCount();
-				registerOncampus.grid01.render();
-				$('#registerOncampus').find('#rowCnt01').text("총 " + args.itemCount + " 건");
+			assessmentRegisterOncampus.dataView01.onRowsOrCountChanged.subscribe(function (e, args) {
+				assessmentRegisterOncampus.grid01.updateRowCount();
+				assessmentRegisterOncampus.grid01.render();
+				$('#assessmentRegisterOncampus').find('#rowCnt01').text("총 " + args.itemCount + " 건");
 			});
 
-			registerOncampus.dataView01.onRowsChanged.subscribe(function (e, args) {
-				registerOncampus.grid01.invalidateRows(args.rows);
-				registerOncampus.grid01.render();
+			assessmentRegisterOncampus.dataView01.onRowsChanged.subscribe(function (e, args) {
+				assessmentRegisterOncampus.grid01.invalidateRows(args.rows);
+				assessmentRegisterOncampus.grid01.render();
 			});
 
-			// registerOncampus.grid01.onCellChange.subscribe(function (e, args) {
-			// 	registerOncampus.gwamokCd = item.gwamokCd;
-			// 	registerOncampus.gwajeCd = item.gwajeCd;
-			// 	registerOncampus.sebuGwajeCd = item.sebuGwajeCd;
+			// assessmentRegisterOncampus.grid01.onCellChange.subscribe(function (e, args) {
+			// 	assessmentRegisterOncampus.gwamokCd = item.gwamokCd;
+			// 	assessmentRegisterOncampus.gwajeCd = item.gwajeCd;
+			// 	assessmentRegisterOncampus.sebuGwajeCd = item.sebuGwajeCd;
 			// });
-
-			registerOncampus.grid01.onDblClick.subscribe(function (e, args) {
-				var item = registerOncampus.dataView01.getItem(args.row);
+			
+			assessmentRegisterOncampus.grid01.onDblClick.subscribe(function (e, args) {
+				var item = assessmentRegisterOncampus.dataView01.getItem(args.row);
 				if (item) {
-					registerOncampus.gwamokCd = item.gwamokCd;
-					registerOncampus.gwajeCd = item.gwajeCd;
-					registerOncampus.sebuGwajeCd = item.sebuGwajeCd;
-					registerOncampus.drawRank(item);
-					sebuSubjectOnclickEvent('#registerOncampus',item);	
+					assessmentRegisterOncampus.gwamokCd = item.gwamokCd;
+					assessmentRegisterOncampus.gwajeCd = item.gwajeCd;
+					assessmentRegisterOncampus.sebuGwajeCd = item.sebuGwajeCd;
+					assessmentRegisterOncampus.drawRank(item);
+					sebuSubjectOnclickEvent('#assessmentRegisterOncampus',item);	
 
 					// 권역구분 설정
-					$('#registerOncampus').find('#s_gunyeokGb').empty();
-					$('#registerOncampus').find('#s_gunyeokGb').setCommonCodeList({
+					$('#assessmentRegisterOncampus').find('#s_gunyeokGb').empty();
+					$('#assessmentRegisterOncampus').find('#s_gunyeokGb').setCommonCodeList({
 						daeCd: 'RA010',
 						valueField: 'code',
 						labelField: 'name',
 						defaultValue: '',
 						callbackFunc: function() {
 							// 권역구분이 설정된 후 학군단 설정
-							$('#registerOncampus').find('#s_hakgundanCd').empty();
-							$('#registerOncampus').find('#s_hakgundanCd').sethakgunCodeList({
+							$('#assessmentRegisterOncampus').find('#s_hakgundanCd').empty();
+							$('#assessmentRegisterOncampus').find('#s_hakgundanCd').sethakgunCodeList({
 								url: contextRoot + "/assessment/assessment/grade/selectHakgundanList.do",
 								gubun: 'HAKGUNDAN',
-								gwonyeok_gb: $('#registerOncampus').find('#s_gunyeokGb').val(),
+								gwonyeok_gb: $('#assessmentRegisterOncampus').find('#s_gunyeokGb').val(),
 								valueField: 'hakgundanCd',
 								labelField: 'hakgundanNm',
 								defaultValue: '',
 								callbackFunc: function() {
 									// 학군단이 설정된 후 분리학군단 설정
-									$('#registerOncampus').find('#s_bunriHakgundanCd').empty();
-									$('#registerOncampus').find('#s_bunriHakgundanCd').sethakgunCodeList({
+									$('#assessmentRegisterOncampus').find('#s_bunriHakgundanCd').empty();
+									$('#assessmentRegisterOncampus').find('#s_bunriHakgundanCd').sethakgunCodeList({
 										url: contextRoot + "/assessment/assessment/grade/selectHakgundanList.do",
 										gubun: 'BUNRI',
-										hakgundan_cd: $('#registerOncampus').find('#s_hakgundanCd').val(),
-										gwonyeok_gb: $('#registerOncampus').find('#s_gunyeokGb').val(),
+										hakgundan_cd: $('#assessmentRegisterOncampus').find('#s_hakgundanCd').val(),
+										gwonyeok_gb: $('#assessmentRegisterOncampus').find('#s_gunyeokGb').val(),
 										valueField: 'hakgundanCdSub',
 										labelField: 'hakgundanNmSub',
 										defaultValue: '',
 										callbackFunc: function() {
 											// 모든 셀렉터가 설정된 후 제출여부를 "미제출"로 설정
-											$('#registerOncampus').find("#s_submitYn").prop('selectedIndex', 2);
+											$('#assessmentRegisterOncampus').find("#s_submitYn").prop('selectedIndex', 2);
 										}
 									});
 								}
@@ -520,10 +520,10 @@
 		},
 		
 		initGrid02 : function(resultList) {
-			if (registerOncampus.dataView02) registerOncampus.dataView02.destroy();
-			if (registerOncampus.grid02) registerOncampus.grid02.destroy();
+			if (assessmentRegisterOncampus.dataView02) assessmentRegisterOncampus.dataView02.destroy();
+			if (assessmentRegisterOncampus.grid02) assessmentRegisterOncampus.grid02.destroy();
 			
-			registerOncampus.columns02 = [
+			assessmentRegisterOncampus.columns02 = [
 				{id: "no"			,name: "No."		,field: "no"			,maxWidth:  40	,cssClass: "text-center",resizable: false	,sortable: false},
 				{id: "rankCd"		,name: "등급코드"		,field: "rankCd"		,minWidth:  80	,cssClass: "text-center",resizable: true	,sortable: false},
 				{id: "rankNm"		,name: "등급명"		,field: "rankNm"		,minWidth: 100	,cssClass: ""			,resizable: true	,sortable: false	,editor: Slick.Editors.Text},
@@ -532,13 +532,13 @@
 			];
 
 			// instantiate SlickGrid and SlickDataView
-			registerOncampus.dataView02 = new Slick.Data.DataView({ inlineFilters: true });
-			registerOncampus.grid02 = new Slick.Grid("#registerOncampus-myGrid02", registerOncampus.dataView02, registerOncampus.columns02, registerOncampus.options02);
-			registerOncampus.grid02.setSelectionModel(new Slick.RowSelectionModel());
+			assessmentRegisterOncampus.dataView02 = new Slick.Data.DataView({ inlineFilters: true });
+			assessmentRegisterOncampus.grid02 = new Slick.Grid("#assessmentRegisterOncampus-myGrid02", assessmentRegisterOncampus.dataView02, assessmentRegisterOncampus.columns02, assessmentRegisterOncampus.options02);
+			assessmentRegisterOncampus.grid02.setSelectionModel(new Slick.RowSelectionModel());
 
-			var detailAreaHeight = $('#registerOncampus').find('#detailArea').height();
-			registerOncampus.resizer02 = new Slick.Plugins.Resizer({
-				container: '#registerOncampus-myContainer02', // DOM element selector, can be an ID or a class name
+			var detailAreaHeight = $('#assessmentRegisterOncampus').find('#detailArea').height();
+			assessmentRegisterOncampus.resizer02 = new Slick.Plugins.Resizer({
+				container: '#assessmentRegisterOncampus-myContainer02', // DOM element selector, can be an ID or a class name
 			
 				// optionally define some padding and dimensions
 				rightPadding: 0,    // defaults to 0
@@ -555,63 +555,63 @@
 			// for example if we pass only the height (as shown below), it will use a fixed height but will auto-resize only the width
 			// { height: 300 }
 			);
-			registerOncampus.grid02.registerPlugin(registerOncampus.resizer02);
+			assessmentRegisterOncampus.grid02.registerPlugin(assessmentRegisterOncampus.resizer02);
 			
 			// 총 건수 초기화
-			$('#registerOncampus').find('#rowCnt02').text("총 0 건");
+			$('#assessmentRegisterOncampus').find('#rowCnt02').text("총 0 건");
 			
 			// 헤더 grouping 함수 있는 경우 실행
-			if (registerOncampus.createHeaderRow03) registerOncampus.createHeaderRow03();	    
+			if (assessmentRegisterOncampus.createHeaderRow03) assessmentRegisterOncampus.createHeaderRow03();	    
 
 			//---------------------------------------------------
 			// 그리드 이벤트 처리
 			//---------------------------------------------------
-			registerOncampus.dataView02.onRowsOrCountChanged.subscribe(function (e, args) {
-				registerOncampus.grid02.updateRowCount();
-				registerOncampus.grid02.render();
+			assessmentRegisterOncampus.dataView02.onRowsOrCountChanged.subscribe(function (e, args) {
+				assessmentRegisterOncampus.grid02.updateRowCount();
+				assessmentRegisterOncampus.grid02.render();
 				
 				// 총 건수 표시
-				$('#registerOncampus').find('#rowCnt02').text("총 " + args.itemCount + " 건");
+				$('#assessmentRegisterOncampus').find('#rowCnt02').text("총 " + args.itemCount + " 건");
 			});
 			
-			registerOncampus.dataView02.onRowsChanged.subscribe(function (e, args) {
-				registerOncampus.grid02.invalidateRows(args.rows);
-				registerOncampus.grid02.render();
+			assessmentRegisterOncampus.dataView02.onRowsChanged.subscribe(function (e, args) {
+				assessmentRegisterOncampus.grid02.invalidateRows(args.rows);
+				assessmentRegisterOncampus.grid02.render();
 			});
 			
-			registerOncampus.grid02.onSort.subscribe(function (e, args) {
+			assessmentRegisterOncampus.grid02.onSort.subscribe(function (e, args) {
 				sortCol = args.sortCol.field;
 				
 				// using native sort with comparer
-				registerOncampus.dataView02.sort(comparer, args.sortAsc);
+				assessmentRegisterOncampus.dataView02.sort(comparer, args.sortAsc);
 			});
 
-			registerOncampus.grid02.onCellChange.subscribe(function (e, args) {
+			assessmentRegisterOncampus.grid02.onCellChange.subscribe(function (e, args) {
 				// 해당 Row의 stat="R" 이면 "U"로 변경
-				if (args.item.stat == "R") registerOncampus.dataView02.items[args.row].stat = "U";
+				if (args.item.stat == "R") assessmentRegisterOncampus.dataView02.items[args.row].stat = "U";
 			});
 			
-			registerOncampus.grid02.onSelectedRowsChanged.subscribe(function (e, args) {
-				var item = registerOncampus.dataView02.getItem(args.rows[0]);
+			assessmentRegisterOncampus.grid02.onSelectedRowsChanged.subscribe(function (e, args) {
+				var item = assessmentRegisterOncampus.dataView02.getItem(args.rows[0]);
 			});
 
-			// registerOncampus.grid02.onDblClick.subscribe(function (e, args) {
-			// 	var item = registerOncampus.dataView02.getItem(args.rows[0]);
+			// assessmentRegisterOncampus.grid02.onDblClick.subscribe(function (e, args) {
+			// 	var item = assessmentRegisterOncampus.dataView02.getItem(args.rows[0]);
 			// 	if (item) {
-			// 		// registerOncampus.selectList04(item);
+			// 		// assessmentRegisterOncampus.selectList04(item);
 			// 	}
 			// });
 		},
 		initGrid03 : function() {
-			if (registerOncampus.dataView03) registerOncampus.dataView03.destroy();
-			if (registerOncampus.grid03) registerOncampus.grid03.destroy();
+			if (assessmentRegisterOncampus.dataView03) assessmentRegisterOncampus.dataView03.destroy();
+			if (assessmentRegisterOncampus.grid03) assessmentRegisterOncampus.grid03.destroy();
 
 			// 체크박스 선택기 formatter 정의
 			function CheckboxFormatter(row, cell, value, columnDef, dataContext) {
 				return '<input type="checkbox" class="slick-cell-checkbox" ' + (value ? 'checked="checked"' : '') + '/>';
 			}
 
-			registerOncampus.columns03 = [
+			assessmentRegisterOncampus.columns03 = [
 				{
 					id: "selector", 
 					name: "", 
@@ -637,7 +637,7 @@
 				{
 					id: "rankCd", 
 					name: function() {
-						switch(registerOncampus.inputMethod) {  // inputMethod 값에 따라 동적으로 헤더 텍스트 변경
+						switch(assessmentRegisterOncampus.inputMethod) {  // inputMethod 값에 따라 동적으로 헤더 텍스트 변경
 							case "01": return "점수";
 							case "02": return "등급";
 							case "03": return "기준값";
@@ -648,7 +648,7 @@
 					width: 60, 
 					cssClass: "text-center",
 					formatter: function(row, cell, value, columnDef, dataContext) {
-						if(registerOncampus.inputMethod == "02"){
+						if(assessmentRegisterOncampus.inputMethod == "02"){
 							switch(value) {
 								case "01":
 									return "합격";
@@ -702,7 +702,7 @@
 			];
 
 			// Grid 옵션 설정
-			registerOncampus.options03 = {
+			assessmentRegisterOncampus.options03 = {
 				editable: true,
 				enableAddRow: false,
 				enableCellNavigation: true,
@@ -714,48 +714,48 @@
 			};
 
 			// Grid 초기화
-			registerOncampus.dataView03 = new Slick.Data.DataView({ inlineFilters: true });
-			registerOncampus.grid03 = new Slick.Grid(
-				"#registerOncampus-myGrid03", 
-				registerOncampus.dataView03, 
-				registerOncampus.columns03, 
-				registerOncampus.options03
+			assessmentRegisterOncampus.dataView03 = new Slick.Data.DataView({ inlineFilters: true });
+			assessmentRegisterOncampus.grid03 = new Slick.Grid(
+				"#assessmentRegisterOncampus-myGrid03", 
+				assessmentRegisterOncampus.dataView03, 
+				assessmentRegisterOncampus.columns03, 
+				assessmentRegisterOncampus.options03
 			);
 
 			// 체크박스 클릭 이벤트 처리
-			registerOncampus.grid03.onClick.subscribe(function(e, args) {
+			assessmentRegisterOncampus.grid03.onClick.subscribe(function(e, args) {
 				if ($(e.target).hasClass("slick-cell-checkbox")) {
-					var item = registerOncampus.dataView03.getItem(args.row);
+					var item = assessmentRegisterOncampus.dataView03.getItem(args.row);
 					item.selected = !item.selected;
-					registerOncampus.dataView03.updateItem(item.id, item);
+					assessmentRegisterOncampus.dataView03.updateItem(item.id, item);
 					e.stopPropagation();
 				}
 			});
 
 			// Resizer 설정
-			registerOncampus.resizer03 = new Slick.Plugins.Resizer({
-				container: '#registerOncampus-myContainer03',
+			assessmentRegisterOncampus.resizer03 = new Slick.Plugins.Resizer({
+				container: '#assessmentRegisterOncampus-myContainer03',
 				rightPadding: 0,
 				bottomPadding: 30,
 				minHeight: 180,
 				minWidth: 300
 			});
-			registerOncampus.grid03.registerPlugin(registerOncampus.resizer03);
+			assessmentRegisterOncampus.grid03.registerPlugin(assessmentRegisterOncampus.resizer03);
 
 			// 이벤트 핸들러
-			registerOncampus.dataView03.onRowsChanged.subscribe(function (e, args) {
-				registerOncampus.grid03.invalidateRows(args.rows);
-				registerOncampus.grid03.render();
+			assessmentRegisterOncampus.dataView03.onRowsChanged.subscribe(function (e, args) {
+				assessmentRegisterOncampus.grid03.invalidateRows(args.rows);
+				assessmentRegisterOncampus.grid03.render();
 			});
 
-			registerOncampus.dataView03.onRowCountChanged.subscribe(function (e, args) {
-				registerOncampus.grid03.updateRowCount();
-				registerOncampus.grid03.render();
-				$('#registerOncampus').find('#rowCnt03').text("총 " + args.current + " 건");
+			assessmentRegisterOncampus.dataView03.onRowCountChanged.subscribe(function (e, args) {
+				assessmentRegisterOncampus.grid03.updateRowCount();
+				assessmentRegisterOncampus.grid03.render();
+				$('#assessmentRegisterOncampus').find('#rowCnt03').text("총 " + args.current + " 건");
 			});
 
 			// Grid 초기화 완료
-			registerOncampus.grid03.init();
+			assessmentRegisterOncampus.grid03.init();
 		},
 		initGridAll : function() {
 			this.initGrid01();
@@ -763,20 +763,20 @@
 			this.initGrid03();
 		},
 		selectList03 : function() {
-			var hunryeonChasu = $('#registerOncampus').find("#s_hunryeonChasu").val();
-			var gwamokCd = $('#registerOncampus').find("#s_gwamokCd").val();
+			var hunryeonChasu = $('#assessmentRegisterOncampus').find("#s_hunryeonChasu").val();
+			var gwamokCd = $('#assessmentRegisterOncampus').find("#s_gwamokCd").val();
 
 			if (!hunryeonChasu) {
 				alert("훈련명을 선택하세요.");
-				$('#registerOncampus').find("#s_hunryeonChasu").focus();
+				$('#assessmentRegisterOncampus').find("#s_hunryeonChasu").focus();
 				return;
 			}
 			// 조회 실행
 			var ajaxOption = {
 				url : contextRoot + "/assessment/assessment/standard/registerChecklist/selectSubjectList.do",
 				data : {
-					s_year: $('#registerOncampus').find("#s_year").val(),
-					s_gwajeongGb: $('#registerOncampus').find("#s_gwajeongGb").val(),
+					s_year: $('#assessmentRegisterOncampus').find("#s_year").val(),
+					s_gwajeongGb: $('#assessmentRegisterOncampus').find("#s_gwajeongGb").val(),
 					s_hunryeonChasu: hunryeonChasu,
 					adminYn: "${LoginUserVO.assessmentAdminYn}",
 					userId: "${LoginUserVO.userId}"
@@ -784,7 +784,7 @@
 				success : function(responseData) {
 					if (responseData && responseData.resultList) {
 						var resultList = responseData.resultList;
-						registerOncampus.selectList03Callback(responseData, resultList);
+						assessmentRegisterOncampus.selectList03Callback(responseData, resultList);
 					}
 				}
 			};
@@ -792,7 +792,7 @@
 		},
 		//resultList 데이터에 맞춰 그리드 행을 추가하는 콜백 함수
 		selectList03Callback : function(responseData, resultList) {
-			registerOncampus.initGrid01();
+			assessmentRegisterOncampus.initGrid01();
 			var count = 0;
 
 			for (var i = 0; i < resultList.length; i++) {
@@ -800,9 +800,9 @@
 					var ajaxOption = {
 						url : contextRoot + "/assessment/assessment/standard/registerChecklist/selectSubjectDetailList.do",
 						data : {
-							nyeondo   : $('#registerOncampus').find("#s_year").val(),
-							gwajeongGb: $('#registerOncampus').find("#s_gwajeongGb").val(),
-							chasu     : $('#registerOncampus').find("#s_hunryeonChasu").val(),
+							nyeondo   : $('#assessmentRegisterOncampus').find("#s_year").val(),
+							gwajeongGb: $('#assessmentRegisterOncampus').find("#s_gwajeongGb").val(),
+							chasu     : $('#assessmentRegisterOncampus').find("#s_hunryeonChasu").val(),
 							gwamokCd  : item.gwamokCd,
 							gwajeCd   : item.gwajeCd
 						},
@@ -831,12 +831,12 @@
 									resultList[j].sort = resultList[j].sort ? resultList[j].sort + "" : "";
 								}
 
-								registerOncampus.dataView01.beginUpdate();
-								registerOncampus.dataView01.setItems(resultList);
-								registerOncampus.dataView01.endUpdate();
-								registerOncampus.grid01.setFocus();
-								registerOncampus.grid01.invalidate();
-								registerOncampus.grid01.setActiveCell(0, 0);
+								assessmentRegisterOncampus.dataView01.beginUpdate();
+								assessmentRegisterOncampus.dataView01.setItems(resultList);
+								assessmentRegisterOncampus.dataView01.endUpdate();
+								assessmentRegisterOncampus.grid01.setFocus();
+								assessmentRegisterOncampus.grid01.invalidate();
+								assessmentRegisterOncampus.grid01.setActiveCell(0, 0);
 							}
 						}
 					};
@@ -857,16 +857,16 @@
 			// and SS.HWAKJEONG_YN = 'Y'
 			
 			// var param ={
-			// 	nyeondo: $('#registerOncampus').find("#s_year").val(),
-			// 	gwajeongGb: $('#registerOncampus').find("#s_gwajeongGb").val(),
-			// 	gwamokCd: registerOncampus.gwamokCd,
-			// 	gwajeCd: registerOncampus.gwajeCd,
-			// 	sebuGwajeCd: registerOncampus.sebuGwajeCd,
-			// 	chasu: $('#registerOncampus').find("#s_hunryeonChasu").val(),
-			// 	gunyeokGb: $('#registerOncampus').find("#s_gunyeokGb").val(),
-			// 	hakgundanCd: $('#registerOncampus').find("#s_hakgundanCd").val(),
-			// 	bunriHakgundanCd: $('#registerOncampus').find("#s_bunriHakgundanCd").val(),
-			// 	sJeChulYn: $('#registerOncampus').find("#s_submitYn").val()
+			// 	nyeondo: $('#assessmentRegisterOncampus').find("#s_year").val(),
+			// 	gwajeongGb: $('#assessmentRegisterOncampus').find("#s_gwajeongGb").val(),
+			// 	gwamokCd: assessmentRegisterOncampus.gwamokCd,
+			// 	gwajeCd: assessmentRegisterOncampus.gwajeCd,
+			// 	sebuGwajeCd: assessmentRegisterOncampus.sebuGwajeCd,
+			// 	chasu: $('#assessmentRegisterOncampus').find("#s_hunryeonChasu").val(),
+			// 	gunyeokGb: $('#assessmentRegisterOncampus').find("#s_gunyeokGb").val(),
+			// 	hakgundanCd: $('#assessmentRegisterOncampus').find("#s_hakgundanCd").val(),
+			// 	bunriHakgundanCd: $('#assessmentRegisterOncampus').find("#s_bunriHakgundanCd").val(),
+			// 	sJeChulYn: $('#assessmentRegisterOncampus').find("#s_submitYn").val()
 			// }
 
 			// var param = {
@@ -879,24 +879,24 @@
 			// 	gunyeokGb: '02',
 			// 	hakgundanCd: '서울대(101)',
 			// 	sJeChulYn: 'Y',
-			// 	type: registerOncampus.candidatorType
+			// 	type: assessmentRegisterOncampus.candidatorType
 			// }
 
 			// console.log("테스트:",param);
 
 			var ajaxOption = {
-				url : contextRoot + "/assessment/assessment/grade/registerOncampus/selectCandidatorList.do",
+				url : contextRoot + "/assessment/assessment/grade/assessmentRegisterOncampus/selectCandidatorList.do",
 				data : {
-					nyeondo: $('#registerOncampus').find("#s_year").val(),
-					gwaJeongGb: $('#registerOncampus').find("#s_gwajeongGb").val(),
-					gwamokCd: registerOncampus.gwamokCd,
-					gwajeCd: registerOncampus.gwajeCd,
-					sebuGwajeCd: registerOncampus.sebuGwajeCd,
-					chasu: $('#registerOncampus').find("#s_hunryeonChasu").val(),
-					gunyeokGb: $('#registerOncampus').find("#s_gunyeokGb").val(),
-					hakgundanCd: $('#registerOncampus').find("#s_hakgundanCd").val(),
-					sJeChulYn: $('#registerOncampus').find("#s_submitYn").val(),
-					type: registerOncampus.candidatorType
+					nyeondo: $('#assessmentRegisterOncampus').find("#s_year").val(),
+					gwaJeongGb: $('#assessmentRegisterOncampus').find("#s_gwajeongGb").val(),
+					gwamokCd: assessmentRegisterOncampus.gwamokCd,
+					gwajeCd: assessmentRegisterOncampus.gwajeCd,
+					sebuGwajeCd: assessmentRegisterOncampus.sebuGwajeCd,
+					chasu: $('#assessmentRegisterOncampus').find("#s_hunryeonChasu").val(),
+					gunyeokGb: $('#assessmentRegisterOncampus').find("#s_gunyeokGb").val(),
+					hakgundanCd: $('#assessmentRegisterOncampus').find("#s_hakgundanCd").val(),
+					sJeChulYn: $('#assessmentRegisterOncampus').find("#s_submitYn").val(),
+					type: assessmentRegisterOncampus.candidatorType
 					// nyeondo: '2020',
 					// gwaJeongGb: '111',
 					// chasu: '1',
@@ -910,18 +910,18 @@
 				},
 				success : function(responseData) {
 					console.log("responseData", responseData);
-					registerOncampus.selectList04Callback(responseData, responseData.resultList);
+					assessmentRegisterOncampus.selectList04Callback(responseData, responseData.resultList);
 				},
 				error : function(error) {
 					console.log(error);
 				},callbackFunc(){
-					registerOncampus.initGrid03()
+					assessmentRegisterOncampus.initGrid03()
 				}
 			};
 			ajaxRequest(ajaxOption);
 		},
 		selectList04Callback : function(responseData, resultList) {
-			registerOncampus.initGrid03();
+			assessmentRegisterOncampus.initGrid03();
 			
 			// 데이터 전처리
 			for (var j = 0; j < resultList.length; j++) {
@@ -933,33 +933,33 @@
 			}
 
 			// DataView 업데이트
-			registerOncampus.dataView03.beginUpdate();
-			registerOncampus.dataView03.setItems(resultList);
-			registerOncampus.dataView03.endUpdate();
+			assessmentRegisterOncampus.dataView03.beginUpdate();
+			assessmentRegisterOncampus.dataView03.setItems(resultList);
+			assessmentRegisterOncampus.dataView03.endUpdate();
 			
 			// Grid 업데이트
-			registerOncampus.grid03.invalidate();
+			assessmentRegisterOncampus.grid03.invalidate();
 		},
 		drawRank : function(item) {
 			var ajaxOption = {
 				url : contextRoot + "/assessment/assessment/standard/registerChecklist/selectRankList.do",
 				data : {
-					nyeondo   : $('#registerOncampus').find("#s_year").val(),
-					gwajeongGb: $('#registerOncampus').find("#s_gwajeongGb").val(),
-					chasu     : $('#registerOncampus').find("#s_hunryeonChasu").val(),
+					nyeondo   : $('#assessmentRegisterOncampus').find("#s_year").val(),
+					gwajeongGb: $('#assessmentRegisterOncampus').find("#s_gwajeongGb").val(),
+					chasu     : $('#assessmentRegisterOncampus').find("#s_hunryeonChasu").val(),
 					gwamokCd  : item.gwamokCd,
 					gwajeCd   : item.gwajeCd,
 					sebuGwajeCd : item.sebuGwajeCd
 				},
 				success : function(responseData) {
-					registerOncampus.drawRankCallback(responseData, responseData.resultList || []);
+					assessmentRegisterOncampus.drawRankCallback(responseData, responseData.resultList || []);
 				}
 			};
 			ajaxRequest(ajaxOption);
 		},
 		drawRankCallback : function(responseData, resultList) {
 			// console.log("rank item:", resultList);
-			registerOncampus.initGrid02(resultList);   // resultList를 넘겨야 함
+			assessmentRegisterOncampus.initGrid02(resultList);   // resultList를 넘겨야 함
 
 			for (var j = 0; j < resultList.length; j++){
 				resultList[j].stat = "R";	
@@ -967,20 +967,20 @@
 				resultList[j].no = j + 1;
 			}
 
-			registerOncampus.dataView02.beginUpdate();
-			registerOncampus.dataView02.setItems(resultList);
-			registerOncampus.dataView02.endUpdate();
-			registerOncampus.grid02.setFocus();
-			registerOncampus.grid02.invalidate();
-			registerOncampus.grid02.setActiveCell(0, 0);
+			assessmentRegisterOncampus.dataView02.beginUpdate();
+			assessmentRegisterOncampus.dataView02.setItems(resultList);
+			assessmentRegisterOncampus.dataView02.endUpdate();
+			assessmentRegisterOncampus.grid02.setFocus();
+			assessmentRegisterOncampus.grid02.invalidate();
+			assessmentRegisterOncampus.grid02.setActiveCell(0, 0);
 		},
 	}
 
-	var registerOncampusFunction = {
+	var assessmentRegisterOncampusFunction = {
 		mergeFormatter(row, cell, value, columnDef, dataContext) {
 			// 첫 번째 행이 아니고, 이전 행의 gwamokNm과 동일하면 빈 문자열 반환
 			if (row > 0) {
-				var prevItem = registerOncampus.dataView01.getItem(row - 1);
+				var prevItem = assessmentRegisterOncampus.dataView01.getItem(row - 1);
 				if (prevItem && prevItem.gwamokNm === value) {
 					return "";
 				}
@@ -989,27 +989,27 @@
 			return '<div style="text-align:center; vertical-align:middle;">' + value + '</div>';
 		},
 		subScribeEvent(){
-			$('#registerOncampus').find("#s_year").trigger('change');
-			$('#registerOncampus').find("#s_gwajeongGb").trigger('change');
-			$('#registerOncampus').find("#s_hunryeonChasu").trigger('change');
-			$('#registerOncampus').find("#s_gunyeokGb").trigger('change');
-			$('#registerOncampus').find("#s_hakgundanCd").trigger('change');
-			$('#registerOncampus').find("#s_bunriHakgundanCd").trigger('change');
+			$('#assessmentRegisterOncampus').find("#s_year").trigger('change');
+			$('#assessmentRegisterOncampus').find("#s_gwajeongGb").trigger('change');
+			$('#assessmentRegisterOncampus').find("#s_hunryeonChasu").trigger('change');
+			$('#assessmentRegisterOncampus').find("#s_gunyeokGb").trigger('change');
+			$('#assessmentRegisterOncampus').find("#s_hakgundanCd").trigger('change');
+			$('#assessmentRegisterOncampus').find("#s_bunriHakgundanCd").trigger('change');
 		},
 		loadTraining(){
-			$('#registerOncampus').find('#s_hunryeonChasu').empty()
-			$('#registerOncampus').find('#s_hunryeonChasu').setCommonCodeList({
+			$('#assessmentRegisterOncampus').find('#s_hunryeonChasu').empty()
+			$('#assessmentRegisterOncampus').find('#s_hunryeonChasu').setCommonCodeList({
 				url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
 			,valueField  : 'chasu'
 			,labelField  : 'hunryeonNm'
-			,s_year      : $('#registerOncampus').find("#s_year").val()
-			,s_gwajeongGb: $('#registerOncampus').find("#s_gwajeongGb").val()
+			,s_year      : $('#assessmentRegisterOncampus').find("#s_year").val()
+			,s_gwajeongGb: $('#assessmentRegisterOncampus').find("#s_gwajeongGb").val()
 			});
 		},
 
 		loadGunyeokGb(){
-			$('#registerOncampus').find('#s_gunyeokGb').empty();
-			$('#registerOncampus').find('#s_gunyeokGb').setCommonCodeList({
+			$('#assessmentRegisterOncampus').find('#s_gunyeokGb').empty();
+			$('#assessmentRegisterOncampus').find('#s_gunyeokGb').setCommonCodeList({
 				daeCd  	 : 'RA010',
 				valueField  : 'code',
 				labelField  : 'name',
@@ -1018,92 +1018,92 @@
 		},
 
 		loadHakgundanCd(){
-			$('#registerOncampus').find('#s_hakgundanCd').empty();
-			$('#registerOncampus').find('#s_hakgundanCd').sethakgunCodeList({
+			$('#assessmentRegisterOncampus').find('#s_hakgundanCd').empty();
+			$('#assessmentRegisterOncampus').find('#s_hakgundanCd').sethakgunCodeList({
 				url: contextRoot + "/assessment/assessment/grade/selectHakgundanList.do",  
 				gubun		 : 'HAKGUNDAN',
-				gwonyeok_gb : $('#registerOncampus').find('#s_gunyeokGb').val(),
+				gwonyeok_gb : $('#assessmentRegisterOncampus').find('#s_gunyeokGb').val(),
 				valueField  : 'hakgundanCd',
 				labelField  : 'hakgundanNm',
 				defaultValue: '',
 			});
 		},
 		loadBunriHakgundanCd(){
-			$('#registerOncampus').find('#s_bunriHakgundanCd').empty();
-			$('#registerOncampus').find('#s_bunriHakgundanCd').sethakgunCodeList({
+			$('#assessmentRegisterOncampus').find('#s_bunriHakgundanCd').empty();
+			$('#assessmentRegisterOncampus').find('#s_bunriHakgundanCd').sethakgunCodeList({
 				url: contextRoot + "/assessment/assessment/grade/selectHakgundanList.do",
 				gubun		 : 'BUNRI',
-				hakgundan_cd : $('#registerOncampus').find('#s_hakgundanCd').val(),
-				gwonyeok_gb : $('#registerOncampus').find('#s_gunyeokGb').val(),
+				hakgundan_cd : $('#assessmentRegisterOncampus').find('#s_hakgundanCd').val(),
+				gwonyeok_gb : $('#assessmentRegisterOncampus').find('#s_gunyeokGb').val(),
 				valueField  : 'hakgundanCdSub',
 				labelField  : 'hakgundanNmSub',
 				defaultValue: ''
 			});
 		},
-		setOnchangeListner(registerOncampus,registerOncampusFunction){
+		setOnchangeListner(assessmentRegisterOncampus,assessmentRegisterOncampusFunction){
 			//---------------------------------------------------
 			// 이벤트 핸들러
 			//---------------------------------------------------
-			$('#registerOncampus').find("#s_year").on("change", function(e) {
-				registerOncampusFunction.loadTraining()
+			$('#assessmentRegisterOncampus').find("#s_year").on("change", function(e) {
+				assessmentRegisterOncampusFunction.loadTraining()
 				// loadGunyeokGb()
 			});	
 
-			$('#registerOncampus').find('#s_gwajeongGb').setCommonCodeList({
+			$('#assessmentRegisterOncampus').find('#s_gwajeongGb').setCommonCodeList({
 				daeCd  	 : 'DC010'
 				,item02		 : "Y"
 				,sayongYn 	 : "Y"
 				,item03		 : "110"
 				,callbackFunc : function() {
 					//훈련명 조회
-					registerOncampusFunction.loadTraining()
+					assessmentRegisterOncampusFunction.loadTraining()
 				}
 			});
 
-			$('#registerOncampus').find("#s_hunryeonChasu").on("change", function(e){
+			$('#assessmentRegisterOncampus').find("#s_hunryeonChasu").on("change", function(e){
 				// 권역구분 select 설정
-				registerOncampusFunction.loadGunyeokGb()
-				registerOncampusFunction.loadHakgundanCd()
-				registerOncampusFunction.loadBunriHakgundanCd()
+				assessmentRegisterOncampusFunction.loadGunyeokGb()
+				assessmentRegisterOncampusFunction.loadHakgundanCd()
+				assessmentRegisterOncampusFunction.loadBunriHakgundanCd()
 			})
 
-			$('#registerOncampus').find('#s_gunyeokGb').on("change", function(e) {
-				registerOncampusFunction.loadHakgundanCd()
-				registerOncampusFunction.loadBunriHakgundanCd()
+			$('#assessmentRegisterOncampus').find('#s_gunyeokGb').on("change", function(e) {
+				assessmentRegisterOncampusFunction.loadHakgundanCd()
+				assessmentRegisterOncampusFunction.loadBunriHakgundanCd()
 			});
 
-			$('#registerOncampus').find('#s_hakgundanCd').on("change", function(e) {
-				registerOncampusFunction.loadBunriHakgundanCd()
+			$('#assessmentRegisterOncampus').find('#s_hakgundanCd').on("change", function(e) {
+				assessmentRegisterOncampusFunction.loadBunriHakgundanCd()
 			});
 		},
-		setClickBtnEnent(registerOncampus){
+		setClickBtnEnent(assessmentRegisterOncampus){
 			// 조회
-			$('#registerOncampus').find("#btnSelect01").on("click", function() {
-				userSelectClickEvent('#registerOncampus');
+			$('#assessmentRegisterOncampus').find("#btnSelect01").on("click", function() {
+				userSelectClickEvent('#assessmentRegisterOncampus');
 			});
-			$('#registerOncampus').find("#btnSelect02").on("click", function() {
-				subjectSelectClickEvent('#registerOncampus');
+			$('#assessmentRegisterOncampus').find("#btnSelect02").on("click", function() {
+				subjectSelectClickEvent('#assessmentRegisterOncampus');
 			});
-			$('#registerOncampus').find("#btnSelect03").on("click", function() {
-			registerOncampus.selectList03();
+			$('#assessmentRegisterOncampus').find("#btnSelect03").on("click", function() {
+			assessmentRegisterOncampus.selectList03();
 			});
-			$('#registerOncampus').find("#btnCandidator").on("click", function() {
-			registerOncampus.selectList04();
+			$('#assessmentRegisterOncampus').find("#btnCandidator").on("click", function() {
+			assessmentRegisterOncampus.selectList04();
 			});
 		}
 	}
 	//진입점
 	$(document).ready(function() {
 		subScribeEvent() // 이벤트 감지 등록
-		setOnchangeListner("#registerOncampus") // 데이터 변화 처리
-		registerOncampusFunction.setClickBtnEnent(registerOncampus) // 버튼 클릭 이벤트 등록
+		setOnchangeListner("#assessmentRegisterOncampus") // 데이터 변화 처리
+		assessmentRegisterOncampusFunction.setClickBtnEnent(assessmentRegisterOncampus) // 버튼 클릭 이벤트 등록
 
-		hideInputForm('#registerOncampus');
+		hideInputForm('#assessmentRegisterOncampus');
 
 		// // 제출여부 select 설정
-		$('#registerOncampus').find("#s_submitYn").empty(); // 기존 옵션 제거
-		$('#registerOncampus').find("#s_submitYn").append(new Option("", ""));
-		$('#registerOncampus').find("#s_submitYn").append(new Option("제출", "Y"));
-		$('#registerOncampus').find("#s_submitYn").append(new Option("미제출", "N"));
+		$('#assessmentRegisterOncampus').find("#s_submitYn").empty(); // 기존 옵션 제거
+		$('#assessmentRegisterOncampus').find("#s_submitYn").append(new Option("", ""));
+		$('#assessmentRegisterOncampus').find("#s_submitYn").append(new Option("제출", "Y"));
+		$('#assessmentRegisterOncampus').find("#s_submitYn").append(new Option("미제출", "N"));
 	})
 </script>

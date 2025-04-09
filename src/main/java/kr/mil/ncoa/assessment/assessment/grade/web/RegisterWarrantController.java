@@ -22,9 +22,6 @@ import kr.mil.ncoa.common.vo.ReturnHashMap;
 @Controller
 public class RegisterWarrantController {
 	
-    // @Resource(name = "RegisterWarrantService")
-    // private RegisterWarrantService registerWarrantService;
-    
 	@Resource(name = "CommonService")
 	private CommonService commonService;
 	
@@ -46,17 +43,4 @@ public class RegisterWarrantController {
         
         return "assessment/assessment/grade/registerWarrant";
     }
-	
-	// // 
-    // @RequestMapping(value = "/assessment/assessment/grade/registerWarrant/selectCandidatorList.do")
-    // @ResponseBody
-    // public ReturnHashMap selectCandidatorList(ParamMap paramMap, HttpServletRequest request) throws Exception {
-    //     // 사용자권한 처리
-    //     // Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
-    //     // if (!isAuthenticated) {
-    //     //     throw new Exception("세션이 종료되었습니다.");
-    //     // }
-
-    //     return registerWarrantService.selectCandidatorList(paramMap);
-    // }
 }

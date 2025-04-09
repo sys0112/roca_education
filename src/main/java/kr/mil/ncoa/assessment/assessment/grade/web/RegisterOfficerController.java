@@ -22,7 +22,7 @@ import kr.mil.ncoa.common.vo.ReturnHashMap;
 @Controller
 public class RegisterOfficerController {
 	
-    @Resource(name = "RegisterOfficerService")
+    @Resource(name = "assessmentRegisterOfficerService")
     private RegisterOfficerService registerOfficerService;
     
 	@Resource(name = "CommonService")
@@ -47,16 +47,16 @@ public class RegisterOfficerController {
         return "assessment/assessment/grade/registerOfficer";
     }
 	
-	// 
-    @RequestMapping(value = "/assessment/assessment/grade/registerOfficer/selectCandidatorList.do")
-    @ResponseBody
-    public ReturnHashMap selectCandidatorList(ParamMap paramMap, HttpServletRequest request) throws Exception {
-        // 사용자권한 처리
-        // Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
-        // if (!isAuthenticated) {
-        //     throw new Exception("세션이 종료되었습니다.");
-        // }
+	// // 
+    // @RequestMapping(value = "/assessment/assessment/grade/registerOfficer/selectCandidatorList.do")
+    // @ResponseBody
+    // public ReturnHashMap selectCandidatorList(ParamMap paramMap, HttpServletRequest request) throws Exception {
+    //     // 사용자권한 처리
+    //     // Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+    //     // if (!isAuthenticated) {
+    //     //     throw new Exception("세션이 종료되었습니다.");
+    //     // }
 
-        return registerOfficerService.selectCandidatorList(paramMap);
-    }
+    //     return registerOfficerService.selectCandidatorList(paramMap);
+    // }
 }

@@ -221,7 +221,7 @@ public class CommonController {
 		
 		return resultMap;
 	}
-
+		
 	// 엑셀 사용용도 저장
 	@RequestMapping(value ="/common/saveExcelPurpose.do")
 	public @ResponseBody ReturnHashMap saveExcelPurpose(ParamMap paramMap) {

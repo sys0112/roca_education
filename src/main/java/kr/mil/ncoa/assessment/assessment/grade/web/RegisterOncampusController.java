@@ -22,7 +22,7 @@ import kr.mil.ncoa.assessment.assessment.grade.service.RegisterOncampusService;
 @Controller
 public class RegisterOncampusController {
 
-    @Resource(name = "RegisterOncampusService")
+    @Resource(name = "assessmentRegisterOncampusService")
     private RegisterOncampusService registerOncampusService;
 
     @Resource(name = "CommonService")
@@ -47,7 +47,7 @@ public class RegisterOncampusController {
     }
 
     // 권역구분 목록 조회
-    @RequestMapping(value = "/assessment/assessment/grade/selectGunyeokList.do")
+    @RequestMapping(value = "/assessment/assessment/grade/registerOncampus/selectGunyeokList.do")
     @ResponseBody
     public ReturnHashMap selectGunyeokList(ParamMap paramMap, HttpServletRequest request) throws Exception {
         // 사용자권한 처리
@@ -60,7 +60,7 @@ public class RegisterOncampusController {
     }
 
     // 학군단 목록 조회
-    @RequestMapping(value = "/assessment/assessment/grade/selectHakgundanList.do")
+    @RequestMapping(value = "/assessment/assessment/grade/registerOncampus/selectHakgundanList.do")
     @ResponseBody
     public ReturnHashMap selectHakgundanList(ParamMap paramMap, HttpServletRequest request) throws Exception {
         // 사용자권한 처리

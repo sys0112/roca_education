@@ -22,7 +22,7 @@ import kr.mil.ncoa.common.vo.ReturnHashMap;
 @Controller
 public class RegisterSpecialController {
 	
-    // @Resource(name = "RegisterSpecialService")
+    // @Resource(name = "assessmentRegisterSpecialService")
     // private RegisterSpecialService registerSpecialService;
     
 	@Resource(name = "CommonService")
