@@ -356,7 +356,7 @@
 		 where 1 = 1
 		   and A.HAKGUNDAN_CD = B.HAKGUNDAN_CD
 		   and nvl(B.SAYONG_YN,'N') ='Y' 
-		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hakgundanNm)">
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwonyeokGb)">
 		   and A.GWONYEOK_GB = #{s_gwonyeokGb}
 		</if>
 		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hakgundanNm)">
