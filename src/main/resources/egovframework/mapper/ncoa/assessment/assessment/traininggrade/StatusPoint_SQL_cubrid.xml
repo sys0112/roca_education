@@ -71,17 +71,7 @@
 	      <if test="s_sexCd != null and s_sexCd != ''">
 	        AND HJ.SEX_CD = #{s_sexCd}
 	      </if>
-	      <if test="s_toesoYn != null and s_toesoYn != ''">
-	        AND CASE WHEN HR.IPGYO_SANGTAE = '91' THEN 'Y' ELSE 'N' END LIKE
-	        <choose>
-	          <when test="s_toesoYn == 'Y'">
-	            '%'
-	          </when>
-	          <otherwise>
-	            'N'
-	          </otherwise>
-	        </choose>
-	      </if>
+			and case when HR.IPGYO_SANGTAE = '91' then 'Y' else 'N' end like decode(#{s_toesoYn}, 'Y', '%', 'N')
 	    ORDER BY A.SANGBEOL_DT, A.INPUT_DT
 	</select>
 	

@@ -164,6 +164,7 @@ $(document).ready(function() {
 		assessmentStatusSubmitTask.selectList02Modal();
 	});
 	
+
 	
 	
 	//---------------------------------------------------
@@ -171,6 +172,41 @@ $(document).ready(function() {
 	//---------------------------------------------------
 	//assessmentInquerySubject.selectList01();
 });
+
+
+// 수정전
+//function openPeriodChangeModal(item) {
+//	  openModalPopup('seongjuckDateChangeModal');
+//}
+
+
+	// 수정
+	var selectedPeriodChangeData = {};
+	
+	// 버튼 클릭 시 daedaeNm 출력
+	$(document).on('click', '.btn-period-change', function() {
+	    var rowIndex = $(this).data('row');
+	    var rowData = assessmentStatusSubmitTask.data02[rowIndex];
+	    
+	    console.log("클릭한 행의 대대명(daedaeNm):", rowData.daedaeNm);
+	
+	    // 선택된 값 저장
+	    selectedPeriodChangeData = {
+	        daedaeNm: rowData.daedaeNm,
+	        nyeondo: assessmentStatusSubmitTask.grid01.data.items[rowData.parentRowIndex].nyeondo,
+	        gwajeongGb: assessmentStatusSubmitTask.grid01.data.items[rowData.parentRowIndex].gwajeongGb,
+	        chasu: assessmentStatusSubmitTask.grid01.data.items[rowData.parentRowIndex].chasu,
+	        gwamokCd: assessmentStatusSubmitTask.grid01.data.items[rowData.parentRowIndex].gwamokCd,
+	        gwajeCd: assessmentStatusSubmitTask.grid01.data.items[rowData.parentRowIndex].gwajeCd,
+	        sebuGwajeCd: assessmentStatusSubmitTask.grid01.data.items[rowData.parentRowIndex].sebuGwajeCd
+	    };
+	
+	    // 모달 열기
+	    $('#seongjuckDateChangeModal').modal('show');
+	});
+
+
+
 
 //==================================================
 //페이지 인스턴스 변수 설정
@@ -260,6 +296,7 @@ var assessmentStatusSubmitTask = {
     
 	},
 	
+
 	
 	initGrid02: function() {
 	    if (assessmentStatusSubmitTask.dataView02) assessmentStatusSubmitTask.dataView02.destroy();
@@ -274,7 +311,7 @@ var assessmentStatusSubmitTask = {
 	    	{ id: "yeoloeCnt", name: "예외", field: "yeoloeCnt", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
 	    	{ id: "hwakjeongYn", name: "상태", field: "hwakjeongYn", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
 	    	{ id: "hwakjeongDt", name: "공개처리일자", field: "hwakjeongDt", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
-	    	{ id: "inputCnt", name: "기간변경", field: "inputCnt", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
+	    	{ id: "btnEdit"	, name: "기간변경"	 ,field: "btnEdit"	,minWidth: 40	,cssClass: "text-center",resizable: false	,sortable: false			,formatter: Slick.Formatters.ButtonSearch},
 	    	{ id: "gsStartDt", name: "시작일자", field: "gsStartDt", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
 	    	{ id: "gsEndDt", name: "종료일자", field: "gsEndDt", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
 		];
@@ -293,10 +330,11 @@ var assessmentStatusSubmitTask = {
 	        minWidth: 300
 	    });
 	    assessmentStatusSubmitTask.grid02.registerPlugin(assessmentStatusSubmitTask.resizer02);
+	    
+	 // 기간변경 버튼 클릭 이벤트 처리
 		},
 		
-	
-	
+
 	
 	//---------------------------------------------------
 	// 리스트 조회
@@ -354,13 +392,15 @@ var assessmentStatusSubmitTask = {
 	        	adminYn: "${LoginUserVO.assessmentAdminYn}",
 				userId: "${LoginUserVO.userId}"
 	        },
-	        success : assessmentStatusSubmitTask.selectListCallback02
+	        success: function(responseData, resultList) {
+	            assessmentStatusSubmitTask.selectListCallback02(responseData, resultList, activeRow);
+	        }
 	    };
 	    ajaxRequest(ajaxOption);
 	},
 	
 	
-	selectListCallback02 : function(responseData, resultList) {
+	selectListCallback02 : function(responseData, resultList, activeRow) {
 	    console.log("응답 데이터_selectStatusSubmitTaskList2:", responseData);  // 응답 데이터 확인
 	    console.log("결과 리스트_selectStatusSubmitTaskList2:", resultList);    // 결과 리스트 확인
        
@@ -371,8 +411,10 @@ var assessmentStatusSubmitTask = {
 	    	assessmentStatusSubmitTask.data02[i].stat = "R";
 	    	assessmentStatusSubmitTask.data02[i].id = "id_" + i;
 	    	assessmentStatusSubmitTask.data02[i].no = i + 1; // Set the "No." field for display
-	        
-	       
+	    	//assessmentStatusSubmitTask.data02[i].btnEdit= "기간변경";	
+	    	assessmentStatusSubmitTask.data02[i].btnEdit = '<button class="btn-period-change" data-row="' + i + '">기간변경</button>';
+	    	assessmentStatusSubmitTask.data02[i].parentRowIndex = activeRow;
+
 	    }
 
 	    console.log("Mapped selectStatusSubmitTaskList2:", assessmentStatusSubmitTask.data02); // Check the final mapped data
@@ -399,6 +441,8 @@ var assessmentStatusSubmitTask = {
 			}
 		});
 	},
+	
+	
 	
 };
 

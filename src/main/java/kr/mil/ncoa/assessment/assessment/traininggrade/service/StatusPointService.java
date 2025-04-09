@@ -19,7 +19,7 @@ import kr.mil.ncoa.common.vo.ReturnHashMap;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
-@Service("traininggradeStatusPointService")
+@Service("assessmentStatusPointService")
 public class StatusPointService {
 	@Autowired
 	private CommonDao commonDao;

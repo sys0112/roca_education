@@ -23,14 +23,14 @@ import kr.mil.ncoa.assessment.assessment.traininggrade.service.*;
 @Controller
 public class StatusPointController {
 
-	@Resource(name = "traininggradeStatusPointService")
+	@Resource(name = "assessmentStatusPointService")
 	private StatusPointService statusPointService;
 
 	@Resource(name = "CommonService")
 	private CommonService commonService;
 
 	@RequestMapping(value = "/assessment/assessment/traininggrade/statusPoint.do")
-	public String traininggradeStatusPoint(ParamMap paramMap, HttpServletRequest request, HttpSession session,
+	public String assessmentStatusPoint(ParamMap paramMap, HttpServletRequest request, HttpSession session,
 			ModelMap model) throws Exception {
 
 		// 메뉴 접속로그 저장

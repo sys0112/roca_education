@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="assessment.assessment.grade.assessmentUpdateSeongjuckDateChange">
+
+
+	<select id="saveSeongjuckDateChange" parameterType="map" resultType="egovMap">
+			SELECT * FROM aa_biyul_gyonae_m;
+
+	</select>
+	
+	
+    <update id="saveSeongjuckDateChange2" parameterType="map">
+	update AA_SUGANG_M A
+	   set GS_START_DT = #{startDate},
+	   	   GS_END_DT = #{endDate},
+	   	   UPDATE_ID = #{updateId},
+	   	   UPDATE_DT = SYSTIMESTAMP,
+	   	   UPDATE_PG = #{updatePg},
+	   	   UPDATE_IP = #{updateIp}
+	 where A.NYEONDO = #{nyeondo}
+	   and A.GWAJEONG_GB = #{gwajeongGb}
+	   and A.CHASU = #{chasu}
+	   and A.GWAMOK_CD = #{gwamokCd}
+	   and A.GWAJE_CD = #{gwajeCd}
+	   and A.SEBU_GWAJE_CD = #{sebuGwajeCd}
+	   and A.HAKBEON in (SELECT HAKBEON
+	   					   FROM AA_HUNRYEON_DAESANG_M HR
+	   					  where HR.NYEONDO = #{nyeondo}
+	   					    and HR.GWAJEONG_GB = #{gwajeongGb}
+	   					    and HR.CHASU = #{chasu}
+	   					    and HR.IPGYO_YN = 'Y'
+	   					    and HR.IPGYO_SANGTAE in ('10', '99')
+						    and HR.PS_DAEDAE = #{daedaeNm});
+	</update>
+
+</mapper>

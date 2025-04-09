@@ -82,31 +82,6 @@
 			order by RANK_CD;
 	</select>
 
-
-	<!-- 대분류코드 저장 -->
-	<update id="saveCode" parameterType="map">
-		<foreach collection="dataList" item="item" separator=" ">
-		    	insert into AA_GWAMOK_RANK_M
-					(
-						NYEONDO, GWAJEONG_GB, CHASU, GWAMOK_CD,
-						RANK_CD,
-					    UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
-					    INPUT_ID, INPUT_DT
-					)
-					values
-					(
-					     #{item.nyeondo}, #{item.gwajeongGb}, #{item.chasu}, #{item.gwamokCd},
-					    (select LPAD(nvl(max(RANK_CD), 0) + 1, 2, '0')
-					       from AA_GWAMOK_RANK_M
-					      where NYEONDO = #{item.nyeondo}
-					        and GWAJEONG_GB = #{item.gwajeongGb}
-					        and CHASU = #{item.chasu}
-					        and GWAMOK_CD = #{item.gwamokCd}),
-					    #{item.updateId}, SYSTIMESTAMP, #{item.updatePg}, #{item.updateIp},
-				    	#{item.inputId}, SYSTIMESTAMP
-					);
-		</foreach>
-	</update>	
 	
 
 	

@@ -300,6 +300,7 @@
 			and A.GISU 		   = #{s_gisu}
 		</if>
 		order by A.HAKGUNDAN_CD , A.SAGWAN_NO
+		LIMIT 200
 	</select>
 
 	<!-- 학군단 리스트 가져오기 -->
@@ -334,11 +335,38 @@
 
 	<!-- 분리학군단 리스트 가져오기 -->
 	<select id="selectRntcSubList" parameterType="map" resultType="egovMap">
-		select HAKGUNDAN_CD_SUB, HAKGUNDAN_NM_SUB
-		from RA_HAKGUNDAN_V
-		where 1 = 1
-		and HAKGUNDAN_CD = #{s_hakgundanCd}
-		order by HAKGUNDAN_CD_SUB
+		select A.GWONYEOK_GB 				as GWONYEOK_GB,
+			  (select CODE_NM from CS_COMMON_C  where DAE_CD = 'RA010' and SO_CD = A.GWONYEOK_GB) as GWONYEOK_NM,
+			   A.HAKGUNDAN_CD				as HAKGUNDAN_CD,
+		       A.HAKGUNDAN_NM				as HAKGUNDAN_NM,
+		       B.HAKGUNDAN_NO,
+		       B.DAEHAK_CD,
+		       B.DAEHAK_STU_INWON,
+			   B.HAKGUN_CHANGSEOL_YEAR,
+			   B.HAKGUN_GEONMUL_GB,
+			   B.HAKGUN_GEONMUL_YUHYEONG,
+			   B.HAKGUN_DANJANG,
+			   B.BANYEONG_DT,
+			   B.WIWONHOI_YN,
+			   B.HAKJEOM_GYOJEONG_YN,
+			   B.DAEHAK_JIKSOK_YN,
+			   B.BIGO,
+			   A.HAKGUNDAN_CD_SUB	 as HAKGUNDAN_CD_SUB,
+			   A.HAKGUNDAN_NM_SUB	 as HAKGUNDAN_NM_SUB
+		  from RA_HAKGUNDAN_V A, RA_HAKGUNDAN_M B
+		 where 1 = 1
+		   and A.HAKGUNDAN_CD = B.HAKGUNDAN_CD
+		   and nvl(B.SAYONG_YN,'N') ='Y' 
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwonyeokGb)">
+		   and A.GWONYEOK_GB = #{s_gwonyeokGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hakgundanNm)">
+		   and (A.HAKGUNDAN_CD like '%'||#{s_hakgundanNm}||'%' or A.HAKGUNDAN_NM like '%'||#{s_hakgundanNm}||'%')
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hakgundanCd)">
+		   and (A.HAKGUNDAN_CD like '%'||#{s_hakgundanCd}||'%' or A.HAKGUNDAN_NM like '%'||#{s_hakgundanCd}||'%')
+		</if>
+		   order by A.GWONYEOK_GB, A.HAKGUNDAN_CD, A.HAKGUNDAN_CD_SUB
 	</select>
 
 	<!-- 현재 훈련정보 가져오기 -->
@@ -369,7 +397,32 @@
 			 and GWAJEONG_GB = '111'
 			 )
 	</select>
-
+	
+	<!-- 대대 리스트 가져오기 -->
+	<select id="selectDaedaeList" parameterType="map" resultType="egovMap">
+		select substr(DAEDAE_CD, 1, 2) as code, DAEDAE_NM as name
+		from AA_DAEDAE_M A
+		where 1 = 1
+		and DAEDAE_GB = '01'
+		and A.NYEONDO = #{s_year}
+		and A.GWAJEONG_GB = #{s_gwajeongGb}
+		and A.CHASU = #{s_chasu}
+		order by DAEDAE_CD
+	</select>
+	
+	<!-- 중대 리스트 가져오기 -->
+	<select id="selectJungdaeList" parameterType="map" resultType="egovMap">
+		select substr(DAEDAE_CD, 1, 4) as code, DAEDAE_NM as name
+		from AA_DAEDAE_M A
+		where 1 = 1
+		and DAEDAE_GB = '02'
+		and A.NYEONDO = #{s_year}
+		and A.GWAJEONG_GB = #{s_gwajeongGb}
+		and A.CHASU = #{s_chasu}
+		and substr(A.HIGH_CD, 1, 2) = #{s_psDaedae}
+		order by DAEDAE_CD
+	</select>
+	
 	<!-- 엑셀 내려받기 용도 저장 -->
 	<insert id="saveExcelPurpose" parameterType="map">
 		insert into cs_log_export_m

@@ -1,7 +1,4 @@
- 
-		 
-		 
-		<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
 <%@ taglib prefix="ui" uri="http://egovframework.gov/ctl/ui"%>
 <%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
@@ -224,7 +221,6 @@ $(document).ready(function() {
 		    ,s_year 	   : $('#assessmentInqueryBattalion').find("#s_year").val()
 		    ,s_gwajeongGb  : $('#assessmentInqueryBattalion').find("#s_gwajeongGb").val()
 		    ,s_chasu       : $('#assessmentInqueryBattalion').find("#s_hunryeonChasu").val()
-		    	
 		   
 		});  
 	});	
@@ -235,7 +231,7 @@ $(document).ready(function() {
 		    ,s_year 	   : $('#assessmentInqueryBattalion').find("#s_year").val()
 		    ,s_gwajeongGb  : $('#assessmentInqueryBattalion').find("#s_gwajeongGb").val()
 		    ,s_chasu       : $('#assessmentInqueryBattalion').find("#s_hunryeonChasu").val()
-		    	
+		    ,optionLabel   : "전체"	
 		   
 		});  
 	});	
@@ -247,7 +243,7 @@ $(document).ready(function() {
 		    ,s_gwajeongGb  : $('#assessmentInqueryBattalion').find("#s_gwajeongGb").val()
 		    ,s_chasu       : $('#assessmentInqueryBattalion').find("#s_hunryeonChasu").val()
 		    ,s_psDaedae    : $('#assessmentInqueryBattalion').find("#s_psDaedae").val() 	
-		   
+		    ,optionLabel   : "전체"
 		}); 
 	});	
 	
@@ -258,6 +254,7 @@ $(document).ready(function() {
 		    ,s_gwajeongGb  : $('#assessmentInqueryBattalion').find("#s_gwajeongGb").val()
 		    ,s_chasu       : $('#assessmentInqueryBattalion').find("#s_hunryeonChasu").val()
 		    ,s_psJungdae    : $('#assessmentInqueryBattalion').find("#s_psJungdae").val() 	
+		    ,optionLabel   : "전체"
 		}); 
 	});	
 	
@@ -283,8 +280,13 @@ $(document).ready(function() {
 	$("#assessmentInqueryBattalion").find("#btnSelect01").on("click", function() {
 		assessmentInqueryBattalion.selectList01();
 	});
+	
 	$('#assessmentInqueryBattalion').find("#btnSelect03").on("click", function() {
 		assessmentInqueryBattalion.selectList03();
+	});
+	
+	$('#assessmentInqueryBattalion').find("#btnSelect04").on("click", function() {
+		assessmentInqueryBattalion.selectList04();
 	});
 	
 	// 엑셀
@@ -554,6 +556,7 @@ var assessmentInqueryBattalion = {
 	
 	
 	
+	
 	selectList03 : function() {
 		openModalPopup('searchSubjectModal');
 		$("#searchSubjectModal").find(".confirm").on("click", function(e) {
@@ -564,6 +567,21 @@ var assessmentInqueryBattalion = {
 				$('#assessmentInqueryBattalion').find("#s_gwamokCd").val(returnItem.gwamokCd);
 				$('#assessmentInqueryBattalion').find("#s_gwamokNm").val(returnItem.gwamokNm);
 				closeModalPopup('searchSubjectModal');
+			}
+		});
+	},
+	
+	
+	selectList04 : function() {
+		openModalPopup('searchCadetModal');
+		$("#searchCadetModal").find(".confirm").on("click", function(e) {
+			if (searchCadetModal.setReturnItem()) {
+				var returnItem = searchCadetModal.returnItem;
+				
+				// 과목 코드와 과목명 설정
+				$('#assessmentInqueryBattalion').find("#s_sagwanNo").val(returnItem.sagwanNo);
+				$('#assessmentInqueryBattalion').find("#s_kname").val(returnItem.kname);
+				closeModalPopup('searchCadetModal');
 			}
 		});
 	},

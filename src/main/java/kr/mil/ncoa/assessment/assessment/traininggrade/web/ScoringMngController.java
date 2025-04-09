@@ -23,14 +23,14 @@ import kr.mil.ncoa.assessment.assessment.traininggrade.service.*;
 @Controller
 public class ScoringMngController {
 
-	@Resource(name = "traininggradeScoringMngService")
+	@Resource(name = "assessmentScoringMngService")
 	private ScoringMngService ScoringMngService;
 
 	@Resource(name = "CommonService")
 	private CommonService commonService;
 
 	@RequestMapping(value = "/assessment/assessment/traininggrade/scoringMng.do")
-	public String traininggradeScoringMng(ParamMap paramMap, HttpServletRequest request, HttpSession session,
+	public String assessmentScoringMng(ParamMap paramMap, HttpServletRequest request, HttpSession session,
 			ModelMap model) throws Exception {
 
 		// 메뉴 접속로그 저장
