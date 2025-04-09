@@ -166,9 +166,9 @@ public class CommonService {
 
 		ReturnHashMap resultMap = new ReturnHashMap();
 
-		EgovMap result = commonDao.selectOne(SQLNAMESPACE, "selectDaedaeList", paramMap);
+		List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectDaedaeList", paramMap);
 
-		resultMap.put("result", result);
+		resultMap.put("result", resultList);
 
 		return resultMap;
 	}
@@ -178,9 +178,9 @@ public class CommonService {
 
 		ReturnHashMap resultMap = new ReturnHashMap();
 
-		EgovMap result = commonDao.selectOne(SQLNAMESPACE, "selectJungdaeList", paramMap);
+		List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectJungdaeList", paramMap);
 
-		resultMap.put("result", result);
+		resultMap.put("result", resultList);
 
 		return resultMap;
 	}
