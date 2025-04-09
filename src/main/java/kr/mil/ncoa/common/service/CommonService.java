@@ -168,7 +168,7 @@ public class CommonService {
 
 		List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectDaedaeList", paramMap);
 
-		resultMap.put("result", resultList);
+		resultMap.put("resultList", resultList);
 
 		return resultMap;
 	}
@@ -180,7 +180,7 @@ public class CommonService {
 
 		List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectJungdaeList", paramMap);
 
-		resultMap.put("result", resultList);
+		resultMap.put("resultList", resultList);
 
 		return resultMap;
 	}
