@@ -222,6 +222,42 @@ public class CommonController {
 		return resultMap;
 	}
 
+	// 대대 리스트 가져오기
+	@RequestMapping(value ="/common/selectDaedaeList.do")
+	public @ResponseBody ReturnHashMap selectDaedaeList(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = commonService.selectDaedaeList(paramMap);
+		
+		return resultMap;
+	}
+
+	// 중대 리스트 가져오기
+	@RequestMapping(value ="/common/selectJungdaeList.do")
+	public @ResponseBody ReturnHashMap selectJungdaeList(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = commonService.selectJungdaeList(paramMap);
+		
+		return resultMap;
+	}
+
 	// 엑셀 사용용도 저장
 	@RequestMapping(value ="/common/saveExcelPurpose.do")
 	public @ResponseBody ReturnHashMap saveExcelPurpose(ParamMap paramMap) {

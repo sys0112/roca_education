@@ -161,6 +161,30 @@ public class CommonService {
 		return resultMap;
 	}
 
+	// 대대 리스트 가져오기
+	public ReturnHashMap selectDaedaeList(ParamMap paramMap) {
+
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		EgovMap result = commonDao.selectOne(SQLNAMESPACE, "selectDaedaeList", paramMap);
+
+		resultMap.put("result", result);
+
+		return resultMap;
+	}
+
+	// 중대 리스트 가져오기
+	public ReturnHashMap selectJungdaeList(ParamMap paramMap) {
+
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		EgovMap result = commonDao.selectOne(SQLNAMESPACE, "selectJungdaeList", paramMap);
+
+		resultMap.put("result", result);
+
+		return resultMap;
+	}
+
 	// 엑셀 내려받기 용도 저장
 	public ReturnHashMap saveExcelPurpose(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();

@@ -396,7 +396,32 @@
 			 and GWAJEONG_GB = '111'
 			 )
 	</select>
-
+	
+	<!-- 대대 리스트 가져오기 -->
+	<select id="selectDaedaeList" parameterType="map" resultType="egovMap">
+		select substr(DAEDAE_CD, 1, 2) as code, DAEDAE_NM as name
+		from AA_DAEDAE_M A
+		where 1 = 1
+		and DAEDAE_GB = '01'
+		and A.NYEONDO = #{s_year}
+		and A.GWAJEONG_GB = #{s_gwajeongGb}
+		and A.CHASU = #{s_chasu}
+		order by DAEDAE_CD
+	</select>
+	
+	<!-- 중대 리스트 가져오기 -->
+	<select id="selectJungdaeList" parameterType="map" resultType="egovMap">
+		select substr(DAEDAE_CD, 1, 4) as code, DAEDAE_NM as name
+		from AA_DAEDAE_M A
+		where 1 = 1
+		and DAEDAE_GB = '02'
+		and A.NYEONDO = #{s_year}
+		and A.GWAJEONG_GB = #{s_gwajeongGb}
+		and A.CHASU = #{s_chasu}
+		and substr(A.HIGH_CD, 1, 2) = #{s_psDaedae}
+		order by DAEDAE_CD
+	</select>
+	
 	<!-- 엑셀 내려받기 용도 저장 -->
 	<insert id="saveExcelPurpose" parameterType="map">
 		insert into cs_log_export_m
