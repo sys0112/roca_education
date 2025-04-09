@@ -50,17 +50,6 @@ public class PlanMngService {
 		return resultMap;
 	}
 	
-	// 첨부파일 리스트 가져오기
-	public ReturnHashMap selectFileList(ParamMap paramMap) {
-		ReturnHashMap resultMap = new ReturnHashMap();
-		
-		List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectFileList", paramMap);
-
-		resultMap.put("resultList", resultList);
-
-		return resultMap;
-	}
-	
 	// 차수별 임관종합평가 리스트 가져오기 
 	public ReturnHashMap selectIpIljeongList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
@@ -77,9 +66,6 @@ public class PlanMngService {
 		ReturnHashMap resultMap = new ReturnHashMap();
 		
 		int resultCount = 0;
-		System.out.println("paramMap : " + paramMap.toString());
-		System.out.println("paramMap : " + paramMap.get("fileId"));
-		System.out.println("paramMapList : " + paramMapList.toString());
 		try {
 			// 사용자 IP
 			paramMap.put("updateIp", EgovHttpRequestHelper.getRequestIp());
@@ -126,6 +112,117 @@ public class PlanMngService {
 			}
 		} catch (Exception e) {
 			log.info("savePlanMng error!");
+		}
+
+		return resultMap;
+	}
+	
+	// 평가구분 삭제
+	public ReturnHashMap deletePyeongga(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		
+		int resultCount = 0;
+		
+		try {
+			// 사용자 IP
+			paramMap.put("updateIp", EgovHttpRequestHelper.getRequestIp());
+			// 사용자 ID
+			paramMap.put("inputId", SessionUtil.getUserId());
+			paramMap.put("updateId", SessionUtil.getUserId());
+			// 수정 URI
+			paramMap.put("updatePg", EgovHttpRequestHelper.getRequestURI());
+			
+			// 삭제 처리
+			resultCount = commonDao.delete(SQLNAMESPACE, "deletePyeongga", paramMap);
+			if (resultCount > -1) {
+				resultMap.put("resultCode", "0");
+				resultMap.put("resultMsg" , "삭제 되었습니다.");
+			} else {
+				resultMap.put("resultCode", "-1");
+				resultMap.put("resultMsg" , "삭제에 실패하였습니다.");
+			}
+		} catch (Exception e) {
+			log.info("deletePyeongga error!");
+		}
+
+		return resultMap;
+	}
+	//  임관종합평가 삭제 전 체크 
+	public ReturnHashMap checkPlanMng(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		
+		int resultCount = 0;
+		
+		try {
+			// 사용자 IP
+			paramMap.put("updateIp", EgovHttpRequestHelper.getRequestIp());
+			// 사용자 ID
+			paramMap.put("inputId", SessionUtil.getUserId());
+			paramMap.put("updateId", SessionUtil.getUserId());
+			// 수정 URI
+			paramMap.put("updatePg", EgovHttpRequestHelper.getRequestURI());
+			
+			// 임관종합평가 결과가 있는지 확인
+			resultCount = commonDao.selectOne(SQLNAMESPACE, "checkIpGwamokRstCount", paramMap);
+			if (resultCount > 0) {
+				resultMap.put("resultCode", "-1");
+				resultMap.put("resultMsg" ,"[삭제불가] 이미 임관종합평가 결과가 입력되었습니다.");
+				return resultMap;
+			}
+			
+			// 임관종합평가 대상자가 생성 되어 있는지 확인
+			resultCount = commonDao.selectOne(SQLNAMESPACE, "checkIpDaesangCount", paramMap);
+			if (resultCount > 0) {
+				resultMap.put("resultCode", "-1");
+				resultMap.put("resultMsg" ,"[삭제불가] 이미 임관종합평가 대상자가 생성되었습니다.");
+				return resultMap;
+			}
+			
+			// 임관종합평가 과목내역이 있는지 확인
+			resultCount = commonDao.selectOne(SQLNAMESPACE, "checkIpGwamokCount", paramMap);
+			if (resultCount <= 0) {
+				resultMap.put("resultCode", "-1");
+				resultMap.put("resultMsg" ,"[삭제불가] 임관종합평가 과목내역이 존재합니다.");
+				return resultMap;
+			} else {
+				resultMap.put("resultCode", "1");
+				resultMap.put("resultMsg" ,"선택한 임관종합평가 계획을 삭제하시겠습니까?");
+				return resultMap;
+			}
+			
+		} catch (Exception e) {
+			log.info("checkPlanMng error!");
+		}
+
+		return resultMap;
+	}
+	
+	// 임관종합평가 삭제
+	public ReturnHashMap deletePlanMng(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		
+		int resultCount = 0;
+		
+		try {
+			// 사용자 IP
+			paramMap.put("updateIp", EgovHttpRequestHelper.getRequestIp());
+			// 사용자 ID
+			paramMap.put("inputId", SessionUtil.getUserId());
+			paramMap.put("updateId", SessionUtil.getUserId());
+			// 수정 URI
+			paramMap.put("updatePg", EgovHttpRequestHelper.getRequestURI());
+			
+			// 삭제 처리
+			resultCount = commonDao.delete(SQLNAMESPACE, "deletePlanMng", paramMap);
+			if (resultCount > -1) {
+				resultMap.put("resultCode", "0");
+				resultMap.put("resultMsg" , "임관종합평가 계획 삭제가 완료되었습니다.");
+			} else {
+				resultMap.put("resultCode", "-1");
+				resultMap.put("resultMsg" , "임관종합평가 계획 삭제에 실패하였습니다.");
+			}
+		} catch (Exception e) {
+			log.info("deletePlanMng error!");
 		}
 
 		return resultMap;

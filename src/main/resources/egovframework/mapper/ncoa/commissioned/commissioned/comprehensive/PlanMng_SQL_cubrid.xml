@@ -16,6 +16,7 @@
 		      ,A.GWAMOK_CD
 		      ,A.DAESANG_ILSI
 		      ,A.HWAKJEONG_YN
+		      ,nvl(A.FILE_ID, '') as FILE_ID
 		  from GC_IP_CHASU_M A
 		 where 1 = 1
 		 <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
@@ -25,24 +26,6 @@
 			and A.GWAJEONG_GB = #{s_gwajeongGb}
 		</if>
 		order by A.NYEONDO, A.GWAJEONG_GB, A.CHASU
-	</select>
-	
-	<!-- 첨부파일 리스트 가져오기 -->
-	<select id="selectFileList" parameterType="map" resultType="egovMap">
-		select TABLE_ID
-			 , PK_COL
-			 , FILE_SUNBEON
-			 , FILE_SIZE
-			 , FILE_TYPE
-			 , FILE_SAVE_NM
-			 , FILE_REAL_NM
-			 , FILE_PATH
-			 , YONGDO_GB
-			 , GONGGAE_YN
-			 , '' as FILE_NAME
-		  from CS_FILE_M
-		 where TABLE_ID = #{sTableId}
-		   and PK_COL = #{nyeondo} || '_' || #{gwajeongGb} || '_' || #{chasu}
 	</select>
 	
 	<!-- 차수별 임관종합평가 리스트 가져오기 -->
@@ -82,13 +65,13 @@
 			    NYEONDO, GWAJEONG_GB, CHASU,
 			    UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
 			    INPUT_ID, INPUT_DT, INPUT_IP,
-			    PYEONGGA_NM, SEBU_NAEYONG, HWAKJEONG_YN
+			    PYEONGGA_NM, SEBU_NAEYONG, HWAKJEONG_YN ,FILE_ID
 			)
 			(
 				#{nyeondo}, #{gwajeongGb}, #{newNo},
 			    #{updateId}, SYSTIMESTAMP, #{updatePg}, #{updateIp},
 			    #{inputId}, SYSTIMESTAMP, #{updateIp},
-			    #{pyeonggaNm}, #{sebuNaeyong}, #{hwakjeongYn}
+			    #{pyeonggaNm}, #{sebuNaeyong}, #{hwakjeongYn}, #{fileId}
 			);
 		</if>
 		<if test='stat == "U"'>
@@ -98,7 +81,8 @@
 			   	   UPDATE_PG = #{updatePg},
 			   	   UPDATE_IP = #{updateIp},
 			   	   PYEONGGA_NM = #{pyeonggaNm},
-			   	   SEBU_NAEYONG = #{sebuNaeyong}
+			   	   SEBU_NAEYONG = #{sebuNaeyong},
+			   	   FILE_ID = #{fileId}
 			 where NYEONDO = #{nyeondo}
 			   and GWAJEONG_GB = #{gwajeongGb}
 			   and CHASU = #{chasu};
@@ -114,7 +98,7 @@
 				)
 				values
 				(
-				    #{item.nyeondo}, #{item.gwajeongGb}, #{newNo}, #{item.pyeonggaGb},
+				    #{item.nyeondo}, #{item.gwajeongGb}, #{item.chasu}, #{item.pyeonggaGb},
 				    #{item.updateId}, SYSTIMESTAMP, #{item.updatePg}, #{item.updateIp},
 				    #{inputId}, SYSTIMESTAMP, #{item.updateIp},
 				    replace(#{item.startDt}, '-', ''), replace(#{item.endDt}, '-', ''), #{item.sebuNaeyong}, #{item.bigo}
@@ -143,4 +127,53 @@
 			 where ATCH_FILE_ID = #{fileId};					
 		</if>	
 	</update>	
+	
+	<!-- 평가구분 삭제 -->
+	<delete id="deletePyeongga" parameterType="map">
+		delete from GC_IP_ILJEONG_M
+		 where NYEONDO = #{nyeondo}
+		   and GWAJEONG_GB = #{gwajeongGb}
+		   and CHASU = #{chasu}
+		   and PYEONGGA_GB = #{pyeonggaGb}
+	</delete>
+	
+	<!-- 임관종합평가 결과 체크 -->
+	<select id="checkIpGwamokRstCount" parameterType="map" resultType="int">
+		select count(*)
+	    from GC_IP_GWAMOK_RST_M
+	    where NYEONDO = #{nyeondo}
+		   and GWAJEONG_GB = #{gwajeongGb}
+		   and CHASU = #{chasu}
+	</select>
+	
+	<!-- 임관종합평가 대상자 체크 -->
+	<select id="checkIpDaesangCount" parameterType="map" resultType="int">
+		select count(*)
+	    from GC_IP_DAESANG_M
+	    where NYEONDO = #{nyeondo}
+		   and GWAJEONG_GB = #{gwajeongGb}
+		   and CHASU = #{chasu}
+	</select>
+	
+	<!-- 임관종합평가 과목내역 체크 -->
+	<select id="checkIpGwamokCount" parameterType="map" resultType="int">
+		select count(*)
+	    from GC_IP_GWAMOK_M
+	    where NYEONDO = #{nyeondo}
+		   and GWAJEONG_GB = #{gwajeongGb}
+		   and CHASU = #{chasu}
+	</select>
+	
+	<!-- 임관종합평가 삭제 -->
+	<delete id="deletePlanMng" parameterType="map">
+		delete from GC_IP_CHASU_M
+		 where NYEONDO = #{nyeondo}
+		   and GWAJEONG_GB = #{gwajeongGb}
+		   and CHASU = #{chasu};
+		   
+		delete from GC_IP_ILJEONG_M
+		 where NYEONDO = #{nyeondo}
+		   and GWAJEONG_GB = #{gwajeongGb}
+		   and CHASU = #{chasu};
+	</delete>
 </mapper>
