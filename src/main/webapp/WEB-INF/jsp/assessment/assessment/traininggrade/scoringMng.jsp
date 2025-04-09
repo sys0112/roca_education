@@ -14,7 +14,7 @@
 <jsp:include page="./popup/scoringMngPopup.jsp" />
 <jsp:include page="./popup/scoringMngPopup02.jsp" />
 
-<div class="page-content" id="traininggradeScoringMng" style="padding: 10px 3px 3px 3px">
+<div class="page-content" id="assessmentScoringMng" style="padding: 10px 3px 3px 3px">
 	<!--breadcrumb-->
 	<div class="page-breadcrumb d-none d-sm-flex align-items-center mb-1">
 		<div class="">
@@ -76,10 +76,10 @@
 			</div>
 			
 			<div class="row align-items-center">
-				<div class="col-sm d-flex" id="traininggradeScoringMng-myContainer01">
-					<div id="traininggradeScoringMng-myGrid01" class="slick-container alpine-theme"></div>
+				<div class="col-sm d-flex" id="assessmentScoringMng-myContainer01">
+					<div id="assessmentScoringMng-myGrid01" class="slick-container alpine-theme"></div>
 				</div>
-				<div id="traininggradeScoringMng-pagination01" class="tui-pagination"></div>
+				<div id="assessmentScoringMng-pagination01" class="tui-pagination"></div>
 			</div>
 		</div>
 	</div>		
@@ -95,10 +95,10 @@
 //==================================================
 $(document).ready(function() {
 	//---------------------------------------------------
-	mgr = traininggradeScoringMng;
+	mgr = assessmentScoringMng;
 	// 메뉴정보 설정
 	//---------------------------------------------------
-	traininggradeScoringMng.menuInfo = ${menuInfo};
+	assessmentScoringMng.menuInfo = ${menuInfo};
 
 	//---------------------------------------------------
 	// input 포맷 설정
@@ -108,8 +108,8 @@ $(document).ready(function() {
 	//---------------------------------------------------
 	// 검색조건 Select 설정
 	//---------------------------------------------------
-	traininggradeScoringMng.initBase();
-	traininggradeScoringMng.initGridAll();
+	assessmentScoringMng.initBase();
+	assessmentScoringMng.initGridAll();
 	
 	//---------------------------------------------------
 	// 이벤트 핸들러
@@ -117,36 +117,36 @@ $(document).ready(function() {
 	// 검색조건: 연도 변경
 	
 
-	$('#traininggradeScoringMng').find("#s_year").on("change", function(e) {
+	$('#assessmentScoringMng').find("#s_year").on("change", function(e) {
 		// 훈련명 select 설정
-	    $('#traininggradeScoringMng').find('#s_hunryeonChasu').setCommonCodeList({
+	    $('#assessmentScoringMng').find('#s_hunryeonChasu').setCommonCodeList({
 	        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
 	        ,valueField  : 'chasu'
 	        ,labelField  : 'hunryeonNm'
-	        ,s_year      : $('#traininggradeScoringMng').find("#s_year").val()
-	        ,s_gwajeongGb: $('#traininggradeScoringMng').find("#s_gwajeongGb").val()
+	        ,s_year      : $('#assessmentScoringMng').find("#s_year").val()
+	        ,s_gwajeongGb: $('#assessmentScoringMng').find("#s_gwajeongGb").val()
 	        ,callbackFunc : function() {
 	    		
-	    		var value =  $('#traininggradeScoringMng').find("#s_hunryeonChasu").val();
+	    		var value =  $('#assessmentScoringMng').find("#s_hunryeonChasu").val();
 	    		var label = $("#s_hunryeonChasu option[value='" + value + "']").text();
-	    		traininggradeScoringMng.hunryeonNm = label;
+	    		assessmentScoringMng.hunryeonNm = label;
 	        }
 		});
 
 	});
 	
-	$('#traininggradeScoringMng').find('#s_gwajeongGb').setCommonCodeList({
+	$('#assessmentScoringMng').find('#s_gwajeongGb').setCommonCodeList({
 	     daeCd  	 : 'DC010'
 	    ,sayongYn 	 : "Y"
 	    ,item02		 : "Y"
 	    ,callbackFunc : function() {
 	    	// 훈련명 조회
-		    $('#traininggradeScoringMng').find('#s_hunryeonChasu').setCommonCodeList({
+		    $('#assessmentScoringMng').find('#s_hunryeonChasu').setCommonCodeList({
 		        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
 		        ,valueField  : 'chasu'
 		        ,labelField  : 'hunryeonNm'
-		        ,s_year      : $('#traininggradeScoringMng').find("#s_year").val()
-		        ,s_gwajeongGb: $('#traininggradeScoringMng').find("#s_gwajeongGb").val()
+		        ,s_year      : $('#assessmentScoringMng').find("#s_year").val()
+		        ,s_gwajeongGb: $('#assessmentScoringMng').find("#s_gwajeongGb").val()
 			});
 			console.log( "22", $(this) );
   		}
@@ -157,25 +157,25 @@ $(document).ready(function() {
 	//---------------------------------------------------
 
 	// 타이틀 조회
-	$("#traininggradeScoringMng").find("#btnSelect01").on("click", function() {
-		traininggradeScoringMng.select01();
+	$("#assessmentScoringMng").find("#btnSelect01").on("click", function() {
+		assessmentScoringMng.select01();
 	});
 	
 	// 조회
-	$("#traininggradeScoringMng").find("#btnSave01").on("click", function() {
-		traininggradeScoringMng.btnSave01();
+	$("#assessmentScoringMng").find("#btnSave01").on("click", function() {
+		assessmentScoringMng.btnSave01();
 	});
 
 	//---------------------------------------------------
 	// 화면 오픈시 조회
 	//---------------------------------------------------
-	// traininggradeScoringMng.selectList01();
+	// assessmentScoringMng.selectList01();
 });
 
 //==================================================
 // 페이지 인스턴스 변수 설정
 //==================================================
-var traininggradeScoringMng = {
+var assessmentScoringMng = {
 	//---------------------------------------------------
 	// 페이지 변수
 	//---------------------------------------------------
@@ -213,15 +213,15 @@ var traininggradeScoringMng = {
 	// 헤더 Grouping 함수
 	//---------------------------------------------------
 	createHeaderRow01 : function() {
-		var header = traininggradeScoringMng.grid01.getHeader();
-	    var headerColumnWidthDiff = traininggradeScoringMng.grid01.getHeaderColumnWidthDiff();
-	    const columns = traininggradeScoringMng.grid01.getColumns();
+		var header = assessmentScoringMng.grid01.getHeader();
+	    var headerColumnWidthDiff = assessmentScoringMng.grid01.getHeaderColumnWidthDiff();
+	    const columns = assessmentScoringMng.grid01.getColumns();
 
-		var preHeaderPanelElm = traininggradeScoringMng.grid01.getPreHeaderPanel();
+		var preHeaderPanelElm = assessmentScoringMng.grid01.getPreHeaderPanel();
 	    preHeaderPanelElm.innerHTML = "";
 	    preHeaderPanelElm.className = "slick-header-columns";
 	    preHeaderPanelElm.style.left = "-1000px";
-	    preHeaderPanelElm.style.width = `\${traininggradeScoringMng.grid01.getHeadersWidth()}px`;
+	    preHeaderPanelElm.style.width = `\${assessmentScoringMng.grid01.getHeadersWidth()}px`;
 	    preHeaderPanelElm.parentElement.classList.add("slick-header");
 	    preHeaderPanelElm.parentElement.classList.add("slick-group-header");
 	    preHeaderPanelElm.parentElement.classList.remove("slick-preheader-panel");
@@ -231,8 +231,8 @@ var traininggradeScoringMng = {
 	    for (var i = 0; i < columns.length; i++) {
 	    	m = columns[i];
 	    	
-	    	if ($("#traininggradeScoringMng").find("#" + m.id + "_colspan")[0]) {
-	    		header.removeChild($("#traininggradeScoringMng").find("#" + m.id + "_colspan")[0]);
+	    	if ($("#assessmentScoringMng").find("#" + m.id + "_colspan")[0]) {
+	    		header.removeChild($("#assessmentScoringMng").find("#" + m.id + "_colspan")[0]);
 	    	}
 	    	
     		if (m) {
@@ -257,7 +257,7 @@ var traininggradeScoringMng = {
         		// 헤더 Merge 처리 시작
 		        if (i>0 && m.headerColspan && lastColumnGroup != m.columnGroup) {
 		        	// 병합 대상 첫번째 컬럼 정보
-		        	var info = {"id": m.id, "left": $("#"+ traininggradeScoringMng.grid01.getHeaderColumn(m.id).id).position().left};
+		        	var info = {"id": m.id, "left": $("#"+ assessmentScoringMng.grid01.getHeaderColumn(m.id).id).position().left};
 		        	mergeStartInfo.push(info);
 		        }
 		        
@@ -273,8 +273,8 @@ var traininggradeScoringMng = {
 		        
 		        if (m.headerColspan) {
 		        	// 헤더 Merge 대상 컬럼인 경우  height, top 조정
-		        	$("#"+ traininggradeScoringMng.grid01.getHeaderColumn(m.id).id)[0].style.height = headerHeight + "px";
-		        	$("#"+ traininggradeScoringMng.grid01.getHeaderColumn(m.id).id)[0].style.top = headerHeight + "px";
+		        	$("#"+ assessmentScoringMng.grid01.getHeaderColumn(m.id).id)[0].style.height = headerHeight + "px";
+		        	$("#"+ assessmentScoringMng.grid01.getHeaderColumn(m.id).id)[0].style.top = headerHeight + "px";
 		        }
 		        // 헤더 Merge 처리 끝
 
@@ -286,9 +286,9 @@ var traininggradeScoringMng = {
 	
 	initBase : function() {
 		
-		//traininggradeScoringMng.s_gwamok_yuhyeong = '02';		
+		//assessmentScoringMng.s_gwamok_yuhyeong = '02';		
 		
-		var List1 = traininggradeScoringMng.List1;
+		var List1 = assessmentScoringMng.List1;
 		
 	    // List1의 GWAMOK_JEOKYONG_YN 값에 따라 조건문 실행
 	    if (List1.GWAMOK_JEOKYONG_YN === 'Y') {
@@ -321,17 +321,17 @@ var traininggradeScoringMng = {
 	// 전체 그리드 초기화 
 	//---------------------------------------------------
 	initGridAll : function() {
-		traininggradeScoringMng.initGrid01();
+		assessmentScoringMng.initGrid01();
 	},
 
 	//---------------------------------------------------
 	// grid01, dataView01 초기화 
 	//---------------------------------------------------
 	initGrid01 : function() {
-		if (traininggradeScoringMng.dataView01) traininggradeScoringMng.dataView01.destroy();
-		if (traininggradeScoringMng.grid01) traininggradeScoringMng.grid01.destroy();
+		if (assessmentScoringMng.dataView01) assessmentScoringMng.dataView01.destroy();
+		if (assessmentScoringMng.grid01) assessmentScoringMng.grid01.destroy();
 
-		traininggradeScoringMng.columns01 = [
+		assessmentScoringMng.columns01 = [
 		  	{id: "no"				,name: "SEQ."		,field: "no"			,maxWidth:  60	,cssClass: "text-center",resizable: false	,sortable: false},
 		  	{id: "gwamokYuhyeongNm"	,name: "과목유형"	,field: "gwamokYuhyeongNm"		,minWidth:  80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Integer	},
 		  	{id: "gwamokGbNm"		,name: "과목구분"	,field: "gwamokGbNm"	,minWidth:  80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Integer	},
@@ -345,13 +345,13 @@ var traininggradeScoringMng = {
 		];
 
 		
-		traininggradeScoringMng.dataView01 = new Slick.Data.DataView({ inlineFilters: true });
-		traininggradeScoringMng.grid01 = new Slick.Grid("#traininggradeScoringMng-myGrid01", traininggradeScoringMng.dataView01, traininggradeScoringMng.columns01, traininggradeScoringMng.options01);
+		assessmentScoringMng.dataView01 = new Slick.Data.DataView({ inlineFilters: true });
+		assessmentScoringMng.grid01 = new Slick.Grid("#assessmentScoringMng-myGrid01", assessmentScoringMng.dataView01, assessmentScoringMng.columns01, assessmentScoringMng.options01);
 		
-		traininggradeScoringMng.grid01.setSelectionModel(new Slick.RowSelectionModel());
+		assessmentScoringMng.grid01.setSelectionModel(new Slick.RowSelectionModel());
 
-		traininggradeScoringMng.resizer01 = new Slick.Plugins.Resizer({
-	    	container: '#traininggradeScoringMng-myContainer01', // DOM element selector, can be an ID or a class name
+		assessmentScoringMng.resizer01 = new Slick.Plugins.Resizer({
+	    	container: '#assessmentScoringMng-myContainer01', // DOM element selector, can be an ID or a class name
 
 	        // optionally define some padding and dimensions
 	        rightPadding: 0,    // defaults to 0
@@ -368,88 +368,88 @@ var traininggradeScoringMng = {
 	    // for example if we pass only the height (as shown below), it will use a fixed height but will auto-resize only the width
 	    // { height: 300 }
 	  	);
-		traininggradeScoringMng.grid01.registerPlugin(traininggradeScoringMng.resizer01);
+		assessmentScoringMng.grid01.registerPlugin(assessmentScoringMng.resizer01);
 	  	
 	  	// 페이징 처리
-	    traininggradeScoringMng.pagination01 = new tui.Pagination('#traininggradeScoringMng-pagination01', {
+	    assessmentScoringMng.pagination01 = new tui.Pagination('#assessmentScoringMng-pagination01', {
 	        totalItems: 0,
 	        itemsPerPage: 20,
 	        visiblePages: 10
 	    });
-	    traininggradeScoringMng.dataView01.setPagingOptions({ pageSize: 20 });
-	    traininggradeScoringMng.pagination01.on('beforeMove', function(eventData) {
+	    assessmentScoringMng.dataView01.setPagingOptions({ pageSize: 20 });
+	    assessmentScoringMng.pagination01.on('beforeMove', function(eventData) {
 			// 변경사항 반영
-			traininggradeScoringMng.grid01.getEditController().commitCurrentEdit();
-			traininggradeScoringMng.dataView01.setPagingOptions({ pageNum: eventData.page - 1 });
+			assessmentScoringMng.grid01.getEditController().commitCurrentEdit();
+			assessmentScoringMng.dataView01.setPagingOptions({ pageNum: eventData.page - 1 });
 	    });
 	  	
 		// 총 건수 초기화
-	    $('#traininggradeScoringMng').find('#rowCnt01').text("총 0 건");
+	    $('#assessmentScoringMng').find('#rowCnt01').text("총 0 건");
 	    
 	    // 헤더 grouping 함수 있는 경우 실행
-	    if (traininggradeScoringMng.createHeaderRow01) traininggradeScoringMng.createHeaderRow01();	    
+	    if (assessmentScoringMng.createHeaderRow01) assessmentScoringMng.createHeaderRow01();	    
 
 		//---------------------------------------------------
 		// 그리드 이벤트 처리
 		//---------------------------------------------------
-		traininggradeScoringMng.dataView01.onRowsOrCountChanged.subscribe(function (e, args) {
-			traininggradeScoringMng.grid01.updateRowCount();
-			traininggradeScoringMng.grid01.render();
+		assessmentScoringMng.dataView01.onRowsOrCountChanged.subscribe(function (e, args) {
+			assessmentScoringMng.grid01.updateRowCount();
+			assessmentScoringMng.grid01.render();
 			
 			// 총 건수 표시
-			$('#traininggradeScoringMng').find('#rowCnt01').text("총 " + args.itemCount + " 건");
-			traininggradeScoringMng.pagination01.reset(args.itemCount);
+			$('#assessmentScoringMng').find('#rowCnt01').text("총 " + args.itemCount + " 건");
+			assessmentScoringMng.pagination01.reset(args.itemCount);
 		});
 		
-		traininggradeScoringMng.dataView01.onRowsChanged.subscribe(function (e, args) {
-			traininggradeScoringMng.grid01.invalidateRows(args.rows);
-			traininggradeScoringMng.grid01.render();
+		assessmentScoringMng.dataView01.onRowsChanged.subscribe(function (e, args) {
+			assessmentScoringMng.grid01.invalidateRows(args.rows);
+			assessmentScoringMng.grid01.render();
 		});
 		
-		traininggradeScoringMng.grid01.onSort.subscribe(function (e, args) {
+		assessmentScoringMng.grid01.onSort.subscribe(function (e, args) {
 		    sortCol = args.sortCol.field;
 		    
 		 	// using native sort with comparer
-		    traininggradeScoringMng.dataView01.sort(comparer, args.sortAsc);
+		    assessmentScoringMng.dataView01.sort(comparer, args.sortAsc);
 		 	// 첫 페이지로 이동
-			traininggradeScoringMng.pagination01.movePageTo(1);
+			assessmentScoringMng.pagination01.movePageTo(1);
 		});
 
-		traininggradeScoringMng.grid01.onCellChange.subscribe(function (e, args) {
+		assessmentScoringMng.grid01.onCellChange.subscribe(function (e, args) {
 			// 해당 Row의 stat="R" 이면 "U"로 변경
-			var activePage = traininggradeScoringMng.pagination01.getCurrentPage();
-			var activeRow = traininggradeScoringMng.grid01.activeRow + (traininggradeScoringMng.pagination01._options.itemsPerPage * (traininggradeScoringMng.pagination01.getCurrentPage() - 1));
-			if (args.item.stat == "R") traininggradeScoringMng.dataView01.items[activeRow].stat = "U";
+			var activePage = assessmentScoringMng.pagination01.getCurrentPage();
+			var activeRow = assessmentScoringMng.grid01.activeRow + (assessmentScoringMng.pagination01._options.itemsPerPage * (assessmentScoringMng.pagination01.getCurrentPage() - 1));
+			if (args.item.stat == "R") assessmentScoringMng.dataView01.items[activeRow].stat = "U";
 		});
 		
 		// 헤더 grouping 관련 다시 그리기
-		traininggradeScoringMng.grid01.onRendered.subscribe(function (e, args) {
-			traininggradeScoringMng.createHeaderRow01();
+		assessmentScoringMng.grid01.onRendered.subscribe(function (e, args) {
+			assessmentScoringMng.createHeaderRow01();
 		});
 
 		// KeyDown 이벤트 처리
-		traininggradeScoringMng.grid01.onKeyDown.subscribe(function (e, args) {
+		assessmentScoringMng.grid01.onKeyDown.subscribe(function (e, args) {
 			if (e.keyCode == 13) {
 				// 변경사항 반영
-				traininggradeScoringMng.grid01.getEditController().commitCurrentEdit();
-				var item = traininggradeScoringMng.dataView01.getItem(args.row);
+				assessmentScoringMng.grid01.getEditController().commitCurrentEdit();
+				var item = assessmentScoringMng.dataView01.getItem(args.row);
 				
 				// 과목 검색 실행
-				if (args.cell == 5) traininggradeScoringMng.searchSubject01(item);
+				if (args.cell == 5) assessmentScoringMng.searchSubject01(item);
 			}
 		});
 		
 		
 		// 클릭 이벤트 처리
-		traininggradeScoringMng.grid01.onClick.subscribe(function (e, args) {
+		assessmentScoringMng.grid01.onClick.subscribe(function (e, args) {
 			
 			 
 			console.log("args : ", args);
 			
 			// 변경사항 반영
-			traininggradeScoringMng.grid01.getEditController().commitCurrentEdit();
+			assessmentScoringMng.grid01.getEditController().commitCurrentEdit();
 
-			var item = traininggradeScoringMng.dataView01.getItem(args.row);
+			var item = assessmentScoringMng.dataView01.getItem(args.row);
 			
 			console.log("args.cell : ", args.cell);
 			
@@ -468,14 +468,14 @@ var traininggradeScoringMng = {
 	    		console.log("7");
 			  	if (e.getNativeEvent().target.classList.contains("btnSearch")) {
 			  		// 버튼 클릭인 경우는 전체 검색
-			  		traininggradeScoringMng.searchScoreMng01(item);
+			  		assessmentScoringMng.searchScoreMng01(item);
 			  	}
 	    	}
 		});
 
 		// 신규(C) 아닌 경우 수정불가 컬럼 처리
-		traininggradeScoringMng.grid01.onBeforeEditCell.subscribe(function (e, args) {
-	    	var item = traininggradeScoringMng.dataView01.getItem(args.row);
+		assessmentScoringMng.grid01.onBeforeEditCell.subscribe(function (e, args) {
+	    	var item = assessmentScoringMng.dataView01.getItem(args.row);
     	
 	    	if (item.stat != "C") {
 	    		if (args.column.field == "gwamokYuhyeongNm") return false;	// 과목유형
@@ -499,7 +499,7 @@ var traininggradeScoringMng = {
 			
 			$('#searchScoreMngModal02').find("#nyeondo").val(item.nyeondo);
 			$('#searchScoreMngModal02').find("#gwajeongGbNm").val(item.gwamokGbNm);
-			$('#searchScoreMngModal02').find("#hunryeonNm").val( traininggradeScoringMng.hunryeonNm );
+			$('#searchScoreMngModal02').find("#hunryeonNm").val( assessmentScoringMng.hunryeonNm );
 			$('#searchScoreMngModal02').find("#gwamokCd").val(item.gwamokCd);
 			$('#searchScoreMngModal02').find("#gwamokNm").val(item.gwamokNm);
 			$('#searchScoreMngModal02').find("#baejeom").val(item.baejeom);
@@ -528,7 +528,7 @@ var traininggradeScoringMng = {
 			
 			$('#searchScoreMngModal').find("#nyeondo").val(item.nyeondo);
 			$('#searchScoreMngModal').find("#gwajeongGbNm").val(item.gwamokGbNm);
-			$('#searchScoreMngModal').find("#hunryeonNm").val( traininggradeScoringMng.hunryeonNm );
+			$('#searchScoreMngModal').find("#hunryeonNm").val( assessmentScoringMng.hunryeonNm );
 			$('#searchScoreMngModal').find("#gwamokCd").val(item.gwamokCd);
 			$('#searchScoreMngModal').find("#gwamokNm").val(item.gwamokNm);
 			$('#searchScoreMngModal').find("#baejeom").val(item.baejeom);
@@ -634,45 +634,45 @@ var traininggradeScoringMng = {
 	//---------------------------------------------------	
 	select01 : async function() {
 
-		var sndMap = traininggradeScoringMng.snd ;
+		var sndMap = assessmentScoringMng.snd ;
 
-		sndMap.s_year 			= $("#traininggradeScoringMng").find("#s_year").val();
-		sndMap.s_gwajeongGb 	= $("#traininggradeScoringMng").find("#s_gwajeongGb").val();
-		sndMap.s_hunryeonChasu 	= $("#traininggradeScoringMng").find("#s_hunryeonChasu").val();
-		sndMap.s_gwamokYuhyeong = $("#traininggradeScoringMng").find("#s_gwamokYuhyeong").val();
+		sndMap.s_year 			= $("#assessmentScoringMng").find("#s_year").val();
+		sndMap.s_gwajeongGb 	= $("#assessmentScoringMng").find("#s_gwajeongGb").val();
+		sndMap.s_hunryeonChasu 	= $("#assessmentScoringMng").find("#s_hunryeonChasu").val();
+		sndMap.s_gwamokYuhyeong = $("#assessmentScoringMng").find("#s_gwamokYuhyeong").val();
 
 		var rv = mgr.fc("/assessment/assessment/traininggrade/selectScoringMngTitle.do", sndMap, mgr.makeGrid01);
 	},	
 	makeGrid01 : function(rv) {
 		// 그리드 초기화
-		traininggradeScoringMng.initGrid01();	
+		assessmentScoringMng.initGrid01();	
 		
-		traininggradeScoringMng.data01 = rv.resultList;
+		assessmentScoringMng.data01 = rv.resultList;
 		
 		console.log("selectListCallback01 : ", rv.resultList);
 		
 		
 		
 		// stat, id, No. 설정
-		for (var i = 0; i < traininggradeScoringMng.data01.length; i++){
-			traininggradeScoringMng.data01[i].stat 	= "R";
-			traininggradeScoringMng.data01[i].id 	= "id_" + i;
-			traininggradeScoringMng.data01[i].no 	= i + 1;
-			traininggradeScoringMng.data01[i].btnIn = "배점등록";
-			traininggradeScoringMng.data01[i].sort 	= (traininggradeScoringMng.data01[i].sort) ? traininggradeScoringMng.data01[i].sort + "" : "";	// 숫자형 컬럼값 문자형으로 변환
-			traininggradeScoringMng.data01[i].btnSearchGwamok= "검색";		// 버튼의 텍스트로 사용할 문구 설정
+		for (var i = 0; i < assessmentScoringMng.data01.length; i++){
+			assessmentScoringMng.data01[i].stat 	= "R";
+			assessmentScoringMng.data01[i].id 	= "id_" + i;
+			assessmentScoringMng.data01[i].no 	= i + 1;
+			assessmentScoringMng.data01[i].btnIn = "배점등록";
+			assessmentScoringMng.data01[i].sort 	= (assessmentScoringMng.data01[i].sort) ? assessmentScoringMng.data01[i].sort + "" : "";	// 숫자형 컬럼값 문자형으로 변환
+			assessmentScoringMng.data01[i].btnSearchGwamok= "검색";		// 버튼의 텍스트로 사용할 문구 설정
 			// append
-			traininggradeScoringMng.data01[i].hunryeonChasu = $("#traininggradeScoringMng").find("#s_hunryeonChasu").val();
-//			traininggradeScoringMng.data01[i].hunryeonNm = $("#traininggradeScoringMng").find("#s_hunryeonChasu").val();
+			assessmentScoringMng.data01[i].hunryeonChasu = $("#assessmentScoringMng").find("#s_hunryeonChasu").val();
+//			assessmentScoringMng.data01[i].hunryeonNm = $("#assessmentScoringMng").find("#s_hunryeonChasu").val();
 
 
 		}
-		traininggradeScoringMng.dataView01.beginUpdate();
-		traininggradeScoringMng.dataView01.setItems(traininggradeScoringMng.data01);
-		traininggradeScoringMng.dataView01.endUpdate();
+		assessmentScoringMng.dataView01.beginUpdate();
+		assessmentScoringMng.dataView01.setItems(assessmentScoringMng.data01);
+		assessmentScoringMng.dataView01.endUpdate();
 		
-		traininggradeScoringMng.grid01.setFocus();
-		traininggradeScoringMng.grid01.invalidate();
+		assessmentScoringMng.grid01.setFocus();
+		assessmentScoringMng.grid01.invalidate();
 	},
 
 	//---------------------------------------------------
@@ -727,7 +727,7 @@ var traininggradeScoringMng = {
 			
 			alertModal.show("확인", responseData.resultMsg);
 			// 저장 성공이므로 재조회
-			traininggradeScoringMng.selectList01();
+			assessmentScoringMng.selectList01();
 		} else {
 			dangerModal.show("확인", responseData.resultMsg);
 		}
@@ -736,15 +736,15 @@ var traininggradeScoringMng = {
 	// 데이터 유효성 체크
 	//---------------------------------------------------
 	checkValid01 : function(data) {
-		var items = traininggradeScoringMng.grid01.data.items;
+		var items = assessmentScoringMng.grid01.data.items;
 		var overCnt = 0; 
 		
 		for (var i = 0; i < items.length; i++) {
-			traininggradeScoringMng.grid01.scrollRowIntoView((items.length - (traininggradeScoringMng.pagination01._options.itemsPerPage * (traininggradeScoringMng.pagination01._getLastPage() - 1))) - 1);
-			traininggradeScoringMng.grid01.setActiveCell((traininggradeScoringMng.dataView01.items.length - (traininggradeScoringMng.pagination01._options.itemsPerPage * (traininggradeScoringMng.pagination01._getLastPage() - 1))) - 1, 1);
+			assessmentScoringMng.grid01.scrollRowIntoView((items.length - (assessmentScoringMng.pagination01._options.itemsPerPage * (assessmentScoringMng.pagination01._getLastPage() - 1))) - 1);
+			assessmentScoringMng.grid01.setActiveCell((assessmentScoringMng.dataView01.items.length - (assessmentScoringMng.pagination01._options.itemsPerPage * (assessmentScoringMng.pagination01._getLastPage() - 1))) - 1, 1);
 
-			var activePage = parseInt(i / traininggradeScoringMng.pagination01._options.itemsPerPage) + 1;
-			var activeRow = i % traininggradeScoringMng.pagination01._options.itemsPerPage;
+			var activePage = parseInt(i / assessmentScoringMng.pagination01._options.itemsPerPage) + 1;
+			var activeRow = i % assessmentScoringMng.pagination01._options.itemsPerPage;
 			
 			var it = items[i];
 			
