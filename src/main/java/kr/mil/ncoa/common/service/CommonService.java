@@ -185,7 +185,7 @@ public class CommonService {
 		return resultMap;
 	}
 
-	// 엑셀 내려받기 용도 저장
+	// 엑셀 내려받기 용도 저장 
 	public ReturnHashMap saveExcelPurpose(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 		
