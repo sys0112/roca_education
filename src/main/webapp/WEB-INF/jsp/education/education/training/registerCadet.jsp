@@ -466,7 +466,7 @@ var educationRegisterCadet = {
 		var item = $('#educationRegisterCadet').find('#searchForm').serializeFormData()
 
 		// 검색조건: 훈련명
-		if (item.s_chasu == "") {
+		if (item.s_chasu == null || item.s_chasu == "") {
 			warningModal.show("확인", "훈련명을 선택 하십시오.");
 			$("#warningModal").find(".confirm").off("click").on("click", function() {
 				$("#educationRegisterCadet").find("#s_chasu").focus();
@@ -474,11 +474,11 @@ var educationRegisterCadet = {
 			return;
 		}
 
-		// 검색조건: 학군단
-		if (item.s_hakgundanCd == "") {
+		// 검색조건: 학군사관(111)인 경우 학군단 확인
+		if (item.s_gwajeongGb == "111" && item.s_hakgundanCd == "") {
 			warningModal.show("확인", "학군단을 선택 하십시오.");
 			$("#warningModal").find(".confirm").off("click").on("click", function() {
-				$("#educationRegisterCadet").find("#s_hakgundanCd").focus();
+				$('#educationRegisterCadet').find('#s_hakgundanCd').focus();
 			});
 			return;
 		}
