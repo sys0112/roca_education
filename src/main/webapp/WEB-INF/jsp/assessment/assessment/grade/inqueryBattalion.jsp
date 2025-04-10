@@ -395,7 +395,6 @@ var assessmentInqueryBattalion = {
 
     // Define the columns to match the fields in the resultList
     assessmentInqueryBattalion.columns01 = [
-    	{ id: "no", name: "No.", field: "no", minWidth: 60, cssClass: "text-center", resizable: false, sortable: false, editor: Slick.Editors.Text },
     	{ id: "gyobeon", name: "교번", field: "gyobeon", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
     	{ id: "kname", name: "성명", field: "kname", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
     	{ id: "sagwanNo", name: "후보생번호", field: "sagwanNo", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
@@ -410,8 +409,6 @@ var assessmentInqueryBattalion = {
     
     console.log("🔍 gwajeNos 값 확인:", gwajeNos);
     
-    const gtest = ["ㅋㅋㅋ", "ㅋㅋㅋ", "ㅋㅋㅋ"]
-
 
     
     // 각 gwajeNo를 컬럼으로 변환해서 추가
@@ -426,22 +423,24 @@ var assessmentInqueryBattalion = {
         editor: Slick.Editors.Text
     }));
     
-    const testColumns = gtest.map(te => ({
-        id: te,
-        name: te,
-        field: te,
-        minWidth: 120,
-        cssClass: "text-center",
-        resizable: true,
-        sortable: false,
-        editor: Slick.Editors.Text
-    }));
+    
+    const sumColumn = {
+   	    id: "sumHwansanJeomsu",
+   	    name: "합계",
+   	    field: "sumHwansanJeomsu",
+   	    minWidth: 120,
+   	    cssClass: "text-center bold",
+   	    resizable: true,
+   	    sortable: false,
+   	    formatter: (row, cell, value) => value ?? 0 // 값이 없을 경우 0 표시
+   	};
+   
 
     // 기존 컬럼 + 동적 gwaje 컬럼들 결합
     assessmentInqueryBattalion.columns01 = [
         ...assessmentInqueryBattalion.columns01,
         ...gwajeColumns,
-        ...testColumns
+        sumColumn
     ];
 		 
 
@@ -535,7 +534,29 @@ var assessmentInqueryBattalion = {
 	            });
 	        }
 	    });
+	    
+	    
+	    const groupedScore = {};
 
+	    dataList.forEach(row => {
+	        const name = row.kname;
+	        const subject = row.gwamokNm;
+	        const score = parseFloat(row.hwansanJeomsu); // 숫자로 변환
+
+	        if (!isNaN(score)) {
+	            if (!groupedScore[name]) {
+	                groupedScore[name] = {};
+	            }
+	            if (!groupedScore[name][subject]) {
+	                groupedScore[name][subject] = 0;
+	            }
+	            groupedScore[name][subject] += score;
+	        }
+	    });
+
+	    console.log("이름별 환산점수의 합 매핑:",groupedScore);
+	    
+	    
 	    assessmentInqueryBattalion.groupedData = groupedData;
 	    
 	    console.log("이름별 환산점수 매핑:", groupedData);

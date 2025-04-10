@@ -4,6 +4,11 @@
 <%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt"%>
 
+<c:set var="now" value="<%=new java.util.Date() %>"/>
+<c:set var="SYSDATE">
+	<fmt:formatDate value="${now}" pattern="yyyy-MM-dd"/>
+</c:set>
+
 <div class="page-content" id="assessmentReportInquerySubject" style="padding: 10px 3px 3px 3px">
 	<!--breadcrumb-->
 	<div class="page-breadcrumb d-none d-sm-flex align-items-center mb-1">
@@ -31,7 +36,7 @@
 				  <!-- 첫 번째 줄 -->
 				  <div class="d-flex flex-row align-items-center flex-wrap gap-2 w-100">
 				    <div class="col-4 d-flex gap-2">
-				      <input type="number" size="4" maxlength="4" value="${SYSDATE.substring(0, 4)}" class="form-control form-control-sm text-center" name="s_year" id="s_year" title="연도 입력" value="2020"/>
+				      <input type="number" size="4" maxlength="4" value="${SYSDATE.substring(0, 4)}" class="form-control form-control-sm text-center" name="s_year" id="s_year" title="연도 입력" />
 				      <select class="form-select form-select-sm" name="s_gwajeongGb" id="s_gwajeongGb" title="과정구분 선택">
 				        <option value="" disabled selected hidden>과정구분</option>
 				      </select>
@@ -183,6 +188,7 @@ $(document).ready(function() {
 	// 조회
 	$("#assessmentReportInquerySubject").find("#btnSelect01").on("click", function() {
 		assessmentReportInquerySubject.selectList01();
+		assessmentReportInquerySubject.selectList02();
 	});
 
 	

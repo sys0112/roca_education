@@ -4,6 +4,12 @@
 <%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt"%>
 
+<c:set var="now" value="<%=new java.util.Date() %>"/>
+<c:set var="SYSDATE">
+	<fmt:formatDate value="${now}" pattern="yyyy-MM-dd"/>
+</c:set>
+
+
 <div class="page-content" id="assessmentStatusCheckTask" style="padding: 10px 3px 3px 3px">
 	<!--breadcrumb-->
 	<div class="page-breadcrumb d-none d-sm-flex align-items-center mb-1">
@@ -31,7 +37,7 @@
 				  <!-- 첫 번째 줄 -->
 				  <div class="d-flex flex-row align-items-center flex-wrap gap-2 w-100">
 				    <div class="col-4 d-flex gap-2">
-				      <input type="number" size="4" maxlength="4" value="${SYSDATE.substring(0, 4)}" class="form-control form-control-sm text-center" name="s_year" id="s_year" title="연도 입력" value="2020"/>
+				      <input type="number" size="4" maxlength="4" value="${SYSDATE.substring(0, 4)}" class="form-control form-control-sm text-center" name="s_year" id="s_year" title="연도 입력" />
 				      <select class="form-select form-select-sm" name="s_gwajeongGb" id="s_gwajeongGb" title="과정구분 선택">
 				        <option value="" disabled selected hidden>과정구분</option>
 				      </select>
@@ -52,17 +58,17 @@
 				        <option value="" disabled selected hidden>훈련명</option>
 				      </select>
 				    </div>
-				    <div class="col-4 d-flex gap-2">
+				     <!-- <div class="col-4 d-flex gap-2">
 				      <select class="form-select form-select-sm" name="s_gwonyeokGb" id="s_gwonyeokGb" title="권역구분 선택">
 				        <option value="" disabled selected hidden>권역구분</option>
 				      </select>
 				    </div>
-				    <div class="col-md-1 d-flex align-items-center gap-2">
+				     <div class="col-md-1 d-flex align-items-center gap-2">
 						<label class="form-label text-nowrap" style="margin-bottom: 0;">학군단</label>
 						<select class="form-select form-select-sm" name="s_hakgundanCd" id="s_hakgundanCd" title="학군단 선택">
 				        	<option value="" disabled selected hidden>권역구분</option>
 				        </select>
-					</div>
+					</div> -->
 				  </div>
 			</div>   
 			<!-- 조회 버튼 영역 -->
@@ -137,7 +143,7 @@ $(document).ready(function() {
 	// 검색조건: 연도 변경
 	 $('#assessmentStatusCheckTask').find("#s_year").on("change", function(e) {
 		// 훈련명 select 설정
-	    $('#assessmentStatusSubmitTask').find('#s_hunryeonChasu').setCommonCodeList({
+	    $('#assessmentStatusCheckTask').find('#s_hunryeonChasu').setCommonCodeList({
 	        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
 	        ,valueField  : 'chasu'
 	        ,labelField  : 'hunryeonNm'
@@ -265,11 +271,11 @@ var assessmentStatusCheckTask = {
 
     // Define the columns to match the fields in the resultList
     assessmentStatusCheckTask.columns01 = [
-    	{ id: "no", name: "No.", field: "no", minWidth: 60, cssClass: "text-center", resizable: false, sortable: false, editor: Slick.Editors.Text },
-    	{ id: "gwamokNm", name: "과목명", field: "gwamokNm", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
-    	{ id: "sebuGwajeNmF", name: "세부과제", field: "sebuGwajeNmF", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
-    	{ id: "pyeonggaMethodNm", name: "평가", field: "pyeonggaMethodNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
-    	{ id: "baejeom", name: "점수", field: "baejeom", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
+    	{ id: "no", name: "No.", field: "no", minWidth: 60, cssClass: "text-center", resizable: false, sortable: false },
+    	{ id: "gwamokNm", name: "과목명", field: "gwamokNm", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false },
+    	{ id: "sebuGwajeNmF", name: "세부과제", field: "sebuGwajeNmF", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
+    	{ id: "pyeonggaMethodNm", name: "평가", field: "pyeonggaMethodNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
+    	{ id: "baejeom", name: "점수", field: "baejeom", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
 	];
 
     // Instantiate SlickGrid and SlickDataView
@@ -320,12 +326,40 @@ var assessmentStatusCheckTask = {
 	    assessmentStatusCheckTask.columns02 = [
 	    	{ id: "no", name: "No.", field: "no", minWidth: 60, cssClass: "text-center", resizable: false, sortable: false, editor: Slick.Editors.Text },
 	    	{ id: "daedaeNm", name: "교육대대", field: "daedaeNm", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
-	    	{ id: "hwakjeongYn", name: "확정", field: "hwakjeongYn", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false,
-	    	      editor: Slick.Editors.Checkbox, formatter: Slick.Formatters.Checkmark },
+   	        { 
+ 	    	    id: "hwakjeongYn", name: "확정", field: "hwakjeongYn", width: 40, cssClass: "text-center", resizable: false, sortable: false,
+ 	    	    formatter: function(row, cell, value, columnDef, dataContext) {
+ 	    	        return '<input type="checkbox" class="row-checkbox" data-row="' + row + '"/>';
+ 	    	    }
+ 	    	},
 	    	{ id: "allInwon", name: "전체", field: "allInwon", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
 	    	{ id: "okInwon", name: "이상없음", field: "okInwon", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
-	    	{ id: "jjInwon", name: "이의제기", field: "jjInwon", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
-	    	{ id: "noInwon", name: "미확인", field: "noInwon", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
+	    	{
+	    	    id: "jjInwon", 
+	    	    name: "이의제기", 
+	    	    field: "jjInwon", 
+	    	    minWidth: 120, 
+	    	    cssClass: "text-center", 
+	    	    resizable: true, 
+	    	    sortable: false, 
+	    	    editor: Slick.Editors.Text,
+	    	    formatter: function (row, cell, value, columnDef, dataContext) {
+	    	        return '<span style="color: red;">' + value + '</span>';
+	    	    }
+	    	},
+	    	{
+	    	    id: "noInwon", 
+	    	    name: "미확인", 
+	    	    field: "noInwon", 
+	    	    minWidth: 120, 
+	    	    cssClass: "text-center", 
+	    	    resizable: true, 
+	    	    sortable: false, 
+	    	    editor: Slick.Editors.Text,
+	    	    formatter: function (row, cell, value, columnDef, dataContext) {
+	    	        return '<span style="color: blue;">' + value + '</span>';
+	    	    }
+	    	},
 		];
 
 	    // Instantiate SlickGrid and SlickDataView
@@ -365,7 +399,28 @@ var assessmentStatusCheckTask = {
 	    	{ id: "kname", name: "성명", field: "kname", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
 	    	{ id: "rankHwansan", name: "등급", field: "rankHwansan", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
 	    	{ id: "hwakinYnNm", name: "성적확인", field: "hwakinYnNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
-	    	{ id: "hwakinDt", name: "확인일자", field: "hwakinDt", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
+	    	{ 
+	    	    id: "hwakinDt", 
+	    	    name: "확인일자", 
+	    	    field: "hwakinDt", 
+	    	    minWidth: 120, 
+	    	    cssClass: "text-center", 
+	    	    resizable: true, 
+	    	    sortable: false,
+	    	    formatter: function(row, cell, value, columnDef, dataContext) {
+	    	        if (value) {
+	    	            var date = new Date(value); // Convert milliseconds to Date object
+	    	            var formattedDate = date.getFullYear() + '-' + 
+	    	                                ('0' + (date.getMonth() + 1)).slice(-2) + '-' + 
+	    	                                ('0' + date.getDate()).slice(-2) + ' ' + 
+	    	                                ('0' + date.getHours()).slice(-2) + ':' + 
+	    	                                ('0' + date.getMinutes()).slice(-2) + ':' + 
+	    	                                ('0' + date.getSeconds()).slice(-2); // Format as YYYY-MM-DD HH:mm:ss
+	    	            return formattedDate;
+	    	        }
+	    	        return ''; // Return empty if no value
+	    	    }
+	    	},
 	    	{ id: "jeongjeongGbNm", name: "정정구분", field: "jeongjeongGbNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
 	    	{ id: "sincheongSayu", name: "이의제기사유", field: "sincheongSayu", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
 	    	{ id: "jeongjeongNaeyong", name: "이의신청결과", field: "jeongjeongNaeyong", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
