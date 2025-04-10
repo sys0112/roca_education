@@ -57,19 +57,42 @@ public class UpdateSeongjuckDateChangeService {
 
 			try {
 				for (int i = 0; i < paramMapList.size(); i++) {
-					// 사용자 IP
-					paramMapList.get(i).put("updateIp", EgovHttpRequestHelper.getRequestIp());
-					// 사용자 ID
-					paramMapList.get(i).put("inputId", SessionUtil.getUserId());
-					paramMapList.get(i).put("updateId", SessionUtil.getUserId());
-					// 수정 URI
-					paramMapList.get(i).put("updatePg", EgovHttpRequestHelper.getRequestURI());
+					Map<String, Object> map = paramMapList.get(i);
+					
+					// 들어온 값 개별 출력
+					System.out.println("📌 [index " + i + "] 전달된 값 확인:");
+					System.out.println("psDaedae: " + map.get("psDaedae"));
+					System.out.println("nyeondo: " + map.get("nyeondo"));
+					System.out.println("gwajeongGb: " + map.get("gwajeongGb"));
+					System.out.println("chasu: " + map.get("chasu"));
+					System.out.println("gwamokCd: " + map.get("gwamokCd"));
+					System.out.println("gwajeCd: " + map.get("gwajeCd"));
+					System.out.println("sebuGwajeCd: " + map.get("sebuGwajeCd"));
+					System.out.println("startDate: " + map.get("startDate"));
+					System.out.println("endDate: " + map.get("endDate"));
+
+					 // 사용자 정보 변수에 담기
+			        String updateIp = EgovHttpRequestHelper.getRequestIp();
+			        String userId = SessionUtil.getUserId();
+			        String updatePg = EgovHttpRequestHelper.getRequestURI();
+
+			        // map에 넣기
+			        paramMapList.get(i).put("updateIp", updateIp);
+			        paramMapList.get(i).put("inputId", userId);
+			        paramMapList.get(i).put("updateId", userId);
+			        paramMapList.get(i).put("updatePg", updatePg);
+					
+					
+					System.out.println("updateIp: " + updateIp);
+				    System.out.println("inputId: " + userId);
+				    System.out.println("updateId: " + userId);
+				    System.out.println("updatePg: " + updatePg);
 				}
 				
 				// 저장 처리
 				Map<String, Object> paramMap = new HashMap<String, Object>();
 				paramMap.put("dataList", paramMapList);
-				resultCount = commonDao.update(SQLNAMESPACE, "saveSeongjuckDateChange", paramMap);
+				resultCount = commonDao.update(SQLNAMESPACE, "saveSeongjuckDateChange2", paramMapList.get(0));
 				if (resultCount > 0) {
 					resultMap.put("resultCode", "0");
 					resultMap.put("resultMsg" , "저장 되었습니다.");

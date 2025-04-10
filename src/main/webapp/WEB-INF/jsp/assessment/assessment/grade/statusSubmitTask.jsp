@@ -80,11 +80,18 @@
         
         <!-- 오른쪽 컨테이너 -->
         <div class="col-md-6 d-flex flex-column">
-          <span class="mb-2">대대별 입력현황</span>
-          <div id="assessmentStatusSubmitTask-myContainer02" class="d-flex flex-column">
-            <div id="assessmentStatusSubmitTask-myGrid02" class="slick-container alpine-theme"></div>
-          </div>
-        </div>
+		  <div class="d-flex justify-content-between align-items-center mb-2">
+		    <span>대대별 입력현황</span>
+		    <button type="button" class="btn btn-sm btn-outline-primary" id="btnUpdateJechul">
+		      제출취소
+		    </button>
+		  </div>
+		
+		  <div id="assessmentStatusSubmitTask-myContainer02" class="d-flex flex-column">
+		    <div id="assessmentStatusSubmitTask-myGrid02" class="slick-container alpine-theme"></div>
+		  </div>
+		</div>
+
       </div>
     </div>
   </div>
@@ -164,6 +171,11 @@ $(document).ready(function() {
 		assessmentStatusSubmitTask.selectList02Modal();
 	});
 	
+	//수정 조회
+	$("#assessmentStatusSubmitTask").find("#btnUpdateJechul").on("click", function() {
+		assessmentStatusSubmitTask.updateJechulBtn();
+	});
+	
 
 	
 	
@@ -188,11 +200,11 @@ $(document).ready(function() {
 	    var rowIndex = $(this).data('row');
 	    var rowData = assessmentStatusSubmitTask.data02[rowIndex];
 	    
-	    console.log("클릭한 행의 대대명(daedaeNm):", rowData.daedaeNm);
+	    console.log("클릭한 행의 대대명(daedaeNm):", rowData);
 	
 	    // 선택된 값 저장
 	    selectedPeriodChangeData = {
-	        daedaeNm: rowData.daedaeNm,
+	    	psDaedae: rowData.psDaedae,
 	        nyeondo: assessmentStatusSubmitTask.grid01.data.items[rowData.parentRowIndex].nyeondo,
 	        gwajeongGb: assessmentStatusSubmitTask.grid01.data.items[rowData.parentRowIndex].gwajeongGb,
 	        chasu: assessmentStatusSubmitTask.grid01.data.items[rowData.parentRowIndex].chasu,
@@ -201,8 +213,30 @@ $(document).ready(function() {
 	        sebuGwajeCd: assessmentStatusSubmitTask.grid01.data.items[rowData.parentRowIndex].sebuGwajeCd
 	    };
 	
+	    console.log("클릭한 행의 selectedPeriodChangeData999:", selectedPeriodChangeData);
+	    
 	    // 모달 열기
 	    $('#seongjuckDateChangeModal').modal('show');
+	});
+
+	
+	$(document).on('click', '.row-checkbox', function() {
+	    var rowIndex = $(this).data('row');
+	    var rowData = assessmentStatusSubmitTask.data02[rowIndex];
+
+	    console.log("✔ 클릭한 행의 데이터:", rowData);
+	    
+	    selectedPeriodChangeData = {
+	    	psDaedae: rowData.psDaedae,
+	        nyeondo: assessmentStatusSubmitTask.grid01.data.items[rowData.parentRowIndex].nyeondo,
+	        gwajeongGb: assessmentStatusSubmitTask.grid01.data.items[rowData.parentRowIndex].gwajeongGb,
+	        chasu: assessmentStatusSubmitTask.grid01.data.items[rowData.parentRowIndex].chasu,
+	        gwamokCd: assessmentStatusSubmitTask.grid01.data.items[rowData.parentRowIndex].gwamokCd,
+	        gwajeCd: assessmentStatusSubmitTask.grid01.data.items[rowData.parentRowIndex].gwajeCd,
+	        sebuGwajeCd: assessmentStatusSubmitTask.grid01.data.items[rowData.parentRowIndex].sebuGwajeCd
+	    };
+		
+		console.log("클릭한 행의 selectedPeriodChangeData919:", selectedPeriodChangeData);
 	});
 
 
@@ -304,6 +338,12 @@ var assessmentStatusSubmitTask = {
 
 	    // Define the columns to match the fields in the resultList
 	    assessmentStatusSubmitTask.columns02 = [
+	    	{ 
+	    	    id: "chk", name: "", field: "chk", width: 40, cssClass: "text-center", resizable: false, sortable: false,
+	    	    formatter: function(row, cell, value, columnDef, dataContext) {
+	    	        return '<input type="checkbox" class="row-checkbox" data-row="' + row + '"/>';
+	    	    }
+	    	},
 	    	{ id: "no", name: "No.", field: "no", minWidth: 60, cssClass: "text-center", resizable: false, sortable: false, editor: Slick.Editors.Text },
 	    	{ id: "daedaeNm", name: "교육대대", field: "daedaeNm", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
 	    	{ id: "daesangCnt", name: "입교", field: "daesangCnt", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
@@ -428,6 +468,54 @@ var assessmentStatusSubmitTask = {
 	},
 	
 	
+	selectList02 : function(activeRow) {
+	    var ajaxOption = {
+	        url : contextRoot + "/assessment/assessment/grade/selectStatusSubmitTaskList2.do",
+	        data : { 
+	        	row_NYEONDO: assessmentStatusSubmitTask.grid01.data.items[activeRow].nyeondo,
+	        	row_GWAJEONG_GB: assessmentStatusSubmitTask.grid01.data.items[activeRow].gwajeongGb,
+			    row_CHASU: assessmentStatusSubmitTask.grid01.data.items[activeRow].chasu,
+			    row_GWAMOK_CD: assessmentStatusSubmitTask.grid01.data.items[activeRow].gwamokCd,
+			    row_GWAJE_CD: assessmentStatusSubmitTask.grid01.data.items[activeRow].gwajeCd,
+			    row_SEBU_GWAJE_CD: assessmentStatusSubmitTask.grid01.data.items[activeRow].sebuGwajeCd,
+	        	adminYn: "${LoginUserVO.assessmentAdminYn}",
+				userId: "${LoginUserVO.userId}"
+	        },
+	        success: function(responseData, resultList) {
+	            assessmentStatusSubmitTask.selectListCallback02(responseData, resultList, activeRow);
+	        }
+	    };
+	    ajaxRequest(ajaxOption);
+	},
+	
+	
+	selectListCallback02 : function(responseData, resultList, activeRow) {
+	    console.log("응답 데이터_selectStatusSubmitTaskList2:", responseData);  // 응답 데이터 확인
+	    console.log("결과 리스트_selectStatusSubmitTaskList2:", resultList);    // 결과 리스트 확인
+       
+	    assessmentStatusSubmitTask.data02 = resultList;
+
+	    for (var i = 0; i < assessmentStatusSubmitTask.data02.length; i++) {
+
+	    	assessmentStatusSubmitTask.data02[i].stat = "R";
+	    	assessmentStatusSubmitTask.data02[i].id = "id_" + i;
+	    	assessmentStatusSubmitTask.data02[i].no = i + 1; // Set the "No." field for display
+	    	//assessmentStatusSubmitTask.data02[i].btnEdit= "기간변경";	
+	    	assessmentStatusSubmitTask.data02[i].btnEdit = '<button class="btn-period-change" data-row="' + i + '">기간변경</button>';
+	    	assessmentStatusSubmitTask.data02[i].parentRowIndex = activeRow;
+
+	    }
+
+	    console.log("Mapped selectStatusSubmitTaskList2:", assessmentStatusSubmitTask.data02); // Check the final mapped data
+	    
+	    assessmentStatusSubmitTask.dataView02.beginUpdate();
+	    assessmentStatusSubmitTask.dataView02.setItems(assessmentStatusSubmitTask.data02);
+	    assessmentStatusSubmitTask.dataView02.endUpdate();
+	    
+	    assessmentStatusSubmitTask.grid02.setFocus();
+	    assessmentStatusSubmitTask.grid02.invalidate();
+	},
+	
 	selectList02Modal : function() {
 		openModalPopup('searchSubjectModal');
 		$("#searchSubjectModal").find(".confirm").on("click", function(e) {
@@ -441,6 +529,29 @@ var assessmentStatusSubmitTask = {
 			}
 		});
 	},
+	
+	
+	updateJechulBtn : function() {
+		
+		console.log("전송될 selectedPeriodChangeData929:", selectedPeriodChangeData);
+		
+	    var ajaxOption = {
+	        url : contextRoot + "/assessment/assessment/grade/updateSeongjuckDateChange3.do",
+	        data : { 
+	        	 psDaedae: selectedPeriodChangeData.psDaedae,
+	             nyeondo: selectedPeriodChangeData.nyeondo,
+	             gwajeongGb: selectedPeriodChangeData.gwajeongGb,
+	             chasu: selectedPeriodChangeData.chasu,
+	             gwamokCd: selectedPeriodChangeData.gwamokCd,
+	             gwajeCd: selectedPeriodChangeData.gwajeCd,
+	             sebuGwajeCd: selectedPeriodChangeData.sebuGwajeCd,
+	        },
+	        success: function(response) {
+				console.log("성공:", response);
+			}
+	    };
+	    ajaxRequest(ajaxOption);
+	}
 	
 	
 	

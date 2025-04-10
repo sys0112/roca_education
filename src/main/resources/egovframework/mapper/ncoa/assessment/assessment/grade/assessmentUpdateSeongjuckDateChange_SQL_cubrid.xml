@@ -30,7 +30,7 @@
 	   					    and HR.CHASU = #{chasu}
 	   					    and HR.IPGYO_YN = 'Y'
 	   					    and HR.IPGYO_SANGTAE in ('10', '99')
-						    and HR.PS_DAEDAE = #{daedaeNm});
+						    and HR.PS_DAEDAE = #{psDaedae});
 	</update>
 
 </mapper>

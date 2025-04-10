@@ -39,11 +39,14 @@
 	        return;
 	    }
 	    
+	    // 👉 selectedPeriodChangeData 확인용 콘솔 로그
+	    console.log("전송될 selectedPeriodChangeData:", selectedPeriodChangeData);
+	    
 	    var ajaxOption = {
 	        url: contextRoot + "/assessment/assessment/grade/updateSeongjuckDateChange2.do",
 	        type: "POST",
 	        data: {
-	        	 daedaeNm: selectedPeriodChangeData.daedaeNm,
+	        	 psDaedae: selectedPeriodChangeData.psDaedae,
 	             nyeondo: selectedPeriodChangeData.nyeondo,
 	             gwajeongGb: selectedPeriodChangeData.gwajeongGb,
 	             chasu: selectedPeriodChangeData.chasu,
@@ -55,15 +58,14 @@
 	        },
 	        success: selectListCallback02
 	    };
+	    console.log("AJAX 요청 데이터9988:", ajaxOption.data);
+	    
 	    ajaxRequest(ajaxOption);
 	}
     
     // AJAX 성공 콜백 함수
     function selectListCallback02(responseData, resultList) {
-        console.log("응답 데이터_submitPeriodChange:", responseData);
-        console.log("결과 리스트_submitPeriodChange:", resultList);
-        alert("이의신청 기간이 성공적으로 수정되었습니다.");
-        closeModalPopup('seongjuckDateChangeModal');
+        console.log("성공:");
     }
 	
 	

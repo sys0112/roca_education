@@ -60,6 +60,22 @@ public class UpdateSeongjuckDateChangeController {
 			resultMap.put("resultMsg", "세션이 종료되어 로그인 페이지로 이동합니다.");
 			return resultMap;
 		}
+		
+		
+		// 전체 paramMap 로그
+		System.out.println("==== [updateSeongjuckDateChange] paramMap 전체 ====");
+		System.out.println("paramMap: " + paramMap);
+		
+		// 개별 항목 로그
+		System.out.println("psDaedae: " + paramMap.get("psDaedae"));
+		System.out.println("nyeondo: " + paramMap.get("nyeondo"));
+		System.out.println("gwajeongGb: " + paramMap.get("gwajeongGb"));
+		System.out.println("chasu: " + paramMap.get("chasu"));
+		System.out.println("gwamokCd: " + paramMap.get("gwamokCd"));
+		System.out.println("gwajeCd: " + paramMap.get("gwajeCd"));
+		System.out.println("sebuGwajeCd: " + paramMap.get("sebuGwajeCd"));
+		System.out.println("startDate: " + paramMap.get("startDate"));
+		System.out.println("endDate: " + paramMap.get("endDate"));
 
 		System.out.println("paramMap : " + paramMap);
 		
