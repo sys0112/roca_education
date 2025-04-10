@@ -849,7 +849,7 @@ var educationRegisterEnlistTraining = {
 		// 세션 종료 체크
 		//----------------------------------------
 		if (result.resultCode == '-9999') {
-			dangerModal.show("시스템 알림", responseData.resultMsg);
+			dangerModal.show("시스템 알림", result.resultMsg);
 			$("#dangerModal").find(".confirm").off("click").on("click", function() {
 				location.href= contextRoot + "/";
 			});	
