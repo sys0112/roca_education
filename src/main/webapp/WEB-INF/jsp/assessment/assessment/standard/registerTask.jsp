@@ -410,7 +410,6 @@ var assessmentRegisterTask = {
 				
 				// 현재 페이지 변수
 				var activePage = assessmentRegisterTask.pagination01._currentPage;
-				console.log(searchSubjectModal.returnItem);
 				item.gwamokGbNm = searchSubjectModal.returnItem.gwamokGbNm;
 				item.gwamokCd = searchSubjectModal.returnItem.gwamokCd;
 				item.gwamokNm = searchSubjectModal.returnItem.gwamokNm;

@@ -28,10 +28,18 @@ public class RegisterTaskInstructorController {
 	@Resource(name = "CommonService")
 	private CommonService commonService;
 	
-	
-	@RequestMapping(value ="/assessment/assessment/standard/registerTaskInstructor.do")
+	// (교관) 평가과목관리 화면 
+	@SuppressWarnings("unchecked")
+	@RequestMapping(value = {"/assessment/assessment/standard/registerTaskInstructor.do"})
 	public String registerTaskInstructor(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
 		
+		
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			model.addAttribute("loginMessage", "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return "login/sessionExpired";
+		}
 		
 		// 메뉴 접속로그 저장
 		commonService.insertLogMenu(paramMap);
@@ -39,77 +47,68 @@ public class RegisterTaskInstructorController {
 		// 메뉴정보
 		model.addAttribute("menuInfo", CommonUtil.convertMapToJson( paramMap.getMap() ));
 		
+		// 판정방법 리스트 가져오기(AA210)
+		paramMap.put("daeCd", "AA210");
+		paramMap.put("sayongYn", "Y");
+		ReturnHashMap panjeongMethodMap = commonService.selectCommonCodeList(paramMap);
+		if (panjeongMethodMap != null && panjeongMethodMap.containsKey("resultList")) {
+			model.addAttribute("panjeongMethodList", CommonUtil.convertListToJson( (List<Map<String, Object>>) panjeongMethodMap.get("resultList") ));
+		}
+		
 		return "assessment/assessment/standard/registerTaskInstructor";
 	}
 	
-	@RequestMapping(value ="/assessment/assessment/standard/selectRegisterTaskInstructorList.do")
-	public @ResponseBody ReturnHashMap selectRegisterSubjectList(ParamMap paramMap) {
+	// 평가과목 리스트 가져오기 
+	@RequestMapping(value ="/assessment/assessment/standard/registerTaskInstructor/selectGaeseolgwamokList.do")
+	public @ResponseBody ReturnHashMap selectGaeseolgwamokList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
 		// 사용자권한 처리
-//		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
-//		if (!isAuthenticated) {
-//			resultMap.put("resultCode", "-9999");
-//			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
-//			return resultMap;
-//		}
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
 		
-		resultMap = registerTaskInstructorService.selectRegisterTaskInstructorList(paramMap);
+		resultMap = registerTaskInstructorService.selectGaeseolgwamokList(paramMap);
 		
 		return resultMap;
 	}
 	
-	@RequestMapping(value ="/assessment/assessment/standard/selectRegisterTaskInstructorList2.do")
-	public @ResponseBody ReturnHashMap selectRegisterSubjectList2(ParamMap paramMap) {
+	// 평가 등급 리스트 가져오기 
+	@RequestMapping(value ="/assessment/assessment/standard/registerTaskInstructor/selectgwamokRankList.do")
+	public @ResponseBody ReturnHashMap selectgwamokRankList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
 		// 사용자권한 처리
-//		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
-//		if (!isAuthenticated) {
-//			resultMap.put("resultCode", "-9999");
-//			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
-//			return resultMap;
-//		}
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
 		
-		resultMap = registerTaskInstructorService.selectRegisterTaskInstructorList2(paramMap);
+		resultMap = registerTaskInstructorService.selectgwamokRankList(paramMap);
 		
 		return resultMap;
 	}
 	
-	@RequestMapping(value ="/assessment/assessment/standard/selectRegisterTaskInstructorList3.do")
-	public @ResponseBody ReturnHashMap selectRegisterSubjectList3(ParamMap paramMap) {
+	// 평가과목별 과제목록 리스트 가져오기 
+	@RequestMapping(value ="/assessment/assessment/standard/registerTaskInstructor/selectGwajeList.do")
+	public @ResponseBody ReturnHashMap selectGwajeList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
 		// 사용자권한 처리
-//		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
-//		if (!isAuthenticated) {
-//			resultMap.put("resultCode", "-9999");
-//			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
-//			return resultMap;
-//		}
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
 		
-		resultMap = registerTaskInstructorService.selectRegisterTaskInstructorList3(paramMap);
+		resultMap = registerTaskInstructorService.selectGwajeList(paramMap);
 		
 		return resultMap;
 	}
-	
-	
-	@RequestMapping(value ="/assessment/assessment/standard/saveCode.do")
-	public @ResponseBody ReturnHashMap saveCode(List<Map<String, Object>> paramMapList) {
-		ReturnHashMap resultMap = new ReturnHashMap();
-
-		// 사용자권한 처리
-	//	Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
-	//	if (!isAuthenticated) {
-	//		resultMap.put("resultCode", "-9999");
-	//		resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
-	//		return resultMap;
-	//	}
-		
-		resultMap = registerTaskInstructorService.saveCode(paramMapList);
-
-		return resultMap;
-	}
-	
-	
 }

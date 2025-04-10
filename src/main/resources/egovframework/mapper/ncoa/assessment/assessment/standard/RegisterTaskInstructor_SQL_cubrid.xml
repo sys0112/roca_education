@@ -1,88 +1,90 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
 
-<mapper namespace="assessment.assessment.standard">
+<mapper namespace="assessment.assessment.standard.registerTaskInstructor">
 
-	<!-- 공지리스트 가져오기 -->
-	<select id="selectRegisterTaskInstructorList" parameterType="map" resultType="egovMap">
-			select GG.NYEONDO
-			      ,GG.GWAJEONG_GB
-			      ,GG.CHASU
-			      ,GG.GWAMOK_CD
-			      ,GM.GWAMOK_NM
-			      ,GM.GWAMOK_GB
-			      ,(select CODE_NM
-			          from CS_COMMON_C
-			         where DAE_CD = 'AA010'
-			           and SO_CD = GM.GWAMOK_GB) as GWAMOK_GB_NM
-			  from AA_GAESEOLGWAMOK_M GG
-			      ,AA_GWAMOK_C GM
-			 where 1 = 1
-			   and GG.GWAMOK_CD = GM.GWAMOK_CD
-			   and exists ( select *
-							  from AA_GWAJE_GYOGWAN_M Z
-							 where 1 = 1
-							   and Z.GWAJE_CD = '00'
-							   and nvl(Z.DAEPYO_YN, 'N') = 'Y'
-							   and Z.SODAE_CD = '00000000'
-							   and Z.NYEONDO = GG.NYEONDO
-							   and Z.GWAJEONG_GB = GG.GWAJEONG_GB
-							   and Z.CHASU = GG.CHASU
-							   and Z.GWAMOK_CD = GG.GWAMOK_CD
-							   )
-			   and GG.NYEONDO = ${year}
-			   and GG.GWAJEONG_GB = ${gwajeonggb}
-			   and GG.CHASU like '%'||#{chasu}||'%'
-			   and nvl(GM.JEOMGEOM_YN, 'Y') = 'Y';
+	<!-- 평가과목 리스트 가져오기 -->
+	<select id="selectGaeseolgwamokList" parameterType="map" resultType="egovMap">
+		select GG.NYEONDO
+		      ,GG.GWAJEONG_GB
+		      ,GG.CHASU
+		      ,GG.GWAMOK_CD
+		      ,GM.GWAMOK_NM
+		      ,GM.GWAMOK_GB
+		      ,(select CODE_NM
+		          from CS_COMMON_C
+		         where DAE_CD = 'AA010'
+		           and SO_CD = GM.GWAMOK_GB) as GWAMOK_GB_NM
+		  from AA_GAESEOLGWAMOK_M GG
+		      ,AA_GWAMOK_C GM
+		 where 1 = 1
+		   and GG.GWAMOK_CD = GM.GWAMOK_CD
+		   and exists ( select *
+						  from AA_GWAJE_GYOGWAN_M Z
+						 where 1 = 1
+						   and Z.GWAJE_CD = '00'
+						   and nvl(Z.DAEPYO_YN, 'N') = 'Y'
+						   and Z.SODAE_CD = '00000000'
+						   and Z.NYEONDO = GG.NYEONDO
+						   and Z.GWAJEONG_GB = GG.GWAJEONG_GB
+						   and Z.CHASU = GG.CHASU
+						   and Z.GWAMOK_CD = GG.GWAMOK_CD
+						   and Z.USER_ID = #{userId})
+		  <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
+			and GG.NYEONDO = #{s_year}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+			and GG.GWAJEONG_GB = #{s_gwajeongGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
+			and GG.CHASU = #{s_hunryeonChasu}
+		</if>
+		   and nvl(GM.JEOMGEOM_YN, 'Y') = 'Y'
 	</select>
 	
-	
-	<select id="selectRegisterTaskInstructorList2" parameterType="map" resultType="egovMap">
-			select
-				GJ.NYEONDO,
-				GJ.GWAJEONG_GB,
-				GJ.CHASU,
-				GJ.GWAMOK_CD,
-				GM.GWAMOK_NM,
-				GJ.GWAJE_CD,
-				GJ.GWAJE_NO,
-				GJ.GWAJE_NM,
-				GJ.BAEJEOM,
-				GJ.BIGO
-			from
-				AA_GWAJE_M GJ,
-				AA_GWAMOK_C GM
-			where 1=1
-			and GJ.GWAMOK_CD = GM.GWAMOK_CD
-			and GJ.NYEONDO = #{row_NYEONDO}
-			and GJ.GWAJEONG_GB = #{row_GWAJEONG_GB}
-			and GJ.CHASU = #{row_CHASU}
-			and GJ.GWAMOK_CD = #{row_GWAMOK_CD};
+	<!-- 평가 등급 리스트 가져오기 -->
+	<select id="selectgwamokRankList" parameterType="map" resultType="egovMap">
+		select NYEONDO
+		      ,GWAJEONG_GB
+		      ,CHASU
+		      ,GWAMOK_CD
+		      ,RANK_CD
+		      ,RANK_NM
+		      ,RANK_NAEYONG
+		      ,BAEJEOM_BIYUL
+		      ,INWON_BIYUL
+		      ,GIJUN_UP
+		      ,GIJUN_DOWN
+		  from AA_GWAMOK_RANK_M
+		 where 1 = 1
+		    and NYEONDO = #{nyeondo}
+			and GWAJEONG_GB = #{gwajeongGb}
+			and CHASU = #{chasu}
+			and GWAMOK_CD = #{gwamokCd}
+		order by RANK_CD
 	</select>
 	
-	
-	<select id="selectRegisterTaskInstructorList3" parameterType="map" resultType="egovMap">
-			select NYEONDO
-			      ,GWAJEONG_GB
-			      ,CHASU
-			      ,GWAMOK_CD
-			      ,RANK_CD
-			      ,RANK_NM
-			      ,RANK_NAEYONG
-			      ,BAEJEOM_BIYUL
-			      ,INWON_BIYUL
-			      ,GIJUN_UP
-			      ,GIJUN_DOWN
-			  from AA_GWAMOK_RANK_M
-			 where 1 = 1
-			   and NYEONDO = #{row_NYEONDO}
-			   and GWAJEONG_GB = #{row_GWAJEONG_GB}
-			   and CHASU = #{row_CHASU}
-			   and GWAMOK_CD = #{row_CHASU}
-			order by RANK_CD;
+	<select id="selectGwajeList" parameterType="map" resultType="egovMap">
+		select
+			GJ.NYEONDO,
+			GJ.GWAJEONG_GB,
+			GJ.CHASU,
+			GJ.GWAMOK_CD,
+			GM.GWAMOK_NM,
+			GJ.GWAJE_CD,
+			GJ.GWAJE_NO,
+			GJ.GWAJE_NM,
+			GJ.BAEJEOM,
+			GJ.BIGO
+		from
+			AA_GWAJE_M GJ,
+			AA_GWAMOK_C GM
+		where 1=1
+		and GJ.GWAMOK_CD = GM.GWAMOK_CD
+		    and GJ.NYEONDO = #{nyeondo}
+			and GJ.GWAJEONG_GB = #{gwajeongGb}
+			and GJ.CHASU = #{chasu}
+			and GJ.GWAMOK_CD = #{gwamokCd}
 	</select>
-
-	
-
 	
 </mapper>
