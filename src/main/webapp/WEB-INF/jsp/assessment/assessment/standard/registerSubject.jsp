@@ -29,7 +29,7 @@
 <!-- 					<input type="text" class="form-control form-control-sm" placeholder="작성부서 입력" name="s_jakseongBuseoCd" id="s_jakseongBuseoCd" title="작성부서명 입력" /> -->
 <!-- 				</div> -->
 				<div class="col-sm-auto">
-					<input type="number" class="form-control form-control-sm" name="s_year" id="s_year" title="훈련 년도" min="2000" max="2100" step="1">
+					<input type="number" class="form-control form-control-sm" name="s_year" id="s_year" title="훈련 년도" min="2000" max="2100" step="1" value="2025">
 
 				</div>
 				<div class="col-sm-3">
@@ -420,6 +420,15 @@ var assessmentRegisterSubject = {
 		}
 	},
 	deleteCallback01 : function(responseData) {
+		var activeRow01 = assessmentRegisterSubject.grid02.activeRow;
+		if (responseData.resultCode == "0") {
+			alertModal.show("확인", responseData.resultMsg);
+			// 저장 성공이므로 재조회
+			assessmentRegisterSubject.selectList02(assessmentRegisterSubject.grid02.data.items[activeRow01]);
+			assessmentRegisterSubject.selectList01(assessmentRegisterSubject.grid01.data.items[activeRow01]);
+		} else {
+			dangerModal.show("확인", responseData.resultMsg);
+		}
 	},
 	
 	
@@ -479,7 +488,15 @@ var assessmentRegisterSubject = {
 		}
 	},
 	sendCallback : function(responseData) {
-		console.log("AJAX 요청 데이터1215:", responseData);
+		var activeRow01 = assessmentRegisterSubject.grid01.activeRow;
+		if (responseData.resultCode == "0") {
+			alertModal.show("확인", responseData.resultMsg);
+			// 저장 성공이므로 재조회
+			assessmentRegisterSubject.selectList01(assessmentRegisterSubject.grid01.data.items[activeRow01]);
+			assessmentRegisterSubject.selectList02(assessmentRegisterSubject.grid02.data.items[activeRow01]);
+		} else {
+			dangerModal.show("확인", responseData.resultMsg);
+		}
 	},
 	
 	

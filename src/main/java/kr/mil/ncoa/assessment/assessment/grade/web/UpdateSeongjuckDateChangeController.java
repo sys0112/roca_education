@@ -87,4 +87,41 @@ public class UpdateSeongjuckDateChangeController {
 
 		return resultMap;
 	}
+	
+	
+	@RequestMapping(value ="/assessment/assessment/grade/updateSeongjuckDateChange3.do")
+	public @ResponseBody ReturnHashMap updateSeongjuckDateChange2(@RequestParam Map<String, Object> paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg", "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		
+		// 전체 paramMap 로그
+		System.out.println("==== [updateSeongjuckDateChange] paramMap 전체 ====");
+		System.out.println("paramMap: " + paramMap);
+		
+		// 개별 항목 로그
+		System.out.println("psDaedae: " + paramMap.get("psDaedae"));
+		System.out.println("nyeondo: " + paramMap.get("nyeondo"));
+		System.out.println("gwajeongGb: " + paramMap.get("gwajeongGb"));
+		System.out.println("chasu: " + paramMap.get("chasu"));
+		System.out.println("gwamokCd: " + paramMap.get("gwamokCd"));
+		System.out.println("gwajeCd: " + paramMap.get("gwajeCd"));
+		System.out.println("sebuGwajeCd: " + paramMap.get("sebuGwajeCd"));
+
+		System.out.println("paramMap : " + paramMap);
+		
+		// 단일 객체 넘기면 여기도 단일로
+		List<Map<String, Object>> paramMapList = new ArrayList<>();
+		paramMapList.add(paramMap);
+
+		resultMap = updateSeongjuckDateChangeService.processDeleteAndUpdate(paramMapList);
+		
+		return resultMap;
+	}
 }

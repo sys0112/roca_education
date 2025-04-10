@@ -4,6 +4,11 @@
 <%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt"%>
 
+<c:set var="now" value="<%=new java.util.Date() %>"/>
+<c:set var="SYSDATE">
+	<fmt:formatDate value="${now}" pattern="yyyy-MM-dd"/>
+</c:set>
+
 <div class="page-content" id="assessmentInqueryBattalion" style="padding: 10px 3px 3px 3px">
 	<!--breadcrumb-->
 	<div class="page-breadcrumb d-none d-sm-flex align-items-center mb-1">
@@ -31,7 +36,7 @@
 				  <!-- 첫 번째 줄 -->
 				  <div class="d-flex flex-row align-items-center flex-wrap gap-2 w-100">
 				    <div class="col-4 d-flex gap-2">
-				      <input type="number" size="4" maxlength="4" value="${SYSDATE.substring(0, 4)}" class="form-control form-control-sm text-center" name="s_year" id="s_year" title="연도 입력" value="2020"/>
+				      <input type="number" size="4" maxlength="4" value="${SYSDATE.substring(0, 4)}" class="form-control form-control-sm text-center" name="s_year" id="s_year" title="연도 입력" />
 				      <select class="form-select form-select-sm" name="s_gwajeongGb" id="s_gwajeongGb" title="과정구분 선택">
 				        <option value="" disabled selected hidden>과정구분</option>
 				      </select>
@@ -79,7 +84,7 @@
 					    <label class="form-check-label" for="s_toesoYn_Y">포함</label>
 					</div>
 					<div class="form-check form-check-inline">
-					    <input class="form-check-input toggle-radio" type="radio" id="s_toesoYn_N" name="s_toesoYn" value="N">
+					    <input class="form-check-input toggle-radio" type="radio" id="s_toesoYn_N" name="s_toesoYn" value="N" checked>
 					    <label class="form-check-label" for="s_toesoYn_N">미포함</label>
 					</div>
 					
@@ -90,7 +95,7 @@
 						<label class="form-check-label">제출여부</label>
 					</div>
 					<div class="form-check form-check-inline">
-					    <input class="form-check-input toggle-radio" type="radio" id="s_jechulYn_ALL" name="s_jechulYn" value="">
+					    <input class="form-check-input toggle-radio" type="radio" id="s_jechulYn_ALL" name="s_jechulYn" value="" checked>
 					    <label class="form-check-label" for="s_jechulYn_ALL">전체</label>
 					</div>
 					<div class="form-check form-check-inline">
@@ -187,6 +192,42 @@ $(document).ready(function() {
 	        ,s_gwajeongGb: $('#assessmentInqueryBattalion').find("#s_gwajeongGb").val()
 		});
 	});  
+	
+	 $('#assessmentInqueryBattalion').find("#s_year").on("change", function(e) {
+			// 훈련명 select 설정
+			 $('#assessmentInqueryBattalion').find('#s_psDaedae').setNdaeCodeList({
+				 daedae_gb     : '01'
+			    ,s_year 	   : $('#assessmentInqueryBattalion').find("#s_year").val()
+			    ,s_gwajeongGb  : $('#assessmentInqueryBattalion').find("#s_gwajeongGb").val()
+			    ,s_chasu       : $('#assessmentInqueryBattalion').find("#s_hunryeonChasu").val()
+			    ,optionLabel   : "전체"	
+			});  
+	 });  
+	 
+	 $('#assessmentInqueryBattalion').find("#s_year").on("change", function(e) {
+			// 훈련명 select 설정
+			 $('#assessmentInqueryBattalion').find('#s_psJungdae').setNdaeCodeList({
+				 daedae_gb     : '02'
+			    ,s_year 	   : $('#assessmentInqueryBattalion').find("#s_year").val()
+			    ,s_gwajeongGb  : $('#assessmentInqueryBattalion').find("#s_gwajeongGb").val()
+			    ,s_chasu       : $('#assessmentInqueryBattalion').find("#s_hunryeonChasu").val()
+			    ,s_psDaedae    : $('#assessmentInqueryBattalion').find("#s_psDaedae").val() 	
+			    ,optionLabel   : "전체"
+			}); 
+	 });  
+	 
+	 $('#assessmentInqueryBattalion').find("#s_year").on("change", function(e) {
+			// 훈련명 select 설정
+			 $('#assessmentInqueryBattalion').find('#s_psSodae').setNdaeCodeList({
+				 daedae_gb     : '03'
+			    ,s_year 	   : $('#assessmentInqueryBattalion').find("#s_year").val()
+			    ,s_gwajeongGb  : $('#assessmentInqueryBattalion').find("#s_gwajeongGb").val()
+			    ,s_chasu       : $('#assessmentInqueryBattalion').find("#s_hunryeonChasu").val()
+			    ,s_psJungdae   : $('#assessmentInqueryBattalion').find("#s_psJungdae").val() 	
+			    ,optionLabel   : "전체"
+			}); 
+	 });  
+	 
 	// 검색조건: 과정구분 변경
 	 $('#assessmentInqueryBattalion').find("#s_gwajeongGb").on("change", function(e) {
 		// 훈련명 select 설정
