@@ -61,7 +61,7 @@ public class PlanMngService {
 		return resultMap;
 	}
 	
-	// 임관종합평가 저장
+	// 임관종합평가 저장 
 	public ReturnHashMap savePlanMng(ParamMap paramMap, List<Map<String, Object>> paramMapList) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 		
@@ -180,7 +180,7 @@ public class PlanMngService {
 			
 			// 임관종합평가 과목내역이 있는지 확인
 			resultCount = commonDao.selectOne(SQLNAMESPACE, "checkIpGwamokCount", paramMap);
-			if (resultCount <= 0) {
+			if (resultCount > 0) {
 				resultMap.put("resultCode", "-1");
 				resultMap.put("resultMsg" ,"[삭제불가] 임관종합평가 과목내역이 존재합니다.");
 				return resultMap;

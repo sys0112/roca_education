@@ -574,7 +574,6 @@ var commissionedPlanMng = {
 	},
 	
 	selectList03 : function(item) {
-		console.log("item : ",item);
 		var ajaxOption = {
 				url : contextRoot + "/commissioned/commissioned/comprehensive/planMng/selectIpIljeongList.do",
 				data : item,
@@ -635,6 +634,8 @@ var commissionedPlanMng = {
 		var item = {
 				stat		: "C",
 				id			: "id_" + (new Date()).getTime(),
+				nyeondo		: $('#commissionedPlanMng').find("#s_year").val(),
+				gwajeongGb	: $('#commissionedPlanMng').find("#s_gwajeongGb").val(), 
 				hwakjeongYn	: "N"
 				};
 		commissionedPlanMng.dataView01.beginUpdate();
@@ -674,10 +675,6 @@ var commissionedPlanMng = {
 			
 		
 		var fileIdData = { fileId: $("#commissionedPlanMng").find("#fileId").val() };
-		console.log("data : ",data);
-		console.log("dataDetail : ",dataDetail);
-		console.log("fileIdData : ",fileIdData);
-		console.log("data.fileId : ",data[0].fileId);
 		confirmModal.show("저장확인", "변경사항을 저장 하시겠습니까?");
 		$("#confirmModal").find(".confirm").off("click").on("click", function() {
 			var param = data[0];							// 마스터 데이터
@@ -709,7 +706,6 @@ var commissionedPlanMng = {
 		// 그리드01 현재 Row
 		var activeRow01 = commissionedPlanMng.grid01.activeRow;
 		var items = commissionedPlanMng.grid01.data.items;
-		console.log("items : ",items);
 		if (items[activeRow01].stat == "C" || items[activeRow01].stat == "U") {
 			// 평가명
 			if (items[activeRow01].pyeonggaNm == null || items[activeRow01].pyeonggaNm.trim() === "") {
@@ -867,7 +863,7 @@ var commissionedPlanMng = {
 	                        type : "post",
 	                        dataType : "json"
 	                    });
-	                    await commissionedPlanMng.CreateCallback02(result);
+	                    await commissionedPlanMng.deleteCallback02(result);
 	                } catch (error) {
 	                	console.error("임관종합평가 삭제 실패:", error);
 	    		        dangerModal.show("오류", "임관종합평가 삭제 중 오류가 발생했습니다.");
@@ -899,11 +895,9 @@ var commissionedPlanMng = {
 	//---------------------------------------------------
 	selectFileList: function(item) {
 		// 첨부파일 input 클리어
-		console.log("fileId1 : ",$("#commissionedPlanMng").find("#fileId").val());
 		if (item.fileId == null || item.fileId.trim() === ""){
 			item.fileId = $("#commissionedPlanMng").find("#fileId").val();
 		}
-		console.log("fileId2 : ",item.fileId);
 		var ajaxOption = {
 			url : contextRoot + "/common/selectFileList.do",
 			data : {
@@ -931,7 +925,6 @@ var commissionedPlanMng = {
 		// 그리드01 현재 Row
 		var activeRow01 = commissionedPlanMng.grid01.activeRow;
 		var items = commissionedPlanMng.grid01.data.items;
-		console.log("fileId : ",items[activeRow01].fileId)
 		var regexp = new RegExp("(.*?)\.(png|jpg|jpeg|gif|bmp|hwp|xls|xlsx|doc|docx|pdf|ppt|pptx|txt|hwp|hwpx|cell$)");
 		var maxSize = 1048576*10; // 10MB
 		
@@ -1026,6 +1019,9 @@ var commissionedPlanMng = {
 	// 첨부파일 삭제
 	//---------------------------------------------------
 	deleteFile: function(fileId, fileSn, orignlFileNm) {
+		commissionedPlanMng.grid01.getEditController().commitCurrentEdit();
+		var activeRow01 = commissionedPlanMng.grid01.activeRow;
+		var items = commissionedPlanMng.grid01.data.items;
 		confirmModal.show("삭제확인", "선택하신 '" + orignlFileNm +"'을 삭제 하시겠습니까?\n삭제 후 복구가 불가합니다.");
 		$("#confirmModal").find(".confirm").off("click").on("click", function() {
 			var ajaxOption = {
@@ -1040,8 +1036,11 @@ var commissionedPlanMng = {
 		});
 	},
 	deleteFileCallback : function(responseData, resultList) {
+		commissionedPlanMng.grid01.getEditController().commitCurrentEdit();
+		var activeRow01 = commissionedPlanMng.grid01.activeRow;
+		var items = commissionedPlanMng.grid01.data.items;
 		// 첨부파일 리스트 가져오기
-		commissionedPlanMng.selectFileList();
+		commissionedPlanMng.selectFileList(items[activeRow01]);
 	},
 	
 	//---------------------------------------------------

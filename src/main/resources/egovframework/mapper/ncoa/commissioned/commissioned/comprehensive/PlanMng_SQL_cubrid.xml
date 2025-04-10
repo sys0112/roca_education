@@ -51,12 +51,8 @@
 		<selectKey keyProperty="newNo" resultType="int" order="BEFORE">
 		    select nvl(max(CHASU), 0) + 1
 			     from GC_IP_CHASU_M
-			     <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
-					where NYEONDO = #{s_year}
-				</if>
-				<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
-					and GWAJEONG_GB = #{s_gwajeongGb}
-				</if>
+					where NYEONDO = #{nyeondo}
+					and GWAJEONG_GB = #{gwajeongGb}
 		</selectKey>
 		
 		<if test='stat == "C"'>
@@ -99,7 +95,7 @@
 				)
 				values
 				(
-				    #{item.nyeondo}, #{item.gwajeongGb}, #{item.chasu}, #{item.pyeonggaGb},
+				    #{item.nyeondo}, #{item.gwajeongGb}, #{newNo}, #{item.pyeonggaGb},
 				    #{item.updateId}, SYSTIMESTAMP, #{item.updatePg}, #{item.updateIp},
 				    #{inputId}, SYSTIMESTAMP, #{item.updateIp},
 				    replace(#{item.startDt}, '-', ''), replace(#{item.endDt}, '-', ''), #{item.sebuNaeyong}, #{item.bigo}
