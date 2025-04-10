@@ -83,7 +83,7 @@
 								<tr>
 									<td class="table-primary">*평가명</td>
 									<td>
-										<input type="text" class="form-control form-control-sm num-only text-center" name="pyeonggaNm" id="pyeonggaNm" readonly />
+										<input type="text" class="form-control form-control-sm num-only text-center" name="pyeonggaNm" id="pyeonggaNm" />
 									</td>
 									<td class="table-primary">확정여부</td>
 									<td class="text-start">
@@ -899,7 +899,11 @@ var commissionedPlanMng = {
 	//---------------------------------------------------
 	selectFileList: function(item) {
 		// 첨부파일 input 클리어
-		console.log("fileId : ",item.fileId)
+		console.log("fileId1 : ",$("#commissionedPlanMng").find("#fileId").val());
+		if (item.fileId == null || item.fileId.trim() === ""){
+			item.fileId = $("#commissionedPlanMng").find("#fileId").val();
+		}
+		console.log("fileId2 : ",item.fileId);
 		var ajaxOption = {
 			url : contextRoot + "/common/selectFileList.do",
 			data : {
@@ -1003,7 +1007,7 @@ var commissionedPlanMng = {
 				$("#commissionedPlanMng").find("#fileId").val(responseData.fileId);
 				
 				// 첨부파일 리스트 가져오기
-				commissionedPlanMng.selectFileList();
+				commissionedPlanMng.selectFileList(items[activeRow01]);
 			}
 		});
 		

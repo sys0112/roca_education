@@ -221,9 +221,6 @@ public class CommonController {
 		
 		return resultMap;
 	}
-<<<<<<< HEAD
-		
-=======
 
 	// 대대 리스트 가져오기
 	@RequestMapping(value ="/common/selectDaedaeList.do")
@@ -261,7 +258,6 @@ public class CommonController {
 		return resultMap;
 	}
 
->>>>>>> 53c608ff2b7e8886d8918d5b3ce6b8a898fd1bb1
 	// 엑셀 사용용도 저장
 	@RequestMapping(value ="/common/saveExcelPurpose.do")
 	public @ResponseBody ReturnHashMap saveExcelPurpose(ParamMap paramMap) {

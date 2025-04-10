@@ -67,6 +67,7 @@
 			    INPUT_ID, INPUT_DT, INPUT_IP,
 			    PYEONGGA_NM, SEBU_NAEYONG, HWAKJEONG_YN ,FILE_ID
 			)
+			values
 			(
 				#{nyeondo}, #{gwajeongGb}, #{newNo},
 			    #{updateId}, SYSTIMESTAMP, #{updatePg}, #{updateIp},
