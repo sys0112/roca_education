@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+<mapper namespace="assessment.assessment.grade.objectionMngInstructor">
+
+	<!-- 상벌 리스트 가져오기 -->
+
+	<select id="selectObjectionMngInstructorList" parameterType="map" resultType="egovMap">
+	    SELECT JJ.NYEONDO
+	          ,JJ.GWAJEONG_GB
+	          ,JJ.CHASU
+	          ,JJ.GWAMOK_CD
+	          ,JJ.GWAJE_CD
+	          ,JJ.SEBU_GWAJE_CD
+	          ,JJ.HAKBEON
+	          ,JJ.SINCHEONG_DT
+	          ,JJ.BEF_JEOMSU
+	          ,JJ.AFT_JEOMSU
+	          ,CASE WHEN JJ.JEONGJEONG_GB = '04' THEN JJ.AFT_JEOMSU ELSE 0 END AS JJ_AFT_JEOMSU
+	          ,JJ.JEONGJEONG_GB
+	          ,JJ.HWAKIN_ID
+	          ,(SELECT CODE_NM
+	              FROM CS_COMMON_C
+	             WHERE DAE_CD = 'AA150'
+	               AND SO_CD = JJ.JEONGJEONG_GB) AS JEONGJEONG_GB_NM
+	          ,HJ.SAGWAN_NO
+	          ,HJ.KNAME
+	          ,HJ.HAKGUNDAN_CD
+	          ,(SELECT HAKGUNDAN_NM
+	              FROM RA_HAKGUNDAN_M Z
+	             WHERE Z.HAKGUNDAN_CD = HJ.HAKGUNDAN_CD) AS HAKGUNDAN_NM
+	          ,GM.GWAMOK_NM
+	          ,'#' || SB.SEBU_GWAJE_NO || ' ' || SB.SEBU_GWAJE_NM AS SEBU_GWAJE_NM
+	          ,SB.BAEJEOM AS ORG_BAEJEOM
+	          ,(SELECT USER_NM
+	              FROM CS_USERS_V
+	             WHERE USER_ID = JJ.HWAKIN_ID) AS USER_NM
+	          ,HD.GYOBEON
+	      FROM AA_JEONGJEONG_M JJ
+	          ,AA_HUNRYEON_DAESANG_M HD
+	          ,DC_HAKJEOK_M HJ
+	          ,AA_GWAMOK_C GM
+	          ,AA_GWAJE_M GJ
+	          ,AA_SEBUGWAJE_M SB
+	          ,RA_HAKGUNDAN_M H
+	     WHERE 1 = 1
+	       AND JJ.NYEONDO = HD.NYEONDO
+	       AND JJ.GWAJEONG_GB = HD.GWAJEONG_GB
+	       AND JJ.CHASU = HD.CHASU
+	       AND JJ.HAKBEON = HD.HAKBEON
+	       AND JJ.HAKBEON = HJ.HAKBEON
+	       AND JJ.GWAMOK_CD = GM.GWAMOK_CD
+	       AND JJ.NYEONDO = GJ.NYEONDO
+	       AND JJ.GWAJEONG_GB = GJ.GWAJEONG_GB
+	       AND JJ.CHASU = GJ.CHASU
+	       AND JJ.GWAMOK_CD = GJ.GWAMOK_CD
+	       AND JJ.GWAJE_CD = GJ.GWAJE_CD
+	       AND JJ.NYEONDO = SB.NYEONDO
+	       AND JJ.GWAJEONG_GB = SB.GWAJEONG_GB
+	       AND JJ.CHASU = SB.CHASU
+	       AND JJ.GWAMOK_CD = SB.GWAMOK_CD
+	       AND JJ.GWAJE_CD = SB.GWAJE_CD
+	       AND JJ.SEBU_GWAJE_CD = SB.SEBU_GWAJE_CD
+	       AND HD.HAKGUNDAN_CD = H.HAKGUNDAN_CD
+	       AND JJ.NYEONDO = #{s_year}
+	       <if test="s_gwajeongGb != null and s_gwajeongGb != ''">
+	           AND JJ.GWAJEONG_GB = #{s_gwajeongGb}
+	       </if>
+	       <if test="s_hunryeonChasu != null and s_hunryeonChasu != ''">
+	           AND JJ.CHASU = #{s_hunryeonChasu}
+	       </if>
+	       <if test="s_kname != null and s_kname != ''">
+	       	   AND HJ.KNAME LIKE '%' || #{s_kname} || '%'
+	       </if>
+	       <if test="s_jeongjeongGb != null and s_jeongjeongGb != ''">
+	       	   AND JJ.JEONGJEONG_GB = #{s_jeongjeongGb}
+	       </if>
+	     ORDER BY JJ.SINCHEONG_DT, HD.GYOBEON
+	</select>
+	
+	
+</mapper>
