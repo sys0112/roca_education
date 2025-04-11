@@ -17,7 +17,7 @@ import kr.mil.ncoa.common.vo.ReturnHashMap;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
-@Service("assessmentRegisterOncampusService")
+@Service("assessmentRegisterOncampus")
 public class RegisterOncampusService {
 
     @Autowired

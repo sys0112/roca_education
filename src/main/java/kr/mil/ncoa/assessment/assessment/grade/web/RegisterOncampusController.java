@@ -22,7 +22,7 @@ import kr.mil.ncoa.assessment.assessment.grade.service.RegisterOncampusService;
 @Controller
 public class RegisterOncampusController {
 
-    @Resource(name = "assessmentRegisterOncampusService")
+    @Resource(name = "assessmentRegisterOncampus")
     private RegisterOncampusService registerOncampusService;
 
     @Resource(name = "CommonService")
