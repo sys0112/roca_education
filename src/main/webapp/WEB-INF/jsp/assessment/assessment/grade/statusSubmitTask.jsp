@@ -73,31 +73,47 @@
 <div class="col-12">
   <div class="card mb-1">
     <div class="card-body" style="padding: 8px;">
-      <div class="row">
-        <!-- 왼쪽 컨테이너 -->
-        <div class="col-md-6 d-flex flex-column">
-          <span class="mb-2">과제별 성적입력현황</span>
-          <span style="color: red; margin-left: 10px;">상세조회하고자 하는 세부과제를 클릭하세요</span>
-          <div id="assessmentStatusSubmitTask-myContainer01" class="d-flex flex-column">
-            <div id="assessmentStatusSubmitTask-myGrid01" class="slick-container alpine-theme"></div>
-          </div>
-        </div>
-        
-        <!-- 오른쪽 컨테이너 -->
-        <div class="col-md-6 d-flex flex-column">
-		  <div class="d-flex justify-content-between align-items-center mb-2">
-		    <span>대대별 입력현황</span>
-		    <button type="button" class="btn btn-sm btn-outline-primary" id="btnUpdateJechul">
-		      제출취소
-		    </button>
+  
+    
+		    <div class="row" style="height: 500px;">
+		  <!-- 왼쪽: 과제별 성적입력현황 -->
+		  <div class="col-md-6">
+		    <div class="card h-100">
+		      <div class="card-body d-flex flex-column h-100" style="padding: 12px;">
+		        <div class="d-flex justify-content-between align-items-center mb-1">
+		          <div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
+		          <h6 class="mb-0">과제별 성적입력현황</h6>
+		          <div class="text-danger small">상세조회하고자 하는 세부과제를 클릭하세요</div>
+		          <div class="col-sm text-end" id="rowCnt01">총 0 건</div>
+		        </div>
+		         <div id="assessmentStatusSubmitTask-myContainer01" class="d-flex flex-column flex-grow-1">
+		            <div id="assessmentStatusSubmitTask-myGrid01" class="slick-container alpine-theme" style="height: 100%;"></div>
+		          </div>
+		      </div>
+		    </div>
 		  </div>
 		
-		  <div id="assessmentStatusSubmitTask-myContainer02" class="d-flex flex-column">
-		    <div id="assessmentStatusSubmitTask-myGrid02" class="slick-container alpine-theme"></div>
+		  <!-- 오른쪽: 대대별 입력현황 -->
+		  <div class="col-md-6">
+		    <div class="card h-100">
+		      <div class="card-body d-flex flex-column h-100" style="padding: 12px;">
+		        <div class="d-flex justify-content-between align-items-center mb-1">
+		          <div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
+		          <h6 class="mb-0">대대별 입력현황</h6>
+		          <div class="col-sm text-end" id="rowCnt02">총 0 건</div>
+		        </div>
+		        <div id="assessmentStatusSubmitTask-myContainer02" class="d-flex flex-column flex-grow-1">
+				    <div id="assessmentStatusSubmitTask-myGrid02" class="slick-container alpine-theme" style="height: 100%;"></div>
+				  </div>
+		      </div>
+		    </div>
 		  </div>
 		</div>
 
-      </div>
+
+
+
+
     </div>
   </div>
 </div>
@@ -333,6 +349,18 @@ var assessmentStatusSubmitTask = {
         assessmentStatusSubmitTask.selectList02(activeRow);
     });
     
+	$('#assessmentStatusSubmitTask').find('#rowCnt01').text("총 0 건");
+	 	
+	  	//---------------------------------------------------
+		// 그리드 이벤트 처리
+		//---------------------------------------------------
+			assessmentStatusSubmitTask.dataView01.onRowsOrCountChanged.subscribe(function (e, args) {
+			assessmentStatusSubmitTask.grid01.updateRowCount();
+			assessmentStatusSubmitTask.grid01.render();
+			
+			// 총 건수 표시
+			$('#assessmentStatusSubmitTask').find('#rowCnt01').text("총 " + args.itemCount + " 건");
+		});
 	},
 	
 
@@ -343,12 +371,6 @@ var assessmentStatusSubmitTask = {
 
 	    // Define the columns to match the fields in the resultList
 	    assessmentStatusSubmitTask.columns02 = [
-	    	{ 
-	    	    id: "chk", name: "", field: "chk", width: 40, cssClass: "text-center", resizable: false, sortable: false,
-	    	    formatter: function(row, cell, value, columnDef, dataContext) {
-	    	        return '<input type="checkbox" class="row-checkbox" data-row="' + row + '"/>';
-	    	    }
-	    	},
 	    	{ id: "no", name: "No.", field: "no", minWidth: 60, cssClass: "text-center", resizable: false, sortable: false },
 	    	{ id: "daedaeNm", name: "교육대대", field: "daedaeNm", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false },
 	    	{ id: "daesangCnt", name: "입교", field: "daesangCnt", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
@@ -418,8 +440,19 @@ var assessmentStatusSubmitTask = {
 	        minWidth: 300
 	    });
 	    assessmentStatusSubmitTask.grid02.registerPlugin(assessmentStatusSubmitTask.resizer02);
-	    
-	 // 기간변경 버튼 클릭 이벤트 처리
+
+		$('#assessmentStatusSubmitTask').find('#rowCnt02').text("총 0 건");
+			 	
+			  	//---------------------------------------------------
+				// 그리드 이벤트 처리
+				//---------------------------------------------------
+					assessmentStatusSubmitTask.dataView02.onRowsOrCountChanged.subscribe(function (e, args) {
+					assessmentStatusSubmitTask.grid02.updateRowCount();
+					assessmentStatusSubmitTask.grid02.render();
+					
+					// 총 건수 표시
+					$('#assessmentStatusSubmitTask').find('#rowCnt02').text("총 " + args.itemCount + " 건");
+				});
 		},
 		
 

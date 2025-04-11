@@ -63,47 +63,61 @@
 	</div>	
 	
 	<div class="row">
+  
   <div class="col-sm-6">
-    <div class="card mb-1">
-      <div class="card-body" style="padding: 8px;">
-        <div class="row align-items-center mb-2">
-          <div class="col-sm-6 d-flex">
-            <div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
-            <div class="ms-1">평가 미대상 과목</div>
-          </div>
-          <div class="col-sm-5 text-end">
-            <button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnSend01"><i class="bx bx-book-add"></i>전송</button>
-          </div>
+  <div class="card mb-1">
+    <div class="card-body" style="padding: 8px;">
+      <div class="row align-items-center mb-2">
+        <div class="col-sm-6 d-flex align-items-center">
+          <div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
+          <div class="ms-1">평가 미대상 과목</div>
         </div>
-        <div class="row align-items-center">
-          <div class="col-sm d-flex" id="assessmentRegisterSubject-myContainer01">
-            <div id="assessmentRegisterSubject-myGrid01" class="slick-container alpine-theme"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
 
-  <div class="col-sm-6">
-    <div class="card mb-1">
-      <div class="card-body" style="padding: 8px;">
-        <div class="row align-items-center mb-2">
-          <div class="col-sm-6 d-flex">
-            <div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
-            <div class="ms-1">평가 대상 과목</div>
-          </div>
-          <div class="col-sm-5 text-end">
-            <button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnDelete01"><i class="bx bx-eraser"></i>삭제</button>
-          </div>
+        <!-- ✅ 전송 버튼 + 총 건수 한 줄 정렬 -->
+        <div class="col-sm-6 d-flex justify-content-end align-items-center gap-2">
+          <button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnSend01">
+            <i class="bx bx-book-add"></i> 전송
+          </button>
+          <span id="rowCnt01" class="font-14 text-muted">총 0건</span>
         </div>
-        <div class="row align-items-center">
-          <div class="col-sm d-flex" id="assessmentRegisterSubject-myContainer02">
-            <div id="assessmentRegisterSubject-myGrid02" class="slick-container alpine-theme"></div>
-          </div>
+      </div>
+
+      <div class="row">
+        <div class="col-sm d-flex" id="assessmentRegisterSubject-myContainer01">
+          <div id="assessmentRegisterSubject-myGrid01" class="slick-container alpine-theme"></div>
         </div>
       </div>
     </div>
   </div>
+</div>
+
+<!-- 평가 대상 과목 -->
+<div class="col-sm-6">
+  <div class="card mb-1">
+    <div class="card-body" style="padding: 8px;">
+      <div class="row align-items-center mb-2">
+        <div class="col-sm-6 d-flex align-items-center">
+          <div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
+          <div class="ms-1">평가 대상 과목</div>
+        </div>
+
+        <!-- ✅ 삭제 버튼 + 총 건수 한 줄 정렬 -->
+        <div class="col-sm-6 d-flex justify-content-end align-items-center gap-2">
+          <button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnDelete01">
+            <i class="bx bx-eraser"></i> 삭제
+          </button>
+          <span id="rowCnt02" class="font-14 text-muted">총 0건</span>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-sm d-flex" id="assessmentRegisterSubject-myContainer02">
+          <div id="assessmentRegisterSubject-myGrid02" class="slick-container alpine-theme"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 </div>
 
 	
@@ -125,12 +139,6 @@ $(document).ready(function() {
 	// 전체 그리드 초기화
 	//---------------------------------------------------
 	assessmentRegisterSubject.initGridAll();
-	
-	//---------------------------------------------------
-	// 검색조건 select 설정
-	//---------------------------------------------------
-	// 업무구분
-	assessmentRegisterSubject.setBoardGb_ass();
 	
 	
 	//---------------------------------------------------
@@ -271,6 +279,19 @@ var assessmentRegisterSubject = {
         minWidth: 300
     });
     assessmentRegisterSubject.grid01.registerPlugin(assessmentRegisterSubject.resizer01);
+ // 총 건수 초기화
+    $('#assessmentRegisterSubject').find('#rowCnt01').text("총 0 건");
+ 	
+  	//---------------------------------------------------
+	// 그리드 이벤트 처리
+	//---------------------------------------------------
+		assessmentRegisterSubject.dataView01.onRowsOrCountChanged.subscribe(function (e, args) {
+		assessmentRegisterSubject.grid01.updateRowCount();
+		assessmentRegisterSubject.grid01.render();
+		
+		// 총 건수 표시
+		$('#assessmentRegisterSubject').find('#rowCnt01').text("총 " + args.itemCount + " 건");
+	});
 	},
 	
 	initGrid02: function() {
@@ -298,6 +319,19 @@ var assessmentRegisterSubject = {
 	        minWidth: 300
 	    });
 	    assessmentRegisterSubject.grid02.registerPlugin(assessmentRegisterSubject.resizer02);
+	 	// 총 건수 초기화
+	    $('#assessmentRegisterSubject').find('#rowCnt02').text("총 0 건");
+	 	
+	  	//---------------------------------------------------
+		// 그리드 이벤트 처리
+		//---------------------------------------------------
+			assessmentRegisterSubject.dataView02.onRowsOrCountChanged.subscribe(function (e, args) {
+			assessmentRegisterSubject.grid02.updateRowCount();
+			assessmentRegisterSubject.grid02.render();
+			
+			// 총 건수 표시
+			$('#assessmentRegisterSubject').find('#rowCnt02').text("총 " + args.itemCount + " 건");
+		});
 		},
 	
 	//---------------------------------------------------
@@ -505,22 +539,6 @@ var assessmentRegisterSubject = {
 	},
 	
 	
-	//---------------------------------------------------
-	// 검색조건: 상세업무 select 설정
-	//---------------------------------------------------
-	setBoardGb_ass: function() {
-    $('#assessmentRegisterSubject').find('#s_year').setCommonCodeList({
-	        codeLvl     : '4',
-	        daeCd       : 'CS110',
-	        callbackFunc: function() {
-	            // 첫 번째 선택 및 값 설정
-	            $('#assessmentRegisterSubject').find('#s_year').val(2020).trigger("change");
-	            $('#assessmentRegisterSubject').find('#s_gwajeong_gb').val(211).trigger("change");
-	            $('#assessmentRegisterSubject').find('#s_hunryeon_chasu').val(1).trigger("change");
-	        },
-	    });
-	}
-
 
 }
 </script>

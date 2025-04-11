@@ -91,8 +91,8 @@
 			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hakbeon)">
 				and SS.HAKBEON = #{s_hakbeon}
 			</if>
-			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hakbeon)">
-				and case when HR.IPGYO_SANGTAE = '91' then 'Y' else 'N' end like decode(#{s_toesoYn}, 'Y', '%', 'N')
+			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_toesoYn)">
+			    AND CASE WHEN TO_CHAR(HR.IPGYO_SANGTAE) = '91' THEN 'Y' ELSE 'N' END = #{s_toesoYn}
 			</if>
 			order by HR.PS_DAEDAE, GYOBEON, GC.GWAMOK_CD , SS.GWAJE_CD, SG.SEBU_GWAJE_NO;
 

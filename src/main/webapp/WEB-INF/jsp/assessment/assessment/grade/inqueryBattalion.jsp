@@ -28,104 +28,132 @@
 	
 	
 	<div class="card mb-1">
-		<div class="card-body d-flex flex-row gap-4" style="padding: 8px;">
-			<!-- 좌측 -->
-			<div class="d-flex flex-column align-items-left gap-2">
-				<!-- 윗줄 -->
-				<div class="d-flex flex-column gap-2 w-80">
-				  <!-- 첫 번째 줄 -->
-				  <div class="d-flex flex-row align-items-center flex-wrap gap-2 w-100">
-				    <div class="col-4 d-flex gap-2">
-				      <input type="number" size="4" maxlength="4" value="${SYSDATE.substring(0, 4)}" class="form-control form-control-sm text-center" name="s_year" id="s_year" title="연도 입력" />
-				      <select class="form-select form-select-sm" name="s_gwajeongGb" id="s_gwajeongGb" title="과정구분 선택">
-				        <option value="" disabled selected hidden>과정구분</option>
-				      </select>
-				    </div>
-				    <div class="d-flex align-items-center gap-2 flex-fill">
-				      <input type="text" class="form-control form-control-sm text-center" name="s_gwamokCd" id="s_gwamokCd" title="과목코드" style="width: 200px;">
-				      <button type="button" class="btn btn-sm btn-outline-primary" id="btnSelect03">
-				        <i class="bx bx-search"></i>
-				      </button>
-				      <input type="text" class="form-control form-control-sm text-center" name="s_gwamokNm" id="s_gwamokNm" style="width: 200px;">
-				    </div>
-				    <div class="d-flex align-items-center gap-2 flex-fill">
-				      <select class="form-select form-select-sm" name="s_psDaedae" id="s_psDaedae" title="대대" style="width: 120px;"></select>
-				    </div>
-				  </div>
-				
-				  <!-- 두 번째 줄 -->
-				  <div class="d-flex flex-row align-items-center flex-wrap gap-2 w-100">
-				    <div class="col-4 d-flex gap-2">
-				      <select class="form-select form-select-sm" name="s_hunryeonChasu" id="s_hunryeonChasu" title="훈련명 선택">
-				        <option value="" disabled selected hidden>훈련명</option>
-				      </select>
-				    </div>
-				    <div class="d-flex align-items-center gap-2 flex-fill">
-				      <input type="text" class="form-control form-control-sm text-center" name="s_sagwanNo" id="s_sagwanNo" title="성명/번호" style="width: 200px;">
-				      <button type="button" class="btn btn-sm btn-outline-primary" id="btnSelect04">
-				        <i class="bx bx-search"></i>
-				      </button>
-				      <input type="text" class="form-control form-control-sm text-center" name="s_kname" id="s_kname" style="width: 200px;">
-				    </div>
-				    <div class="d-flex align-items-center gap-2 flex-fill">
-				      <select class="form-select form-select-sm" name="s_psJungdae" id="s_psJungdae" title="중대" style="width: 120px;"></select>
-				    </div>
-				  </div>
-				</div>
-				
-				<!-- 세 번째 줄 -->
-				<div
-					class="d-flex flex-row align-items-center flex-wrap gap-2 w-100">
-					<div>
-						<label class="form-check-label">중도퇴소자</label>
-					</div>
-					<div class="form-check form-check-inline">
-					    <input class="form-check-input toggle-radio" type="radio" id="s_toesoYn_Y" name="s_toesoYn" value="Y">
-					    <label class="form-check-label" for="s_toesoYn_Y">포함</label>
-					</div>
-					<div class="form-check form-check-inline">
-					    <input class="form-check-input toggle-radio" type="radio" id="s_toesoYn_N" name="s_toesoYn" value="N" checked>
-					    <label class="form-check-label" for="s_toesoYn_N">미포함</label>
-					</div>
+		  <div class="card-body px-3 py-2">
+    <!-- 첫 번째 줄 -->
+    <div class="row mb-2 g-2">
+      <!-- 훈련년도 -->
+      <div class="col-md-auto">
+        <label for="s_year" class="form-label mb-1">훈련년도</label>
+        <input type="number" class="form-control form-control-sm text-center" id="s_year" name="s_year" value="${SYSDATE.substring(0, 4)}" />
+      </div>
+
+      <!-- 과정구분 -->
+      <div class="col-md-auto">
+        <label for="s_gwajeongGb" class="form-label mb-1">과정구분</label>
+        <select class="form-select form-select-sm" name="s_gwajeongGb" id="s_gwajeongGb">
+          <option value="" disabled selected hidden>선택</option>
+        </select>
+      </div>
+      
+      <!-- 훈련명 -->
+      <div class="col-md-auto">
+        <label for="s_hunryeonChasu" class="form-label mb-1">훈련명</label>
+        <select class="form-select form-select-sm" name="s_hunryeonChasu" id="s_hunryeonChasu">
+          <option value="" disabled selected hidden>선택</option>
+        </select>
+      </div>
+
+      <!-- 과목코드 -->
+      <div class="col-md-auto">
+        <label for="s_gwamokCd" class="form-label mb-1">과목코드</label>
+        <div class="input-group input-group-sm">
+          <input type="text" class="form-control text-center" name="s_gwamokCd" id="s_gwamokCd" />
+          <button class="btn btn-outline-secondary" type="button" id="btnSelect03">
+            <i class="bx bx-search"></i>
+          </button>
+          <input type="text" class="form-control form-control-sm text-center" name="s_gwamokNm" id="s_gwamokNm">
+        </div>
+      </div>
+
+
+      <!-- 성명/번호 
+      <div class="col-md-auto">
+        <label for="s_sagwanNo" class="form-label mb-1">성명/번호</label>
+        <div class="input-group input-group-sm">
+          <input type="text" class="form-control text-center" name="s_sagwanNo" id="s_sagwanNo" />
+          <button class="btn btn-outline-secondary" type="button" id="btnSelect04">
+            <i class="bx bx-search"></i>
+          </button>
+          <input type="text" class="form-control form-control-sm text-center" name="s_kname" id="s_kname">
+        </div>
+      </div>
+    </div>-->
+
+    <!-- 두 번째 줄 -->
+    <div class="row align-items-end g-2">
+      <!-- 중도퇴소자  -->
+      <div class="col-md-auto">
+        <label class="form-label mb-1">중도퇴소자</label><br />
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="radio" name="s_toesoYn" id="s_toesoYn_Y" value="Y" />
+          <label class="form-check-label" for="s_toesoYn_Y">포함</label>
+        </div>
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="radio" name="s_toesoYn" id="s_toesoYn_N" value="N" checked />
+          <label class="form-check-label" for="s_toesoYn_N">미포함</label>
+        </div>
+      </div>
+
+	  <input type="hidden" id="s_toesoYn" name="s_toesoYn" value="">
+	  
+	  
+      <!-- 제출여부 -->
+      <div class="col-md-auto">
+        <label class="form-label mb-1">제출여부</label><br />
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="radio" name="s_jechulYn" id="s_jechulYn_ALL"  value="" checked />
+          <label class="form-check-label" for="s_jechulYn_ALL">전체</label>
+        </div>
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="radio" name="s_jechulYn" id="s_jechulYn_Y" value="Y" />
+          <label class="form-check-label" for="s_jechulYn_Y">제출</label>
+        </div>
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="radio" name="s_jechulYn" id="s_jechulYn_N" value="N" />
+          <label class="form-check-label" for="s_jechulYn_N">미제출</label>
+        </div>
+      </div>
+
+		<!-- 선택된 값을 저장할 hidden input -->
+		<input type="hidden" id="s_jechulYn" name="s_jechulYn" value="">
 					
-					<!-- 선택된 값을 저장할 hidden input -->
-					<input type="hidden" id="s_toesoYn" name="s_toesoYn" value="">
-					
-					<div>
-						<label class="form-check-label">제출여부</label>
-					</div>
-					<div class="form-check form-check-inline">
-					    <input class="form-check-input toggle-radio" type="radio" id="s_jechulYn_ALL" name="s_jechulYn" value="" checked>
-					    <label class="form-check-label" for="s_jechulYn_ALL">전체</label>
-					</div>
-					<div class="form-check form-check-inline">
-					    <input class="form-check-input toggle-radio" type="radio" id="s_jechulYn_Y" name="s_jechulYn" value="Y">
-					    <label class="form-check-label" for="s_jechulYn_Y">제출</label>
-					</div>
-					<div class="form-check form-check-inline">
-					    <input class="form-check-input toggle-radio" type="radio" id="s_jechulYn_N" name="s_jechulYn" value="N">
-					    <label class="form-check-label" for="s_jechulYn_N">미제출</label>
-					</div>
-					
-					<!-- 선택된 값을 저장할 hidden input -->
-					<input type="hidden" id="s_jechulYn" name="s_jechulYn" value="">
-					<div class="d-flex align-items-center gap-2 flex-fill">
-						<select class="form-select form-select-sm" name="s_psSodae" id="s_psSodae" title="소대" style="width: 120px;"></select>
-					</div>
-				</div>
-			</div>   
-			<!-- 조회 버튼 영역 -->
-			<div class="d-flex align-items-start">
-				<button type="button" class="btn btn-sm btn-outline-primary"
-					id="btnSelect01">
-					<i class="bx bx-search"></i> 조회
-				</button>
-				<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnExcel01"><i class="bx bx-spreadsheet"></i>엑셀</button>
-			</div>
-		</div>
-	</div>
+      <!-- 대대 -->
+      <div class="col-md-auto">
+        <label for="s_psDaedae" class="form-label mb-1">대대</label>
+        <select class="form-select form-select-sm" name="s_psDaedae" id="s_psDaedae" title="대대">
+		</select>
+      </div>
+
+      <!-- 중대 -->
+      <div class="col-md-auto">
+        <label for="s_psJungdae" class="form-label mb-1">중대</label>
+        <select class="form-select form-select-sm" name="s_psJungdae" id="s_psJungdae" title="중대">
+        </select>
+      </div>
+
+      <!-- 소대 -->
+      <div class="col-md-auto">
+        <label for="s_psSodae" class="form-label mb-1">소대</label>
+        <select class="form-select form-select-sm" name="s_psSodae" id="s_psSodae" title="소대">
+        </select>
+      </div>
+
+      <!-- 버튼 -->
+      <div class="col-md-auto">
+        <div class="d-flex gap-1">
+          <button type="button" class="btn btn-sm btn-outline-primary" id="btnSelect01">
+            <i class="bx bx-search"></i> 조회
+          </button>
+          <button type="button" class="btn btn-sm btn-outline-primary" id="btnExcel01">
+            <i class="bx bx-spreadsheet"></i> 엑셀
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 	
-	  <!-- 평가과목 -->
+	
   <div class="col-12">
     <div class="card mb-1">
       <div class="card-body" style="padding: 8px;">
@@ -133,30 +161,18 @@
           <div class="col-12 d-flex">
             <div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
             <div class="ms-1">대대별 성적조회</div>
+            <div class="col-sm text-end" id="rowCnt01">총 0 건</div>
           </div>
         </div>
-        <!-- <div class="row align-items-center">
+        <div class="row align-items-center">
           <div class="col-sm d-flex" id="assessmentInqueryBattalion-myContainer01">
             <div id="assessmentInqueryBattalion-myGrid01" class="slick-container alpine-theme"></div>
           </div>
-        </div>  -->
-        <div class="row">
-		  <!-- 왼쪽 컨테이너 -->
-		  <div class="col-sm-8 d-flex flex-column">
-		    <!-- 첫 번째 리스트 -->
-		    <div id="assessmentInqueryBattalion-myContainer01" class="d-flex flex-column">
-		      <div id="assessmentInqueryBattalion-myGrid01" class="slick-container alpine-theme"></div>
-		    </div>
-		  </div>
-		
-		  <!-- 오른쪽 여백 영역 (필요한 경우 추가) -->
-		  <div class="col-sm-4"></div>
-		</div>
-
-        
+        </div>
       </div>
     </div>
   </div>
+  
 </div>
 
 
@@ -395,17 +411,17 @@ var assessmentInqueryBattalion = {
 
     // Define the columns to match the fields in the resultList
     assessmentInqueryBattalion.columns01 = [
-    	{ id: "gyobeon", name: "교번", field: "gyobeon", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
-    	{ id: "kname", name: "성명", field: "kname", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
-    	{ id: "sagwanNo", name: "후보생번호", field: "sagwanNo", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
-    	{ id: "hakgundanNm", name: "학군단", field: "hakgundanNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
-    	{ id: "toesoYnNm", name: "중도퇴소", field: "toesoYnNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
+    	{ id: "gyobeon", name: "교번", field: "gyobeon", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false },
+    	{ id: "kname", name: "성명", field: "kname", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
+    	{ id: "sagwanNo", name: "후보생번호", field: "sagwanNo", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
+    	{ id: "hakgundanNm", name: "학군단", field: "hakgundanNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
+    	{ id: "toesoYnNm", name: "중도퇴소", field: "toesoYnNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
 	];
     
      // gwajeNo 값을 배열로 가정
     const gwajeNos = assessmentInqueryBattalion.gwajeNos || [];
 
-
+ 	const testz = ['af', 'af' ,'gf'];
     
     console.log("🔍 gwajeNos 값 확인:", gwajeNos);
     
@@ -424,23 +440,11 @@ var assessmentInqueryBattalion = {
     }));
     
     
-    const sumColumn = {
-   	    id: "sumHwansanJeomsu",
-   	    name: "합계",
-   	    field: "sumHwansanJeomsu",
-   	    minWidth: 120,
-   	    cssClass: "text-center bold",
-   	    resizable: true,
-   	    sortable: false,
-   	    formatter: (row, cell, value) => value ?? 0 // 값이 없을 경우 0 표시
-   	};
-   
 
     // 기존 컬럼 + 동적 gwaje 컬럼들 결합
     assessmentInqueryBattalion.columns01 = [
         ...assessmentInqueryBattalion.columns01,
         ...gwajeColumns,
-        sumColumn
     ];
 		 
 
@@ -462,6 +466,19 @@ var assessmentInqueryBattalion = {
         minWidth: 300
     });
     assessmentInqueryBattalion.grid01.registerPlugin(assessmentInqueryBattalion.resizer01);
+ // 총 건수 초기화
+    $('#assessmentInqueryBattalion').find('#rowCnt01').text("총 0 건");
+ 	
+  	//---------------------------------------------------
+	// 그리드 이벤트 처리
+	//---------------------------------------------------
+		assessmentInqueryBattalion.dataView01.onRowsOrCountChanged.subscribe(function (e, args) {
+		assessmentInqueryBattalion.grid01.updateRowCount();
+		assessmentInqueryBattalion.grid01.render();
+		
+		// 총 건수 표시
+		$('#assessmentInqueryBattalion').find('#rowCnt01').text("총 " + args.itemCount + " 건");
+	});
 	},
 	
 	

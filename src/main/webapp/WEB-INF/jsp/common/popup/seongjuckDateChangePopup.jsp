@@ -65,7 +65,26 @@
     
     // AJAX 성공 콜백 함수
     function selectListCallback02(responseData, resultList) {
-        console.log("성공:");
+    	if (responseData.resultCode == "0") {
+            alert("기간이 변경되었습니다.");
+
+            // 모달 닫기 (Bootstrap 5 방식)
+            const modalEl = document.getElementById('seongjuckDateChangeModal');
+            const modalInstance = bootstrap.Modal.getInstance(modalEl);
+            if (modalInstance) {
+                modalInstance.hide();
+            }
+
+            // 부모 페이지 함수 호출하여 재조회
+            if (window.opener && !window.opener.closed) {
+                const activeRow = window.opener.assessmentStatusSubmitTask.grid02.activeRow;
+                window.opener.assessmentStatusSubmitTask.selectList02(
+                    window.opener.assessmentStatusSubmitTask.grid02.data.items[activeRow]
+                );
+            }
+        } else {
+            alert("변경 실패: " + responseData.resultMsg);
+        }
     }
 	
 	

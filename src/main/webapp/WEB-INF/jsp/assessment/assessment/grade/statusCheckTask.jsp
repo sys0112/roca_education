@@ -85,34 +85,65 @@
 <div class="col-12">
   <div class="card mb-1">
     <div class="card-body" style="padding: 8px;">
-      <div class="row">
-        <!-- 왼쪽 컨테이너 -->
-        <div class="col-md-6 d-flex flex-column">
-          <span class="mb-2">과제별 성적확인현황</span>
-          <div class="col-sm text-end" id="rowCnt01">총 0 건</div>
-          <div id="assessmentStatusCheckTask-myContainer01" class="d-flex flex-column">
-            <div id="assessmentStatusCheckTask-myGrid01" class="slick-container alpine-theme"></div>
-          </div>
-        </div>
-        
-        <!-- 오른쪽 컨테이너1 -->
-        <div class="col-md-6 d-flex flex-column">
-          <span class="mb-2">대대별 성적확인내역</span>
-          <span style="color: red; margin-left: 10px;">상세조회할 내역을 클릭하세요</span>
-          <div id="assessmentStatusCheckTask-myContainer02" class="d-flex flex-column">
-            <div id="assessmentStatusCheckTask-myGrid02" class="slick-container alpine-theme"></div>
-          </div>
-        </div>
-        
-        <!-- 오른쪽 컨테이너2 -->
-        <div class="col-md-6 d-flex flex-column">
-          <span class="mb-2">후보생별 성적확인내역</span>
-          <div class="col-sm text-end" id="rowCnt02">총 0 건</div>
-          <div id="assessmentStatusCheckTask-myContainer03" class="d-flex flex-column">
-            <div id="assessmentStatusCheckTask-myGrid03" class="slick-container alpine-theme"></div>
-          </div>
-        </div>
-      </div>
+    
+    
+    
+    
+    
+      
+      
+      <div class="card mb-1">
+		<div class="card-body" style="padding: 8px;">
+			<div class="row">
+				<div class="col-sm-3">
+					<div class="row align-items-center mb-2">
+						<div class="col-sm-6 d-flex">
+							<div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
+							<div class="ms-1">과목별 성적확인현황</div>
+						</div>
+						<div class="col-sm text-end" id="rowCnt01">총 0 건</div>
+					</div>
+					<div class="row align-items-center">
+						<div class="col-sm-12 d-flex" id="assessmentStatusCheckTask-myContainer01">
+							<div id="assessmentStatusCheckTask-myGrid01" class="slick-container alpine-theme"></div>
+						</div>
+					</div>
+				</div>
+				<div class="col-sm-9">
+					<div class="row align-items-center mb-2">
+						<div class="col-sm-6 d-flex">
+							<div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
+							<div class="ms-1">대대별 성적확인내역</div>
+						</div>
+						<span style="color: red; margin-left: 10px;">상세조회할 내역을 클릭하세요</span>
+					</div>
+					<div class="row align-items-center mb-2">
+						<div class="row">
+							<div class="col-sm-12" id="assessmentStatusCheckTask-myContainer02">
+								<div id="assessmentStatusCheckTask-myGrid02" class="slick-container alpine-theme"></div>
+							</div>
+						</div>
+					</div>
+					<div class="row align-items-center mb-2">
+						<div class="col-sm-6 d-flex">
+							<div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
+							<div class="ms-1">후보생별 성적확인내역</div>
+						</div>
+						<div class="col-sm text-end" id="rowCnt02">총 0 건</div>
+					</div>
+					<div class="row align-items-center mb-2">
+						<div class="row">
+							<div class="col-sm-12" id="assessmentStatusCheckTask-myContainer03">
+								<div id="assessmentStatusCheckTask-myGrid03" class="slick-container alpine-theme"></div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>		
+
+		
     </div>
   </div>
 </div>

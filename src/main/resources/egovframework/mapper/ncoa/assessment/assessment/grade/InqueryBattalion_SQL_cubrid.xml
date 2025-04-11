@@ -86,8 +86,8 @@
 				</if>
 				   and HD.IPGYO_YN = 'Y'
 				   and HD.IPGYO_SANGTAE not in ('01', '02')
-			    <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hakbeon)">
-					 and case when HD.IPGYO_SANGTAE = '91' then 'Y' else 'N' end like decode(#{s_toesoYn}, 'Y', '%', 'N')
+			    <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_toesoYn)">
+					  AND CASE WHEN TO_CHAR(HD.IPGYO_SANGTAE) = '91' THEN 'Y' ELSE 'N' END = #{s_toesoYn}
 				</if>
 				order by HD.PS_DAEDAE
 				        ,HD.GYOBEON
@@ -170,8 +170,8 @@
 				</if>
 			   and HD.IPGYO_YN = 'Y'
 			   and HD.IPGYO_SANGTAE not in ('01', '02')
-			    <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hakbeon)">
-					 and case when HD.IPGYO_SANGTAE = '91' then 'Y' else 'N' end like decode(#{s_toesoYn}, 'Y', '%', 'N')
+			    <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_toesoYn)">
+					 AND CASE WHEN TO_CHAR(HD.IPGYO_SANGTAE) = '91' THEN 'Y' ELSE 'N' END = #{s_toesoYn}
 				</if>
 			union all
 			select SS.NYEONDO

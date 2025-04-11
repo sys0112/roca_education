@@ -28,76 +28,76 @@
 	
 	
 	<div class="card mb-1">
-		<div class="card-body d-flex flex-row gap-4" style="padding: 8px;">
-			<!-- 좌측 -->
-			<div class="d-flex flex-column align-items-left gap-2">
-				<!-- 윗줄 -->
-				<div class="d-flex flex-column gap-2 w-80">
-				  <!-- 첫 번째 줄 -->
-				  <div class="d-flex flex-row align-items-center flex-wrap gap-2 w-100">
-				    <div class="col-4 d-flex gap-2">
-				      <input type="number" size="4" maxlength="4" value="${SYSDATE.substring(0, 4)}" class="form-control form-control-sm text-center" name="s_year" id="s_year" title="연도 입력" />
-				      <select class="form-select form-select-sm" name="s_gwajeongGb" id="s_gwajeongGb" title="과정구분 선택">
-				        <option value="" disabled selected hidden>과정구분</option>
-				      </select>
-				      <select class="form-select form-select-sm" name="s_hunryeonChasu" id="s_hunryeonChasu" title="훈련명 선택">
-				        <option value="" disabled selected hidden>훈련명</option>
-				      </select>
-				    </div>
-				     <div class="col-4 d-flex gap-2">
-				      <select class="form-select form-select-sm" name="s_gwonyeokGb" id="s_gwonyeokGb" title="권역구분 선택">
-				        <option value="" disabled selected hidden>권역구분</option>
-				      </select>
-				    </div>
-				    <div class="col-md-1 d-flex align-items-center gap-2">
-						<label class="form-label text-nowrap" style="margin-bottom: 0;">학군단</label>
-						<select class="form-select form-select-sm" name="s_hakgundanCd" id="s_hakgundanCd" title="학군단 선택">
-				        </select>
-					</div>
-				  </div>
-				
-				  <!-- 두 번째 줄 -->
-				</div>
-				
-			</div>   
-			<!-- 조회 버튼 영역 -->
-			<div class="d-flex align-items-start">
-				<button type="button" class="btn btn-sm btn-outline-primary"
-					id="btnSelect01">
-					<i class="bx bx-search"></i> 조회
-				</button>
-				<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnExcel01"><i class="bx bx-spreadsheet"></i>엑셀</button>
-			</div>
+			<div class="card-body">
+		  <div class="row">
+		    <!-- 좌측 입력 필드 -->
+		    <div class="col-md-10">
+		      <div class="row g-2">
+		        <!-- 1행 -->
+		        <div class="col-auto">
+		          <input type="number" maxlength="4" value="${SYSDATE.substring(0, 4)}"
+		                 class="form-control form-control-sm text-center" name="s_year" id="s_year" title="연도 입력" style="width: 120px;" />
+		        </div>
+		        <div class="col-auto">
+		          <select class="form-select form-select-sm" name="s_gwajeongGb" id="s_gwajeongGb" title="과정구분 선택" style="width: 140px;">
+		            <option value="" disabled selected hidden>과정구분</option>
+		          </select>
+		        </div>
+		
+		        <!-- 2행 -->
+		        <div class="col-auto">
+		          <select class="form-select form-select-sm" name="s_hunryeonChasu" id="s_hunryeonChasu" title="훈련명 선택" style="width: 140px;">
+		            <option value="" disabled selected hidden>훈련명</option>
+		          </select>
+		        </div>
+		        <div class="col-auto">
+		          <select class="form-select form-select-sm" name="s_gwonyeokGb" id="s_gwonyeokGb" title="권역구분" style="width: 100px;">
+		            <option value="" disabled selected hidden>권역구분</option>
+		          </select>
+		        </div>
+		
+		        <!-- 3행 -->
+		        <div class="col-auto">
+		          <select class="form-select form-select-sm" name="s_hakgundanCd" id="s_hakgundanCd" title="학군단" style="width: 100px;">
+		            <option value="" disabled selected hidden>학군단</option>
+		          </select>
+		        </div>
+		      </div>
+		    </div>
+		
+		    <!-- 버튼 -->
+		    <div class="col-md-2 d-flex align-items-start justify-content-end">
+		      <button type="button" class="btn btn-sm btn-primary" id="btnSelect01">
+		        <i class="bx bx-search"></i> 조회
+		      </button>
+		      <button type="button" class="btn btn-sm btn-primary" id="btnExcel01">
+		        <i class="bx bx-search"></i> 엑셀
+		      </button>
+		    </div>
+		  </div>
 		</div>
 	</div>
 	
-	  <!-- 평가과목 -->
-  <div class="col-12">
+	
+<div class="col-12">
     <div class="card mb-1">
       <div class="card-body" style="padding: 8px;">
         <div class="row align-items-center mb-2">
           <div class="col-12 d-flex">
             <div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
             <div class="ms-1">학군단 합산성적보고서 (중도퇴소자, 귀교자는 제외됩니다)</div>
+            <div class="col-sm text-end" id="rowCnt01">총 0 건</div>
           </div>
         </div>
-        <div class="row">
-		  <!-- 왼쪽 컨테이너 -->
-		  <div class="col-sm-8 d-flex flex-column">
-		    <!-- 첫 번째 리스트 -->
-		    <div id="assessmentInqueryRntc-myContainer01" class="d-flex flex-column">
-		      <div id="assessmentInqueryRntc-myGrid01" class="slick-container alpine-theme"></div>
-		    </div>
-		  </div>
-		
-		  <!-- 오른쪽 여백 영역 (필요한 경우 추가) -->
-		  <div class="col-sm-4"></div>
-		</div>
-
-        
+        <div class="row align-items-center">
+          <div class="col-sm d-flex" id="assessmentInqueryRntc-myContainer01">
+            <div id="assessmentInqueryRntc-myGrid01" class="slick-container alpine-theme"></div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
+	
 </div>
 
 
@@ -251,14 +251,14 @@ var assessmentInqueryRntc = {
 
     // Define the columns to match the fields in the resultList
     assessmentInqueryRntc.columns01 = [
-    	{ id: "no", name: "No.", field: "no", minWidth: 60, cssClass: "text-center", resizable: false, sortable: false, editor: Slick.Editors.Text },
-    	{ id: "gwonyeokGb", name: "권역구분", field: "gwonyeokGb", minWidth: 60, cssClass: "text-center", resizable: false, sortable: false, editor: Slick.Editors.Text },
-    	{ id: "hakgundanNm", name: "학군단", field: "hakgundanNm", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
-    	{ id: "inwon", name: "인원", field: "inwon", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
-    	{ id: "allAvg", name: "전체평균", field: "allAvg", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
-    	{ id: "gAvg", name: "권역평균", field: "gAvg", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
-    	{ id: "hAvg", name: "학군단평균", field: "hAvg", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
-    	{ id: "hRank", name: "순위", field: "hRank", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
+    	{ id: "no", name: "No.", field: "no", minWidth: 60, cssClass: "text-center", resizable: false, sortable: false },
+    	{ id: "gwonyeokGb", name: "권역구분", field: "gwonyeokGb", minWidth: 60, cssClass: "text-center", resizable: false, sortable: false },
+    	{ id: "hakgundanNm", name: "학군단", field: "hakgundanNm", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false },
+    	{ id: "inwon", name: "인원", field: "inwon", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false },
+    	{ id: "allAvg", name: "전체평균", field: "allAvg", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false },
+    	{ id: "gAvg", name: "권역평균", field: "gAvg", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false },
+    	{ id: "hAvg", name: "학군단평균", field: "hAvg", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false },
+    	{ id: "hRank", name: "순위", field: "hRank", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false },
 	];
 
     // Instantiate SlickGrid and SlickDataView
@@ -275,6 +275,20 @@ var assessmentInqueryRntc = {
         minWidth: 300
     });
     assessmentInqueryRntc.grid01.registerPlugin(assessmentInqueryRntc.resizer01);
+    
+    // 총 건수 초기화
+    $('#assessmentInqueryRntc').find('#rowCnt01').text("총 0 건");
+ 	
+  	//---------------------------------------------------
+	// 그리드 이벤트 처리
+	//---------------------------------------------------
+	assessmentInqueryRntc.dataView01.onRowsOrCountChanged.subscribe(function (e, args) {
+	assessmentInqueryRntc.grid01.updateRowCount();
+	assessmentInqueryRntc.grid01.render();
+		
+		// 총 건수 표시
+		$('#assessmentInqueryRntc').find('#rowCnt01').text("총 " + args.itemCount + " 건");
+	});
 	},
 	
 	
