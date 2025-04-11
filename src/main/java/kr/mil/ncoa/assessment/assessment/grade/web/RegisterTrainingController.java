@@ -47,20 +47,30 @@ public class RegisterTrainingController {
         return "assessment/assessment/grade/registerTraining";
     }
 
-	// @RequestMapping(value ="/assessment/assessment/grade/selectTrainingList.do")
-	// public @ResponseBody ReturnHashMap selectTrainingList(ParamMap paramMap) {
-	// 	ReturnHashMap resultMap = new ReturnHashMap();
+	@RequestMapping(value ="/assessment/assessment/grade/registerTraining/selectSubjectList.do")
+	public @ResponseBody ReturnHashMap selectSubjectList(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
 
-	// 	// 사용자권한 처리
-	// 	//		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
-	// 	//		if (!isAuthenticated) {
-	// 	//			resultMap.put("resultCode", "-9999");
-	// 	//			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
-	// 	//			return resultMap;
-	// 	//		}
-		
-	// 	resultMap = registerTrainingService.selectTrainingList(paramMap);
-		
-	// 	return resultMap;
-	// }
+		resultMap = registerTrainingService.selectSubjectList(paramMap);
+
+		return resultMap;
+	}
+
+	@RequestMapping(value ="/assessment/assessment/grade/registerTraining/selectRankList.do")
+	public @ResponseBody ReturnHashMap selectRankList(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		resultMap = registerTrainingService.selectRankList(paramMap);
+
+		return resultMap;
+	}
+
+	@RequestMapping(value ="/assessment/assessment/grade/registerTraining/selectFormData.do")
+	public @ResponseBody ReturnHashMap selectFormData(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		resultMap = registerTrainingService.selectFormData(paramMap);
+
+		return resultMap;
+	}
 }

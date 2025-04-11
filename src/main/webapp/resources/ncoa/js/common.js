@@ -1181,7 +1181,7 @@ function setOnchangeListner(pageId,item03){
     function loadTraining(){
         $(pageId).find('#s_hunryeonChasu').empty();
         $(pageId).find('#s_hunryeonChasu').setCommonCodeList({
-            url: contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do",
+            url: contextRoot + "/common/selectTrainingSubjectList.do",
             valueField: 'chasu',
             labelField: 'hunryeonNm',
             s_year: $(pageId).find("#s_year").val(),
@@ -1269,7 +1269,7 @@ function hideInputForm(pageId){
 	$(pageId).find("#scoreForm, #gradeForm, #standardForm, #plusMinusForm").css("visibility", "hidden").find("*").css("visibility", "hidden");
 }
 
-//세부과제 목록 slick grid 그리기
+//세부과제 목록 BOX 그리기
 function sebuSubjectOnclickEvent(pageId,item) {
 	// 기존 텍스트 설정
 	$(pageId).find("#pyeonggaNaeyong").text(item.pyeonggaNaeyong);

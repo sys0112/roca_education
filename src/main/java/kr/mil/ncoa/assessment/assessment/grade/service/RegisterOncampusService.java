@@ -23,28 +23,15 @@ public class RegisterOncampusService {
     @Autowired
     private CommonDao commonDao;
 
-    private final String SQLNAMESPACE = "assessment.assessment.grade.registerOncampus";
-
-    // 권역구분 목록 조회
-    public ReturnHashMap selectGunyeokList(ParamMap paramMap) {
-        ReturnHashMap resultMap = new ReturnHashMap();
-        List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectGunyeokList", paramMap);
-        resultMap.put("resultList", resultList);
-        return resultMap;
-    }
-
-    // 학군단 목록 조회
-    public ReturnHashMap selectHakgundanList(ParamMap paramMap) {
-        ReturnHashMap resultMap = new ReturnHashMap();
-        List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectHakgundanList", paramMap);
-        resultMap.put("resultList", resultList);
-        return resultMap;
-    }
+    private final String SQLNAMESPACE = "assessment.assessment.grade.registerOncampus.";
     
-    public ReturnHashMap selectCandidatorList(ParamMap paramMap) {
+    public ReturnHashMap selectSubjectList(ParamMap paramMap) {
         ReturnHashMap resultMap = new ReturnHashMap();
-        List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectCandidatorList", paramMap);
+
+        List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectSubjectList", paramMap);
+
         resultMap.put("resultList", resultList);
+
         return resultMap;
     }
 }

@@ -40,16 +40,25 @@
 					<div
 						class="d-flex flex-row align-items-center flex-wrap gap-2 w-100">
 						<div class="col-4 d-flex gap-2">
-							<input type="number" size="4" maxlength="4" value="${SYSDATE.substring(0, 4)}" class="form-control form-control-sm text-center" name="s_year" id="s_year" title="연도 입력" />
-							<select class="form-select form-select-sm" name="s_gwajeongGb" id="s_gwajeongGb" title="과정구분 선택">
+							<input type="number" size="4" maxlength="4"
+								value="${SYSDATE.substring(0, 4)}"
+								class="form-control form-control-sm text-center" name="s_year"
+								id="s_year" title="연도 입력" /> <select
+								class="form-select form-select-sm" name="s_gwajeongGb"
+								id="s_gwajeongGb" title="과정구분 선택">
 							</select>
 						</div>
 						<div class="d-flex align-items-center gap-2 flex-fill">
-							<input type="text" class="form-control form-control-sm" name="s_userId" id="s_userId" placeholder="사용자 아이디" title="사용자 아이디">
-							<button type="button" class="btn btn-sm btn-outline-primary" id="btnSelect01">
+							<input type="text" class="form-control form-control-sm"
+								name="s_userId" id="s_userId" placeholder="사용자 아이디"
+								title="사용자 아이디">
+							<button type="button" class="btn btn-sm btn-outline-primary"
+								id="btnSelect01">
 								<i class="bx bx-search"></i>
 							</button>
-							<input type="text" class="form-control form-control-sm" name="s_userNm" id="s_userNm" placeholder="사용자 이름" title="사용자 이름" readonly disabled tabindex="-1">
+							<input type="text" class="form-control form-control-sm"
+								name="s_userNm" id="s_userNm" placeholder="사용자 이름"
+								title="사용자 이름" readonly disabled tabindex="-1">
 						</div>
 					</div>
 				</div>
@@ -57,15 +66,20 @@
 				<div
 					class="d-flex flex-row align-items-center flex-wrap gap-2 w-100">
 					<div class="col-sm-4">
-						<select class="form-select form-select-sm" name="s_hunryeonChasu" id="s_hunryeonChasu" title="훈련명 선택">
+						<select class="form-select form-select-sm" name="s_hunryeonChasu"
+							id="s_hunryeonChasu" title="훈련명 선택">
 						</select>
 					</div>
 					<div class="d-flex flex-row col-4 flex-fill gap-2">
-						<input type="text" class="form-control form-control-sm" name="s_gwamokCd" id="s_gwamokCd" placeholder="과목코드" title="과목코드" >
-						<button type="button" class="btn btn-sm btn-outline-primary" id="btnSelect02">
+						<input type="text" class="form-control form-control-sm"
+							name="s_gwamokCd" id="s_gwamokCd" placeholder="과목코드" title="과목코드">
+						<button type="button" class="btn btn-sm btn-outline-primary"
+							id="btnSelect02">
 							<i class="bx bx-search"></i>
 						</button>
-						<input type="text" class="form-control form-control-sm" name="s_gwamokNm" id="s_gwamokNm" placeholder="과목 이름" title="과목 이름" readonly disabled tabindex="-1">
+						<input type="text" class="form-control form-control-sm"
+							name="s_gwamokNm" id="s_gwamokNm" placeholder="과목 이름"
+							title="과목 이름" readonly disabled tabindex="-1">
 					</div>
 				</div>
 			</div>
@@ -79,7 +93,7 @@
 		</div>
 	</div>
 	<!-- 리스트 영역 -->
-	<div class="card mb-1">
+	<div class="card mb-1" style="height: 300px;">
 		<div class="card-body d-flex flex-row gap-2" style="padding: 8px;">
 			<div class="card col-sm-6 overflow-scroll gap-2"
 				style="height: 200px; padding: 8px; margin-bottom: 0">
@@ -95,7 +109,8 @@
 					<div class="col-sm text-end w-10" id="rowCnt01">총 0 건</div>
 				</div>
 				<div class="row align-items-center">
-					<div class="col-sm-12" id="assessmentRegisterTraining-myContainer01">
+					<div class="col-sm-12"
+						id="assessmentRegisterTraining-myContainer01">
 						<div id="assessmentRegisterTraining-myGrid01"
 							class="slick-container alpine-theme"></div>
 					</div>
@@ -113,7 +128,8 @@
 					</div>
 				</div>
 				<div class="row align-items-center">
-					<div class="col-sm-12" id="assessmentRegisterTraining-myContainer02">
+					<div class="col-sm-12"
+						id="assessmentRegisterTraining-myContainer02">
 						<div id="assessmentRegisterTraining-myGrid02"
 							class="slick-container alpine-theme"></div>
 					</div>
@@ -123,7 +139,9 @@
 	</div>
 	<!-- 평가상세 -->
 	<div class="card mb-1 w-100" style="height: 120px;">
-		<div class="card-body d-flex align-items-center justify-content-center" style="padding:0;">
+		<div
+			class="card-body d-flex align-items-center justify-content-center"
+			style="padding: 0;">
 			<div class="row g-0 w-100 h-100">
 				<!-- 왼쪽 열 -->
 				<div class="col-4 pe-2 d-flex flex-column gap-1">
@@ -132,10 +150,9 @@
 						<div
 							class="col-4 fw-bold d-flex align-items-center justify-content-center"
 							style="background-color: #cfe2ff;">평가내용</div>
-						<div class="col-8 d-flex align-items-start ps-2 py-1" style="height: 100px;">
-							<div
-								id="pyeonggaNaeyong"
-								class="w-100 h-100"
+						<div class="col-8 d-flex align-items-start ps-2 py-1"
+							style="height: 100px;">
+							<div id="pyeonggaNaeyong" class="w-100 h-100"
 								style="overflow-y: auto; white-space: pre-wrap; padding: 5px; box-sizing: border-box;">
 							</div>
 						</div>
@@ -156,28 +173,34 @@
 								<div class="d-flex align-items-center flex-grow-1">
 									<div class="d-flex gap-4  flex-ROW">
 										<div class="form-check">
-											<input type="checkbox" class="form-check-input" style="box-sizing: border-box;">
-											<label class="form-check-label ms-2">L&T</label>
+											<input type="checkbox" class="form-check-input"
+												style="box-sizing: border-box;"> <label
+												class="form-check-label ms-2">L&T</label>
 										</div>
 										<div class="form-check">
-											<input type="checkbox" class="form-check-input" style="box-sizing: border-box;">
-											<label class="form-check-label ms-2">행동화</label>
+											<input type="checkbox" class="form-check-input"
+												style="box-sizing: border-box;"> <label
+												class="form-check-label ms-2">행동화</label>
 										</div>
 										<div class="form-check">
-											<input type="checkbox" class="form-check-input" style="box-sizing: border-box;">
-											<label class="form-check-label ms-2">토의</label>
+											<input type="checkbox" class="form-check-input"
+												style="box-sizing: border-box;"> <label
+												class="form-check-label ms-2">토의</label>
 										</div>
 										<div class="form-check">
-											<input type="checkbox" class="form-check-input" style="box-sizing: border-box;">
-											<label class="form-check-label ms-2">과제물</label>
+											<input type="checkbox" class="form-check-input"
+												style="box-sizing: border-box;"> <label
+												class="form-check-label ms-2">과제물</label>
 										</div>
 										<div class="form-check">
-											<input type="checkbox" class="form-check-input" style="box-sizing: border-box;">
-											<label class="form-check-label ms-2">요약</label>
+											<input type="checkbox" class="form-check-input"
+												style="box-sizing: border-box;"> <label
+												class="form-check-label ms-2">요약</label>
 										</div>
 										<div class="form-check">
-											<input type="checkbox" class="form-check-input" style="box-sizing: border-box;">
-											<label class="form-check-label ms-2">후행평가</label>
+											<input type="checkbox" class="form-check-input"
+												style="box-sizing: border-box;"> <label
+												class="form-check-label ms-2">후행평가</label>
 										</div>
 									</div>
 								</div>
@@ -190,26 +213,30 @@
 								<label
 									class="fw-bold d-flex align-items-center justify-content-center h-100"
 									style="background-color: #cfe2ff; width: 115px; box-sizing: border-box;">평가배점</label>
-								<div class="d-flex align-items-center justify-content-center flex-grow-1">
-									<span id = "baejeom" class="ms-2"></span>
+								<div
+									class="d-flex align-items-center justify-content-center flex-grow-1">
+									<span id="baejeom" class="ms-2"></span>
 								</div>
 							</div>
 							<div class="col-4 d-flex align-items-center h-100 flex-nowrap">
 								<label
 									class="fw-bold d-flex align-items-center justify-content-center h-100"
 									style="background-color: #cfe2ff; width: 115px; box-sizing: border-box;">평가방법</label>
-								<div class="d-flex align-items-center justify-content-center flex-grow-1">
-									<span id = "panjeongMethod" style="border: none; box-sizing: border-box;"> </span>
+								<div
+									class="d-flex align-items-center justify-content-center flex-grow-1">
+									<span id="panjeongMethod"
+										style="border: none; box-sizing: border-box;"> </span>
 								</div>
 							</div>
 							<div class="col-4 d-flex align-items-center h-100 flex-nowrap">
 								<label
 									class="fw-bold d-flex align-items-center justify-content-center h-100 gap-2"
 									style="background-color: #cfe2ff; width: 115px; box-sizing: border-box;">가감점사용</label>
-								<div class="d-flex align-items-center justify-content-center flex-grow-1 gap-2">
-									<input type="checkbox" class="form-check-input"
-										id="gamjeomUse" style="box-sizing: border-box;">
-									<span id = "gamjeomUseNm" style="box-sizing: border-box;"></span>
+								<div
+									class="d-flex align-items-center justify-content-center flex-grow-1 gap-2">
+									<input type="checkbox" class="form-check-input" id="gamjeomUse"
+										style="box-sizing: border-box;"> <span
+										id="gamjeomUseNm" style="box-sizing: border-box;"></span>
 								</div>
 							</div>
 						</div>
@@ -220,7 +247,8 @@
 								<label
 									class="fw-bold d-flex align-items-center justify-content-center h-100"
 									style="background-color: #cfe2ff; width: 115px; box-sizing: border-box;">평가구분</label>
-								<div class="d-flex align-items-center justify-content-center flex-grow-1">
+								<div
+									class="d-flex align-items-center justify-content-center flex-grow-1">
 									<span id="pyeonggaGb"></span>
 								</div>
 							</div>
@@ -228,7 +256,8 @@
 								<label
 									class="fw-bold d-flex align-items-center justify-content-center h-100"
 									style="background-color: #cfe2ff; width: 115px; box-sizing: border-box;">입력방법</label>
-								<div class="d-flex align-items-center justify-content-center flex-grow-1">
+								<div
+									class="d-flex align-items-center justify-content-center flex-grow-1">
 									<span id="inputMethodNm"></span>
 								</div>
 							</div>
@@ -236,7 +265,8 @@
 								<label
 									class="fw-bold d-flex align-items-center justify-content-center h-100"
 									style="background-color: #cfe2ff; width: 115px; box-sizing: border-box;">가감점기준</label>
-									<div class="d-flex align-items-center justify-content-center flex-grow-1">
+								<div
+									class="d-flex align-items-center justify-content-center flex-grow-1">
 									<span id="gamjeomScore"></span>
 								</div>
 							</div>
@@ -247,35 +277,48 @@
 		</div>
 	</div>
 	<!-- todo id name s_gwajeongGb-->
-	<div class="card card-body d-flex flex-row align-items-center justify-content-center gap-4 mb-2 w-100" style="overflow: visible !important;position: relative !important;z-index: 10;">
+	<div
+		class="card card-body d-flex flex-row align-items-center justify-content-center gap-4 mb-2 w-100"
+		style="overflow: visible !important; position: relative !important; z-index: 10;">
 		<div class="col-md-1 d-flex align-items-center gap-2">
 			<label class="form-label text-nowrap" style="margin-bottom: 0;">교육대대</label>
-			<select class="form-select form-select-sm w-100" name="s_psDaedae" id="s_psDaedae" title="교육대대">
+			<select class="form-select form-select-sm w-100" name="s_psDaedae"
+				id="s_psDaedae" title="교육대대">
 			</select>
 		</div>
 		<div class="col-md-1 d-flex align-items-center gap-2">
 			<label class="form-label text-nowrap" style="margin-bottom: 0;">중대</label>
-			<select class="form-select form-select-sm w-100" style="max-width: 300px;" name="s_psJungdae" id="s_psJungdae" title="중대">
+			<select class="form-select form-select-sm w-100"
+				style="max-width: 300px;" name="s_psJungdae" id="s_psJungdae"
+				title="중대">
 			</select>
 		</div>
 		<div class="col-md-1 d-flex align-items-center gap-2">
 			<label class="form-label text-nowrap" style="margin-bottom: 0;">소대</label>
-			<select class="form-select form-select-sm w-100" style="max-width: 300px;" name="s_psSodae" id="s_psSodae" title="소대">
+			<select class="form-select form-select-sm w-100"
+				style="max-width: 300px;" name="s_psSodae" id="s_psSodae" title="소대">
 			</select>
 		</div>
 		<div class="col-md-1 d-flex align-items-center gap-2">
 			<label class="form-label text-nowrap" style="margin-bottom: 0;">분대</label>
-			<select class="form-select form-select-sm w-100" style="max-width: 300px;" name="s_psBundae" id="s_psBundae" title="분대">
+			<select class="form-select form-select-sm w-100"
+				style="max-width: 300px;" name="s_psBundae" id="s_psBundae"
+				title="분대">
 			</select>
 		</div>
-		<div class="col-md-1 d-flex align-items-center gap-2" style ="max-width: 200px;">
+		<div class="col-md-1 d-flex align-items-center gap-2"
+			style="max-width: 200px;">
 			<label class="form-label text-nowrap" style="margin-bottom: 0;"">제출여부</label>
-			<select class="form-select form-select-sm w-100" style="max-width: 300px;" name="s_submitYn" id="s_submitYn" title="제출여부">
+			<select class="form-select form-select-sm w-100"
+				style="max-width: 300px;" name="s_submitYn" id="s_submitYn"
+				title="제출여부">
 			</select>
 		</div>
-		<div class="col-md-1 d-flex align-items-center gap-1" style="max-width: 200px;">
-			<input type="checkbox" class="form-check-input" id="yeoloeYn" name="yeoloeYn">
-			<label class="form-label text-nowrap" style="margin-bottom: 0;">열외자만 보기</label>
+		<div class="col-md-1 d-flex align-items-center gap-1"
+			style="max-width: 200px;">
+			<input type="checkbox" class="form-check-input" id="yeoloeYn"
+				name="yeoloeYn"> <label class="form-label text-nowrap"
+				style="margin-bottom: 0;">열외자만 보기</label>
 		</div>
 		<div class="col-auto">
 			<button type="button" class="btn btn-sm btn-outline-primary w-10"
@@ -295,67 +338,129 @@
 				</div>
 				<div class="col-sm-6 d-flex">
 					<div class="d-flex align-items-center gap-4">
-						<div class=" col-sm-auto d-flex align-items-center gap-2 font-14 text-primary" id="scoreForm">
-							<div class="font-14 text-warning"><i class="bx bx-radio-circle"></i></div>
-							<label class="form-label" style="width:200px; margin-bottom: 0; text-align:center; color:black;">점수입력</label>
-							<input type="text" class="form-control form-control-sm" placeholder="" name="standartInput" id="standartInput" title="점수 입력" />
-							<div class="col-sm-auto text-end">
-								<button type="button" class="font-14 btn btn-sm btn-outline-primary" id=""><i class="bx bx-layer-plus"></i>일괄적용</button>
+						<div
+							class=" col-sm-auto d-flex align-items-center gap-2 font-14 text-primary"
+							id="scoreForm">
+							<div class="font-14 text-warning">
+								<i class="bx bx-radio-circle"></i>
 							</div>
-							<div class="font-14 text-warning"><i class="bx bx-radio-circle"></i></div>
-							<label class="form-label" style="width:150px; margin-bottom: 0; text-align:center; color:black;">가감점</label>
-							<input type="text" class="form-control form-control-sm" placeholder="" name="" id="" title="" />
+							<label class="form-label"
+								style="width: 200px; margin-bottom: 0; text-align: center; color: black;">점수입력</label>
+							<input type="text" class="form-control form-control-sm"
+								placeholder="" name="standartInput" id="standartInput"
+								title="점수 입력" />
 							<div class="col-sm-auto text-end">
-								<button type="button" class="font-14 btn btn-sm btn-outline-primary" id=""><i class="bx bx-layer-plus"></i>일괄적용</button>
+								<button type="button"
+									class="font-14 btn btn-sm btn-outline-primary" id="">
+									<i class="bx bx-layer-plus"></i>일괄적용
+								</button>
+							</div>
+							<div class="font-14 text-warning">
+								<i class="bx bx-radio-circle"></i>
+							</div>
+							<label class="form-label"
+								style="width: 150px; margin-bottom: 0; text-align: center; color: black;">가감점</label>
+							<input type="text" class="form-control form-control-sm"
+								placeholder="" name="" id="" title="" />
+							<div class="col-sm-auto text-end">
+								<button type="button"
+									class="font-14 btn btn-sm btn-outline-primary" id="">
+									<i class="bx bx-layer-plus"></i>일괄적용
+								</button>
 							</div>
 						</div>
- 						
-						<div class=" col-sm-auto d-flex align-items-center gap-2 font-14 text-primary" id="gradeForm">
-							<div class="font-14 text-warning"><i class="bx bx-radio-circle"></i></div>
-							<label class="form-label" style="width:200px; margin-bottom: 0; text-align:center; color:black;">등급입력</label>
-							<select class="form-select form-select-sm" name="gradeInput" id="gradeInput">
+
+						<div
+							class=" col-sm-auto d-flex align-items-center gap-2 font-14 text-primary"
+							id="gradeForm">
+							<div class="font-14 text-warning">
+								<i class="bx bx-radio-circle"></i>
+							</div>
+							<label class="form-label"
+								style="width: 200px; margin-bottom: 0; text-align: center; color: black;">등급입력</label>
+							<select class="form-select form-select-sm" name="gradeInput"
+								id="gradeInput">
 							</select>
 							<div class="col-sm-auto text-end">
-								<button type="button" class="font-14 btn btn-sm btn-outline-primary" id=""><i class="bx bx-layer-plus"></i>일괄적용</button>
+								<button type="button"
+									class="font-14 btn btn-sm btn-outline-primary" id="">
+									<i class="bx bx-layer-plus"></i>일괄적용
+								</button>
 							</div>
-							<div class="font-14 text-warning"><i class="bx bx-radio-circle"></i></div>
-							<label class="form-label" style="width:150px; margin-bottom: 0; text-align:center; color:black;">가감점</label>
-							<input type="text" class="form-control form-control-sm" placeholder="" name="" id="" />
+							<div class="font-14 text-warning">
+								<i class="bx bx-radio-circle"></i>
+							</div>
+							<label class="form-label"
+								style="width: 150px; margin-bottom: 0; text-align: center; color: black;">가감점</label>
+							<input type="text" class="form-control form-control-sm"
+								placeholder="" name="" id="" />
 							<div class="col-sm-auto text-end">
-								<button type="button" class="font-14 btn btn-sm btn-outline-primary" id=""><i class="bx bx-layer-plus"></i>일괄적용</button>
+								<button type="button"
+									class="font-14 btn btn-sm btn-outline-primary" id="">
+									<i class="bx bx-layer-plus"></i>일괄적용
+								</button>
 							</div>
 						</div>
-						
-						<div class=" col-sm-auto d-flex align-items-center gap-2 font-14 text-primary" id="standardForm">
-							<div class="font-14 text-warning"><i class="bx bx-radio-circle"></i></div>
-							<label class="form-label" style="width:200px; margin-bottom: 0; text-align:center; color:black;">기준 입력</label>
-							<input type="text" class="form-control form-control-sm" placeholder="" name="standartInput" id="standartInput" title="기준 입력" />
-							<div class="col-sm-auto text-end">
-								<button type="button" class="font-14 btn btn-sm btn-outline-primary" id=""><i class="bx bx-layer-plus"></i>일괄적용</button>
+
+						<div
+							class=" col-sm-auto d-flex align-items-center gap-2 font-14 text-primary"
+							id="standardForm">
+							<div class="font-14 text-warning">
+								<i class="bx bx-radio-circle"></i>
 							</div>
-							<div class="font-14 text-warning"><i class="bx bx-radio-circle"></i></div>
-							<label class="form-label" style="width:200px; margin-bottom: 0; text-align:center; color:black;">가감점</label>
-							<input type="text" class="form-control form-control-sm" placeholder="" name="" id="" />
+							<label class="form-label"
+								style="width: 200px; margin-bottom: 0; text-align: center; color: black;">기준
+								입력</label> <input type="text" class="form-control form-control-sm"
+								placeholder="" name="standartInput" id="standartInput"
+								title="기준 입력" />
 							<div class="col-sm-auto text-end">
-								<button type="button" class="font-14 btn btn-sm btn-outline-primary" id=""><i class="bx bx-layer-plus"></i>일괄적용</button>
+								<button type="button"
+									class="font-14 btn btn-sm btn-outline-primary" id="">
+									<i class="bx bx-layer-plus"></i>일괄적용
+								</button>
+							</div>
+							<div class="font-14 text-warning">
+								<i class="bx bx-radio-circle"></i>
+							</div>
+							<label class="form-label"
+								style="width: 200px; margin-bottom: 0; text-align: center; color: black;">가감점</label>
+							<input type="text" class="form-control form-control-sm"
+								placeholder="" name="" id="" />
+							<div class="col-sm-auto text-end">
+								<button type="button"
+									class="font-14 btn btn-sm btn-outline-primary" id="">
+									<i class="bx bx-layer-plus"></i>일괄적용
+								</button>
 							</div>
 						</div>
 					</div>
 				</div>
 				<div class="col-sm-5 text-end">
-					<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnSave01"><i class="bx bx-save"></i>저장</button>
-					<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnDelete01"><i class="bx bx-eraser"></i>삭제</button>
-					<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnPubilc01"><i class="bx bx-book-add"></i>공개</button>
-					<label class="col-sm text-end" id="rowCnt01" style="margin-left :20px">총 0 건</label>
+					<button type="button"
+						class="font-14 btn btn-sm btn-outline-primary" id="btnSave01">
+						<i class="bx bx-save"></i>저장
+					</button>
+					<button type="button"
+						class="font-14 btn btn-sm btn-outline-primary" id="btnDelete01">
+						<i class="bx bx-eraser"></i>삭제
+					</button>
+					<button type="button"
+						class="font-14 btn btn-sm btn-outline-primary" id="btnPubilc01">
+						<i class="bx bx-book-add"></i>공개
+					</button>
+					<label class="col-sm text-end" id="rowCnt01"
+						style="margin-left: 20px">총 0 건</label>
 				</div>
 			</div>
 
 			<div class="row align-items-center">
-				<div class="col-sm d-flex" id="assessmentRegisterTraining-myContainer03">
+				<div class="col-sm d-flex"
+					id="assessmentRegisterTraining-myContainer03">
 					<div id="assessmentRegisterTraining-myGrid03"
 						class="slick-container alpine-theme"></div>
 				</div>
-				<div id="assessmentRegisterTraining-pagination01" class="tui-pagination"></div>
+				<div id="assessmentRegisterTraining-pagination01"
+					class="tui-pagination"></div>
 			</div>
 		</div>
 	</div>
@@ -481,8 +586,8 @@
 					assessmentRegisterTraining.gwajeCd = item.gwajeCd;
 					assessmentRegisterTraining.sebuGwajeCd = item.sebuGwajeCd;
 					assessmentRegisterTraining.candidatorType = item.candidatorType;
-					assessmentRegisterTraining.drawRank(item);
-					sebuSubjectOnclickEvent('#assessmentRegisterTraining',item);	
+					assessmentRegisterTraining.selectListBiyul02(item,assessmentRegisterTraining);
+					assessmentRegisterTraining.selectFormData(assessmentRegisterTraining);
 				}
 			});
 		},
@@ -492,8 +597,12 @@
 			
 			assessmentRegisterTraining.columns02 = [
 				{id: "no"			,name: "No."		,field: "no"			,maxWidth:  40	,cssClass: "text-center",resizable: false	,sortable: false},
-				{id: "rankCd"		,name: "등급코드"		,field: "rankCd"		,minWidth:  80	,cssClass: "text-center",resizable: true	,sortable: false},
-				{id: "rankNm"		,name: "등급명"		,field: "rankNm"		,minWidth: 100	,cssClass: ""			,resizable: true	,sortable: false	,editor: Slick.Editors.Text},
+				{id: "rankCd"		,name: "등급코드"		,field: "rankCd"	 , minWidth:  100, maxWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false},
+				{id: "rankNm"		,name: "등급명"		,field: "rankNm"		,	minWidth:  100, maxWidth: 100		,cssClass: ""			,resizable: true	,sortable: false	,editor: Slick.Editors.Text,				formatter: function(row, cell, value, columnDef, dataContext) {
+					if(value == "01") return "절대평가";
+					else if(value == "02") return "상대평가";
+					else return value;
+				}},
 				{id: "rankNaeyong"	,name: "등급별 평가기준"	,field: "rankNaeyong"	,minWidth: 200	,cssClass: ""			,resizable: true	,sortable: false	,editor: Slick.Editors.Text},
 				{id: "baejeomBiyul"	,name: "배점비율"		,field: "baejeomBiyul"	,minWidth:  80	,cssClass: "text-center",resizable: false	,sortable: false	,editor: Slick.Editors.Float	,inputFormat: "num-dot"},
 			];
@@ -514,8 +623,7 @@
 				minWidth: 300,      // defaults to 300
 			
 				// you can also add some max values (none by default)
-				// maxHeight: 1000
-				// maxWidth: 2000
+				maxHeight: 300
 			}
 			// the 2nd argument is an object and is optional
 			// you could pass fixed dimensions, you can pass both height/width or a single dimension (passing both would obviously disable the auto-resize completely)
@@ -568,7 +676,8 @@
 			this.initGrid01();
 			this.initGrid02();
 		},
-		selectList03 : function() {
+		
+		selectList02 : function() {
 			var hunryeonChasu = $('#assessmentRegisterTraining').find("#s_hunryeonChasu").val();
 
 			if (!hunryeonChasu) {
@@ -576,162 +685,87 @@
 				$('#assessmentRegisterTraining').find("#s_hunryeonChasu").focus();
 				return;
 			}
-
+			
 			const param = {
-				nyeondo   : $('#assessmentRegisterTraining').find("#s_year").val(),
-				gwajeongGb: $('#assessmentRegisterTraining').find("#s_gwajeongGb").val(),
-				chasu     : $('#assessmentRegisterTraining').find("#s_hunryeonChasu").val(),
-				gwamokCd  : $('#assessmentRegisterTraining').find("#s_gwamokCd").val(),
+				sYear   : $('#assessmentRegisterTraining').find("#s_year").val(),
+				sGwajeongGb: $('#assessmentRegisterTraining').find("#s_gwajeongGb").val(),
+				sHunryeonChasu     : $('#assessmentRegisterTraining').find("#s_hunryeonChasu").val(),
+				sGwamokCd  : $('#assessmentRegisterTraining').find("#s_gwamokCd").val(),
 				sUserId  : $('#assessmentRegisterTraining').find("#s_userId").val(),
 				vAdminYn  : "${LoginUserVO.assessmentAdminYn}"
 			}
-			console.log("param:",param);
 			// 조회 실행
 			var ajaxOption = {
-				url : contextRoot +"/common/selectSebuTaskList.do",
+				url : contextRoot +"/assessment/assessment/grade/registerTraining/selectSubjectList.do",
 				data : param,
 				success : function(responseData) {
 					console.log("responseData:",responseData);
-					// if (responseData && responseData.resultList) {
-					// 	var resultList = responseData.resultList;
-					// 	assessmentRegisterTraining.selectList03Callback(responseData, resultList);
-					// }
+					if (responseData && responseData.resultList) {
+						var resultList = responseData.resultList;
+						assessmentRegisterTraining.selectList02Callback(responseData, resultList);
+					}
 				}
 			};
 			ajaxRequest(ajaxOption);
 		},
 		//resultList 데이터에 맞춰 그리드 행을 추가하는 콜백 함수
-		selectList03Callback : function(responseData, resultList) {
+		selectList02Callback : function(responseData, resultList) {
 			assessmentRegisterTraining.initGrid01();
 			var count = 0;
 
-			for (var i = 0; i < resultList.length; i++) {
-				(function(item, idx) {
-					var ajaxOption = {
-						url : contextRoot + "/common/selectSebuTaskList.do",
-						data : {
-							nyeondo   : $('#assessmentRegisterTraining').find("#s_year").val(),
-							gwajeongGb: $('#assessmentRegisterTraining').find("#s_gwajeongGb").val(),
-							chasu     : $('#assessmentRegisterTraining').find("#s_hunryeonChasu").val(),
-							gwamokCd  : item.gwamokCd,
-							sUserId  : $('#assessmentRegisterTraining').find("#s_userId").val(),
-							vAdminYn  : "${LoginUserVO.assessmentAdminYn}"
-						},
-						success : function(responseData) {
-							console.log("responseData:",responseData);
-							// item.subList = responseData.resultList || [];
-							// if(item.subList.length > 0){
-							// 	item.sebuGwajeCd = item.subList[0].sebuGwajeCd;
-							// 	item.subList.forEach(function(subItem) {
-							// 		for (var key in subItem) {
-							// 			if (subItem.hasOwnProperty(key)) {
-							// 				item[key] = subItem[key];
-							// 			}
-							// 		}
-							// 	});
-							// } else {
-							// 	item.sebuGwajeCd = "";  // 없을 경우 공백 처리
-							// }
-							// count++;
-
-							// // 모든 세부과제가 다 불러졌을 때만 grid 갱신
-							// if (count === resultList.length) {
-							// 	for (var j = 0; j < resultList.length; j++){
-							// 		resultList[j].stat = "R";	
-							// 		resultList[j].id = "id_" + j;
-							// 		resultList[j].no = j + 1;
-							// 		resultList[j].sort = resultList[j].sort ? resultList[j].sort + "" : "";
-							// 	}
-
-							// 	assessmentRegisterTraining.dataView01.beginUpdate();
-							// 	assessmentRegisterTraining.dataView01.setItems(resultList);
-							// 	assessmentRegisterTraining.dataView01.endUpdate();
-							// 	assessmentRegisterTraining.grid01.setFocus();
-							// 	assessmentRegisterTraining.grid01.invalidate();
-							// 	assessmentRegisterTraining.grid01.setActiveCell(0, 0);
-							// }
-						}
-					};
-					ajaxRequest(ajaxOption);
-				})(resultList[i], i);
+			for (var j = 0; j < resultList.length; j++){
+				resultList[j].stat = "R";	
+				resultList[j].id = "id_" + j;
+				resultList[j].no = j + 1;
+				resultList[j].sort = resultList[j].sort ? resultList[j].sort + "" : "";
 			}
+
+			assessmentRegisterTraining.dataView01.beginUpdate();
+			assessmentRegisterTraining.dataView01.setItems(resultList);
+			assessmentRegisterTraining.dataView01.endUpdate();
+			assessmentRegisterTraining.grid01.setFocus();
+			assessmentRegisterTraining.grid01.invalidate();
+			assessmentRegisterTraining.grid01.setActiveCell(0, 0);
 		},
-		selectList04 : function() {
-			/*
+		selectListBiyul02 : function(item, assessmentRegisterTraining) {
 			
-			*/
-			// const param = {
-			// 			nyeondo: $('#assessmentRegisterTraining').find("#s_year").val(),
-			// 			gwajeongGb: $('#assessmentRegisterTraining').find("#s_gwajeongGb").val(),
-			// 			chasu: $('#assessmentRegisterTraining').find("#s_hunryeonChasu").val(),
-			// 			gwamokCd: assessmentRegisterTraining.gwamokCd,
-			// 			gwajeCd: assessmentRegisterTraining.gwajeCd,
-			// 			sebuGwajeCd: assessmentRegisterTraining.sebuGwajeCd,
-			// 			sJeChulYn: $('#assessmentRegisterTraining').find("#s_submitYn").val(),
-			// 			sDaedaeCd: $('#assessmentRegisterTraining').find("#s_psDaedae").val(),
-			// 			sBundaeCd: $('#assessmentRegisterTraining').find("#s_psBundae").val(),
-			// 			sUserId: $('#assessmentRegisterTraining').find("#s_userId").val(),
+			assessmentRegisterTraining.gwamokCd = item.gwamokCd;
+			assessmentRegisterTraining.gwajeCd = item.gwajeCd;
+			assessmentRegisterTraining.sebuGwajeCd = item.sebuGwajeCd;
 
-						
-			// 		};
-			const testParam = {
-				nyeondo: "2020",
-				gwaJeongGb: "111",
-				chasu: "1",
-				gwamokCd: "00010",
-				gwajeCd: "03",
-				sebuGwajeCd: "03001",
-				sJeChulYn: "N",
-				sDaedaeCd: "09000000",
-				sJungdaeCd: "09020000",
-				sSodaeCd: "09020100",
-				sBundaeCd: "09020101",
-				sUserId: ""  // 필요 시 담당자 아이디 (USER_ID) 입력
-			};
+			console.log("item:",item);
 
-			// console.log("param:", param);
-			console.log("test param:", testParam);
+			const param = {
+				nyeondo   : $('#assessmentRegisterTraining').find("#s_year").val(),
+				gwajeongGb: $('#assessmentRegisterTraining').find("#s_gwajeongGb").val(),
+				chasu     : $('#assessmentRegisterTraining').find("#s_hunryeonChasu").val(),
+				gwamokCd  : assessmentRegisterTraining.gwamokCd,
+				gwajeCd   : assessmentRegisterTraining.gwajeCd,
+				sebuGwajeCd : assessmentRegisterTraining.sebuGwajeCd
+			}
 
-			// if(assessmentRegisterTraining.inputMethod == "02"){
-			// 	assessmentRegisterTraining.isRank = true;
-			// }else{
-			// 	assessmentRegisterTraining.isRank = false;
-			// }
-
+			console.log("biyul param:",param)
 			var ajaxOption = {
-				url : contextRoot + "/assessment/assessment/grade/assessmentRegisterTraining/selectCandidatorList.do",
-				data : testParam,
-				success : function(responseData) {
-					console.log("success:",responseData);
-				},
-				error : function(error) {
-					console.log("error:",error);
-				}
-			};
-			ajaxRequest(ajaxOption);
-		},
-		drawRank : function(item) {
-			var ajaxOption = {
-				url : contextRoot + "/assessment/assessment/standard/registerChecklist/selectRankList.do",
+				url : contextRoot + "/assessment/assessment/grade/registerTraining/selectRankList.do",
 				data : {
 					nyeondo   : $('#assessmentRegisterTraining').find("#s_year").val(),
 					gwajeongGb: $('#assessmentRegisterTraining').find("#s_gwajeongGb").val(),
 					chasu     : $('#assessmentRegisterTraining').find("#s_hunryeonChasu").val(),
-					gwamokCd  : item.gwamokCd,
-					gwajeCd   : item.gwajeCd,
-					sebuGwajeCd : item.sebuGwajeCd
+					gwamokCd  : assessmentRegisterTraining.gwamokCd,
+					gwajeCd   : assessmentRegisterTraining.gwajeCd,
+					sebuGwajeCd : assessmentRegisterTraining.sebuGwajeCd
 				},
 				success : function(responseData) {
-					assessmentRegisterTraining.drawRankCallback(responseData, responseData.resultList || []);
+					assessmentRegisterTraining.selectListBiyul02Callback(responseData, responseData.resultList || []);
+				},
+				error : function(error) {
 				}
 			};
 			ajaxRequest(ajaxOption);
 		},
-
-		drawRankCallback : function(responseData, resultList) {
-			// console.log("rank item:", resultList);
+		selectListBiyul02Callback : function(responseData, resultList) {
 			assessmentRegisterTraining.initGrid02(resultList);   // resultList를 넘겨야 함
-
+			console.log("resultList:",resultList);
 			for (var j = 0; j < resultList.length; j++){
 				resultList[j].stat = "R";	
 				resultList[j].id = "id_" + j;
@@ -745,9 +779,44 @@
 			assessmentRegisterTraining.grid02.invalidate();
 			assessmentRegisterTraining.grid02.setActiveCell(0, 0);
 		},
-		// drawCandidator : function(item) {
-		// 	console.log("range item:", item);
-		// }
+		selectList04 : function() {
+			var ajaxOption = {
+				url : contextRoot + "/assessment/assessment/grade/assessmentRegisterTraining/selectCandidatorList.do",
+				data : testParam,
+				success : function(responseData) {
+					console.log("success:",responseData);
+				},
+				error : function(error) {
+					console.log("error:",error);
+				}
+			};
+			ajaxRequest(ajaxOption);
+		},
+		selectFormData : function(assessmentRegisterTraining) {
+			const param = {
+				nyeondo   : $('#assessmentRegisterTraining').find("#s_year").val(),
+				gwajeongGb: $('#assessmentRegisterTraining').find("#s_gwajeongGb").val(),
+				chasu     : $('#assessmentRegisterTraining').find("#s_hunryeonChasu").val(),
+				gwamokCd  : assessmentRegisterTraining.gwamokCd,
+				gwajeCd   : assessmentRegisterTraining.gwajeCd,
+				sebuGwajeCd : assessmentRegisterTraining.sebuGwajeCd
+			}
+			console.log("param:",param);
+
+			var ajaxOption = {
+				url : contextRoot + "/assessment/assessment/grade/assessmentRegisterTraining/selectFormData.do",
+				data : param,
+				success : function(responseData) {
+					console.log("success:",responseData);
+				},
+				error : function(error) {
+					console.log("error:",error);
+				}
+			}
+		},
+		drawCandidator : function(item) {
+			console.log("range item:", item);
+		}
 	}
 
 	var assessmentRegisterTrainingFunction = {
@@ -759,7 +828,7 @@
 				subjectSelectClickEvent('#assessmentRegisterTraining');
 			});
 			$('#assessmentRegisterTraining').find("#btnSelect03").on("click", function() {
-				assessmentRegisterTraining.selectList03();
+				assessmentRegisterTraining.selectList02();
 			});
 			$('#assessmentRegisterTraining').find("#btnCandidator").on("click", function() {
 				assessmentRegisterTraining.selectList04();

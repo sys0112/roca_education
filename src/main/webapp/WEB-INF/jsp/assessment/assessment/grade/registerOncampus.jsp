@@ -475,7 +475,7 @@
 					assessmentRegisterOncampus.gwamokCd = item.gwamokCd;
 					assessmentRegisterOncampus.gwajeCd = item.gwajeCd;
 					assessmentRegisterOncampus.sebuGwajeCd = item.sebuGwajeCd;
-					assessmentRegisterOncampus.drawRank(item);
+					assessmentRegisterOncampus.selectRank(item);
 					sebuSubjectOnclickEvent('#assessmentRegisterOncampus',item);	
 
 					// 권역구분 설정
@@ -489,7 +489,7 @@
 							// 권역구분이 설정된 후 학군단 설정
 							$('#assessmentRegisterOncampus').find('#s_hakgundanCd').empty();
 							$('#assessmentRegisterOncampus').find('#s_hakgundanCd').sethakgunCodeList({
-								url: contextRoot + "/assessment/assessment/grade/selectHakgundanList.do",
+								url: contextRoot + "/common/selectRntcList.do",
 								gubun: 'HAKGUNDAN',
 								gwonyeok_gb: $('#assessmentRegisterOncampus').find('#s_gunyeokGb').val(),
 								valueField: 'hakgundanCd',
@@ -499,7 +499,7 @@
 									// 학군단이 설정된 후 분리학군단 설정
 									$('#assessmentRegisterOncampus').find('#s_bunriHakgundanCd').empty();
 									$('#assessmentRegisterOncampus').find('#s_bunriHakgundanCd').sethakgunCodeList({
-										url: contextRoot + "/assessment/assessment/grade/selectHakgundanList.do",
+										url: contextRoot + "/common/selectRntcList.do",
 										gubun: 'BUNRI',
 										hakgundan_cd: $('#assessmentRegisterOncampus').find('#s_hakgundanCd').val(),
 										gwonyeok_gb: $('#assessmentRegisterOncampus').find('#s_gunyeokGb').val(),
@@ -763,28 +763,31 @@
 			this.initGrid03();
 		},
 		selectList03 : function() {
-			var hunryeonChasu = $('#assessmentRegisterOncampus').find("#s_hunryeonChasu").val();
-			var gwamokCd = $('#assessmentRegisterOncampus').find("#s_gwamokCd").val();
+			var hunryeonChasu = $('#assessmentRegisterTraining').find("#s_hunryeonChasu").val();
 
 			if (!hunryeonChasu) {
 				alert("훈련명을 선택하세요.");
-				$('#assessmentRegisterOncampus').find("#s_hunryeonChasu").focus();
+				$('#assessmentRegisterTraining').find("#s_hunryeonChasu").focus();
 				return;
+			}
+			
+			const param = {
+				sYear   : $('#assessmentRegisterTraining').find("#s_year").val(),
+				sGwajeongGb: $('#assessmentRegisterTraining').find("#s_gwajeongGb").val(),
+				sHunryeonChasu     : $('#assessmentRegisterTraining').find("#s_hunryeonChasu").val(),
+				sGwamokCd  : $('#assessmentRegisterTraining').find("#s_gwamokCd").val(),
+				sUserId  : $('#assessmentRegisterTraining').find("#s_userId").val(),
+				vAdminYn  : "${LoginUserVO.assessmentAdminYn}"
 			}
 			// 조회 실행
 			var ajaxOption = {
-				url : contextRoot + "/assessment/assessment/standard/registerChecklist/selectSubjectList.do",
-				data : {
-					s_year: $('#assessmentRegisterOncampus').find("#s_year").val(),
-					s_gwajeongGb: $('#assessmentRegisterOncampus').find("#s_gwajeongGb").val(),
-					s_hunryeonChasu: hunryeonChasu,
-					adminYn: "${LoginUserVO.assessmentAdminYn}",
-					userId: "${LoginUserVO.userId}"
-				},
+				url : contextRoot +"/assessment/assessment/grade/registerTraining/selectSubjectList.do",
+				data : param,
 				success : function(responseData) {
+					console.log("responseData:",responseData);
 					if (responseData && responseData.resultList) {
 						var resultList = responseData.resultList;
-						assessmentRegisterOncampus.selectList03Callback(responseData, resultList);
+						assessmentRegisterTraining.selectList03Callback(responseData, resultList);
 					}
 				}
 			};
@@ -792,57 +795,22 @@
 		},
 		//resultList 데이터에 맞춰 그리드 행을 추가하는 콜백 함수
 		selectList03Callback : function(responseData, resultList) {
-			assessmentRegisterOncampus.initGrid01();
+			assessmentRegisterTraining.initGrid01();
 			var count = 0;
 
-			for (var i = 0; i < resultList.length; i++) {
-				(function(item, idx) {
-					var ajaxOption = {
-						url : contextRoot + "/assessment/assessment/standard/registerChecklist/selectSubjectDetailList.do",
-						data : {
-							nyeondo   : $('#assessmentRegisterOncampus').find("#s_year").val(),
-							gwajeongGb: $('#assessmentRegisterOncampus').find("#s_gwajeongGb").val(),
-							chasu     : $('#assessmentRegisterOncampus').find("#s_hunryeonChasu").val(),
-							gwamokCd  : item.gwamokCd,
-							gwajeCd   : item.gwajeCd
-						},
-						success : function(responseData) {
-							item.subList = responseData.resultList || [];
-							if(item.subList.length > 0){
-								item.sebuGwajeCd = item.subList[0].sebuGwajeCd;
-								item.subList.forEach(function(subItem) {
-									for (var key in subItem) {
-										if (subItem.hasOwnProperty(key)) {
-											item[key] = subItem[key];
-										}
-									}
-								});
-							} else {
-								item.sebuGwajeCd = "";  // 없을 경우 공백 처리
-							}
-							count++;
-
-							// 모든 세부과제가 다 불러졌을 때만 grid 갱신
-							if (count === resultList.length) {
-								for (var j = 0; j < resultList.length; j++){
-									resultList[j].stat = "R";	
-									resultList[j].id = "id_" + j;
-									resultList[j].no = j + 1;
-									resultList[j].sort = resultList[j].sort ? resultList[j].sort + "" : "";
-								}
-
-								assessmentRegisterOncampus.dataView01.beginUpdate();
-								assessmentRegisterOncampus.dataView01.setItems(resultList);
-								assessmentRegisterOncampus.dataView01.endUpdate();
-								assessmentRegisterOncampus.grid01.setFocus();
-								assessmentRegisterOncampus.grid01.invalidate();
-								assessmentRegisterOncampus.grid01.setActiveCell(0, 0);
-							}
-						}
-					};
-					ajaxRequest(ajaxOption);
-				})(resultList[i], i);
+			for (var j = 0; j < resultList.length; j++){
+				resultList[j].stat = "R";	
+				resultList[j].id = "id_" + j;
+				resultList[j].no = j + 1;
+				resultList[j].sort = resultList[j].sort ? resultList[j].sort + "" : "";
 			}
+
+			assessmentRegisterTraining.dataView01.beginUpdate();
+			assessmentRegisterTraining.dataView01.setItems(resultList);
+			assessmentRegisterTraining.dataView01.endUpdate();
+			assessmentRegisterTraining.grid01.setFocus();
+			assessmentRegisterTraining.grid01.invalidate();
+			assessmentRegisterTraining.grid01.setActiveCell(0, 0);
 		},
 		selectList04 : function() {
 			// 테스트 데이터
@@ -940,7 +908,7 @@
 			// Grid 업데이트
 			assessmentRegisterOncampus.grid03.invalidate();
 		},
-		drawRank : function(item) {
+		selectRank : function(item) {
 			var ajaxOption = {
 				url : contextRoot + "/assessment/assessment/standard/registerChecklist/selectRankList.do",
 				data : {
@@ -952,12 +920,12 @@
 					sebuGwajeCd : item.sebuGwajeCd
 				},
 				success : function(responseData) {
-					assessmentRegisterOncampus.drawRankCallback(responseData, responseData.resultList || []);
+					assessmentRegisterOncampus.selectRankCallback(responseData, responseData.resultList || []);
 				}
 			};
 			ajaxRequest(ajaxOption);
 		},
-		drawRankCallback : function(responseData, resultList) {
+		selectRankCallback : function(responseData, resultList) {
 			// console.log("rank item:", resultList);
 			assessmentRegisterOncampus.initGrid02(resultList);   // resultList를 넘겨야 함
 
@@ -987,94 +955,6 @@
 			}
 			// 첫 번째 행이거나 이전 행과 값이 다르면, 중앙 정렬하여 표시
 			return '<div style="text-align:center; vertical-align:middle;">' + value + '</div>';
-		},
-		subScribeEvent(){
-			$('#assessmentRegisterOncampus').find("#s_year").trigger('change');
-			$('#assessmentRegisterOncampus').find("#s_gwajeongGb").trigger('change');
-			$('#assessmentRegisterOncampus').find("#s_hunryeonChasu").trigger('change');
-			$('#assessmentRegisterOncampus').find("#s_gunyeokGb").trigger('change');
-			$('#assessmentRegisterOncampus').find("#s_hakgundanCd").trigger('change');
-			$('#assessmentRegisterOncampus').find("#s_bunriHakgundanCd").trigger('change');
-		},
-		loadTraining(){
-			$('#assessmentRegisterOncampus').find('#s_hunryeonChasu').empty()
-			$('#assessmentRegisterOncampus').find('#s_hunryeonChasu').setCommonCodeList({
-				url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
-			,valueField  : 'chasu'
-			,labelField  : 'hunryeonNm'
-			,s_year      : $('#assessmentRegisterOncampus').find("#s_year").val()
-			,s_gwajeongGb: $('#assessmentRegisterOncampus').find("#s_gwajeongGb").val()
-			});
-		},
-
-		loadGunyeokGb(){
-			$('#assessmentRegisterOncampus').find('#s_gunyeokGb').empty();
-			$('#assessmentRegisterOncampus').find('#s_gunyeokGb').setCommonCodeList({
-				daeCd  	 : 'RA010',
-				valueField  : 'code',
-				labelField  : 'name',
-				defaultValue: '',
-			});
-		},
-
-		loadHakgundanCd(){
-			$('#assessmentRegisterOncampus').find('#s_hakgundanCd').empty();
-			$('#assessmentRegisterOncampus').find('#s_hakgundanCd').sethakgunCodeList({
-				url: contextRoot + "/assessment/assessment/grade/selectHakgundanList.do",  
-				gubun		 : 'HAKGUNDAN',
-				gwonyeok_gb : $('#assessmentRegisterOncampus').find('#s_gunyeokGb').val(),
-				valueField  : 'hakgundanCd',
-				labelField  : 'hakgundanNm',
-				defaultValue: '',
-			});
-		},
-		loadBunriHakgundanCd(){
-			$('#assessmentRegisterOncampus').find('#s_bunriHakgundanCd').empty();
-			$('#assessmentRegisterOncampus').find('#s_bunriHakgundanCd').sethakgunCodeList({
-				url: contextRoot + "/assessment/assessment/grade/selectHakgundanList.do",
-				gubun		 : 'BUNRI',
-				hakgundan_cd : $('#assessmentRegisterOncampus').find('#s_hakgundanCd').val(),
-				gwonyeok_gb : $('#assessmentRegisterOncampus').find('#s_gunyeokGb').val(),
-				valueField  : 'hakgundanCdSub',
-				labelField  : 'hakgundanNmSub',
-				defaultValue: ''
-			});
-		},
-		setOnchangeListner(assessmentRegisterOncampus,assessmentRegisterOncampusFunction){
-			//---------------------------------------------------
-			// 이벤트 핸들러
-			//---------------------------------------------------
-			$('#assessmentRegisterOncampus').find("#s_year").on("change", function(e) {
-				assessmentRegisterOncampusFunction.loadTraining()
-				// loadGunyeokGb()
-			});	
-
-			$('#assessmentRegisterOncampus').find('#s_gwajeongGb').setCommonCodeList({
-				daeCd  	 : 'DC010'
-				,item02		 : "Y"
-				,sayongYn 	 : "Y"
-				,item03		 : "110"
-				,callbackFunc : function() {
-					//훈련명 조회
-					assessmentRegisterOncampusFunction.loadTraining()
-				}
-			});
-
-			$('#assessmentRegisterOncampus').find("#s_hunryeonChasu").on("change", function(e){
-				// 권역구분 select 설정
-				assessmentRegisterOncampusFunction.loadGunyeokGb()
-				assessmentRegisterOncampusFunction.loadHakgundanCd()
-				assessmentRegisterOncampusFunction.loadBunriHakgundanCd()
-			})
-
-			$('#assessmentRegisterOncampus').find('#s_gunyeokGb').on("change", function(e) {
-				assessmentRegisterOncampusFunction.loadHakgundanCd()
-				assessmentRegisterOncampusFunction.loadBunriHakgundanCd()
-			});
-
-			$('#assessmentRegisterOncampus').find('#s_hakgundanCd').on("change", function(e) {
-				assessmentRegisterOncampusFunction.loadBunriHakgundanCd()
-			});
 		},
 		setClickBtnEnent(assessmentRegisterOncampus){
 			// 조회

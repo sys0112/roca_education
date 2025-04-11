@@ -1,63 +1,105 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
-<mapper namespace="assessment.assessment.grade.training">
-    <!-- 과정별 평가과목 리스트 가져오기 -->
-	<select id="selectSubjectList" parameterType="map" resultType="egovMap">
-		select
-			GJ.NYEONDO,
-			GJ.GWAJEONG_GB,
-			GJ.CHASU,
-			GJ.GWAMOK_CD,
-			GJ.GWAJE_CD,
-			GJ.GWAJE_NO,
-			GJ.GWAJE_NM,
-			'#' || GJ.GWAJE_NO || ' ' || GJ.GWAJE_NM as GWAJE_NO_NM,
-			GJ.BAEJEOM,
-			GJ.BIGO,
-			GM.GWAMOK_NM,
-			GG.PANJEONG_METHOD
-		from
-			AA_GWAJE_M GJ,
-			AA_GAESEOLGWAMOK_M GG,
-			AA_GWAMOK_C GM
-		where 1 = 1
-			and GJ.NYEONDO = GG.NYEONDO
-			and GJ.GWAJEONG_GB = GG.GWAJEONG_GB
-			and GJ.CHASU = GG.CHASU
-			and GJ.GWAMOK_CD = GG.GWAMOK_CD
-			and GJ.GWAMOK_CD = GM.GWAMOK_CD
-		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
-			and GJ.NYEONDO = #{s_year}
-		</if>
-		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
-			and GJ.GWAJEONG_GB = #{s_gwajeongGb}
-		</if>
-		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
-			and GJ.CHASU = #{s_hunryeonChasu}
-		</if>
-			and nvl(GM.JEOMGEOM_YN, 'Y') = 'Y'
-			and ((#{adminYn} = 'Y' and 1 = 1)
-			 or  (#{adminYn} = 'N'
-			   and exists ( select *
-							  from AA_GWAJE_GYOGWAN_M Z
-							 where 1 = 1
-							   and Z.GWAJE_CD = '00'
-							   and nvl(Z.DAEPYO_YN, 'N') = 'Y'
-							   and Z.SODAE_CD = '00000000'
-							   and Z.NYEONDO = GG.NYEONDO
-							   and Z.GWAJEONG_GB = GG.GWAJEONG_GB
-							   and Z.CHASU = GG.CHASU
-							   and Z.GWAMOK_CD = GG.GWAMOK_CD
-							   and Z.USER_ID = #{userId})))
-		order by GM.GWAMOK_YUHYEONG, GM.GWAMOK_GB, GM.GWAMOK_NM, GJ.GWAJE_NO
-	</select>
-	
+<mapper namespace="assessment.assessment.grade.registerTraining">
 	<!-- 세부과제 리스트 가져오기 -->
-	<select id="selectSubjectDetailList" parameterType="map" resultType="egovMap">
-		select
+	<select id="selectSubjectList" parameterType="map" resultType="egovMap">
+		SELECT SG.NYEONDO,
+				SG.GWAJEONG_GB,
+				SG.CHASU,
+				SG.GWAMOK_CD,
+				GC.GWAMOK_NM,
+				SG.GWAJE_CD,
+				GJ.GWAJE_NM,
+				SG.SEBU_GWAJE_CD,
+				SG.SEBU_GWAJE_NO,
+				SG.SEBU_GWAJE_NM,
+				'#' || SG.SEBU_GWAJE_NO || ' ' || SG.SEBU_GWAJE_NM AS SEBU_GWAJE_NM_F,
+				SG.PYEONGGA_GB,
+				(SELECT CODE_NM FROM CS_COMMON_C WHERE DAE_CD = 'AA050' AND SO_CD = SG.PYEONGGA_GB) AS PYEONGGA_GB_NM,
+				SG.GWAJE_TEUKSEONG,
+				SG.BAEJEOM,
+				SG.PYEONGGA_METHOD,
+				(SELECT CODE_NM FROM CS_COMMON_C WHERE DAE_CD = 'AA020' AND SO_CD = SG.PYEONGGA_METHOD) AS PYEONGGA_METHOD_NM,
+				SG.INPUT_METHOD,
+				SG.GAMJEOM_YN,
+				SG.GAMJEOM_TYPE,
+				CASE 
+					WHEN SG.GAMJEOM_TYPE = '01' THEN SG.BAEJEOM * (SG.GAMJEOM_JEOMSU / 100)
+					WHEN SG.GAMJEOM_TYPE = '02' THEN SG.GAMJEOM_JEOMSU
+					ELSE 0
+				END AS GAMJEOM_JEOMSU,
+				(SELECT CODE_NM FROM CS_COMMON_C WHERE DAE_CD = 'AA030' AND SO_CD = SG.INPUT_METHOD) AS INPUT_METHOD_NM
+		FROM AA_SEBUGWAJE_M SG
+				JOIN AA_GWAJE_M GJ 
+				ON SG.NYEONDO = GJ.NYEONDO 
+				AND SG.GWAJEONG_GB = GJ.GWAJEONG_GB 
+				AND SG.CHASU = GJ.CHASU 
+				AND SG.GWAMOK_CD = GJ.GWAMOK_CD 
+				AND SG.GWAJE_CD = GJ.GWAJE_CD
+				JOIN AA_GAESEOLGWAMOK_M GG 
+				ON SG.NYEONDO = GG.NYEONDO 
+				AND SG.GWAJEONG_GB = GG.GWAJEONG_GB 
+				AND SG.CHASU = GG.CHASU 
+				AND SG.GWAMOK_CD = GG.GWAMOK_CD
+				JOIN AA_GWAMOK_C GC 
+				ON SG.GWAMOK_CD = GC.GWAMOK_CD
+		WHERE SG.NYEONDO = #{sYear}
+			AND SG.GWAJEONG_GB = #{sGwajeongGb}
+			AND SG.CHASU = #{sHunryeonChasu}
+
+			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(sGwamokCd)">
+			AND SG.GWAMOK_CD = #{sGwamokCd}
+			</if>
+
+			<choose>
+			<when test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(sUserId)">
+				AND EXISTS (
+				SELECT 1 FROM AA_GWAJE_GYOGWAN_M Z
+				WHERE Z.NYEONDO = SG.NYEONDO
+					AND Z.GWAJEONG_GB = SG.GWAJEONG_GB
+					AND Z.CHASU = SG.CHASU
+					AND Z.GWAMOK_CD = SG.GWAMOK_CD
+					AND DECODE(Z.GWAJE_CD, '00', SG.GWAJE_CD, Z.GWAJE_CD) = SG.GWAJE_CD
+					AND DECODE(Z.SEBU_GWAJE_CD, '00000', SG.SEBU_GWAJE_CD, Z.SEBU_GWAJE_CD) = SG.SEBU_GWAJE_CD
+					AND Z.USER_ID = #{sUserId}
+				)
+			</when>
+			<when test='"${vAdminYn}" == "Y" and (sUserId == null or sUserId == "")'>
+				AND EXISTS (
+				SELECT 1 FROM AA_GAESEOLGWAMOK_M Z
+				WHERE Z.NYEONDO = SG.NYEONDO
+					AND Z.GWAJEONG_GB = SG.GWAJEONG_GB
+					AND Z.CHASU = SG.CHASU
+					AND Z.GWAMOK_CD = SG.GWAMOK_CD
+					AND SG.GWAJE_CD = SG.GWAJE_CD
+					AND SG.SEBU_GWAJE_CD = SG.SEBU_GWAJE_CD
+				)
+			</when>
+			</choose>
+
+		ORDER BY SG.GWAMOK_CD, SG.GWAJE_CD, SG.SEBU_GWAJE_CD
+	</select>
+
+	<!-- 평가등급 및 기준범위 리스트 가져오기 -->
+	<select id="selectRankList" parameterType="map" resultType="egovMap">
+		select RANK_CD, Replace(RANK_NM, '등급', '') as RANK_NM, INWON_BIYUL, 0 as JEHAN_INWON, RANK_NAEYONG, BAEJEOM_BIYUL
+		from
+			AA_SEBUGWAJE_RANK_M
+		where 1 = 1
+   			and NYEONDO = #{nyeondo}
+			AND GWAJEONG_GB = #{gwajeongGb}
+			AND CHASU = #{chasu}
+			AND GWAMOK_CD = #{gwamokCd}
+			AND GWAJE_CD = #{gwajeCd}
+			AND SEBU_GWAJE_CD = #{sebuGwajeCd}
+		order by RANK_CD
+	</select>
+
+	<!-- 세부과제 상세 정보 가져오기 -->
+	<select id="selectFormData" parameterType="map" resultType="egovMap">
+		SELECT
 			NYEONDO,
 			GWAJEONG_GB,
-			(select CODE_NM from CS_COMMON_C where DAE_CD = 'DC010' and SO_CD = SG.GWAJEONG_GB) as GWAJEONG_GB_NM,
 			CHASU,
 			GWAMOK_CD,
 			GWAJE_CD,
@@ -65,53 +107,35 @@
 			SEBU_GWAJE_NO,
 			SEBU_GWAJE_NM,
 			PYEONGGA_GB,
-			(select CODE_NM from CS_COMMON_C where DAE_CD = 'AA050' and SO_CD = SG.PYEONGGA_GB) as PYEONGGA_GB_NM,
+			(SELECT CODE_NM 
+			FROM CS_COMMON_C 
+			WHERE DAE_CD = 'AA050' 
+				AND SO_CD = SG.PYEONGGA_GB) AS PYEONGGA_GB_NM,
 			GWAJE_TEUKSEONG,
 			BAEJEOM,
 			GYOYUK_TIME,
 			PYEONGGA_METHOD,
-			(select CODE_NM from CS_COMMON_C where DAE_CD = 'AA020' and SO_CD = SG.PYEONGGA_METHOD) as PYEONGGA_METHOD_NM,
 			INPUT_METHOD,
-			(select CODE_NM from CS_COMMON_C where DAE_CD = 'AA030' and SO_CD = SG.INPUT_METHOD) as INPUT_METHOD_NM,
+			(SELECT CODE_NM 
+			FROM CS_COMMON_C 
+			WHERE DAE_CD = 'AA030' 
+				AND SO_CD = SG.INPUT_METHOD) AS INPUT_METHOD_NM,
 			GAMJEOM_YN,
 			PYEONGGA_NAEYONG,
-			PYEONGGA_NAEYONG2,
 			BIGO,
-			GAMJEOM_TYPE,
-			GAMJEOM_JEOMSU as GAMJEOM_JEOMSU
-		from
+			CASE 
+				WHEN GAMJEOM_TYPE = '01' THEN GAMJEOM_JEOMSU || '%'
+				WHEN GAMJEOM_TYPE = '02' THEN GAMJEOM_JEOMSU || '점'
+				ELSE ''
+			END AS GAMJEOM_TYPE_NM
+		FROM
 			AA_SEBUGWAJE_M SG
-		where 1=1
-		and NYEONDO = #{nyeondo}
-		and GWAJEONG_GB = #{gwajeongGb}
-		and CHASU = #{chasu}
-		and GWAMOK_CD = #{gwamokCd}
-		and GWAJE_CD = #{gwajeCd}
-	</select>
-
-	<!-- 평가등급 및 기준범위 리스트 가져오기 -->
-	<select id="selectRankList" parameterType="map" resultType="egovMap">
-		select NYEONDO
-		      ,GWAJEONG_GB
-		      ,CHASU
-		      ,GWAMOK_CD
-		      ,GWAJE_CD
-		      ,SEBU_GWAJE_CD
-		      ,RANK_CD
-		      ,RANK_NM
-		      ,RANK_NAEYONG
-		      ,BAEJEOM_BIYUL
-		      ,INWON_BIYUL
-		      ,GIJUN_UP
-		      ,GIJUN_DOWN
-		  from AA_SEBUGWAJE_RANK_M
-		 where 1 = 1
-		   and NYEONDO = #{nyeondo}
-		   and GWAJEONG_GB = #{gwajeongGb}
-		   and CHASU = #{chasu}
-		   and GWAMOK_CD = #{gwamokCd}
-		   and GWAJE_CD = #{gwajeCd}
-		   and SEBU_GWAJE_CD = #{sebuGwajeCd}
-		order by RANK_CD
+		WHERE 1=1
+			AND NYEONDO = #{nyeondo}
+			AND GWAJEONG_GB = #{gwajeongGb}
+			AND CHASU = #{chasu}
+			AND GWAMOK_CD = #{gwamokCd}
+			AND GWAJE_CD = #{gwajeCd}
+			AND SEBU_GWAJE_CD = #{sebuGwajeCd}
 	</select>
 </mapper>

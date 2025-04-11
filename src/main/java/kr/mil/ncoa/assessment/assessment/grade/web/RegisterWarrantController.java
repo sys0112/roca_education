@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 
 import egovframework.com.cmm.util.EgovUserDetailsHelper;
-// import kr.mil.ncoa.assessment.assessment.grade.service.RegisterWarrantService;
+import kr.mil.ncoa.assessment.assessment.grade.service.RegisterWarrantService;
 import kr.mil.ncoa.common.service.CommonService;
 import kr.mil.ncoa.common.util.CommonUtil;
 import kr.mil.ncoa.common.vo.ParamMap;
@@ -21,7 +21,9 @@ import kr.mil.ncoa.common.vo.ReturnHashMap;
 
 @Controller
 public class RegisterWarrantController {
-	
+	@Resource(name = "assessmentRegisterWarrant")
+    private RegisterWarrantService registerWarrantService;
+
 	@Resource(name = "CommonService")
 	private CommonService commonService;
 	
@@ -43,4 +45,13 @@ public class RegisterWarrantController {
         
         return "assessment/assessment/grade/registerWarrant";
     }
+
+	@RequestMapping(value ="/assessment/assessment/grade/registerWarrant/selectSubjectList.do")
+	public @ResponseBody ReturnHashMap selectSubjectList(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		resultMap = registerWarrantService.selectSubjectList(paramMap);
+
+		return resultMap;
+	}
 }

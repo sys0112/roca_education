@@ -23,29 +23,15 @@ public class RegisterWarrantService {
     @Autowired
     private CommonDao commonDao;
 
-    private final String SQLNAMESPACE = "assessment.assessment.grade.registerWarrant";
-    // // LIST1 가져오기
-    // public ReturnHashMap selectStatusCheckTaskList(ParamMap paramMap) {
-    //     ReturnHashMap resultMap = new ReturnHashMap();
-        
-    //     try {
-    //         // 사용자 IP
-    //         paramMap.put("updateIp", EgovHttpRequestHelper.getRequestIp());
-    //         // 사용자 ID
-    //         paramMap.put("inputId", SessionUtil.getUserId());
-    //         paramMap.put("updateId", SessionUtil.getUserId());
-    //         // 수정 URI
-    //         paramMap.put("updatePg", EgovHttpRequestHelper.getRequestURI());
-            
-            
-    //     } catch (Exception e) {
-    //         log.info("deleteAnnouncement error!");
-    //     }
-        
-    //     List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectStatusCheckTaskList", paramMap);
+    private final String SQLNAMESPACE = "assessment.assessment.grade.registerWarrant.";
+    
+    public ReturnHashMap selectSubjectList(ParamMap paramMap) {
+        ReturnHashMap resultMap = new ReturnHashMap();
 
-    //     resultMap.put("resultList", resultList);
+        List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectSubjectList", paramMap);
 
-    //     return resultMap;
-    // }
+        resultMap.put("resultList", resultList);
+
+        return resultMap;
+    }
 }
