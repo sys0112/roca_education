@@ -310,7 +310,7 @@
 			style="max-width: 200px;">
 			<label class="form-label text-nowrap" style="margin-bottom: 0;"">제출여부</label>
 			<select class="form-select form-select-sm w-100"
-				style="max-width: 300px;" name="s_submitYn" id="s_submitYn"
+				style="max-width: 300px;" name="s_jechulYn" id="s_jechulYn"
 				title="제출여부">
 			</select>
 		</div>
@@ -741,7 +741,6 @@
 				sebuGwajeCd : assessmentRegisterTraining.sebuGwajeCd
 			}
 
-			console.log("biyul param:",param)
 			var ajaxOption = {
 				url : contextRoot + "/assessment/assessment/grade/registerTraining/selectRankList.do",
 				data : {
@@ -775,12 +774,89 @@
 			assessmentRegisterTraining.grid02.invalidate();
 			assessmentRegisterTraining.grid02.setActiveCell(0, 0);
 		},
-		selectList04 : function() {
+		//점수입력
+		selectList04 : function(assessmentRegisterTraining) {
+			const param = {
+				nyeondo   : $('#assessmentRegisterTraining').find("#s_year").val(),
+				gwajeongGb: $('#assessmentRegisterTraining').find("#s_gwajeongGb").val(),
+				chasu     : $('#assessmentRegisterTraining').find("#s_hunryeonChasu").val(),
+				gwamokCd  : assessmentRegisterTraining.gwamokCd,
+				gwajeCd   : assessmentRegisterTraining.gwajeCd,
+				sebuGwajeCd : assessmentRegisterTraining.sebuGwajeCd,
+				daedaeCd : $('#assessmentRegisterTraining').find("#s_psDaedae").val(),
+				jungdaeCd : $('#assessmentRegisterTraining').find("#s_psJungdae").val(),
+				sodaeCd : $('#assessmentRegisterTraining').find("#s_psSodae").val(),
+				bundaeCd : $('#assessmentRegisterTraining').find("#s_psBundae").val(),
+				jechulYn : $('#assessmentRegisterTraining').find("#s_jechulYn").val(),
+				sUserId : $('#assessmentRegisterTraining').find("#s_userId").val()
+			}
+			console.log("bajeom param:",param)
+
 			var ajaxOption = {
-				url : contextRoot + "/assessment/assessment/grade/assessmentRegisterTraining/selectCandidatorList.do",
-				data : testParam,
+				url : contextRoot + "/assessment/assessment/grade/registerTraining/selectBajeomList.do",
+				data : param,
 				success : function(responseData) {
-					console.log("success:",responseData);
+					console.log("bajeom success:",responseData);
+				},
+				error : function(error) {
+					console.log("error:",error);
+				}
+			};
+			ajaxRequest(ajaxOption);
+		},
+		//등급입력
+		selectList05 : function(assessmentRegisterTraining) {
+			const param = {
+				nyeondo   : $('#assessmentRegisterTraining').find("#s_year").val(),
+				gwajeongGb: $('#assessmentRegisterTraining').find("#s_gwajeongGb").val(),
+				chasu     : $('#assessmentRegisterTraining').find("#s_hunryeonChasu").val(),
+				gwamokCd  : assessmentRegisterTraining.gwamokCd,
+				gwajeCd   : assessmentRegisterTraining.gwajeCd,
+				sebuGwajeCd : assessmentRegisterTraining.sebuGwajeCd,
+				daedaeCd : $('#assessmentRegisterTraining').find("#s_psDaedae").val(),
+				jungdaeCd : $('#assessmentRegisterTraining').find("#s_psJungdae").val(),
+				sodaeCd : $('#assessmentRegisterTraining').find("#s_psSodae").val(),
+				bundaeCd : $('#assessmentRegisterTraining').find("#s_psBundae").val(),
+				jechulYn : $('#assessmentRegisterTraining').find("#s_jechulYn").val(),
+				sUserId : $('#assessmentRegisterTraining').find("#s_userId").val()
+			}
+			console.log("grade param:",param)
+
+			var ajaxOption = {
+				url : contextRoot + "/assessment/assessment/grade/registerTraining/selectGradeList.do",
+				data : param,
+				success : function(responseData) {
+					console.log("gradesuccess:",responseData);
+				},
+				error : function(error) {
+					console.log("error:",error);
+				}
+			};
+			ajaxRequest(ajaxOption);
+		},
+		//기준입력
+		selectList06 : function(assessmentRegisterTraining) {
+			const param = {
+				nyeondo   : $('#assessmentRegisterTraining').find("#s_year").val(),
+				gwajeongGb: $('#assessmentRegisterTraining').find("#s_gwajeongGb").val(),
+				chasu     : $('#assessmentRegisterTraining').find("#s_hunryeonChasu").val(),
+				gwamokCd  : assessmentRegisterTraining.gwamokCd,
+				gwajeCd   : assessmentRegisterTraining.gwajeCd,
+				sebuGwajeCd : assessmentRegisterTraining.sebuGwajeCd,
+				daedaeCd : $('#assessmentRegisterTraining').find("#s_psDaedae").val(),
+				jungdaeCd : $('#assessmentRegisterTraining').find("#s_psJungdae").val(),
+				sodaeCd : $('#assessmentRegisterTraining').find("#s_psSodae").val(),
+				bundaeCd : $('#assessmentRegisterTraining').find("#s_psBundae").val(),
+				jechulYn : $('#assessmentRegisterTraining').find("#s_jechulYn").val(),
+				sUserId : $('#assessmentRegisterTraining').find("#s_userId").val()
+			}
+			console.log("standard param:",param)
+
+			var ajaxOption = {
+				url : contextRoot + "/assessment/assessment/grade/registerTraining/selectStandardList.do",
+				data : param,
+				success : function(responseData) {
+					console.log("standard success:",responseData);
 				},
 				error : function(error) {
 					console.log("error:",error);
@@ -795,7 +871,8 @@
 				chasu     : $('#assessmentRegisterTraining').find("#s_hunryeonChasu").val(),
 				gwamokCd  : assessmentRegisterTraining.gwamokCd,
 				gwajeCd   : assessmentRegisterTraining.gwajeCd,
-				sebuGwajeCd : assessmentRegisterTraining.sebuGwajeCd
+				sebuGwajeCd : assessmentRegisterTraining.sebuGwajeCd,
+				sUserId : $('#assessmentRegisterTraining').find("#s_userId").val()
 			}
 			var ajaxOption = {
 				url : contextRoot + "/assessment/assessment/grade/registerTraining/selectFormData.do",
@@ -808,9 +885,6 @@
 				}
 			};
 			ajaxRequest(ajaxOption);
-		},
-		drawCandidator : function(item) {
-			console.log("range item:", item);
 		}
 	}
 
@@ -826,7 +900,9 @@
 				assessmentRegisterTraining.selectList02();
 			});
 			$('#assessmentRegisterTraining').find("#btnCandidator").on("click", function() {
-				assessmentRegisterTraining.selectList04();
+				assessmentRegisterTraining.selectList04(assessmentRegisterTraining);
+				assessmentRegisterTraining.selectList05(assessmentRegisterTraining);
+				assessmentRegisterTraining.selectList06(assessmentRegisterTraining);
 			});
 		},
 	}
@@ -839,9 +915,8 @@
 		assessmentRegisterTrainingFunction.setClickBtnEnent(assessmentRegisterTraining) // 버튼 클릭 이벤트 등록
 		hideInputForm('#assessmentRegisterTraining')
 
-		$('#assessmentRegisterTraining').find("#s_submitYn").empty(); // 기존 옵션 제거
-		$('#assessmentRegisterTraining').find("#s_submitYn").append(new Option("", ""));
-		$('#assessmentRegisterTraining').find("#s_submitYn").append(new Option("제출", "Y"));
-		$('#assessmentRegisterTraining').find("#s_submitYn").append(new Option("미제출", "N"));
+		$('#assessmentRegisterTraining').find("#s_jechulYn").empty(); // 기존 옵션 제거
+		$('#assessmentRegisterTraining').find("#s_jechulYn").append(new Option("제출", "Y"));
+		$('#assessmentRegisterTraining').find("#s_jechulYn").append(new Option("미제출", "N"));
 	})
 </script>

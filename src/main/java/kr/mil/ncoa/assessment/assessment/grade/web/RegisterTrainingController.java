@@ -73,4 +73,31 @@ public class RegisterTrainingController {
 
 		return resultMap;
 	}
+
+	@RequestMapping(value ="/assessment/assessment/grade/registerTraining/selectBajeomList.do")
+	public @ResponseBody ReturnHashMap selectBajeomList(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		resultMap = registerTrainingService.selectBajeomList(paramMap);
+
+		return resultMap;
+	}
+
+	@RequestMapping(value ="/assessment/assessment/grade/registerTraining/selectGradeList.do")
+	public @ResponseBody ReturnHashMap selectGradeList(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		resultMap = registerTrainingService.selectGradeList(paramMap);
+
+		return resultMap;
+	}
+
+	@RequestMapping(value ="/assessment/assessment/grade/registerTraining/selectStandardList.do")
+	public @ResponseBody ReturnHashMap selectStandardList(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		resultMap = registerTrainingService.selectStandardList(paramMap);
+
+		return resultMap;
+	}
 }
