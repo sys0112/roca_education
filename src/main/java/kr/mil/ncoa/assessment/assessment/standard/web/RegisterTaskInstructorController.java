@@ -111,4 +111,94 @@ public class RegisterTaskInstructorController {
 		
 		return resultMap;
 	}
+	
+	// 평가과목 상세정보 리스트 가져오기 
+	@RequestMapping(value ="/assessment/assessment/standard/registerTaskInstructor/selectFormList.do")
+	public @ResponseBody ReturnHashMap selectFormList(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = registerTaskInstructorService.selectFormList(paramMap);
+		
+		return resultMap;
+	}
+	
+	// 평가과목 저장
+	@RequestMapping(value ="/assessment/assessment/standard/registerTaskInstructor/saveRegisterTaskInstructor.do")
+	public @ResponseBody ReturnHashMap saveRegisterTaskInstructor(List<Map<String, Object>> paramMapList) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+
+		resultMap = registerTaskInstructorService.saveRegisterTaskInstructor(paramMapList);
+
+		return resultMap;
+	}
+	
+	// 평가 등급 삭제
+	@RequestMapping(value ="/assessment/assessment/standard/registerTaskInstructor/deleteGwamokRank.do")
+	public @ResponseBody ReturnHashMap deleteGwamokRank(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = registerTaskInstructorService.deleteGwamokRank(paramMap);
+		
+		return resultMap;
+	}
+	
+	// 세부과제 삭제 전 체크
+	@RequestMapping(value ="/assessment/assessment/standard/registerTaskInstructor/checkSebuCount.do")
+	public @ResponseBody ReturnHashMap checkSebuCount(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = registerTaskInstructorService.checkSebuCount(paramMap);
+		
+		return resultMap;
+	}
+	
+	// 세부과제 삭제
+	@RequestMapping(value ="/assessment/assessment/standard/registerTaskInstructor/deleteGwaje.do")
+	public @ResponseBody ReturnHashMap deleteGwaje(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = registerTaskInstructorService.deleteGwaje(paramMap);
+		
+		return resultMap;
+	}
 }

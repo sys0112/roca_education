@@ -94,6 +94,7 @@
 							<input type="hidden" name="nyeondo" id="nyeondo" />
 							<input type="hidden" name="gwajeongGb" id="gwajeongGb" />
 							<input type="hidden" name="chasu" id="chasu" />
+							<input type="hidden" name="gwamokCd" id="gwamokCd" />
 							<table class="table table-bordered border-secondary-subtle text-center align-middle">
 								<tr>
 									<td class="table-primary">판정방법</td>
@@ -293,7 +294,7 @@ var assessmentRegisterTaskInstructor = {
 		headerHeight: headerHeight,		// 헤더 높이 (멀티라인 헤더인 경우 headerHeight*2)
 	},
 	options02 : {
-		editable: false,
+		editable: true,
 		enableAddRow: false,
 		enableCellNavigation: true,
 		enableColumnReorder: false,
@@ -419,7 +420,7 @@ var assessmentRegisterTaskInstructor = {
 	        // optionally define some padding and dimensions
 	        rightPadding: 0,    // defaults to 0
 	        bottomPadding: 30,  // defaults to 20
-	        minHeight: 180,     // defaults to 180
+	        minHeight: 100,     // defaults to 180
 	        minWidth: 300,      // defaults to 300
 
 	        // you can also add some max values (none by default)
@@ -472,10 +473,15 @@ var assessmentRegisterTaskInstructor = {
 			var item = assessmentRegisterTaskInstructor.dataView01.getItem(args.rows[0]);
 			
 	    	// 세부과제목록 조회
+	    	setTimeout(function() {
+	    	assessmentRegisterTaskInstructor.selectFormList(item);
+	    	}, 100);
 			setTimeout(function() {
 				assessmentRegisterTaskInstructor.selectList02(item);
-			}, 100);
+			}, 200);
+			setTimeout(function() {
 			assessmentRegisterTaskInstructor.selectList03(item);
+			}, 300);
 		});
 	},
 	
@@ -488,12 +494,12 @@ var assessmentRegisterTaskInstructor = {
 
 		assessmentRegisterTaskInstructor.columns02 = [
 		  	{id: "no"				,name: "No."			,field: "no"			,maxWidth:  40	,cssClass: "text-center",resizable: false	,sortable: false},
-		  	{id: "rankCd"			,name: "등급코드"			,field: "rankCd"		,minWidth: 60	,cssClass: "text-center",resizable: true	,sortable: false},
-		  	{id: "rankNm"			,name: "등급명"			,field: "rankNm"		,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false},
-		  	{id: "gijunUp"			,name: "이상"				,field: "gijunUp"		,minWidth: 60	,cssClass: "text-center",resizable: true	,sortable: false	,columnGroup: "점수비율(%)"	,columnGroupText: "점수비율(%)"	,headerColspan: true},
-		  	{id: "gijunDown"		,name: "이상"				,field: "gijunDown"		,minWidth: 60	,cssClass: "text-center",resizable: true	,sortable: false	,columnGroup: "점수비율(%)"	,columnGroupText: "점수비율(%)"	,headerColspan: true},
-		  	{id: "baejeomBiyul"		,name: "환산점수비율(%)"	,field: "baejeomBiyul"	,minWidth:  100	,cssClass: "text-center",resizable: false	,sortable: false},
-		  	{id: "rankNaeyong"		,name: "등급별 평가기준"		,field: "rankNaeyong"	,minWidth:  100	,cssClass: "text-center",resizable: false	,sortable: false},
+		  	{id: "rankCd"			,name: "등급코드"			,field: "rankCd"		,minWidth: 60	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Text},
+		  	{id: "rankNm"			,name: "등급명"			,field: "rankNm"		,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Text},
+		  	{id: "gijunUp"			,name: "이상"				,field: "gijunUp"		,minWidth: 60	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Text		,columnGroup: "점수비율(%)"	,columnGroupText: "점수비율(%)"	,headerColspan: true},
+		  	{id: "gijunDown"		,name: "이하"				,field: "gijunDown"		,minWidth: 60	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Text		,columnGroup: "점수비율(%)"	,columnGroupText: "점수비율(%)"	,headerColspan: true},
+		  	{id: "baejeomBiyul"		,name: "환산점수비율(%)"	,field: "baejeomBiyul"	,minWidth:  100	,cssClass: "text-center",resizable: false	,sortable: false	,editor: Slick.Editors.Text},
+		  	{id: "rankNaeyong"		,name: "등급별 평가기준"		,field: "rankNaeyong"	,minWidth:  100	,cssClass: "text-center",resizable: false	,sortable: false	,editor: Slick.Editors.Text},
 		];
 
 		// instantiate SlickGrid and SlickDataView
@@ -577,10 +583,10 @@ var assessmentRegisterTaskInstructor = {
 		assessmentRegisterTaskInstructor.columns03 = [
 		  	{id: "no"			,name: "No."		,field: "no"			,maxWidth:  40	,cssClass: "text-center",resizable: false	,sortable: false},
 		  	{id: "gwajeCd"		,name: "과제코드"		,field: "gwajeCd"		,minWidth:  60	,cssClass: "text-center",resizable: true	,sortable: false},
-		  	{id: "gwajeNo"		,name: "과제번호"		,field: "gwajeNo"		,minWidth: 60	,cssClass: "text-center",resizable: true	,sortable: false},
-		  	{id: "gwajeNm"		,name: "과제명"		,field: "gwajeNm"		,minWidth:  120	,cssClass: ""			,resizable: true	,sortable: false},
-		  	{id: "baejeom"		,name: "배점"			,field: "baejeom"		,minWidth:  60	,cssClass: "text-center",resizable: true	,sortable: false},
-		  	{id: "bigo"			,name: "비고"			,field: "bigo"			,minWidth: 100	,cssClass: ""			,resizable: true	,sortable: false},
+		  	{id: "gwajeNo"		,name: "과제번호"		,field: "gwajeNo"		,minWidth: 60	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Text},
+		  	{id: "gwajeNm"		,name: "과제명"		,field: "gwajeNm"		,minWidth:  120	,cssClass: ""			,resizable: true	,sortable: false	,editor: Slick.Editors.Text},
+		  	{id: "baejeom"		,name: "배점"			,field: "baejeom"		,minWidth:  60	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Text},
+		  	{id: "bigo"			,name: "비고"			,field: "bigo"			,minWidth: 100	,cssClass: ""			,resizable: true	,sortable: false	,editor: Slick.Editors.Text},
 		];
 
 		// instantiate SlickGrid and SlickDataView
@@ -748,6 +754,20 @@ var assessmentRegisterTaskInstructor = {
 		
 	},
 	
+	selectFormList : function(item) {
+		var ajaxOption = {
+				url : contextRoot + "/assessment/assessment/standard/registerTaskInstructor/selectFormList.do",
+				data : item,
+				success : assessmentRegisterTaskInstructor.selectFormListCallback
+			};
+			ajaxRequest(ajaxOption);
+	},
+	selectFormListCallback : function(responseData, resultList) {
+		console.log("resultList : ",resultList[0]);
+		$("#assessmentRegisterTaskInstructor").find("input[name='panjeongMethod'][value='" + resultList[0].panjeongMethod + "']").prop("checked", true);
+		$("#assessmentRegisterTaskInstructor").find("#gijunBiyul").val(resultList[0].gijunBiyul);
+	},
+	
 	//---------------------------------------------------
 	// 행 추가
 	//---------------------------------------------------
@@ -759,6 +779,13 @@ var assessmentRegisterTaskInstructor = {
 			warningModal.show("확인", "평가과목 목록이 없습니다.");
 			return;
 		}
+		const rankList = assessmentRegisterTaskInstructor.dataView02.getItems();
+		let gijunDown = 100;
+		if (rankList.length >= 1) {
+			const prevItem = rankList[rankList.length - 1];
+			const prevGijunUp = Number(prevItem.gijunUp || 0);
+			gijunDown = prevGijunUp - 1;
+		}
 		
 		var item = {
 				stat			: "C",
@@ -768,6 +795,7 @@ var assessmentRegisterTaskInstructor = {
 				chasu			: assessmentRegisterTaskInstructor.grid01.data.items[activeRow01].chasu,			// 차수
 				gwamokCd		: assessmentRegisterTaskInstructor.grid01.data.items[activeRow01].gwamokCd,		// 과목코드
 				rankCd			: "자동생성",																	// 등급코드
+				gijunDown		: gijunDown
 				};
 		assessmentRegisterTaskInstructor.dataView02.beginUpdate();
 		assessmentRegisterTaskInstructor.dataView02.addItem(item);
@@ -779,6 +807,381 @@ var assessmentRegisterTaskInstructor = {
 		// 마지막 Row로 이동
 		assessmentRegisterTaskInstructor.grid02.scrollRowIntoView(assessmentRegisterTaskInstructor.dataView02.items.length - 1);
 		assessmentRegisterTaskInstructor.grid02.setActiveCell(assessmentRegisterTaskInstructor.dataView02.items.length - 1, 2);
+	},
+	rowAdd03 : function() {
+		if (assessmentRegisterTaskInstructor.grid01.data.items.length == 0) {
+			warningModal.show("확인", "평가과목 목록이 없습니다.");
+			return;
+		}
+		// 그리드01 현재 Row
+		var activeRow01 = assessmentRegisterTaskInstructor.grid01.activeRow;
+
+		if (assessmentRegisterTaskInstructor.grid01.data.items[activeRow01].stat == "C") {
+			warningModal.show("확인", "평가과목을 먼저 저장 후 처리하세요.");
+			return;
+		}
+		
+		var item = {
+				stat			: "C",
+				id				: "id_" + (new Date()).getTime(),
+				nyeondo			: assessmentRegisterTaskInstructor.grid01.data.items[activeRow01].nyeondo,		// 연도
+				gwajeongGb		: assessmentRegisterTaskInstructor.grid01.data.items[activeRow01].gwajeongGb,	// 과정구분
+				chasu			: assessmentRegisterTaskInstructor.grid01.data.items[activeRow01].chasu,			// 차수
+				gwamokCd		: assessmentRegisterTaskInstructor.grid01.data.items[activeRow01].gwamokCd,		// 과목코드
+				gwajeCd			: "자동생성",																		// 과제코드
+				};
+		assessmentRegisterTaskInstructor.dataView03.beginUpdate();
+		assessmentRegisterTaskInstructor.dataView03.addItem(item);
+		assessmentRegisterTaskInstructor.dataView03.endUpdate();
+
+		assessmentRegisterTaskInstructor.grid03.setFocus();
+		assessmentRegisterTaskInstructor.grid03.invalidate();
+		
+		// 마지막 Row로 이동
+		assessmentRegisterTaskInstructor.grid03.scrollRowIntoView(assessmentRegisterTaskInstructor.dataView03.items.length - 1);
+		assessmentRegisterTaskInstructor.grid03.setActiveCell(assessmentRegisterTaskInstructor.dataView03.items.length - 1, 2);
+	},
+	//---------------------------------------------------
+	// 행 삭제
+	//---------------------------------------------------
+	rowDelete02 : function() {
+		if (assessmentRegisterTaskInstructor.grid02.data.items.length == 0) {
+			warningModal.show("확인", "삭제할 데이터가 없습니다.");
+		} else if (assessmentRegisterTaskInstructor.grid02.activeRow === undefined || assessmentRegisterTaskInstructor.grid02.activeRow === null) {
+			warningModal.show("확인", "삭제할 데이터를 선택하십시오.");
+		} else {
+			// 변경사항 반영
+			assessmentRegisterTaskInstructor.grid02.getEditController().commitCurrentEdit();
+			
+			var activeRow = assessmentRegisterTaskInstructor.grid02.activeRow;
+			
+			// 신규  Row이면 바로 삭제
+			if (assessmentRegisterTaskInstructor.grid02.data.items[activeRow].stat == "C") {
+				assessmentRegisterTaskInstructor.dataView02.deleteItem(assessmentRegisterTaskInstructor.grid02.data.items[activeRow].id);
+				assessmentRegisterTaskInstructor.grid02.invalidate();
+				return;
+			}
+			
+			confirmModal.show("평가등급", "[" + assessmentRegisterTaskInstructor.grid02.data.items[activeRow].rankNm + "]을(를) 삭제하시겠습니까?");
+			$("#confirmModal").find(".confirm").off("click").on("click", function() {
+				var ajaxOption = {
+					url : contextRoot + "/assessment/assessment/standard/registerTaskInstructor/deleteGwamokRank.do",
+					data : assessmentRegisterTaskInstructor.grid02.data.items[activeRow],
+					success : assessmentRegisterTaskInstructor.deleteCallback02
+				};
+				ajaxRequest(ajaxOption);
+			});
+		}
+	},
+	deleteCallback02 : function(responseData) {
+		// 그리드01 현재 Row
+		var activeRow01 = assessmentRegisterTaskInstructor.grid01.activeRow;
+
+		if (responseData.resultCode == "0") {
+			alertModal.show("확인", responseData.resultMsg);
+			// 삭제 성공이므로 재조회
+			assessmentRegisterTaskInstructor.selectList02(assessmentRegisterTaskInstructor.grid01.data.items[activeRow01]);
+		} else {
+			dangerModal.show("확인", responseData.resultMsg);
+		}
+	},
+	rowDelete03 : async function() {
+		if (assessmentRegisterTaskInstructor.grid03.data.items.length == 0) {
+			warningModal.show("확인", "삭제할 데이터가 없습니다.");
+		} else if (assessmentRegisterTaskInstructor.grid03.activeRow === undefined || assessmentRegisterTaskInstructor.grid03.activeRow === null) {
+			warningModal.show("확인", "삭제할 데이터를 선택하십시오.");
+		} else {
+			// 변경사항 반영
+			assessmentRegisterTaskInstructor.grid03.getEditController().commitCurrentEdit();
+			
+			var activeRow = assessmentRegisterTaskInstructor.grid03.activeRow;
+			
+			// 신규  Row이면 바로 삭제
+			if (assessmentRegisterTaskInstructor.grid03.data.items[activeRow].stat == "C") {
+				assessmentRegisterTaskInstructor.dataView03.deleteItem(assessmentRegisterTaskInstructor.grid03.data.items[activeRow].id);
+				assessmentRegisterTaskInstructor.grid03.invalidate();
+				
+			}
+
+			try {
+		        var result = await $.ajax({
+		            url : contextRoot + "/assessment/assessment/standard/registerTaskInstructor/checkSebuCount.do",
+		            data : assessmentRegisterTaskInstructor.grid03.data.items[activeRow],
+		            type : "post",
+		            dataType : "json"
+		        });
+
+		        await assessmentRegisterTaskInstructor.deleteCallback03(result);
+		    } catch (error) {
+		        console.error("삭제 실패:", error);
+		        dangerModal.show("오류", "삭제 중 오류가 발생했습니다.");
+		    }
+			
+		}
+	},
+	deleteCallback03 : function(responseData) {
+		var activeRow01 = assessmentRegisterTaskInstructor.grid03.activeRow;
+
+	    if (responseData.resultCode == "1") {
+	        confirmModal.show("확인", responseData.resultMsg);
+	        $("#confirmModal").find(".confirm").off("click").on("click", function(e) {
+	            e.currentTarget.blur();
+
+	            (async function() {
+	                try {
+	                    var result = await $.ajax({
+	                        url : contextRoot + "/assessment/assessment/standard/registerTaskInstructor/deleteGwaje.do",
+	                        data : assessmentRegisterTaskInstructor.grid03.data.items[activeRow01],
+	                        type : "post",
+	                        dataType : "json"
+	                    });
+	                    await assessmentRegisterTaskInstructor.deleteCallback04(result);
+	                } catch (error) {
+	                	console.error("삭제 실패:", error);
+	    		        dangerModal.show("오류", "삭제 중 오류가 발생했습니다.");
+	                }
+	            })(); // 즉시실행 async 함수로 감싸줌
+	        });
+	    } else {
+	        dangerModal.show("확인", responseData.resultMsg);
+	    }
+	},
+	deleteCallback04 : async function(responseData) {
+		try {
+			// 그리드01 현재 Row
+			var activeRow01 = assessmentRegisterTaskInstructor.grid01.activeRow;
+	        if (responseData.resultCode == "0") {
+	            await alertModal.show("확인", responseData.resultMsg);
+	            setTimeout(function() {
+	            	assessmentRegisterTaskInstructor.selectList03(assessmentRegisterTaskInstructor.grid01.data.items[activeRow01]);
+	            }, 100);
+	        } else {
+	            await dangerModal.show("확인", responseData.resultMsg);
+	        }
+	    } catch (error) {
+	    	console.error("삭제 실패:", error);
+	        dangerModal.show("오류", "삭제 중 오류가 발생했습니다.");
+	    }
+	},
+	
+	//---------------------------------------------------
+	// Data 저장
+	//---------------------------------------------------
+	dataSave02 : function() {
+		// 변경사항 반영
+		assessmentRegisterTaskInstructor.grid01.getEditController().commitCurrentEdit();
+		assessmentRegisterTaskInstructor.grid02.getEditController().commitCurrentEdit();
+		assessmentRegisterTaskInstructor.grid03.getEditController().commitCurrentEdit();
+		var data = [];
+		if (!assessmentRegisterTaskInstructor.checkValid01(data)) return;
+		if (!assessmentRegisterTaskInstructor.checkValid02(data)) return;
+		if (!assessmentRegisterTaskInstructor.jeomsuCheck(data)) return;
+		if (!assessmentRegisterTaskInstructor.checkValid03(data)) return;
+		
+		if (data.length == 0) {
+			warningModal.show("확인", "저장할 데이터가 없습니다.");
+			return;
+		}
+		console.log("data : ",data);
+		confirmModal.show("저장확인", "변경사항을 저장 하시겠습니까?");
+		$("#confirmModal").find(".confirm").off("click").on("click", function() {
+			var ajaxOption = {
+				url : contextRoot + "/assessment/assessment/standard/registerTaskInstructor/saveRegisterTaskInstructor.do",
+				data : {"dataList": JSON.stringify(data)},
+				success : assessmentRegisterTaskInstructor.saveCallback02
+			};
+			ajaxRequest(ajaxOption);
+		});
+	},
+	saveCallback02 : function(responseData) {
+		var activeRow01 = assessmentRegisterTaskInstructor.grid01.activeRow;
+		if (responseData.resultCode == "0") {
+			alertModal.show("확인", responseData.resultMsg);
+			// 저장 성공이므로 재조회
+			assessmentRegisterTaskInstructor.selectList01();
+		} else {
+			dangerModal.show("확인", responseData.resultMsg);
+		}
+	},
+	
+	checkValid01 : function(data) {
+		const panjeongMethod = $("#assessmentRegisterTaskInstructor input[name='panjeongMethod']:checked").val();
+		const gijunBiyulStr = $("#assessmentRegisterTaskInstructor").find('#detailForm').find("#gijunBiyul").val();
+		const gijunBiyul = Number(gijunBiyulStr);
+		console.log("panjeongMethod : ",panjeongMethod);
+		console.log("gijunBiyulStr : ",gijunBiyulStr);
+		// 판정방법
+		if (panjeongMethod == null || panjeongMethod === "") {
+				warningModal.show("확인", "성적 판정방법을 선택하세요.");
+				$("#warningModal").find(".confirm").off("click").on("click", function() {
+					$('#assessmentRegisterTaskInstructor').find('#detailForm').find('#panjeongMethod').focus();
+				});
+			
+			return false;
+		}
+		
+		if (panjeongMethod == "01") {
+			if (gijunBiyul <= 0) {
+				warningModal.show("확인", "합격 기준비율을 입력하세요.");
+				$("#warningModal").find(".confirm").off("click").on("click", function() {
+					$('#assessmentRegisterTaskInstructor').find('#detailForm').find('#gijunBiyul').focus();
+				});
+				return false;
+			}
+			
+			if (gijunBiyul > 100) {
+				warningModal.show("확인", "합격 기준비율은 100%를 초과할 수 없습니다.");
+				$("#warningModal").find(".confirm").off("click").on("click", function() {
+					$('#assessmentRegisterTaskInstructor').find('#detailForm').find('#gijunBiyul').focus();
+				});
+				return false;
+			}
+		}
+		if (panjeongMethod == "03") {
+			if (assessmentRegisterTaskInstructor.dataView02.getItems().length == 0) {
+				warningModal.show("확인", "평가 등급을 반드시 입력하세요.");
+
+				return false;
+			}
+			
+		}
+		var item = {panjeongMethod : panjeongMethod, gijunBiyul : gijunBiyulStr};
+		data.push(item);
+		return true;
+	},
+	
+	checkValid02 : function(data) {
+		var items = assessmentRegisterTaskInstructor.grid02.data.items;
+		for (var i = 0; i < items.length; i++) {
+			assessmentRegisterTaskInstructor.grid02.scrollRowIntoView(items.length - 1);
+			assessmentRegisterTaskInstructor.grid02.setActiveCell(items.length - 1, 0);
+			
+			if (items[i].stat == "C" || items[i].stat == "U") {
+				
+				// 등급코드
+				if (items[i].rankCd == null || items[i].rankCd === "") {
+					warningModal.show("확인", "등급코드를 입력하세요.");
+					assessmentRegisterTaskInstructor.grid02.scrollRowIntoView(i);
+					assessmentRegisterTaskInstructor.grid02.setActiveCell(i, 1);
+					return false;
+				}
+				// 등급명
+				if (items[i].rankNm == null || items[i].rankNm === "") {
+					warningModal.show("확인", "등급명을 입력하세요.");
+					assessmentRegisterTaskInstructor.grid02.scrollRowIntoView(i);
+					assessmentRegisterTaskInstructor.grid02.setActiveCell(i, 2);
+					return false;
+				}
+				// 이하
+				if (items[i].gijunDown == null || items[i].gijunDown === "") {
+					warningModal.show("확인", "등급별 점수구간(이하)을 입력하세요.");
+					assessmentRegisterTaskInstructor.grid02.scrollRowIntoView(i);
+					assessmentRegisterTaskInstructor.grid02.setActiveCell(i, 4);
+					return false;
+				}
+				// 이상
+				if (Number(items[i].gijunUp) > Number(items[i].gijunDown)) {
+					warningModal.show("확인", "등급별 점수구간을 올바르게 입력하세요.");
+					assessmentRegisterTaskInstructor.grid02.scrollRowIntoView(i);
+					assessmentRegisterTaskInstructor.grid02.setActiveCell(i, 3);
+					return false;
+				}
+				// 환산점수비율
+				if (items[i].baejeomBiyul == null || items[i].baejeomBiyul === "") {
+					warningModal.show("확인", "등급별 환산점수 비율을 입력하세요.");
+					assessmentRegisterTaskInstructor.grid02.scrollRowIntoView(i);
+					assessmentRegisterTaskInstructor.grid02.setActiveCell(i, 5);
+					return false;
+				}
+				
+				data.push(items[i]);
+			}
+		}
+		return true;
+	},
+	jeomsuCheck : function() {
+		const items = assessmentRegisterTaskInstructor.grid02.data.items;
+		let jeomsuChk = 0;
+
+		// 점수 오름차순 정렬
+		const sortedItems = [...items].sort((a, b) => Number(a.gijunUp) - Number(b.gijunUp));
+
+		for (let i = 0; i < sortedItems.length; i++) {
+			const start = Number(sortedItems[i].gijunUp);
+			const end = Number(sortedItems[i].gijunDown);
+
+			// 이전 점수와 비교 (중복, 누락 체크)
+			if (jeomsuChk !== 0) {
+				if (jeomsuChk >= start) {
+					warningModal.show("확인", `[${start}] 중복된 점수구간이 있습니다. 확인해주세요.`);
+					return false;
+				}
+				if ((jeomsuChk + 1) !== start) {
+					warningModal.show("확인", "점수구간의 누락이 있습니다. 확인해주시기바랍니다.");
+					return false;
+				}
+			}
+
+			// 다음 비교를 위해 현재 구간의 종료점 기억
+			if (start < end) {
+				jeomsuChk = end;
+			} else {
+				jeomsuChk = start;
+			}
+		}
+
+		return true;
+	},
+	checkValid03 : function(data) {
+		var items = assessmentRegisterTaskInstructor.grid03.data.items;
+		
+		for (var i = 0; i < items.length; i++) {
+			assessmentRegisterTaskInstructor.grid03.scrollRowIntoView(items.length - 1);
+			assessmentRegisterTaskInstructor.grid03.setActiveCell(items.length - 1, 0);
+
+			if (items[i].stat == "C" || items[i].stat == "U") {
+				// 과제번호
+				if (items[i].gwajeNo == null || items[i].gwajeNo.trim() === "") {
+					warningModal.show("확인", "과제번호를 입력하세요.");
+					$("#warningModal").find(".confirm").off("click").on("click", function() {
+						assessmentRegisterTaskInstructor.grid03.scrollRowIntoView(i);
+						assessmentRegisterTaskInstructor.grid03.setActiveCell(i, 2);
+					});
+					return false;
+				}
+				// 과제명
+				if (items[i].gwajeNm == null || items[i].gwajeNm.trim() === "") {
+					warningModal.show("확인", "과제명을 입력하세요.");
+					$("#warningModal").find(".confirm").off("click").on("click", function() {
+						assessmentRegisterTaskInstructor.grid03.scrollRowIntoView(i);
+						assessmentRegisterTaskInstructor.grid03.setActiveCell(i, 3);
+					});
+					return false;
+				}
+				// 과제번호
+                var count = items.reduce(function(acc, curr) {
+                    if (curr["nyeondo"] === items[i].nyeondo &&
+                   		curr["gwajeongGb"] === items[i].gwajeongGb &&
+                   		curr["chasu"] === items[i].chasu &&
+                   		curr["gwajeCd"] === items[i].gwajeCd &&
+                   		curr["gwajeNo"] === items[i].gwajeNo) {
+                        return (acc + 1);
+                    }
+                    return acc;
+                }, 0);
+                if (count > 1) {
+                    warningModal.show("확인", "이미 사용중인 과제번호입니다.");
+                    $("#warningModal").find(".confirm").off("click").on("click", function() {
+                        commissionedPlanMng.grid03.scrollRowIntoView(i);
+                        commissionedPlanMng.grid03.setActiveCell(i, 2);
+                    });
+                    return false;
+                }
+				data.push(items[i]);
+			}
+		}
+		
+		return true;
 	},
 }
 </script>

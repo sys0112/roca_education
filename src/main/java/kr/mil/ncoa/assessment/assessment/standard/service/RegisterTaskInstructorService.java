@@ -57,4 +57,147 @@ public class RegisterTaskInstructorService {
 
 		return resultMap;
 	}
+	
+	// 평가과목 상세정보 리스트 가져오기 
+	public ReturnHashMap selectFormList(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		
+		List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectFormList", paramMap);
+
+		resultMap.put("resultList", resultList);
+
+		return resultMap;
+	}
+	
+	// 평가과목 저장
+	public ReturnHashMap saveRegisterTaskInstructor(List<Map<String, Object>> paramMapList) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		
+		int resultCount = 0;
+
+		try {
+			for (int i = 0; i < paramMapList.size(); i++) {
+				// 사용자 IP
+				paramMapList.get(i).put("updateIp", EgovHttpRequestHelper.getRequestIp());
+				// 사용자 ID
+				paramMapList.get(i).put("inputId", SessionUtil.getUserId());
+				paramMapList.get(i).put("updateId", SessionUtil.getUserId());
+				// 수정 URI
+				paramMapList.get(i).put("updatePg", EgovHttpRequestHelper.getRequestURI());
+			}
+			
+			// 저장 처리
+			Map<String, Object> paramMap = new HashMap<String, Object>();
+			paramMap.put("dataList", paramMapList);
+			System.out.println("dataList : "+ paramMap.toString());
+			resultCount = commonDao.update(SQLNAMESPACE, "saveRegisterTaskInstructor", paramMap);
+			if (resultCount > 0) {
+				resultMap.put("resultCode", "0");
+				resultMap.put("resultMsg" , "저장 되었습니다.");
+			} else {
+				resultMap.put("resultCode", "-1");
+				resultMap.put("resultMsg" , "저장에 실패하였습니다.");
+			}
+		} catch (Exception e) {
+			log.info("saveRegisterTaskInstructor error!");
+		}
+
+		return resultMap;
+	}
+	
+	// 평가 등급 삭제
+	public ReturnHashMap deleteGwamokRank(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		
+		int resultCount = 0;
+		
+		try {
+			// 사용자 IP
+			paramMap.put("updateIp", EgovHttpRequestHelper.getRequestIp());
+			// 사용자 ID
+			paramMap.put("inputId", SessionUtil.getUserId());
+			paramMap.put("updateId", SessionUtil.getUserId());
+			// 수정 URI
+			paramMap.put("updatePg", EgovHttpRequestHelper.getRequestURI());
+			
+			// 삭제 처리
+			resultCount = commonDao.delete(SQLNAMESPACE, "deleteGwamokRank", paramMap);
+			if (resultCount > -1) {
+				resultMap.put("resultCode", "0");
+				resultMap.put("resultMsg" , "삭제 되었습니다.");
+			} else {
+				resultMap.put("resultCode", "-1");
+				resultMap.put("resultMsg" , "삭제에 실패하였습니다.");
+			}
+		} catch (Exception e) {
+			log.info("deleteGwamokRank error!");
+		}
+
+		return resultMap;
+	}
+	
+	//  세부과제 삭제 전 체크 
+	public ReturnHashMap checkSebuCount(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		
+		int resultCount = 0;
+		
+		try {
+			// 사용자 IP
+			paramMap.put("updateIp", EgovHttpRequestHelper.getRequestIp());
+			// 사용자 ID
+			paramMap.put("inputId", SessionUtil.getUserId());
+			paramMap.put("updateId", SessionUtil.getUserId());
+			// 수정 URI
+			paramMap.put("updatePg", EgovHttpRequestHelper.getRequestURI());
+			
+			// 임관종합평가 과목내역이 있는지 확인
+			resultCount = commonDao.selectOne(SQLNAMESPACE, "checkSebuCount", paramMap);
+			if (resultCount > 0) {
+				resultMap.put("resultCode", "-1");
+				resultMap.put("resultMsg" ,"세부과제를 먼저 삭제한 후 처리하세요.");
+				return resultMap;
+			} else {
+				resultMap.put("resultCode", "1");
+				resultMap.put("resultMsg" ,"과제 [" + paramMap.get("gwajeNm") + "]을(를) 삭제하시겠습니까?");
+				return resultMap;
+			}
+			
+		} catch (Exception e) {
+			log.info("checkSebuCount error!");
+		}
+
+		return resultMap;
+	}
+	
+	// 세부과제 삭제
+	public ReturnHashMap deleteGwaje(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		
+		int resultCount = 0;
+		
+		try {
+			// 사용자 IP
+			paramMap.put("updateIp", EgovHttpRequestHelper.getRequestIp());
+			// 사용자 ID
+			paramMap.put("inputId", SessionUtil.getUserId());
+			paramMap.put("updateId", SessionUtil.getUserId());
+			// 수정 URI
+			paramMap.put("updatePg", EgovHttpRequestHelper.getRequestURI());
+			
+			// 삭제 처리
+			resultCount = commonDao.delete(SQLNAMESPACE, "deleteGwaje", paramMap);
+			if (resultCount > -1) {
+				resultMap.put("resultCode", "0");
+				resultMap.put("resultMsg" , "삭제가 완료되었습니다.");
+			} else {
+				resultMap.put("resultCode", "-1");
+				resultMap.put("resultMsg" , "삭제에 실패하였습니다.");
+			}
+		} catch (Exception e) {
+			log.info("deleteGwaje error!");
+		}
+
+		return resultMap;
+	}
 }
