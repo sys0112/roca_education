@@ -1,203 +1,344 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
 <mapper namespace="assessment.assessment.grade.registerOncampus">
-	<select id="selectHakgundanList" parameterType="map" resultType="egovMap">
-      <choose>
-        <when test="gubun == 'HAKGUNDAN'">
-          select HAKGUNDAN_CD, HAKGUNDAN_NM
-          from RA_HAKGUNDAN_M
-          where 1=1
-          and gwonyeok_gb = #{gwonyeok_gb}
-          and sayong_yn = 'Y'
-        </when>
-        <when test="gubun == 'BUNRI'">
-          select HAKGUNDAN_CD_SUB, HAKGUNDAN_NM_SUB
-          from RA_HAKGUNDAN_V
-          where 1=1
-          and gwonyeok_gb = #{gwonyeok_gb}
-          and hakgundan_cd = #{hakgundan_cd}
-        </when>
-      </choose>
-  	</select>
-	<select id="selectCandidatorList" parameterType="map" resultType="egovMap">
-		<choose>
-			<when test="type == 'rank'">
-				select 		SS.NYEONDO
-				,	SS.GWAJEONG_GB
-				,	SS.CHASU
-				,	SS.GWAMOK_CD
-				,	SS.GWAJE_CD
-				,	SS.SEBU_GWAJE_CD
-				, 	SS.HAKBEON
-				,	HJ.SAGWAN_NO
-				,	HJ.KNAME
-				,   (select distinct substr(DAEDAE_NM_F, instr(DAEDAE_NM_F, '>') + 1)
-					from AA_DAEDAE_V
-				where 1=1
-				and NYEONDO = HR.NYEONDO
-				and GWAJEONG_GB = HR.GWAJEONG_GB
-				and CHASU = HR.CHASU
-				and DAEDAE_CD = HR.PS_BUNDAE ) as  DAEDAE_NM
-				, 	HD.HAKGUNDAN_NM
-				,	SG.INPUT_METHOD
-				, 	SS.RANK_CD
-				,	SS.RANK_JEOMSU
-				,	SS.RANK_HWANSAN
-				,	nvl(SS.GAJEOM_CD , 'x')  as GAJEOM_CD
-				,	nvl(SS.GAJEOM_JEOMSU, 0) as GAJEOM_JEOMSU
-				,	SS.HWANSAN_JEOMSU
-				,	SS.HWAKJEONG_YN
-				,	decode(SS.HWAKJEONG_YN, 'Y', '제출', '미제출') as HWAKJEONG_YN_NM
-				,   HR.GYOBEON
-				,	SS.BIGO
-				,	SS.JO_GB
-				,	SS.YEOLOE_YN
-				,   SS.ORG_YEOLOE_YN
-				from AA_SUGANG_M SS , AA_SEBUGWAJE_M SG , DC_HAKJEOK_M HJ , RA_HAKGUNDAN_M HD, AA_HUNRYEON_DAESANG_M HR
-				where 1=1
-				and SS.NYEONDO = #{nyeondo}
-				and SS.GWAJEONG_GB = #{gwaJeongGb}
-				and SS.CHASU = #{chasu}
-				and SS.GWAMOK_CD = #{gwamokCd}
-				and SS.GWAJE_CD = #{gwajeCd}
-				and SS.SEBU_GWAJE_CD = #{sebuGwajeCd}
-				and HR.PS_SODAE = #{sSodaeCd}
-				and HR.PS_DAEDAE = #{sDaedaeCd}
-				and HR.PS_JUNGDAE = #{sJungdaeCd}
-				and SS.HWAKJEONG_YN = #{sJeChulYn}
-				and ((exists (select *
-					from AA_GWAJE_GYOGWAN_M Z
-					where 1 = 1
-					and Z.NYEONDO = SS.NYEONDO
-					and Z.GWAJEONG_GB = SS.GWAJEONG_GB
-					and Z.CHASU = SS.CHASU
-					and Z.GWAMOK_CD = SS.GWAMOK_CD
-					and decode(Z.SODAE_CD, '00000000', HR.PS_JUNGDAE, substr(SODAE_CD, 1, 4) || '0000') = HR.PS_JUNGDAE
-					and decode(Z.GWAJE_CD, '00', #{gwajeCd}, Z.GWAJE_CD) = #{gwajeCd}
-					and decode(Z.SEBU_GWAJE_CD, '00000', #{sebuGwajeCd}, Z.SEBU_GWAJE_CD) = #{sebuGwajeCd}
-					and Z.USER_ID = #{sUserId}) and #{sUserId} <![CDATA[ <> ]]> '') or 1 = 1)
-				and HR.PS_SODAE = #{sSodaeCd}
-				and HR.PS_BUNDAE = #{sBundaeCd}
-				and ((exists (select *
-					from AA_GWAJE_GYOGWAN_M Z
-					where 1 = 1
-					and Z.NYEONDO = SS.NYEONDO
-					and Z.GWAJEONG_GB = SS.GWAJEONG_GB
-					and Z.CHASU = SS.CHASU
-					and Z.GWAMOK_CD = SS.GWAMOK_CD
-					and decode(Z.SODAE_CD, '00000000', HR.PS_SODAE, substr(SODAE_CD, 1, 6) || '00') = HR.PS_SODAE
-					and decode(Z.GWAJE_CD, '00', #{gwajeCd}, Z.GWAJE_CD) = #{gwajeCd}
-					and decode(Z.SEBU_GWAJE_CD, '00000', #{sebuGwajeCd}, Z.SEBU_GWAJE_CD) = #{sebuGwajeCd}
-					and Z.USER_ID = #{sUserId}) and #{sUserId} <![CDATA[ <> ]]> '') or 1 = 1)
-				and SS.NYEONDO = SG.NYEONDO
-				and SS.GWAJEONG_GB = SG.GWAJEONG_GB
-				and SS.CHASU = SG.CHASU
-				and SS.GWAMOK_CD = SG.GWAMOK_CD
-				and SS.GWAJE_CD = SG.GWAJE_CD
-				and SS.SEBU_GWAJE_CD = SG.SEBU_GWAJE_CD
-				and SS.HAKBEON = HJ.HAKBEON
-				and HJ.HAKGUNDAN_CD = HD.HAKGUNDAN_CD(+)
-				and SS.NYEONDO = HR.NYEONDO
-				and SS.GWAJEONG_GB = HR.GWAJEONG_GB
-				and SS.CHASU = HR.CHASU
-				and SS.HAKBEON = HR.HAKBEON
-				and HR.IPGYO_YN = 'Y'
-				and HR.IPGYO_SANGTAE in ('10', '99')
-				order by nvl(PS_DAEDAE, 'Z'), GYOBEON, SAGWAN_NO
+	<!-- 세부과제 리스트 가져오기 -->
+ 	<select id="selectSubjectList" parameterType="map" resultType="egovMap">
+		SELECT SG.NYEONDO,
+				SG.GWAJEONG_GB,
+				SG.CHASU,
+				SG.GWAMOK_CD,
+				GC.GWAMOK_NM,
+				SG.GWAJE_CD,
+				GJ.GWAJE_NM,
+				SG.SEBU_GWAJE_CD,
+				SG.SEBU_GWAJE_NO,
+				SG.SEBU_GWAJE_NM,
+				'#' || SG.SEBU_GWAJE_NO || ' ' || SG.SEBU_GWAJE_NM AS SEBU_GWAJE_NM_F,
+				SG.PYEONGGA_GB,
+				(SELECT CODE_NM FROM CS_COMMON_C WHERE DAE_CD = 'AA050' AND SO_CD = SG.PYEONGGA_GB) AS PYEONGGA_GB_NM,
+				SG.GWAJE_TEUKSEONG,
+				SG.BAEJEOM,
+				SG.PYEONGGA_METHOD,
+				(SELECT CODE_NM FROM CS_COMMON_C WHERE DAE_CD = 'AA020' AND SO_CD = SG.PYEONGGA_METHOD) AS PYEONGGA_METHOD_NM,
+				SG.INPUT_METHOD,
+				SG.GAMJEOM_YN,
+				SG.GAMJEOM_TYPE,
+				CASE 
+					WHEN SG.GAMJEOM_TYPE = '01' THEN SG.BAEJEOM * (SG.GAMJEOM_JEOMSU / 100)
+					WHEN SG.GAMJEOM_TYPE = '02' THEN SG.GAMJEOM_JEOMSU
+					ELSE 0
+				END AS GAMJEOM_JEOMSU,
+				(SELECT CODE_NM FROM CS_COMMON_C WHERE DAE_CD = 'AA030' AND SO_CD = SG.INPUT_METHOD) AS INPUT_METHOD_NM
+		FROM AA_SEBUGWAJE_M SG
+				JOIN AA_GWAJE_M GJ 
+				ON SG.NYEONDO = GJ.NYEONDO 
+				AND SG.GWAJEONG_GB = GJ.GWAJEONG_GB 
+				AND SG.CHASU = GJ.CHASU 
+				AND SG.GWAMOK_CD = GJ.GWAMOK_CD 
+				AND SG.GWAJE_CD = GJ.GWAJE_CD
+				JOIN AA_GAESEOLGWAMOK_M GG 
+				ON SG.NYEONDO = GG.NYEONDO 
+				AND SG.GWAJEONG_GB = GG.GWAJEONG_GB 
+				AND SG.CHASU = GG.CHASU 
+				AND SG.GWAMOK_CD = GG.GWAMOK_CD
+				JOIN AA_GWAMOK_C GC 
+				ON SG.GWAMOK_CD = GC.GWAMOK_CD
+		WHERE SG.NYEONDO = #{sYear}
+			AND SG.GWAJEONG_GB = #{sGwajeongGb}
+			AND SG.CHASU = #{sHunryeonChasu}
+
+			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(sGwamokCd)">
+				AND SG.GWAMOK_CD = #{sGwamokCd}
+			</if>
+
+			<choose>
+			<when test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(sUserId)">
+				AND EXISTS (
+				SELECT 1 FROM AA_GWAJE_GYOGWAN_M Z
+				WHERE Z.NYEONDO = SG.NYEONDO
+					AND Z.GWAJEONG_GB = SG.GWAJEONG_GB
+					AND Z.CHASU = SG.CHASU
+					AND Z.GWAMOK_CD = SG.GWAMOK_CD
+					AND DECODE(Z.GWAJE_CD, '00', SG.GWAJE_CD, Z.GWAJE_CD) = SG.GWAJE_CD
+					AND DECODE(Z.SEBU_GWAJE_CD, '00000', SG.SEBU_GWAJE_CD, Z.SEBU_GWAJE_CD) = SG.SEBU_GWAJE_CD
+					<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(sUserId)">
+						AND Z.USER_ID = #{sUserId}
+					</if>
+				)
 			</when>
-			<otherwise>
-				select 		SS.NYEONDO
-				,	SS.GWAJEONG_GB
-				,	SS.CHASU
-				,	SS.GWAMOK_CD
-				,	SS.GWAJE_CD
-				,	SS.SEBU_GWAJE_CD
-				, 	SS.HAKBEON
-				,	HJ.SAGWAN_NO
-				,	HJ.KNAME
-				,   (select distinct substr(DAEDAE_NM_F, instr(DAEDAE_NM_F, '>') + 1)
-					from AA_DAEDAE_V
-				where 1=1
-				and NYEONDO = HR.NYEONDO
-				and GWAJEONG_GB = HR.GWAJEONG_GB
-				and CHASU = HR.CHASU
-				and DAEDAE_CD = HR.PS_BUNDAE ) as  DAEDAE_NM
-				, 	HD.HAKGUNDAN_NM
-				,	SG.INPUT_METHOD
-				, 	SS.RANK_CD
-				,	SS.RANK_JEOMSU
-				,	SS.RANK_HWANSAN
-				,	nvl(SS.GAJEOM_CD , 'x')  as GAJEOM_CD
-				,	nvl(SS.GAJEOM_JEOMSU, 0) as GAJEOM_JEOMSU
-				,	SS.HWANSAN_JEOMSU
-				,	SS.HWAKJEONG_YN
-				,	decode(SS.HWAKJEONG_YN, 'Y', '제출', '미제출') as HWAKJEONG_YN_NM
-				,   HR.GYOBEON
-				,	SS.BIGO
-				,	SS.JO_GB
-				,	SS.YEOLOE_YN
-				,   SS.ORG_YEOLOE_YN
-				,   (select Replace(RANK_NM, '등급', '')
-					from AA_SEBUGWAJE_RANK_M Z
-					where 1=1
-					and Z.NYEONDO = SS.NYEONDO
-					and Z.GWAJEONG_GB = SS.GWAJEONG_GB
-					and Z.CHASU = SS.CHASU
-					and Z.GWAMOK_CD = SS.GWAMOK_CD
-					and Z.GWAJE_CD = SS.GWAJE_CD
-					and Z.SEBU_GWAJE_CD = SS.SEBU_GWAJE_CD
-					and Z.RANK_CD = SS.RANK_CD) as RANK_NM
-				from AA_SUGANG_M SS , AA_SEBUGWAJE_M SG , DC_HAKJEOK_M HJ , RA_HAKGUNDAN_M HD, AA_HUNRYEON_DAESANG_M HR
-				where 1=1
-				and SS.NYEONDO = #{nyeondo}
-				and SS.GWAJEONG_GB = #{gwaJeongGb}
-				and SS.CHASU = #{chasu}
-				and SS.GWAMOK_CD = #{gwamokCd}
-				and SS.GWAJE_CD = #{gwajeCd}
-				and SS.SEBU_GWAJE_CD = #{sebuGwajeCd}
-				and HR.PS_DAEDAE = #{sDaedaeCd}
-				and HR.PS_JUNGDAE = #{sJungdaeCd}
-				and SS.HWAKJEONG_YN = #{sJeChulYn}
-				and ((exists (select *
-					from AA_GWAJE_GYOGWAN_M Z
-					where 1 = 1
-					and Z.NYEONDO = SS.NYEONDO
-					and Z.GWAJEONG_GB = SS.GWAJEONG_GB
-					and Z.CHASU = SS.CHASU
-					and Z.GWAMOK_CD = SS.GWAMOK_CD
-					and decode(Z.SODAE_CD, '00000000', HR.PS_JUNGDAE, substr(SODAE_CD, 1, 4) || '0000') = HR.PS_JUNGDAE
-					and decode(Z.GWAJE_CD, '00', #{gwajeCd}, Z.GWAJE_CD) = #{gwajeCd}
-					and decode(Z.SEBU_GWAJE_CD, '00000', #{sebuGwajeCd}, Z.SEBU_GWAJE_CD) = #{sebuGwajeCd}
-					and Z.USER_ID = #{sUserId}) and #{sUserId} <![CDATA[ <> ]]> '') or 1 = 1)
-				and HR.PS_SODAE = #{sSodaeCd}
-				and HR.PS_BUNDAE = #{sBundaeCd}
-				and ((exists (select *
-					from AA_GWAJE_GYOGWAN_M Z
-					where 1 = 1
-					and Z.NYEONDO = SS.NYEONDO
-					and Z.GWAJEONG_GB = SS.GWAJEONG_GB
-					and Z.CHASU = SS.CHASU
-					and Z.GWAMOK_CD = SS.GWAMOK_CD
-					and decode(Z.SODAE_CD, '00000000', HR.PS_SODAE, substr(SODAE_CD, 1, 6) || '00') = HR.PS_SODAE
-					and decode(Z.GWAJE_CD, '00', #{gwajeCd}, Z.GWAJE_CD) = #{gwajeCd}
-					and decode(Z.SEBU_GWAJE_CD, '00000', #{sebuGwajeCd}, Z.SEBU_GWAJE_CD) = #{sebuGwajeCd}
-					and Z.USER_ID = #{sUserId}) and #{sUserId} <![CDATA[ <> ]]> '') or 1 = 1)
-				and SS.NYEONDO = SG.NYEONDO
-				and SS.GWAJEONG_GB = SG.GWAJEONG_GB
-				and SS.CHASU = SG.CHASU
-				and SS.GWAMOK_CD = SG.GWAMOK_CD
-				and SS.GWAJE_CD = SG.GWAJE_CD
-				and SS.SEBU_GWAJE_CD = SG.SEBU_GWAJE_CD
-				and SS.HAKBEON = HJ.HAKBEON
-				and HJ.HAKGUNDAN_CD = HD.HAKGUNDAN_CD(+)
-				and SS.NYEONDO = HR.NYEONDO
-				and SS.GWAJEONG_GB = HR.GWAJEONG_GB
-				and SS.CHASU = HR.CHASU
-				and SS.HAKBEON = HR.HAKBEON
-				and HR.IPGYO_YN = 'Y'
-				and HR.IPGYO_SANGTAE in ('10', '99')
-				order by nvl(PS_DAEDAE, 'Z'), GYOBEON, SAGWAN_NO;
-			</otherwise>
-		</choose>
+			<when test='"${vAdminYn}" == "Y" and (sUserId == null or sUserId == "")'>
+				AND EXISTS (
+				SELECT 1 FROM AA_GAESEOLGWAMOK_M Z
+				WHERE Z.NYEONDO = SG.NYEONDO
+					AND Z.GWAJEONG_GB = SG.GWAJEONG_GB
+					AND Z.CHASU = SG.CHASU
+					AND Z.GWAMOK_CD = SG.GWAMOK_CD
+					AND SG.GWAJE_CD = SG.GWAJE_CD
+					AND SG.SEBU_GWAJE_CD = SG.SEBU_GWAJE_CD
+				)
+			</when>
+			</choose>
+
+		ORDER BY SG.GWAMOK_CD, SG.GWAJE_CD, SG.SEBU_GWAJE_CD
+	</select>
+
+	<!-- 평가등급 및 기준범위 리스트 가져오기 -->
+	<select id="selectRankList" parameterType="map" resultType="egovMap">
+		select RANK_CD, Replace(RANK_NM, '등급', '') as RANK_NM, INWON_BIYUL, 0 as JEHAN_INWON, RANK_NAEYONG, BAEJEOM_BIYUL
+		from
+			AA_SEBUGWAJE_RANK_M
+		where 1 = 1
+   			and NYEONDO = #{nyeondo}
+			AND GWAJEONG_GB = #{gwajeongGb}
+			AND CHASU = #{chasu}
+			AND GWAMOK_CD = #{gwamokCd}
+			AND GWAJE_CD = #{gwajeCd}
+			AND SEBU_GWAJE_CD = #{sebuGwajeCd}
+		order by RANK_CD
+	</select>
+
+	<!-- 세부과제 상세 정보 가져오기 -->
+	<select id="selectFormData" parameterType="map" resultType="egovMap">
+		SELECT
+			NYEONDO,
+			GWAJEONG_GB,
+			CHASU,
+			GWAMOK_CD,
+			GWAJE_CD,
+			SEBU_GWAJE_CD,
+			SEBU_GWAJE_NO,
+			SEBU_GWAJE_NM,
+			PYEONGGA_GB,
+			(SELECT CODE_NM 
+			FROM CS_COMMON_C 
+			WHERE DAE_CD = 'AA050' 
+				AND SO_CD = SG.PYEONGGA_GB) AS PYEONGGA_GB_NM,
+			GWAJE_TEUKSEONG,
+			BAEJEOM,
+			GYOYUK_TIME,
+			PYEONGGA_METHOD,
+			INPUT_METHOD,
+			(SELECT CODE_NM 
+			FROM CS_COMMON_C 
+			WHERE DAE_CD = 'AA030' 
+				AND SO_CD = SG.INPUT_METHOD) AS INPUT_METHOD_NM,
+			GAMJEOM_YN,
+			PYEONGGA_NAEYONG,
+			BIGO,
+			CASE 
+				WHEN GAMJEOM_TYPE = '01' THEN GAMJEOM_JEOMSU || '%'
+				WHEN GAMJEOM_TYPE = '02' THEN GAMJEOM_JEOMSU || '점'
+				ELSE ''
+			END AS GAMJEOM_TYPE_NM
+		FROM
+			AA_SEBUGWAJE_M SG
+		WHERE 1=1
+			AND NYEONDO = #{nyeondo}
+			AND GWAJEONG_GB = #{gwajeongGb}
+			AND CHASU = #{chasu}
+			AND GWAMOK_CD = #{gwamokCd}
+			AND GWAJE_CD = #{gwajeCd}
+			AND SEBU_GWAJE_CD = #{sebuGwajeCd}
+	</select>
+
+	<!-- 교내교육 점수 리스트-->
+	<select id="selectBajeomList" parameterType="map" resultType="map">
+		SELECT SS.NYEONDO,
+			SS.GWAJEONG_GB,
+			SS.CHASU,
+			SS.GWAMOK_CD,
+			SS.GWAJE_CD,
+			SS.SEBU_GWAJE_CD,
+			SS.HAKBEON,
+			HJ.SAGWAN_NO,
+			HJ.KNAME,
+			HD.HAKGUNDAN_NM AS DAEDAE_NM,
+			HD.HAKGUNDAN_NM,
+			SG.INPUT_METHOD,
+			SS.RANK_CD,
+			SS.RANK_JEOMSU,
+			SS.RANK_HWANSAN,
+			NVL(SS.GAJEOM_CD , 'x') AS GAJEOM_CD,
+			NVL(SS.GAJEOM_JEOMSU, 0) AS GAJEOM_JEOMSU,
+			SS.HWANSAN_JEOMSU,
+			SS.HWAKJEONG_YN,
+			DECODE(SS.HWAKJEONG_YN, 'Y', '제출', '미제출') AS HWAKJEONG_YN_NM,
+			HR.GYOBEON,
+			SS.BIGO,
+			SS.JO_GB,
+			SS.YEOLOE_YN,
+			SS.ORG_YEOLOE_YN
+		FROM AA_SUGANG_M SS
+		JOIN AA_SEBUGWAJE_M SG ON SS.NYEONDO = SG.NYEONDO
+							AND SS.GWAJEONG_GB = SG.GWAJEONG_GB
+							AND SS.CHASU = SG.CHASU
+							AND SS.GWAMOK_CD = SG.GWAMOK_CD
+							AND SS.GWAJE_CD = SG.GWAJE_CD
+							AND SS.SEBU_GWAJE_CD = SG.SEBU_GWAJE_CD
+		JOIN DC_HAKJEOK_M HJ ON SS.HAKBEON = HJ.HAKBEON
+		JOIN AA_HUNRYEON_DAESANG_M HR ON SS.NYEONDO = HR.NYEONDO
+									AND SS.GWAJEONG_GB = HR.GWAJEONG_GB
+									AND SS.CHASU = HR.CHASU
+									AND SS.HAKBEON = HR.HAKBEON
+		LEFT JOIN RA_HAKGUNDAN_M HD ON HR.HAKGUNDAN_CD = HD.HAKGUNDAN_CD
+		WHERE SS.NYEONDO = #{nyeondo}
+		AND SS.GWAJEONG_GB = #{gwajeongGb}
+		AND SS.CHASU = #{chasu}
+		AND SS.GWAMOK_CD = #{gwamokCd}
+		AND SS.GWAJE_CD = #{gwajeCd}
+		AND SS.SEBU_GWAJE_CD = #{sebuGwajeCd}
+		AND HD.GWONYEOK_GB = #{gwonyeokGb}
+		AND HR.HAKGUNDAN_CD = #{hakgundanCd}
+		AND HR.HAKGUNDAN_CD_SUB = #{hakgundanCdSub}
+		AND SS.HWAKJEONG_YN = #{jechulYn}
+		AND HR.IPGYO_YN = 'Y'
+		AND HR.IPGYO_SANGTAE IN ('10', '99')
+		ORDER BY HJ.KNAME
+	</select>
+
+	<!-- 교내교육 등급 리스트-->
+	<select id="selectGradeList" parameterType="map" resultType="map">
+		SELECT 
+			SS.NYEONDO, SS.GWAJEONG_GB, SS.CHASU, SS.GWAMOK_CD, SS.GWAJE_CD, SS.SEBU_GWAJE_CD,
+			SS.HAKBEON, HJ.SAGWAN_NO, HJ.KNAME,
+			(SELECT DISTINCT SUBSTR(DAEDAE_NM_F, INSTR(DAEDAE_NM_F, '>') + 1)
+			FROM AA_DAEDAE_V
+			WHERE NYEONDO = HR.NYEONDO AND GWAJEONG_GB = HR.GWAJEONG_GB
+			AND CHASU = HR.CHASU AND DAEDAE_CD = HR.PS_BUNDAE) AS DAEDAE_NM,
+			HD.HAKGUNDAN_NM, SG.INPUT_METHOD,
+			SS.RANK_CD, SS.RANK_JEOMSU, SS.RANK_HWANSAN,
+			NVL(SS.GAJEOM_CD, 'x') AS GAJEOM_CD,
+			NVL(SS.GAJEOM_JEOMSU, 0) AS GAJEOM_JEOMSU,
+			SS.HWANSAN_JEOMSU, SS.HWAKJEONG_YN,
+			DECODE(SS.HWAKJEONG_YN, 'Y', '제출', '미제출') AS HWAKJEONG_YN_NM,
+			HR.GYOBEON, SS.BIGO, SS.JO_GB, SS.YEOLOE_YN, SS.ORG_YEOLOE_YN,
+			(SELECT REPLACE(RANK_NM, '등급', '')
+			FROM AA_SEBUGWAJE_RANK_M Z
+			WHERE Z.NYEONDO = SS.NYEONDO
+			AND Z.GWAJEONG_GB = SS.GWAJEONG_GB
+			AND Z.CHASU = SS.CHASU
+			AND Z.GWAMOK_CD = SS.GWAMOK_CD
+			AND Z.GWAJE_CD = SS.GWAJE_CD
+			AND Z.SEBU_GWAJE_CD = SS.SEBU_GWAJE_CD
+			AND Z.RANK_CD = SS.RANK_CD) AS RANK_NM
+		FROM AA_SUGANG_M SS
+			JOIN AA_SEBUGWAJE_M SG ON SS.NYEONDO = SG.NYEONDO
+								AND SS.GWAJEONG_GB = SG.GWAJEONG_GB
+								AND SS.CHASU = SG.CHASU
+								AND SS.GWAMOK_CD = SG.GWAMOK_CD
+								AND SS.GWAJE_CD = SG.GWAJE_CD
+								AND SS.SEBU_GWAJE_CD = SG.SEBU_GWAJE_CD
+			JOIN DC_HAKJEOK_M HJ ON SS.HAKBEON = HJ.HAKBEON
+			LEFT JOIN RA_HAKGUNDAN_M HD ON HJ.HAKGUNDAN_CD = HD.HAKGUNDAN_CD
+			JOIN AA_HUNRYEON_DAESANG_M HR ON SS.NYEONDO = HR.NYEONDO
+										AND SS.GWAJEONG_GB = HR.GWAJEONG_GB
+										AND SS.CHASU = HR.CHASU
+										AND SS.HAKBEON = HR.HAKBEON
+		WHERE SS.NYEONDO = #{nyeondo}
+			AND SS.GWAJEONG_GB = #{gwajeongGb}
+			AND SS.CHASU = #{chasu}
+			AND SS.GWAMOK_CD = #{gwamokCd}
+			AND SS.GWAJE_CD = #{gwajeCd}
+			AND SS.SEBU_GWAJE_CD = #{sebuGwajeCd}
+			AND HR.PS_DAEDAE = #{daedaeCd}
+			AND HR.PS_JUNGDAE = #{jungdaeCd}
+			AND HR.PS_SODAE = #{sodaeCd}
+			AND HR.PS_BUNDAE = #{bundaeCd}
+			AND SS.HWAKJEONG_YN = #{jechulYn}
+			AND HR.IPGYO_YN = 'Y'
+			AND HR.IPGYO_SANGTAE IN ('10', '99')
+			AND (
+			(EXISTS (
+				SELECT 1 FROM AA_GWAJE_GYOGWAN_M Z
+				WHERE Z.NYEONDO = SS.NYEONDO
+				AND Z.GWAJEONG_GB = SS.GWAJEONG_GB
+				AND Z.CHASU = SS.CHASU
+				AND Z.GWAMOK_CD = SS.GWAMOK_CD
+				AND DECODE(Z.SODAE_CD, '00000000', HR.PS_JUNGDAE, SUBSTR(SODAE_CD, 1, 4) || '0000') = HR.PS_JUNGDAE
+				AND DECODE(Z.GWAJE_CD, '00', #{List2.GWAJE_CD}, Z.GWAJE_CD) = #{List2.GWAJE_CD}
+				AND DECODE(Z.SEBU_GWAJE_CD, '00000', #{List2.SEBU_GWAJE_CD}, Z.SEBU_GWAJE_CD) = #{List2.SEBU_GWAJE_CD}
+				<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(sUserId)">
+					AND Z.USER_ID = #{sUserId}
+				</if>
+			) AND #{sUserId} != '')
+			OR 1 = 1
+			)
+			AND (
+				(EXISTS (
+					SELECT 1 FROM AA_GWAJE_GYOGWAN_M Z
+					WHERE Z.NYEONDO = SS.NYEONDO
+					AND Z.GWAJEONG_GB = SS.GWAJEONG_GB
+					AND Z.CHASU = SS.CHASU
+					AND Z.GWAMOK_CD = SS.GWAMOK_CD
+					AND DECODE(Z.SODAE_CD, '00000000', HR.PS_SODAE, SUBSTR(SODAE_CD, 1, 6) || '00') = HR.PS_SODAE
+					AND DECODE(Z.GWAJE_CD, '00', #{List2.GWAJE_CD}, Z.GWAJE_CD) = #{List2.GWAJE_CD}
+					AND DECODE(Z.SEBU_GWAJE_CD, '00000', #{List2.SEBU_GWAJE_CD}, Z.SEBU_GWAJE_CD) = #{List2.SEBU_GWAJE_CD}
+					<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(sUserId)">
+						AND Z.USER_ID = #{sUserId}
+					</if>
+				) 
+				<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(sUserId)">
+					AND #{sUserId} != ''
+				</if>
+				OR 1 = 1
+				)
+			)
+		ORDER BY NVL(PS_DAEDAE, 'Z'), GYOBEON, SAGWAN_NO
+	</select>
+
+	<!-- 교내교육 기준범위 리스트 -->
+	<select id="selectStandardList" parameterType="map" resultType="map">
+		SELECT SS.NYEONDO,
+				SS.GWAJEONG_GB,
+				SS.CHASU,
+				SS.GWAMOK_CD,
+				SS.GWAJE_CD,
+				SS.SEBU_GWAJE_CD,
+				SS.HAKBEON,
+				HJ.SAGWAN_NO,
+				HJ.KNAME,
+				HD.HAKGUNDAN_NM AS DAEDAE_NM,
+				HD.HAKGUNDAN_NM,
+				SG.INPUT_METHOD,
+				SS.RANK_CD,
+				SS.RANK_JEOMSU,
+				SS.RANK_HWANSAN,
+				NVL(SS.GAJEOM_CD , 'x') AS GAJEOM_CD,
+				NVL(SS.GAJEOM_JEOMSU, 0) AS GAJEOM_JEOMSU,
+				SS.HWANSAN_JEOMSU,
+				SS.HWAKJEONG_YN,
+				DECODE(SS.HWAKJEONG_YN, 'Y', '제출', '미제출') AS HWAKJEONG_YN_NM,
+				HR.GYOBEON,
+				SS.BIGO,
+				SS.JO_GB,
+				SS.YEOLOE_YN,
+				SS.ORG_YEOLOE_YN
+			FROM AA_SUGANG_M SS
+			JOIN AA_SEBUGWAJE_M SG ON SS.NYEONDO = SG.NYEONDO
+								AND SS.GWAJEONG_GB = SG.GWAJEONG_GB
+								AND SS.CHASU = SG.CHASU
+								AND SS.GWAMOK_CD = SG.GWAMOK_CD
+								AND SS.GWAJE_CD = SG.GWAJE_CD
+								AND SS.SEBU_GWAJE_CD = SG.SEBU_GWAJE_CD
+			JOIN DC_HAKJEOK_M HJ ON SS.HAKBEON = HJ.HAKBEON
+			LEFT JOIN RA_HAKGUNDAN_M HD ON HR.HAKGUNDAN_CD = HD.HAKGUNDAN_CD
+			JOIN AA_HUNRYEON_DAESANG_M HR ON SS.NYEONDO = HR.NYEONDO
+										AND SS.GWAJEONG_GB = HR.GWAJEONG_GB
+										AND SS.CHASU = HR.CHASU
+										AND SS.HAKBEON = HR.HAKBEON
+			WHERE SS.NYEONDO = #{nyeondo}
+			AND SS.GWAJEONG_GB = #{gwajeongGb}
+			AND SS.CHASU = #{chasu}
+			AND SS.GWAMOK_CD = #{gwamokCd}
+			AND SS.GWAJE_CD = #{gwajeCd}
+			AND SS.SEBU_GWAJE_CD = #{sebuGwajeCd}
+			AND HD.GWONYEOK_GB = #{gwonyeokGb}
+			AND HR.HAKGUNDAN_CD = #{hakgundanCd}
+			AND HR.HAKGUNDAN_CD_SUB = #{hakgundanCdSub}
+			AND SS.HWAKJEONG_YN = #{jechulYn}
+			AND HR.IPGYO_YN = 'Y'
+			AND HR.IPGYO_SANGTAE IN ('10', '99')
+			ORDER BY HJ.KNAME
 	</select>
 </mapper>
+

@@ -159,7 +159,7 @@
 		AND SS.CHASU = #{chasu}
 		AND SS.GWAMOK_CD = #{gwamokCd}
 		AND SS.GWAJE_CD = #{gwajeCd}
-		AND SS.SEBU_GWAJE_CD = #{sebuGwajeCd}
+		AND SS.SEBU_GWAJE_CD = #{sebuGwajeCdD}
 		AND HR.PS_DAEDAE = #{daedaeCd}
 		AND HR.PS_JUNGDAE = #{jungdaeCd}
 		AND SS.HWAKJEONG_YN = #{jechulYn}
@@ -219,7 +219,7 @@
 										AND SS.GWAJEONG_GB = HR.GWAJEONG_GB
 										AND SS.CHASU = HR.CHASU
 										AND SS.HAKBEON = HR.HAKBEON
-		WHERE SS.NYEONDO = #{nyeondo}
+	WHERE SS.NYEONDO = #{nyeondo}
 			AND SS.GWAJEONG_GB = #{gwajeongGb}
 			AND SS.CHASU = #{chasu}
 			AND SS.GWAMOK_CD = #{gwamokCd}
@@ -242,8 +242,8 @@
 				AND DECODE(Z.SODAE_CD, '00000000', HR.PS_JUNGDAE, SUBSTR(SODAE_CD, 1, 4) || '0000') = HR.PS_JUNGDAE
 				AND DECODE(Z.GWAJE_CD, '00', #{List2.GWAJE_CD}, Z.GWAJE_CD) = #{List2.GWAJE_CD}
 				AND DECODE(Z.SEBU_GWAJE_CD, '00000', #{List2.SEBU_GWAJE_CD}, Z.SEBU_GWAJE_CD) = #{List2.SEBU_GWAJE_CD}
-				AND Z.USER_ID = #{option.S_USER_ID}
-			) AND #{option.S_USER_ID} != '')
+				AND Z.USER_ID = #{sUserId}
+			) AND #{sUserId} != '')
 			OR 1 = 1
 			)
 			AND (
@@ -256,8 +256,8 @@
 				AND DECODE(Z.SODAE_CD, '00000000', HR.PS_SODAE, SUBSTR(SODAE_CD, 1, 6) || '00') = HR.PS_SODAE
 				AND DECODE(Z.GWAJE_CD, '00', #{List2.GWAJE_CD}, Z.GWAJE_CD) = #{List2.GWAJE_CD}
 				AND DECODE(Z.SEBU_GWAJE_CD, '00000', #{List2.SEBU_GWAJE_CD}, Z.SEBU_GWAJE_CD) = #{List2.SEBU_GWAJE_CD}
-				AND Z.USER_ID = #{option.S_USER_ID}
-			) AND #{option.S_USER_ID} != '')
+				AND Z.USER_ID = #{sUserId}
+			) AND #{sUserId} != '')
 			OR 1 = 1
 			)
 		ORDER BY NVL(PS_DAEDAE, 'Z'), GYOBEON, SAGWAN_NO

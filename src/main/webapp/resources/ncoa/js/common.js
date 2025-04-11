@@ -1068,7 +1068,7 @@ function subScribeEvent(pageId,item03){
 		$(pageId).find("#s_year").trigger('change');
 		$(pageId).find("#s_gwajeongGb").trigger('change');
 		$(pageId).find("#s_hunryeonChasu").trigger('change');
-		$(pageId).find("#s_gunyeokGb").trigger('change');
+		$(pageId).find("#s_gwonyeokGb").trigger('change');
 		$(pageId).find("#s_hakgundanCd").trigger('change');
 		$(pageId).find("#s_bunriHakgundanCd").trigger('change');
 	}else{
@@ -1143,8 +1143,8 @@ function setOnchangeListner(pageId,item03){
 	}
 
 	function loadGunyeokGb(){
-		$(pageId).find('#s_gunyeokGb').empty();
-		$(pageId).find('#s_gunyeokGb').setCommonCodeList({
+		$(pageId).find('#s_gwonyeokGb').empty();
+		$(pageId).find('#s_gwonyeokGb').setCommonCodeList({
 			daeCd  	 : 'RA010',
 			valueField  : 'code',
 			labelField  : 'name',
@@ -1157,7 +1157,7 @@ function setOnchangeListner(pageId,item03){
 		$(pageId).find('#s_hakgundanCd').sethakgunCodeList({
 			url: contextRoot + "/common/selectRntcList.do",  
 			gubun		 : 'HAKGUNDAN',
-			gwonyeok_gb : $('#registerOncampus').find('#s_gunyeokGb').val(),
+			gwonyeok_gb : $(pageId).find('#s_gwonyeokGb').val(),
 			valueField  : 'hakgundanCd',
 			labelField  : 'hakgundanNm',
 			defaultValue: '',
@@ -1165,12 +1165,12 @@ function setOnchangeListner(pageId,item03){
 	}
 
 	function loadBunriHakgundanCd(){
-		$('#registerOncampus').find('#s_bunriHakgundanCd').empty();
-		$('#registerOncampus').find('#s_bunriHakgundanCd').sethakgunCodeList({
+		$(pageId).find('#s_bunriHakgundanCd').empty();
+		$(pageId).find('#s_bunriHakgundanCd').sethakgunCodeList({
 			url: contextRoot + "/common/selectRntcSubList.do",
 			gubun		 : 'BUNRI',
-			hakgundan_cd : $('#registerOncampus').find('#s_hakgundanCd').val(),
-			gwonyeok_gb : $('#registerOncampus').find('#s_gunyeokGb').val(),
+			hakgundan_cd : $(pageId).find('#s_hakgundanCd').val(),
+			gwonyeok_gb : $(pageId).find('#s_gwonyeokGb').val(),
 			valueField  : 'hakgundanCdSub',
 			labelField  : 'hakgundanNmSub',
 			defaultValue: ''
@@ -1187,7 +1187,7 @@ function setOnchangeListner(pageId,item03){
             s_year: $(pageId).find("#s_year").val(),
             s_gwajeongGb: $(pageId).find("#s_gwajeongGb").val(),
             callbackFunc: function() {
-				if(item03 == '210'){
+				if(pageId == '#assessmentRegisterOncampus'){
 					loadGunyeokGb();
 					loadHakgundanCd();
 					loadBunriHakgundanCd();

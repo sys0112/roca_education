@@ -85,7 +85,8 @@
 	<script src="${contextRoot}/resources/ncoa/js/slickgrid/plugins/slick.cellrangedecorator.js" type="text/javascript"></script>	
 	<script src="${contextRoot}/resources/ncoa/js/slickgrid/plugins/slick.cellrangeselector.js" type="text/javascript"></script>	
 	<script src="${contextRoot}/resources/ncoa/js/slickgrid/plugins/slick.cellselectionmodel.js" type="text/javascript"></script>	
-	
+	<!--행 높이용 확장-->
+	<script src="https://cdn.jsdelivr.net/gh/mleibman/SlickGrid@2.4.18/plugins/slick.rowmetadataprovider.js"></script>
 
 	<script src="${contextRoot}/resources/ncoa/js/validate.min.js" type="text/javascript"></script>
 	<script src="${contextRoot}/resources/ncoa/js/printThis.js" type="text/javascript"></script>

@@ -588,6 +588,7 @@
 					assessmentRegisterTraining.candidatorType = item.candidatorType;
 					assessmentRegisterTraining.selectListBiyul02(item,assessmentRegisterTraining);
 					assessmentRegisterTraining.selectFormData(assessmentRegisterTraining);
+					$('#assessmentRegisterTraining').find("#s_jechulYn").prop('selectedIndex', 2);
 				}
 			});
 		},
@@ -774,6 +775,28 @@
 			assessmentRegisterTraining.grid02.invalidate();
 			assessmentRegisterTraining.grid02.setActiveCell(0, 0);
 		},
+		selectFormData : function(assessmentRegisterTraining) {
+			const param = {
+				nyeondo   : $('#assessmentRegisterTraining').find("#s_year").val(),
+				gwajeongGb: $('#assessmentRegisterTraining').find("#s_gwajeongGb").val(),
+				chasu     : $('#assessmentRegisterTraining').find("#s_hunryeonChasu").val(),
+				gwamokCd  : assessmentRegisterTraining.gwamokCd,
+				gwajeCd   : assessmentRegisterTraining.gwajeCd,
+				sebuGwajeCd : assessmentRegisterTraining.sebuGwajeCd,
+				sUserId : $('#assessmentRegisterTraining').find("#s_userId").val()
+			}
+			var ajaxOption = {
+				url : contextRoot + "/assessment/assessment/grade/registerTraining/selectFormData.do",
+				data : param,
+				success : function(responseData,resultList) {
+					selectFormDataCallback('#assessmentRegisterTraining',resultList[0]);
+				},
+				error : function(error) {
+					console.log("error:",error);
+				}
+			};
+			ajaxRequest(ajaxOption);
+		},
 		//점수입력
 		selectList04 : function(assessmentRegisterTraining) {
 			const param = {
@@ -864,28 +887,6 @@
 			};
 			ajaxRequest(ajaxOption);
 		},
-		selectFormData : function(assessmentRegisterTraining) {
-			const param = {
-				nyeondo   : $('#assessmentRegisterTraining').find("#s_year").val(),
-				gwajeongGb: $('#assessmentRegisterTraining').find("#s_gwajeongGb").val(),
-				chasu     : $('#assessmentRegisterTraining').find("#s_hunryeonChasu").val(),
-				gwamokCd  : assessmentRegisterTraining.gwamokCd,
-				gwajeCd   : assessmentRegisterTraining.gwajeCd,
-				sebuGwajeCd : assessmentRegisterTraining.sebuGwajeCd,
-				sUserId : $('#assessmentRegisterTraining').find("#s_userId").val()
-			}
-			var ajaxOption = {
-				url : contextRoot + "/assessment/assessment/grade/registerTraining/selectFormData.do",
-				data : param,
-				success : function(responseData,resultList) {
-					selectFormDataCallback('#assessmentRegisterTraining',resultList[0]);
-				},
-				error : function(error) {
-					console.log("error:",error);
-				}
-			};
-			ajaxRequest(ajaxOption);
-		}
 	}
 
 	var assessmentRegisterTrainingFunction = {
@@ -916,6 +917,7 @@
 		hideInputForm('#assessmentRegisterTraining')
 
 		$('#assessmentRegisterTraining').find("#s_jechulYn").empty(); // 기존 옵션 제거
+		$('#assessmentRegisterTraining').find("#s_jechulYn").append(new Option("", ""));
 		$('#assessmentRegisterTraining').find("#s_jechulYn").append(new Option("제출", "Y"));
 		$('#assessmentRegisterTraining').find("#s_jechulYn").append(new Option("미제출", "N"));
 	})

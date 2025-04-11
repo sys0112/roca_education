@@ -34,4 +34,54 @@ public class RegisterOncampusService {
 
         return resultMap;
     }
+
+    public ReturnHashMap selectRankList(ParamMap paramMap) {
+        ReturnHashMap resultMap = new ReturnHashMap();
+        
+        List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectRankList", paramMap);
+
+        resultMap.put("resultList", resultList);
+
+        return resultMap;
+	}
+
+    public ReturnHashMap selectFormData(ParamMap paramMap) {
+        ReturnHashMap resultMap = new ReturnHashMap();
+
+        List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectFormData", paramMap);
+
+        resultMap.put("resultList", resultList);
+
+        return resultMap;
+    }
+
+    public ReturnHashMap selectBajeomList(ParamMap paramMap) {
+        ReturnHashMap resultMap = new ReturnHashMap();
+
+        List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectBajeomList", paramMap);
+
+        resultMap.put("resultList", resultList);
+
+        return resultMap;
+    }
+
+    public ReturnHashMap selectGradeList(ParamMap paramMap) {
+        ReturnHashMap resultMap = new ReturnHashMap();
+
+        List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectGradeList", paramMap);
+
+        resultMap.put("resultList", resultList);
+
+        return resultMap;
+    }
+
+    public ReturnHashMap selectStandardList(ParamMap paramMap) {
+        ReturnHashMap resultMap = new ReturnHashMap();
+
+        List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectStandardList", paramMap);
+
+        resultMap.put("resultList", resultList);
+
+        return resultMap;
+    }
 }

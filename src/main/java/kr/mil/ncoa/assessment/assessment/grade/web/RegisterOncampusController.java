@@ -45,4 +45,58 @@ public class RegisterOncampusController {
 
         return "assessment/assessment/grade/registerOncampus";
     }
+
+    @RequestMapping(value ="/assessment/assessment/grade/registerOncampus/selectSubjectList.do")
+	public @ResponseBody ReturnHashMap selectSubjectList(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		resultMap = registerOncampusService.selectSubjectList(paramMap);
+
+		return resultMap;
+	}
+
+	@RequestMapping(value ="/assessment/assessment/grade/registerOncampus/selectRankList.do")
+	public @ResponseBody ReturnHashMap selectRankList(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		resultMap = registerOncampusService.selectRankList(paramMap);
+
+		return resultMap;
+	}
+
+	@RequestMapping(value ="/assessment/assessment/grade/registerOncampus/selectFormData.do")
+	public @ResponseBody ReturnHashMap selectFormData(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		resultMap = registerOncampusService.selectFormData(paramMap);
+
+		return resultMap;
+	}
+
+	@RequestMapping(value ="/assessment/assessment/grade/registerOncampus/selectBajeomList.do")
+	public @ResponseBody ReturnHashMap selectBajeomList(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		resultMap = registerOncampusService.selectBajeomList(paramMap);
+
+		return resultMap;
+	}
+
+	@RequestMapping(value ="/assessment/assessment/grade/registerOncampus/selectGradeList.do")
+	public @ResponseBody ReturnHashMap selectGradeList(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		resultMap = registerOncampusService.selectGradeList(paramMap);
+
+		return resultMap;
+	}
+
+	@RequestMapping(value ="/assessment/assessment/grade/registerOncampus/selectStandardList.do")
+	public @ResponseBody ReturnHashMap selectStandardList(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		resultMap = registerOncampusService.selectStandardList(paramMap);
+
+		return resultMap;
+	}
 }

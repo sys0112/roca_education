@@ -379,4 +379,5 @@ header nav > img {
 }
 
 .tabTitle {
+  height: 120px !important;
 }
