@@ -17,6 +17,7 @@ import kr.mil.ncoa.common.service.CommonService;
 import kr.mil.ncoa.common.util.CommonUtil;
 import kr.mil.ncoa.common.vo.ParamMap;
 import kr.mil.ncoa.common.vo.ReturnHashMap;
+import egovframework.com.cmm.util.EgovUserDetailsHelper;
 
 @Controller
 public class ObjectionMngInstructorController {
@@ -47,16 +48,69 @@ public class ObjectionMngInstructorController {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
 		// 사용자권한 처리
-//		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
-//		if (!isAuthenticated) {
-//			resultMap.put("resultCode", "-9999");
-//			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
-//			return resultMap;
-//		}
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
 		
 		resultMap = objectionMngInstructorService.selectObjectionMngInstructorList(paramMap);
 		
 		return resultMap;
 	}
+	
+	@RequestMapping(value ="/assessment/assessment/grade/selectObjectionMngInstructorDetailInfo.do")
+	public @ResponseBody ReturnHashMap selectDetailInfo(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = objectionMngInstructorService.selectObjectionMngInstructorDetailInfo(paramMap);
+		
+		return resultMap;
+	}
+	
+	@RequestMapping(value ="/assessment/assessment/grade/selectObjectionMngInstructorDetailInfoSE.do")
+	public @ResponseBody ReturnHashMap selectObjectionMngInstructorDetailInfoSE(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = objectionMngInstructorService.selectObjectionMngInstructorDetailInfoSE(paramMap);
+		
+		return resultMap;
+	}
+	
+	@RequestMapping(value ="/assessment/assessment/grade/selectHwakjeongCountByGwamok.do")
+	public @ResponseBody ReturnHashMap selectHwakjeongCountByGwamok(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = objectionMngInstructorService.selectHwakjeongCountByGwamok(paramMap);
+		
+		return resultMap;
+	}	
+	
+	
 
 }

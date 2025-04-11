@@ -77,6 +77,135 @@
 	       </if>
 	     ORDER BY JJ.SINCHEONG_DT, HD.GYOBEON
 	</select>
+		
+	<select id="selectObjectionMngInstructorDetailInfo" parameterType="map" resultType="egovMap">
+	  SELECT 
+	      SJ.NYEONDO,
+	      SJ.GWAJEONG_GB,
+	      SJ.CHASU,
+	      SJ.GWAMOK_CD,
+	      SJ.GWAJE_CD,
+	      SJ.SEBU_GWAJE_CD,
+	      SJ.HAKBEON,
+	      SJ.SINCHEONG_DT,
+	      SJ.SINCHEONG_SAYU,
+	      SJ.JEONGJEONG_GB,
+	      SJ.BEF_JEOMSU,
+	      (SELECT CODE_NM 
+	         FROM CS_COMMON_C 
+	        WHERE DAE_CD = 'AA150' 
+	          AND SO_CD = SJ.JEONGJEONG_GB) AS JEONGJEONG_GB_NM,
+	      HJ.SAGWAN_NO,
+	      HJ.KNAME,
+	      HJ.BIRTH_DT,
+	      HD.GYOBEON,
+	      (SELECT HAKGUNDAN_NM 
+	         FROM RA_HAKGUNDAN_M Z 
+	        WHERE Z.HAKGUNDAN_CD = HJ.HAKGUNDAN_CD) AS HAKGUNDAN_NM,
+	      (SELECT HTEL 
+	         FROM DC_SINSANG_M Z 
+	        WHERE Z.HAKBEON = HD.HAKBEON) AS HTEL
+	  FROM AA_JEONGJEONG_M SJ,
+	       AA_HUNRYEON_DAESANG_M HD,
+	       DC_HAKJEOK_M HJ
+	  WHERE 1 = 1
+	    AND SJ.NYEONDO = HD.NYEONDO
+	    AND SJ.GWAJEONG_GB = HD.GWAJEONG_GB
+	    AND SJ.CHASU = HD.CHASU
+	    AND SJ.HAKBEON = HD.HAKBEON
+	    AND SJ.HAKBEON = HJ.HAKBEON
+	    <if test="nyeondo != null and nyeondo != ''">
+	      AND SJ.NYEONDO = #{nyeondo}
+	    </if>
+	    <if test="gwajeongGb != null and gwajeongGb != ''">
+	      AND SJ.GWAJEONG_GB = #{gwajeongGb}
+	    </if>
+	    <if test="chasu != null and chasu != ''">
+	      AND SJ.CHASU = #{chasu}
+	    </if>
+	    <if test="gwamokCd != null and gwamokCd != ''">
+	      AND SJ.GWAMOK_CD = #{gwamokCd}
+	    </if>
+	    <if test="gwajeCd != null and gwajeCd != ''">
+	      AND SJ.GWAJE_CD = #{gwajeCd}
+	    </if>
+	    <if test="sebuGwajeCd != null and sebuGwajeCd != ''">
+	      AND SJ.SEBU_GWAJE_CD = #{sebuGwajeCd}
+	    </if>
+	    <if test="hakbeon != null and hakbeon != ''">
+	      AND SJ.HAKBEON = #{hakbeon}
+	    </if>
+	</select>	
+	
+	<select id="selectObjectionMngInstructorDetailInfoSE" parameterType="map" resultType="egovMap">
+	  SELECT 
+	      JJ.NYEONDO,
+	      JJ.GWAJEONG_GB,
+	      JJ.CHASU,
+	      JJ.GWAMOK_CD,
+	      JJ.GWAJE_CD,
+	      JJ.SEBU_GWAJE_CD,
+	      JJ.SINCHEONG_DT,
+	      JJ.SINCHEONG_SAYU,
+	      JJ.JEONGJEONG_GB,
+	      CASE 
+	        WHEN JJ.JEONGJEONG_GB = '01' THEN ''
+	        ELSE JJ.JEONGJEONG_GB
+	      END AS JEONGJEONG_GB_S,
+	      JJ.JEONGJEONG_NAEYONG,
+	      JJ.HAKBEON,
+	      JJ.BEF_JEOMSU,
+	      JJ.AFT_JEOMSU,
+	      JJ.HWAKIN_ID,
+	      (SELECT USER_NM 
+	         FROM CS_USERS_V 
+	        WHERE USER_ID = JJ.HWAKIN_ID) AS USER_NM
+	  FROM AA_JEONGJEONG_M JJ
+	  WHERE 1 = 1
+	    <if test="nyeondo != null and nyeondo != ''">
+	      AND JJ.NYEONDO = #{nyeondo}
+	    </if>
+	    <if test="gwajeongGb != null and gwajeongGb != ''">
+	      AND JJ.GWAJEONG_GB = #{gwajeongGb}
+	    </if>
+	    <if test="chasu != null and chasu != ''">
+	      AND JJ.CHASU = #{chasu}
+	    </if>
+	    <if test="gwamokCd != null and gwamokCd != ''">
+	      AND JJ.GWAMOK_CD = #{gwamokCd}
+	    </if>
+	    <if test="gwajeCd != null and gwajeCd != ''">
+	      AND JJ.GWAJE_CD = #{gwajeCd}
+	    </if>
+	    <if test="sebuGwajeCd != null and sebuGwajeCd != ''">
+	      AND JJ.SEBU_GWAJE_CD = #{sebuGwajeCd}
+	    </if>
+	    <if test="hakbeon != null and hakbeon != ''">
+	      AND JJ.HAKBEON = #{hakbeon}
+	    </if>
+	</select>
+	
+	
+	<select id="selectHwakjeongCountByGwamok" parameterType="map" resultType="int">
+	  SELECT COUNT(*)
+	  FROM AA_SEONGJEOK_M A
+	  WHERE 1 = 1
+	    AND NVL(A.HWAKJEONG_YN, 'N') = 'Y'
+	      AND A.NYEONDO = #{nyeondo}
+	      AND A.GWAJEONG_GB = #{gwajeongGb}
+	      AND A.CHASU = #{chasu}
+	      AND A.GWAMOK_CD = #{gwamokCd}
+	      AND A.HAKBEON IN (
+	        SELECT HAKBEON
+	        FROM AA_HUNRYEON_DAESANG_M
+	        WHERE 1 = 1
+	          AND NYEONDO = #{nyeondo}
+	          AND GWAJEONG_GB = #{gwajeongGb}
+	          AND CHASU = #{chasu}
+	          AND HAKGUNDAN_CD = #{hakgundanCd} )
+	        AND A.GWAMOK_CD = #{gwamokCd}
+	</select>	
+	
 	
 	
 </mapper>

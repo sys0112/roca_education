@@ -25,31 +25,99 @@ public class ObjectionMngInstructorService {
 	private CommonDao commonDao;
 	
 	private final String SQLNAMESPACE = "assessment.assessment.grade.objectionMngInstructor.";
-	
+
 	// LIST1 가져오기
-		public ReturnHashMap selectObjectionMngInstructorList(ParamMap paramMap) {
-			ReturnHashMap resultMap = new ReturnHashMap();
-			
-			try {
-				// 사용자 IP
-				paramMap.put("updateIp", EgovHttpRequestHelper.getRequestIp());
-				// 사용자 ID
-				paramMap.put("inputId", SessionUtil.getUserId());
-				paramMap.put("updateId", SessionUtil.getUserId());
-				// 수정 URI
-				paramMap.put("updatePg", EgovHttpRequestHelper.getRequestURI());
+	public ReturnHashMap selectObjectionMngInstructorList(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
 
-				
-				
-			} catch (Exception e) {
-				log.info("deleteAnnouncement error!");
-			}
-			
-			List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectObjectionMngInstructorList", paramMap);
+		try {
+			// 사용자 IP
+			paramMap.put("updateIp", EgovHttpRequestHelper.getRequestIp());
+			// 사용자 ID
+			paramMap.put("inputId", SessionUtil.getUserId());
+			paramMap.put("updateId", SessionUtil.getUserId());
+			// 수정 URI
+			paramMap.put("updatePg", EgovHttpRequestHelper.getRequestURI());
 
-			resultMap.put("resultList", resultList);
-
-			return resultMap;
+		} catch (Exception e) {
+			log.info("deleteAnnouncement error!");
 		}
 
+		List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectObjectionMngInstructorList", paramMap);
+
+		resultMap.put("resultList", resultList);
+
+		return resultMap;
+	}
+
+	public ReturnHashMap selectObjectionMngInstructorDetailInfo(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		try {
+			// 사용자 IP
+			paramMap.put("updateIp", EgovHttpRequestHelper.getRequestIp());
+			// 사용자 ID
+			paramMap.put("inputId", SessionUtil.getUserId());
+			paramMap.put("updateId", SessionUtil.getUserId());
+			// 수정 URI
+			paramMap.put("updatePg", EgovHttpRequestHelper.getRequestURI());
+
+		} catch (Exception e) {
+			log.info("deleteAnnouncement error!");
+		}
+
+		List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectObjectionMngInstructorDetailInfo", paramMap);
+
+		resultMap.put("resultList", resultList);
+
+		return resultMap;
+	}	
+
+	public ReturnHashMap selectObjectionMngInstructorDetailInfoSE(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		try {
+			// 사용자 IP
+			paramMap.put("updateIp", EgovHttpRequestHelper.getRequestIp());
+			// 사용자 ID
+			paramMap.put("inputId", SessionUtil.getUserId());
+			paramMap.put("updateId", SessionUtil.getUserId());
+			// 수정 URI
+			paramMap.put("updatePg", EgovHttpRequestHelper.getRequestURI());
+
+		} catch (Exception e) {
+			log.info("selectObjectionMngInstructorDetailInfoSE error!");
+		}
+
+		List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectObjectionMngInstructorDetailInfoSE", paramMap);
+
+		resultMap.put("resultList", resultList);
+
+		return resultMap;
+	}	
+	
+	public ReturnHashMap selectHwakjeongCountByGwamok(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		try {
+			// 사용자 IP 및 정보 세팅
+			paramMap.put("updateIp", EgovHttpRequestHelper.getRequestIp());
+			paramMap.put("inputId", SessionUtil.getUserId());
+			paramMap.put("updateId", SessionUtil.getUserId());
+			paramMap.put("updatePg", EgovHttpRequestHelper.getRequestURI());
+
+			// 단일 정수 값 조회 (COUNT)
+			int count = (Integer) commonDao.selectOne(SQLNAMESPACE, "selectHwakjeongCountByGwamok", paramMap);
+			resultMap.put("count", count);
+
+		} catch (Exception e) {
+			log.error("selectHwakjeongCountByGwamok error!", e);
+			resultMap.put("resultCode", "-1");
+			resultMap.put("resultMsg", "조회 중 오류가 발생했습니다.");
+		}
+
+		return resultMap;
+	}	
+	
+	
 }
