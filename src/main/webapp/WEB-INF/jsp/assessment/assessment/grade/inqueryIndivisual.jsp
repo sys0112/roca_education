@@ -278,7 +278,7 @@
 					assessmentInqueryIndivisual.sebuGwajeCd = item.sebuGwajeCd;
 					assessmentInqueryIndivisual.candidatorType = item.candidatorType;
 					assessmentInqueryIndivisual.selectRank(item);
-					sebuSubjectOnclickEvent('#assessmentInqueryIndivisual',item);	
+					selectFormDataCallback('#assessmentInqueryIndivisual',item);	
 				}
 			});
 		},

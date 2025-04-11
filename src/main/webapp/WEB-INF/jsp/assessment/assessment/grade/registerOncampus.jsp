@@ -476,7 +476,7 @@
 					assessmentRegisterOncampus.gwajeCd = item.gwajeCd;
 					assessmentRegisterOncampus.sebuGwajeCd = item.sebuGwajeCd;
 					assessmentRegisterOncampus.selectRank(item);
-					sebuSubjectOnclickEvent('#assessmentRegisterOncampus',item);	
+					selectFormDataCallback('#assessmentRegisterOncampus',item);	
 
 					// 권역구분 설정
 					$('#assessmentRegisterOncampus').find('#s_gunyeokGb').empty();

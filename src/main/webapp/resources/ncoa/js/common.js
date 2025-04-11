@@ -1270,7 +1270,7 @@ function hideInputForm(pageId){
 }
 
 //세부과제 목록 BOX 그리기
-function sebuSubjectOnclickEvent(pageId,item) {
+function selectFormDataCallback(pageId,item) {
 	// 기존 텍스트 설정
 	$(pageId).find("#pyeonggaNaeyong").text(item.pyeonggaNaeyong);
 	$(pageId).find("#panjeongMethod").text(item.panjeongMethod == "01" ? "절대평가" : item.panjeongMethod == "02" ? "상대평가" : item.inputMethod);

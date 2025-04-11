@@ -699,7 +699,6 @@
 				url : contextRoot +"/assessment/assessment/grade/registerTraining/selectSubjectList.do",
 				data : param,
 				success : function(responseData) {
-					console.log("responseData:",responseData);
 					if (responseData && responseData.resultList) {
 						var resultList = responseData.resultList;
 						assessmentRegisterTraining.selectList02Callback(responseData, resultList);
@@ -733,8 +732,6 @@
 			assessmentRegisterTraining.gwajeCd = item.gwajeCd;
 			assessmentRegisterTraining.sebuGwajeCd = item.sebuGwajeCd;
 
-			console.log("item:",item);
-
 			const param = {
 				nyeondo   : $('#assessmentRegisterTraining').find("#s_year").val(),
 				gwajeongGb: $('#assessmentRegisterTraining').find("#s_gwajeongGb").val(),
@@ -765,7 +762,6 @@
 		},
 		selectListBiyul02Callback : function(responseData, resultList) {
 			assessmentRegisterTraining.initGrid02(resultList);   // resultList를 넘겨야 함
-			console.log("resultList:",resultList);
 			for (var j = 0; j < resultList.length; j++){
 				resultList[j].stat = "R";	
 				resultList[j].id = "id_" + j;
@@ -801,18 +797,17 @@
 				gwajeCd   : assessmentRegisterTraining.gwajeCd,
 				sebuGwajeCd : assessmentRegisterTraining.sebuGwajeCd
 			}
-			console.log("param:",param);
-
 			var ajaxOption = {
-				url : contextRoot + "/assessment/assessment/grade/assessmentRegisterTraining/selectFormData.do",
+				url : contextRoot + "/assessment/assessment/grade/registerTraining/selectFormData.do",
 				data : param,
-				success : function(responseData) {
-					console.log("success:",responseData);
+				success : function(responseData,resultList) {
+					selectFormDataCallback('#assessmentRegisterTraining',resultList[0]);
 				},
 				error : function(error) {
 					console.log("error:",error);
 				}
-			}
+			};
+			ajaxRequest(ajaxOption);
 		},
 		drawCandidator : function(item) {
 			console.log("range item:", item);

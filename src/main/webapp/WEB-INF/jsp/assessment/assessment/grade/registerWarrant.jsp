@@ -482,7 +482,7 @@
 					assessmentRegisterWarrant.sebuGwajeCd = item.sebuGwajeCd;
 					assessmentRegisterWarrant.candidatorType = item.candidatorType;
 					assessmentRegisterWarrant.selectRank(item);
-					sebuSubjectOnclickEvent('#assessmentRegisterWarrant',item);	
+					selectFormDataCallback('#assessmentRegisterWarrant',item);	
 				}
 			});
 		},
