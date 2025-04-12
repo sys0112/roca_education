@@ -232,7 +232,7 @@ public class FormTrainingBattalionController {
 	}
 	
 	// 권역/학군단 단위 교육대대 편성(권역/학군단 단위 팝업)
-	@RequestMapping(value ="/assessment/assessment/standard/registerChecklist/batchDaedaeRntc.do")
+	@RequestMapping(value ="/assessment/assessment/standard/formTrainingBattalion/batchDaedaeRntc.do")
 	public @ResponseBody ReturnHashMap batchDaedaeRntc(ParamMap paramMap, List<Map<String, Object>> paramMapList) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
