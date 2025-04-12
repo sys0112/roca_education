@@ -161,7 +161,7 @@ public class FormTrainingBattalionController {
 
 	// 대대 일괄변경(관리자용)
 	@RequestMapping(value ="/education/education/training/formTrainingBattalion/batchDaedae.do")
-	public @ResponseBody ReturnHashMap batchDaedae(ParamMap paramMap) {
+	public @ResponseBody ReturnHashMap batchDaedae(List<Map<String, Object>> paramMapList) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
 		// 사용자권한 처리
@@ -172,7 +172,7 @@ public class FormTrainingBattalionController {
 			return resultMap;
 		}
 		
-		resultMap = formTrainingBattalionService.batchDaedae(paramMap);
+		resultMap = formTrainingBattalionService.batchDaedae(paramMapList);
 		
 		return resultMap;
 	}
