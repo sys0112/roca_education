@@ -101,9 +101,14 @@ $(function() {
 //==================================================
 var searchUserModal = {
 	//---------------------------------------------------
+	// 파라미터 저장 변수
+	//---------------------------------------------------
+	paramItem : {},
+
+	//---------------------------------------------------
 	// 리턴값 저장 변수
 	//---------------------------------------------------
-	returnItem : null,
+	returnItem : {},
 		
 	//---------------------------------------------------
 	// 헤더 Grouping 함수
@@ -332,7 +337,8 @@ var searchUserModal = {
 		searchUserModal.initGrid();
 		
 		$("#searchUserModal").find("input[name=s_userNm]").val("");
-		searchUserModal.returnItem = null;
+		searchUserModal.paramItem = {};
+		searchUserModal.returnItem = {};
 	}
 };
 	
