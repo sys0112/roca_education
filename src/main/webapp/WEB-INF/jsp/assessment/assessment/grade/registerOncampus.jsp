@@ -32,40 +32,60 @@
 
 	<!-- 검색 영역 -->
 	<div class="card mb-1">
-		<div class="card-body d-flex flex-row gap-4" style="padding: 8px;">
+		<div class="card-body d-flex flex-row gap-4 w-40" style="padding: 8px;">
 			<!-- 좌측 -->
-			<div class="d-flex flex-column align-items-left gap-2">
+			<div class="d-flex flex-column align-items-left gap-2" style="width: 45%;">
 				<!-- 윗줄 -->
-				<div class="d-flex flex-column gap-2 w-80">
-					<div
-						class="d-flex flex-row align-items-center flex-wrap gap-2 w-100">
+				<div class="d-flex flex-column gap-2">
+					<div class="d-flex flex-row align-items-center flex-wrap gap-2 w-100">
 						<div class="col-4 d-flex gap-2">
-							<input type="number" size="4" maxlength="4" value="${SYSDATE.substring(0, 4)}" class="form-control form-control-sm text-center" name="s_year" id="s_year" title="연도 입력" />
-							<select class="form-select form-select-sm" name="s_gwajeongGb" id="s_gwajeongGb" title="과정구분 선택">
+							<label for="s_year" class="form-label d-flex align-items-center justify-content-center" style="width:250px; margin-bottom:0;">훈련연도</label>
+							<input type="number" size="4" maxlength="4"
+								value="${SYSDATE.substring(0, 4)}"
+								class="form-control form-control-sm text-center" name="s_year"
+								id="s_year" title="연도 입력" /> 
+							<label for="s_gwajeongGb" class="form-label d-flex align-items-center justify-content-center" style="width:250px; margin-bottom:0;">과정구분</label>
+							<select
+							class="form-select form-select-sm" name="s_gwajeongGb"
+							id="s_gwajeongGb" title="과정구분 선택">
 							</select>
 						</div>
 						<div class="d-flex align-items-center gap-2 flex-fill">
-							<input type="text" class="form-control form-control-sm" name="s_userId" id="s_userId" placeholder="사용자 아이디" title="사용자 아이디">
-							<button type="button" class="btn btn-sm btn-outline-primary" id="btnSelect01">
+							<label for="s_userId" class="form-label d-flex align-items-center justify-content-center" style="width:250px; margin-bottom:0;">사용자</label>
+							<input type="text" class="form-control form-control-sm"
+								name="s_userId" id="s_userId" placeholder="사용자 아이디"
+								title="사용자 아이디">
+							<button type="button" class="btn btn-sm btn-outline-primary"
+								id="btnSelect01">
 								<i class="bx bx-search"></i>
 							</button>
-							<input type="text" class="form-control form-control-sm" name="s_userNm" id="s_userNm" placeholder="사용자 이름" title="사용자 이름" readonly disabled tabindex="-1">
+							<input type="text" class="form-control form-control-sm"
+								name="s_userNm" id="s_userNm" placeholder="사용자 이름"
+								title="사용자 이름" readonly disabled tabindex="-1">
 						</div>
 					</div>
 				</div>
 				<!-- 아랫줄 -->
-				<div
-					class="d-flex flex-row align-items-center flex-wrap gap-2 w-100">
-					<div class="col-sm-4">
-						<select class="form-select form-select-sm" name="s_hunryeonChasu" id="s_hunryeonChasu" title="훈련명 선택">
-						</select>
-					</div>
-					<div class="d-flex flex-row col-4 flex-fill gap-2">
-						<input type="text" class="form-control form-control-sm" name="s_gwamokCd" id="s_gwamokCd" placeholder="과목코드" title="과목코드" >
-						<button type="button" class="btn btn-sm btn-outline-primary" id="btnSelect02">
-							<i class="bx bx-search"></i>
-						</button>
-						<input type="text" class="form-control form-control-sm" name="s_gwamokNm" id="s_gwamokNm" placeholder="과목 이름" title="과목 이름" readonly disabled tabindex="-1">
+				<div class="d-flex flex-column gap-2">
+					<div class="d-flex flex-row align-items-center flex-wrap gap-2 w-100">
+						<div class="col-4 d-flex gap-2">
+							<label for="s_hunryeonChasu" class="form-label d-flex align-items-center justify-content-center" style="width:75px; margin-bottom:0;">훈련명</label>
+							<select class="form-select form-select-sm" name="s_hunryeonChasu"
+								id="s_hunryeonChasu" title="훈련명 선택">
+							</select>
+						</div>
+						<div class="d-flex flex-row col-4 flex-fill gap-2">
+							<label for="s_gwamokCd" class="form-label d-flex align-items-center justify-content-center" style="width:250px; margin-bottom:0;">과목코드</label>
+							<input type="text" class="form-control form-control-sm"
+								name="s_gwamokCd" id="s_gwamokCd" placeholder="과목코드" title="과목코드">
+							<button type="button" class="btn btn-sm btn-outline-primary"
+								id="btnSelect02">
+								<i class="bx bx-search"></i>
+							</button>
+							<input type="text" class="form-control form-control-sm"
+								name="s_gwamokNm" id="s_gwamokNm" placeholder="과목 이름"
+								title="과목 이름" readonly disabled tabindex="-1">
+						</div>
 					</div>
 				</div>
 			</div>

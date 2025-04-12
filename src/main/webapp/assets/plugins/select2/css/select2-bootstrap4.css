@@ -85,7 +85,12 @@
   border-top-right-radius: 0;
   border-bottom-right-radius: 0; }
 
+.select2-container--bootstrap4 {
+  width: 100% !important;
+}
+
 .select2-container--bootstrap4 .select2-selection {
+  width: 100%;
   background-color: #fff;
   border: 1px solid #ced4da;
   border-radius: 0.25rem;
@@ -93,7 +98,7 @@
   transition: border-color 0.15s ease-in-out, -webkit-box-shadow 0.15s ease-in-out;
   transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
   transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out, -webkit-box-shadow 0.15s ease-in-out;
-  width: 100%; }
+}
   @media (prefers-reduced-motion: reduce) {
     .select2-container--bootstrap4 .select2-selection {
       -webkit-transition: none;
@@ -128,6 +133,8 @@ form.was-validated select:valid ~ .select2-container--bootstrap4 .select2-select
   border-color: #28a745; }
 
 .select2-container--bootstrap4 .select2-dropdown {
+  width: 100% !important;
+  min-width: 100% !important;
   border-color: #ced4da;
   border-radius: 0; }
   .select2-container--bootstrap4 .select2-dropdown.select2-dropdown--below {
