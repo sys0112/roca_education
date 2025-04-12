@@ -37,6 +37,7 @@ public class LoginUserVO implements Serializable {
 	String adminYn	  			= null;   // 관리자여부
 	String rntcYn	  			= null;   // 학군단사용자여부
 	String assessmentAdminYn	= null;   // 평가업무관리자여부
+	String educationAdminYn		= null;   // 교육훈련업무관리자여부
 	
     public void setAllMap(EgovMap userInfo) {
     	this.userId     		= StringUtil.nvl( userInfo.get("userId"     		), "" );
@@ -61,6 +62,7 @@ public class LoginUserVO implements Serializable {
     	this.adminYn    		= StringUtil.nvl( userInfo.get("adminYn"    		), "" );
     	this.rntcYn     		= StringUtil.nvl( userInfo.get("rntcYn"     		), "" );
     	this.assessmentAdminYn	= StringUtil.nvl( userInfo.get("assessmentAdminYn"  ), "" );
+    	this.educationAdminYn	= StringUtil.nvl( userInfo.get("educationAdminYn"  ), "" );
     }
     
     public HashMap<String, String> toMap() {
@@ -88,6 +90,7 @@ public class LoginUserVO implements Serializable {
         resultMap.put( "adminYn"    		, adminYn			);
         resultMap.put( "rntcYn"     		, rntcYn			);
         resultMap.put( "assessmentAdminYn"	, assessmentAdminYn	);
+        resultMap.put( "educationAdminYn"	, educationAdminYn	);
         
     	return resultMap;
     }
@@ -118,6 +121,7 @@ public class LoginUserVO implements Serializable {
         resultJson.put( "adminYn"    		, adminYn			);
         resultJson.put( "rntcYn"     		, rntcYn			);
         resultJson.put( "assessmentAdminYn"	, assessmentAdminYn	);
+        resultJson.put( "educationAdminYn"	, educationAdminYn	);
 
     	return resultJson;
     }
