@@ -95,9 +95,9 @@
 		</if>
 		   and A.DAEDAE_GB in('01', '02')
 		union all
-		select #{}::option.S_YEAR as NYEONDO
-		      ,#{}::option.S_GWAJEONG_GB as GWAJEONG_GB
-		      ,#{}::option.S_CHASU as CHASU
+		select #{s_year} as NYEONDO
+		      ,#{s_gwajeongGb} as GWAJEONG_GB
+		      ,#{s_chasu} as CHASU
 		      ,'00ZZZZZZ'
 		      ,'대대 미편성'
 		      ,'01'
@@ -251,15 +251,36 @@
 		   and CHASU = #{s_chasu}
 	</select>
 	
-	<!-- 후보생 교번 부여여부 체크 -->
+	<!-- 확정된 성적 있는지 체크 -->
 	<select id="checkCount3" parameterType="map" resultType="int">
 		select count(*)
+		  from AA_SUGANG_M
+		 where NYEONDO = #{s_year}
+		   and GWAJEONG_GB = #{s_gwajeongGb}
+		   and CHASU = #{s_chasu}
+		   and HWAKJEONG_YN = 'Y'
+	</select>
+	
+	<!-- 후보생 교번 부여여부 체크 -->
+	<select id="checkGrant" parameterType="map" resultType="egovMap">
+		select decode(count(*), 0, 'N', 'Y') as GRANT_YN
 		  from AA_HUNRYEON_DAESANG_M
 		 where NYEONDO = #{s_year}
 		   and GWAJEONG_GB = #{s_gwajeongGb}
 		   and CHASU = #{s_chasu}
 		   and DS_IPGYO_YN = 'Y'
 		   and nvl(GYOBEON,0) <![CDATA[ <> ]]> 0
+	</select>
+
+	<!-- 교육대대 편성여부 체크 -->
+	<select id="checkExist" parameterType="map" resultType="egovMap">
+		select decode(count(*), 0, 'N', 'Y') as GRANT_YN
+		  from AA_HUNRYEON_DAESANG_M
+		 where NYEONDO = #{s_year}
+		   and GWAJEONG_GB = #{s_gwajeongGb}
+		   and CHASU = #{s_chasu}
+		   and DS_IPGYO_YN = 'Y'
+		   and length(nvl(PS_BUNDAE, '')) > 0
 	</select>
 
 	<!-- 교번 일괄생성 -->
@@ -293,167 +314,529 @@
 	       and DS_IPGYO_YN = 'Y';
 	</update>
 	
-	<!-- 대대 일괄변경(관리자용)
-	<update id="batchGyobeon" parameterType="map">
-	</update>  -->
-
-
-
-
-	<!-- 후보생번호로 학번 가져오기 -->
-	<select id="selectHakbeon" parameterType="map" resultType="String">
-		select HAKBEON
-		  from DC_HAKJEOK_M
-		 where SAGWAN_NO = #{sagwanNo}
-	</select>
-
-	<!-- 엑셀 업로드 -->
-	<update id="uploadExcel" parameterType="map">
+	<!-- 대대 일괄변경(관리자용)  -->
+	<update id="batchDaedae" parameterType="map">
 		<foreach collection="dataList" item="item" separator=" ">
-			insert into AA_HUNRYEON_DAESANG_M
-			(
-			    NYEONDO , GWAJEONG_GB , CHASU, HAKBEON ,
-			    UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
-			    INPUT_ID, INPUT_DT,
-			    DS_IPGYO_YN, DS_SAYU, HAKNYEON
-			    HAKGUNDAN_CD_SUB, HAKGUNDAN_CD, IPGYO_SANGTAE
-			    
-			)
-			select  #{s_year}, #{s_gwajeongGb}, #{s_chasu}, #{item.hakbeon},
-				    #{updateId}, SYSTIMESTAMP, #{updatePg}, #{updateIp},
-				    #{inputId}, SYSTIMESTAMP,
-				    UPPER(nvl(#{item.dsIpgyoYn},'N')), #{item.dsSayu}, HAKNYEON,
-				     HAKGUNDAN_CD_SUB, HAKGUNDAN_CD, decode(UPPER(nvl(#{item.dsIpgyoYn},'N')), 'Y', '01', 'N', '02', '')
-			from  DC_HAKJEOK_M
-			where HAKBEON = #{item.hakbeon};
+			update AA_HUNRYEON_DAESANG_M
+			   set PS_DAEDAE	= #{item.s_psDaedae}
+			   	  ,PS_JUNGDAE	= ''
+			   	  ,PS_SODAE		= ''
+			   	  ,PS_BUNDAE	= ''
+			   	  ,PS_GWAN		= ''
+			   	  ,GYOBEON		= 0
+			      ,UPDATE_ID	= #{item.updateId}
+			      ,UPDATE_DT	= SYSTIMESTAMP
+			      ,UPDATE_PG	= #{item.updatePg}
+			      ,UPDATE_IP	= #{item.updateIp}
+			 where NYEONDO = #{item.nyeondo}
+			 and GWAJEONG_GB = #{item.gwajeongGb}
+			 and CHASU = #{item.chasu
+			 and HAKBEON = #{item.hakbeon}
 		</foreach>
 	</update>
 
-	<!-- 일괄생성: 입교처리된 대상자 있는지 확인 -->
-	<select id="checkCountBatch" parameterType="map" resultType="int">
-		select count(*)
-		  from AA_HUNRYEON_DAESANG_M HD
-	     where 1 = 1
-	       and HD.NYEONDO = #{nyeondo}
-	       and HD.GWAJEONG_GB = #{gwajeongGb}
-	       and HD.CHASU = #{chasu}
-	       and HD.IPGYO_YN = 'Y'
-	       and HD.HAKGUNDAN_CD = #{s_hakgundanCd}
-	       and exists (select *
-	     			   from DC_HAKJEOK_M Z
-	     			  where 1 = 1
-	     			    and Z.GWAJEONG_GB = #{gwajeongGb}
-	     			    and Z.HAKJEOKSANGTAE = '11' /* 재학 */
-	     			    and Z.GISU = #{s_gisu}
-	     			    and Z.HAKBEON = HD.HAKBEON)
+	<!-- 교육대대 훈련대상인원 가져오기(전국단위 팝업) -->
+	<select id="selectPersonList" parameterType="map" resultType="egovMap">
+		select sum(DAEDAE_CNT) as DAEDAE_CNT
+		      ,sum(JUNGDAE_CNT) as JUNGDAE_CNT
+		      ,sum(INWON_A) as INWON_A
+		      ,sum(INWON_M) as INWON_M
+		      ,sum(INWON_W) as INWON_W
+		  from (select count(distinct A.HIGH_CD) as DAEDAE_CNT
+		              ,count(*) as JUNGDAE_CNT
+		              ,0 as INWON_A
+		              ,0 as INWON_M
+		              ,0 as INWON_W
+		          from AA_DAEDAE_M A
+		              ,AA_DAEDAE_M B
+		         where 1 = 1
+		           and A.NYEONDO = B.NYEONDO
+		           and A.GWAJEONG_GB = B.GWAJEONG_GB
+		           and A.CHASU = B.CHASU
+		           and A.HIGH_CD = B.DAEDAE_CD
+		           and A.NYEONDO = #{s_year}
+		           and A.GWAJEONG_GB = #{s_gwajeongGb}
+		           and A.CHASU = #{s_chasu}
+		           and A.DAEDAE_GB = '02'
+		           and B.PYEONSEONG_YN = 'Y'
+		        union all
+		        select 0
+		              ,0
+		              ,count(*) as INWON_A
+		              ,count(decode(B.SEX_CD, '1', A.HAKBEON, null)) as INWON_M
+		              ,count(decode(B.SEX_CD, '2', A.HAKBEON, null)) as INWON_W
+		          from AA_HUNRYEON_DAESANG_M A left outer join DC_HAKJEOK_M B
+		               on A.HAKBEON = B.HAKBEON
+		         where 1 = 1
+		           and A.NYEONDO = #{s_year}
+		           and A.GWAJEONG_GB = #{s_gwajeongGb}
+		           and A.CHASU = #{s_chasu}
+		           and A.DS_IPGYO_YN = 'Y')
+		 where 1 = 1
 	</select>
 
-	<!-- 일괄생성 -->
-	<update id="saveBatch" parameterType="map">
-		<choose>
-			<when test='gwajeongGb == "111"'>
-				delete from AA_HUNRYEON_DAESANG_M
-				 where 1 = 1
-				   and NYEONDO = #{s_year}
-				   and GWAJEONG_GB = #{s_gwajeongGb}
-				   and CHASU = #{s_chasu}
-				   and HAKBEON in (select HAKBEON
-				   					 from DC_HAKJEOK_M
-				   					where 1 = 1
-				   					  and GWAJEONG_GB = #{s_gwajeongGb}
-				   					  and HAKJEOKSANGTAE = '11' /* 재학 */
-				   					  and GISU = #{s_gisu}
-				   					  and HAKGUNDAN_CD = #{s_hakgundanCd});
-				   					  
-				delete from AA_GWAMOK_ISU_M
-				 where 1 = 1
-				   and NYEONDO = #{s_year}
-				   and GWAJEONG_GB = #{s_gwajeongGb}
-				   and CHASU = #{s_chasu}
-				   and HAKBEON in (select HAKBEON
-				   					 from DC_HAKJEOK_M
-				   					where 1 = 1
-				   					  and GWAJEONG_GB = #{s_gwajeongGb}
-				   					  and HAKJEOKSANGTAE = '11' /* 재학 */
-				   					  and GISU = #{s_gisu}
-				   					  and HAKGUNDAN_CD = #{s_hakgundanCd});
-				   					  
-				insert into AA_HUNRYEON_DAESANG_M
-				(
-				    NYEONDO , GWAJEONG_GB , CHASU, HAKBEON ,
-				    UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
-				    INPUT_ID, INPUT_DT,
-				    DS_IPGYO_YN, DS_SAYU, HAKGUNDAN_CD, HAKGUNDAN_CD_SUB,
-				    IPGYO_SANGTAE
-				)
-				select #{s_year}, #{s_gwajeongGb}, #{s_chasu}, HAKBEON,
-					   #{updateId}, SYSTIMESTAMP, #{updatePg}, #{updateIp},
-					   #{inputId}, SYSTIMESTAMP,
-					   'Y', '', HAKGUNDAN_CD, HAKGUNDAN_CD_SUB,
-					   '01'
-				  from DC_HAKJEOK_M
-				 where 1 = 1
-				   and GWAJEONG_GB = #{s_gwajeongGb}
-				   and HAKJEOKSANGTAE = '11' /* 재학 */
-				   and GISU = #{s_gisu}
-				   and HAKGUNDAN_CD = #{s_hakgundanCd};
-	    	</when>
-		    <otherwise>
-				delete from AA_HUNRYEON_DAESANG_M
-				 where 1 = 1
-				   and NYEONDO = #{s_year}
-				   and GWAJEONG_GB = #{s_gwajeongGb}
-				   and CHASU = #{s_chasu}
-				   and HAKBEON in (select HAKBEON
-				   					 from DC_HAKJEOK_M
-				   					where 1 = 1
-				   					  and GWAJEONG_GB = #{s_gwajeongGb}
-				   					  and HAKJEOKSANGTAE = '11' /* 재학 */
-				   					  and GISU = #{s_gisu});
+	<!-- 전국단위 교육대대 편성(전국단위 팝업)  -->
+	<update id="batchDaedaeAll" parameterType="map">
+		/* 1. 기존 교육대대 초기화 처리 */
+		update AA_HUNRYEON_DAESANG_M
+		   set PS_DAEDAE	= '',
+		   	   PS_JUNGDAE	= '',
+		   	   PS_SODAE		= '',
+		   	   PS_BUNDAE	= '',
+		   	   PS_GWAN		= '',
+		   	   GYOBEON		= 0
+		 where 1 = 1
+		   and NYEONDO = #{s_year}
+		   and GWAJEONG_GB = #{s_gwajeongGb}
+		   and CHASU = #{s_chasu};
+		   
+		/* 임시테이블 자료 삭제 */
+		delete from AA_DAEDAE_PYEONSEONG_M;
 		
-				delete from AA_GWAMOK_ISU_M
-				 where 1 = 1
-				   and NYEONDO = #{s_year}
-				   and GWAJEONG_GB = #{s_gwajeongGb}
-				   and CHASU = #{s_chasu}
-				   and HAKBEON in (select HAKBEON
-				   					 from DC_HAKJEOK_M
-				   					where 1 = 1
-				   					  and GWAJEONG_GB = #{s_gwajeongGb}
-				   					  and HAKJEOKSANGTAE = '11' /* 재학 */
-				   					  and GISU = #{s_gisu});
+		/* 3. 임시테이블에 저장 - 대대, 중대 인원 편성 */
+		/* 3-1. 기본 남/여 인원 배정 */
+		insert into AA_DAEDAE_PYEONSEONG_M
+		(
+		    NYEONDO, GWAJEONG_GB, CHASU, HAKBEON,
+		    PS_DAEDAE, PS_JUNGDAE, PS_SODAE, PS_BUNDAE,
+		    PS_GWAN, GYOBEON, HAKGUNDAN_CD, HAKGUNDAN_CD_SUB,
+		    WITAK_YN, SEX_CD, RANDOM_SEQ, SEX_SEQ
+		)
+		select A.NYEONDO, A.GWAJEONG_GB, A.CHASU, A.HAKBEON
+		      ,B.HIGH_CD, B.DAEDAE_CD, '', ''
+		      ,'', 0,A.HAKGUNDAN_CD, A.HAKGUNDAN_CD_SUB
+		      ,A.WITAK_YN, A.SEX_CD, A.RNO, A.SEX_RNO
+		  from (select NYEONDO
+		              ,GWAJEONG_GB
+		              ,CHASU
+		              ,HAKBEON
+		              ,HAKGUNDAN_CD
+		              ,HAKGUNDAN_CD_SUB
+		              ,WITAK_YN
+		              ,SEX_CD
+		              ,RNO
+		              ,ROW_NUMBER() OVER(PARTITION by SEX_CD order by RNO) as SEX_RNO
+		              ,case when floor(#{inwonW} / #{jungdaeCnt}) <![CDATA[ < ]]> #{jungdaeCnt} then
+		              			 ceil(RNO / floor(#{inwonA} / #{jungdaeCnt}))
+		              		else ceil(ROW_NUMBER() OVER(PARTITION by SEX_CD order by RNO)
+		              			 / decode(SEX_CD, '1', floor(#{inwonM} / #{jungdaeCnt}), '2', floor(#{inwonW} / #{jungdaeCnt})))
+		               end as BUNDAE_NO
+		          from (select A.NYEONDO
+		                      ,A.GWAJEONG_GB
+		                      ,A.CHASU
+		                      ,A.HAKBEON
+		                      ,A.HAKGUNDAN_CD
+		                      ,A.HAKGUNDAN_CD_SUB
+		                      ,WITAK_YN
+		                      ,B.SEX_CD
+		                      ,ROW_NUMBER() OVER(order by random()) as RNO
+		                  from AA_HUNRYEON_DAESANG_M A
+		                      ,DC_HAKJEOK_M B
+		                 where 1 = 1
+		                   and A.HAKBEON = B.HAKBEON
+		                   and A.NYEONDO = #{s_year}
+		                   and A.GWAJEONG_GB = #{s_gwajeongGb}
+		                   and A.CHASU = #{s_chasu}
+		                   and A.DS_IPGYO_YN = 'Y')) A
+		      ,(select A.NYEONDO
+		              ,A.GWAJEONG_GB
+		              ,A.CHASU
+		              ,A.DAEDAE_CD
+		              ,A.HIGH_CD
+		              ,ROW_NUMBER() OVER(order by A.DAEDAE_CD) as DAEDAE_SEQ
+		          from AA_DAEDAE_M A
+		              ,AA_DAEDAE_M B
+		         where A.NYEONDO = B.NYEONDO
+		           and A.GWAJEONG_GB = B.GWAJEONG_GB
+		           and A.CHASU = B.CHASU
+		           and A.HIGH_CD = B.DAEDAE_CD
+		           and A.NYEONDO = #{s_year}
+		           and A.GWAJEONG_GB = #{s_gwajeongGb}
+		           and A.CHASU = #{s_chasu}
+		           and A.DAEDAE_GB = '02'
+		           and B.PYEONSEONG_YN = 'Y') B
+		 where 1 = 1
+		   and A.NYEONDO = B.NYEONDO
+		   and A.GWAJEONG_GB = B.GWAJEONG_GB
+		   and A.CHASU = B.CHASU
+		   and A.BUNDAE_NO = B.DAEDAE_SEQ;
+
+		/* 3-2. 미배정인원 전체 랜덤 */
+		insert into AA_DAEDAE_PYEONSEONG_M
+		(
+		    NYEONDO, GWAJEONG_GB, CHASU, HAKBEON,
+		    PS_DAEDAE, PS_JUNGDAE, PS_SODAE, PS_BUNDAE,
+		    PS_GWAN, GYOBEON, HAKGUNDAN_CD, HAKGUNDAN_CD_SUB,
+		    WITAK_YN, SEX_CD
+		)
+		select A.NYEONDO, A.GWAJEONG_GB, A.CHASU, A.HAKBEON
+		      ,B.HIGH_CD, B.DAEDAE_CD, '', ''
+		      ,'', 0, A.HAKGUNDAN_CD, A.HAKGUNDAN_CD_SUB
+		      ,A.WITAK_YN, A.SEX_CD
+		  from (select A.NYEONDO
+		              ,A.GWAJEONG_GB
+		              ,A.CHASU
+		              ,A.HAKBEON
+		              ,A.HAKGUNDAN_CD
+		              ,A.HAKGUNDAN_CD_SUB
+		              ,A.WITAK_YN
+		              ,B.SEX_CD
+		              ,MOD(ROW_NUMBER() OVER(order by random()), #{jungdaeCnt}) as BUNDAE_NO
+		          from AA_HUNRYEON_DAESANG_M A
+		              ,DC_HAKJEOK_M B
+		         where 1 = 1
+		           and A.HAKBEON = B.HAKBEON
+	               and A.NYEONDO = #{s_year}
+	               and A.GWAJEONG_GB = #{s_gwajeongGb}
+	               and A.CHASU = #{s_chasu}
+		           and not exists (select *
+		                             from AA_DAEDAE_PYEONSEONG_M Z
+		                            where Z.NYEONDO = A.NYEONDO
+		                              and Z.GWAJEONG_GB = A.GWAJEONG_GB
+		                              and Z.CHASU = A.CHASU
+		                              and Z.HAKBEON = A.HAKBEON)) A
+		      ,(select A.NYEONDO
+		              ,A.GWAJEONG_GB
+		              ,A.CHASU
+		              ,A.DAEDAE_CD
+		              ,A.HIGH_CD
+		              ,MOD(ROW_NUMBER() OVER(order by substr(A.DAEDAE_CD, 3, 2), A.DAEDAE_CD), #{jungdaeCnt}) as DAEDAE_SEQ
+		          from AA_DAEDAE_M A
+		              ,AA_DAEDAE_M B
+		         where A.NYEONDO = B.NYEONDO
+		           and A.GWAJEONG_GB = B.GWAJEONG_GB
+		           and A.CHASU = B.CHASU
+		           and A.HIGH_CD = B.DAEDAE_CD
+	               and A.NYEONDO = #{s_year}
+	               and A.GWAJEONG_GB = #{s_gwajeongGb}
+	               and A.CHASU = #{s_chasu}
+		           and A.DAEDAE_GB = '02'
+		           and B.PYEONSEONG_YN = 'Y') B
+		 where 1 = 1
+		   and A.NYEONDO = B.NYEONDO
+		   and A.GWAJEONG_GB = B.GWAJEONG_GB
+		   and A.CHASU = B.CHASU
+		   and A.BUNDAE_NO = B.DAEDAE_SEQ;
+		   
+		/* 3-3. 훈련대상자 대대, 중대 반영 */
+	    update AA_HUNRYEON_DAESANG_M A
+	       set (PS_DAEDAE, PS_JUNGDAE) = (select PS_DAEDAE, PS_JUNGDAE
+	       									from AA_DAEDAE_PYEONSEONG_M Z
+	       								   where Z.NYEONDO = A.NYEONDO
+	       								     and Z.GWAJEONG_GB = A.GWAJEONG_GB
+	       								     and Z.CHASU = A.CHASU
+	       								     and Z.HAKBEON = A.HAKBEON)
+	     where 1 = 1
+	       and NYEONDO = #{s_year}
+	       and GWAJEONG_GB = #{s_gwajeongGb}
+	       and CHASU = #{s_chasu}
+	       and DS_IPGYO_YN = 'Y';
+
+		/* 3-4. 임시테이블 삭제 */
+		delete from AA_DAEDAE_PYEONSEONG_M;
 		
-				insert into AA_HUNRYEON_DAESANG_M
-				(
-				    NYEONDO , GWAJEONG_GB , CHASU, HAKBEON ,
-				    UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
-				    INPUT_ID, INPUT_DT,
-				    DS_IPGYO_YN, DS_SAYU, HAKGUNDAN_CD, HAKGUNDAN_CD_SUB,
-				    IPGYO_SANGTAE
-				)
-				select #{s_year}, #{s_gwajeongGb}, #{s_chasu}, HAKBEON,
-					   #{updateId}, SYSTIMESTAMP, #{updatePg}, #{updateIp},
-					   #{inputId}, SYSTIMESTAMP,
-					   'Y', '', HAKGUNDAN_CD, HAKGUNDAN_CD_SUB,
-					   '01'
-				  from DC_HAKJEOK_M
-				 where 1 = 1
-				   and GWAJEONG_GB = #{s_gwajeongGb}
-				   and HAKJEOKSANGTAE = '11' /* 재학 */
-				   and GISU = #{s_gisu};
-		    </otherwise>
-	    </choose>
+		/* 3-5. 소대, 분대 반영 */
+		insert into AA_DAEDAE_PYEONSEONG_M
+		(
+		    NYEONDO, GWAJEONG_GB, CHASU, HAKBEON,
+		    PS_DAEDAE, PS_JUNGDAE, PS_SODAE, PS_BUNDAE,
+		    PS_GWAN, GYOBEON, HAKGUNDAN_CD, HAKGUNDAN_CD_SUB,
+		    WITAK_YN, SEX_CD
+		)
+		select A.NYEONDO, A.GWAJEONG_GB, A.CHASU, A.HAKBEON
+		      ,A.PS_DAEDAE, A.PS_JUNGDAE, B.SODAE_CD, B.BUNDAE_CD
+		      ,'', 0, A.HAKGUNDAN_CD, A.HAKGUNDAN_CD_SUB
+		      ,A.WITAK_YN, A.SEX_CD
+		  from (select NYEONDO
+		              ,GWAJEONG_GB
+		              ,CHASU
+		              ,HAKBEON
+		              ,PS_DAEDAE
+		              ,PS_JUNGDAE
+		              ,HAKGUNDAN_CD
+		              ,HAKGUNDAN_CD_SUB
+		              ,WITAK_YN
+		              ,SEX_CD
+		              ,RNO
+		              ,ceil(RNO / 9.0) as BUNDAE_NO
+		          from (select A.NYEONDO
+		                      ,A.GWAJEONG_GB
+		                      ,A.CHASU
+		                      ,A.HAKBEON
+		                      ,A.PS_DAEDAE
+		                      ,A.PS_JUNGDAE
+		                      ,A.HAKGUNDAN_CD
+		                      ,A.HAKGUNDAN_CD_SUB
+		                      ,A.WITAK_YN
+		                      ,B.SEX_CD
+		                      ,ROW_NUMBER() OVER(PARTITION by PS_DAEDAE, PS_JUNGDAE order by random()) as RNO
+		                  from AA_HUNRYEON_DAESANG_M A
+		                      ,DC_HAKJEOK_M B
+		                 where 1 = 1
+		                   and A.HAKBEON = B.HAKBEON
+			               and A.NYEONDO = #{s_year}
+			               and A.GWAJEONG_GB = #{s_gwajeongGb}
+			               and A.CHASU = #{s_chasu}
+		                   and A.DS_IPGYO_YN = 'Y')) A
+		      ,(select A.NYEONDO
+		              ,A.GWAJEONG_GB
+		              ,A.CHASU
+		              ,A.DAEDAE_CD as BUNDAE_CD
+		              ,A.HIGH_CD as SODAE_CD
+		              ,substr(A.HIGH_CD, 1, 4) || '0000' as JUNGDAE_CD
+		              ,substr(A.HIGH_CD, 1, 2) || '000000' as DAEDAE_CD
+		              ,ROW_NUMBER() OVER(PARTITION by substr(HIGH_CD, 1, 4) order by A.DAEDAE_CD) as DAEDAE_SEQ
+		          from AA_DAEDAE_M A
+		         where 1 = 1
+	               and A.NYEONDO = #{s_year}
+	               and A.GWAJEONG_GB = #{s_gwajeongGb}
+	               and A.CHASU = #{s_chasu}
+		           and A.DAEDAE_GB = '04'
+		           and A.PYEONSEONG_YN = 'Y') B
+		 where 1 = 1
+		   and A.NYEONDO = B.NYEONDO
+		   and A.GWAJEONG_GB = B.GWAJEONG_GB
+		   and A.CHASU = B.CHASU
+		   and A.PS_DAEDAE = B.DAEDAE_CD
+		   and A.PS_JUNGDAE = B.JUNGDAE_CD
+		   and A.BUNDAE_NO = B.DAEDAE_SEQ;
+
+		/* 3-5. 소대, 분대 반영 */
+		insert into AA_DAEDAE_PYEONSEONG_M
+		(
+		    NYEONDO, GWAJEONG_GB, CHASU, HAKBEON,
+		    PS_DAEDAE, PS_JUNGDAE, PS_SODAE, PS_BUNDAE,
+		    PS_GWAN, GYOBEON, HAKGUNDAN_CD, HAKGUNDAN_CD_SUB,
+		    WITAK_YN, SEX_CD
+		)
+		select A.NYEONDO, A.GWAJEONG_GB, A.CHASU, A.HAKBEON
+		      ,A.PS_DAEDAE, A.PS_JUNGDAE, B.SODAE_CD, B.BUNDAE_CD
+		      ,'', 0, A.HAKGUNDAN_CD, A.HAKGUNDAN_CD_SUB
+		      ,A.WITAK_YN, A.SEX_CD
+		  from (select A.NYEONDO
+		              ,A.GWAJEONG_GB
+		              ,A.CHASU
+		              ,A.HAKBEON
+		              ,A.PS_DAEDAE
+		              ,A.PS_JUNGDAE
+		              ,A.HAKGUNDAN_CD
+		              ,A.HAKGUNDAN_CD_SUB
+		              ,A.WITAK_YN
+		              ,B.SEX_CD
+		              ,C.BUNDAE_CNT
+		              ,MOD(ROW_NUMBER() OVER(PARTITION by PS_DAEDAE, PS_JUNGDAE order by random()), C.BUNDAE_CNT) as BUNDAE_NO
+		          from AA_HUNRYEON_DAESANG_M A
+		              ,DC_HAKJEOK_M B
+		              ,(select substr(HIGH_CD, 1, 2) || '000000' as DAEDAE_CD
+		                      ,substr(HIGH_CD, 1, 4) || '0000' as JUNGDAE_CD
+		                      ,count(*) as BUNDAE_CNT
+		                  from AA_DAEDAE_M
+		                 where 1 = 1
+			               and NYEONDO = #{s_year}
+			               and GWAJEONG_GB = #{s_gwajeongGb}
+			               and CHASU = #{s_chasu}
+		                   and DAEDAE_GB = '04'
+		              group by substr(HIGH_CD, 1, 4)) C
+		         where 1 = 1
+		           and A.HAKBEON = B.HAKBEON
+		           and A.PS_DAEDAE = C.DAEDAE_CD
+		           and A.PS_JUNGDAE = C.JUNGDAE_CD
+	               and A.NYEONDO = #{s_year}
+	               and A.GWAJEONG_GB = #{s_gwajeongGb}
+	               and A.CHASU = #{s_chasu}
+		           and not exists(
+		                 select *
+		                   from AA_DAEDAE_PYEONSEONG_M Z
+		                  where Z.NYEONDO = A.NYEONDO
+		                    and Z.GWAJEONG_GB = A.GWAJEONG_GB
+		                    and Z.CHASU = A.CHASU
+		                    and Z.HAKBEON = A.HAKBEON)) A
+		      ,(select A.NYEONDO
+		              ,A.GWAJEONG_GB
+		              ,A.CHASU
+		              ,A.DAEDAE_CD as BUNDAE_CD
+		              ,A.HIGH_CD as SODAE_CD
+		              ,substr(A.HIGH_CD, 1, 4) || '0000' as JUNGDAE_CD
+		              ,substr(A.HIGH_CD, 1, 2) || '000000' as DAEDAE_CD
+		              ,MOD(ROW_NUMBER() OVER(PARTITION by substr(A.HIGH_CD, 1, 4) order by substr(A.DAEDAE_CD, 7, 2), A.DAEDAE_CD)
+		                   ,count(*) OVER(PARTITION by substr(A.HIGH_CD, 1, 4))) as DAEDAE_SEQ
+		          from AA_DAEDAE_M A
+		         where 1 = 1
+	               and A.NYEONDO = #{s_year}
+	               and A.GWAJEONG_GB = #{s_gwajeongGb}
+	               and A.CHASU = #{s_chasu}
+		           and A.DAEDAE_GB = '04'
+		           and A.PYEONSEONG_YN = 'Y') B
+		 where 1 = 1
+		   and A.NYEONDO = B.NYEONDO
+		   and A.GWAJEONG_GB = B.GWAJEONG_GB
+		   and A.CHASU = B.CHASU
+		   and A.PS_DAEDAE = B.DAEDAE_CD
+		   and A.PS_JUNGDAE = B.JUNGDAE_CD
+		   and A.BUNDAE_NO = B.DAEDAE_SEQ;
+		   
+		/* 훈련대상자 소대, 분대 반영 */
+	    update AA_HUNRYEON_DAESANG_M A
+	       set (PS_SODAE, PS_BUNDAE) = (select PS_SODAE, PS_BUNDAE
+	       									from AA_DAEDAE_PYEONSEONG_M Z
+	       								   where Z.NYEONDO = A.NYEONDO
+	       								     and Z.GWAJEONG_GB = A.GWAJEONG_GB
+	       								     and Z.CHASU = A.CHASU
+	       								     and Z.HAKBEON = A.HAKBEON)
+	     where 1 = 1
+	       and NYEONDO = #{s_year}
+	       and GWAJEONG_GB = #{s_gwajeongGb}
+	       and CHASU = #{s_chasu}
+	       and DS_IPGYO_YN = 'Y';
+	       
+		/* 임시테이블 삭제 */
+		delete from AA_DAEDAE_PYEONSEONG_M;
+		
+		/* 3-7. 훈련대상자 교번, 생활관 반영 */
+		insert into AA_DAEDAE_PYEONSEONG_M
+		(
+		    NYEONDO, GWAJEONG_GB, CHASU, HAKBEON,
+		    GYOBEON, PS_GWAN
+		)
+		select A.NYEONDO, A.GWAJEONG_GB, A.CHASU, A.HAKBEON
+		      ,ROW_NUMBER() OVER(PARTITION by A.PS_DAEDAE order by A.PS_DAEDAE, A.PS_JUNGDAE, A.PS_SODAE, A.PS_BUNDAE, B.KNAME, B.BIRTH_DT) as GYOBEON
+		      ,case when B.SEX_CD = '1' then
+		                 LPAD(DENSE_RANK() OVER(PARTITION by A.PS_DAEDAE order by A.PS_DAEDAE, A.PS_JUNGDAE, A.PS_SODAE, A.PS_BUNDAE), 2, '0')
+		            else ''
+		       end as PS_GWAN
+		  from AA_HUNRYEON_DAESANG_M A
+		      ,DC_HAKJEOK_M B
+		 where 1 = 1
+		   and A.HAKBEON = B.HAKBEON
+	       and A.NYEONDO = #{s_year}
+	       and A.GWAJEONG_GB = #{s_gwajeongGb}
+	       and A.CHASU = #{s_chasu}
+		   and A.DS_IPGYO_YN = 'Y'
+		   DBID = 1;
+	
+	    update AA_HUNRYEON_DAESANG_M A
+	       set (GYOBEON, PS_GWAN) = (select GYOBEON, PS_GWAN
+	   									from AA_DAEDAE_PYEONSEONG_M Z
+	   								   where Z.NYEONDO = A.NYEONDO
+	   								     and Z.GWAJEONG_GB = A.GWAJEONG_GB
+	   								     and Z.CHASU = A.CHASU
+	   								     and Z.HAKBEON = A.HAKBEON)
+	     where 1 = 1
+	       and NYEONDO = #{s_year}
+	       and GWAJEONG_GB = #{s_gwajeongGb}
+	       and CHASU = #{s_chasu}
+	       and DS_IPGYO_YN = 'Y';
 	</update>
 	
-	<!-- 훈련대상자 입력기간 여부 가져오기 -->
-	<select id="selectAllowInput" parameterType="map" resultType="egovMap">
-		select decode(count(*), 0, 'N', 'Y') as ALLOW_YN
-		from AA_HUNRYEON_ILJEONG_M
-		where 1=1
-		and   NYEONDO = #{s_year}
-		and   GWAJEONG_GB = #{s_gwajeongGb}
-		and   CHASU = #{s_chasu}
-		and TO_CHAR(SYSDATE, 'YYYYMMDD') between INPUT_START_DT and INPUT_END_DT
+	<!-- 편성현황 리스트 가져오기(권역/학군단 단위 팝업) -->
+	<select id="selectStatusList" parameterType="map" resultType="egovMap">
+		select GWONYEOK_GB
+		      ,A.HAKGUNDAN_CD
+		      ,C.HAKGUNDAN_NM
+		      ,count(*) as A_INWON
+		      ,sum(decode(nvl(B.SEX_CD, '1'), '1', 1, 0)) as M_INWON
+		      ,sum(decode(nvl(B.SEX_CD, '1'), '2', 1, 0)) as W_INWON
+		      ,'' as PS_DAEDAE
+		      ,C.SORT_NUM as SORT_NO
+		  from AA_HUNRYEON_DAESANG_M A
+		  	  ,DC_HAKJEOK_M B
+		  	  ,RA_HAKGUNDAN_M C
+		 where 1 = 1
+		   and A.HAKGUNDAN_CD = C.HAKGUNDAN_CD(+)
+		   and A.HAKBEON = B.HAKBEON
+		   and A.NYEONDO = #{s_year}
+		   and A.GWAJEONG_GB = #{s_gwajeongGb}
+		   and A.CHASU = #{s_chasu}
+		   and A.DS_IPGYO_YN = 'Y'
+		   and A.WITAK_YN = 'N'
+		   and #{s_type} = '3'
+		group by GWONYEOK_GB
+		      ,A.HAKGUNDAN_CD
+		      ,C.HAKGUNDAN_NM
+		union all
+		select GWONYEOK_GB
+			  ,''
+			  ,''
+		      ,count(*) as A_INWON
+		      ,sum(decode(nvl(B.SEX_CD, '1'), '1', 1, 0)) as M_INWON
+		      ,sum(decode(nvl(B.SEX_CD, '1'), '2', 1, 0)) as W_INWON
+		      ,'' as PS_DAEDAE
+		      ,1 as SORT_NO
+		  from AA_HUNRYEON_DAESANG_M A
+		  	  ,DC_HAKJEOK_M B
+		  	  ,RA_HAKGUNDAN_M C
+		 where 1 = 1
+		   and A.HAKGUNDAN_CD = C.HAKGUNDAN_CD(+)
+		   and A.HAKBEON = B.HAKBEON
+		   and A.NYEONDO = #{s_year}
+		   and A.GWAJEONG_GB = #{s_gwajeongGb}
+		   and A.CHASU = #{s_chasu}
+		   and A.DS_IPGYO_YN = 'Y'
+		   and A.WITAK_YN = 'N'
+		   and #{s_type} = '2'
+		group by GWONYEOK_GB
+		order by GWONYEOK_GB, SORT_NO
 	</select>
-	
+
+	<!-- 권역/학군단 단위 교육대대 편성(권역/학군단 단위 팝업)  -->
+	<update id="batchDaedaeRntc" parameterType="map">
+		<foreach collection="dataList" item="item" separator=" ">
+			/* 기존 교육대대 초기화 처리 */
+			<if test='s_type == "2"'>
+				/* 권역별 */
+				update AA_HUNRYEON_DAESANG_M A
+				   set PS_DAEDAE	= '',
+				   	   PS_JUNGDAE	= '',
+				   	   PS_SODAE		= '',
+				   	   PS_BUNDAE	= ''
+				 where 1 = 1
+				   and NYEONDO = #{s_year}
+				   and GWAJEONG_GB = #{s_gwajeongGb}
+				   and CHASU = #{s_chasu}
+				   and WITAK_YN = 'N'
+			       and EXISTS (SELECT *
+			       				 from RA_HAKGUNDAN_M Z
+			       				where Z.GWONYEOK_GB = #{item.gwonyeokGb}
+			       				  and Z.HAKGUNDAN_CD = A.HAKGUNDAN_CD);
+
+				update AA_HUNRYEON_DAESANG_M A
+				   set PS_DAEDAE = #{item.psDaedae}
+			     where 1 = 1
+			       and A.NYEONDO = #{s_year}
+			       and A.GWAJEONG_GB = #{s_gwajeongGb}
+			       and A.CHASU = #{s_chasu}
+			       and A.DS_IPGYO_YN = 'Y'
+			       and A.WITAK_YN = 'N'
+			       and EXISTS (SELECT *
+			       				 from RA_HAKGUNDAN_M Z
+			       				where Z.GWONYEOK_GB = #{item.gwonyeokGb}
+			       				  and Z.HAKGUNDAN_CD = A.HAKGUNDAN_CD);
+			</if>	
+			<if test='s_type == "3"'>
+				/* 학군단별 */
+				update AA_HUNRYEON_DAESANG_M A
+				   set PS_DAEDAE	= '',
+				   	   PS_JUNGDAE	= '',
+				   	   PS_SODAE		= '',
+				   	   PS_BUNDAE	= ''
+				 where 1 = 1
+				   and NYEONDO = #{s_year}
+				   and GWAJEONG_GB = #{s_gwajeongGb}
+				   and CHASU = #{s_chasu}
+				   and WITAK_YN = 'N'
+			       and HAKGUNDAN_CD = #{item.hakgundanCd};
+
+				update AA_HUNRYEON_DAESANG_M A
+				   set PS_DAEDAE = #{item.psDaedae}
+			     where 1 = 1
+			       and A.NYEONDO = #{s_year}
+			       and A.GWAJEONG_GB = #{s_gwajeongGb}
+			       and A.CHASU = #{s_chasu}
+			       and A.DS_IPGYO_YN = 'Y'
+			       and A.WITAK_YN = 'N'
+			       and A.HAKGUNDAN_CD = #{item.hakgundanCd};
+			</if>	
+		</foreach>
+	</update>
+		
 </mapper>

@@ -216,16 +216,16 @@ $(document).ready(function() {
 	// 수정
 	var selectedPeriodChangeData = {};
 	
+	let selectedRowIndex = null;
+	let selectedParentRowIndex = null;
+	
 	// 버튼 클릭 시 daedaeNm 출력
 	$(document).on('click', '.btn-period-change', function() {
-	    var rowIndex = $(this).data('row');
-	    var rowData = assessmentStatusSubmitTask.data02[rowIndex];
-	    
-	 // ✅ 클릭 시 강제로 activeRow 설정
-	    assessmentStatusSubmitTask.grid02.activeRow = rowData.parentRowIndex;
-	    
-	    console.log("클릭한 행의 대대명(daedaeNm):", rowData);
-	
+		 const rowIndex = $(this).data('row');
+	     selectedRowIndex = rowIndex;
+	     selectedParentRowIndex = assessmentStatusSubmitTask.data02[rowIndex].parentRowIndex;
+
+	     const rowData = assessmentStatusSubmitTask.data02[rowIndex];
 	    // 선택된 값 저장
 	    selectedPeriodChangeData = {
 	    	psDaedae: rowData.psDaedae,

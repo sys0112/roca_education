@@ -29,27 +29,30 @@
 	<!-- 검색 영역 -->
 	<div class="card mb-1">
 		<div class="card-body" style="padding: 8px;">
-			<div class="row align-items-center">
-<!-- 				<div class="col-sm-auto"> -->
-<!-- 					<input type="text" class="form-control form-control-sm" placeholder="작성부서 입력" name="s_jakseongBuseoCd" id="s_jakseongBuseoCd" title="작성부서명 입력" /> -->
-<!-- 				</div> -->
-				<div class="col-sm-auto">
-					<input type="number" size="4" maxlength="4" value="${SYSDATE.substring(0, 4)}" class="form-control form-control-sm text-center" name="s_year" id="s_year" title="연도 입력" />
-
-				</div>
-				<div class="col-sm-3">
-					<select class="form-select form-select-sm" name="s_gwajeong_gb" id="s_gwajeong_gb" title="과정구분 선택">
-						<option value="" disabled selected hidden>과정구분</option>
-					</select>
-				</div>
-				<div class="col-sm-3">
-					<select class="form-select form-select-sm" name="s_hunryeon_chasu" id="s_hunryeon_chasu" title="훈련명 선택">
-						<option value="" disabled selected hidden>훈련명</option>
-					</select>
-				</div>
-				<div class="col-sm-auto">
-					<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnSelect01"><i class="bx bx-search"></i>조회</button>									
-				</div>
+			<div class="row align-items-center g-2"> <!-- g-2: 간격 조정 -->
+			  <div class="col-auto">
+			    <input type="number" size="4" maxlength="4" value="${SYSDATE.substring(0, 4)}"
+			      class="form-control form-control-sm text-center"
+			      name="s_year" id="s_year" title="연도 입력" />
+			  </div>
+			
+			  <div class="col-auto">
+			    <select class="form-select form-select-sm" name="s_gwajeong_gb" id="s_gwajeong_gb" title="과정구분 선택">
+			      <option value="" disabled selected hidden>과정구분</option>
+			    </select>
+			  </div>
+			
+			  <div class="col-auto">
+			    <select class="form-select form-select-sm" name="s_hunryeon_chasu" id="s_hunryeon_chasu" title="훈련명 선택">
+			      <option value="" selected disabled style="color: #999;">훈련명을 선택하세요</option>
+			    </select>
+			  </div>
+			
+			  <div class="col-auto">
+			    <button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnSelect01">
+			      <i class="bx bx-search"></i> 조회
+			    </button>
+			  </div>
 			</div>
 		</div>
 	</div>
