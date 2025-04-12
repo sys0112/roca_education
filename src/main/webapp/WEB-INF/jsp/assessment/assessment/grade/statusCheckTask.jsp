@@ -43,11 +43,11 @@
 				      </select>
 				    </div>
 				    <div class="d-flex align-items-center gap-2 flex-fill">
-				      <input type="text" class="form-control form-control-sm text-center" name="s_gwamokCd" id="s_gwamokCd" title="과목코드" style="width: 200px;">
+				      <input type="text" class="form-control form-control-sm text-center" name="s_gwamokCd" id="s_gwamokCd" title="과목코드" style="width: 200px;" placeholder="과목코드 입력">
 				      <button type="button" class="btn btn-sm btn-outline-primary" id="btnSelect02">
 				        <i class="bx bx-search"></i>
 				      </button>
-				      <input type="text" class="form-control form-control-sm text-center" name="s_gwamokNm" id="s_gwamokNm" style="width: 200px;">
+				      <input type="text" class="form-control form-control-sm text-center" name="s_gwamokNm" id="s_gwamokNm" style="width: 200px;" placeholder="과목명 입력">
 				    </div>
 				  </div>
 				

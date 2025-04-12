@@ -102,26 +102,42 @@
 	    ajaxRequest(ajaxOption);
 	}
     
-    // AJAX 성공 콜백 함수
-    function selectListCallback02(responseData, resultList) {
-    	if (responseData.resultCode == "0") {
-            alert("기간이 변경되었습니다.");
+	function selectListCallback02(responseData, resultList) {
+	    if (responseData.resultCode == "0") {
+	        alert("기간이 변경되었습니다.");
 
-            // 모달 닫기 (Bootstrap 5 방식)
-            const modalEl = document.getElementById('seongjuckDateChangeModal');
-            const modalInstance = bootstrap.Modal.getInstance(modalEl);
-            if (modalInstance) {
-                modalInstance.hide();
-            }
-			
-            const activeRow = assessmentStatusSubmitTask.grid02.activeRow; // 👈 그냥 직접 접근!
-            console.log("popup에서 activeRow:", activeRow);
+	        // 모달 닫기
+	        const modalEl = document.getElementById('seongjuckDateChangeModal');
+	        const modalInstance = bootstrap.Modal.getInstance(modalEl);
+	        if (modalInstance) {
+	            modalInstance.hide();
+	        }
 
-            const rowData = assessmentStatusSubmitTask.grid02.data.items[activeRow];
-            assessmentStatusSubmitTask.selectList02(activeRow); // 함수도 직접 호출
-            
+	        // ✅ 클릭한 rowIndex의 시작일자/종료일자만 수동으로 수정
+	        const rowIndex = selectedRowIndex;
+	        if (typeof rowIndex === "number") {
+	            const rowData = assessmentStatusSubmitTask.data02[rowIndex];
+	            const startDateFormatted = $("#S_SDATE").val().replace(/-/g, "");
+	            const endDateFormatted = $("#S_EDATE").val().replace(/-/g, "");
+
+	            rowData.gsStartDt = startDateFormatted;
+	            rowData.gsEndDt = endDateFormatted;
+
+	            // 수동으로 DataView 갱신
+	            assessmentStatusSubmitTask.dataView02.updateItem(rowData.id, rowData);
+	            
+	         	// ✅ 화면 갱신
+	            const rowIndexInGrid = assessmentStatusSubmitTask.dataView02.getIdxById(rowData.id);
+	            assessmentStatusSubmitTask.grid02.invalidateRow(rowIndexInGrid);
+	            assessmentStatusSubmitTask.grid02.render();
+
+	            console.log("✔ 변경된 rowData:", rowData);
+	        } else {
+	            console.warn("❗ selectedRowIndex가 유효하지 않습니다.");
+	        }
 	    }
-	   }
+	}
+
 	
 	
 
