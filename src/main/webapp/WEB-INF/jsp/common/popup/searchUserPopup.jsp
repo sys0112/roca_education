@@ -308,6 +308,7 @@ var searchUserModal = {
 		// 리턴값 설정
 		searchUserModal.returnItem = {
 			userGb 		: gridCommon.data.items[activeRow].userGb,		// 사용자구분
+			userGbNm	: gridCommon.data.items[activeRow].userGbNm,	// 사용자구분명
 			userId 		: gridCommon.data.items[activeRow].userId,		// 사용자ID
 			userNm 		: gridCommon.data.items[activeRow].userNm,		// 사용자명
 			gunbeon		: gridCommon.data.items[activeRow].gunbeon,		// 군번
