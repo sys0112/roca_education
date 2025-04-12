@@ -138,10 +138,10 @@ public class FormTrainingBattalionService {
 			resultCount = commonDao.update(SQLNAMESPACE, "batchGyobeon", paramMap);
 			if (resultCount > -1) {
 				resultMap.put("resultCode", "0");
-				resultMap.put("resultMsg" , "교육대대 일괄생성이 완료되었습니다.");
+				resultMap.put("resultMsg" , "교번생성이 완료되었습니다.");
 			} else {
 				resultMap.put("resultCode", "-1");
-				resultMap.put("resultMsg" , "교육대대 일괄생성에 실패하였습니다.");
+				resultMap.put("resultMsg" , "교번생성에 실패하였습니다.");
 			}
 		} catch (Exception e) {
 			log.info("batchGyobeon error!");
@@ -151,23 +151,27 @@ public class FormTrainingBattalionService {
 	}
 
 	// 대대 일괄변경(관리자용)
-	public ReturnHashMap batchDaedae(ParamMap paramMap) {
+	public ReturnHashMap batchDaedae(List<Map<String, Object>> paramMapList) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 		
 		int resultCount = 0;
-		
-		try {
-			// 사용자 IP
-			paramMap.put("updateIp", EgovHttpRequestHelper.getRequestIp());
-			// 사용자 ID
-			paramMap.put("inputId", SessionUtil.getUserId());
-			paramMap.put("updateId", SessionUtil.getUserId());
-			// 수정 URI
-			paramMap.put("updatePg", EgovHttpRequestHelper.getRequestURI());
 
+		try {
+			for (int i = 0; i < paramMapList.size(); i++) {
+				// 사용자 IP
+				paramMapList.get(i).put("updateIp", EgovHttpRequestHelper.getRequestIp());
+				// 사용자 ID
+				paramMapList.get(i).put("inputId", SessionUtil.getUserId());
+				paramMapList.get(i).put("updateId", SessionUtil.getUserId());
+				// 수정 URI
+				paramMapList.get(i).put("updatePg", EgovHttpRequestHelper.getRequestURI());
+			}
+			
 			// 대대 일괄변경 처리
+			Map<String, Object> paramMap = new HashMap<String, Object>();
+			paramMap.put("dataList", paramMapList);
 			resultCount = commonDao.update(SQLNAMESPACE, "batchDaedae", paramMap);
-			if (resultCount > -1) {
+			if (resultCount > 0) {
 				resultMap.put("resultCode", "0");
 				resultMap.put("resultMsg" , "저장 되었습니다.");
 			} else {
