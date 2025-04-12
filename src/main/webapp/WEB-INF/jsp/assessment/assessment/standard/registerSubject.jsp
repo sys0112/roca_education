@@ -38,12 +38,12 @@
 
 				</div>
 				<div class="col-sm-3">
-					<select class="form-select form-select-sm w-100" name="s_gwajeong_gb" id="s_gwajeong_gb" title="과정구분 선택">
+					<select class="form-select form-select-sm" name="s_gwajeong_gb" id="s_gwajeong_gb" title="과정구분 선택">
 						<option value="" disabled selected hidden>과정구분</option>
 					</select>
 				</div>
 				<div class="col-sm-3">
-					<select class="form-select form-select-sm w-100" name="s_hunryeon_chasu" id="s_hunryeon_chasu" title="훈련명 선택">
+					<select class="form-select form-select-sm" name="s_hunryeon_chasu" id="s_hunryeon_chasu" title="훈련명 선택">
 						<option value="" disabled selected hidden>훈련명</option>
 					</select>
 				</div>

@@ -34,7 +34,7 @@
 	<div class="card mb-1">
 		<div class="card-body d-flex flex-row gap-4 w-40" style="padding: 8px;">
 			<!-- 좌측 -->
-			<div class="d-flex flex-column align-items-left gap-2" style="width: 45%;">
+			<div class="d-flex flex-column align-items-left gap-2" style="width: 40%;">
 				<!-- 윗줄 -->
 				<div class="d-flex flex-column gap-2">
 					<div class="d-flex flex-row align-items-center flex-wrap gap-2 w-100">
@@ -51,16 +51,16 @@
 							</select>
 						</div>
 						<div class="d-flex align-items-center gap-2 flex-fill">
-							<label for="s_userId" class="form-label d-flex align-items-center justify-content-center" style="width:250px; margin-bottom:0;">사용자</label>
+							<label for="s_userId" class="form-label d-flex align-items-center justify-content-center" style="width:70px; margin-bottom:0;">사용자</label>
 							<input type="text" class="form-control form-control-sm"
-								name="s_userId" id="s_userId" placeholder="사용자 아이디"
+								name="s_userId" id="s_userId" placeholder="사용자 아이디" style="width:200px;"
 								title="사용자 아이디">
 							<button type="button" class="btn btn-sm btn-outline-primary"
 								id="btnSelect01">
 								<i class="bx bx-search"></i>
 							</button>
 							<input type="text" class="form-control form-control-sm"
-								name="s_userNm" id="s_userNm" placeholder="사용자 이름"
+								name="s_userNm" id="s_userNm" placeholder="사용자 이름" style="width:200px;"
 								title="사용자 이름" readonly disabled tabindex="-1">
 						</div>
 					</div>
@@ -69,20 +69,20 @@
 				<div class="d-flex flex-column gap-2">
 					<div class="d-flex flex-row align-items-center flex-wrap gap-2 w-100">
 						<div class="col-4 d-flex gap-2">
-							<label for="s_hunryeonChasu" class="form-label d-flex align-items-center justify-content-center" style="width:75px; margin-bottom:0;">훈련명</label>
+							<label for="s_hunryeonChasu" class="form-label d-flex align-items-center justify-content-center" style="width:70px; margin-bottom:0;">훈련명</label>
 							<select class="form-select form-select-sm" name="s_hunryeonChasu"
 								id="s_hunryeonChasu" title="훈련명 선택">
 							</select>
 						</div>
 						<div class="d-flex flex-row col-4 flex-fill gap-2">
-							<label for="s_gwamokCd" class="form-label d-flex align-items-center justify-content-center" style="width:250px; margin-bottom:0;">과목코드</label>
-							<input type="text" class="form-control form-control-sm"
+							<label for="s_gwamokCd" class="form-label d-flex align-items-center justify-content-center" style="width:70px; margin-bottom:0;">과목코드</label>
+							<input type="text" class="form-control form-control-sm" style="width:200px;"
 								name="s_gwamokCd" id="s_gwamokCd" placeholder="과목코드" title="과목코드">
 							<button type="button" class="btn btn-sm btn-outline-primary"
 								id="btnSelect02">
 								<i class="bx bx-search"></i>
 							</button>
-							<input type="text" class="form-control form-control-sm"
+							<input type="text" class="form-control form-control-sm" style="width:200px;"
 								name="s_gwamokNm" id="s_gwamokNm" placeholder="과목 이름"
 								title="과목 이름" readonly disabled tabindex="-1">
 						</div>
