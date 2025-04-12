@@ -131,10 +131,11 @@ public class RegisterTaskInstructorController {
 	}
 	
 	// 평가과목 저장
+	@SuppressWarnings("unchecked")
 	@RequestMapping(value ="/assessment/assessment/standard/registerTaskInstructor/saveRegisterTaskInstructor.do")
-	public @ResponseBody ReturnHashMap saveRegisterTaskInstructor(List<Map<String, Object>> paramMapList) {
+	public @ResponseBody ReturnHashMap saveRegisterTaskInstructor(ParamMap paramMap, List<Map<String, Object>> paramMapList) {
 		ReturnHashMap resultMap = new ReturnHashMap();
-
+		System.out.println("-----------------시작------------------------");
 		// 사용자권한 처리
 		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
 		if (!isAuthenticated) {
@@ -142,8 +143,9 @@ public class RegisterTaskInstructorController {
 			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
 			return resultMap;
 		}
+		System.out.println("paramMap : " + paramMap.toString());
 
-		resultMap = registerTaskInstructorService.saveRegisterTaskInstructor(paramMapList);
+		resultMap = registerTaskInstructorService.saveRegisterTaskInstructor(paramMap, paramMapList);
 
 		return resultMap;
 	}
