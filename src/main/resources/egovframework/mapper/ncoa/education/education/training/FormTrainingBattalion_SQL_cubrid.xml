@@ -95,9 +95,9 @@
 		</if>
 		   and A.DAEDAE_GB in('01', '02')
 		union all
-		select #{}::option.S_YEAR as NYEONDO
-		      ,#{}::option.S_GWAJEONG_GB as GWAJEONG_GB
-		      ,#{}::option.S_CHASU as CHASU
+		select #{s_year} as NYEONDO
+		      ,#{s_gwajeongGb} as GWAJEONG_GB
+		      ,#{s_chasu} as CHASU
 		      ,'00ZZZZZZ'
 		      ,'대대 미편성'
 		      ,'01'
