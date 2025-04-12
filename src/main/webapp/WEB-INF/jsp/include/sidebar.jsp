@@ -205,17 +205,12 @@
 			grid.render();
 		});
 
-		function setRowHeightsByTabTitle() {
-			$(".grid-canvas .slick-row").each(function () {
-				if ($(this).find(".spanParentClass").closest(".tabTitle").length > 0) {
-					$(this).css("height", "60px"); // tabTitle인 경우
-				} else {
-					$(this).css("height", "40px"); // 일반 row
-				}
-			});
-		}
+		var cellCssStyles = {
+			"danger-cells": {}
+		};
 
 		function addDivAtcToParent() {
+			// bg-danger 클래스를 가진 모든 요소를 찾음
 			$(".spanParentClass").each(function () {
 				// 부모 요소에 divAtc 클래스를 추가
 				$(this).parent().parent().addClass("tabTitle");
@@ -223,8 +218,7 @@
 		}
 
 		grid.onRendered.subscribe(function () {
-			addDivAtcToParent();          // tabTitle 클래스 지정
-			setRowHeightsByTabTitle();    // 높이 설정
+			addDivAtcToParent();
 		});
 		$(".grid-canvas").find(".slick-cell").remove();
 

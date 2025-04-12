@@ -88,6 +88,7 @@
 		select *
 		from (select  	CS.USER_ID 														 as USER_ID
 				       ,CS.USER_GB 														 as USER_GB
+				       ,(select CODE_NM from CS_COMMON_C where DAE_CD='EE070' and SO_CD=CS.USER_GB) as USER_GB_NM
 				       ,CS.USER_NM 														 as USER_NM
 				       ,CS.GUNBEON 														 as GUNBEON
 				       ,CS.JUMIN_NO 													 as JUMIN_NO
@@ -125,6 +126,7 @@
 				 union all
 				 select  CO.USER_ID 													 as USER_ID
 				        ,CO.USER_GB 													 as USER_GB
+				        ,(select CODE_NM from CS_COMMON_C where DAE_CD='EE070' and SO_CD=CO.USER_GB) as USER_GB_NM
 				        ,CO.USER_NM 													 as USER_NM
 				        ,'' 														 	 as GUNBEON
 				        ,'' 													 	 	 as JUMIN_NO

@@ -588,7 +588,6 @@
 					assessmentRegisterTraining.candidatorType = item.candidatorType;
 					assessmentRegisterTraining.selectListBiyul02(item,assessmentRegisterTraining);
 					assessmentRegisterTraining.selectFormData(assessmentRegisterTraining);
-					$('#assessmentRegisterTraining').find("#s_jechulYn").prop('selectedIndex', 2);
 				}
 			});
 		},
@@ -917,7 +916,6 @@
 		hideInputForm('#assessmentRegisterTraining')
 
 		$('#assessmentRegisterTraining').find("#s_jechulYn").empty(); // 기존 옵션 제거
-		$('#assessmentRegisterTraining').find("#s_jechulYn").append(new Option("", ""));
 		$('#assessmentRegisterTraining').find("#s_jechulYn").append(new Option("제출", "Y"));
 		$('#assessmentRegisterTraining').find("#s_jechulYn").append(new Option("미제출", "N"));
 	})

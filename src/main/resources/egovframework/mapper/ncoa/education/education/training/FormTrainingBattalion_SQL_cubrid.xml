@@ -3,7 +3,7 @@
 
 <mapper namespace="education.education.training.formTrainingBattalion">
 
-	<!-- 대대/중대 편성현황 리스트 가져오기 -->
+	<!-- 대대/중대 편성현황 가져오기 -->
 	<select id="selectSituationList" parameterType="map" resultType="egovMap">
 		select A.NYEONDO
 		      ,A.GWAJEONG_GB
@@ -141,7 +141,7 @@
 		order by A.DAEDAE_CD
 	</select>
 	
-	<!-- 사관후보생 편성현황 리스트 가져오기 -->
+	<!-- 사관후보생 편성현황 가져오기 -->
 	<select id="selectCadetList" parameterType="map" resultType="egovMap">
 		select HD.NYEONDO
 		      ,HD.GWAJEONG_GB

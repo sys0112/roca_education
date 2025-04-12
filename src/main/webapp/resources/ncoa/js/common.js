@@ -1095,7 +1095,7 @@ function setOnchangeListner(pageId,item03){
 			valueField:'daedaeCd',
 			daedae_gb : '01',
 			s_year 	   : $(pageId).find("#s_year").val(),
-			s_gwajeongGb  : $(pageId).find("#s_gwajeongGb").val(),
+			s_gwajeongGb  : item03,
 			s_chasu       : $(pageId).find("#s_hunryeonChasu").val()
 		});
 	}
@@ -1108,7 +1108,7 @@ function setOnchangeListner(pageId,item03){
 			defaultValue:'',
 			daedae_gb: '02',
 			s_year: $(pageId).find("#s_year").val(),
-			s_gwajeongGb: $(pageId).find("#s_gwajeongGb").val(),
+			s_gwajeongGb: item03,
 			s_chasu: $(pageId).find("#s_hunryeonChasu").val(),
 			s_daedaeCd: $(pageId).find("#s_psDaedae").val(),
 		});
@@ -1122,7 +1122,7 @@ function setOnchangeListner(pageId,item03){
 			daedae_gb: '03',
 			defaultValue:'',
 			s_year: $(pageId).find("#s_year").val(),
-			s_gwajeongGb: $(pageId).find("#s_gwajeongGb").val(),
+			s_gwajeongGb: item03,
 			s_chasu: $(pageId).find("#s_hunryeonChasu").val(),
 			s_daedaeCd: $(pageId).find("#s_psDaedae").val(),
 		});
@@ -1136,7 +1136,7 @@ function setOnchangeListner(pageId,item03){
 			daedae_gb: '04',
 			defaultValue:'',
 			s_year: $(pageId).find("#s_year").val(),
-			s_gwajeongGb: $(pageId).find("#s_gwajeongGb").val(),
+			s_gwajeongGb: item03,
 			s_chasu: $(pageId).find("#s_hunryeonChasu").val(),
 			s_daedaeCd: $(pageId).find("#s_psDaedae").val(),
 		});
@@ -1179,14 +1179,31 @@ function setOnchangeListner(pageId,item03){
 	
     // 훈련명
     function loadTraining(){
-        $(pageId).find('#s_hunryeonChasu').empty();
-        $(pageId).find('#s_hunryeonChasu').setCommonCodeList({
-            url: contextRoot + "/common/selectTrainingSubjectList.do",
-            valueField: 'chasu',
-            labelField: 'hunryeonNm',
-            s_year: $(pageId).find("#s_year").val(),
-            s_gwajeongGb: $(pageId).find("#s_gwajeongGb").val(),
-            callbackFunc: function() {
+		const param = {
+			s_year: $(pageId).find("#s_year").val(),
+            s_gwajeongGb  :  $(pageId).find("#s_gwajeongGb").val(),
+		}
+		console.log("training param:",param)
+
+		var ajaxOption = {
+			url : contextRoot + "/assessment/assessment/grade/registerTraining/selectTrainingSubjectList.do",
+			data : param,
+			success : function(responseData) {
+				console.log("standard success:",responseData);
+
+				$(pageId).find('#s_hunryeonChasu').empty();
+				$(pageId).find('#s_hunryeonChasu').setCommonCodeList({
+					url: contextRoot + "/assessment/assessment/grade/registerTraining/selectTrainingSubjectList.do",
+					valueField: 'chasu',
+					labelField: 'hunryeonNm',
+					s_year: $(pageId).find("#s_year").val(),
+					s_gwajeongGb  :  $(pageId).find("#s_gwajeongGb").val()
+				});
+			},
+			error : function(error) {
+				console.log("training error:",error);
+			},
+			callbackFunc: function() {
 				if(pageId == '#assessmentRegisterOncampus'){
 					loadGunyeokGb();
 					loadHakgundanCd();
@@ -1199,7 +1216,30 @@ function setOnchangeListner(pageId,item03){
 				}
                 $(pageId).find("#s_submitYn").prop('selectedIndex', 2);
             }
-        });
+		};
+		ajaxRequest(ajaxOption);
+
+        // $(pageId).find('#s_hunryeonChasu').empty();
+        // $(pageId).find('#s_hunryeonChasu').setCommonCodeList({
+        //     url: contextRoot + "/assessment/assessment/grade/registerTraining/selectTrainingSubjectList.do",
+        //     valueField: 'chasu',
+        //     labelField: 'hunryeonNm',
+        //     s_year: $(pageId).find("#s_year").val(),
+        //     s_gwajeongGb  : item03,
+        //     callbackFunc: function() {
+		// 		if(pageId == '#assessmentRegisterOncampus'){
+		// 			loadGunyeokGb();
+		// 			loadHakgundanCd();
+		// 			loadBunriHakgundanCd();
+		// 		}else{
+		// 			loadDaedae();
+		// 			loadJungdae();
+		// 			loadSodae();
+		// 			loadBundae();
+		// 		}
+        //         $(pageId).find("#s_submitYn").prop('selectedIndex', 2);
+        //     }
+        // });
     }
 
     // ... 다른 load 함수들 정의 ...

@@ -24,7 +24,17 @@ public class RegisterTrainingService {
     private CommonDao commonDao;
 
     private final String SQLNAMESPACE = "assessment.assessment.grade.registerTraining.";
- 
+
+    public ReturnHashMap selectTrainingSubjectList(ParamMap paramMap) {
+        ReturnHashMap resultMap = new ReturnHashMap();
+
+        List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectTrainingSubjectList", paramMap);
+
+        resultMap.put("resultList", resultList);
+
+        return resultMap;
+    }
+
     public ReturnHashMap selectSubjectList(ParamMap paramMap) {
         ReturnHashMap resultMap = new ReturnHashMap();
 

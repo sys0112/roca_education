@@ -47,6 +47,16 @@ public class RegisterTrainingController {
         return "assessment/assessment/grade/registerTraining";
     }
 
+	
+	@RequestMapping(value ="/assessment/assessment/grade/registerTraining/selectTrainingSubjectList.do")
+	public @ResponseBody ReturnHashMap selectTrainingSubjectList(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		resultMap = registerTrainingService.selectTrainingSubjectList(paramMap);
+
+		return resultMap;
+	}
+	
 	@RequestMapping(value ="/assessment/assessment/grade/registerTraining/selectSubjectList.do")
 	public @ResponseBody ReturnHashMap selectSubjectList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();

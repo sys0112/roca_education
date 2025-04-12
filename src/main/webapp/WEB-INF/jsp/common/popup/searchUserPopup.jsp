@@ -101,9 +101,14 @@ $(function() {
 //==================================================
 var searchUserModal = {
 	//---------------------------------------------------
+	// 파라미터 저장 변수
+	//---------------------------------------------------
+	paramItem : {},
+
+	//---------------------------------------------------
 	// 리턴값 저장 변수
 	//---------------------------------------------------
-	returnItem : null,
+	returnItem : {},
 		
 	//---------------------------------------------------
 	// 헤더 Grouping 함수
@@ -303,6 +308,7 @@ var searchUserModal = {
 		// 리턴값 설정
 		searchUserModal.returnItem = {
 			userGb 		: gridCommon.data.items[activeRow].userGb,		// 사용자구분
+			userGbNm	: gridCommon.data.items[activeRow].userGbNm,	// 사용자구분명
 			userId 		: gridCommon.data.items[activeRow].userId,		// 사용자ID
 			userNm 		: gridCommon.data.items[activeRow].userNm,		// 사용자명
 			gunbeon		: gridCommon.data.items[activeRow].gunbeon,		// 군번
@@ -332,7 +338,8 @@ var searchUserModal = {
 		searchUserModal.initGrid();
 		
 		$("#searchUserModal").find("input[name=s_userNm]").val("");
-		searchUserModal.returnItem = null;
+		searchUserModal.paramItem = {};
+		searchUserModal.returnItem = {};
 	}
 };
 	
