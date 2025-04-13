@@ -57,13 +57,13 @@
 		</div>
 	</div>
 	
-	<!-- 리스트 영역 -->
+	<!-- 리스트 영역 
 	<div class="card mb-1">
 		  <p style="color: red;">- 판정방법이 합불제일 경우 합격기준 비율, 등급제일 경우 세부 등급기준표를 반드시 입력하여야 합니다. </p>
 		  <p>- 합불제 : 평가성적에 따라서 합격, 불합격 여부를 판정</p>
 		  <p>- 이수제 : 해당 과목 이수, 미이수 여부만을 판정 (배점이 없는 과목)</p>
 		  <p>- 등급제 : 과목별 총 취득점수의 구간에 따라 등급과 환산점수를 부여</p>
-	</div>	
+	</div>	-->
 	
 	<div class="row">
   
@@ -260,12 +260,12 @@ var assessmentRegisterSubject = {
     // Define the columns to match the fields in the resultList
     assessmentRegisterSubject.columns01 = [
     	{ id: "no", name: "No.", field: "no", minWidth: 60, cssClass: "text-center", resizable: false, sortable: false },
-    	{ id: "gwamokNm", name: "과목 구분", field: "gwamokNm", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false },
-    	{ id: "panjeongMethod", name: "판정방법", field: "panjeongMethod", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
-    	{ id: "gijunBiyul", name: "합격기준", field: "gijunBiyul", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
+    	{ id: "gwamokNm", name: "과목명", field: "gwamokNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
+    	//{ id: "panjeongMethod", name: "판정방법", field: "panjeongMethod", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
+    	//{ id: "gijunBiyul", name: "합격기준", field: "gijunBiyul", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
     	{ id: "userNm", name: "교관명", field: "userNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
-    	{ id: "buseoCd", name: "소속", field: "buseoCd", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
-    	{ id: "gyegeupCd", name: "계급", field: "gyegeupCd", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
+    	//{ id: "buseoCd", name: "소속", field: "buseoCd", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
+    	//{ id: "gyegeupCd", name: "계급", field: "gyegeupCd", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
 	];
 
     // Instantiate SlickGrid and SlickDataView
@@ -304,7 +304,7 @@ var assessmentRegisterSubject = {
 	    // Define the columns to match the fields in the resultList
 	    assessmentRegisterSubject.columns02 = [
 	    	{ id: "no", name: "No.", field: "no", minWidth: 60, cssClass: "text-center", resizable: false, sortable: false },
-	    	{ id: "gwamokGb", name: "과목구분", field: "gwamokGb", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false },
+	    	{ id: "gwamokGbNm", name: "과목구분", field: "gwamokGbNm", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false },
 	    	{ id: "gwamokNm", name: "과목명", field: "gwamokNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
 		];
 
