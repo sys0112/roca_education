@@ -1218,7 +1218,7 @@ function setOnchangeListner(pageId){
 				}else{
 					loadDaedae();
 				}
-				$(pageId).find("#s_submitYn").prop('selectedIndex', 0);
+				$(pageId).find("#s_submitYn").prop('selectedIndex', 2);
 			},
 			error : function(error) {
 				console.log("training error:",error);
@@ -1329,7 +1329,8 @@ function hideInputForm(pageId){
 function selectFormDataCallback(pageId,item) {
 	// 기존 텍스트 설정
 	$(pageId).find("#pyeonggaNaeyong").text(item.pyeonggaNaeyong);
-	$(pageId).find("#panjeongMethod").text(item.panjeongMethod == "01" ? "절대평가" : item.panjeongMethod == "02" ? "상대평가" : item.inputMethod);
+	// console.log("item.inputMethod:",item.inputMethod);
+	$(pageId).find("#panjeongMethod").text(item.inputMethod == "01" ? "절대평가" : item.inputMethod == "02" ? "상대평가" : item.inputMethod);
 	$(pageId).find("#baejeom").text(item.baejeom);
 	$(pageId).find("#pyeonggaGbNm").prop("checked", item.pyeonggaGbNm === 'Y');
 	$(pageId).find("#pyeonggaGb").text(item.pyeonggaGbNm === 'Y' ? '사용' : '미사용');
@@ -1359,6 +1360,5 @@ function selectFormDataCallback(pageId,item) {
 			checkboxes.eq(index).prop('checked', true);
 		}
 	}
-	$(pageId).find("#panjeongMethod").text(item.panjeongMethod == "01" ? "절대평가" : item.panjeongMethod == "02" ? "상대평가" : item.inputMethod);
 	showInputForm(pageId,item.panjeongMethod)
 }
