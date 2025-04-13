@@ -590,19 +590,19 @@
 		},
 		
 		selectList03 : function() {
-			var hunryeonChasu = $('#assessmentRegisterTraining').find("#s_hunryeonChasu").val();
+			var hunryeonChasu = $('#assessmentRegisterWarrant').find("#s_hunryeonChasu").val();
 
 			if (!hunryeonChasu) {
 				alert("훈련명을 선택하세요.");
-				$('#assessmentRegisterTraining').find("#s_hunryeonChasu").focus();
+				$('#assessmentRegisterWarrant').find("#s_hunryeonChasu").focus();
 				return;
 			}
 			const param = {
-				sYear   : $('#assessmentRegisterTraining').find("#s_year").val(),
-				sGwajeongGb: $('#assessmentRegisterTraining').find("#s_gwajeongGb").val(),
-				sHunryeonChasu     : $('#assessmentRegisterTraining').find("#s_hunryeonChasu").val(),
-				sGwamokCd  : $('#assessmentRegisterTraining').find("#s_gwamokCd").val(),
-				sUserId  : $('#assessmentRegisterTraining').find("#s_userId").val(),
+				sYear   : $('#assessmentRegisterWarrant').find("#s_year").val(),
+				sGwajeongGb: $('#assessmentRegisterWarrant').find("#s_gwajeongGb").val(),
+				sHunryeonChasu     : $('#assessmentRegisterWarrant').find("#s_hunryeonChasu").val(),
+				sGwamokCd  : $('#assessmentRegisterWarrant').find("#s_gwamokCd").val(),
+				sUserId  : $('#assessmentRegisterWarrant').find("#s_userId").val(),
 				vAdminYn  : "${LoginUserVO.assessmentAdminYn}"
 			}
 			// 조회 실행
@@ -613,7 +613,7 @@
 					console.log("responseData:",responseData);
 					if (responseData && responseData.resultList) {
 						var resultList = responseData.resultList;
-						assessmentRegisterTraining.selectList03Callback(responseData, resultList);
+						assessmentRegisterWarrant.selectList03Callback(responseData, resultList);
 					}
 				}
 			};
@@ -621,7 +621,7 @@
 		},
 		//resultList 데이터에 맞춰 그리드 행을 추가하는 콜백 함수
 		selectList03Callback : function(responseData, resultList) {
-			assessmentRegisterTraining.initGrid01();
+			assessmentRegisterWarrant.initGrid01();
 			var count = 0;
 
 			for (var j = 0; j < resultList.length; j++){
@@ -631,12 +631,12 @@
 				resultList[j].sort = resultList[j].sort ? resultList[j].sort + "" : "";
 			}
 
-			assessmentRegisterTraining.dataView01.beginUpdate();
-			assessmentRegisterTraining.dataView01.setItems(resultList);
-			assessmentRegisterTraining.dataView01.endUpdate();
-			assessmentRegisterTraining.grid01.setFocus();
-			assessmentRegisterTraining.grid01.invalidate();
-			assessmentRegisterTraining.grid01.setActiveCell(0, 0);
+			assessmentRegisterWarrant.dataView01.beginUpdate();
+			assessmentRegisterWarrant.dataView01.setItems(resultList);
+			assessmentRegisterWarrant.dataView01.endUpdate();
+			assessmentRegisterWarrant.grid01.setFocus();
+			assessmentRegisterWarrant.grid01.invalidate();
+			assessmentRegisterWarrant.grid01.setActiveCell(0, 0);
 		},
 		selectList04 : function() {
 			

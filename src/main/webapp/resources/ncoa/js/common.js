@@ -1091,6 +1091,9 @@ function setOnchangeListner(pageId){
 	//대대불러오기
 	function loadDaedae(){
 		$(pageId).find('#s_psDaedae').empty()
+		$(pageId).find('#s_psJungdae').empty()
+		$(pageId).find('#s_psSodae').empty()
+		$(pageId).find('#s_psBundae').empty()
 		$(pageId).find('#s_psDaedae').append("<option value=''>전체</option>");
 		$(pageId).find('#s_psDaedae').setNdaeCodeList({
 			labelField:'daedaeNm',
@@ -1106,7 +1109,20 @@ function setOnchangeListner(pageId){
 
 	//중대 셀렉터 불러오기
 	function loadJungdae(){
+		// const param = {
+		// 	labelField:'daedaeNm',
+		// 	valueField:'daedaeCd',
+		// 	defaultValue:'',
+		// 	daedae_gb: '02',
+		// 	s_year: $(pageId).find("#s_year").val(),
+		// 	s_gwajeongGb: $(pageId).find("#s_gwajeongGb").val(),
+		// 	s_chasu: $(pageId).find("#s_hunryeonChasu").val(),
+		// 	s_psDaedae: $(pageId).find("#s_psDaedae").val()
+		// }
+		// console.log("jungdae param:",param);
 		$(pageId).find('#s_psJungdae').empty()
+		$(pageId).find('#s_psSodae').empty()
+		$(pageId).find('#s_psBundae').empty()
 		$(pageId).find('#s_psJungdae').append("<option value=''>전체</option>");
 		$(pageId).find('#s_psJungdae').setNdaeCodeList({
 			labelField:'daedaeNm',
@@ -1115,14 +1131,24 @@ function setOnchangeListner(pageId){
 			daedae_gb: '02',
 			s_year: $(pageId).find("#s_year").val(),
 			s_gwajeongGb: $(pageId).find("#s_gwajeongGb").val(),
-			s_chasu: $(pageId).find("#s_hunryeonChasu").val(),
 			s_psDaedae: $(pageId).find("#s_psDaedae").val()
 		});
 		loadSodae();
 	}
 	//소대 셀렉터 불러오기
 	function loadSodae(){
+		const param = {
+			labelField:'daedaeNm',
+			valueField:'daedaeCd',
+			daedae_gb: '03',
+			defaultValue:'',
+			s_year: $(pageId).find("#s_year").val(),
+			s_gwajeongGb: $(pageId).find("#s_gwajeongGb").val(),
+			s_psJungdae: $(pageId).find("#s_psJungdae").val()
+		}
+		console.log("sodae param:",param);
 		$(pageId).find('#s_psSodae').empty()
+		$(pageId).find('#s_psBundae').empty()
 		$(pageId).find('#s_psSodae').append("<option value=''>전체</option>");
 		$(pageId).find('#s_psSodae').setNdaeCodeList({
 			labelField:'daedaeNm',
@@ -1131,8 +1157,6 @@ function setOnchangeListner(pageId){
 			defaultValue:'',
 			s_year: $(pageId).find("#s_year").val(),
 			s_gwajeongGb: $(pageId).find("#s_gwajeongGb").val(),
-			s_chasu: $(pageId).find("#s_hunryeonChasu").val(),
-			s_psDaedae: $(pageId).find("#s_psDaedae").val(),
 			s_psJungdae: $(pageId).find("#s_psJungdae").val()
 		});
 		loadBundae();
@@ -1148,9 +1172,6 @@ function setOnchangeListner(pageId){
 			defaultValue:'',
 			s_year: $(pageId).find("#s_year").val(),
 			s_gwajeongGb: $(pageId).find("#s_gwajeongGb").val(),
-			s_chasu: $(pageId).find("#s_hunryeonChasu").val(),
-			s_psDaedae: $(pageId).find("#s_psDaedae").val(),
-			s_psJungdae: $(pageId).find("#s_psJungdae").val(),
 			s_psSodae: $(pageId).find("#s_psSodae").val()
 		});
 	}
@@ -1257,11 +1278,6 @@ function setOnchangeListner(pageId){
 		$(pageId).find("#s_submitYn").prop('selectedIndex', 2);
 
 	}else{
-
-		$(pageId).find("#s_hunryeonChasu").on("change", function(e) {
-			loadDaedae();
-		});
-
 		$(pageId).find("#s_psDaedae").on("change", function(e) {
 			loadJungdae();
 		});
@@ -1352,7 +1368,6 @@ function selectFormDataCallback(pageId,item) {
 			'03': 2, // 토의
 			'04': 3, // 과제물
 			'05': 4  // 요약
-			// 후행평가는 별도 처리 필요시 '06': 5 추가
 		};
 
 		const index = checkboxMap[item.gwajeTeukseong];

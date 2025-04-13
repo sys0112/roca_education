@@ -583,7 +583,7 @@
 				var item = assessmentRegisterOncampus.dataView02.getItem(args.rows[0]);
 			});
 		},
-		initGrid03 : function(resultList) {
+		initGrid03 : function(responseData) {
 			if (assessmentRegisterOncampus.dataView03) assessmentRegisterOncampus.dataView03.destroy();
 			if (assessmentRegisterOncampus.grid03) assessmentRegisterOncampus.grid03.destroy();
 
@@ -592,84 +592,106 @@
 				return '<input type="checkbox" class="slick-cell-checkbox" ' + (value ? 'checked="checked"' : '') + '/>';
 			}
 
-			assessmentRegisterOncampus.columns03 = [
-				{ id: "selector", name: "", field: "selected",width: 30, minWidth: 30,maxWidth: 30,cssClass: "text-center",resizable: false,formatter: CheckboxFormatter,editor: Slick.Editors.Checkbox },
-				{id: "no", name: "No", field: "no", width: 40, cssClass: "text-center"},
-				{id: "joGb", name: "조구분", field: "joGb", width: 60, cssClass: "text-center"},
-				{id: "sagwanNo", name: "후보생번호", field: "sagwanNo", width: 100, cssClass: "text-center"},
-				{id: "kname", name: "성명", field: "kname", width: 80, cssClass: "text-center"},
-				{id: "orgYeoloeYn", name: "대상제한", field: "orgYeoloeYn", width: 150, cssClass: "text-center", formatter: function(row, cell, value, columnDef, dataContext) {
-					return '<input type="checkbox" ' + (value === 'Y' ? 'checked' : '') + '  />';
-				}},
-				{id: "yeoloeYn", name: "열외", field: "yeoloeYn", width: 150, cssClass: "text-center", formatter: function(row, cell, value, columnDef, dataContext) {
-					return '<input type="checkbox" ' + (value === 'Y' ? 'checked' : '') + '  />';
-				}},
-				{
-					id: "rankCd", 
-					name: function() {
-						switch(assessmentRegisterOncampus.inputMethod) {  // inputMethod 값에 따라 동적으로 헤더 텍스트 변경
-							case "01": return "점수";
-							case "02": return "등급";
-							case "03": return "기준값";
-							default: return "점수";
+			let columns = [
+					{ id: "selector", name: "", field: "selected", width: 30, minWidth: 30, maxWidth: 30, cssClass: "text-center", resizable: false, formatter: CheckboxFormatter, editor: Slick.Editors.Checkbox },
+					{ id: "no", name: "No", field: "no", minWidth: 40, cssClass: "text-center" },
+					{ id: "joGb", name: "조구분", field: "joGb", minWidth: 60, cssClass: "text-center" },
+					{ id: "daedae_cd", name: "소속", field: "daedae_cd", minWidth: 60, cssClass: "text-center" },
+					{ id: "gyobeon", name: "교번", field: "gyobeon", minWidth: 60, cssClass: "text-center" },
+					{ id: "sagwanNo", name: "후보생번호", field: "sagwanNo", minWidth: 100, cssClass: "text-center" },
+					{ id: "kname", name: "성명", field: "kname", minWidth: 80, cssClass: "text-center" },
+					{
+						id: "orgYeoloeYn", name: "대상제외", field: "orgYeoloeYn", minWidth: 150, cssClass: "text-center",
+						formatter: function(row, cell, value) {
+						return '<input type="checkbox" ' + (value === 'Y' ? 'checked' : '') + ' />';
 						}
-					}(), 
-					field: "rankCd", 
-					width: 60, 
-					cssClass: "text-center",
-					formatter: function(row, cell, value, columnDef, dataContext) {
-						if(assessmentRegisterOncampus.inputMethod == "02"){
-							switch(value) {
-								case "01":
-									return "합격";
-								case "02":
-									return "불합격";
-								case "03":
-									return "재평가합격/참관";
-								default:
-									return value || "";
+					},
+					{
+						id: "yeoloeYn", name: "열외여부", field: "yeoloeYn", minWidth: 150, cssClass: "text-center",
+						formatter: function(row, cell, value) {
+						return '<input type="checkbox" ' + (value === 'Y' ? 'checked' : '') + ' />';
+						}
+					}
+				];
+			// ✅ inputMethod에 따라 다른 컬럼 추가
+			switch (assessmentRegisterOncampus.inputMethod) {
+				case "01": // 점수
+					columns.push({
+						id: "jeomsu",
+						name: "점수",
+						field: "jeomsu",
+						minWidth: 60,
+						cssClass: "text-center"
+					});
+					break;
+
+				case "02": // 등급
+					columns.push({
+						id: "rankCd",
+						name: "등급",
+						field: "rankCd",
+						minWidth: 60,
+						cssClass: "text-center",
+						formatter: function(row, cell, value) {
+							switch (value) {
+							case "01": return "합격";
+							case "02": return "불합격";
+							case "03": return "재평가합격/참관";
+							default: return value || "";
 							}
 						}
-					}
-				},
-				{id: "rankJeomsu", name: "환산점수", field: "rankJeomsu", width: 80, cssClass: "text-right"},
+					});
+					break;
+
+				case "03": // 기준값
+					columns.push({
+						id: "standard",
+						name: "기준값",
+						field: "standard",
+						minWidth: 60,
+						cssClass: "text-center"
+					});
+					break;
+			}
+
+			// ✅ 공통 컬럼 추가
+			columns = columns.concat([
+				{ id: "rankJeomsu", name: "환산점수", field: "rankJeomsu", width: 80, cssClass: "text-right" },
 				{
-					id: "rankHwansan", 
-					name: "환산등급", 
-					field: "rankHwansan", 
-					width: 80, 
-					cssClass: "text-center",
-					formatter: function(row, cell, value, columnDef, dataContext) {
-						switch(value) {
-							case "01":
-								return "합격";
-							case "02":
-								return "불합격";
-							case "03":
-								return "재평가합격/참관";
-							default:
-								return value || "";
-						}
+					id: "rankHwansan", name: "환산등급", field: "rankHwansan", width: 80, cssClass: "text-center",
+					formatter: function(row, cell, value) {
+					switch (value) {
+						case "01": return "합격";
+						case "02": return "불합격";
+						case "03": return "재평가합격/참관";
+						default: return value || "";
+					}
 					}
 				},
-				{id: "gajeomCd", name: "구분", field: "gajeomCd", width: 60, cssClass: "text-center",
-				formatter: function(row, cell, value, columnDef, dataContext) {
-						switch(value) {
-							case "x":
-								return "";
-							case "01":
-								return "가감점";
-							case "02":
-								return "환산점수";
-							default:
-								return value || "";
-						}
+				{
+					id: "gajeomCd", name: "구분", field: "gajeomCd", width: 60, cssClass: "text-center",
+					formatter: function(row, cell, value) {
+					switch (value) {
+						case "x": return "";
+						case "01": return "가감점";
+						case "02": return "환산점수";
+						default: return value || "";
+					}
 					}
 				},
-				{id: "gajeomJeomsu", name: "가감점", field: "gajeomJeomsu", width: 60, cssClass: "text-right"},
-				{id: "hwansanJeomsu", name: "환산점수", field: "hwansanJeomsu", width: 80, cssClass: "text-right"},
-				{id: "bigo", name: "비고", field: "bigo", width: 150, cssClass: "text-left"}
-			];
+				{ id: "gajeomJeomsu", name: "가감점", field: "gajeomJeomsu", width: 80, cssClass: "text-right" },
+				{ id: "hwansanJeomsu", name: "최종점수", field: "hwansanJeomsu", width: 80, cssClass: "text-right" },
+				{ id: "bigo", name: "비고", field: "bigo", width: 150, cssClass: "text-left" },
+				{
+					id: "jechulYn", name: "제출여부", field: "jechulYn", width: 80, cssClass: "text-center",
+					formatter: function(row, cell, value) {
+					return '<input type="checkbox" ' + (value === 'Y' ? 'checked' : '') + ' />';
+					}
+				}
+			]);
+
+				// 최종 컬럼 세팅
+			assessmentRegisterOncampus.columns03 = columns;
 
 			// Grid 옵션 설정
 			assessmentRegisterOncampus.options03 = {
@@ -866,12 +888,12 @@
 				// sodaeCd : $('#assessmentRegisterOncampus').find("#s_psSodae").val(),
 				// bundaeCd : $('#assessmentRegisterOncampus').find("#s_psBundae").val(),
 				// jechulYn : $('#assessmentRegisterOncampus').find("#s_jechulYn").val(),
-				// sUserId : $('#assessmentRegisterTraining').find("#s_userId").val()
+				// sUserId : $('#assessmentRegisterOncampus').find("#s_userId").val()
 			}
 			console.log("bajeom param:",param)
 
 			var url = "";
-			switch(assessmentRegisterTraining.inputMethod){
+			switch(assessmentRegisterOncampus.inputMethod){
 				case "01":
 					url = contextRoot + "/assessment/assessment/grade/registerTraining/selectBajeomList.do";
 					break;
