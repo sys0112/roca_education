@@ -300,4 +300,70 @@
 		</foreach>
 	</update>
 
+	<!-- 엑셀 저장용 데이터 가져오기 -->
+	<select id="selectDataForExcel" parameterType="map" resultType="egovMap">
+		select HD.NYEONDO
+		      ,HD.GWAJEONG_GB
+		      ,HD.CHASU
+		      ,HD.HAKBEON
+		      ,HD.GYOBEON
+		      ,HJ.SAGWAN_NO
+		      ,HJ.KNAME
+		      ,HJ.HAKGUNDAN_CD
+		      ,D.HAKGUNDAN_NM
+		      ,HJ.HAKNYEON
+		      ,HJ.SEX_CD as ORG_SEX_CD
+		      ,(select CODE_NM from CS_COMMON_C where DAE_CD = 'CS180' and SO_CD = HJ.SEX_CD ) as SEX_CD
+		      ,(select CODE_NM from CS_COMMON_C where DAE_CD = 'EE050' and SO_CD = HD.IPGYO_SANGTAE ) as IPGYO_SANGTAE
+		      ,HD.PS_DAEDAE
+		      ,HD.PS_JUNGDAE
+		      ,HD.PS_SODAE
+		      ,HD.PS_BUNDAE
+		      ,HD.PS_GWAN
+		      ,(select CODE_NM from CS_COMMON_C where DAE_CD = 'EE090' and SO_CD = HD.PS_GWAN) as PS_GWAN_NM
+			  ,DD.DAEDAE_NM as DAEDAE_NM
+			  ,JD.DAEDAE_NM as JUNGDAE_NM
+			  ,V.DAEDAE_NM as SODAE_NM
+			  , (select  DAEDAE_NM  from AA_DAEDAE_M where 1=1 and DAEDAE_GB = '04'
+														and NYEONDO = HD.NYEONDO
+														and GWAJEONG_GB = HD.GWAJEONG_GB
+														and CHASU = HD.CHASU
+														and DAEDAE_CD = HD.PS_BUNDAE  ) as BUNDAE_NM
+		  from AA_HUNRYEON_DAESANG_M HD  join DC_HAKJEOK_M HJ  on HD.HAKBEON = HJ.HAKBEON
+															   and HD.NYEONDO = #{s_year}
+															   and HD.GWAJEONG_GB = #{s_gwajeongGb}
+															   and HD.CHASU = #{s_chasu}
+							   left outer join RA_HAKGUNDAN_M D on D.HAKGUNDAN_CD = HJ.HAKGUNDAN_CD
+						       left outer join AA_DAEDAE_M V    on HD.NYEONDO = V.NYEONDO
+														     and HD.GWAJEONG_GB = V.GWAJEONG_GB
+														     and HD.CHASU = V.CHASU
+														     and HD.PS_SODAE = V.DAEDAE_CD
+														     and V.DAEDAE_GB in ('03') /* 소대 */
+														     and V.NYEONDO	   = #{s_year}
+														     and V.GWAJEONG_GB = #{s_gwajeongGb}
+														     and V.CHASU =::option.S_CHASU
+						       left outer join AA_DAEDAE_M JD    on HD.NYEONDO = JD.NYEONDO
+														     and HD.GWAJEONG_GB = JD.GWAJEONG_GB
+														     and HD.CHASU = JD.CHASU
+														     and HD.PS_JUNGDAE = JD.DAEDAE_CD
+														     and JD.DAEDAE_GB in ('02') /* 중대 */
+														     and JD.NYEONDO	   =  #{s_year}
+														     and JD.GWAJEONG_GB = #{s_gwajeongGb}
+														     and JD.CHASU =::option.S_CHASU
+						       left outer join AA_DAEDAE_M DD    on HD.NYEONDO = DD.NYEONDO
+														     and HD.GWAJEONG_GB = DD.GWAJEONG_GB
+														     and HD.CHASU = DD.CHASU
+														     and HD.PS_DAEDAE = DD.DAEDAE_CD
+														     and DD.DAEDAE_GB in ('01') /* 대대 */
+														     and DD.NYEONDO	   = #{s_year}
+														     and DD.GWAJEONG_GB = #{s_gwajeongGb}
+														     and DD.CHASU = #{s_chasu}
+		 where 1 = 1
+		   and HD.NYEONDO = #{s_year}
+		   and HD.GWAJEONG_GB = #{s_gwajeongGb}
+		   and HD.CHASU = #{s_chasu}
+		   and substr(HD.PS_DAEDAE, 1, 2) = substr(#{s_psDaedae}, 1, 2)
+		   and nvl(HD.IPGYO_SANGTAE,'10') in ('01', '10', '99') /* 중도퇴소자는 화면에서 조회 안되도록 요청(김태권_20200101) */
+		order by HD.PS_DAEDAE, HD.PS_JUNGDAE, HD.PS_SODAE, HD.PS_BUNDAE, HD.GYOBEON, HJ.SAGWAN_NO
+	</select>
 </mapper>

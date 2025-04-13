@@ -10,6 +10,9 @@
 	<fmt:formatDate value="${now}" pattern="yyyy-MM-dd"/>
 </c:set>
 
+<!-- 평가 과목, 과제, 세부과제 복사 모달 -->
+<jsp:include page="./popup/copyRegisterTaskInstructor.jsp" />
+
 <div class="page-content" id="assessmentRegisterTaskInstructor" style="padding: 10px 3px 3px 3px">
 	<!--breadcrumb-->
 	<div class="page-breadcrumb d-none d-sm-flex align-items-center mb-1">
@@ -239,7 +242,7 @@ $(document).ready(function() {
 	});
 	// 복사
 	$('#assessmentRegisterTaskInstructor').find("#btnCopy02").on("click", function() {
-		assessmentRegisterTaskInstructor.rowCopy02();
+		assessmentRegisterTaskInstructor.copy01();
 	});
 	// 저장
 	$('#assessmentRegisterTaskInstructor').find("#btnSave02").on("click", function() {
@@ -972,22 +975,27 @@ var assessmentRegisterTaskInstructor = {
 		assessmentRegisterTaskInstructor.grid01.getEditController().commitCurrentEdit();
 		assessmentRegisterTaskInstructor.grid02.getEditController().commitCurrentEdit();
 		assessmentRegisterTaskInstructor.grid03.getEditController().commitCurrentEdit();
-		var data = [];
+		var data = [], dataDetail01 = [], dataDetail02 = [];
 		if (!assessmentRegisterTaskInstructor.checkValid01(data)) return;
-		if (!assessmentRegisterTaskInstructor.checkValid02(data)) return;
-		if (!assessmentRegisterTaskInstructor.jeomsuCheck(data)) return;
-		if (!assessmentRegisterTaskInstructor.checkValid03(data)) return;
-		
-		if (data.length == 0) {
+		if (!assessmentRegisterTaskInstructor.checkValid02(dataDetail01)) return;
+		if (!assessmentRegisterTaskInstructor.jeomsuCheck()) return;
+		if (!assessmentRegisterTaskInstructor.checkValid03(dataDetail02)) return;
+
+		if ((data.length + dataDetail01.length + dataDetail02.length) == 0) {
 			warningModal.show("확인", "저장할 데이터가 없습니다.");
 			return;
 		}
-		console.log("data : ",data);
+		
 		confirmModal.show("저장확인", "변경사항을 저장 하시겠습니까?");
 		$("#confirmModal").find(".confirm").off("click").on("click", function() {
+			var param = data[0];
+
+			param.dataList = JSON.stringify(dataDetail01);	// 디테일 데이터
+			param.dataList = JSON.stringify(dataDetail02);	// 디테일 데이터
+			console.log("param : ",param);
 			var ajaxOption = {
 				url : contextRoot + "/assessment/assessment/standard/registerTaskInstructor/saveRegisterTaskInstructor.do",
-				data : {"dataList": JSON.stringify(data)},
+				data : param,
 				success : assessmentRegisterTaskInstructor.saveCallback02
 			};
 			ajaxRequest(ajaxOption);
@@ -1008,8 +1016,6 @@ var assessmentRegisterTaskInstructor = {
 		const panjeongMethod = $("#assessmentRegisterTaskInstructor input[name='panjeongMethod']:checked").val();
 		const gijunBiyulStr = $("#assessmentRegisterTaskInstructor").find('#detailForm').find("#gijunBiyul").val();
 		const gijunBiyul = Number(gijunBiyulStr);
-		console.log("panjeongMethod : ",panjeongMethod);
-		console.log("gijunBiyulStr : ",gijunBiyulStr);
 		// 판정방법
 		if (panjeongMethod == null || panjeongMethod === "") {
 				warningModal.show("확인", "성적 판정방법을 선택하세요.");
@@ -1045,7 +1051,10 @@ var assessmentRegisterTaskInstructor = {
 			}
 			
 		}
-		var item = {panjeongMethod : panjeongMethod, gijunBiyul : gijunBiyulStr};
+		// 그리드01 현재 Row
+		var activeRow01 = assessmentRegisterTaskInstructor.grid01.activeRow;
+		var itemdata = assessmentRegisterTaskInstructor.grid01.data.items[activeRow01];
+		var item = {...itemdata, panjeongMethod : panjeongMethod, gijunBiyul : gijunBiyulStr};
 		data.push(item);
 		return true;
 	},
@@ -1093,7 +1102,7 @@ var assessmentRegisterTaskInstructor = {
 					assessmentRegisterTaskInstructor.grid02.setActiveCell(i, 5);
 					return false;
 				}
-				
+				items[i].grid = "02";
 				data.push(items[i]);
 			}
 		}
@@ -1172,16 +1181,35 @@ var assessmentRegisterTaskInstructor = {
                 if (count > 1) {
                     warningModal.show("확인", "이미 사용중인 과제번호입니다.");
                     $("#warningModal").find(".confirm").off("click").on("click", function() {
-                        commissionedPlanMng.grid03.scrollRowIntoView(i);
-                        commissionedPlanMng.grid03.setActiveCell(i, 2);
+                    	assessmentRegisterTaskInstructor.grid03.scrollRowIntoView(i);
+                    	assessmentRegisterTaskInstructor.grid03.setActiveCell(i, 2);
                     });
                     return false;
                 }
+                items[i].grid = "03";
 				data.push(items[i]);
 			}
 		}
 		
 		return true;
+	},
+	
+	//---------------------------------------------------
+	// 복사
+	//---------------------------------------------------
+	copy01: async function () {
+	    // 모달 열면서 값 세팅
+	    copyRegisterTaskInstructorModal.setParamItem({
+	        g_year: $("#assessmentRegisterTaskInstructor").find("#s_year").val(),
+	        g_gwajeongGb: $("#assessmentRegisterTaskInstructor").find("#s_gwajeongGb").val(),
+	        g_hunryeonChasu: $("#assessmentRegisterTaskInstructor").find("#s_hunryeonChasu").val(),
+	    });
+	
+	    await openModalPopup("copyRegisterTaskInstructorModal");
+	    
+	    setTimeout(() => {
+	        $('#copyRegisterTaskInstructorModal').modal('show'); // 강제 show
+	    }, 100);
 	},
 }
 </script>

@@ -70,12 +70,19 @@ public class RegisterTaskInstructorService {
 	}
 	
 	// 평가과목 저장
-	public ReturnHashMap saveRegisterTaskInstructor(List<Map<String, Object>> paramMapList) {
+	public ReturnHashMap saveRegisterTaskInstructor(ParamMap paramMap, List<Map<String, Object>> paramMapList)  {
 		ReturnHashMap resultMap = new ReturnHashMap();
 		
 		int resultCount = 0;
 
 		try {
+			// 사용자 IP
+			paramMap.put("updateIp", EgovHttpRequestHelper.getRequestIp());
+			// 사용자 ID
+			paramMap.put("inputId", SessionUtil.getUserId());
+			paramMap.put("updateId", SessionUtil.getUserId());
+			// 수정 URI
+			paramMap.put("updatePg", EgovHttpRequestHelper.getRequestURI());
 			for (int i = 0; i < paramMapList.size(); i++) {
 				// 사용자 IP
 				paramMapList.get(i).put("updateIp", EgovHttpRequestHelper.getRequestIp());
@@ -84,12 +91,12 @@ public class RegisterTaskInstructorService {
 				paramMapList.get(i).put("updateId", SessionUtil.getUserId());
 				// 수정 URI
 				paramMapList.get(i).put("updatePg", EgovHttpRequestHelper.getRequestURI());
+				
 			}
-			
 			// 저장 처리
-			Map<String, Object> paramMap = new HashMap<String, Object>();
+			log.debug("dataList : {}", paramMap);
+			log.debug("paramMapList : {}", paramMapList);
 			paramMap.put("dataList", paramMapList);
-			System.out.println("dataList : "+ paramMap.toString());
 			resultCount = commonDao.update(SQLNAMESPACE, "saveRegisterTaskInstructor", paramMap);
 			if (resultCount > 0) {
 				resultMap.put("resultCode", "0");
