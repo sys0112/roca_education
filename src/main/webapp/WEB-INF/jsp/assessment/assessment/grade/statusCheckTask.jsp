@@ -100,7 +100,8 @@
 						</div>
 					</div>
 				</div>
-				<div class="col-sm-9">
+				<div class="col-sm-9" >
+				   <div class="col-md-6" id="grid02-section" style="display: none;">
 					<div class="row align-items-center mb-2">
 						<div class="col-sm-6 d-flex">
 							<div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
@@ -114,18 +115,21 @@
 								<div id="assessmentStatusCheckTask-myGrid02" class="slick-container alpine-theme"></div>
 							</div>
 						</div>
+					 </div>
 					</div>
-					<div class="row align-items-center mb-2">
-						<div class="col-sm-6 d-flex">
-							<div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
-							<div class="ms-1">후보생별 성적확인내역</div>
+					<div class="col-md-6" id="grid03-section" style="display: none;">
+						<div class="row align-items-center mb-2">
+							<div class="col-sm-6 d-flex">
+								<div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
+								<div class="ms-1">후보생별 성적확인내역</div>
+							</div>
+							<div class="col-sm text-end" id="rowCnt02">총 0 건</div>
 						</div>
-						<div class="col-sm text-end" id="rowCnt02">총 0 건</div>
-					</div>
-					<div class="row align-items-center mb-2">
-						<div class="row">
-							<div class="col-sm-12" id="assessmentStatusCheckTask-myContainer03">
-								<div id="assessmentStatusCheckTask-myGrid03" class="slick-container alpine-theme"></div>
+						<div class="row align-items-center mb-2">
+							<div class="row">
+								<div class="col-sm-12" id="assessmentStatusCheckTask-myContainer03">
+									<div id="assessmentStatusCheckTask-myGrid03" class="slick-container alpine-theme"></div>
+								</div>
 							</div>
 						</div>
 					</div>
@@ -399,11 +403,16 @@ var assessmentStatusCheckTask = {
     assessmentStatusCheckTask.grid01.onClick.subscribe(function(e, args) {
         console.log("✔ 행 클릭 이벤트 발생!");
         var activeRow = args.row;
+        $("#grid02-section").show();
         console.log("클릭된 행 번호:", activeRow);
         console.log("선택된 행 데이터:", assessmentStatusCheckTask.grid01.getDataItem(activeRow));
 
         // 행 클릭 시 selectList02 함수 호출
         assessmentStatusCheckTask.selectList02(activeRow);
+        
+        setTimeout(() => {
+            assessmentStatusCheckTask.grid02.resizeCanvas();  // ✨ 핵심
+        }, 10);
     });
     
  	// 총 건수 초기화
@@ -428,16 +437,20 @@ var assessmentStatusCheckTask = {
 
 	    // Define the columns to match the fields in the resultList
 	    assessmentStatusCheckTask.columns02 = [
-	    	{ id: "no", name: "No.", field: "no", minWidth: 60, cssClass: "text-center", resizable: false, sortable: false, editor: Slick.Editors.Text },
-	    	{ id: "daedaeNm", name: "교육대대", field: "daedaeNm", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
+	    	{ id: "no", name: "No.", field: "no", minWidth: 60, cssClass: "text-center", resizable: false, sortable: false },
+	    	{ id: "daedaeNm", name: "교육대대", field: "daedaeNm", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false },
    	        { 
  	    	    id: "hwakjeongYn", name: "확정", field: "hwakjeongYn", width: 40, cssClass: "text-center", resizable: false, sortable: false,
  	    	    formatter: function(row, cell, value, columnDef, dataContext) {
  	    	        return '<input type="checkbox" class="row-checkbox" data-row="' + row + '"/>';
  	    	    }
  	    	},
-	    	{ id: "allInwon", name: "전체", field: "allInwon", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text, columnGroup: "인원정보"	,columnGroupText: "인원정보"	,headerColspan: true },
-	    	{ id: "okInwon", name: "이상없음", field: "okInwon", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text, columnGroup: "인원정보"	,columnGroupText: "인원정보"	,headerColspan: true },
+	    	{ id: "allInwon", name: "전체", field: "allInwon", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, 
+ 	    		//editor: Slick.Editors.Text, 
+ 	    		columnGroup: "인원정보"	,columnGroupText: "인원정보"	,headerColspan: true },
+	    	{ id: "okInwon", name: "이상없음", field: "okInwon", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, 
+ 	    		//editor: Slick.Editors.Text, 
+ 	    		columnGroup: "인원정보"	,columnGroupText: "인원정보"	,headerColspan: true },
 	    	{
 	    	    id: "jjInwon", 
 	    	    name: "이의제기", 
@@ -446,7 +459,7 @@ var assessmentStatusCheckTask = {
 	    	    cssClass: "text-center", 
 	    	    resizable: true, 
 	    	    sortable: false, 
-	    	    editor: Slick.Editors.Text,
+	    	    //editor: Slick.Editors.Text,
 	    	    columnGroup: "인원정보"	,columnGroupText: "인원정보"	,headerColspan: true,
 	    	    formatter: function (row, cell, value, columnDef, dataContext) {
 	    	        return '<span style="color: red;">' + value + '</span>';
@@ -460,7 +473,7 @@ var assessmentStatusCheckTask = {
 	    	    cssClass: "text-center", 
 	    	    resizable: true, 
 	    	    sortable: false, 
-	    	    editor: Slick.Editors.Text,
+	    	    //editor: Slick.Editors.Text,
 	    	    columnGroup: "인원정보"	,columnGroupText: "인원정보"	,headerColspan: true,
 	    	    formatter: function (row, cell, value, columnDef, dataContext) {
 	    	        return '<span style="color: blue;">' + value + '</span>';
@@ -485,11 +498,15 @@ var assessmentStatusCheckTask = {
 	    assessmentStatusCheckTask.grid02.onClick.subscribe(function(e, args) {
 	        console.log("✔ 행 클릭 이벤트 발생!");
 	        var activeRow = args.row;
+	        $("#grid03-section").show();
 	        console.log("클릭된 행 번호:", activeRow);
 	        console.log("선택된 행 데이터:", assessmentStatusCheckTask.grid02.getDataItem(activeRow));
 
 	        // 행 클릭 시 selectList02 함수 호출
 	        assessmentStatusCheckTask.selectList03(activeRow);
+	        setTimeout(() => {
+	            assessmentStatusCheckTask.grid03.resizeCanvas();  // ✨ 이거!
+	        }, 10);
 	    });
 	    
 	    if (assessmentStatusCheckTask.createHeaderRow01) assessmentStatusCheckTask.createHeaderRow01();	
@@ -612,6 +629,9 @@ var assessmentStatusCheckTask = {
 	    
 	    assessmentStatusCheckTask.grid01.setFocus();
 	    assessmentStatusCheckTask.grid01.invalidate();
+	    
+	    $("#grid02-section").hide();
+	    $("#grid03-section").hide();
 	},
 	
 	

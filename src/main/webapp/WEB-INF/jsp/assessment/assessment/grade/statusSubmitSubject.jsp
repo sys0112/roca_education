@@ -96,7 +96,7 @@
 		  </div>
 		
 		  <!-- 오른쪽: 대대별 입력현황 -->
-		  <div class="col-md-6">
+		  <div class="col-md-6" id="grid02-section" style="display: none;">
 		    <div class="card h-100">
 		      <div class="card-body d-flex flex-column h-100" style="padding: 12px;">
 		        <div class="d-flex justify-content-between align-items-center mb-1">
@@ -188,7 +188,12 @@ $(document).ready(function() {
 	// 조회
 	$("#assessmentStatusSubmitSubject").find("#btnSelect01").on("click", function() {
 		assessmentStatusSubmitSubject.selectList01();
-		assessmentStatusSubmitSubject.selectList02();
+
+		if (assessmentStatusSubmitSubject.dataView02) {
+			assessmentStatusSubmitSubject.dataView02.beginUpdate();
+			assessmentStatusSubmitSubject.dataView02.setItems([]);
+			assessmentStatusSubmitSubject.dataView02.endUpdate();
+	    }
 	});
 	$('#assessmentStatusSubmitSubject').find("#btnSelect02").on("click", function() {
 		assessmentStatusSubmitSubject.selectList02Modal();
@@ -269,7 +274,12 @@ var assessmentStatusSubmitSubject = {
 	//---------------------------------------------------
 	initGridAll : function() {
 		assessmentStatusSubmitSubject.initGrid01();
-		assessmentStatusSubmitSubject.initGrid02();
+
+		if (assessmentStatusSubmitSubject.dataView02) {
+			assessmentStatusSubmitSubject.dataView02.beginUpdate();
+			assessmentStatusSubmitSubject.dataView02.setItems([]);  // 강제 초기화
+			assessmentStatusSubmitSubject.dataView02.endUpdate();
+		}
 	},
 	
 	
@@ -306,7 +316,9 @@ var assessmentStatusSubmitSubject = {
         var activeRow = args.row;
         console.log("클릭된 행 번호:", activeRow);
         console.log("선택된 행 데이터:", assessmentStatusSubmitSubject.grid01.getDataItem(activeRow));
-
+		
+        $("#grid02-section").show();
+        
         // 행 클릭 시 selectList02 함수 호출
         assessmentStatusSubmitSubject.selectList02(activeRow);
     });
@@ -458,6 +470,15 @@ var assessmentStatusSubmitSubject = {
 	    
 	    assessmentStatusSubmitSubject.grid01.setFocus();
 	    assessmentStatusSubmitSubject.grid01.invalidate();
+	    
+	    $("#grid02-section").hide();
+	    
+		 // ✅ 약간의 지연 후 grid02 강제 조회
+		    if (assessmentStatusSubmitSubject.data01.length > 0) {
+		        setTimeout(function () {
+		        	assessmentStatusSubmitSubject.selectList02(0);
+		        }, 50);  // 50ms 지연을 줘서 dataView 세팅을 기다림
+		    }
 	},
 	
 	
@@ -484,6 +505,9 @@ var assessmentStatusSubmitSubject = {
 	
 	
 	selectListCallback02 : function(responseData, resultList, activeRow) {
+		
+		assessmentStatusSubmitSubject.initGrid02();
+		
 	    console.log("응답 데이터_selectStatusSubmitTaskList2:", responseData);  // 응답 데이터 확인
 	    console.log("결과 리스트_selectStatusSubmitTaskList2:", resultList);    // 결과 리스트 확인
        
@@ -508,6 +532,8 @@ var assessmentStatusSubmitSubject = {
 	    assessmentStatusSubmitSubject.grid02.setFocus();
 	    assessmentStatusSubmitSubject.grid02.invalidate();
 	    assessmentStatusSubmitSubject.grid02.render();
+	    
+	   // $("#grid02-section").show();
 	},
 	
 

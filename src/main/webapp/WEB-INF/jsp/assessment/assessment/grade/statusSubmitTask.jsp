@@ -96,7 +96,7 @@
 		  </div>
 		
 		  <!-- 오른쪽: 대대별 입력현황 -->
-		  <div class="col-md-6">
+		  <div class="col-md-6" id="grid02-section" style="display: none;">
 		    <div class="card h-100">
 		      <div class="card-body d-flex flex-column h-100" style="padding: 12px;">
 		        <div class="d-flex justify-content-between align-items-center mb-1">
@@ -188,7 +188,6 @@ $(document).ready(function() {
 	// 조회
 	$("#assessmentStatusSubmitTask").find("#btnSelect01").on("click", function() {
 		assessmentStatusSubmitTask.selectList01();
-		assessmentStatusSubmitTask.selectList02();
 		
 	 if (assessmentStatusSubmitTask.dataView02) {
 	        assessmentStatusSubmitTask.dataView02.beginUpdate();
@@ -406,7 +405,12 @@ var assessmentStatusSubmitTask = {
 	//---------------------------------------------------
 	initGridAll : function() {
 		assessmentStatusSubmitTask.initGrid01();
-		assessmentStatusSubmitTask.initGrid02();
+
+		if (assessmentStatusSubmitTask.dataView02) {
+			assessmentStatusSubmitTask.dataView02.beginUpdate();
+			assessmentStatusSubmitTask.dataView02.setItems([]);  // 강제 초기화
+			assessmentStatusSubmitTask.dataView02.endUpdate();
+		}
 	},
 	
 	
@@ -446,6 +450,7 @@ var assessmentStatusSubmitTask = {
         console.log("클릭된 행 번호:", activeRow);
         console.log("선택된 행 데이터:", assessmentStatusSubmitTask.grid01.getDataItem(activeRow));
 
+        $("#grid02-section").show(); 
         // 행 클릭 시 selectList02 함수 호출
         assessmentStatusSubmitTask.selectList02(activeRow);
     });
@@ -636,6 +641,15 @@ var assessmentStatusSubmitTask = {
 	    
 	    assessmentStatusSubmitTask.grid01.setFocus();
 	    assessmentStatusSubmitTask.grid01.invalidate();
+	    
+	    $("#grid02-section").hide();
+	    
+	 // ✅ 약간의 지연 후 grid02 강제 조회
+	    if (assessmentStatusSubmitTask.data01.length > 0) {
+	        setTimeout(function () {
+	            assessmentStatusSubmitTask.selectList02(0);
+	        }, 50);  // 50ms 지연을 줘서 dataView 세팅을 기다림
+	    }
 	},
 	
 	
