@@ -61,6 +61,7 @@
 		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jeoeYn)">
 			and A.JEOE_YN = #{s_jeoeYn}
 		</if>
+		and rownum &lt; 100
 		order by A.GWONYEOK_GB, A.HAKGUNDAN_CD, KNAME
 	</select>
 </mapper>
