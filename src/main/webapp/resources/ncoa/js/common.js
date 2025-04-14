@@ -1339,7 +1339,7 @@ function showInputForm(pageId, inputMethod) {
 }
 
 function hideInputForm(pageId) {
-	$(pageId).find("#scoreForm, #gradeForm, #standardForm, #plusMinusForm").each(function () {
+	$(pageId).find("#scoreForm, #gradeForm, #standardForm").each(function () {
 		// 자식 요소들의 원래 display 값을 저장
 		$(this).find("*").each(function () {
 			const currentDisplay = $(this).css("display");
@@ -2725,11 +2725,16 @@ function showInputForm(pageId, inputMethod) {
 			const originalDisplay = $(this).data("original-display");
 			$(this).css("display", originalDisplay || "");
 		});
+
+		$(pageId).find("#commonForm").css("display", "").css("visibility", "visible").find("*").each(function () {
+			const originalDisplay = $(this).data("original-display");
+			$(this).css("display", originalDisplay || "");
+		});
 	}
 }
 
 function hideInputForm(pageId) {
-	$(pageId).find("#scoreForm, #gradeForm, #standardForm, #plusMinusForm").each(function () {
+	$(pageId).find("#scoreForm, #gradeForm, #standardForm, #commonForm").each(function () {
 		// 자식 요소들의 원래 display 값을 저장
 		$(this).find("*").each(function () {
 			const currentDisplay = $(this).css("display");

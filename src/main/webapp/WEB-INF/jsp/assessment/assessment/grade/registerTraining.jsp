@@ -344,109 +344,42 @@
 				</div>
 				<div class="col-sm-6 d-flex">
 					<div class="d-flex align-items-center gap-4">
-						<div
-							class=" col-sm-auto d-flex align-items-center gap-2 font-14 text-primary"
-							id="scoreForm">
+						<div class=" col-sm-auto d-flex align-items-center gap-2 font-14 text-primary" id="scoreForm">
 							<div class="font-14 text-warning">
 								<i class="bx bx-radio-circle"></i>
 							</div>
-							<label class="form-label"
-								style="width: 150px; margin-bottom: 0; text-align: center; color: black;">점수입력</label>
-							<input type="text" class="form-control form-control-sm"
-								placeholder="" name="scoreInput" id="scoreInput"
-								title="점수 입력" />
-							<div class="col-sm-auto text-end">
-								<button type="button"
-									class="font-14 btn btn-sm btn-outline-primary" id="">
-									<i class="bx bx-layer-plus"></i>일괄적용
-								</button>
-							</div>
-							<div class="font-14 text-warning">
-								<i class="bx bx-radio-circle"></i>
-							</div>
-							<label class="form-label"
-								style="width: 180px; margin-bottom: 0; text-align: center; color: black;">가감점</label>
-							<select class="form-control form-control-sm" style="width: 200px;" name="" id="">
-							</select>
-							<div class="col-sm-auto text-end">
-								<button type="button"
-									class="font-14 btn btn-sm btn-outline-primary" id="">
-									<i class="bx bx-layer-plus"></i>일괄적용
-								</button>
+							<div>
+								<label class="form-label" style="width: 150px; margin-bottom: 0; text-align: center; color: black;">점수입력</label>
+								<input type="text" class="form-control form-control-sm" placeholder="" name="scoreInput" id="scoreInput" title="점수 입력" />
 							</div>
 						</div>
-
-						<div
-							class=" col-sm-auto d-flex align-items-center gap-2 font-14 text-primary"
-							id="gradeForm">
+						
+						<div class=" col-sm-auto d-flex align-items-center gap-2 font-14 text-primary" id="gradeForm">
 							<div class="font-14 text-warning">
 								<i class="bx bx-radio-circle"></i>
 							</div>
-							<label class="form-label"
-								style="width: 100px; margin-bottom: 0; text-align: center; color: black;">등급입력</label>
-							<select class="form-select form-select-sm" style="width:250px;" name="gradeInput"
-								id="gradeInput">
-							</select>
-							<div class="col-sm-auto text-end">
-								<button type="button"
-									class="font-14 btn btn-sm btn-outline-primary" id="">
-									<i class="bx bx-layer-plus"></i>일괄적용
-								</button>
-							</div>
-							<div class="font-14 text-warning">
-								<i class="bx bx-radio-circle"></i>
-							</div>
-							<label class="form-label"
-								style="width: 80px; margin-bottom: 0; text-align: center; color: black;">가감점</label>
-							<select class="form-control form-control-sm" style="width: 200px;" name="" id="">
-							</select>
-							<div class="col-sm-auto text-end">
-								<button type="button"
-									class="font-14 btn btn-sm btn-outline-primary" id="">
-									<i class="bx bx-layer-plus"></i>일괄적용
-								</button>
-							</div>
-							<button type="button"
-									class="font-14 btn btn-sm btn-outline-primary" style="width:120px;" id="">
-									<i class="bx bx-layer-plus"></i>점수재계산
-							</button>
+							<label class="form-label" style="width: 80px; margin-bottom: 0; text-align: center; color: black;">등급입력</label>
+							<select class="form-select form-select-sm" style="width:250px;" name="gradeInput" id="gradeInput"></select>
 						</div>
-
-						<div
-							class=" col-sm-auto d-flex align-items-center gap-2 font-14 text-primary"
-							id="standardForm">
+						<div class=" col-sm-auto d-flex align-items-center gap-2 font-14 text-primary" id="standardForm">
 							<div class="font-14 text-warning">
 								<i class="bx bx-radio-circle"></i>
 							</div>
-							<label class="form-label"
-								style="width: 250px; margin-bottom: 0; text-align: center; color: black;">기준
-								입력</label> 
-								<input type="text" class="form-control form-control-sm"
-								placeholder="" name="standartInput" id="standartInput"
-								title="기준 입력" />
-							<div class="col-sm-auto text-end">
-								<button type="button"
-									class="font-14 btn btn-sm btn-outline-primary" id="">
-									<i class="bx bx-layer-plus"></i>일괄적용
-								</button>
-							</div>
+							<label class="form-label" style="width: 250px; margin-bottom: 0; text-align: center; color: black;">기준 입력</label> 
+							<input type="text" class="form-control form-control-sm" placeholder="" name="standartInput" id="standartInput" title="기준 입력" />
+						</div>
+						<div class=" col-sm-auto d-flex align-items-center gap-2 font-14 text-primary" id="commonForm">
 							<div class="font-14 text-warning">
 								<i class="bx bx-radio-circle"></i>
 							</div>
-							<label class="form-label"
-								style="width: 80px; margin-bottom: 0; text-align: center; color: black;">가감점</label>
-							<select class="form-control form-control-sm" style="width: 200px;" name="" id="">
-								
-							</select>
+							<label class="form-label" style="width: 80px; margin-bottom: 0; text-align: center; color: black;">가감점</label>
+							<select class="form-control form-control-sm" style="width: 200px;" name="" id=""></select>
 							<div class="col-sm-auto text-end">
-								<button type="button"
-									class="font-14 btn btn-sm btn-outline-primary" id="">
+								<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="">
 									<i class="bx bx-layer-plus"></i>일괄적용
 								</button>
 							</div>
-							<button type="button"
-									class="font-14 btn btn-sm btn-outline-primary" style="width:120px;" id="">
-									<i class="bx bx-layer-plus"></i>점수재계산
+							<button type="button" class="font-14 btn btn-sm btn-outline-primary" style="width:120px;" id=""> <i class="bx bx-layer-plus"></i>점수재계산
 							</button>
 						</div>
 					</div>
@@ -470,13 +403,10 @@
 			</div>
 
 			<div class="row align-items-center">
-				<div class="col-sm d-flex"
-					id="assessmentRegisterTraining-myContainer03">
-					<div id="assessmentRegisterTraining-myGrid03"
-						class="slick-container alpine-theme"></div>
+				<div class="col-sm d-flex" id="assessmentRegisterTraining-myContainer03">
+					<div id="assessmentRegisterTraining-myGrid03" class="slick-container alpine-theme"></div>
 				</div>
-				<div id="assessmentRegisterTraining-pagination01"
-					class="tui-pagination"></div>
+				<div id="assessmentRegisterTraining-pagination01" class="tui-pagination"></div>
 			</div>
 		</div>
 	</div>
@@ -611,6 +541,7 @@
 					assessmentRegisterTraining.gwajeCd = item.gwajeCd;
 					assessmentRegisterTraining.sebuGwajeCd = item.sebuGwajeCd;
 					assessmentRegisterTraining.inputMethod = item.inputMethod;
+
 					assessmentRegisterTraining.selectListBiyul02(item,assessmentRegisterTraining);
 					assessmentRegisterTraining.selectFormData(assessmentRegisterTraining);
 					$('#assessmentRegisterTraining').find("#s_submitYn").prop('selectedIndex', 2);
@@ -708,7 +639,7 @@
 			}
 
 			let baseColumns = [
-				{ id: "selector", name: "", field: "selected", width: 30, minWidth: 30, maxWidth: 30, cssClass: "text-center", resizable: false, formatter: CheckboxFormatter, editor: Slick.Editors.Checkbox },
+				{ id: "selector", name: "", field: "selected", width: 60, cssClass: "text-center", resizable: false, formatter: CheckboxFormatter, editor: Slick.Editors.Checkbox },
 				{ id: "no", name: "No", field: "no", minWidth: 40, cssClass: "text-center" },
 				{ id: "joGb", name: "조구분", field: "joGb", minWidth: 60, cssClass: "text-center" },
 				{ id: "daedae_cd", name: "소속", field: "daedae_cd", minWidth: 60, cssClass: "text-center" },
@@ -848,7 +779,7 @@
 				enableColumnReorder: false,
 				forceFitColumns: false,
 				rowHeight: 25,
-				headerHeight: 50,
+				headerHeight: 30,
 				explicitInitialization: true
 			};
 
