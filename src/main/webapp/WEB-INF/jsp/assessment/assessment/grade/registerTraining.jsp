@@ -368,7 +368,12 @@
 							<label class="form-label" style="width: 250px; margin-bottom: 0; text-align: center; color: black;">기준 입력</label> 
 							<input type="text" class="form-control form-control-sm" placeholder="" name="standartInput" id="standartInput" title="기준 입력" />
 						</div>
-						<div class=" col-sm-auto d-flex align-items-center gap-2 font-14 text-primary" id="commonForm">
+						<div class=" col-sm-auto d-flex align-items-center gap-4 font-14 text-primary" id="commonForm">
+							<div class="col-sm-auto text-end">
+								<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="">
+									<i class="bx bx-layer-plus"></i>일괄적용
+								</button>
+							</div>
 							<div class="font-14 text-warning">
 								<i class="bx bx-radio-circle"></i>
 							</div>
@@ -379,7 +384,7 @@
 									<i class="bx bx-layer-plus"></i>일괄적용
 								</button>
 							</div>
-							<button type="button" class="font-14 btn btn-sm btn-outline-primary" style="width:120px;" id=""> <i class="bx bx-layer-plus"></i>점수재계산
+							<button type="button" class="font-14 btn btn-sm btn-outline-primary" style="width:120px;" id="allCalculate"> <i class="bx bx-layer-plus"></i>점수재계산
 							</button>
 						</div>
 					</div>
@@ -418,7 +423,6 @@
 		gwamokCd: null,
 		gwajeCd: null,
 		sebuGwajeCd: null,
-		candidatorType: 'not rank',
 		isRank: false,
 		inputMethod: null,
 		resizer01 : null,
@@ -487,13 +491,7 @@
 				{id: "gwajeNm", name: "세부과제명", field: "gwajeNm", minWidth: 150, cssClass: "", resizable: true, sortable: false},
 
 				// 평가방법
-				{id: "panjeongMethod", name: "평가", field: "panjeongMethod", minWidth: 60, cssClass: "text-center", resizable: true, sortable: false,
-					formatter: function(row, cell, value, columnDef, dataContext) {
-						if(value == "01") return "절대평가";
-						else if(value == "02") return "상대평가";
-						else return "";
-					}
-				},
+				{id: "inputMethodNm", name: "평가", field: "inputMethodNm", minWidth: 60, cssClass: "text-center", resizable: true, sortable: false},
 				// 배점
 				{id: "baejeom", name: "점수", field: "baejeom", minWidth: 60, cssClass: "text-center", resizable: true, sortable: false}
 			];
@@ -859,6 +857,7 @@
 		},
 		//resultList 데이터에 맞춰 그리드 행을 추가하는 콜백 함수
 		selectList02Callback : function(responseData, resultList) {
+			
 			assessmentRegisterTraining.initGrid01();
 			var count = 0;
 
@@ -890,21 +889,52 @@
 				gwajeCd   : assessmentRegisterTraining.gwajeCd,
 				sebuGwajeCd : assessmentRegisterTraining.sebuGwajeCd
 			}
-
 			var ajaxOption = {
-				url : contextRoot + "/assessment/assessment/grade/registerTraining/selectRankList.do",
-				data : {
-					nyeondo   : $('#assessmentRegisterTraining').find("#s_year").val(),
+				url: contextRoot + "/assessment/assessment/grade/registerTraining/selectRankList.do",
+				data: {
+					nyeondo: $('#assessmentRegisterTraining').find("#s_year").val(),
 					gwajeongGb: $('#assessmentRegisterTraining').find("#s_gwajeongGb").val(),
-					chasu     : $('#assessmentRegisterTraining').find("#s_hunryeonChasu").val(),
-					gwamokCd  : assessmentRegisterTraining.gwamokCd,
-					gwajeCd   : assessmentRegisterTraining.gwajeCd,
-					sebuGwajeCd : assessmentRegisterTraining.sebuGwajeCd
+					chasu: $('#assessmentRegisterTraining').find("#s_hunryeonChasu").val(),
+					gwamokCd: assessmentRegisterTraining.gwamokCd,
+					gwajeCd: assessmentRegisterTraining.gwajeCd,
+					sebuGwajeCd: assessmentRegisterTraining.sebuGwajeCd
 				},
-				success : function(responseData) {
+				success: function (responseData) {
+					// 콜백 처리
 					assessmentRegisterTraining.selectListBiyul02Callback(responseData, responseData.resultList || []);
+
+					const selectbox = $('#assessmentRegisterTraining').find("#gradeInput");
+					var labelField = 'ranckNm';
+					var valueField = 'ranckCd';
+
+					// ✅ resultList 정의
+					var resultList = responseData.resultList || [];
+
+					// ✅ 옵션 채우기 (item에서 꺼내야 함)
+					$.each(resultList, function (index, item) {
+						// 문자열 escape 주의
+						const value = item[valueField] || "";
+						const label = item[labelField] || "";
+						selectbox.append(`<option value="${value}">${label}</option>`);
+					});
+
+					// 기본값 설정
+					if (responseData.defaultValue) {
+						selectbox.val(responseData.defaultValue);
+						selectbox.trigger('change');
+					}
+
+					// 콜백 함수 처리
+					if (typeof responseData.callbackFunc === 'string') {
+						if (typeof window[responseData.callbackFunc] === 'function') {
+							window[responseData.callbackFunc](responseData);
+						}
+					} else if (typeof responseData.callbackFunc === 'function') {
+						responseData.callbackFunc(responseData);
+					}
 				},
-				error : function(error) {
+				error: function (error) {
+					console.error("selectRankList 요청 실패", error);
 				}
 			};
 			ajaxRequest(ajaxOption);
@@ -946,7 +976,7 @@
 			};
 			ajaxRequest(ajaxOption);
 		},
-		//점수입력
+
 		selectList04 : function(assessmentRegisterTraining) {
 			const param = {
 				nyeondo   : $('#assessmentRegisterTraining').find("#s_year").val(),
@@ -955,14 +985,14 @@
 				gwamokCd  : assessmentRegisterTraining.gwamokCd,
 				gwajeCd   : assessmentRegisterTraining.gwajeCd,
 				sebuGwajeCd : assessmentRegisterTraining.sebuGwajeCd,
-				daedaeCd : $('#assessmentRegisterTraining').find("#s_psDaedae").val(),
-				jungdaeCd : $('#assessmentRegisterTraining').find("#s_psJungdae").val(),
-				sodaeCd : $('#assessmentRegisterTraining').find("#s_psSodae").val(),
-				bundaeCd : $('#assessmentRegisterTraining').find("#s_psBundae").val(),
+				// daedaeCd : $('#assessmentRegisterTraining').find("#s_psDaedae").val(),
+				// jungdaeCd : $('#assessmentRegisterTraining').find("#s_psJungdae").val(),
+				// sodaeCd : $('#assessmentRegisterTraining').find("#s_psSodae").val(),
+				// bundaeCd : $('#assessmentRegisterTraining').find("#s_psBundae").val(),
 				jechulYn : $('#assessmentRegisterTraining').find("#s_jechulYn").val(),
 				sUserId : $('#assessmentRegisterTraining').find("#s_userId").val()
 			}
-			console.log("bajeom param:",param)
+			console.log("search param:",param)
 
 			var url = "";
 			switch(assessmentRegisterTraining.inputMethod){
@@ -984,6 +1014,8 @@
 				url : url,
 				data : param,
 				success : function(responseData) {
+					console.log(url)
+					console.log(responseData)
 					assessmentRegisterTraining.selectList04Callback(responseData);
 				},
 				error : function(error) {
@@ -1011,7 +1043,6 @@
 				assessmentRegisterTraining.selectList02();
 			});
 			$('#assessmentRegisterTraining').find("#btnCandidator").on("click", function() {
-				console.log("assessmentRegisterTraining.inputMethod:",assessmentRegisterTraining.inputMethod);
 				assessmentRegisterTraining.selectList04(assessmentRegisterTraining);
 			});
 		},
