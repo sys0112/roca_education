@@ -37,7 +37,7 @@
 				  <!-- 첫 번째 줄 -->
 				  <div class="d-flex flex-row align-items-center flex-wrap gap-2 w-100">
 				    <div class="col-4 d-flex gap-2 align-items-center">
-					  <label for="s_gwajeongGb" class="form-label mb-0" style="white-space: nowrap;">연도:</label>
+					  <label for="s_gwajeongGb" class="form-label mb-0" style="white-space: nowrap;">훈련년도:</label>
 					  <input type="number" size="4" maxlength="4" value="${SYSDATE.substring(0, 4)}"
 					         class="form-control form-control-sm text-center" name="s_year" id="s_year" title="연도 입력" />
 					
