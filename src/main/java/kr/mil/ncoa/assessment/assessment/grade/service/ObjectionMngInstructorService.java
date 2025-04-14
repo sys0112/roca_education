@@ -120,4 +120,36 @@ public class ObjectionMngInstructorService {
 	}	
 	
 	
+	public ReturnHashMap saveObjectionMngInstructor01(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		
+		int resultCount = 0;
+		try {
+			// 사용자 IP 및 정보 세팅
+			paramMap.put("updateIp", EgovHttpRequestHelper.getRequestIp());
+			paramMap.put("inputId", SessionUtil.getUserId());
+			paramMap.put("updateId", SessionUtil.getUserId());
+			paramMap.put("updatePg", EgovHttpRequestHelper.getRequestURI());
+
+			// 단일 정수 값 조회 (COUNT)
+			List<EgovMap> resultList = commonDao.selectOne(SQLNAMESPACE, "saveObjectionMngInstructor01", paramMap);
+			resultMap.put("resultList", resultList);
+			
+			
+			resultCount = commonDao.update(SQLNAMESPACE, "saveObjectionMngInstructor01", paramMap);
+			if (resultCount > 0) {
+				resultMap.put("resultCode", "1");
+				resultMap.put("resultMsg" , "저장 되었습니다.");
+			} else {
+				resultMap.put("resultCode", "-1");
+				resultMap.put("resultMsg" , "저장에 실패하였습니다.");				
+			}
+
+		} catch (Exception e) {
+			log.info("saveObjectionMngInstructor01 error!");
+		}
+
+		return resultMap;
+	}	
+	
 }

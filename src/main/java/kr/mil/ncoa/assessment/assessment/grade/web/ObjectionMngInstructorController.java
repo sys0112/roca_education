@@ -111,6 +111,23 @@ public class ObjectionMngInstructorController {
 		return resultMap;
 	}	
 	
+	@RequestMapping(value ="/assessment/assessment/grade/saveObjectionMngInstructor01.do")
+	public @ResponseBody ReturnHashMap saveObjectionMngInstructor01(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = objectionMngInstructorService.saveObjectionMngInstructor01(paramMap);
+		
+		return resultMap;
+	}	
+	
 	
 
 }

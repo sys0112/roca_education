@@ -29,31 +29,44 @@
 	<!-- 검색 영역 -->
 	<div class="card mb-1">
 		<div class="card-body" style="padding: 8px;">
-			<div class="row align-items-center g-2"> <!-- g-2: 간격 조정 -->
-			  <div class="col-auto">
-			    <input type="number" size="4" maxlength="4" value="${SYSDATE.substring(0, 4)}"
-			      class="form-control form-control-sm text-center"
-			      name="s_year" id="s_year" title="연도 입력" />
-			  </div>
-			
-			  <div class="col-auto">
-			    <select class="form-select form-select-sm" name="s_gwajeong_gb" id="s_gwajeong_gb" title="과정구분 선택">
-			      <option value="" disabled selected hidden>과정구분</option>
-			    </select>
-			  </div>
-			
-			  <div class="col-auto">
-			    <select class="form-select form-select-sm" name="s_hunryeon_chasu" id="s_hunryeon_chasu" title="훈련명 선택">
-			      <option value="" selected disabled style="color: #999;">훈련명을 선택하세요</option>
-			    </select>
-			  </div>
-			
-			  <div class="col-auto">
-			    <button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnSelect01">
-			      <i class="bx bx-search"></i> 조회
-			    </button>
-			  </div>
+		
+		
+			<div class="d-flex flex-column align-items-left gap-2">
+				<!-- 윗줄 -->
+				<div class="d-flex flex-column gap-2 w-80">
+				  <!-- 첫 번째 줄 -->
+				  <div class="d-flex flex-row align-items-center flex-wrap gap-2 w-100">
+				    <div class="col-4 d-flex gap-2 align-items-center">
+					  <label for="s_gwajeongGb" class="form-label mb-0" style="white-space: nowrap;">훈련년도:</label>
+					  <input type="number" size="4" maxlength="4" value="${SYSDATE.substring(0, 4)}"
+					         class="form-control form-control-sm text-center" name="s_year" id="s_year" title="연도 입력" />
+					
+					  <label for="s_gwajeongGb" class="form-label mb-0" style="white-space: nowrap;">과정구분:</label>
+					  <select class="form-select form-select-sm" name="s_gwajeong_gb" id="s_gwajeong_gb" title="과정구분 선택">
+					    <option value="" disabled selected hidden>과정구분</option>
+					  </select>
+					</div>
+				  </div>
+				
+				  <div class="d-flex align-items-center gap-2">
+					  <label for="s_hunryeonChasu" class="form-label mb-0" style="white-space: nowrap;">훈련명:</label>
+					  <select class="form-select form-select-sm" name="s_hunryeon_chasu" id="s_hunryeon_chasu" title="훈련명 선택" style="width: 200px;">
+					    <option value="" disabled selected hidden>훈련명</option>
+					  </select>
+					</div>
+			</div>   
+			<!-- 조회 버튼 영역 -->
+			<div class="d-flex align-items-start">
+				<button type="button" class="btn btn-sm btn-outline-primary"
+					id="btnSelect01">
+					<i class="bx bx-search"></i> 조회
+				</button>
 			</div>
+		</div>
+		
+		
+		
+			
 		</div>
 	</div>
 	

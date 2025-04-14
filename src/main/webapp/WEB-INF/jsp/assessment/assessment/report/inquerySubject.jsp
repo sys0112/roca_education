@@ -27,56 +27,60 @@
 	<!--end breadcrumb-->
 	
 	
-	<div class="card mb-1">
-			<div class="card-body">
-		  <div class="row">
-		    <!-- 좌측 입력 필드 -->
-		    <div class="col-md-10">
-		      <div class="row g-2">
-		        <!-- 1행 -->
-		        <div class="col-auto">
-		          <input type="number" maxlength="4" value="${SYSDATE.substring(0, 4)}"
-		                 class="form-control form-control-sm text-center" name="s_year" id="s_year" title="연도 입력" style="width: 120px;" />
-		        </div>
-		        <div class="col-auto">
-		          <select class="form-select form-select-sm" name="s_gwajeongGb" id="s_gwajeongGb" title="과정구분 선택" style="width: 140px;">
-		            <option value="" disabled selected hidden>과정구분</option>
-		          </select>
-		        </div>
-		
-		        <!-- 2행 -->
-		        <div class="col-auto">
-		          <select class="form-select form-select-sm" name="s_hunryeonChasu" id="s_hunryeonChasu" title="훈련명 선택" style="width: 140px;">
-		            <option value="" disabled selected hidden>훈련명</option>
-		          </select>
-		        </div>
-		        <div class="col-auto">
-		          <select class="form-select form-select-sm" name="s_gwonyeokGb" id="s_gwonyeokGb" title="권역구분" style="width: 100px;">
-		            <option value="" disabled selected hidden>권역구분</option>
-		          </select>
-		        </div>
-		
-		        <!-- 3행 -->
-		        <div class="col-auto">
-		          <select class="form-select form-select-sm" name="s_hakgundanCd" id="s_hakgundanCd" title="학군단" style="width: 100px;">
-		            <option value="" disabled selected hidden>학군단</option>
-		          </select>
-		        </div>
-		      </div>
-		    </div>
-		
-		    <!-- 버튼 -->
-		    <div class="col-md-2 d-flex align-items-start justify-content-end">
-		      <button type="button" class="btn btn-sm btn-primary" id="btnSelect01">
-		        <i class="bx bx-search"></i> 조회
-		      </button>
-		      <button type="button" class="btn btn-sm btn-primary" id="btnExcel01">
-		        <i class="bx bx-search"></i> 엑셀
-		      </button>
-		    </div>
-		  </div>
-		</div>
-	</div>
+		<!-- 첫 번째 줄 -->
+    <div class="row mb-2 g-2">
+      <!-- 훈련년도 -->
+      <div class="col-md-auto">
+        <label for="s_year" class="form-label mb-1">훈련년도</label>
+        <input type="number" class="form-control form-control-sm text-center" id="s_year" name="s_year" value="${SYSDATE.substring(0, 4)}" />
+      </div>
+
+      <!-- 과정구분 -->
+      <div class="col-md-auto">
+        <label for="s_gwajeongGb" class="form-label mb-1">과정구분</label>
+        <select class="form-select form-select-sm" name="s_gwajeongGb" id="s_gwajeongGb">
+          <option value="" disabled selected hidden>선택</option>
+        </select>
+      </div>
+      
+      <!-- 훈련명 -->
+      <div class="col-md-auto">
+        <label for="s_hunryeonChasu" class="form-label mb-1">훈련명</label>
+        <select class="form-select form-select-sm" name="s_hunryeonChasu" id="s_hunryeonChasu">
+          <option value="" disabled selected hidden>선택</option>
+        </select>
+      </div>
+      
+      <!-- 권역구분 -->
+      <div class="col-md-auto">
+        <label for="s_hunryeonChasu" class="form-label mb-1">권역구분</label>
+        <select class="form-select form-select-sm" name="s_gwonyeokGb" id="s_gwonyeokGb">
+          <option value="" disabled selected hidden>선택</option>
+        </select>
+      </div>
+      
+      <!-- 학군단 -->
+      <div class="col-md-auto">
+        <label for="s_hunryeonChasu" class="form-label mb-1">학군단</label>
+        <select class="form-select form-select-sm" name="s_hakgundanCd" id="s_hakgundanCd">
+          <option value="" disabled selected hidden>선택</option>
+        </select>
+      </div>
+
+      
+
+      <!-- 버튼 -->
+      <div class="col-md-auto">
+        <div class="d-flex gap-1">
+          <button type="button" class="btn btn-sm btn-outline-primary" id="btnSelect01">
+            <i class="bx bx-search"></i> 조회
+          </button>
+          <button type="button" class="btn btn-sm btn-outline-primary" id="btnExcel01">
+            <i class="bx bx-spreadsheet"></i> 엑셀
+          </button>
+        </div>
+      </div>
+    </div>
 	
 	
 	

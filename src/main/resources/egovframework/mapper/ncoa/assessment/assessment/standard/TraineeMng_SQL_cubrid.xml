@@ -165,6 +165,7 @@
 				and C.HAKGUNDAN_CD = #{s_hakgundanCd}
 			</if>
 		   and A.GWAMOK_CD || A.GWAJE_CD || A.SEBU_GWAJE_CD like #{gwamokCd}
+		   and rownum &lt; 100
 		order by KNAME
 	</select>
 	

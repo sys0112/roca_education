@@ -35,29 +35,31 @@
 				<div class="d-flex flex-column gap-2 w-80">
 				  <!-- 첫 번째 줄 -->
 				  <div class="d-flex flex-row align-items-center flex-wrap gap-2 w-100">
-				    <div class="col-4 d-flex gap-2">
-				       <input type="number" size="4" maxlength="4" value="${SYSDATE.substring(0, 4)}" class="form-control form-control-sm text-center" name="s_year" id="s_year" title="연도 입력" />
-				      <select class="form-select form-select-sm" name="s_gwajeongGb" id="s_gwajeongGb" title="과정구분 선택">
-				        <option value="" disabled selected hidden>과정구분</option>
-				      </select>
-				    </div>
+				    <div class="col-4 d-flex gap-2 align-items-center">
+					  <label for="s_gwajeongGb" class="form-label mb-0" style="white-space: nowrap;">훈련년도:</label>
+					  <input type="number" size="4" maxlength="4" value="${SYSDATE.substring(0, 4)}"
+					         class="form-control form-control-sm text-center" name="s_year" id="s_year" title="연도 입력" />
+					
+					  <label for="s_gwajeongGb" class="form-label mb-0" style="white-space: nowrap;">과정구분:</label>
+					  <select class="form-select form-select-sm" name="s_gwajeongGb" id="s_gwajeongGb" title="과정구분 선택">
+					    <option value="" disabled selected hidden>과정구분</option>
+					  </select>
+					</div>
 				    <div class="d-flex align-items-center gap-2 flex-fill">
-				      <input type="text" class="form-control form-control-sm text-center" name="s_gwamokCd" id="s_gwamokCd" title="과목코드" style="width: 200px;">
+				      <input type="text" class="form-control form-control-sm text-center" name="s_gwamokCd" id="s_gwamokCd" title="과목코드" style="width: 200px;" placeholder="과목코드 입력">
 				      <button type="button" class="btn btn-sm btn-outline-primary" id="btnSelect02">
 				        <i class="bx bx-search"></i>
 				      </button>
-				      <input type="text" class="form-control form-control-sm text-center" name="s_gwamokNm" id="s_gwamokNm" style="width: 200px;">
+				      <input type="text" class="form-control form-control-sm text-center" name="s_gwamokNm" id="s_gwamokNm" style="width: 200px;"placeholder="과목명 입력">
 				    </div>
 				  </div>
 				
-				  <!-- 두 번째 줄 -->
-				  <div class="d-flex flex-row align-items-center flex-wrap gap-2 w-100">
-				    <div class="col-4 d-flex gap-2">
-				      <select class="form-select form-select-sm" name="s_hunryeonChasu" id="s_hunryeonChasu" title="훈련명 선택">
-				        <option value="" disabled selected hidden>훈련명</option>
-				      </select>
-				    </div>
-				  </div>
+				  <div class="d-flex align-items-center gap-2">
+					  <label for="s_hunryeonChasu" class="form-label mb-0" style="white-space: nowrap;">훈련명:</label>
+					  <select class="form-select form-select-sm" name="s_hunryeonChasu" id="s_hunryeonChasu" title="훈련명 선택" style="width: 200px;">
+					    <option value="" disabled selected hidden>훈련명</option>
+					  </select>
+					</div>
 			</div>   
 			<!-- 조회 버튼 영역 -->
 			<div class="d-flex align-items-start">
@@ -187,6 +189,12 @@ $(document).ready(function() {
 	$("#assessmentStatusSubmitTask").find("#btnSelect01").on("click", function() {
 		assessmentStatusSubmitTask.selectList01();
 		assessmentStatusSubmitTask.selectList02();
+		
+	 if (assessmentStatusSubmitTask.dataView02) {
+	        assessmentStatusSubmitTask.dataView02.beginUpdate();
+	        assessmentStatusSubmitTask.dataView02.setItems([]);
+	        assessmentStatusSubmitTask.dataView02.endUpdate();
+	    }
 	});
 	$('#assessmentStatusSubmitTask').find("#btnSelect02").on("click", function() {
 		assessmentStatusSubmitTask.selectList02Modal();
@@ -215,10 +223,61 @@ $(document).ready(function() {
 
 
 	
+	var selectedPeriodChangeData = {};
+	
+	
+	// 버튼 클릭 시 daedaeNm 출력
+	$(document).on('click', '.btn-period-change', function() {
+		 const rowIndex = $(this).data('row');
+	     selectedRowIndex = rowIndex;
+	     selectedParentRowIndex = assessmentStatusSubmitTask.data02[rowIndex].parentRowIndex;
+
+	     const rowData = assessmentStatusSubmitTask.data02[rowIndex];
+	    // 선택된 값 저장
+	    selectedPeriodChangeData = {
+	    	psDaedae: rowData.psDaedae,
+	        nyeondo: assessmentStatusSubmitTask.grid01.data.items[rowData.parentRowIndex].nyeondo,
+	        gwajeongGb: assessmentStatusSubmitTask.grid01.data.items[rowData.parentRowIndex].gwajeongGb,
+	        chasu: assessmentStatusSubmitTask.grid01.data.items[rowData.parentRowIndex].chasu,
+	        gwamokCd: assessmentStatusSubmitTask.grid01.data.items[rowData.parentRowIndex].gwamokCd,
+	        gwajeCd: assessmentStatusSubmitTask.grid01.data.items[rowData.parentRowIndex].gwajeCd,
+	        sebuGwajeCd: assessmentStatusSubmitTask.grid01.data.items[rowData.parentRowIndex].sebuGwajeCd
+	    };
+	
+	    console.log("클릭한 행의 selectedPeriodChangeData999:", selectedPeriodChangeData);
+	    
+	    // 모달 열기
+	    $('#seongjuckDateChangeModal').modal('show');
+	});
+
+	
+	$(document).on('click', '.row-checkbox', function() {
+	    var rowIndex = $(this).data('row');
+	    var rowData = assessmentStatusSubmitTask.data02[rowIndex];
+
+	    console.log("✔ 클릭한 행의 데이터:", rowData);
+	    
+	    selectedPeriodChangeData = {
+	    	psDaedae: rowData.psDaedae,
+	        nyeondo: assessmentStatusSubmitTask.grid01.data.items[rowData.parentRowIndex].nyeondo,
+	        gwajeongGb: assessmentStatusSubmitTask.grid01.data.items[rowData.parentRowIndex].gwajeongGb,
+	        chasu: assessmentStatusSubmitTask.grid01.data.items[rowData.parentRowIndex].chasu,
+	        gwamokCd: assessmentStatusSubmitTask.grid01.data.items[rowData.parentRowIndex].gwamokCd,
+	        gwajeCd: assessmentStatusSubmitTask.grid01.data.items[rowData.parentRowIndex].gwajeCd,
+	        sebuGwajeCd: assessmentStatusSubmitTask.grid01.data.items[rowData.parentRowIndex].sebuGwajeCd
+	    };
+		
+		console.log("클릭한 행의 selectedPeriodChangeData919:", selectedPeriodChangeData);
+	});
+	
+	
+	
 	function dateFormatter(yyyyMMdd) {
 	    if (!yyyyMMdd) return "";
 	    return yyyyMMdd.replace(/(\d{4})(\d{2})(\d{2})/, "$1-$2-$3");
 	}
+
+
 
 
 
@@ -257,6 +316,88 @@ var assessmentStatusSubmitTask = {
 		//createPreHeaderPanel: true,	// 헤더 grouping 사용하는 경우 true (default: false)
 	    //showPreHeaderPanel: true,		// 단일행 헤더 grouping 사용인 경우 false, 2개행 헤더인 경우 true (default: false)
 	    //preHeaderPanelHeight: 30,		// 2개행 헤더 사용하는 경우 상단 행 높이
+	},
+	options02 : {
+		editable: true,
+		enableAddRow: false,
+		enableCellNavigation: true,
+		enableColumnReorder: false,
+		forceFitColumns: true,
+		rowHeight: 30,
+		headerHeight: headerHeight*2,		// 헤더 높이 (멀티라인 헤더인 경우 headerHeight*2)
+		createPreHeaderPanel: true,		// 헤더 grouping 사용하는 경우 사용되는 패널
+	},
+	
+	
+	createHeaderRow01 : function() {
+		var header = assessmentStatusSubmitTask.grid02.getHeader();
+	    var headerColumnWidthDiff = assessmentStatusSubmitTask.grid02.getHeaderColumnWidthDiff();
+	    const columns = assessmentStatusSubmitTask.grid02.getColumns();
+
+		var preHeaderPanelElm = assessmentStatusSubmitTask.grid02.getPreHeaderPanel();
+	    preHeaderPanelElm.innerHTML = "";
+	    preHeaderPanelElm.className = "slick-header-columns";
+	    preHeaderPanelElm.style.left = "-1000px";
+	    preHeaderPanelElm.style.width = `\${assessmentStatusSubmitTask.grid02.getHeadersWidth()}px`;
+	    preHeaderPanelElm.parentElement.classList.add("slick-header");
+	    preHeaderPanelElm.parentElement.classList.add("slick-group-header");
+	    preHeaderPanelElm.parentElement.classList.remove("slick-preheader-panel");
+	    
+	    var m, headerElm, lastColumnGroup = '', widthTotal = 0, mergeStartInfo = [];
+
+	    for (var i = 0; i < columns.length; i++) {
+	    	m = columns[i];
+	    	
+	    	if ($("#assessmentStatusSubmitTask").find("#" + m.id + "_colspan")[0]) {
+	    		header.removeChild($("#assessmentStatusSubmitTask").find("#" + m.id + "_colspan")[0]);
+	    	}
+	    	
+    		if (m) {
+        		if (lastColumnGroup === m.columnGroup && i>0) {
+          			widthTotal += m.width;
+          			headerElm.style.width = `\${widthTotal - headerColumnWidthDiff}px`;
+        		} else {
+            		widthTotal = m.width;
+		            headerElm = document.createElement("div");
+		            headerElm.className = "slick-group-header-span slick-group-header-cell slick-header-column";
+		            headerElm.style.width = `\${m.width - headerColumnWidthDiff}px`;
+		            headerElm.dataset.group = m.columnGroup || "";
+	
+		            const spanElm = document.createElement("span");
+		            spanElm.className = "slick-column-name";
+		            spanElm.textContent = m.columnGroupText || "";
+		            headerElm.appendChild(spanElm);
+		            if (spanElm.textContent == "") headerElm.classList.remove("slick-group-header-span");
+		            preHeaderPanelElm.appendChild(headerElm);
+		        }
+		        
+        		// 헤더 Merge 처리 시작
+		        if (i>0 && m.headerColspan && lastColumnGroup != m.columnGroup) {
+		        	// 병합 대상 첫번째 컬럼 정보
+		        	var info = {"id": m.id, "left": $("#"+ assessmentStatusSubmitTask.grid02.getHeaderColumn(m.id).id).position().left};
+		        	mergeStartInfo.push(info);
+		        }
+		        
+		        if (m.headerColspan && (i == (columns.length-1) || m.columnGroup != columns[i+1].columnGroup)) {
+		        	var mergeCol = headerElm.cloneNode(true);
+		        	mergeCol.id = m.id + "_colspan";
+		        	//mergeCol.classList.remove("slick-group-header-span");
+		        	mergeCol.style.position = "absolute";
+		        	//mergeCol.style.backgroundColor = "var(--alpine-header-bg-color,#f8f8f8)";
+		        	mergeCol.style.left = mergeStartInfo.pop().left + "px";
+		        	header.appendChild(mergeCol);
+		        }
+		        
+		        if (m.headerColspan) {
+		        	// 헤더 Merge 대상 컬럼인 경우  height, top 조정
+		        	$("#"+ assessmentStatusSubmitTask.grid02.getHeaderColumn(m.id).id)[0].style.height = headerHeight + "px";
+		        	$("#"+ assessmentStatusSubmitTask.grid02.getHeaderColumn(m.id).id)[0].style.top = headerHeight + "px";
+		        }
+		        // 헤더 Merge 처리 끝		        
+
+		        lastColumnGroup = m.columnGroup;
+    		}
+    	}
 	},
 	
 	
@@ -333,9 +474,9 @@ var assessmentStatusSubmitTask = {
 	    assessmentStatusSubmitTask.columns02 = [
 	    	{ id: "no", name: "No.", field: "no", minWidth: 60, cssClass: "text-center", resizable: false, sortable: false },
 	    	{ id: "daedaeNm", name: "교육대대", field: "daedaeNm", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false },
-	    	{ id: "daesangCnt", name: "입교", field: "daesangCnt", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
-	    	{ id: "inputCnt", name: "입력", field: "inputCnt", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
-	    	{ id: "yeoloeCnt", name: "예외", field: "yeoloeCnt", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
+	    	{ id: "daesangCnt", name: "입교", field: "daesangCnt", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, columnGroup: "인원"	,columnGroupText: "인원"	,headerColspan: true },
+	    	{ id: "inputCnt", name: "입력", field: "inputCnt", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, columnGroup: "인원"	,columnGroupText: "인원"	,headerColspan: true },
+	    	{ id: "yeoloeCnt", name: "예외", field: "yeoloeCnt", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, columnGroup: "인원"	,columnGroupText: "인원"	,headerColspan: true },
 	    	{ 
 	    	    id: "hwakjeongYn", 
 	    	    name: "상태", 
@@ -381,7 +522,7 @@ var assessmentStatusSubmitTask = {
 	    	        return ''; // Return empty if no value
 	    	    }
 	    	},
-	    	{ id: "btnEdit"	, name: "기간변경"	 ,field: "btnEdit"	,minWidth: 40	,cssClass: "text-center",resizable: false	,sortable: false			,formatter: Slick.Formatters.ButtonSearch},
+	    	//{ id: "btnEdit"	, name: "기간변경"	 ,field: "btnEdit"	,minWidth: 40	,cssClass: "text-center",resizable: false	,sortable: false			,formatter: Slick.Formatters.ButtonSearch, columnGroup: "이의제기"	,columnGroupText: "이의제기"	,headerColspan: true},
 	    	{ 
 	    	    id: "gsStartDt", 
 	    	    name: "시작일자", 
@@ -390,6 +531,7 @@ var assessmentStatusSubmitTask = {
 	    	    cssClass: "text-center", 
 	    	    resizable: true, 
 	    	    sortable: false,
+	    	    columnGroup: "이의제기"	,columnGroupText: "이의제기"	,headerColspan: true,
 	    	    formatter: function(row, cell, value, columnDef, dataContext) {
 	    	        return dateFormatter(value);
 	    	    }
@@ -402,6 +544,7 @@ var assessmentStatusSubmitTask = {
 	    	    cssClass: "text-center", 
 	    	    resizable: true, 
 	    	    sortable: false,
+	    	    columnGroup: "이의제기"	,columnGroupText: "이의제기"	,headerColspan: true,
 	    	    formatter: function(row, cell, value, columnDef, dataContext) {
 	    	        return dateFormatter(value);
 	    	    }
@@ -440,6 +583,15 @@ var assessmentStatusSubmitTask = {
 					// 총 건수 표시
 					$('#assessmentStatusSubmitTask').find('#rowCnt02').text("총 " + args.itemCount + " 건");
 				});
+			  	
+		 if (assessmentStatusSubmitTask.createHeaderRow01) assessmentStatusSubmitTask.createHeaderRow01();	
+		    
+		 // 헤더 grouping 관련 다시 그리기
+			assessmentStatusSubmitTask.grid02.onRendered.subscribe(function (e, args) {
+				assessmentStatusSubmitTask.createHeaderRow01();
+			});
+			  	
+			  	
 		},
 		
 
@@ -509,6 +661,9 @@ var assessmentStatusSubmitTask = {
 	
 	
 	selectListCallback02 : function(responseData, resultList, activeRow) {
+		
+		assessmentStatusSubmitTask.initGrid02();
+		
 	    console.log("응답 데이터_selectStatusSubmitTaskList2:", responseData);  // 응답 데이터 확인
 	    console.log("결과 리스트_selectStatusSubmitTaskList2:", resultList);    // 결과 리스트 확인
        

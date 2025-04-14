@@ -144,7 +144,7 @@
 		                UPDATE_ID = #{item.updateId},
 					    UPDATE_DT = SYSTIMESTAMP,
 					    UPDATE_PG = #{item.updatePg},
-					    UPDATE_IP = #{item.updateIp}
+					    UPDATE_IP = #{item.updateIp},
 		                RST_BYEONGGWA_CD = #{item.rstByeonggwaCd}
 		            where
 		                NYEONDO = #{item.nyeondo}

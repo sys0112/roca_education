@@ -266,8 +266,8 @@ var copyRegisterTaskModal = {
 			}, 100);
 			    
 		} catch (error) {
-	        console.error("대상자 생성 실패:", error);
-	        dangerModal.show("오류", "대상자 생성 중 오류가 발생했습니다.");
+	        console.error("복사 생성 실패:", error);
+	        dangerModal.show("오류", "복사 중 오류가 발생했습니다.");
 	    }
 	},
 	CopyRegisterTaskCallback01 : async function(responseData) {
@@ -302,8 +302,8 @@ var copyRegisterTaskModal = {
 	            await copyRegisterTaskModal.CopyRegisterTaskCallback02(copyResult);
 
 			} catch (error){
-				console.error("대상자 생성 실패:", error);
-		        dangerModal.show("오류", "대상자 생성 중 오류가 발생했습니다.");
+				console.error("복사 생성 실패:", error);
+		        dangerModal.show("오류", "복사 중 오류가 발생했습니다.");
 			}
 		} else {
 			dangerModal.show("확인", responseData.resultMsg);
@@ -320,8 +320,8 @@ var copyRegisterTaskModal = {
 	            await dangerModal.show("확인", responseData.resultMsg);
 	        }
 	    } catch (error) {
-	        console.error("대상자 생성 실패:", error);
-	        dangerModal.show("오류", "대상자 생성 중 오류가 발생했습니다.");
+	    	console.error("복사 생성 실패:", error);
+	        dangerModal.show("오류", "복사 중 오류가 발생했습니다.");
 	    }
 
 		closeModalPopup("copyRegisterTaskModal");
