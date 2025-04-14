@@ -815,7 +815,7 @@ function SelectEditorForRow(args) {
     this.init = function () {
         $input = $("<select style='width: 100%;'></select>");
         //$input.width(args.container.clientWidth);
-        PopulateSelect($input[0], JSON.parse(args.item.datasource), true);
+        PopulateSelect($input[0], JSON.parse(args.item[args.column.dsColName]), true);
         $input.appendTo(args.container);
         $input.focus().select();
 
@@ -867,7 +867,7 @@ function SelectFormatterForRow(row, cell, value, columnDef, dataContext) {
 	// value에 해당하는 name 찾기
 	var obj;
 	try {
-		obj = JSON.parse(dataContext["datasource"]).filter(function(e) {
+		obj = JSON.parse(dataContext[columnDef.dsColName]).filter(function(e) {
 				return e.code == value;
 			  });
 		return obj[0].name;
