@@ -188,6 +188,12 @@ $(document).ready(function() {
 	$("#assessmentStatusSubmitTask").find("#btnSelect01").on("click", function() {
 		assessmentStatusSubmitTask.selectList01();
 		assessmentStatusSubmitTask.selectList02();
+		
+	 if (assessmentStatusSubmitTask.dataView02) {
+	        assessmentStatusSubmitTask.dataView02.beginUpdate();
+	        assessmentStatusSubmitTask.dataView02.setItems([]);
+	        assessmentStatusSubmitTask.dataView02.endUpdate();
+	    }
 	});
 	$('#assessmentStatusSubmitTask').find("#btnSelect02").on("click", function() {
 		assessmentStatusSubmitTask.selectList02Modal();
@@ -654,6 +660,9 @@ var assessmentStatusSubmitTask = {
 	
 	
 	selectListCallback02 : function(responseData, resultList, activeRow) {
+		
+		assessmentStatusSubmitTask.initGrid02();
+		
 	    console.log("응답 데이터_selectStatusSubmitTaskList2:", responseData);  // 응답 데이터 확인
 	    console.log("결과 리스트_selectStatusSubmitTaskList2:", resultList);    // 결과 리스트 확인
        
