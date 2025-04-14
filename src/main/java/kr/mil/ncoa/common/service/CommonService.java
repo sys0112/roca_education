@@ -185,6 +185,18 @@ public class CommonService {
 		return resultMap;
 	}
 
+	// 대대 리스트 가져오기(대대 검색 팝업창)(소대 선택용)
+	public ReturnHashMap selectSodaeList(ParamMap paramMap) {
+
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectSodaeList", paramMap);
+
+		resultMap.put("resultList", resultList);
+
+		return resultMap;
+	}
+
 	// 엑셀 내려받기 용도 저장 
 	public ReturnHashMap saveExcelPurpose(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
