@@ -124,98 +124,95 @@
 			
 			
 			
-<form class="col-sm-12" name="detailForm" id="detailForm">
-  <div class="row">
-    <!-- a: 성적이의제기 상세내역 -->
-    <div class="col-sm-7">
-      <h6 class="fw-bold text-primary mb-2"><i class="bx bx-list-ul"></i> 성적이의제기 상세내역</h6>
-      <table class="table table-bordered border-secondary-subtle table-sm align-middle text-center">
-        <tbody>
-          <tr>
-            <th class="table-primary">후보생번호</th>
-            <td><input type="text" class="form-control form-control-sm text-center" id="sagwanNo" name="sagwanNo" readonly></td>
-            <th class="table-primary">성명</th>
-            <td><input type="text" class="form-control form-control-sm text-center" id="kname" name="kname" readonly></td>
-          </tr>
-          <tr>
-            <th class="table-primary">생년월일</th>
-            <td><input type="text" class="form-control form-control-sm text-center" id="birthDt" name="birthDt" readonly></td>
-            <th class="table-primary">학군단</th>
-            <td><input type="text" class="form-control form-control-sm text-center" id="hakgundanNm" name="hakgundanNm" readonly></td>
-          </tr>
-          <tr>
-            <th class="table-primary">연락처</th>
-            <td><input type="text" class="form-control form-control-sm text-center" id="htel" name="htel" readonly></td>
-            <th class="table-primary">교번</th>
-            <td><input type="text" class="form-control form-control-sm text-center" id="gyobeon" name="gyobeon" readonly></td>
-          </tr>
-          <tr>
-            <th class="table-primary">일자</th>
-            <td><input type="text" class="form-control form-control-sm text-center" id="sincheongDt" name="sincheongDt" readonly></td>
-            <th class="table-primary">취득점수</th>
-            <td><input type="text" class="form-control form-control-sm text-center" id="befJeomsu" name="befJeomsu" readonly></td>
-          </tr>
-          <tr>
-            <th class="table-primary">상태</th>
-            <td colspan="3"><input type="text" class="form-control form-control-sm text-center" id="jeongjeongGbNm" name="jeongjeongGbNm" readonly></td>
-          </tr>
-          <tr>
-            <th class="table-primary align-middle" rowspan="2">이의제기<br/>사유</th>
-            <td colspan="3" rowspan="2">
-              <textarea class="form-control form-control-sm" rows="4" id="sincheongSayu" name="sincheongSayu" readonly></textarea>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <!-- b: 성적이의제기 처리결과 -->
-    <div class="col-sm-5">
-      <div class="d-flex justify-content-between align-items-center mb-2">
-        <h6 class="fw-bold text-danger mb-0">
-          <i class="bx bx-check-circle"></i> 성적이의제기 처리결과
-        </h6>
-        <button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnSave01">
-          <i class="bx bx-save"></i> 저장
-        </button>
-      </div>
-
-      <div class="alert alert-warning p-2">
-        ※ 훈육관이 <span class="text-danger fw-bold">'정정완료'</span>로 처리할 경우 반드시 정정점수가 입력되어야 하며,<br/>
-        정정완료로 선택한 후 저장할 경우 바로 성적정보가 변경됩니다.
-      </div>
-
-      <table class="table table-bordered border-secondary-subtle table-sm text-center align-middle">
-        <thead class="table-light">
-          <tr>
-            <th class="table-primary">처리결과</th>
-            <th class="table-primary">정정점수</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>
-              <select name="s_jeongjeongGbS" id="s_jeongjeongGbS" class="form-select form-select-sm" style="width: 120px;"></select>
-            </td>
-            <td>
-              <input type="text" class="form-control form-control-sm text-center" id="aftJeomsu" name="aftJeomsu">
-            </td>
-          </tr>
-        </tbody>
-      </table>
-
-      <div class="row" style="height: 100px; ">
-        <div class="col-sm-3 text-center table-primary fw-bold border d-flex align-items-center justify-content-cen	ter">
-          처리내용
-        </div>
-        <div class="col-sm-9 border d-flex align-items-center">
-          <textarea class="form-control form-control-sm border-0 w-100" id="jeongjeongNaeyong" name="jeongjeongNaeyong" rows="4" style="resize: none;"></textarea>
-        </div>
-      </div>
-    </div>
-  </div>
-</form>
-
+			<form class="col-sm-12" name="detailForm" id="detailForm">
+			  <div class="row">
+			    <!-- a: 성적이의제기 상세내역 -->
+			    <div class="col-sm-7">
+			      <h6 class="fw-bold text-primary mb-2"><i class="bx bx-list-ul"></i> 성적이의제기 상세내역</h6>
+			      <table class="table table-bordered border-secondary-subtle table-sm align-middle text-center">
+			        <tbody>
+			          <tr>
+			            <th class="table-primary">후보생번호</th>
+			            <td><input type="text" class="form-control form-control-sm text-center" id="sagwanNo" name="sagwanNo" readonly></td>
+			            <th class="table-primary">성명</th>
+			            <td><input type="text" class="form-control form-control-sm text-center" id="kname" name="kname" readonly></td>
+			          </tr>
+			          <tr>
+			            <th class="table-primary">생년월일</th>
+			            <td><input type="text" class="form-control form-control-sm text-center" id="birthDt" name="birthDt" readonly></td>
+			            <th class="table-primary">학군단</th>
+			            <td><input type="text" class="form-control form-control-sm text-center" id="hakgundanNm" name="hakgundanNm" readonly></td>
+			          </tr>
+			          <tr>
+			            <th class="table-primary">연락처</th>
+			            <td><input type="text" class="form-control form-control-sm text-center" id="htel" name="htel" readonly></td>
+			            <th class="table-primary">교번</th>
+			            <td><input type="text" class="form-control form-control-sm text-center" id="gyobeon" name="gyobeon" readonly></td>
+			          </tr>
+			          <tr>
+			            <th class="table-primary">일자</th>
+			            <td><input type="text" class="form-control form-control-sm text-center" id="sincheongDt" name="sincheongDt" readonly></td>
+			            <th class="table-primary">취득점수</th>
+			            <td><input type="text" class="form-control form-control-sm text-center" id="befJeomsu" name="befJeomsu" readonly></td>
+			          </tr>
+			          <tr>
+			            <th class="table-primary">상태</th>
+			            <td colspan="3"><input type="text" class="form-control form-control-sm text-center" id="jeongjeongGbNm" name="jeongjeongGbNm" readonly></td>
+			          </tr>
+			          <tr>
+			            <th class="table-primary align-middle" rowspan="2">이의제기<br/>사유</th>
+			            <td colspan="3" rowspan="2">
+			              <textarea class="form-control form-control-sm" rows="4" id="sincheongSayu" name="sincheongSayu" readonly></textarea>
+			            </td>
+			          </tr>
+			        </tbody>
+			      </table>
+			    </div>
+			
+			    <!-- b: 성적이의제기 처리결과 -->
+			    <div class="col-sm-5">
+			      <div class="d-flex justify-content-between align-items-center mb-2">
+			        <h6 class="fw-bold text-danger mb-0">
+			          <i class="bx bx-check-circle"></i> 성적이의제기 처리결과
+			        </h6>
+			        <button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnSave01"><i class="bx bx-save"></i> 저장</button>
+			      </div>
+			
+			      <div class="alert alert-warning p-2">
+			        ※ 훈육관이 <span class="text-danger fw-bold">'정정완료'</span>로 처리할 경우 반드시 정정점수가 입력되어야 하며,<br/>
+			        정정완료로 선택한 후 저장할 경우 바로 성적정보가 변경됩니다.
+			      </div>
+			
+			      <table class="table table-bordered border-secondary-subtle table-sm text-center align-middle">
+			        <thead class="table-light">
+			          <tr>
+			            <th class="table-primary">처리결과</th>
+			            <th class="table-primary">정정점수</th>
+			          </tr>
+			        </thead>
+			        <tbody>
+			          <tr>
+			            <td>
+			              <select name="s_jeongjeongGbS" id="s_jeongjeongGbS" class="form-select form-select-sm" style="width: 120px;"></select>
+			            </td>
+			            <td>
+			              <input type="text" class="form-control form-control-sm text-center" id="aftJeomsu" name="aftJeomsu">
+			            </td>
+			          </tr>
+			        </tbody>
+			      </table>
+			
+			      <div class="row" style="height: 100px; ">
+			        <div class="col-sm-3 text-center table-primary fw-bold border d-flex align-items-center justify-content-cen	ter">
+			          처리내용
+			        </div>
+			        <div class="col-sm-9 border d-flex align-items-center">
+			          <textarea class="form-control form-control-sm border-0 w-100" id="jeongjeongNaeyong" name="jeongjeongNaeyong" rows="4" style="resize: none;"></textarea>
+			        </div>
+			      </div>
+			    </div>
+			  </div>
+			</form>
 
 		
 		</div>
@@ -455,7 +452,7 @@ var assessmentObjectionMngInstructor = {
 	},
 	// 그리드 SelectBox 목록 저장할 변수
 	roleLevelList : [],
-	
+	checker : false,
 	mergeItem : {},
 	
 	//---------------------------------------------------
@@ -852,8 +849,9 @@ var assessmentObjectionMngInstructor = {
 	},
 	checkValid02 : function(item) {
 		
+		console.log("checkValid02 : ", item);
 		
-		return new Promise((resolve, reject) => {	
+		return new Promise((resolve, reject) => {
 			var ajaxOption = {
 				url : contextRoot + "/assessment/assessment/grade/selectHwakjeongCountByGwamok.do",
 				data : item,
@@ -871,74 +869,98 @@ var assessmentObjectionMngInstructor = {
 		
 		
 		var item = assessmentObjectionMngInstructor.mergeItem;
+		var checker = assessmentObjectionMngInstructor.checker; 
 		
 //		const merged = { ...a, ...b };
 		var cnt = responseData.count;
 		if( cnt > 0 ) {
 			warningModal.show("확인", "[성적확인 및 평가실 제출]에서 최종제출된 과목입니다.");
+			assessmentObjectionMngInstructor.checker = false;
+			return;
 		}
 		
 		if (item.jeongjeongGbS == null || item.jeongjeongGbS.trim() === "") {
 			warningModal.show("확인", "처리결과를 선택하세요.");
-			return false;
+			assessmentObjectionMngInstructor.checker = false;
+			return;
 		}	
 		
 		if (item.jeongjeongNaeyong == null || item.jeongjeongNaeyong.trim() === "") {
 			warningModal.show("확인", "처리내용을 입력하세요.");
-			return false;
+			assessmentObjectionMngInstructor.checker = false;
+			return;
 		}	
 		
 		// 정정필요일 경우
 		if (item.jeongjeongGbS == '02' || item.jeongjeongGbS == '04'){
 			if (item.aftJeomsu.length == 0 || item.aftJeomsu == 0){
 				warningModal.show("확인", "(변경) 정정 점수를 입력하세요.");
+				assessmentObjectionMngInstructor.checker = false;
 				return;
 			}
 
 			if (item.orgBaejeom < item.aftJeomsu){
 				warningModal.show("확인", "해당 세부과제의 배점을 초과할 수 없습니다.\n - 세부과제 배점 : " + item.orgBaejeom);
+				assessmentObjectionMngInstructor.checker = false;
 				return;
 			}
 		}
+		assessmentObjectionMngInstructor.checker = true;
 
 		console.log("callvalid02Callback st: responseData ", responseData.count);
 			
 		console.log("callvalid02Callback st: resultList ", resultList);
 	},
+	chekckValidSe02 : function(theItem) {
+		
+		assessmentObjectionMngInstructor.mergeItem.jeongjeongNaeyong = $('#assessmentObjectionMngInstructor').find('#jeongjeongNaeyong').val();		
+		assessmentObjectionMngInstructor.mergeItem.aftJeomsu = $('#assessmentObjectionMngInstructor').find('#aftJeomsu').val();
+		assessmentObjectionMngInstructor.mergeItem.s_jeongjeongGbS = $('#assessmentObjectionMngInstructor').find('#s_jeongjeongGbS').val();		
+		
+		var item = assessmentObjectionMngInstructor.mergeItem;
+		
+		// 정정없음 또는 정정완료일 경우 수정 불가
+		
+		if (item.s_jeongjeongGb == '03' || item.s_jeongjeongGb == '04'){
+			//Disable f11.Btn_Save;
+			
+			$('#assessmentObjectionMngInstructor').find('#btnSave01').attr('disabled', true);
+		//	Disable item.s_jeongjeongGbS.attr('readonly', true);, item.aftJeomsu, item.jeongjeongNaeyong;
+		
+			console.log("정정없음 또는 정정완료일 경우 수정 불가");
+			
+			$('#assessmentObjectionMngInstructor').find('#s_jeongjeongGbS').attr('readonly', true);
+			$('#assessmentObjectionMngInstructor').find('#aftJeomsu').attr('readonly', true);
+			$('#assessmentObjectionMngInstructor').find('#jeongjeongNaeyong').attr('readonly', true);
+
+		}
+		else {
+			
+			console.log("일부 수정 해당 조건.");
+			//Enable f11.Btn_Save;
+			//Enable item.s_jeongjeongGbS, item.jeongjeongNaeyong;
+				
+			if (item.s_jeongjeongGb == '04' || item.s_jeongjeongGb == '02') {
+				//Enable item.aftJeomsu;
+			}
+			else {
+				item.aftJeomsu = 0;
+				//Disable item.aftJeomsu;
+				$('#assessmentObjectionMngInstructor').find('#aftJeomsu').attr('readonly', true);
+			}	
+		}
+
+		console.log("chekckValidSe02 st: responseData ", theItem);
+	},	
 	
 	
 	// 그리드에서 클릭발생시 호출 
 	selectList02 : function(item) {
 		
-		
-		// 정정없음 또는 정정완료일 경우 수정 불가
-		/*
-		if (List1.JEONGJEONG_GB = '03' or List1.JEONGJEONG_GB = '04'){
-			Disable f11.Btn_Save;
-			Disable Form1.JEONGJEONG_GB_S, Form1.AFT_JEOMSU, Form1.JEONGJEONG_NAEYONG;
-		}
-		else {
-			Enable f11.Btn_Save;
-			Enable Form1.JEONGJEONG_GB_S, Form1.JEONGJEONG_NAEYONG;
-				
-			if (List1.JEONGJEONG_GB = '04' or List1.JEONGJEONG_GB = '02') {
-				Enable Form1.AFT_JEOMSU;
-			}
-			else {
-				Form1.AFT_JEOMSU = 0;
-				Disable Form1.AFT_JEOMSU;
-			}	
-		}
-		*/
-		
-
-	
-	
 		console.log("selectList02 : ", item);
 		
 		assessmentObjectionMngInstructor.mergeItem = item;
-		
-		assessmentObjectionMngInstructor.callvalid02(assessmentObjectionMngInstructor.mergeItem);
+		assessmentObjectionMngInstructor.chekckValidSe02(assessmentObjectionMngInstructor.mergeItem);
 		
 		return new Promise((resolve, reject) => {	
 			var ajaxOption = {
@@ -954,19 +976,19 @@ var assessmentObjectionMngInstructor = {
 	},
 	selectListCallback02 : function(responseData, resultList) {
 		
-//		const merged = { ...a, ...b };
-			
-		console.log("selectListCallback02 st: ", resultList[0]);
+		//console.log("selectListCallback02 st: ", resultList[0]);
 		assessmentObjectionMngInstructor.mergeItem = { ...assessmentObjectionMngInstructor.mergeItem, ... resultList[0]};
 		
 		// 현재 Row의 상세정보 표출
 		$('#assessmentObjectionMngInstructor').find('#detailForm').setDataToForm(assessmentObjectionMngInstructor.mergeItem);
-    	// 역할 리스트 조회
-	   // assessmentObjectionMngInstructor.selectList02(item);
-	
-		console.log("selectListCallback02 ed: ", assessmentObjectionMngInstructor.mergeItem);
+		//console.log("selectListCallback02 ed: ", assessmentObjectionMngInstructor.mergeItem);
 		
 		assessmentObjectionMngInstructor.selectDetailSe(assessmentObjectionMngInstructor.mergeItem);
+		
+		
+		
+		// 수정 가능 불가능 처리. 
+		assessmentObjectionMngInstructor.chekckValidSe02(assessmentObjectionMngInstructor.mergeItem);
 
 	},
 	// 그리드에서 클릭발생시 호출 
@@ -976,153 +998,74 @@ var assessmentObjectionMngInstructor = {
 		
 		assessmentObjectionMngInstructor.mergeItem = item; 
 		
-		return new Promise((resolve, reject) => {	
+		return new Promise((resolve, reject) => {
 			var ajaxOption = {
 					url : contextRoot + "/assessment/assessment/grade/selectObjectionMngInstructorDetailInfoSE.do",
 					data : item,
 					success : assessmentObjectionMngInstructor.selectListCallbackSe02,
 		            error: function(xhr, status, error) {
 		                reject(error);
-		            }				
+		            }
 				};
 				ajaxRequest(ajaxOption);
-			});	
+			});
 	},
 	selectListCallbackSe02 : function(responseData, resultList) {
-		
-//		const merged = { ...a, ...b };
-			
-		console.log("selectListCallbackSe02 st: ", resultList[0]);
+		//console.log("selectListCallbackSe02 st: ", resultList[0]);
 		assessmentObjectionMngInstructor.mergeItem = { ...assessmentObjectionMngInstructor.mergeItem, ... resultList[0]};
 		
 		// 현재 Row의 상세정보 표출
 		$('#assessmentObjectionMngInstructor').find('#detailForm').setDataToForm(assessmentObjectionMngInstructor.mergeItem);
     	// 역할 리스트 조회
-	   // assessmentObjectionMngInstructor.selectList02(item);
-	
-		console.log("selectListCallbackSe02 ed: ", assessmentObjectionMngInstructor.mergeItem);
+		//console.log("selectListCallbackSe02 ed: ", assessmentObjectionMngInstructor.mergeItem);
 		
 		$("#assessmentObjectionMngInstructor").find("#s_jeongjeongGbS").val(assessmentObjectionMngInstructor.mergeItem.jeongjeongGbS);
 		
 	},	
-
-	//---------------------------------------------------
-	// Row 추가
-	//---------------------------------------------------
-	rowAdd01 : function() {
-		var activeRow = assessmentObjectionMngInstructor.grid01.activeRow;
-		var item = {
-				stat		: "C",
-				id			: "id_" + (new Date()).getTime(),
-				sayongYn	: "Y",
-				menuLevel	: "0",
-				roleLevel	: "",
-				eopmuCd		: $('#assessmentObjectionMngInstructor').find("#s_eopmuGb").val(),
-				eopmuGb		: $('#assessmentObjectionMngInstructor').find("#s_sysGb").val(),
-				};
-		
-		if (assessmentObjectionMngInstructor.dataView01.items.length == 0) {
-			item.menuCd = $('#assessmentObjectionMngInstructor').find("#s_eopmuGb").val() + "0000";
-			item.menuLevel = "0";
-		}
-		assessmentObjectionMngInstructor.dataView01.beginUpdate();
-		// 그리드 현재 Row의 다음 행에 삽입
-		assessmentObjectionMngInstructor.dataView01.insertItem(activeRow + 1, item);
-		assessmentObjectionMngInstructor.dataView01.endUpdate();
-
-		assessmentObjectionMngInstructor.grid01.setFocus();
-		assessmentObjectionMngInstructor.grid01.invalidate();
-		
-		// 새로 삽입한 Row로 이동
-		assessmentObjectionMngInstructor.grid01.scrollRowIntoView(activeRow + 1);
-		assessmentObjectionMngInstructor.grid01.setActiveCell(activeRow + 1, 0);
-		
-		// detailForm에 값 표출
-		$('#assessmentObjectionMngInstructor').find('#detailForm').setDataToForm(assessmentObjectionMngInstructor.dataView01.items[activeRow + 1]);
-	},
-
-	//---------------------------------------------------
-	// Row 삭제
-	//---------------------------------------------------
-	rowDelete01 : function() {
-		if (assessmentObjectionMngInstructor.grid01.data.items.length == 0) {
-			warningModal.show("확인", "삭제할 데이터가 없습니다.");
-		} else if (assessmentObjectionMngInstructor.grid01.activeRow === undefined || assessmentObjectionMngInstructor.grid01.activeRow === null) {
-			warningModal.show("확인", "삭제할 데이터를 선택하십시오.");
-		} else {
-			// 변경사항 반영
-			assessmentObjectionMngInstructor.grid01.getEditController().commitCurrentEdit();
-			
-			var activeRow = assessmentObjectionMngInstructor.grid01.activeRow;
-			
-			// 신규  Row이면 바로 삭제
-			if (assessmentObjectionMngInstructor.grid01.data.items[activeRow].stat == "C") {
-				assessmentObjectionMngInstructor.dataView01.deleteItem(assessmentObjectionMngInstructor.grid01.data.items[activeRow].id);
-				assessmentObjectionMngInstructor.grid01.invalidate();
-
-				// 활성 Row 데이터 detailForm에 값 표출
-				if (activeRow == assessmentObjectionMngInstructor.dataView01.items.length) activeRow--;
-				assessmentObjectionMngInstructor.grid01.scrollRowIntoView(activeRow);
-				assessmentObjectionMngInstructor.grid01.setActiveCell(activeRow, 0);
-				$('#assessmentObjectionMngInstructor').find('#detailForm').setDataToForm(assessmentObjectionMngInstructor.dataView01.items[activeRow]);
-				return;
-			}
-			
-			// 사용중 코드 확인
-			if (assessmentObjectionMngInstructor.grid01.data.items[activeRow].sayongYn == "Y") {
-				warningModal.show("확인", "사용중인 프로그램ID는 삭제할 수 없습니다.");
-				return;
-			}
-			
-			confirmModal.show("삭제확인", "[" + assessmentObjectionMngInstructor.grid01.data.items[activeRow].menuNm + "] 삭제 하시겠습니까?");
-			$("#confirmModal").find(".confirm").off("click").on("click", function() {
-				var ajaxOption = {
-					url : contextRoot + "/supervisor/system/menu/programMng/deleteProgram.do",
-					data : assessmentObjectionMngInstructor.grid01.data.items[activeRow],
-					success : assessmentObjectionMngInstructor.deleteCallback01
-				};
-				ajaxRequest(ajaxOption);
-			});
-		}
-	},
-	deleteCallback01 : function(responseData) {
-		if (responseData.resultCode == "0") {
-			alertModal.show("확인", responseData.resultMsg);
-			// 삭제 성공이므로 재조회
-			assessmentObjectionMngInstructor.selectList01();
-		} else {
-			dangerModal.show("확인", responseData.resultMsg);
-		}
-	},
-
 	//---------------------------------------------------
 	// Data 저장
 	//---------------------------------------------------
 	dataSave01 : function() {
 		// 변경사항 반영
 		assessmentObjectionMngInstructor.grid01.getEditController().commitCurrentEdit();
-
-		var data = [];
-		if (!assessmentObjectionMngInstructor.checkValid02(data)) return;
 		
-		if (data.length == 0) {
-			warningModal.show("확인", "저장할 데이터가 없습니다.");
-			return;
+		assessmentObjectionMngInstructor.mergeItem.jeongjeongNaeyong = $('#assessmentObjectionMngInstructor').find('#jeongjeongNaeyong').val();		
+		assessmentObjectionMngInstructor.mergeItem.aftJeomsu = $('#assessmentObjectionMngInstructor').find('#aftJeomsu').val();
+		assessmentObjectionMngInstructor.mergeItem.s_jeongjeongGbS = $('#assessmentObjectionMngInstructor').find('#s_jeongjeongGbS').val();
+		
+		
+		// 00000001
+		
+		assessmentObjectionMngInstructor.checkValid02(assessmentObjectionMngInstructor.mergeItem);
+		
+		if(	!assessmentObjectionMngInstructor.checker ) {
+			console.log("!assessmentObjectionMngInstructor.checker : ", assessmentObjectionMngInstructor.checker); 
+		} else  {
+			
+			console.log("assessmentObjectionMngInstructor.checker : ", assessmentObjectionMngInstructor.checker);
+			confirmModal.show("저장확인", "성적이의제기 처리내역을 저장하시겠습니까?");
+			$("#confirmModal").find(".confirm").off("click").on("click", function() {
+				
+				return new Promise((resolve, reject) => {			
+					var ajaxOption = {
+						url : contextRoot + "/assessment/assessment/grade/saveObjectionMngInstructor01.do",
+						data : assessmentObjectionMngInstructor.mergeItem ,
+						success : assessmentObjectionMngInstructor.saveCallback01,
+			            error: function(xhr, status, error) {
+			                reject(error);
+			            }				
+					};
+					ajaxRequest(ajaxOption);
+				});
+				
+			});
 		}
-		
-		
-
-		confirmModal.show("저장확인", "성적이의제기 처리내역을 저장하시겠습니까?");
-		$("#confirmModal").find(".confirm").off("click").on("click", function() {
-			var ajaxOption = {
-				url : contextRoot + "/supervisor/system/menu/programMng/saveProgram.do",
-				data : {"dataList": JSON.stringify(data)},
-				success : assessmentObjectionMngInstructor.saveCallback01
-			};
-			ajaxRequest(ajaxOption);
-		});
+			
 	},
 	saveCallback01 : function(responseData) {
+		
+		console.log("saveCallback01.responseData : ", responseData)
+	
 		if (responseData.resultCode == "0") {
 			alertModal.show("확인", responseData.resultMsg);
 			// 저장 성공이므로 재조회
@@ -1131,47 +1074,5 @@ var assessmentObjectionMngInstructor = {
 			dangerModal.show("확인", responseData.resultMsg);
 		}
 	},
-	
-	//---------------------------------------------------
-	// 데이터 유효성 체크
-	//---------------------------------------------------
-	checkValid01 : function(data) {
-		var items = assessmentObjectionMngInstructor.grid01.data.items;
-		for (var i = 0; i < items.length; i++) {
-			assessmentObjectionMngInstructor.grid01.scrollRowIntoView(items.length - 1);
-			assessmentObjectionMngInstructor.grid01.setActiveCell(items.length - 1, 0);
-
-			if (items[i].stat == "C" || items[i].stat == "U") {
-				// 프로그램ID
-				if (items[i].menuCd == null || items[i].menuCd.trim() === "") {
-					warningModal.show("확인", "프로그램ID를 입력 하십시오.");
-					$("#warningModal").find(".confirm").off("click").on("click", function() {
-						assessmentObjectionMngInstructor.grid01.scrollRowIntoView(i);
-						assessmentObjectionMngInstructor.grid01.setActiveCell(i, 0);
-						
-						// 해당 Row 데이터 detailForm에 값 표출
-						$('#assessmentObjectionMngInstructor').find('#detailForm').setDataToForm(items[i]);
-					});
-					return false;
-				}
-				// Level
-				if (items[i].menuLevel == null || items[i].menuLevel === "") {
-					warningModal.show("확인", "Level을 선택 하십시오.");
-					$("#warningModal").find(".confirm").off("click").on("click", function() {
-						assessmentObjectionMngInstructor.grid01.scrollRowIntoView(i);
-						assessmentObjectionMngInstructor.grid01.setActiveCell(i, 1);
-						
-						// 해당 Row 데이터 detailForm에 값 표출
-						$('#assessmentObjectionMngInstructor').find('#detailForm').setDataToForm(items[i]);
-					});
-					return false;
-				}
-				data.push(items[i]);
-			}
-		}
-		
-		return true;
-	},
-
 };
 </script>

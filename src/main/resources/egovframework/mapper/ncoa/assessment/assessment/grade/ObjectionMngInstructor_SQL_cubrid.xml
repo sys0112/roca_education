@@ -202,9 +202,57 @@
 	          AND NYEONDO = #{nyeondo}
 	          AND GWAJEONG_GB = #{gwajeongGb}
 	          AND CHASU = #{chasu}
-	          AND HAKGUNDAN_CD = #{hakgundanCd} )
-	        AND A.GWAMOK_CD = #{gwamokCd}
+	          AND HAKGUNDAN_CD = #{hakgundanCd} 
+	      )
+	     AND A.GWAMOK_CD = #{gwamokCd}
 	</select>	
+	
+	<update id="saveObjectionMngInstructor01" parameterType="map">
+		-- AA_JEONGJEONG_M 업데이트
+		UPDATE AA_JEONGJEONG_M
+		   SET JEONGJEONG_GB = #{jeongjeongGb}
+		     , JEONGJEONG_NAEYONG = #{jeongjeongNaeyong}
+		     , AFT_JEOMSU = 
+		     	<choose>
+		     		<when test="jeongjeongGb == '04'">
+		     			#{aftJeomsu}
+		     		</when>
+		     		<otherwise>
+		     			BEF_JEOMSU
+		     		</otherwise>
+		     	</choose>
+		     , HWAKIN_ID = #{updateId}
+		     , GYOGWAN_ID = #{updateId}
+		     , UPDATE_ID = #{updateId}
+		     , UPDATE_DT = SYSTIMESTAMP
+		     , UPDATE_PG = #{updatePg}
+		     , UPDATE_IP = #{updateIp}
+		 WHERE NYEONDO = #{nyeondo}
+		   AND GWAJEONG_GB = #{gwajeongGb}
+		   AND CHASU = #{chasu}
+		   AND GWAMOK_CD = #{gwamokCd}
+		   AND GWAJE_CD = #{gwajeCd}
+		   AND SEBU_GWAJE_CD = #{sebuGwajeCd}
+		   AND HAKBEON = #{hakbeon} ;
+	
+		-- JEONGJEONG_GB = '04'일 경우 AA_SUGANG_M 동시 업데이트
+		<if test="jeongjeongGb == '04'">
+			UPDATE AA_SUGANG_M
+			   SET HWANSAN_JEOMSU = #{aftJeomsu}
+			     , UPDATE_ID = #{updateId}
+			     , UPDATE_DT = SYSTIMESTAMP
+			     , UPDATE_PG = #{updatePg}
+			     , UPDATE_IP = #{updateIp}
+			     , BIGO = '성적이의신청에 따른 정정'
+			 WHERE NYEONDO = #{nyeondo}
+			   AND GWAJEONG_GB = #{gwajeongGb}
+			   AND CHASU = #{chasu}
+			   AND GWAMOK_CD = #{gwamokCd}
+			   AND GWAJE_CD = #{gwajeCd}
+			   AND SEBU_GWAJE_CD = #{sebuGwajeCd}
+			   AND HAKBEON = #{hakbeon};
+		</if>
+	</update>
 	
 	
 	
