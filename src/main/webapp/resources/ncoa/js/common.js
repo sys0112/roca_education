@@ -386,7 +386,7 @@ $.fn.setCommonCodeList = function(params) {
 				,s_psDaedae	    : params.s_psDaedae
 				,s_psJungdae	: params.s_psJungdae
 				,s_psSodae	    : params.s_psSodae
-				,s_daedaeCd	    : params.s_daedaeCd
+				,s_daedaeGb	    : params.s_daedaeGb
 			}, 
 		showsLoadingImage : false,
 		success : function (responseData, resultList) {
