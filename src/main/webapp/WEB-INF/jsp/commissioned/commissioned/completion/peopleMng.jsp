@@ -425,6 +425,11 @@ var commissionedPeopleMng = {
 		// 리스트 조회
 		//---------------------------------------------------
 		selectList01 : function() {
+			// 훈련차수
+			if ($('#commissionedPeopleMng').find('#s_hunryeonChasu').val() == null || $('#commissionedPeopleMng').find('#s_hunryeonChasu').val() == 0) {
+				warningModal.show("확인", "훈련차수를 선택하세요.");
+				return;
+			}
 			var ajaxOption = {
 					url : contextRoot + "/commissioned/commissioned/completion/peopleMng/selectSuryoList.do",
 					data : {
@@ -443,7 +448,6 @@ var commissionedPeopleMng = {
 			commissionedPeopleMng.initGrid01();
 			
 			commissionedPeopleMng.data01 = resultList;
-			console.log("commissionedPeopleMng.data01 : ",commissionedPeopleMng.data01);
 			// stat, id, No. 설정
 			for (var i = 0; i < commissionedPeopleMng.data01.length; i++){
 				commissionedPeopleMng.data01[i].stat 	= "R";
