@@ -136,7 +136,7 @@ var searchBattalionModal = {
 
 		columnsCommon = [
 		  	{id: "no"			,name: "No."		,field: "no"		,maxWidth:  40	,cssClass: "text-center",resizable: false	,sortable: false},
-		  	{id: "daedaeNm"		,name: "대대/중대명"	,field: "daedaeNm"	,minWidth: 100	,cssClass: ""			,resizable: false	,sortable: false	,formatter: searchBattalionModal.TaskNameFormatter01},
+		  	{id: "daedaeNm"		,name: "대대/중대명"	,field: "daedaeNm"	,minWidth: 200	,cssClass: ""			,resizable: false	,sortable: false	,formatter: searchBattalionModal.TaskNameFormatter01},
 		  	{id: "daedaeGbNm"	,name: "구분"			,field: "daedaeGbNm",minWidth:  40	,cssClass: "text-center",resizable: true	,sortable: false},
 		  	{id: "daedaeCd"		,name: "대대코드"		,field: "daedaeCd"	,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false},
 		];
