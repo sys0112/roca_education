@@ -26,9 +26,9 @@
 			<!--start page wrapper -->
 			<div class="content-main-page" style="margin-bottom: 0px;">
 				<div class="page-content" style="padding: 0px;">
-					<div class="card" id="contentsArea" style="margin-bottom: 0px; height: calc(100vh - 60px);">
+					<div class="card" id="contentsArea" style="margin-bottom: 0px; margin:30px; padding:24px; padding-top: 0px;">
 						<div class="card-body" style="padding: 6px;">
-							<ul class="nav nav-tabs nav-primary" role="tablist" style="height: 30px;" id="tabHeader">
+							<ul class="nav nav-tabs nav-primary" role="tablist" id="tabHeader">
 								<li class="nav-item" role="presentation" style="height: 30px;" id="tabHeaderIdx0">
 									<a class="nav-link active" data-bs-toggle="tab" href="#tabContentsIdx0" role="tab" aria-selected="true" style="height: 30px;  padding: 1px 0px 1px 10px;" id="tabHeaderLinkIdx0">
 										<div class="d-flex align-items-center">
@@ -38,10 +38,10 @@
 									</a>
 								</li>
 							</ul>
-							<div class="tab-content" id="tabContents" style="height: calc(100vh - 60px - 30px - 12px);">
+							<div class="tab-content" id="tabContents" style="">
 								<div class="tab-pane fade show active" role="tabpanel" id="tabContentsIdx0" style="height: 100%;">
-									<div class="card mb-1" style="height: 100%;">
-										<div class="card-body" style="padding: 8px;" id="calendarArea">
+									<div class="card mb-1" style="margin-bottom: 0px !important;">
+										<div class="card-body" style="padding: 25px;" id="calendarArea">
 											<div class="row align-items-center mt-2 mb-2">
 												<div class="col-sm-4">
 														<button class="button is-rounded today noprint">Today</button>
@@ -66,7 +66,7 @@
 											</div>
 											<div class="row align-items-center">
 												<div class="col-sm-12">
-													<div id="calendar" style="height: calc(100vh - 180px);"></div>
+													<div id="calendar" style="height: calc(70vh - 100px);"></div>
 												</div>
 											</div>
 										</div>
@@ -279,7 +279,7 @@
 		// Tab Contents div 추가
 		var contentsHTML = "";
 		var parent = grid.data.items[parentIdx(grid.data.items, "menuCd", item.highCd)];
-		contentsHTML += `<div class="tab-pane fade show active" role="tabpanel" id="tabContentsIdx` + tabIdx + `" style="height: 100%;" data-page="` + item.menuPath + `?eopmuCd=` + item.eopmuCd + `&menuNm1=` + gMenuNm1 + `&menuNm2=` + gMenuNm2 + `&menuNm3=` + parent.title + `&menuCd=` + item.menuCd + `&menuNm=` + item.title + `&menuPath=` + item.menuPath + `&privacyYn=` + item.privacyYn + `"></div>`;
+		contentsHTML += `<div class="tab-pane fade show active" role="tabpanel" id="tabContentsIdx` + tabIdx + `" style="" data-page="` + item.menuPath + `?eopmuCd=` + item.eopmuCd + `&menuNm1=` + gMenuNm1 + `&menuNm2=` + gMenuNm2 + `&menuNm3=` + parent.title + `&menuCd=` + item.menuCd + `&menuNm=` + item.title + `&menuPath=` + item.menuPath + `&privacyYn=` + item.privacyYn + `"></div>`;
 		
 		$("#tabContents").append(contentsHTML);
 		

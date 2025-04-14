@@ -15,7 +15,7 @@
 	</div> --%>
 	<!--navigation-->
 	<ul class="metismenu" id="menu">
-		<div class="myMenuBtn">
+		<!-- <div class="myMenuBtn">
 			<%-- <table style="width:230px;table-layout:fixed;">
 				<tr>
 					<td style="height:27px;">
@@ -38,8 +38,9 @@
 				<button>개인정보 변경</button>
 				<button>마이메뉴추가</button>
 				<button>마이메뉴보기</button>
-		</div>
-		<div id="menuGrid" class="slick-container" style="width: 100%; height: calc(100vh - 60px - 30px - 20px);"></div>
+		</div> -->
+
+		<div id="menuGrid" class="slick-container" style="width: 100%; height: calc(100vh - 153px);"></div>
 	</ul>
 	<!--end navigation-->
 	</div>
@@ -223,7 +224,7 @@
 		$(".grid-canvas").find(".slick-cell").remove();
 
 		var gridOptions = grid.getOptions();
-		gridOptions.rowHeight = 40;  // 원하는 높이 설정
+		gridOptions.rowHeight = 50;  // 원하는 높이 설정
 		grid.setOptions(gridOptions);
 		grid.render();
 	</script>

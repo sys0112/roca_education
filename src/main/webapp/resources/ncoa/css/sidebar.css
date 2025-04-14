@@ -1,9 +1,18 @@
+.tabTitle > div {
+  box-shadow: none !important; /* 포커스 스타일 제거 */
+}
 #menuGrid .grid-canvas > .tabTitle {
   background-color: #fff;
+  /* height: 100px; */
   /* padding: 20px 10px; */
   /* height: auto; */
   display: flex;
   align-items: center;
+  left: 0;
+  padding-left: 25px;
+  padding-right: 25px;
+  box-sizing: border-box;
+  width: 100%;
   border-bottom: 1px solid #d7d8dc;
 }
 
@@ -20,13 +29,15 @@
 
 #menuGrid .tabTitle > div .toggleMenu {
   margin-right: 0;
+  padding: 10px;
+  box-sizing: content-box;
   margin-left: auto;
 }
 
 #menuGrid .grid-canvas > .tabTitle span.spanParentClass {
-  font-size: 15px;
+  font-size: 22.5px;
   margin-left: 15px;
-  font-weight: 600;
+  /* font-weight: 600; */
   color: #79838d;
 }
 
@@ -34,15 +45,18 @@
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  height: 70%;
-  width: 5px;
+  width: 7.5px;
+  height: 19.5px;
   background-color: #4a84ff;
-  border-radius: 1px;
+  border-radius: 1.5px;
 }
 
 #menuGrid .grid-canvas > div {
   display: flex;
   align-items: center;
+  left: 25px;
+  width: 80%;
+  /* height: 60px; */
   /* padding: 10px; */
   /* height: auto !important; */
 
@@ -53,7 +67,7 @@
   height: auto !important;
   /* position: sticky !important; */
   cursor: pointer;
-  font-size: 14px;
+  font-size: 20px;
 }
 
 #menuGrid .slick-cell {
@@ -63,11 +77,4 @@
 
 #menuGrid .grid-canvas > div {
   background-color: #f8f8f8 !important;
-}
-
-#menuGrid {
-}
-
-.slick-row {
-  /* top: auto !important; */
 }

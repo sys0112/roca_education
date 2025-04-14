@@ -79,7 +79,7 @@
 						</div>
 						<div class="col-sm text-end" id="rowCnt02">총 0 건</div>
 					</div>
-					<div class="card mb-1">
+					<div class="card mb-1 warning-message">
 						  <p style="color: red;">- 판정방법이 합불제일 경우 합격기준 비율, 등급제일 경우 세부 등급기준표를 반드시 입력하여야 합니다. </p>
 						  <p>- 합불제 : 평가성적에 따라서 합격, 불합격 여부를 판정</p>
 						  <p>- 이수제 : 해당 과목 이수, 미이수 여부만을 판정 (배점이 없는 과목)</p>

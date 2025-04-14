@@ -1,17 +1,13 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+
 	<header>
+
 		<!-- <div class=""> -->
 		<nav class="">
-
-			<img src="${contextRoot}/resources/ncoa/images/logo.svg" alt="">
 			<!-- <div class="mobile-toggle-menu"><i class='bx bx-menu'></i>
 				</div> -->
 			<!-- <div class="offcanvas offcanvas-start" style="max-width: 80%" tabindex="-1" id="offcanvasNavbar"
 					aria-labelledby="offcanvasNavbarLabel">
-
-				
-
-
 				</div> -->
 			<!-- <div class="top-menu ms-auto" style="display: none;">
 					
@@ -40,9 +36,18 @@
 						</li>
 					</ul>
 				</div> -->
-			<div class="offcanvas-body-top-menu">
+			<div class="header-top-btn">
+				<button>개인성적조회</button>
+				<button>개인성적조회</button>
+				<button>개인성적조회</button>
+				<button>개인성적조회</button>
+				<button>개인성적조회</button>
+			</div>
+			<div class="offcanvas-body-top-menu" style="background-image: url('${contextRoot}/resources/ncoa/images/headerBackImg.png');
+			">
+				<div class="header-logo"><img src="${contextRoot}/resources/ncoa/images/logo.svg" alt=""></div>
 				<ul class="topMenuWrap" id="topMenu">
-					<!-- <li class="">
+					<li class="">
 						<a class="" href="javascript:;" data-bs-toggle="dropdown">
 							<div class=""></div>
 							<p class="menuText">메뉴 이름</p>
@@ -58,19 +63,125 @@
 								<a class="" href="javascript:selectMenuLeft('302', '학군단', '선발관리');">선발관리</a>
 							</li>
 						</ul>
-					</li> -->
+					</li>
 				</ul>
-			</div>
-			<div class=" logInfoWrap">
-				<div class="">
-					<img src="${contextRoot}/resources/ncoa/images/user.svg" alt="">
-					<p class="">${LoginUserVO.userNm}님</p>
-				</div>
-				<a class="" href="${contextRoot}/logout.do">
-					<img src="${contextRoot}/resources/ncoa/images/logout.svg" alt="">
-				</a>
+				<!-- <ul class="topMenuWrap" id="">
+					<li>
+						<a href="javascript:;" data-bs-toggle="dropdown">
+							<p class="menuText">공통</p>
+						</a>
+						<ul class="topInnerMenuWrap">
+							<li><a href="javascript:selectMenuLeft('951', '공통', '공통');">공통</a>
+							</li>
+							<li><a href="javascript:selectMenuLeft('952', '공통', '신청');">신청</a></li>
+						</ul>
+					</li>
+					<li>
+						<a href="javascript:;" data-bs-toggle="dropdown">
+							<p class="menuText">관리자</p>
+						</a>
+						<ul class="topInnerMenuWrap">
+							<li><a href="javascript:selectMenuLeft('101', '관리자', '시스템');">시스템</a>
+							</li>
+							<li><a href="javascript:selectMenuLeft('102', '관리자', '공통');">공통</a></li>
+						</ul>
+					</li>
+					<li>
+						<a href="javascript:;" data-bs-toggle="dropdown">
+							<p class="menuText">교육훈련</p>
+						</a>
+						<ul class="topInnerMenuWrap">
+							<li><a href="javascript:selectMenuLeft('201', '교육훈련', '교육·훈련');">교육·훈련</a>
+							</li>
+							<li><a href="javascript:selectMenuLeft('202', '교육훈련', '교육지원');">교육지원</a></li>
+							<li><a href="javascript:selectMenuLeft('203', '교육훈련', '선행학습');">선행학습</a></li>
+						</ul>
+					</li>
+					<li>
+						<a href="javascript:;" data-bs-toggle="dropdown">
+							<p class="menuText">학군단</p>
+						</a>
+						<ul class="topInnerMenuWrap">
+							<li><a href="javascript:selectMenuLeft('301', '학군단', '학군단');">학군단</a>
+							</li>
+							<li><a href="javascript:selectMenuLeft('302', '학군단', '선발관리');">선발관리</a></li>
+						</ul>
+					</li>
+					<li>
+						<a href="javascript:;" data-bs-toggle="dropdown">
+							<p class="menuText">평가</p>
+						</a>
+						<ul class="topInnerMenuWrap">
+							<li><a href="javascript:selectMenuLeft('401', '평가', '평가');">평가</a>
+							</li>
+						</ul>
+					</li>
+					<li>
+						<a href="javascript:;" data-bs-toggle="dropdown">
+							<p class="menuText">사관후보생</p>
+						</a>
+						<ul class="topInnerMenuWrap">
+							<li><a href="javascript:selectMenuLeft('503', '사관후보생', '입영훈련');">입영훈련</a>
+							</li>
+							<li><a href="javascript:selectMenuLeft('501', '사관후보생', '신상관리');">신상관리</a></li>
+							<li><a href="javascript:selectMenuLeft('502', '사관후보생', '후보생계좌관리');">후보생계좌관리</a></li>
+						</ul>
+					</li>
+					<li>
+						<a href="javascript:;" data-bs-toggle="dropdown">
+							<p class="menuText">임관</p>
+						</a>
+						<ul class="topInnerMenuWrap">
+							<li><a href="javascript:selectMenuLeft('601', '임관', '임관관리');">임관관리</a>
+							</li>
+						</ul>
+					</li>
+					<li>
+						<a href="javascript:;" data-bs-toggle="dropdown">
+							<p class="menuText">예비전력</p>
+						</a>
+						<ul class="topInnerMenuWrap">
+							<li><a href="javascript:selectMenuLeft('701', '예비전력', '관리자정보');">관리자정보</a>
+							</li>
+							<li><a href="javascript:selectMenuLeft('702', '예비전력', '교육생정보');">교육생정보</a></li>
+						</ul>
+					</li>
+					<li>
+						<a href="javascript:;" data-bs-toggle="dropdown">
+							<p class="menuText">학군단(사용자)</p>
+						</a>
+						<ul class="topInnerMenuWrap">
+							<li><a href="javascript:selectMenuLeft('804', '학군단(사용자)', '선발');">선발</a>
+							</li>
+							<li><a href="javascript:selectMenuLeft('803', '학군단(사용자)', '학군단');">학군단</a></li>
+							<li><a href="javascript:selectMenuLeft('806', '학군단(사용자)', '사관후보생');">사관후보생</a></li>
+							<li><a href="javascript:selectMenuLeft('802', '학군단(사용자)', '교육·훈련');">교육·훈련</a></li>
+							<li><a href="javascript:selectMenuLeft('805', '학군단(사용자)', '평가');">평가</a></li>
+							<li><a href="javascript:selectMenuLeft('807', '학군단(사용자)', '임관');">임관</a></li>
+						</ul>
+					</li>
+					<li>
+						<a href="javascript:;" data-bs-toggle="dropdown">
+							<p class="menuText">정보서비스</p>
+						</a>
+						<ul class="topInnerMenuWrap">
+							<li><a href="javascript:selectMenuLeft('903', '정보서비스', '사관후보생');">사관후보생</a>
+							</li>
+						</ul>
+					</li>
+				</ul> -->
 			</div>
 		</nav>
+		<div class=" logInfoWrap">
+			<div class="">
+				<img src="${contextRoot}/resources/ncoa/images/user.svg" alt="">
+				<p class="">${LoginUserVO.userNm}님</p>
+			</div>
+			<a class="" href="${contextRoot}/logout.do">
+				<img src="${contextRoot}/resources/ncoa/images/logout.svg" alt="">
+			</a>
+		</div>
+
 		<!-- </div> -->
 	</header>
 
@@ -124,7 +235,7 @@
 					}
 					if (resultList[i - 1].menuCd == "") {
 						html += `	<ul class="topInnerMenuWrap">\r`;
-						html += `		<li><a href="javascript:selectMenuLeft('` + resultList[i].eopmuCd + `', '` + gMenuNm1 + `', '` + resultList[i].menuNm + `');"><!--<i class='bx bx-pie-chart-alt' ></i>-->` + resultList[i].menuNm + `</a></li>\r`;
+						html += `		<li><a href="javascript:selectMenuLeft('` + resultList[i].eopmuCd + `', '` + gMenuNm1 + `', '` + resultList[i].menuNm + `');">` + resultList[i].menuNm + `</a></li>\r`;
 					} else {
 						html += `		<li><a href="javascript:selectMenuLeft('` + resultList[i].eopmuCd + `', '` + gMenuNm1 + `', '` + resultList[i].menuNm + `');">` + resultList[i].menuNm + `</a></li>\r`;
 					}
@@ -143,5 +254,21 @@
 
 			// 첫번째 업무영역 Left Menu 구성
 			selectMenuLeft(openBiz, "공통", "공통");
+			// 모든 메뉴 열기
+			document.querySelectorAll('.topMenuWrap > li').forEach(li => {
+				li.addEventListener('mouseenter', () => {
+					document.querySelectorAll('.topInnerMenuWrap').forEach(ul => {
+						ul.style.display = 'block';
+					});
+				});
+
+				li.addEventListener('mouseleave', () => {
+					document.querySelectorAll('.topInnerMenuWrap').forEach(ul => {
+						ul.style.display = 'none';
+					});
+				});
+			});
 		}
+
+
 	</script>
