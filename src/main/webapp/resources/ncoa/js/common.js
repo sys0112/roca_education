@@ -723,10 +723,10 @@ function SelectEditor(args) {
 function SelectFormatter(row, cell, value, columnDef, dataContext) {
 	// value에 해당하는 name 찾기
 	var obj;
-	obj = columnDef.dataSource.filter(function(e) {
-			return e.code == value;
-		  });
 	try {
+		obj = columnDef.dataSource.filter(function(e) {
+				return e.code == value;
+			  });
 		return obj[0].name;
 	} catch(e) {
 		return "";
@@ -793,15 +793,89 @@ function Select2Editor(args) {
 function Select2Formatter(row, cell, value, columnDef, dataContext) {
 	// value에 해당하는 name 찾기
 	var obj;
-	obj = columnDef.dataSource.filter(function(e) {
-			return e.code == value;
-		  });
 	try {
+		obj = columnDef.dataSource.filter(function(e) {
+				return e.code == value;
+			  });
 		return obj[0].name;
 	} catch(e) {
 		return "";
 	}
 }
+
+//==================================================
+// Row 데이터에 DataSource JSON 갖고 있는 Select 처리
+//==================================================
+function SelectEditorForRow(args) {
+    var $input;
+    var defaultValue;
+    var scope = this;
+    var calendarOpen = false;
+    this.keyCaptureList = [ Slick.keyCode.UP, Slick.keyCode.DOWN, Slick.keyCode.ENTER ];
+    this.init = function () {
+        $input = $("<select style='width: 100%;'></select>");
+        //$input.width(args.container.clientWidth);
+        PopulateSelect($input[0], JSON.parse(args.item.datasource), true);
+        $input.appendTo(args.container);
+        $input.focus().select();
+
+        $input.select2({
+            placeholder: '선택',
+			allowClear: false,
+			minimumResultsForSearch: Infinity,
+        });
+    };
+    this.destroy = function () {
+        $input.select2('close');
+        $input.select2('destroy');
+        $input.remove();
+    };
+    this.show = function () {
+    };
+    this.hide = function () {
+    };
+    this.position = function (position) {
+    };
+    this.focus = function () {
+        $input.select2('input_focus');
+    };
+    this.loadValue = function (item) {
+        defaultValue = item[args.column.field];
+        $input.val(defaultValue);
+        $input[0].defaultValue = defaultValue;
+        $input.trigger("change.select2");
+    };
+    this.serializeValue = function () {
+        return $input.val();
+    };
+    this.applyValue = function (item, state) {
+        item[args.column.field] = state;
+    };
+    this.isValueChanged = function () {
+        return (!($input.val() == "" && defaultValue == null)) && ($input.val() != defaultValue);
+    };
+    this.validate = function () {
+        return {
+            valid: true,
+            msg: null
+        };
+    };
+    this.init();
+}
+
+function SelectFormatterForRow(row, cell, value, columnDef, dataContext) {
+	// value에 해당하는 name 찾기
+	var obj;
+	try {
+		obj = JSON.parse(dataContext["datasource"]).filter(function(e) {
+				return e.code == value;
+			  });
+		return obj[0].name;
+	} catch(e) {
+		return "";
+	}
+}
+
 
 //==================================================
 // 정렬방향 판단 함수
