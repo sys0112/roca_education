@@ -1429,7 +1429,7 @@ function selectFormDataCallback(pageId,item) {
 	$(pageId).find("#gamjeomUse").prop("checked", item.gamjeomUse === 'Y');
 	$(pageId).find("#gamjeomUseNm").text(item.gamjeomUse === 'Y' ? '사용' : '미사용');
 
-
+ 
 	// 모든 체크박스 초기화
 	const checkboxes = $(pageId).find(".form-check-input");
 	checkboxes.prop('checked', false);
