@@ -701,7 +701,7 @@
 				enableColumnReorder: false,
 				forceFitColumns: false,
 				rowHeight: 25,
-				headerHeight: 25,
+				headerHeight: 30,
 				explicitInitialization: true  // 명시적 초기화 옵션 추가
 			};
 

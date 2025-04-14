@@ -469,7 +469,6 @@ $.fn.setNdaeCodeList = function(params) {
 	ajaxRequest(ajaxOption);
 }
 
-
 // 학군단, 분리학군단
 $.fn.sethakgunCodeList = function(params) {
 	var selectbox = $(this);
@@ -1168,7 +1167,7 @@ function setOnchangeListner(pageId){
 		$(pageId).find('#s_psJungdae').empty()
 		$(pageId).find('#s_psSodae').empty()
 		$(pageId).find('#s_psBundae').empty()
-		$(pageId).find('#s_psDaedae').append("<option value=''>전체</option>");
+		$(pageId).find('#s_psDaedae').append("<option value=''></option>");
 		$(pageId).find('#s_psDaedae').setNdaeCodeList({
 			labelField:'daedaeNm',
 			valueField:'daedaeCd',
@@ -1183,21 +1182,10 @@ function setOnchangeListner(pageId){
 
 	//중대 셀렉터 불러오기
 	function loadJungdae(){
-		// const param = {
-		// 	labelField:'daedaeNm',
-		// 	valueField:'daedaeCd',
-		// 	defaultValue:'',
-		// 	daedae_gb: '02',
-		// 	s_year: $(pageId).find("#s_year").val(),
-		// 	s_gwajeongGb: $(pageId).find("#s_gwajeongGb").val(),
-		// 	s_chasu: $(pageId).find("#s_hunryeonChasu").val(),
-		// 	s_psDaedae: $(pageId).find("#s_psDaedae").val()
-		// }
-		// console.log("jungdae param:",param);
 		$(pageId).find('#s_psJungdae').empty()
 		$(pageId).find('#s_psSodae').empty()
 		$(pageId).find('#s_psBundae').empty()
-		$(pageId).find('#s_psJungdae').append("<option value=''>전체</option>");
+		$(pageId).find('#s_psJungdae').append("<option value=''></option>");
 		$(pageId).find('#s_psJungdae').setNdaeCodeList({
 			labelField:'daedaeNm',
 			valueField:'daedaeCd',
@@ -1220,10 +1208,10 @@ function setOnchangeListner(pageId){
 			s_gwajeongGb: $(pageId).find("#s_gwajeongGb").val(),
 			s_psJungdae: $(pageId).find("#s_psJungdae").val()
 		}
-		console.log("sodae param:",param);
+		
 		$(pageId).find('#s_psSodae').empty()
 		$(pageId).find('#s_psBundae').empty()
-		$(pageId).find('#s_psSodae').append("<option value=''>전체</option>");
+		$(pageId).find('#s_psSodae').append("<option value=''></option>");
 		$(pageId).find('#s_psSodae').setNdaeCodeList({
 			labelField:'daedaeNm',
 			valueField:'daedaeCd',
@@ -1238,7 +1226,7 @@ function setOnchangeListner(pageId){
 	//분대 셀렉터 불러오기
 	function loadBundae(){
 		$(pageId).find('#s_psBundae').empty()
-		$(pageId).find('#s_psBundae').append("<option value=''>전체</option>");
+		$(pageId).find('#s_psBundae').append("<option value=''></option>");
 		$(pageId).find('#s_psBundae').setNdaeCodeList({
 			labelField:'daedaeNm',
 			valueField:'daedaeCd',
@@ -1396,23 +1384,34 @@ function subjectSelectClickEvent(pageId){
 	});
 }
 
-function showInputForm(pageId,panjeongMethod){
-	// 먼저 모든 폼 숨기기
-	hideInputForm(pageId)
-	// 선택된 폼만 보이기
-	if(panjeongMethod == "01"){
-		$(pageId).find("#scoreForm").css("visibility", "visible").find("*").css("visibility", "visible")
-	}else if(panjeongMethod == "02"){
-		$(pageId).find("#gradeForm").css("visibility", "visible").find("*").css("visibility", "visible")
-	}else if(panjeongMethod == "03"){
-		$(pageId).find("#standardForm").css("visibility", "visible").find("*").css("visibility", "visible")
-	}else if(panjeongMethod == "04"){
-		$(pageId).find("#plusMinusForm").css("visibility", "visible").find("*").css("visibility", "visible")
+function showInputForm(pageId, inputMethod) {
+	hideInputForm(pageId);
+
+	let targetId = null;
+	if (inputMethod == "01") targetId = "#scoreForm";
+	else if (inputMethod == "02") targetId = "#gradeForm";
+	else if (inputMethod == "03") targetId = "#standardForm";
+
+	if (targetId) {
+		$(pageId).find(targetId).css("display", "").css("visibility", "visible").find("*").each(function () {
+			const originalDisplay = $(this).data("original-display");
+			$(this).css("display", originalDisplay || "");
+		});
 	}
 }
 
-function hideInputForm(pageId){
-	$(pageId).find("#scoreForm, #gradeForm, #standardForm, #plusMinusForm").css("visibility", "hidden").find("*").css("visibility", "hidden");
+function hideInputForm(pageId) {
+	$(pageId).find("#scoreForm, #gradeForm, #standardForm").each(function () {
+		// 자식 요소들의 원래 display 값을 저장
+		$(this).find("*").each(function () {
+			const currentDisplay = $(this).css("display");
+			if (currentDisplay !== "none") {
+				$(this).data("original-display", currentDisplay);
+			}
+			$(this).css("display", "none");
+		});
+		$(this).css("visibility", "hidden");
+	});
 }
 
 //세부과제 목록 BOX 그리기
