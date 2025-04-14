@@ -42,22 +42,23 @@
 				      </select>
 				    </div>
 				    <div class="d-flex align-items-center gap-2 flex-fill">
-				      <input type="text" class="form-control form-control-sm text-center" name="s_gwamokCd" id="s_gwamokCd" title="과목코드" style="width: 200px;">
+				      <input type="text" class="form-control form-control-sm text-center" name="s_gwamokCd" id="s_gwamokCd" title="과목코드" style="width: 200px;" placeholder="과목코드 입력">
 				      <button type="button" class="btn btn-sm btn-outline-primary" id="btnSelect02">
 				        <i class="bx bx-search"></i>
 				      </button>
-				      <input type="text" class="form-control form-control-sm text-center" name="s_gwamokNm" id="s_gwamokNm" style="width: 200px;">
+				      <input type="text" class="form-control form-control-sm text-center" name="s_gwamokNm" id="s_gwamokNm" style="width: 200px;" placeholder="과목명 입력">
 				    </div>
 				  </div>
 				
-				  <!-- 두 번째 줄 -->
-				  <div class="d-flex flex-row align-items-center flex-wrap gap-2 w-100">
-				    <div class="col-4 d-flex gap-2">
-				      <select class="form-select form-select-sm" name="s_hunryeonChasu" id="s_hunryeonChasu" title="훈련명 선택">
-				        <option value="" disabled selected hidden>훈련명</option>
-				      </select>
-				    </div>
-				  </div>
+				  <!-- 훈련명 셀렉트박스 길이 조절 -->
+					<div class="d-flex align-items-center gap-2">
+					  <label for="s_hunryeonChasu" class="form-label mb-0" style="white-space: nowrap;">훈련명:</label>
+					  <select class="form-select form-select-sm" name="s_hunryeonChasu" id="s_hunryeonChasu" title="훈련명 선택" style="width: 200px;">
+					    <option value="" disabled selected hidden>훈련명</option>
+					  </select>
+					</div>
+
+				  
 			</div>   
 			<!-- 조회 버튼 영역 -->
 			<div class="d-flex align-items-start">
@@ -215,10 +216,61 @@ $(document).ready(function() {
 
 
 	
+	var selectedPeriodChangeData = {};
+	
+	
+	// 버튼 클릭 시 daedaeNm 출력
+	$(document).on('click', '.btn-period-change', function() {
+		 const rowIndex = $(this).data('row');
+	     selectedRowIndex = rowIndex;
+	     selectedParentRowIndex = assessmentStatusSubmitTask.data02[rowIndex].parentRowIndex;
+
+	     const rowData = assessmentStatusSubmitTask.data02[rowIndex];
+	    // 선택된 값 저장
+	    selectedPeriodChangeData = {
+	    	psDaedae: rowData.psDaedae,
+	        nyeondo: assessmentStatusSubmitTask.grid01.data.items[rowData.parentRowIndex].nyeondo,
+	        gwajeongGb: assessmentStatusSubmitTask.grid01.data.items[rowData.parentRowIndex].gwajeongGb,
+	        chasu: assessmentStatusSubmitTask.grid01.data.items[rowData.parentRowIndex].chasu,
+	        gwamokCd: assessmentStatusSubmitTask.grid01.data.items[rowData.parentRowIndex].gwamokCd,
+	        gwajeCd: assessmentStatusSubmitTask.grid01.data.items[rowData.parentRowIndex].gwajeCd,
+	        sebuGwajeCd: assessmentStatusSubmitTask.grid01.data.items[rowData.parentRowIndex].sebuGwajeCd
+	    };
+	
+	    console.log("클릭한 행의 selectedPeriodChangeData999:", selectedPeriodChangeData);
+	    
+	    // 모달 열기
+	    $('#seongjuckDateChangeModal').modal('show');
+	});
+
+	
+	$(document).on('click', '.row-checkbox', function() {
+	    var rowIndex = $(this).data('row');
+	    var rowData = assessmentStatusSubmitTask.data02[rowIndex];
+
+	    console.log("✔ 클릭한 행의 데이터:", rowData);
+	    
+	    selectedPeriodChangeData = {
+	    	psDaedae: rowData.psDaedae,
+	        nyeondo: assessmentStatusSubmitTask.grid01.data.items[rowData.parentRowIndex].nyeondo,
+	        gwajeongGb: assessmentStatusSubmitTask.grid01.data.items[rowData.parentRowIndex].gwajeongGb,
+	        chasu: assessmentStatusSubmitTask.grid01.data.items[rowData.parentRowIndex].chasu,
+	        gwamokCd: assessmentStatusSubmitTask.grid01.data.items[rowData.parentRowIndex].gwamokCd,
+	        gwajeCd: assessmentStatusSubmitTask.grid01.data.items[rowData.parentRowIndex].gwajeCd,
+	        sebuGwajeCd: assessmentStatusSubmitTask.grid01.data.items[rowData.parentRowIndex].sebuGwajeCd
+	    };
+		
+		console.log("클릭한 행의 selectedPeriodChangeData919:", selectedPeriodChangeData);
+	});
+	
+	
+	
 	function dateFormatter(yyyyMMdd) {
 	    if (!yyyyMMdd) return "";
 	    return yyyyMMdd.replace(/(\d{4})(\d{2})(\d{2})/, "$1-$2-$3");
 	}
+
+
 
 
 

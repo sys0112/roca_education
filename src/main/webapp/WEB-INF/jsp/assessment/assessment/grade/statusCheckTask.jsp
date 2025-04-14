@@ -51,25 +51,12 @@
 				    </div>
 				  </div>
 				
-				  <!-- 두 번째 줄 -->
-				  <div class="d-flex flex-row align-items-center flex-wrap gap-2 w-100">
-				    <div class="col-4 d-flex gap-2">
-				      <select class="form-select form-select-sm" name="s_hunryeonChasu" id="s_hunryeonChasu" title="훈련명 선택">
-				        <option value="" disabled selected hidden>훈련명</option>
-				      </select>
-				    </div>
-				     <!-- <div class="col-4 d-flex gap-2">
-				      <select class="form-select form-select-sm" name="s_gwonyeokGb" id="s_gwonyeokGb" title="권역구분 선택">
-				        <option value="" disabled selected hidden>권역구분</option>
-				      </select>
-				    </div>
-				     <div class="col-md-1 d-flex align-items-center gap-2">
-						<label class="form-label text-nowrap" style="margin-bottom: 0;">학군단</label>
-						<select class="form-select form-select-sm" name="s_hakgundanCd" id="s_hakgundanCd" title="학군단 선택">
-				        	<option value="" disabled selected hidden>권역구분</option>
-				        </select>
-					</div> -->
-				  </div>
+				  <div class="d-flex align-items-center gap-2">
+					  <label for="s_hunryeonChasu" class="form-label mb-0" style="white-space: nowrap;">훈련명:</label>
+					  <select class="form-select form-select-sm" name="s_hunryeonChasu" id="s_hunryeonChasu" title="훈련명 선택" style="width: 200px;">
+					    <option value="" disabled selected hidden>훈련명</option>
+					  </select>
+					</div>
 			</div>   
 			<!-- 조회 버튼 영역 -->
 			<div class="d-flex align-items-start">

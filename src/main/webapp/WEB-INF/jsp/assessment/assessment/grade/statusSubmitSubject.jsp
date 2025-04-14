@@ -50,14 +50,12 @@
 				    </div>
 				  </div>
 				
-				  <!-- 두 번째 줄 -->
-				  <div class="d-flex flex-row align-items-center flex-wrap gap-2 w-100">
-				    <div class="col-4 d-flex gap-2">
-				      <select class="form-select form-select-sm" name="s_hunryeonChasu" id="s_hunryeonChasu" title="훈련명 선택">
-				        <option value="" disabled selected hidden>훈련명</option>
-				      </select>
-				    </div>
-				  </div>
+				  <div class="d-flex align-items-center gap-2">
+					  <label for="s_hunryeonChasu" class="form-label mb-0" style="white-space: nowrap;">훈련명:</label>
+					  <select class="form-select form-select-sm" name="s_hunryeonChasu" id="s_hunryeonChasu" title="훈련명 선택" style="width: 200px;">
+					    <option value="" disabled selected hidden>훈련명</option>
+					  </select>
+					</div>
 			</div>   
 			<!-- 조회 버튼 영역 -->
 			<div class="d-flex align-items-start">
@@ -213,55 +211,7 @@ $(document).ready(function() {
 //}
 
 
-	// 수정
-	var selectedPeriodChangeData = {};
 	
-	let selectedRowIndex = null;
-	let selectedParentRowIndex = null;
-	
-	// 버튼 클릭 시 daedaeNm 출력
-	$(document).on('click', '.btn-period-change', function() {
-		 const rowIndex = $(this).data('row');
-	     selectedRowIndex = rowIndex;
-	     selectedParentRowIndex = assessmentStatusSubmitTask.data02[rowIndex].parentRowIndex;
-
-	     const rowData = assessmentStatusSubmitTask.data02[rowIndex];
-	    // 선택된 값 저장
-	    selectedPeriodChangeData = {
-	    	psDaedae: rowData.psDaedae,
-	        nyeondo: assessmentStatusSubmitTask.grid01.data.items[rowData.parentRowIndex].nyeondo,
-	        gwajeongGb: assessmentStatusSubmitTask.grid01.data.items[rowData.parentRowIndex].gwajeongGb,
-	        chasu: assessmentStatusSubmitTask.grid01.data.items[rowData.parentRowIndex].chasu,
-	        gwamokCd: assessmentStatusSubmitTask.grid01.data.items[rowData.parentRowIndex].gwamokCd,
-	        gwajeCd: assessmentStatusSubmitTask.grid01.data.items[rowData.parentRowIndex].gwajeCd,
-	        sebuGwajeCd: assessmentStatusSubmitTask.grid01.data.items[rowData.parentRowIndex].sebuGwajeCd
-	    };
-	
-	    console.log("클릭한 행의 selectedPeriodChangeData999:", selectedPeriodChangeData);
-	    
-	    // 모달 열기
-	    $('#seongjuckDateChangeModal').modal('show');
-	});
-
-	
-	$(document).on('click', '.row-checkbox', function() {
-	    var rowIndex = $(this).data('row');
-	    var rowData = assessmentStatusSubmitTask.data02[rowIndex];
-
-	    console.log("✔ 클릭한 행의 데이터:", rowData);
-	    
-	    selectedPeriodChangeData = {
-	    	psDaedae: rowData.psDaedae,
-	        nyeondo: assessmentStatusSubmitTask.grid01.data.items[rowData.parentRowIndex].nyeondo,
-	        gwajeongGb: assessmentStatusSubmitTask.grid01.data.items[rowData.parentRowIndex].gwajeongGb,
-	        chasu: assessmentStatusSubmitTask.grid01.data.items[rowData.parentRowIndex].chasu,
-	        gwamokCd: assessmentStatusSubmitTask.grid01.data.items[rowData.parentRowIndex].gwamokCd,
-	        gwajeCd: assessmentStatusSubmitTask.grid01.data.items[rowData.parentRowIndex].gwajeCd,
-	        sebuGwajeCd: assessmentStatusSubmitTask.grid01.data.items[rowData.parentRowIndex].sebuGwajeCd
-	    };
-		
-		console.log("클릭한 행의 selectedPeriodChangeData919:", selectedPeriodChangeData);
-	});
 	
 	
 	
