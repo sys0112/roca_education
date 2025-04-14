@@ -277,8 +277,8 @@
 					assessmentInqueryIndivisual.gwajeCd = item.gwajeCd;
 					assessmentInqueryIndivisual.sebuGwajeCd = item.sebuGwajeCd;
 					assessmentInqueryIndivisual.candidatorType = item.candidatorType;
-					assessmentInqueryIndivisual.drawRank(item);
-					sebuSubjectOnclickEvent('#assessmentInqueryIndivisual',item);	
+					assessmentInqueryIndivisual.selectRank(item);
+					selectFormDataCallback('#assessmentInqueryIndivisual',item);	
 				}
 			});
 		},
@@ -500,7 +500,7 @@
 			};
 			ajaxRequest(ajaxOption);
 		},
-		drawRank : function(item) {
+		selectRank : function(item) {
 			var ajaxOption = {
 				url : contextRoot + "/assessment/assessment/standard/registerChecklist/selectRankList.do",
 				data : {
@@ -512,13 +512,13 @@
 					sebuGwajeCd : item.sebuGwajeCd
 				},
 				success : function(responseData) {
-					assessmentInqueryIndivisual.drawRankCallback(responseData, responseData.resultList || []);
+					assessmentInqueryIndivisual.selectRankCallback(responseData, responseData.resultList || []);
 				}
 			};
 			ajaxRequest(ajaxOption);
 		},
 
-		drawRankCallback : function(responseData, resultList) {
+		selectRankCallback : function(responseData, resultList) {
 			// console.log("rank item:", resultList);
 			assessmentInqueryIndivisual.initGrid02(resultList);   // resultList를 넘겨야 함
 

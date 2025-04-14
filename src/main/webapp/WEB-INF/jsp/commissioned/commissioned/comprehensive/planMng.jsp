@@ -265,11 +265,33 @@ var commissionedPlanMng = {
 	// Form 요소 변경사항 그리드에 반영
 	//---------------------------------------------------
 	formDataToGrid : function() {
-		// 해당 데이터의 stat="R" 이면 "U"로 변경
-		if ($('#commissionedPlanMng').find('#detailForm').find('#stat').val() == "R") $('#commissionedPlanMng').find('#detailForm').find('#stat').val('U');
+		const form = $('#commissionedPlanMng').find('#detailForm');
+		const id = form.find('#id').val();
+		// 그리드01 현재 Row
+		const activeRow01 = commissionedPlanMng.grid01.activeRow;
+		const originalItem = commissionedPlanMng.grid01.data.items[activeRow01];
+		const formData = form.serializeFormData();
+		if (!originalItem) return;  // 방어코드
 
-		commissionedPlanMng.dataView01.updateItem($('#commissionedPlanMng').find('#detailForm').find('#id').val() , $('#commissionedPlanMng').find('#detailForm').serializeFormData());
-		commissionedPlanMng.grid01.render();
+		// 실제 변경사항이 있는지 비교
+		let hasChanged = false;
+		for (let key in formData) {
+			if (formData.hasOwnProperty(key)) {
+				if ((formData[key] || "") != (originalItem[key] || "")) {
+					hasChanged = true;
+					break;
+				}
+			}
+		}
+
+		if (hasChanged) {
+			// stat은 form에서 변경하지 말고 직접 수정
+			formData.stat = (originalItem.stat === "R") ? "U" : originalItem.stat;
+			formData.id = id;
+
+			commissionedPlanMng.dataView01.updateItem(id, formData);
+			commissionedPlanMng.grid01.invalidate();
+		}
 	},
 	
 	//---------------------------------------------------
@@ -666,7 +688,8 @@ var commissionedPlanMng = {
 		var data = [], dataDetail = [];
 		if (!commissionedPlanMng.checkValid02(data)) return;
         if (!commissionedPlanMng.checkValid03(dataDetail)) return;
-		
+		console.log("data",data);
+		console.log("dataDetail",dataDetail);
 		if ((data.length + dataDetail.length) == 0) {
 			warningModal.show("확인", "저장할 데이터가 없습니다.");
 			return;
@@ -706,6 +729,7 @@ var commissionedPlanMng = {
 		// 그리드01 현재 Row
 		var activeRow01 = commissionedPlanMng.grid01.activeRow;
 		var items = commissionedPlanMng.grid01.data.items;
+		console.log("items : ",items);
 		if (items[activeRow01].stat == "C" || items[activeRow01].stat == "U") {
 			// 평가명
 			if (items[activeRow01].pyeonggaNm == null || items[activeRow01].pyeonggaNm.trim() === "") {

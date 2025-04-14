@@ -17,7 +17,7 @@ import kr.mil.ncoa.common.vo.ReturnHashMap;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
-@Service("assessmentInqueryIndivisualService")
+@Service("assessmentInqueryIndivisual")
 public class InqueryIndivisualService {
 
     @Autowired

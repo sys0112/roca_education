@@ -22,7 +22,7 @@ import kr.mil.ncoa.assessment.assessment.grade.service.RegisterOncampusService;
 @Controller
 public class RegisterOncampusController {
 
-    @Resource(name = "assessmentRegisterOncampusService")
+    @Resource(name = "assessmentRegisterOncampus")
     private RegisterOncampusService registerOncampusService;
 
     @Resource(name = "CommonService")
@@ -46,42 +46,57 @@ public class RegisterOncampusController {
         return "assessment/assessment/grade/registerOncampus";
     }
 
-    // 권역구분 목록 조회
-    @RequestMapping(value = "/assessment/assessment/grade/registerOncampus/selectGunyeokList.do")
-    @ResponseBody
-    public ReturnHashMap selectGunyeokList(ParamMap paramMap, HttpServletRequest request) throws Exception {
-        // 사용자권한 처리
-        // Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
-        // if (!isAuthenticated) {
-        //     throw new Exception("세션이 종료되었습니다.");
-        // }
+    @RequestMapping(value ="/assessment/assessment/grade/registerOncampus/selectSubjectList.do")
+	public @ResponseBody ReturnHashMap selectSubjectList(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
 
-        return registerOncampusService.selectGunyeokList(paramMap);
-    }
+		resultMap = registerOncampusService.selectSubjectList(paramMap);
 
-    // 학군단 목록 조회
-    @RequestMapping(value = "/assessment/assessment/grade/registerOncampus/selectHakgundanList.do")
-    @ResponseBody
-    public ReturnHashMap selectHakgundanList(ParamMap paramMap, HttpServletRequest request) throws Exception {
-        // 사용자권한 처리
-        // Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
-        // if (!isAuthenticated) {
-        //     throw new Exception("세션이 종료되었습니다.");
-        // }
+		return resultMap;
+	}
 
-        return registerOncampusService.selectHakgundanList(paramMap);
-    }
-    
-    
-    @RequestMapping(value = "/assessment/assessment/grade/registerOncampus/selectCandidatorList.do")
-    @ResponseBody
-    public ReturnHashMap selectCandidatorList(ParamMap paramMap, HttpServletRequest request) throws Exception {
-        // 사용자권한 처리
-        // Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
-        // if (!isAuthenticated) {
-        //     throw new Exception("세션이 종료되었습니다.");
-        // }
+	@RequestMapping(value ="/assessment/assessment/grade/registerOncampus/selectRankList.do")
+	public @ResponseBody ReturnHashMap selectRankList(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
 
-        return registerOncampusService.selectCandidatorList(paramMap);
-    }
+		resultMap = registerOncampusService.selectRankList(paramMap);
+
+		return resultMap;
+	}
+
+	@RequestMapping(value ="/assessment/assessment/grade/registerOncampus/selectFormData.do")
+	public @ResponseBody ReturnHashMap selectFormData(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		resultMap = registerOncampusService.selectFormData(paramMap);
+
+		return resultMap;
+	}
+
+	@RequestMapping(value ="/assessment/assessment/grade/registerOncampus/selectBajeomList.do")
+	public @ResponseBody ReturnHashMap selectBajeomList(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		resultMap = registerOncampusService.selectBajeomList(paramMap);
+
+		return resultMap;
+	}
+
+	@RequestMapping(value ="/assessment/assessment/grade/registerOncampus/selectGradeList.do")
+	public @ResponseBody ReturnHashMap selectGradeList(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		resultMap = registerOncampusService.selectGradeList(paramMap);
+
+		return resultMap;
+	}
+
+	@RequestMapping(value ="/assessment/assessment/grade/registerOncampus/selectStandardList.do")
+	public @ResponseBody ReturnHashMap selectStandardList(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		resultMap = registerOncampusService.selectStandardList(paramMap);
+
+		return resultMap;
+	}
 }

@@ -308,19 +308,23 @@ var commissionedPeopleMng = {
 			  	{id: "no"				,name: "No."	,field: "no"				,maxWidth: 40	,cssClass: "text-center",resizable: false	,sortable: false},
 			  	{id: "gwajeongNm"		,name: "과정"		,field: "gwajeongNm"		,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false},
 			  	{id: "gjsu"				,name: "기수"		,field: "gjsu"				,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false},
-			  	{id: "sagwanNo"			,name: "후보생번호",field: "sagwanNo"			,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false},
-			  	{id: "knme"				,name: "성명"		,field: "knme"				,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false},
+			  	{id: "sagwanNo"			,name: "후보생번호",field: "sagwanNo"			,minWidth: 100	,cssClass: ""			,resizable: true	,sortable: false},
+			  	{id: "knme"				,name: "성명"		,field: "knme"				,minWidth: 80	,cssClass: ""			,resizable: true	,sortable: false},
 			  	{id: "sexNm"			,name: "성별"		,field: "sexNm"				,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false},
-			  	{id: "birthDt"			,name: "생년원일"	,field: "birthDt"			,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false},
-			  	{id: "ipgyoSangtaeNm"	,name: "입교상태"	,field: "ipgyoSangtaeNm"	,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false},
-			  	{id: "jeomsu"			,name: "점수"		,field: "jeomsu"			,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false},
-			  	{id: "avgJeomsu"		,name: "학급평균"	,field: "avgJeomsu"			,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false},
+			  	{id: "birthDt"			,name: "생년원일"	,field: "birthDt"			,minWidth: 80	,cssClass: ""			,resizable: true	,sortable: false},
+			  	{id: "ipgyoSangtaeNm"	,name: "입교상태"	,field: "ipgyoSangtaeNm"	,minWidth: 80	,cssClass: ""			,resizable: true	,sortable: false},
+			  	{id: "jeomsu"			,name: "점수"		,field: "jeomsu"			,minWidth: 80	,cssClass: ""			,resizable: true	,sortable: false},
+			  	{id: "avgJeomsu"		,name: "학급평균"	,field: "avgJeomsu"			,minWidth: 80	,cssClass: ""			,resizable: true	,sortable: false, 
+			  		formatter: function(row, cell, value, columnDef, dataContext) {
+			  	    if (value == null || value === "") return "";
+			  	    return parseFloat(value).toFixed(2);  // 소수점 둘째 자리까지 고정
+			  	  }},
 			  	{id: "sunwi"			,name: "서열"		,field: "sunwi"				,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false},
 			  	{id: "totInwon"			,name: "총원"		,field: "totInwon"			,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false},
 			  	columnDef,
-			  	{id: "gyeolgwaGb"		,name: "수료결과"	,field: "gyeolgwaGb"		,minWidth:  80	,cssClass: "text-center",resizable: false	,sortable: false,columnGroup: "수료정보"	,columnGroupText: "수료정보"		,headerColspan: true,editor: SelectEditor,		formatter: SelectFormatter	,dataSource: commissionedPeopleMng.gyeolgwaList},
-			  	{id: "bigo"				,name: "비고"		,field: "bigo"			,minWidth:  60	,cssClass: ""			,resizable: true	,sortable: false	,columnGroup: "수료정보"	,columnGroupText: "수료정보"		,headerColspan: true,editor: Slick.Editors.Text},
-			  	{id: "suryoDt"			,name: "수료일자"	,field: "suryoDt"			,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false,columnGroup: "수료정보"	,columnGroupText: "수료정보"		,headerColspan: true},
+			  	{id: "gyeolgwaGb"		,name: "수료결과"	,field: "gyeolgwaGb"		,minWidth:  100	,cssClass: "text-center",resizable: false	,sortable: false,columnGroup: "수료정보"	,columnGroupText: "수료정보"		,headerColspan: true,editor: SelectEditor,		formatter: SelectFormatter	,dataSource: commissionedPeopleMng.gyeolgwaList},
+			  	{id: "bigo"				,name: "비고"		,field: "bigo"			,minWidth:  100	,cssClass: ""			,resizable: true	,sortable: false	,columnGroup: "수료정보"	,columnGroupText: "수료정보"		,headerColspan: true,editor: Slick.Editors.Text},
+			  	{id: "suryoDt"			,name: "수료일자"	,field: "suryoDt"			,minWidth: 100	,cssClass: ""			,resizable: true	,sortable: false,columnGroup: "수료정보"	,columnGroupText: "수료정보"		,headerColspan: true},
 			];
 			
 			// instantiate SlickGrid and SlickDataView
@@ -421,6 +425,11 @@ var commissionedPeopleMng = {
 		// 리스트 조회
 		//---------------------------------------------------
 		selectList01 : function() {
+			// 훈련차수
+			if ($('#commissionedPeopleMng').find('#s_hunryeonChasu').val() == null || $('#commissionedPeopleMng').find('#s_hunryeonChasu').val() == 0) {
+				warningModal.show("확인", "훈련차수를 선택하세요.");
+				return;
+			}
 			var ajaxOption = {
 					url : contextRoot + "/commissioned/commissioned/completion/peopleMng/selectSuryoList.do",
 					data : {
@@ -439,7 +448,6 @@ var commissionedPeopleMng = {
 			commissionedPeopleMng.initGrid01();
 			
 			commissionedPeopleMng.data01 = resultList;
-			
 			// stat, id, No. 설정
 			for (var i = 0; i < commissionedPeopleMng.data01.length; i++){
 				commissionedPeopleMng.data01[i].stat 	= "R";
@@ -514,8 +522,8 @@ var commissionedPeopleMng = {
 			// 변경사항 반영
 			commissionedPeopleMng.grid01.getEditController().commitCurrentEdit();
 
-			var data = commissionedPeopleMng.grid01.data.items;
-			//if (!commissionedPeopleMng.checkValid01(data)) return;
+			var data = [];
+			if (!commissionedPeopleMng.checkValid01(data)) return;
 			if (data.length == 0) {
 				warningModal.show("확인", "저장할 데이터가 없습니다.");
 				return;
@@ -541,6 +549,27 @@ var commissionedPeopleMng = {
 			} else {
 				dangerModal.show("확인", responseData.resultMsg);
 			}
+		},
+		//---------------------------------------------------
+		// 데이터 유효성 체크
+		//---------------------------------------------------
+		checkValid01 : function(data) {
+			var items = commissionedPeopleMng.grid01.data.items;
+			for (var i = 0; i < items.length; i++) {
+				commissionedPeopleMng.grid01.scrollRowIntoView((items.length - (commissionedPeopleMng.pagination01._options.itemsPerPage * (commissionedPeopleMng.pagination01._getLastPage() - 1))) - 1);
+				commissionedPeopleMng.grid01.setActiveCell((commissionedPeopleMng.dataView01.items.length - (commissionedPeopleMng.pagination01._options.itemsPerPage * (commissionedPeopleMng.pagination01._getLastPage() - 1))) - 1, 1);
+
+				var activePage = parseInt(i / commissionedPeopleMng.pagination01._options.itemsPerPage) + 1;
+				var activeRow = i % commissionedPeopleMng.pagination01._options.itemsPerPage;
+				
+				if (items[i].stat == "C" || items[i].stat == "U") {
+					
+					
+					data.push(items[i]);
+				}
+			}
+			
+			return true;
 		},
 		
 		//---------------------------------------------------

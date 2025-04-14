@@ -63,6 +63,9 @@
 	<!-- 기간변경 검색 모달 -->
 	<jsp:include page="../common/popup/seongjuckDateChangePopup.jsp" />
 	
+	<!-- 교육대대 검색 모달(소대 선택용) -->
+	<jsp:include page="../common/popup/searchBattalionPopup.jsp" />
+
 	<!-- 로딩중 모달 -->
 	<div class="modal fade show preLoader" id="preLoader" tabindex="-1" style="display: none;">
 	    <div class="modal-dialog modal-dialog-centered modal-lg justify-content-center align-items-center flex-column">

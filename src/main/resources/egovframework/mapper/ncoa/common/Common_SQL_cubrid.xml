@@ -88,6 +88,7 @@
 		select *
 		from (select  	CS.USER_ID 														 as USER_ID
 				       ,CS.USER_GB 														 as USER_GB
+				       ,(select CODE_NM from CS_COMMON_C where DAE_CD='EE070' and SO_CD=CS.USER_GB) as USER_GB_NM
 				       ,CS.USER_NM 														 as USER_NM
 				       ,CS.GUNBEON 														 as GUNBEON
 				       ,CS.JUMIN_NO 													 as JUMIN_NO
@@ -125,6 +126,7 @@
 				 union all
 				 select  CO.USER_ID 													 as USER_ID
 				        ,CO.USER_GB 													 as USER_GB
+				        ,(select CODE_NM from CS_COMMON_C where DAE_CD='EE070' and SO_CD=CO.USER_GB) as USER_GB_NM
 				        ,CO.USER_NM 													 as USER_NM
 				        ,'' 														 	 as GUNBEON
 				        ,'' 													 	 	 as JUMIN_NO
@@ -420,6 +422,40 @@
 		and A.GWAJEONG_GB = #{s_gwajeongGb}
 		and A.CHASU = #{s_chasu}
 		and substr(A.HIGH_CD, 1, 2) = #{s_psDaedae}
+		order by DAEDAE_CD
+	</select>
+	
+	<!-- 대대 리스트 가져오기(대대 검색 팝업창)(소대 선택용) -->
+	<select id="selectSodaeList" parameterType="map" resultType="egovMap">
+		select distinct DAEDAE_CD 	as DAEDAE_CD
+				,	DAEDAE_GB		as DAEDAE_GB
+				,	(select CODE_NM from CS_COMMON_C where DAE_CD = 'EE060' and SO_CD = DAEDAE_GB) as DAEDAE_GB_NM
+				, 	DAEDAE_NM		as DAEDAE_NM
+				,  	DAEDAE_NM_F		as DAEDAE_NM_F
+				,(
+				select CONCAT('[', GROUP_CONCAT(
+										CONCAT('{',
+										'"code":"', DAEDAE_CD, '"',
+										',"name":"', DAEDAE_NM, '"}')
+									), ']')
+				  from (
+						select DAEDAE_CD, DAEDAE_NM
+						from AA_DAEDAE_M
+						where 1=1
+						and DAEDAE_GB = '04'
+						and NYEONDO = A.NYEONDO
+						and GWAJEONG_GB = A.GWAJEONG_GB
+						and CHASU = A.CHASU
+						and HIGH_CD = decode(A.DAEDAE_GB, '03', A.DAEDAE_CD, '')
+				  ) 
+				) as DATASOURCE	/* 분대 datasource */
+		from AA_DAEDAE_V A
+		where 1=1
+		and DAEDAE_GB in ('01', '02', '03')
+		and NYEONDO = #{s_nyeondo}
+		and GWAJEONG_GB = #{s_gwajeongGb}
+		and CHASU = #{s_chasu}
+		and DAEDAE_CD like substr(#{s_daedaeCd},1,2) ||'%'
 		order by DAEDAE_CD
 	</select>
 	

@@ -32,40 +32,60 @@
 
 	<!-- 검색 영역 -->
 	<div class="card mb-1">
-		<div class="card-body d-flex flex-row gap-4" style="padding: 8px;">
+		<div class="card-body d-flex flex-row gap-4 w-40" style="padding: 8px;">
 			<!-- 좌측 -->
-			<div class="d-flex flex-column align-items-left gap-2">
+			<div class="d-flex flex-column align-items-left gap-2" style="width: 40%;">
 				<!-- 윗줄 -->
-				<div class="d-flex flex-column gap-2 w-80">
-					<div
-						class="d-flex flex-row align-items-center flex-wrap gap-2 w-100">
+				<div class="d-flex flex-column gap-2">
+					<div class="d-flex flex-row align-items-center flex-wrap gap-2 w-100">
 						<div class="col-4 d-flex gap-2">
-							<input type="number" size="4" maxlength="4" value="${SYSDATE.substring(0, 4)}" class="form-control form-control-sm text-center" name="s_year" id="s_year" title="연도 입력" />
-							<select class="form-select form-select-sm" name="s_gwajeongGb" id="s_gwajeongGb" title="과정구분 선택">
+							<label for="s_year" class="form-label d-flex align-items-center justify-content-center" style="width:250px; margin-bottom:0;">훈련연도</label>
+							<input type="number" size="4" maxlength="4"
+								value="${SYSDATE.substring(0, 4)}"
+								class="form-control form-control-sm text-center" name="s_year"
+								id="s_year" title="연도 입력" /> 
+							<label for="s_gwajeongGb" class="form-label d-flex align-items-center justify-content-center" style="width:250px; margin-bottom:0;">과정구분</label>
+							<select
+							class="form-select form-select-sm" name="s_gwajeongGb"
+							id="s_gwajeongGb" title="과정구분 선택">
 							</select>
 						</div>
 						<div class="d-flex align-items-center gap-2 flex-fill">
-							<input type="text" class="form-control form-control-sm" name="s_userId" id="s_userId" placeholder="사용자 아이디" title="사용자 아이디">
-							<button type="button" class="btn btn-sm btn-outline-primary" id="btnSelect01">
+							<label for="s_userId" class="form-label d-flex align-items-center justify-content-center" style="width:70px; margin-bottom:0;">사용자</label>
+							<input type="text" class="form-control form-control-sm"
+								name="s_userId" id="s_userId" placeholder="사용자 아이디" style="width:200px;"
+								title="사용자 아이디">
+							<button type="button" class="btn btn-sm btn-outline-primary"
+								id="btnSelect01">
 								<i class="bx bx-search"></i>
 							</button>
-							<input type="text" class="form-control form-control-sm" name="s_userNm" id="s_userNm" placeholder="사용자 이름" title="사용자 이름" readonly disabled tabindex="-1">
+							<input type="text" class="form-control form-control-sm"
+								name="s_userNm" id="s_userNm" placeholder="사용자 이름" style="width:200px;"
+								title="사용자 이름" readonly disabled tabindex="-1">
 						</div>
 					</div>
 				</div>
 				<!-- 아랫줄 -->
-				<div
-					class="d-flex flex-row align-items-center flex-wrap gap-2 w-100">
-					<div class="col-sm-4">
-						<select class="form-select form-select-sm" name="s_hunryeonChasu" id="s_hunryeonChasu" title="훈련명 선택">
-						</select>
-					</div>
-					<div class="d-flex flex-row col-4 flex-fill gap-2">
-						<input type="text" class="form-control form-control-sm" name="s_gwamokCd" id="s_gwamokCd" placeholder="과목코드" title="과목코드" >
-						<button type="button" class="btn btn-sm btn-outline-primary" id="btnSelect02">
-							<i class="bx bx-search"></i>
-						</button>
-						<input type="text" class="form-control form-control-sm" name="s_gwamokNm" id="s_gwamokNm" placeholder="과목 이름" title="과목 이름" readonly disabled tabindex="-1">
+				<div class="d-flex flex-column gap-2">
+					<div class="d-flex flex-row align-items-center flex-wrap gap-2 w-100">
+						<div class="col-4 d-flex gap-2">
+							<label for="s_hunryeonChasu" class="form-label d-flex align-items-center justify-content-center" style="width:70px; margin-bottom:0;">훈련명</label>
+							<select class="form-select form-select-sm" name="s_hunryeonChasu"
+								id="s_hunryeonChasu" title="훈련명 선택">
+							</select>
+						</div>
+						<div class="d-flex flex-row col-4 flex-fill gap-2">
+							<label for="s_gwamokCd" class="form-label d-flex align-items-center justify-content-center" style="width:70px; margin-bottom:0;">과목코드</label>
+							<input type="text" class="form-control form-control-sm" style="width:200px;"
+								name="s_gwamokCd" id="s_gwamokCd" placeholder="과목코드" title="과목코드">
+							<button type="button" class="btn btn-sm btn-outline-primary"
+								id="btnSelect02">
+								<i class="bx bx-search"></i>
+							</button>
+							<input type="text" class="form-control form-control-sm" style="width:200px;"
+								name="s_gwamokNm" id="s_gwamokNm" placeholder="과목 이름"
+								title="과목 이름" readonly disabled tabindex="-1">
+						</div>
 					</div>
 				</div>
 			</div>
@@ -481,8 +501,8 @@
 					assessmentRegisterWarrant.gwajeCd = item.gwajeCd;
 					assessmentRegisterWarrant.sebuGwajeCd = item.sebuGwajeCd;
 					assessmentRegisterWarrant.candidatorType = item.candidatorType;
-					assessmentRegisterWarrant.drawRank(item);
-					sebuSubjectOnclickEvent('#assessmentRegisterWarrant',item);	
+					assessmentRegisterWarrant.selectRank(item);
+					selectFormDataCallback('#assessmentRegisterWarrant',item);	
 				}
 			});
 		},
@@ -571,24 +591,26 @@
 		
 		selectList03 : function() {
 			var hunryeonChasu = $('#assessmentRegisterWarrant').find("#s_hunryeonChasu").val();
-			var gwamokCd = $('#assessmentRegisterWarrant').find("#s_gwamokCd").val();
 
 			if (!hunryeonChasu) {
 				alert("훈련명을 선택하세요.");
 				$('#assessmentRegisterWarrant').find("#s_hunryeonChasu").focus();
 				return;
 			}
+			const param = {
+				sYear   : $('#assessmentRegisterWarrant').find("#s_year").val(),
+				sGwajeongGb: $('#assessmentRegisterWarrant').find("#s_gwajeongGb").val(),
+				sHunryeonChasu     : $('#assessmentRegisterWarrant').find("#s_hunryeonChasu").val(),
+				sGwamokCd  : $('#assessmentRegisterWarrant').find("#s_gwamokCd").val(),
+				sUserId  : $('#assessmentRegisterWarrant').find("#s_userId").val(),
+				vAdminYn  : "${LoginUserVO.assessmentAdminYn}"
+			}
 			// 조회 실행
 			var ajaxOption = {
-				url : contextRoot + "/assessment/assessment/standard/registerChecklist/selectSubjectList.do",
-				data : {
-					s_year: $('#assessmentRegisterWarrant').find("#s_year").val(),
-					s_gwajeongGb: $('#assessmentRegisterWarrant').find("#s_gwajeongGb").val(),
-					s_hunryeonChasu: hunryeonChasu,
-					adminYn: "${LoginUserVO.assessmentAdminYn}",
-					userId: "${LoginUserVO.userId}"
-				},
+				url : contextRoot +"/assessment/assessment/grade/registerTraining/selectSubjectList.do",
+				data : param,
 				success : function(responseData) {
+					console.log("responseData:",responseData);
 					if (responseData && responseData.resultList) {
 						var resultList = responseData.resultList;
 						assessmentRegisterWarrant.selectList03Callback(responseData, resultList);
@@ -602,54 +624,19 @@
 			assessmentRegisterWarrant.initGrid01();
 			var count = 0;
 
-			for (var i = 0; i < resultList.length; i++) {
-				(function(item, idx) {
-					var ajaxOption = {
-						url : contextRoot + "/assessment/assessment/standard/registerChecklist/selectSubjectDetailList.do",
-						data : {
-							nyeondo   : $('#assessmentRegisterWarrant').find("#s_year").val(),
-							gwajeongGb: $('#assessmentRegisterWarrant').find("#s_gwajeongGb").val(),
-							chasu     : $('#assessmentRegisterWarrant').find("#s_hunryeonChasu").val(),
-							gwamokCd  : item.gwamokCd,
-							gwajeCd   : item.gwajeCd
-						},
-						success : function(responseData) {
-							item.subList = responseData.resultList || [];
-							if(item.subList.length > 0){
-								item.sebuGwajeCd = item.subList[0].sebuGwajeCd;
-								item.subList.forEach(function(subItem) {
-									for (var key in subItem) {
-										if (subItem.hasOwnProperty(key)) {
-											item[key] = subItem[key];
-										}
-									}
-								});
-							} else {
-								item.sebuGwajeCd = "";  // 없을 경우 공백 처리
-							}
-							count++;
-
-							// 모든 세부과제가 다 불러졌을 때만 grid 갱신
-							if (count === resultList.length) {
-								for (var j = 0; j < resultList.length; j++){
-									resultList[j].stat = "R";	
-									resultList[j].id = "id_" + j;
-									resultList[j].no = j + 1;
-									resultList[j].sort = resultList[j].sort ? resultList[j].sort + "" : "";
-								}
-
-								assessmentRegisterWarrant.dataView01.beginUpdate();
-								assessmentRegisterWarrant.dataView01.setItems(resultList);
-								assessmentRegisterWarrant.dataView01.endUpdate();
-								assessmentRegisterWarrant.grid01.setFocus();
-								assessmentRegisterWarrant.grid01.invalidate();
-								assessmentRegisterWarrant.grid01.setActiveCell(0, 0);
-							}
-						}
-					};
-					ajaxRequest(ajaxOption);
-				})(resultList[i], i);
+			for (var j = 0; j < resultList.length; j++){
+				resultList[j].stat = "R";	
+				resultList[j].id = "id_" + j;
+				resultList[j].no = j + 1;
+				resultList[j].sort = resultList[j].sort ? resultList[j].sort + "" : "";
 			}
+
+			assessmentRegisterWarrant.dataView01.beginUpdate();
+			assessmentRegisterWarrant.dataView01.setItems(resultList);
+			assessmentRegisterWarrant.dataView01.endUpdate();
+			assessmentRegisterWarrant.grid01.setFocus();
+			assessmentRegisterWarrant.grid01.invalidate();
+			assessmentRegisterWarrant.grid01.setActiveCell(0, 0);
 		},
 		selectList04 : function() {
 			
@@ -712,7 +699,7 @@
 			};
 			ajaxRequest(ajaxOption);
 		},
-		drawRank : function(item) {
+		selectRank : function(item) {
 			var ajaxOption = {
 				url : contextRoot + "/assessment/assessment/standard/registerChecklist/selectRankList.do",
 				data : {
@@ -724,12 +711,12 @@
 					sebuGwajeCd : item.sebuGwajeCd
 				},
 				success : function(responseData) {
-					assessmentRegisterWarrant.drawRankCallback(responseData, responseData.resultList || []);
+					assessmentRegisterWarrant.selectRankCallback(responseData, responseData.resultList || []);
 				}
 			};
 			ajaxRequest(ajaxOption);
 		},
-		drawRankCallback : function(responseData, resultList) {
+		selectRankCallback : function(responseData, resultList) {
 			// console.log("rank item:", resultList);
 			assessmentRegisterWarrant.initGrid02(resultList);   // resultList를 넘겨야 함
 

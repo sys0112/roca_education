@@ -316,6 +316,11 @@ commissionedProcessing = {
 	// 리스트 조회
 	//---------------------------------------------------
 	selectList01 : function() {
+		// 훈련차수
+		if ($('#commissionedProcessing').find('#s_hunryeonChasu').val() == null || $('#commissionedProcessing').find('#s_hunryeonChasu').val() == 0) {
+			warningModal.show("확인", "훈련차수를 선택하세요.");
+			return;
+		}
 		var ajaxOption = {
 				url : contextRoot + "/commissioned/commissioned/completion/processing/selectSuryoList.do",
 				data : {

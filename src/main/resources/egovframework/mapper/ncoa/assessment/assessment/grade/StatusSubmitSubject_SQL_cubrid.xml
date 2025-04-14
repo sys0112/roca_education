@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+<mapper namespace="assessment.assessment.grade.statusSubmitSubject">
+
+	<!-- 리스트1 가져오기 -->
+	<select id="selectStatusSubmitSubjectList" parameterType="map" resultType="egovMap">
+			
+			select GG.NYEONDO
+			      ,GG.GWAJEONG_GB
+			      ,GG.CHASU
+			      ,GG.GWAMOK_CD
+			      ,GM.GWAMOK_NM
+			      ,GM.GWAMOK_GB
+			      ,GG.PANJEONG_METHOD
+			      ,GG.GIJUN_BIYUL
+			      ,nvl(GM.JEOMGEOM_YN, 'Y') as JEOMGEOM_YN
+			      ,(select CODE_NM
+			          from CS_COMMON_C
+			         where DAE_CD = 'AA010'
+			           and SO_CD = GM.GWAMOK_GB) as GWAMOK_GB_NM
+			  from AA_GAESEOLGWAMOK_M GG, AA_GWAMOK_C GM
+			 where 1 = 1
+			   and GG.GWAMOK_CD = GM.GWAMOK_CD
+			    <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(year)">
+				    and GG.NYEONDO = #{year}
+				</if>
+				<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(gwajeonggb)">
+					and GG.GWAJEONG_GB = #{gwajeonggb}
+				</if>
+				<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(gwamokCd)">
+					and GG.GWAMOK_CD = #{gwamokCd}
+				</if>
+				<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(chasu)">
+					and GG.CHASU = #{chasu}
+				</if>
+			//   and nvl(GM.JEOMGEOM_YN, 'Y') = 'Y'
+			order by GM.GWAMOK_YUHYEONG, GM.GWAMOK_GB, GM.GWAMOK_NM;
+			
+	</select>
+	
+	
+	<select id="selectStatusSubmitSubjectList2" parameterType="map" resultType="egovMap">
+		    select B.PS_DAEDAE
+			      ,C.DAEDAE_NM
+			      ,case when max(case when A.HWAKJEONG_YN = 'Y' then 1 else 0 end) >= 1 then 'J'
+			      		when sum(case when nvl(A.HAKBEON, '') = '' then 0 else 1 end) > 0 then 'S'
+			      		else 'N'
+			       end as HWAKJEONG_YN
+			      ,max(HWAKJEONG_DT) as HWAKJEONG_DT
+			  from (select A.GWAMOK_CD
+			              ,A.HAKBEON
+			              ,A.HWAKJEONG_DT
+			              ,nvl(A.HWAKJEONG_YN, 'N') as HWAKJEONG_YN
+			          from AA_SEONGJEOK_M A
+			         where 1 = 1
+			           and A.NYEONDO = #{row_NYEONDO}
+			           and A.GWAJEONG_GB = #{row_GWAJEONG_GB}
+			           and A.CHASU = #{row_CHASU}
+			           and A.GWAMOK_CD = #{row_GWAMOK_CD}
+			           and #{row_JEOMGEOM_YN} = 'Y'
+			     union all
+			        select '00033' as GWAMOK_CD
+			              ,A.HAKBEON
+			              ,A.HWAKJEONG_DT
+			              ,nvl(A.HWAKJEONG_YN, 'N') as HWAKJEONG_YN
+			          from AA_SANGBEOL_JIPGYE_M A
+			         where 1 = 1
+			           and A.NYEONDO = #{row_NYEONDO}
+			           and A.GWAJEONG_GB = #{row_GWAJEONG_GB}
+			           and A.CHASU = #{row_CHASU}
+			           and #{row_GWAMOK_CD} = '00033'
+			     union all
+			        select '00056' as GWAMOK_CD
+			              ,A.HAKBEON
+			              ,A.HWAKJEONG_DT
+			              ,nvl(A.HWAKJEONG_YN, 'N') as HWAKJEONG_YN
+			          from AA_CHERYEOK_JIPGYE_M A
+			         where 1 = 1
+			           and A.NYEONDO = #{row_NYEONDO}
+			           and A.GWAJEONG_GB = #{row_GWAJEONG_GB}
+			           and A.CHASU = #{row_CHASU}
+			           and #{row_GWAMOK_CD} = '00056'
+			     union all
+			        select '00039' as GWAMOK_CD
+			              ,A.HAKBEON
+			              ,A.HWAKJEONG_DT
+			              ,nvl(A.HWAKJEONG_YN, 'N') as HWAKJEONG_YN
+			          from AA_CHERYEOK_JIPGYE_M A
+			         where 1 = 1
+			           and A.NYEONDO = #{row_NYEONDO}
+			           and A.GWAJEONG_GB = #{row_GWAJEONG_GB}
+			           and A.CHASU = #{row_CHASU}
+			           and #{row_GWAMOK_CD} = '00039'
+			     union all
+			        select '00036' as GWAMOK_CD
+			              ,A.HAKBEON
+			              ,A.HWAKJEONG_DT
+			              ,nvl(A.HWAKJEONG_YN, 'N') as HWAKJEONG_YN
+			          from AA_HAENGGUN_M A
+			         where 1 = 1
+			           and A.NYEONDO = #{row_NYEONDO}
+			           and A.GWAJEONG_GB = #{row_GWAJEONG_GB}
+			           and A.CHASU = #{row_CHASU}
+			           and #{row_GWAMOK_CD} = '00036') A
+			      ,(select PS_DAEDAE
+			              ,HAKBEON
+			          from AA_HUNRYEON_DAESANG_M A
+			         where 1 = 1
+			           and A.NYEONDO = #{row_NYEONDO}
+			           and A.GWAJEONG_GB = #{row_GWAJEONG_GB}
+			           and A.CHASU = #{row_CHASU}
+			           and A.IPGYO_YN = 'Y'
+			           and A.IPGYO_SANGTAE in('10', '99')) B
+			      ,(select DAEDAE_CD
+			              ,DAEDAE_NM
+			          from AA_DAEDAE_M A
+			         where 1 = 1
+			           and A.NYEONDO = #{row_NYEONDO}
+			           and A.GWAJEONG_GB = #{row_GWAJEONG_GB}
+			           and A.CHASU = #{row_CHASU}
+			           and A.DAEDAE_GB = '01') C
+			 where 1 = 1
+			   and B.HAKBEON = A.HAKBEON(+)
+			   and B.PS_DAEDAE = C.DAEDAE_CD
+			group by B.PS_DAEDAE
+			order by B.PS_DAEDAE;
+
+
+	</select>
+
+
+	
+	
+</mapper>

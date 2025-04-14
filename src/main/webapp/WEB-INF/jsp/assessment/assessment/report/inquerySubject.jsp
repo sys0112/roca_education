@@ -4,6 +4,11 @@
 <%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt"%>
 
+<c:set var="now" value="<%=new java.util.Date() %>"/>
+<c:set var="SYSDATE">
+	<fmt:formatDate value="${now}" pattern="yyyy-MM-dd"/>
+</c:set>
+
 <div class="page-content" id="assessmentReportInquerySubject" style="padding: 10px 3px 3px 3px">
 	<!--breadcrumb-->
 	<div class="page-breadcrumb d-none d-sm-flex align-items-center mb-1">
@@ -22,83 +27,99 @@
 	<!--end breadcrumb-->
 	
 	
-	<div class="card mb-1">
-		<div class="card-body d-flex flex-row gap-4" style="padding: 8px;">
-			<!-- 좌측 -->
-			<div class="d-flex flex-column align-items-left gap-2">
-				<!-- 윗줄 -->
-				<div class="d-flex flex-column gap-2 w-80">
-				  <!-- 첫 번째 줄 -->
-				  <div class="d-flex flex-row align-items-center flex-wrap gap-2 w-100">
-				    <div class="col-4 d-flex gap-2">
-				      <input type="number" size="4" maxlength="4" value="${SYSDATE.substring(0, 4)}" class="form-control form-control-sm text-center" name="s_year" id="s_year" title="연도 입력" value="2020"/>
-				      <select class="form-select form-select-sm" name="s_gwajeongGb" id="s_gwajeongGb" title="과정구분 선택">
-				        <option value="" disabled selected hidden>과정구분</option>
-				      </select>
-				      <select class="form-select form-select-sm" name="s_hunryeonChasu" id="s_hunryeonChasu" title="훈련명 선택">
-				        <option value="" disabled selected hidden>훈련명</option>
-				      </select>
-				    </div>
-				     <div class="col-4 d-flex gap-2">
-				      <select class="form-select form-select-sm" name="s_gwonyeokGb" id="s_gwonyeokGb" title="권역구분 선택">
-				        <option value="" disabled selected hidden>권역구분</option>
-				      </select>
-				    </div>
-				    <div class="col-md-1 d-flex align-items-center gap-2">
-						<label class="form-label text-nowrap" style="margin-bottom: 0;">학군단</label>
-						<select class="form-select form-select-sm" name="s_hakgundanCd" id="s_hakgundanCd" title="학군단 선택">
-				        </select>
-					</div>
-				  </div>
-				
-				  <!-- 두 번째 줄 -->
-				</div>
-				
-			</div>   
-			<!-- 조회 버튼 영역 -->
-			<div class="d-flex align-items-start">
-				<button type="button" class="btn btn-sm btn-outline-primary"
-					id="btnSelect01">
-					<i class="bx bx-search"></i> 조회
-				</button>
-				<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnExcel01"><i class="bx bx-spreadsheet"></i>엑셀</button>
-			</div>
-		</div>
-	</div>
-	
-	  <!-- 평가과목 -->
-  <div class="col-12">
-    <div class="card mb-1">
-      <div class="card-body" style="padding: 8px;">
-        <div class="row align-items-center mb-2">
-          <div class="col-12 d-flex">
-            <div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
-            <div class="ms-1">과목성적보고서</div>
-          </div>
-        </div>
-        <div class="row">
-		  <!-- 왼쪽 컨테이너 -->
-		  <div class="col-sm-8 d-flex flex-column">
-		    <!-- 첫 번째 리스트 -->
-		    <div id="assessmentReportInquerySubject-myContainer01" class="d-flex flex-column">
-		      <div id="assessmentReportInquerySubject-myGrid01" class="slick-container alpine-theme"></div>
-		    </div>
-		    
-		    <!-- 두 번째 리스트 -->
-		    <div class="ms-1">과목별 개인점수 취득현황</div>
-		    <div id="assessmentReportInquerySubject-myContainer02" class="d-flex flex-column">
-		      <div id="assessmentReportInquerySubject-myGrid02" class="slick-container alpine-theme"></div>
-		    </div>
-		  </div>
-		
-		  <!-- 오른쪽 여백 영역 (필요한 경우 추가) -->
-		  <div class="col-sm-4"></div>
-		</div>
+		<!-- 첫 번째 줄 -->
+    <div class="row mb-2 g-2">
+      <!-- 훈련년도 -->
+      <div class="col-md-auto">
+        <label for="s_year" class="form-label mb-1">훈련년도</label>
+        <input type="number" class="form-control form-control-sm text-center" id="s_year" name="s_year" value="${SYSDATE.substring(0, 4)}" />
+      </div>
 
-        
+      <!-- 과정구분 -->
+      <div class="col-md-auto">
+        <label for="s_gwajeongGb" class="form-label mb-1">과정구분</label>
+        <select class="form-select form-select-sm" name="s_gwajeongGb" id="s_gwajeongGb">
+          <option value="" disabled selected hidden>선택</option>
+        </select>
+      </div>
+      
+      <!-- 훈련명 -->
+      <div class="col-md-auto">
+        <label for="s_hunryeonChasu" class="form-label mb-1">훈련명</label>
+        <select class="form-select form-select-sm" name="s_hunryeonChasu" id="s_hunryeonChasu">
+          <option value="" disabled selected hidden>선택</option>
+        </select>
+      </div>
+      
+      <!-- 권역구분 -->
+      <div class="col-md-auto">
+        <label for="s_hunryeonChasu" class="form-label mb-1">권역구분</label>
+        <select class="form-select form-select-sm" name="s_gwonyeokGb" id="s_gwonyeokGb">
+          <option value="" disabled selected hidden>선택</option>
+        </select>
+      </div>
+      
+      <!-- 학군단 -->
+      <div class="col-md-auto">
+        <label for="s_hunryeonChasu" class="form-label mb-1">학군단</label>
+        <select class="form-select form-select-sm" name="s_hakgundanCd" id="s_hakgundanCd">
+          <option value="" disabled selected hidden>선택</option>
+        </select>
+      </div>
+
+      
+
+      <!-- 버튼 -->
+      <div class="col-md-auto">
+        <div class="d-flex gap-1">
+          <button type="button" class="btn btn-sm btn-outline-primary" id="btnSelect01">
+            <i class="bx bx-search"></i> 조회
+          </button>
+          <button type="button" class="btn btn-sm btn-outline-primary" id="btnExcel01">
+            <i class="bx bx-spreadsheet"></i> 엑셀
+          </button>
+        </div>
       </div>
     </div>
-  </div>
+	
+	
+	
+	
+	
+	
+	<!-- 리스트 영역 -->
+	<div class="card mb-1">
+		<div class="card-body" style="padding: 8px;">
+			<div class="row align-items-center mb-2">
+				<div class="col-sm-auto d-flex">
+					<div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
+					<div class="ms-1">과목성적보고서</div>
+				</div>
+				<div class="col-sm text-end" id="rowCnt01">총 0 건</div>
+			</div>
+			<div class="row align-items-center mb-2">
+				<div class="col-sm d-flex" id="assessmentReportInquerySubject-myContainer01">
+					<div id="assessmentReportInquerySubject-myGrid01" class="slick-container alpine-theme"></div>
+				</div>
+			</div>
+			<div class="row align-items-center mb-1">
+				<div class="col-sm-6 justify-content-between d-flex">
+					<div class="align-items-center d-flex">
+						<div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
+						<div class="ms-1">과목별 개인점수 취득현황</div>
+					</div>
+				</div>
+				<div class="col-sm text-end" id="rowCnt02">총 0 건</div>
+			</div>
+			<div class="row align-items-center">
+				<div class="col-sm d-flex" id="assessmentReportInquerySubject-myContainer02">
+					<div id="assessmentReportInquerySubject-myGrid02" class="slick-container alpine-theme"></div>
+				</div>
+			</div>
+		</div>
+	</div>	
+	
+	
 </div>
 
 
@@ -183,6 +204,7 @@ $(document).ready(function() {
 	// 조회
 	$("#assessmentReportInquerySubject").find("#btnSelect01").on("click", function() {
 		assessmentReportInquerySubject.selectList01();
+		assessmentReportInquerySubject.selectList02();
 	});
 
 	
@@ -253,14 +275,14 @@ var assessmentReportInquerySubject = {
 
     // Define the columns to match the fields in the resultList
     assessmentReportInquerySubject.columns01 = [
-    	{ id: "no", name: "No.", field: "no", minWidth: 60, cssClass: "text-center", resizable: false, sortable: false, editor: Slick.Editors.Text },
-    	{ id: "gwamokGbNm", name: "과목구분", field: "gwamokGbNm", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
-    	{ id: "gwamokCd", name: "과목코드", field: "gwamokCd", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
-    	{ id: "gwamokNm", name: "과목명", field: "gwamokNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
-    	{ id: "sgCnt", name: "세부과제수", field: "sgCnt", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
-    	{ id: "inwonCnt", name: "평가인원", field: "inwonCnt", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
-    	{ id: "baejeom", name: "배점", field: "baejeom", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
-    	{ id: "avgJeomsu", name: "평균점수", field: "avgJeomsu", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
+    	{ id: "no", name: "No.", field: "no", minWidth: 60, cssClass: "text-center", resizable: false, sortable: false },
+    	{ id: "gwamokGbNm", name: "과목구분", field: "gwamokGbNm", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false },
+    	{ id: "gwamokCd", name: "과목코드", field: "gwamokCd", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
+    	{ id: "gwamokNm", name: "과목명", field: "gwamokNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
+    	{ id: "sgCnt", name: "세부과제수", field: "sgCnt", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
+    	{ id: "inwonCnt", name: "평가인원", field: "inwonCnt", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
+    	{ id: "baejeom", name: "배점", field: "baejeom", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
+    	{ id: "avgJeomsu", name: "평균점수", field: "avgJeomsu", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
 	];
 
     // Instantiate SlickGrid and SlickDataView
@@ -284,8 +306,23 @@ var assessmentReportInquerySubject = {
         console.log("선택된 행 데이터:", assessmentReportInquerySubject.grid01.getDataItem(activeRow));
 
         // 행 클릭 시 selectList02 함수 호출
-        assessmentReportInquerySubject.selectList02(activeRow);
+       assessmentReportInquerySubject.selectList02(activeRow);
     });
+    
+	$('#assessmentReportInquerySubject').find('#rowCnt01').text("총 0 건");
+ 	
+  	//---------------------------------------------------
+	// 그리드 이벤트 처리
+	//---------------------------------------------------
+	assessmentReportInquerySubject.dataView01.onRowsOrCountChanged.subscribe(function (e, args) {
+	assessmentReportInquerySubject.grid01.updateRowCount();
+	assessmentReportInquerySubject.grid01.render();
+		
+		// 총 건수 표시
+		$('#assessmentReportInquerySubject').find('#rowCnt01').text("총 " + args.itemCount + " 건");
+	});
+  	
+  	
 	},
 	
 	
@@ -295,17 +332,17 @@ var assessmentReportInquerySubject = {
 
 	    // Define the columns to match the fields in the resultList
 	    assessmentReportInquerySubject.columns02 = [
-	    	{ id: "no", name: "No.", field: "no", minWidth: 60, cssClass: "text-center", resizable: false, sortable: false, editor: Slick.Editors.Text },
-	    	{ id: "hakgundanNm", name: "학군단", field: "hakgundanNm", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
-	    	{ id: "gisu", name: "기수", field: "gisu", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
-	    	{ id: "sagwanNo", name: "후보생번호", field: "sagwanNo", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
-	    	{ id: "kname", name: "성명", field: "kname", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
-	    	{ id: "birthDt", name: "생년월일", field: "birthDt", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
-	    	{ id: "sexNm", name: "성별", field: "sexNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
-	    	{ id: "allAvg", name: "전체평균", field: "allAvg", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
-	    	{ id: "gAvg", name: "권역평균", field: "gAvg", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
-	    	{ id: "hAvg", name: "학군단평균", field: "hAvg", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
-	    	{ id: "jeomsu", name: "취득점수", field: "jeomsu", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Text },
+	    	{ id: "no", name: "No.", field: "no", minWidth: 60, cssClass: "text-center", resizable: false, sortable: false },
+	    	{ id: "hakgundanNm", name: "학군단", field: "hakgundanNm", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false },
+	    	{ id: "gisu", name: "기수", field: "gisu", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
+	    	{ id: "sagwanNo", name: "후보생번호", field: "sagwanNo", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
+	    	{ id: "kname", name: "성명", field: "kname", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
+	    	{ id: "birthDt", name: "생년월일", field: "birthDt", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false },
+	    	{ id: "sexNm", name: "성별", field: "sexNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
+	    	{ id: "allAvg", name: "전체평균", field: "allAvg", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
+	    	{ id: "gAvg", name: "권역평균", field: "gAvg", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
+	    	{ id: "hAvg", name: "학군단평균", field: "hAvg", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
+	    	{ id: "jeomsu", name: "취득점수", field: "jeomsu", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
 		];
 
 	    // Instantiate SlickGrid and SlickDataView
@@ -322,6 +359,20 @@ var assessmentReportInquerySubject = {
 	        minWidth: 300
 	    });
 	    assessmentReportInquerySubject.grid02.registerPlugin(assessmentReportInquerySubject.resizer02);
+	    $('#assessmentReportInquerySubject').find('#rowCnt02').text("총 0 건");
+	 	
+	  	//---------------------------------------------------
+		// 그리드 이벤트 처리
+		//---------------------------------------------------
+		assessmentReportInquerySubject.dataView02.onRowsOrCountChanged.subscribe(function (e, args) {
+		assessmentReportInquerySubject.grid02.updateRowCount();
+		assessmentReportInquerySubject.grid02.render();
+			
+			// 총 건수 표시
+			$('#assessmentReportInquerySubject').find('#rowCnt02').text("총 " + args.itemCount + " 건");
+		});
+	  	
+	  	
 		},
 	
 	
@@ -373,12 +424,7 @@ var assessmentReportInquerySubject = {
 	    var ajaxOption = {
 	        url : contextRoot + "/assessment/assessment/report/selectReportInquerySubjectList2.do",
 	        data : { 
-	        	row_NYEONDO: assessmentReportInquerySubject.grid01.data.items[activeRow].nyeondo,
-	        	row_GWAJEONG_GB: assessmentReportInquerySubject.grid01.data.items[activeRow].gwajeongGb,
-			    row_CHASU: assessmentReportInquerySubject.grid01.data.items[activeRow].chasu,
 			    row_GWAMOK_CD: assessmentReportInquerySubject.grid01.data.items[activeRow].gwamokCd,
-			    row_GWAJE_CD: assessmentReportInquerySubject.grid01.data.items[activeRow].gwajeCd,
-			    row_SEBU_GWAJE_CD: assessmentReportInquerySubject.grid01.data.items[activeRow].sebuGwajeCd,
 			    s_hunryeonChasu: $('#assessmentReportInquerySubject').find("#s_hunryeonChasu").val(),
 	        	s_year: $('#assessmentReportInquerySubject').find("#s_year").val(),
 	        	s_gwajeongGb: $('#assessmentReportInquerySubject').find("#s_gwajeongGb").val(),

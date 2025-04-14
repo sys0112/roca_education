@@ -39,7 +39,10 @@
 		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_psJungdae)">
 		   and substr(A.DAEDAE_CD, 1, 4) = #{s_psJungdae}
 		</if>
-	</select>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_daedaeGb)">
+		   and A.DAEDAE_GB = #{s_daedaeGb}
+		</if>
+	</select> 
 	
 	<!-- 교육대대 편성현황 트리 리스트 가져오기 -->
 	<select id="selectBattalionTreeList" parameterType="map" resultType="egovMap">

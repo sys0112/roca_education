@@ -9,10 +9,16 @@
       <div class="mb-3">
         <label class="form-label fw-semibold">성적이의신청기간</label>
         <div class="d-flex align-items-center gap-2">
-          <input type="text" class="form-control form-control-sm datepicker" id="S_SDATE" placeholder="시작일">
-          <span>~</span>
-          <input type="text" class="form-control form-control-sm datepicker" id="S_EDATE" placeholder="종료일">
-        </div>
+		  <div class="input-group input-group-sm">
+		    <input type="text" id="S_SDATE" class="form-control datepicker" placeholder="시작일" autocomplete="off" readonly>
+		    <span class="input-group-text"><i class="bi bi-calendar"></i></span>
+		  </div>
+		  <span>~</span>
+		  <div class="input-group input-group-sm">
+		    <input type="text" id="S_EDATE" class="form-control datepicker" placeholder="종료일" autocomplete="off" readonly>
+		    <span class="input-group-text"><i class="bi bi-calendar"></i></span>
+		  </div>
+		</div>
       </div>
 
       <div class="text-center mt-4">
@@ -27,46 +33,111 @@
 
 <script>
 
-
+	$(function () {
+		  $("#S_SDATE").datepicker({
+		    dateFormat: "yy-mm-dd",
+		    changeMonth: true,
+		    changeYear: true,
+		    showButtonPanel: true,
+		    showOn: "button", // ✅ 버튼 클릭 시에만 열림
+		    buttonText: "달력"
+		  });
+	
+		  $("#S_EDATE").datepicker({
+		    dateFormat: "yy-mm-dd",
+		    changeMonth: true,
+		    changeYear: true,
+		    showButtonPanel: true,
+		    showOn: "button",
+		    buttonText: "달력"
+		  });
+		});
+		
     //
 	function submitPeriodChange() {
     	
-		var startDate = $("#S_SDATE").val();
-	    var endDate = $("#S_EDATE").val();
-
+		const startDate = $("#S_SDATE").val().replace(/-/g, "");
+	    const endDate = $("#S_EDATE").val().replace(/-/g, "");
+	    
 	    if (!startDate || !endDate) {
 	        alert("시작일과 종료일을 모두 입력하세요.");
 	        return;
 	    }
 	    
-	    // 👉 selectedPeriodChangeData 확인용 콘솔 로그
+	 // ✅ 시작일이 종료일보다 크면 경고 후 중단
+	    if (startDate > endDate) {
+	        alert("시작일은 종료일보다 같거나 더 이전이어야 합니다.");
+	        return;
+	    }
+	    
+	   
+	 	// 콘솔 확인
 	    console.log("전송될 selectedPeriodChangeData:", selectedPeriodChangeData);
+	    console.log("선택된 시작일:", startDate);
+	    console.log("선택된 종료일:", endDate);
 	    
 	    var ajaxOption = {
 	        url: contextRoot + "/assessment/assessment/grade/updateSeongjuckDateChange2.do",
 	        type: "POST",
 	        data: {
-	        	 psDaedae: selectedPeriodChangeData.psDaedae,
-	             nyeondo: selectedPeriodChangeData.nyeondo,
-	             gwajeongGb: selectedPeriodChangeData.gwajeongGb,
-	             chasu: selectedPeriodChangeData.chasu,
-	             gwamokCd: selectedPeriodChangeData.gwamokCd,
-	             gwajeCd: selectedPeriodChangeData.gwajeCd,
-	             sebuGwajeCd: selectedPeriodChangeData.sebuGwajeCd,
-	             startDate: startDate,
-	             endDate: endDate
+	            psDaedae: selectedPeriodChangeData.psDaedae,
+	            nyeondo: selectedPeriodChangeData.nyeondo,
+	            gwajeongGb: selectedPeriodChangeData.gwajeongGb,
+	            chasu: selectedPeriodChangeData.chasu,
+	            gwamokCd: selectedPeriodChangeData.gwamokCd,
+	            gwajeCd: selectedPeriodChangeData.gwajeCd,
+	            sebuGwajeCd: selectedPeriodChangeData.sebuGwajeCd,
+	            startDate: startDate,
+	            endDate: endDate
 	        },
-	        success: selectListCallback02
+	        success:  function(responseData) {
+	        	selectListCallback02(responseData, {
+	                startDate: startDate,
+	                endDate: endDate
+	            });
+	        }
 	    };
 	    console.log("AJAX 요청 데이터9988:", ajaxOption.data);
 	    
 	    ajaxRequest(ajaxOption);
 	}
     
-    // AJAX 성공 콜백 함수
-    function selectListCallback02(responseData, resultList) {
-        console.log("성공:");
-    }
+	function selectListCallback02(responseData, resultList) {
+	    if (responseData.resultCode == "0") {
+	        alert("기간이 변경되었습니다.");
+
+	        // 모달 닫기
+	        const modalEl = document.getElementById('seongjuckDateChangeModal');
+	        const modalInstance = bootstrap.Modal.getInstance(modalEl);
+	        if (modalInstance) {
+	            modalInstance.hide();
+	        }
+
+	        // ✅ 클릭한 rowIndex의 시작일자/종료일자만 수동으로 수정
+	        const rowIndex = selectedRowIndex;
+	        if (typeof rowIndex === "number") {
+	            const rowData = assessmentStatusSubmitTask.data02[rowIndex];
+	            const startDateFormatted = $("#S_SDATE").val().replace(/-/g, "");
+	            const endDateFormatted = $("#S_EDATE").val().replace(/-/g, "");
+
+	            rowData.gsStartDt = startDateFormatted;
+	            rowData.gsEndDt = endDateFormatted;
+
+	            // 수동으로 DataView 갱신
+	            assessmentStatusSubmitTask.dataView02.updateItem(rowData.id, rowData);
+	            
+	         	// ✅ 화면 갱신
+	            const rowIndexInGrid = assessmentStatusSubmitTask.dataView02.getIdxById(rowData.id);
+	            assessmentStatusSubmitTask.grid02.invalidateRow(rowIndexInGrid);
+	            assessmentStatusSubmitTask.grid02.render();
+
+	            console.log("✔ 변경된 rowData:", rowData);
+	        } else {
+	            console.warn("❗ selectedRowIndex가 유효하지 않습니다.");
+	        }
+	    }
+	}
+
 	
 	
 

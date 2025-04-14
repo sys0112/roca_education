@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 
 import egovframework.com.cmm.util.EgovUserDetailsHelper;
-// import kr.mil.ncoa.assessment.assessment.grade.service.RegisterSpecialService;
+import kr.mil.ncoa.assessment.assessment.grade.service.RegisterSpecialService;
 import kr.mil.ncoa.common.service.CommonService;
 import kr.mil.ncoa.common.util.CommonUtil;
 import kr.mil.ncoa.common.vo.ParamMap;
@@ -22,8 +22,8 @@ import kr.mil.ncoa.common.vo.ReturnHashMap;
 @Controller
 public class RegisterSpecialController {
 	
-    // @Resource(name = "assessmentRegisterSpecialService")
-    // private RegisterSpecialService registerSpecialService;
+    @Resource(name = "assessmentRegisterSpecial")
+    private RegisterSpecialService registerSpecialService;
     
 	@Resource(name = "CommonService")
 	private CommonService commonService;
