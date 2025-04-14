@@ -83,6 +83,7 @@
 						<div class="col-sm-12" id="commissionedResultMng-myContainer02">
 							<div id="commissionedResultMng-myGrid02" class="slick-container alpine-theme"></div>
 						</div>
+						<div id="commissionedResultMng-pagination01" class="tui-pagination"></div>
 					</div>
 				</div>
 			</div>
@@ -405,19 +406,19 @@ var commissionedResultMng = {
 
 			commissionedResultMng.columns02 = [
 			  	{id: "no"			,name: "No."		,field: "no"				,maxWidth:  40	,cssClass: "text-center",resizable: false	,sortable: false},
-			  	{id: "sagwanNo"		,name: "후보생번호"		,field: "sagwanNo"			,minWidth:  60	,cssClass: "text-center",resizable: true	,sortable: false},
-			  	{id: "kname"		,name: "성명"			,field: "kname"				,minWidth: 100	,cssClass: ""			,resizable: true	,sortable: false},
-			  	{id: "hakgundanNm"	,name: "소속"			,field: "hakgundanNm"		,minWidth:  60	,cssClass: "text-center",resizable: true	,sortable: false},
-			  	{id: "jujeongongNm"	,name: "전공학과명"		,field: "jujeongongNm"		,minWidth:  60	,cssClass: ""			,resizable: true	,sortable: false},
+			  	{id: "sagwanNo"		,name: "후보생번호"	,field: "sagwanNo"			,minWidth:  100	,cssClass: "text-center",resizable: true	,sortable: false},
+			  	{id: "kname"		,name: "성명"			,field: "kname"				,minWidth: 80	,cssClass: ""			,resizable: true	,sortable: false},
+			  	{id: "hakgundanNm"	,name: "소속"			,field: "hakgundanNm"		,minWidth:  100	,cssClass: "text-center",resizable: true	,sortable: false},
+			  	{id: "juJeongongNm"	,name: "전공학과명"	,field: "juJeongongNm"		,minWidth:  100	,cssClass: ""			,resizable: true	,sortable: false},
 			  	commissionedResultMng.checkboxSelector01.getColumnDefinition(),
-			  	{id: "rstByeonggwaCd",name: "배정병과"		,field: "rstByeonggwaCd"	,minWidth:  60	,cssClass: ""			,resizable: true	,sortable: false	,formatter: SelectFormatter	,dataSource: commissionedResultMng.rstByeonggwaCdList},
-			  	{id: "jechulYn"		,name: "제출"			,field: "jechulYn"				,minWidth:  60	,cssClass: ""			,resizable: true	,sortable: false,formatter: Slick.Formatters.Checkmark,		editor: Slick.Editors.Checkbox},
-			  	{id: "jimangNm1"	,name: "1희망"		,field: "jimangNm1"				,minWidth:  60	,cssClass: ""			,resizable: true	,sortable: false},
-			  	{id: "jimangNm2"	,name: "2희망"		,field: "jimangNm2"				,minWidth:  60	,cssClass: ""			,resizable: true	,sortable: false},
-			  	{id: "jimangNm3"	,name: "3희망"		,field: "jimangNm3"				,minWidth:  60	,cssClass: ""			,resizable: true	,sortable: false},
-			  	{id: "jimangNm4"	,name: "4희망"		,field: "jimangNm4"				,minWidth:  60	,cssClass: ""			,resizable: true	,sortable: false},
-			  	{id: "jimangNm5"	,name: "5희망"		,field: "jimangNm5"				,minWidth:  60	,cssClass: ""			,resizable: true	,sortable: false},
-			  	{id: "jimangNm6"	,name: "6희망"		,field: "jimangNm6"				,minWidth:  60	,cssClass: ""			,resizable: true	,sortable: false},
+			  	{id: "rstByeonggwaCd",name: "배정병과"		,field: "rstByeonggwaCd"	,minWidth:  100	,cssClass: ""			,resizable: true	,sortable: false	,formatter: SelectFormatter	,dataSource: commissionedResultMng.rstByeonggwaCdList},
+			  	{id: "jechulYn"		,name: "제출"			,field: "jechulYn"			,minWidth:  60	,cssClass: ""			,resizable: true	,sortable: false	,formatter: Slick.Formatters.Checkmark,		editor: Slick.Editors.Checkbox},
+			  	{id: "jimangNm1"	,name: "1희망"		,field: "jimangNm1"			,minWidth:  60	,cssClass: ""			,resizable: true	,sortable: false},
+			  	{id: "jimangNm2"	,name: "2희망"		,field: "jimangNm2"			,minWidth:  60	,cssClass: ""			,resizable: true	,sortable: false},
+			  	{id: "jimangNm3"	,name: "3희망"		,field: "jimangNm3"			,minWidth:  60	,cssClass: ""			,resizable: true	,sortable: false},
+			  	{id: "jimangNm4"	,name: "4희망"		,field: "jimangNm4"			,minWidth:  60	,cssClass: ""			,resizable: true	,sortable: false},
+			  	{id: "jimangNm5"	,name: "5희망"		,field: "jimangNm5"			,minWidth:  60	,cssClass: ""			,resizable: true	,sortable: false},
+			  	{id: "jimangNm6"	,name: "6희망"		,field: "jimangNm6"			,minWidth:  60	,cssClass: ""			,resizable: true	,sortable: false},
 			];
 
 			// instantiate SlickGrid and SlickDataView
@@ -446,6 +447,19 @@ var commissionedResultMng = {
 			);
 			commissionedResultMng.grid02.registerPlugin(commissionedResultMng.resizer02);
 			
+			// 페이징 처리
+		    commissionedResultMng.pagination01 = new tui.Pagination('#commissionedResultMng-pagination01', {
+		        totalItems: 0,
+		        itemsPerPage: 20,
+		        visiblePages: 10
+		    });
+		    commissionedResultMng.dataView02.setPagingOptions({ pageSize: 20 });
+		    commissionedResultMng.pagination01.on('beforeMove', function(eventData) {
+				// 변경사항 반영
+				commissionedResultMng.grid02.getEditController().commitCurrentEdit();
+				commissionedResultMng.dataView02.setPagingOptions({ pageNum: eventData.page - 1 });
+		    });
+			
 			// 총 건수 초기화
 		    $('#commissionedResultMng').find('#rowCnt02').text("총 0 건");	    
 
@@ -458,6 +472,7 @@ var commissionedResultMng = {
 				
 				// 총 건수 표시
 				$('#commissionedResultMng').find('#rowCnt02').text("총 " + args.itemCount + " 건");
+				commissionedResultMng.pagination01.reset(args.itemCount);
 			});
 			
 			commissionedResultMng.dataView02.onRowsChanged.subscribe(function (e, args) {
@@ -470,11 +485,15 @@ var commissionedResultMng = {
 			    
 			 	// using native sort with comparer
 			    commissionedResultMng.dataView02.sort(comparer, args.sortAsc);
+				// 첫 페이지로 이동
+				commissionedResultMng.pagination01.movePageTo(1);
 			});
 
 			commissionedResultMng.grid02.onCellChange.subscribe(function (e, args) {
 				// 해당 Row의 stat="R" 이면 "U"로 변경
-				if (args.item.stat == "R") commissionedResultMng.dataView02.items[args.row].stat = "U";
+				var activePage = commissionedResultMng.pagination01.getCurrentPage();
+				var activeRow = commissionedResultMng.grid02.activeRow + (commissionedResultMng.pagination01._options.itemsPerPage * (commissionedResultMng.pagination01.getCurrentPage() - 1));
+				if (args.item.stat == "R") commissionedResultMng.dataView02.items[activeRow].stat = "U";
 			});
 			
 			commissionedResultMng.grid02.onSelectedRowsChanged.subscribe(function (e, args) {
@@ -538,7 +557,7 @@ var commissionedResultMng = {
 			commissionedResultMng.initGrid02();
 			
 			commissionedResultMng.data02 = resultList;
-			
+			console.log("commissionedResultMng.data02 : ",commissionedResultMng.data02);
 			// stat, id, No. 설정
 			for (var i = 0; i < commissionedResultMng.data02.length; i++){
 				commissionedResultMng.data02[i].stat 	= "R";
@@ -572,7 +591,7 @@ var commissionedResultMng = {
 				warningModal.show("확인", "조회된 자료가 없습니다.");
 			} else if (selectedCount <= 0) {
 				warningModal.show("확인", "선택된 내역이 없습니다.");
-			} else if (!sGubun || sGubun.trim() === ""){
+			} else if (!sjechulGb || sjechulGb.trim() === ""){
 				warningModal.show("확인", "일괄적용하고자 하는 병과구분을 선택하세요.");
 			} else {
 				const message = "선택된 " + selectedCount + "건을 일괄" + sjechulGbNm + "처리하시겠습니까?\n(일괄적용 후 반드시 저장하세요)";
@@ -582,7 +601,7 @@ var commissionedResultMng = {
 						
 						const idx = selctedIdx[i];  // 선택된 인덱스 값
 						if (idx >= 0 && items[idx]) {
-						    items[idx].rstByeonggwaCd = sGubun;
+						    items[idx].rstByeonggwaCd = sjechulGb;
 						    items[idx].stat = "U"; 
 						    commissionedResultMng.dataView02.updateItem(items[idx].id, items[idx]);
 						}
@@ -598,9 +617,10 @@ var commissionedResultMng = {
 		dataSave02 : function() {
 			// 변경사항 반영
 			commissionedResultMng.grid02.getEditController().commitCurrentEdit();
-			var items = commissionedResultMng.grid02.data.items;
 			
-			if (commissionedResultMng.grid02.data.items.length == 0) {
+			var data = [];
+			if (!commissionedResultMng.checkValid01(data)) return;
+			if (data.length == 0) {
 				warningModal.show("확인", "저장할 데이터가 없습니다.");
 				return;
 			}
@@ -623,6 +643,28 @@ var commissionedResultMng = {
 			} else {
 				dangerModal.show("확인", responseData.resultMsg);
 			}
+		},
+		//---------------------------------------------------
+		// 데이터 유효성 체크
+		//---------------------------------------------------
+		checkValid01 : function(data) {
+			var items = commissionedResultMng.grid02.data.items;
+			console.log("items : ",items);
+			for (var i = 0; i < items.length; i++) {
+				commissionedResultMng.grid02.scrollRowIntoView((items.length - (commissionedResultMng.pagination01._options.itemsPerPage * (commissionedResultMng.pagination01._getLastPage() - 1))) - 1);
+				commissionedResultMng.grid02.setActiveCell((commissionedResultMng.dataView02.items.length - (commissionedResultMng.pagination01._options.itemsPerPage * (commissionedResultMng.pagination01._getLastPage() - 1))) - 1, 1);
+
+				var activePage = parseInt(i / commissionedResultMng.pagination01._options.itemsPerPage) + 1;
+				var activeRow = i % commissionedResultMng.pagination01._options.itemsPerPage;
+				
+				if (items[i].stat == "C" || items[i].stat == "U") {
+					
+					
+					data.push(items[i]);
+				}
+			}
+			
+			return true;
 		},
 }
 </script>
