@@ -83,6 +83,7 @@
 						<div class="col-sm-12" id="assessmentTraineeMng-myContainer02">
 							<div id="assessmentTraineeMng-myGrid02" class="slick-container alpine-theme"></div>
 						</div>
+						<div id="assessmentTraineeMng-pagination01" class="tui-pagination"></div>
 					</div>
 				</div>
 			</div>
@@ -438,12 +439,24 @@ var assessmentTraineeMng = {
 			);
 			assessmentTraineeMng.grid02.registerPlugin(assessmentTraineeMng.resizer02);
 			
-			// 총 건수 초기화
-		    $('#assessmentTraineeMng').find('#rowCnt02').text("총 0 건");
+			
 		    
 		    // 헤더 grouping 함수 있는 경우 실행
 		    //if (assessmentRegisterChecklist.createHeaderRow02) assessmentRegisterChecklist.createHeaderRow02();	    
-
+			// 페이징 처리
+		    assessmentTraineeMng.pagination01 = new tui.Pagination('#assessmentTraineeMng-pagination01', {
+		        totalItems: 0,
+		        itemsPerPage: 20,
+		        visiblePages: 10
+		    });
+		    assessmentTraineeMng.dataView02.setPagingOptions({ pageSize: 20 });
+		    assessmentTraineeMng.pagination01.on('beforeMove', function(eventData) {
+				// 변경사항 반영
+				assessmentTraineeMng.grid02.getEditController().commitCurrentEdit();
+				assessmentTraineeMng.dataView02.setPagingOptions({ pageNum: eventData.page - 1 });
+		    });
+			// 총 건수 초기화
+		    $('#assessmentTraineeMng').find('#rowCnt02').text("총 0 건");
 			//---------------------------------------------------
 			// 그리드 이벤트 처리
 			//---------------------------------------------------
@@ -453,6 +466,7 @@ var assessmentTraineeMng = {
 				
 				// 총 건수 표시
 				$('#assessmentTraineeMng').find('#rowCnt02').text("총 " + args.itemCount + " 건");
+				assessmentTraineeMng.pagination01.reset(args.itemCount);
 			});
 			
 			assessmentTraineeMng.dataView02.onRowsChanged.subscribe(function (e, args) {
@@ -465,11 +479,15 @@ var assessmentTraineeMng = {
 			    
 			 	// using native sort with comparer
 			    assessmentTraineeMng.dataView02.sort(comparer, args.sortAsc);
+			 	// 첫 페이지로 이동
+				assessmentTraineeMng.pagination01.movePageTo(1);
 			});
 
 			assessmentTraineeMng.grid02.onCellChange.subscribe(function (e, args) {
 				// 해당 Row의 stat="R" 이면 "U"로 변경
-				if (args.item.stat == "R") assessmentTraineeMng.dataView02.items[args.row].stat = "U";
+				var activePage = assessmentTraineeMng.pagination01.getCurrentPage();
+				var activeRow = assessmentTraineeMng.grid02.activeRow + (assessmentTraineeMng.pagination01._options.itemsPerPage * (assessmentTraineeMng.pagination01.getCurrentPage() - 1));
+				if (args.item.stat == "R") assessmentTraineeMng.dataView02.items[activeRow].stat = "U";
 			});
 			
 			assessmentTraineeMng.grid02.onSelectedRowsChanged.subscribe(function (e, args) {
@@ -561,7 +579,7 @@ var assessmentTraineeMng = {
 		},
 		
 		//---------------------------------------------------
-		// 대상자 생성
+		// 일괄 생성
 		//--------------------------------------------------- 
 		Create02 : function() {
 			var ajaxOption = {

@@ -75,7 +75,7 @@
 							<div class="ms-1">평가과목 상세정보</div>
 						</div>
 						<div class="col-sm-6 text-end">
-							<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnCopy02" style="white-space: nowrap;"><i class="bx bx-plus"></i> 과제 및 점검표 복사</button>
+							<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnCopy02" style="white-space: nowrap;" hidden><i class="bx bx-plus"></i> 과제 및 점검표 복사</button>
 		                    <button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnAdd02" style="white-space: nowrap;"><i class="bx bx-plus"></i> 행추가</button>
 		                    <button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnDelete02" style="white-space: nowrap;"><i class="bx bx-trash"></i> 행삭제</button>
 		                    <button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnSave02" style="white-space: nowrap;"><i class="bx bx-save"></i> 저장</button>								
@@ -990,8 +990,10 @@ var assessmentRegisterTaskInstructor = {
 		$("#confirmModal").find(".confirm").off("click").on("click", function() {
 			var param = data[0];
 
-			param.dataList = JSON.stringify(dataDetail01);	// 디테일 데이터
-			param.dataList = JSON.stringify(dataDetail02);	// 디테일 데이터
+			//param.dataList = JSON.stringify(dataDetail01);	// 디테일 데이터
+			//param.dataList = JSON.stringify(dataDetail02);	// 디테일 데이터
+			param.dataList = JSON.stringify([...dataDetail01, ...dataDetail02]);
+			console.log("dataDetail01 : ",dataDetail01);
 			console.log("param : ",param);
 			var ajaxOption = {
 				url : contextRoot + "/assessment/assessment/standard/registerTaskInstructor/saveRegisterTaskInstructor.do",
@@ -1007,6 +1009,15 @@ var assessmentRegisterTaskInstructor = {
 			alertModal.show("확인", responseData.resultMsg);
 			// 저장 성공이므로 재조회
 			assessmentRegisterTaskInstructor.selectList01();
+			setTimeout(function() {
+	    		assessmentRegisterTaskInstructor.selectFormList(assessmentRegisterTaskInstructor.grid01.data.items[activeRow01]);
+	    	}, 100);
+			setTimeout(function() {
+				assessmentRegisterTaskInstructor.selectList02(assessmentRegisterTaskInstructor.grid01.data.items[activeRow01]);
+			}, 200);
+			setTimeout(function() {
+				assessmentRegisterTaskInstructor.selectList03(assessmentRegisterTaskInstructor.grid01.data.items[activeRow01]);
+			}, 300);
 		} else {
 			dangerModal.show("확인", responseData.resultMsg);
 		}
@@ -1061,6 +1072,7 @@ var assessmentRegisterTaskInstructor = {
 	
 	checkValid02 : function(data) {
 		var items = assessmentRegisterTaskInstructor.grid02.data.items;
+		console.log("items02 : ",items);
 		for (var i = 0; i < items.length; i++) {
 			assessmentRegisterTaskInstructor.grid02.scrollRowIntoView(items.length - 1);
 			assessmentRegisterTaskInstructor.grid02.setActiveCell(items.length - 1, 0);
@@ -1143,7 +1155,7 @@ var assessmentRegisterTaskInstructor = {
 	},
 	checkValid03 : function(data) {
 		var items = assessmentRegisterTaskInstructor.grid03.data.items;
-		
+		console.log("items03 : ",items);
 		for (var i = 0; i < items.length; i++) {
 			assessmentRegisterTaskInstructor.grid03.scrollRowIntoView(items.length - 1);
 			assessmentRegisterTaskInstructor.grid03.setActiveCell(items.length - 1, 0);

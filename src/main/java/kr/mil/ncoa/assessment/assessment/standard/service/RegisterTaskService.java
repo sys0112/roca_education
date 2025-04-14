@@ -272,6 +272,8 @@ public class RegisterTaskService {
 			}
 		} catch (Exception e) {
 			log.info("deleteTrainingSchedule error!");
+			resultMap.put("resultCode", "-1");
+			resultMap.put("resultMsg" , "복사에 실패하였습니다.");
 		}
 
 		return resultMap;
