@@ -35,12 +35,16 @@
 				<div class="d-flex flex-column gap-2 w-80">
 				  <!-- 첫 번째 줄 -->
 				  <div class="d-flex flex-row align-items-center flex-wrap gap-2 w-100">
-				    <div class="col-4 d-flex gap-2">
-				       <input type="number" size="4" maxlength="4" value="${SYSDATE.substring(0, 4)}" class="form-control form-control-sm text-center" name="s_year" id="s_year" title="연도 입력" />
-				      <select class="form-select form-select-sm" name="s_gwajeongGb" id="s_gwajeongGb" title="과정구분 선택">
-				        <option value="" disabled selected hidden>과정구분</option>
-				      </select>
-				    </div>
+				    <div class="col-4 d-flex gap-2 align-items-center">
+					  <label for="s_gwajeongGb" class="form-label mb-0" style="white-space: nowrap;">연도:</label>
+					  <input type="number" size="4" maxlength="4" value="${SYSDATE.substring(0, 4)}"
+					         class="form-control form-control-sm text-center" name="s_year" id="s_year" title="연도 입력" />
+					
+					  <label for="s_gwajeongGb" class="form-label mb-0" style="white-space: nowrap;">과정구분:</label>
+					  <select class="form-select form-select-sm" name="s_gwajeongGb" id="s_gwajeongGb" title="과정구분 선택">
+					    <option value="" disabled selected hidden>과정구분</option>
+					  </select>
+					</div>
 				    <div class="d-flex align-items-center gap-2 flex-fill">
 				      <input type="text" class="form-control form-control-sm text-center" name="s_gwamokCd" id="s_gwamokCd" title="과목코드" style="width: 200px;" placeholder="과목코드 입력">
 				      <button type="button" class="btn btn-sm btn-outline-primary" id="btnSelect02">
