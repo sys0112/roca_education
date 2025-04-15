@@ -130,6 +130,9 @@
 // DOMContentLoaded
 //==================================================
 $(document).ready(function() {
+	
+	$("#grid02-section").hide();
+
 	//---------------------------------------------------
 	// 메뉴정보 설정
 	//---------------------------------------------------
@@ -151,11 +154,11 @@ $(document).ready(function() {
 	        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
 	        ,valueField  : 'chasu'
 	        ,labelField  : 'hunryeonNm'
-	        ,s_year      : $('#assessmentInqueryBattalion').find("#s_year").val()
-	        ,s_gwajeongGb: $('#assessmentInqueryBattalion').find("#s_gwajeongGb").val()
+	        ,s_year      : $('#assessmentStatusSubmitTask').find("#s_year").val()
+	        ,s_gwajeongGb: $('#assessmentStatusSubmitTask').find("#s_gwajeongGb").val()
 		});
-	});  
-	// 검색조건: 과정구분 변경
+	 });  
+	 // 검색조건: 과정구분 변경
 	 $('#assessmentStatusSubmitTask').find("#s_gwajeongGb").on("change", function(e) {
 		// 훈련명 select 설정
 	    $('#assessmentStatusSubmitTask').find('#s_hunryeonChasu').setCommonCodeList({
@@ -165,7 +168,20 @@ $(document).ready(function() {
 	        ,s_year      : $('#assessmentStatusSubmitTask').find("#s_year").val()
 	        ,s_gwajeongGb: $('#assessmentStatusSubmitTask').find("#s_gwajeongGb").val()
 		});
-	}); 
+	 }); 
+	 // 검색조건
+	 $('#assessmentStatusSubmitTask').find("#s_year").on("change", function(e) {
+		 $('#assessmentStatusSubmitTask').find("#s_gwajeongGb").on("change", function(e) {
+			// 훈련명 select 설정
+			    $('#assessmentStatusSubmitTask').find('#s_hunryeonChasu').setCommonCodeList({
+			        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+			        ,valueField  : 'chasu'
+			        ,labelField  : 'hunryeonNm'
+			        ,s_year      : $('#assessmentStatusSubmitTask').find("#s_year").val()
+			        ,s_gwajeongGb: $('#assessmentStatusSubmitTask').find("#s_gwajeongGb").val()
+				});
+		 });
+	 });
 	
 	$('#assessmentStatusSubmitTask').find('#s_gwajeongGb').setCommonCodeList({
 	     daeCd  	 : 'DC010'
@@ -188,12 +204,15 @@ $(document).ready(function() {
 	// 조회
 	$("#assessmentStatusSubmitTask").find("#btnSelect01").on("click", function() {
 		assessmentStatusSubmitTask.selectList01();
+		//assessmentReportInquerySubject.selectList02();
+		  if (assessmentStatusSubmitTask.dataView02) {
+			  assessmentStatusSubmitTask.dataView02.beginUpdate();
+			  assessmentStatusSubmitTask.dataView02.setItems([]);
+			  assessmentStatusSubmitTask.dataView02.endUpdate();
+	        }
+
+	        $("#grid02-section").hide();
 		
-	 if (assessmentStatusSubmitTask.dataView02) {
-	        assessmentStatusSubmitTask.dataView02.beginUpdate();
-	        assessmentStatusSubmitTask.dataView02.setItems([]);
-	        assessmentStatusSubmitTask.dataView02.endUpdate();
-	    }
 	});
 	$('#assessmentStatusSubmitTask').find("#btnSelect02").on("click", function() {
 		assessmentStatusSubmitTask.selectList02Modal();
@@ -605,6 +624,28 @@ var assessmentStatusSubmitTask = {
 	// 리스트 조회
 	//---------------------------------------------------
 	selectList01 : function() {
+		
+		var chasuVal = $('#assessmentStatusSubmitTask').find("select[name=s_hunryeonChasu]").val();
+		if (!chasuVal || chasuVal.trim() === "") {
+			warningModal.show("확인", "훈련 차수를 입력하세요.");
+			$("#warningModal").find(".confirm").off("click").on("click", function () {
+				$('#assessmentStatusSubmitTask').find("select[name=s_hunryeonChasu]").focus();
+			});
+			
+			// ✅ 그리드 초기화 상태로 되돌림
+            assessmentStatusSubmitTask.dataView01.beginUpdate();
+            assessmentStatusSubmitTask.dataView01.setItems([]);
+            assessmentStatusSubmitTask.dataView01.endUpdate();
+
+            assessmentStatusSubmitTask.dataView02.beginUpdate();
+            assessmentStatusSubmitTask.dataView02.setItems([]);
+            assessmentStatusSubmitTask.dataView02.endUpdate();
+
+            $("#grid02-section").hide();
+            
+			return;
+		}
+		
 	    var ajaxOption = {
 	        url : contextRoot + "/assessment/assessment/grade/selectStatusSubmitTaskList.do",
 	        data : { 
@@ -654,6 +695,16 @@ var assessmentStatusSubmitTask = {
 	
 	
 	selectList02 : function(activeRow) {
+		
+		var chasuVal2 = $('#assessmentStatusSubmitTask').find("select[name=s_hunryeonChasu]").val();
+		if (!chasuVal2 || chasuVal2.trim() === "") {
+			warningModal.show("확인", "훈련 차수를 입력하세요.");
+			$("#warningModal").find(".confirm").off("click").on("click", function () {
+				$('#assessmentStatusSubmitTask').find("select[name=s_hunryeonChasu]").focus();
+			});
+			return;
+		}
+		
 	    var ajaxOption = {
 	        url : contextRoot + "/assessment/assessment/grade/selectStatusSubmitTaskList2.do",
 	        data : { 

@@ -45,12 +45,12 @@ public class RegisterSubjectController {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
 		// 사용자권한 처리
-//		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
-//		if (!isAuthenticated) {
-//			resultMap.put("resultCode", "-9999");
-//			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
-//			return resultMap;
-//		}
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
 		
 		resultMap = registerSubjectService.selectRegisterSubjectList(paramMap);
 		
@@ -62,12 +62,12 @@ public class RegisterSubjectController {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
 		// 사용자권한 처리
-//		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
-//		if (!isAuthenticated) {
-//			resultMap.put("resultCode", "-9999");
-//			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
-//			return resultMap;
-//		}
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
 		
 		resultMap = registerSubjectService.selectRegisterSubjectList2(paramMap);
 		
@@ -80,12 +80,12 @@ public class RegisterSubjectController {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
 		// 사용자권한 처리
-//		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
-//		if (!isAuthenticated) {
-//			resultMap.put("resultCode", "-9999");
-//			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
-//			return resultMap;
-//		}
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+     		resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
 		
 		resultMap = registerSubjectService.deleteRegisterSubject(paramMap);
 		
@@ -98,13 +98,26 @@ public class RegisterSubjectController {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
 		// 사용자권한 처리
-//			Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
-//			if (!isAuthenticated) {
-//				resultMap.put("resultCode", "-9999");
-//				resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
-//				return resultMap;
-//			}
+			Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+			if (!isAuthenticated) {
+				resultMap.put("resultCode", "-9999");
+				resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+				return resultMap;
+			}
 		
+			System.out.println("📦 sendRegisterSubject paramMap: " + paramMap);
+			System.out.println("📌 year: " + paramMap.get("year"));
+			System.out.println("📌 gwajeonggb: " + paramMap.get("gwajeonggb"));
+			System.out.println("📌 chasu: " + paramMap.get("chasu"));
+			System.out.println("📌 row_GWAMOK_CD: " + paramMap.get("row_GWAMOK_CD"));
+			
+		if (!paramMap.containsKey("chasu") || paramMap.get("chasu") == null || "".equals(paramMap.get("chasu").toString().trim())) {
+		    System.out.println("💥 chasu가 null 혹은 공백이라 기본값으로 설정");
+		    paramMap.put("chasu", "0");  // 추천: 숫자 문자열 "0"처럼 넣는 게 더 낫다
+		}
+
+		    
+		    
 		resultMap = registerSubjectService.sendRegisterSubject(paramMap);
 		
 		return resultMap;

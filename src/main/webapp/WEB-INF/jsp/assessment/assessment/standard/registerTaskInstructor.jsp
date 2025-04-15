@@ -1210,11 +1210,23 @@ var assessmentRegisterTaskInstructor = {
 	// 복사
 	//---------------------------------------------------
 	copy01: async function () {
+		// 변경사항 반영
+		assessmentRegisterTaskInstructor.grid01.getEditController().commitCurrentEdit();
+		// 그리드01 현재 Row
+		var activeRow01 = assessmentRegisterTaskInstructor.grid01.activeRow;
+		var item = assessmentRegisterTaskInstructor.grid01.data.items[activeRow01];
+		console.log("item",item);
+		if (item == null || item === undefined) {
+			warningModal.show("확인", "평가과목 목록이 없습니다.");
+			return;
+		}
 	    // 모달 열면서 값 세팅
-	    copyRegisterTaskInstructorModal.setParamItem({
-	        g_year: $("#assessmentRegisterTaskInstructor").find("#s_year").val(),
-	        g_gwajeongGb: $("#assessmentRegisterTaskInstructor").find("#s_gwajeongGb").val(),
-	        g_hunryeonChasu: $("#assessmentRegisterTaskInstructor").find("#s_hunryeonChasu").val(),
+	    copyRegisterTaskInstructorModal.setParamItem({ 
+	        g_year			: item.nyeondo,
+	        g_gwajeongGb	: item.gwajeongGb,
+	        g_hunryeonChasu	: item.chasu,
+	        g_gwamokCd		: item.gwamokCd,
+	        g_gwamokNm		: item.gwamokNm
 	    });
 	
 	    await openModalPopup("copyRegisterTaskInstructorModal");

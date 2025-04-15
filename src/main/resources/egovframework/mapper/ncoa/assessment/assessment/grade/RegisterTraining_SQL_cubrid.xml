@@ -12,6 +12,8 @@
 		order by START_DT, HUNRYEON_GB, HUNRYEON_GWAJEONG, CHASU
 	</select>
 	
+	
+	
 	<!-- 세부과제 리스트 가져오기 -->
 	<select id="selectSubjectList" parameterType="map" resultType="egovMap">
 		SELECT SG.NYEONDO,

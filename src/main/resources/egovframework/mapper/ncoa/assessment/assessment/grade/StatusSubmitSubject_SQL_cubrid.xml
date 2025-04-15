@@ -35,7 +35,8 @@
 					and GG.CHASU = #{chasu}
 				</if>
 			//   and nvl(GM.JEOMGEOM_YN, 'Y') = 'Y'
-			order by GM.GWAMOK_YUHYEONG, GM.GWAMOK_GB, GM.GWAMOK_NM;
+			order by GM.GWAMOK_YUHYEONG, GM.GWAMOK_GB, GM.GWAMOK_NM
+			LIMIT 200;
 			
 	</select>
 	
@@ -124,7 +125,8 @@
 			   and B.HAKBEON = A.HAKBEON(+)
 			   and B.PS_DAEDAE = C.DAEDAE_CD
 			group by B.PS_DAEDAE
-			order by B.PS_DAEDAE;
+			order by B.PS_DAEDAE
+			LIMIT 200;
 
 
 	</select>

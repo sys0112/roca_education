@@ -455,6 +455,17 @@ var assessmentInquerySubject = {
 	// 리스트 조회
 	//---------------------------------------------------
 	selectList01 : function() {
+		
+		// ✅ 훈련명 유효성 검사 여기 추가!
+		var chasuVal = $('#assessmentInquerySubject').find("select[name=s_hunryeonChasu]").val();
+		if (!chasuVal || chasuVal.trim() === "") {
+			warningModal.show("확인", "훈련 차수를 입력하세요.");
+			$("#warningModal").find(".confirm").off("click").on("click", function () {
+				$('#assessmentInquerySubject').find("select[name=s_hunryeonChasu]").focus();
+			});
+			return;
+		}
+		
 	    var ajaxOption = {
 	        url : contextRoot + "/assessment/assessment/standard/selectInquerySubjectList.do",
 	        data : { 

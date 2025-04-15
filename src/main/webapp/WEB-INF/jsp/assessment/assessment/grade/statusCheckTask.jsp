@@ -101,7 +101,7 @@
 					</div>
 				</div>
 				<div class="col-sm-9" >
-				   <div class="col-md-6" id="grid02-section" style="display: none;">
+				   <div class="col-md-6" id="grid02-section-1" style="display: none;">
 					<div class="row align-items-center mb-2">
 						<div class="col-sm-6 d-flex">
 							<div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
@@ -189,6 +189,20 @@ $(document).ready(function() {
 		});
 	}); 
 	
+	 // 검색조건
+	 $('#assessmentStatusCheckTask').find("#s_year").on("change", function(e) {
+		 $('#assessmentStatusCheckTask').find("#s_gwajeongGb").on("change", function(e) {
+			// 훈련명 select 설정
+			    $('#assessmentStatusCheckTask').find('#s_hunryeonChasu').setCommonCodeList({
+			        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+			        ,valueField  : 'chasu'
+			        ,labelField  : 'hunryeonNm'
+			        ,s_year      : $('#assessmentStatusCheckTask').find("#s_year").val()
+			        ,s_gwajeongGb: $('#assessmentStatusCheckTask').find("#s_gwajeongGb").val()
+				});
+		 });
+	 });
+	
 	$('#assessmentStatusCheckTask').find('#s_gwajeongGb').setCommonCodeList({
 	     daeCd  	 : 'DC010'
 	    ,sayongYn 	 : "Y"
@@ -227,6 +241,7 @@ $(document).ready(function() {
 	
 	// 조회
 	$("#assessmentStatusCheckTask").find("#btnSelect01").on("click", function() {
+		assessmentStatusCheckTask.initGrid01();
 		assessmentStatusCheckTask.selectList01();
 	});
 	$('#assessmentStatusCheckTask').find("#btnSelect02").on("click", function() {
@@ -403,7 +418,7 @@ var assessmentStatusCheckTask = {
     assessmentStatusCheckTask.grid01.onClick.subscribe(function(e, args) {
         console.log("✔ 행 클릭 이벤트 발생!");
         var activeRow = args.row;
-        $("#grid02-section").show();
+        $("#grid02-section-1").show();
         console.log("클릭된 행 번호:", activeRow);
         console.log("선택된 행 데이터:", assessmentStatusCheckTask.grid01.getDataItem(activeRow));
 
@@ -593,6 +608,33 @@ var assessmentStatusCheckTask = {
 	// 리스트 조회
 	//---------------------------------------------------
 	selectList01 : function() {
+		
+		var chasuVal = $('#assessmentStatusCheckTask').find("select[name=s_hunryeonChasu]").val();
+		if (!chasuVal || chasuVal.trim() === "") {
+			warningModal.show("확인", "훈련 차수를 입력하세요.");
+			$("#warningModal").find(".confirm").off("click").on("click", function () {
+				$('#assessmentStatusCheckTask').find("select[name=s_hunryeonChasu]").focus();
+			});
+			
+			// ✅ 그리드 초기화 상태로 되돌림
+            assessmentStatusCheckTask.dataView01.beginUpdate();
+            assessmentStatusCheckTask.dataView01.setItems([]);
+            assessmentStatusCheckTask.dataView01.endUpdate();
+
+            assessmentStatusCheckTask.dataView02.beginUpdate();
+            assessmentStatusCheckTask.dataView02.setItems([]);
+            assessmentStatusCheckTask.dataView02.endUpdate();
+            
+            assessmentStatusCheckTask.dataView03.beginUpdate();
+            assessmentStatusCheckTask.dataView03.setItems([]);
+            assessmentStatusCheckTask.dataView03.endUpdate();
+
+            $("#grid03-section").hide();
+            $("#grid02-section-1").hide();
+            
+			return;
+		}
+		
 	    var ajaxOption = {
 	        url : contextRoot + "/assessment/assessment/grade/selectStatusCheckTaskList.do",
 	        data : { 
@@ -630,12 +672,39 @@ var assessmentStatusCheckTask = {
 	    assessmentStatusCheckTask.grid01.setFocus();
 	    assessmentStatusCheckTask.grid01.invalidate();
 	    
-	    $("#grid02-section").hide();
+	    $("#grid02-section-1").hide();
 	    $("#grid03-section").hide();
 	},
 	
 	
 	selectList02 : function(activeRow) {
+		
+		var chasuVal2 = $('#assessmentStatusCheckTask').find("select[name=s_hunryeonChasu]").val();
+		if (!chasuVal2 || chasuVal2.trim() === "") {
+			warningModal.show("확인", "훈련 차수를 입력하세요.");
+			$("#warningModal").find(".confirm").off("click").on("click", function () {
+				$('#assessmentStatusCheckTask').find("select[name=s_hunryeonChasu]").focus();
+			});
+			
+			// ✅ 그리드 초기화 상태로 되돌림
+            assessmentStatusCheckTask.dataView01.beginUpdate();
+            assessmentStatusCheckTask.dataView01.setItems([]);
+            assessmentStatusCheckTask.dataView01.endUpdate();
+
+            assessmentStatusCheckTask.dataView02.beginUpdate();
+            assessmentStatusCheckTask.dataView02.setItems([]);
+            assessmentStatusCheckTask.dataView02.endUpdate();
+            
+            assessmentStatusCheckTask.dataView03.beginUpdate();
+            assessmentStatusCheckTask.dataView03.setItems([]);
+            assessmentStatusCheckTask.dataView03.endUpdate();
+
+            $("#grid03-section").hide();
+            $("#grid02-section-1").hide();
+            
+			return;
+		}
+		
 	    var ajaxOption = {
 	        url : contextRoot + "/assessment/assessment/grade/selectStatusCheckTaskList2.do",
 	        data : { 
@@ -667,6 +736,8 @@ var assessmentStatusCheckTask = {
 	        
 	       
 	    }
+	    
+	    assessmentStatusCheckTask.initGrid02(); 
 
 	    console.log("Mapped selectStatusCheckTaskList2:", assessmentStatusCheckTask.data02); // Check the final mapped data
 	    
@@ -676,10 +747,40 @@ var assessmentStatusCheckTask = {
 	    
 	    assessmentStatusCheckTask.grid02.setFocus();
 	    assessmentStatusCheckTask.grid02.invalidate();
+	    
+	    $("#grid02-section-1").show();
 	},
 	
 	
 	selectList03 : function(activeRow) {
+		
+		var chasuVal3 = $('#assessmentStatusCheckTask').find("select[name=s_hunryeonChasu]").val();
+		if (!chasuVal3 || chasuVal3.trim() === "") {
+			warningModal.show("확인", "훈련 차수를 입력하세요.");
+			$("#warningModal").find(".confirm").off("click").on("click", function () {
+				$('#assessmentStatusCheckTask').find("select[name=s_hunryeonChasu]").focus();
+			});
+			
+			// ✅ 그리드 초기화 상태로 되돌림
+            assessmentStatusCheckTask.dataView01.beginUpdate();
+            assessmentStatusCheckTask.dataView01.setItems([]);
+            assessmentStatusCheckTask.dataView01.endUpdate();
+
+            assessmentStatusCheckTask.dataView02.beginUpdate();
+            assessmentStatusCheckTask.dataView02.setItems([]);
+            assessmentStatusCheckTask.dataView02.endUpdate();
+            
+            assessmentStatusCheckTask.dataView03.beginUpdate();
+            assessmentStatusCheckTask.dataView03.setItems([]);
+            assessmentStatusCheckTask.dataView03.endUpdate();
+
+            $("#grid03-section").hide();
+            $("#grid02-section-1").hide();
+            
+			return;
+		}
+		
+		
 	    var ajaxOption = {
 	        url : contextRoot + "/assessment/assessment/grade/selectStatusCheckTaskList3.do",
 	        data : { 

@@ -83,7 +83,7 @@
 						    </div>
 							<div class="col-sm-6 d-flex">
 								<div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
-								<div class="ms-1">전술행군 점수 비율 </div>
+								<div class="ms-1">상벌점 배점 및 인원비율 </div>
 							</div>						    
 
 							<div class="row align-items-center">
@@ -227,10 +227,10 @@ var searchScoreMngModal02 = {
 
 		columnsCommon = [
 		  	{id: "no"			,name: "SEQ."		,field: "no"			,maxWidth:  60	,cssClass: "text-center",resizable: false	,sortable: false},
-		  	{id: "codeNm"		,name: "평가과목"	,field: "codeNm"		,minWidth:  80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Integer	},
+		  	{id: "codeNm"		,name: "평가과목"	,field: "codeNm"		,minWidth:  80	,cssClass: "text-center",resizable: true	,sortable: false},
 		  	{id: "inwonBiyul"	,name: "인원비(%)"	,field: "inwonBiyul"	,minWidth:  80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Integer	},
 		  	{id: "baejeomBiyul"	,name: "배점비(%)"	,field: "baejeomBiyul"	,minWidth:  80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Integer	},
-		  	{id: "hsJeomsu"		,name: "환산점수"	,field: "hsJeomsu"		,minWidth:  80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Integer	},
+		  	{id: "hsJeomsu"		,name: "환산점수"	,field: "hsJeomsu"		,minWidth:  80	,cssClass: "text-center",resizable: true	,sortable: false},
 		];
 
 		// instantiate SlickGrid and SlickDataView

@@ -217,11 +217,6 @@ $(document).ready(function() {
 	});
 	
 	
-	//---------------------------------------------------
-	// 화면 오픈시 조회
-	//---------------------------------------------------
-	assessmentRegisterSubject.selectList01();
-    assessmentRegisterSubject.selectList02();
 });
 
 //==================================================
@@ -243,6 +238,7 @@ var assessmentRegisterSubject = {
 	data02 : {},
 	columns01 : [],
 	columns02 : [],
+    lastSearchedChasu : null,  // 마지막 조회한 차수
 	options01 : {
 		editable: true,
 		enableAddRow: false,
@@ -295,6 +291,16 @@ var assessmentRegisterSubject = {
         minWidth: 300
     });
     assessmentRegisterSubject.grid01.registerPlugin(assessmentRegisterSubject.resizer01);
+    assessmentRegisterSubject.grid01.onClick.subscribe(function(e, args) {
+        console.log("✔ 행 클릭 이벤트 발생!");
+        var activeRow = args.row;
+        console.log("클릭된 행 번호:", activeRow);
+        console.log("선택된 행 데이터:", assessmentRegisterSubject.grid01.getDataItem(activeRow));
+
+        // 행 클릭 시 selectList02 함수 호출
+        //assessmentStatusSubmitTask.selectList02(activeRow);
+    });
+    
  // 총 건수 초기화
     $('#assessmentRegisterSubject').find('#rowCnt01').text("총 0 건");
  	
@@ -354,14 +360,29 @@ var assessmentRegisterSubject = {
 	// 리스트 조회
 	//---------------------------------------------------
 	selectList01 : function() {
+		
+		// ✅ 훈련명 유효성 검사 여기 추가!
+		var chasuVal = $('#assessmentRegisterSubject').find("select[name=s_hunryeon_chasu]").val();
+		if (!chasuVal || chasuVal.trim() === "") {
+			warningModal.show("확인", "훈련 차수를 입력하세요.");
+			$("#warningModal").find(".confirm").off("click").on("click", function () {
+				$('#assessmentRegisterSubject').find("select[name=s_hunryeon_chasu]").focus();
+			});
+			return;
+		}
+		
+		var chasu = $('#assessmentRegisterSubject').find("#s_hunryeon_chasu").val();
 	    var ajaxOption = {
 	        url : contextRoot + "/assessment/assessment/standard/selectRegisterSubjectList.do",
 	        data : { 
-	        	chasu: $('#assessmentRegisterSubject').find("#s_hunryeon_chasu").val(),
+	        	chasu: chasu,
 	        	year: $('#assessmentRegisterSubject').find("#s_year").val(),
 	        	gwajeonggb: $('#assessmentRegisterSubject').find("#s_gwajeong_gb").val(),
 	        },
-	        success : assessmentRegisterSubject.selectListCallback01
+	        success : function(responseData, resultList) {
+	            assessmentRegisterSubject.selectListCallback01(responseData, resultList);
+	            assessmentRegisterSubject.lastSearchedChasu = chasu;  // ✅ 조회 후 chasu 저장
+	        }
 	    };
 	    ajaxRequest(ajaxOption);
 	},
@@ -392,6 +413,14 @@ var assessmentRegisterSubject = {
 	},
 	
 	selectList02 : function() {
+		var chasuVal2 = $('#assessmentRegisterSubject').find("select[name=s_hunryeon_chasu]").val();
+		if (!chasuVal2 || chasuVal2.trim() === "") {
+			warningModal.show("확인", "훈련 차수를 입력하세요.");
+			$("#warningModal").find(".confirm").off("click").on("click", function () {
+				$('#assessmentRegisterSubject').find("select[name=s_hunryeon_chasu]").focus();
+			});
+			return;
+		}
 	    var ajaxOption2 = {
 	        url : contextRoot + "/assessment/assessment/standard/selectRegisterSubjectList2.do",
 	        data : { 
@@ -492,6 +521,15 @@ var assessmentRegisterSubject = {
 	//---------------------------------------------------
 	
 	sendList : function() {
+		const selectedChasu = $('#assessmentRegisterSubject').find("#s_hunryeon_chasu").val();
+
+	    // ✅ 조회 안 한 상태에서 전송 시도하면 경고
+	    if (assessmentRegisterSubject.lastSearchedChasu !== selectedChasu) {
+	        warningModal.show("확인", "훈련차수를 선택한 후 조회 버튼을 눌러주세요.");
+	        return;
+	    }
+
+	    
 		if (assessmentRegisterSubject.grid01.data.items.length == 0) {
 			warningModal.show("확인", "전송할 데이터가 없습니다.");
 		} else if (assessmentRegisterSubject.grid01.activeRow === undefined || assessmentRegisterSubject.grid01.activeRow === null) {
@@ -502,6 +540,16 @@ var assessmentRegisterSubject = {
 			
 			
 			var activeRow = assessmentRegisterSubject.grid01.activeRow;
+			
+			// ✅ 훈련명 유효성 검사 여기 추가!
+			var chasuVal = $('#assessmentRegisterSubject').find("select[name=s_hunryeon_chasu]").val();
+			if (!chasuVal || chasuVal.trim() === "") {
+				warningModal.show("확인", "훈련 차수를 입력하세요.");
+				$("#warningModal").find(".confirm").off("click").on("click", function () {
+					$('#assessmentRegisterSubject').find("select[name=s_hunryeon_chasu]").focus();
+				});
+				return;
+			}
 			
 			
 			confirmModal.show("전송확인", "[" + assessmentRegisterSubject.grid01.data.items[activeRow].no + "] 전송 하시겠습니까?");
@@ -529,6 +577,7 @@ var assessmentRegisterSubject = {
 					 data: {
 						    year: $('#assessmentRegisterSubject').find("#s_year").val(),
 						    gwajeonggb: $('#assessmentRegisterSubject').find("#s_gwajeong_gb").val(),
+						    chasu: $('#assessmentRegisterSubject').find("#s_hunryeon_chasu").val(),
 					        row_GWAJEONG_GB: assessmentRegisterSubject.grid01.data.items[activeRow].gwajeongGb,
 					        row_CHASU: assessmentRegisterSubject.grid01.data.items[activeRow].chasu,
 					        row_GWAMOK_CD: assessmentRegisterSubject.grid01.data.items[activeRow].gwamokCd,

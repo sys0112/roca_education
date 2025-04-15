@@ -93,7 +93,8 @@
 				        ,HD.GYOBEON
 				        ,SS.GWAMOK_CD
 				        ,SS.GWAJE_CD
-				        ,SS.SEBU_GWAJE_CD;
+				        ,SS.SEBU_GWAJE_CD
+				LIMIT 200;
 
 
 	</select>

@@ -102,7 +102,7 @@
 					<div id="assessmentReportInquerySubject-myGrid01" class="slick-container alpine-theme"></div>
 				</div>
 			</div>
-			<div class="row align-items-center mb-1">
+			<div class="row align-items-center mb-1" id="grid02-section-9" style="display: none;">
 				<div class="col-sm-6 justify-content-between d-flex">
 					<div class="align-items-center d-flex">
 						<div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
@@ -130,6 +130,8 @@
 // DOMContentLoaded
 //==================================================
 $(document).ready(function() {
+	
+	$("#grid02-section-9").hide();
 	//---------------------------------------------------
 	// 메뉴정보 설정
 	//---------------------------------------------------
@@ -204,7 +206,14 @@ $(document).ready(function() {
 	// 조회
 	$("#assessmentReportInquerySubject").find("#btnSelect01").on("click", function() {
 		assessmentReportInquerySubject.selectList01();
-		assessmentReportInquerySubject.selectList02();
+		//assessmentReportInquerySubject.selectList02();
+		  if (assessmentReportInquerySubject.dataView02) {
+			  assessmentReportInquerySubject.dataView02.beginUpdate();
+	            assessmentReportInquerySubject.dataView02.setItems([]);
+	            assessmentReportInquerySubject.dataView02.endUpdate();
+	        }
+
+	        $("#grid02-section-9").hide();
 	});
 
 	
@@ -306,6 +315,7 @@ var assessmentReportInquerySubject = {
         console.log("선택된 행 데이터:", assessmentReportInquerySubject.grid01.getDataItem(activeRow));
 
         // 행 클릭 시 selectList02 함수 호출
+        $("#grid02-section-9").show(); 
        assessmentReportInquerySubject.selectList02(activeRow);
     });
     
@@ -380,6 +390,16 @@ var assessmentReportInquerySubject = {
 	// 리스트 조회
 	//---------------------------------------------------
 	selectList01 : function() {
+		
+		var chasuVal1 = $('#assessmentReportInquerySubject').find("select[name=s_hunryeonChasu]").val();
+		if (!chasuVal1 || chasuVal1.trim() === "") {
+			warningModal.show("확인", "훈련 차수를 입력하세요.");
+			$("#warningModal").find(".confirm").off("click").on("click", function () {
+				$('#assessmentReportInquerySubject').find("select[name=s_hunryeonChasu]").focus();
+			});
+			return;
+		}
+		
 	    var ajaxOption = {
 	        url : contextRoot + "/assessment/assessment/report/selectReportInquerySubjectList.do",
 	        data : { 
@@ -418,6 +438,9 @@ var assessmentReportInquerySubject = {
 	    
 	    assessmentReportInquerySubject.grid01.setFocus();
 	    assessmentReportInquerySubject.grid01.invalidate();
+	    
+	    $("#grid02-section-9").hide();
+	    
 	},
 	
 	selectList02 : function(activeRow) {
