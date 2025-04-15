@@ -31,73 +31,70 @@
 	<!--end breadcrumb-->
 
 	<!-- 검색 영역 -->
+	<!-- 검색 영역 -->
 	<div class="card mb-1">
-		<div class="card-body d-flex flex-row gap-4 w-40" style="padding: 8px;">
-			<!-- 좌측 -->
-			<div class="d-flex flex-column align-items-left gap-2" style="width: 40%;">
-				<!-- 윗줄 -->
-				<div class="d-flex flex-column gap-2">
-					<div class="d-flex flex-row align-items-center flex-wrap gap-2 w-100">
-						<div class="col-4 d-flex gap-2">
-							<label for="s_year" class="form-label d-flex align-items-center justify-content-center" style="width:250px; margin-bottom:0;">훈련연도</label>
-							<input type="number" size="4" maxlength="4"
-								value="${SYSDATE.substring(0, 4)}"
-								class="form-control form-control-sm text-center" name="s_year"
-								id="s_year" title="연도 입력" /> 
-							<label for="s_gwajeongGb" class="form-label d-flex align-items-center justify-content-center" style="width:250px; margin-bottom:0;">과정구분</label>
-							<select
-							class="form-select form-select-sm" name="s_gwajeongGb"
-							id="s_gwajeongGb" title="과정구분 선택">
-							</select>
-						</div>
-						<div class="d-flex align-items-center gap-2 flex-fill">
-							<label for="s_userId" class="form-label d-flex align-items-center justify-content-center" style="width:70px; margin-bottom:0;">사용자</label>
-							<input type="text" class="form-control form-control-sm"
-								name="s_userId" id="s_userId" placeholder="사용자 아이디" style="width:200px;"
-								title="사용자 아이디">
-							<button type="button" class="btn btn-sm btn-outline-primary"
-								id="btnSelect01">
-								<i class="bx bx-search"></i>
-							</button>
-							<input type="text" class="form-control form-control-sm"
-								name="s_userNm" id="s_userNm" placeholder="사용자 이름" style="width:200px;"
-								title="사용자 이름" readonly disabled tabindex="-1">
-						</div>
-					</div>
-				</div>
-				<!-- 아랫줄 -->
-				<div class="d-flex flex-column gap-2">
-					<div class="d-flex flex-row align-items-center flex-wrap gap-2 w-100">
-						<div class="col-4 d-flex gap-2">
-							<label for="s_hunryeonChasu" class="form-label d-flex align-items-center justify-content-center" style="width:70px; margin-bottom:0;">훈련명</label>
-							<select class="form-select form-select-sm" name="s_hunryeonChasu"
-								id="s_hunryeonChasu" title="훈련명 선택">
-							</select>
-						</div>
-						<div class="d-flex flex-row col-4 flex-fill gap-2">
-							<label for="s_gwamokCd" class="form-label d-flex align-items-center justify-content-center" style="width:70px; margin-bottom:0;">과목코드</label>
-							<input type="text" class="form-control form-control-sm" style="width:200px;"
-								name="s_gwamokCd" id="s_gwamokCd" placeholder="과목코드" title="과목코드">
-							<button type="button" class="btn btn-sm btn-outline-primary"
-								id="btnSelect02">
-								<i class="bx bx-search"></i>
-							</button>
-							<input type="text" class="form-control form-control-sm" style="width:200px;"
-								name="s_gwamokNm" id="s_gwamokNm" placeholder="과목 이름"
-								title="과목 이름" readonly disabled tabindex="-1">
-						</div>
-					</div>
-				</div>
-			</div>
-			<!-- 조회 버튼 영역 -->
-			<div class="d-flex align-items-start">
-				<button type="button" class="btn btn-sm btn-outline-primary"
-					id="btnSelect03">
-					<i class="bx bx-search"></i> 조회
-				</button>
-			</div>
-		</div>
+	  <div class="card-body" style="padding: 12px;">
+	    <form name="searchForm" id="searchForm">
+	      <input type="hidden" name="s_hakbeon" id="s_hakbeon" />
+	      <input type="hidden" name="s_toesoYn" id="s_toesoYn" value="N"/>
+	      <!-- input type="hidden" id="s_psJungdae" name="s_psJungdae" value="" -->
+	
+	      <div class="row">
+	        <!-- 1칸: 훈련년도, 과정구분 (수평) / 훈련명 -->
+	        <div class="col-md-4"> <!-- 1칸 너비를 col-md-3에서 col-md-4로 늘림 -->
+	          <!-- 첫 줄: 훈련년도, 과정구분 -->
+	          <div class="d-flex align-items-center mb-2">
+	            <!-- 훈련년도 -->
+	            <div class="d-flex align-items-center me-2">
+	              <label class="form-label mb-0 me-2" style="width: 60px;">훈련년도</label>
+	              <input type="number" name="s_year" id="s_year" class="form-control form-control-sm text-center" style="width: 80px;" value="${SYSDATE.substring(0, 4)}" />
+	            </div>
+	            <!-- 과정구분 -->
+	            <div class="d-flex align-items-center">
+	              <label class="form-label mb-0 me-2" style="width: 60px;">과정구분</label>
+	              <select name="s_gwajeongGb" id="s_gwajeongGb" class="form-select form-select-sm" style="width: 120px;"></select>
+	            </div>
+	          </div>
+	
+	          <!-- 둘째 줄: 훈련명 -->
+	          <div class="d-flex align-items-center">
+	            <label class="form-label mb-0 me-2" style="width: 60px;">훈련명</label>
+	            <select name="s_hunryeonChasu" id="s_hunryeonChasu" class="form-select form-select-sm" style="width: 120px;"></select>
+	          </div>
+	        </div>
+	
+	        <!-- 2칸: 권역구분 / 학군단 -->
+	
+	        <!-- 3칸: 성명 / 처리상태 -->
+	        <div class="col-md-3"> <!-- 3칸 너비 유지 -->
+	          <!-- 첫 줄: 성명 -->
+	          <div class="d-flex align-items-center mb-2">
+	            <label class="form-label mb-0 me-2" style="width: 60px;">사용자</label>
+	            <div class="input-group input-group-sm" style="width: 200px;">
+					<input type="text" class="form-control form-control-sm" placeholder="사용자명 입력..." name="s_userNm" id="s_userNm" title="사용자명 입력" />
+	              <button type="button" class="btn btn-outline-primary" id="s_btnSearchCadet">검색</button>
+	              <input type="text" class="form-control text-center" name="s_kname" id="s_kname" disabled />
+	            </div>
+	          </div>
+	
+	          <!-- 둘째 줄: 처리상태 -->
+	          <div class="d-flex align-items-center">
+	            <label class="form-label mb-0 me-2" style="width: 60px;">과목코드</label>
+	            <select name="s_gwmokNm" id="s_gwmokNm" class="form-select form-select-sm" style="width: 120px;"></select>
+	          </div>
+	        </div>
+	
+	        <!-- 4칸: 조회 버튼 -->
+	        <div class="col-md-2 d-flex align-items-center justify-content-end"> <!-- 4칸 너비를 col-md-3에서 col-md-2로 줄임 -->
+	          <button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnSelect02"><i class="bx bx-search"></i> 조회</button>
+	        </div>
+	        
+	      </div>
+	    </form>
+	  </div>	
 	</div>
+	
+	
 	<!-- 리스트 영역 -->
 	<div class="card mb-1" style="height: 300px;">
 		<div class="card-body d-flex flex-row gap-2" style="padding: 8px;">
@@ -286,53 +283,42 @@
 	<div
 		class="card card-body d-flex flex-row align-items-center justify-content-center gap-4 mb-2 w-100"
 		style="overflow: visible !important; position: relative !important; z-index: 10;">
-		<div class="col-md-1 d-flex align-items-center gap-2">
-			<label class="form-label text-nowrap" style="margin-bottom: 0;">교육대대</label>
-			<select class="form-select form-select-sm w-100" name="s_psDaedae"
-				id="s_psDaedae" title="교육대대">
-			</select>
+		
+		<div class="col-auto d-flex align-items-center gap-2">
+			<label class="form-label text-nowrap mb-0">교육대대</label>
+			<select class="form-select form-select-sm" name="s_psDaedae" id="s_psDaedae" title="교육대대" style="width: 100px;"></select>
 		</div>
-		<div class="col-md-1 d-flex align-items-center gap-2">
-			<label class="form-label text-nowrap" style="margin-bottom: 0;">중대</label>
-			<select class="form-select form-select-sm w-100"
-				style="max-width: 300px;" name="s_psJungdae" id="s_psJungdae"
-				title="중대">
-			</select>
+		
+		<div class="col-auto d-flex align-items-center gap-2">
+			<label class="form-label text-nowrap mb-0">중대</label>
+			<select class="form-select form-select-sm" name="s_psJungdae" id="s_psJungdae" title="중대" style="width: 100px;"></select>
 		</div>
-		<div class="col-md-1 d-flex align-items-center gap-2">
-			<label class="form-label text-nowrap" style="margin-bottom: 0;">소대</label>
-			<select class="form-select form-select-sm w-100"
-				style="max-width: 300px;" name="s_psSodae" id="s_psSodae" title="소대">
-			</select>
+		
+		<div class="col-auto d-flex align-items-center gap-2">
+			<label class="form-label text-nowrap mb-0">소대</label>
+			<select class="form-select form-select-sm" name="s_psSodae" id="s_psSodae" title="소대" style="width: 100px;"></select>
 		</div>
-		<div class="col-md-1 d-flex align-items-center gap-2">
-			<label class="form-label text-nowrap" style="margin-bottom: 0;">분대</label>
-			<select class="form-select form-select-sm w-100"
-				style="max-width: 300px;" name="s_psBundae" id="s_psBundae"
-				title="분대">
-			</select>
+		
+		<div class="col-auto d-flex align-items-center gap-2">
+			<label class="form-label text-nowrap mb-0">분대</label>
+			<select class="form-select form-select-sm" name="s_psBundae" id="s_psBundae" title="분대" style="width: 100px;"></select>
 		</div>
-		<div class="col-md-1 d-flex align-items-center gap-2"
-			style="max-width: 200px;">
-			<label class="form-label text-nowrap" style="margin-bottom: 0;"">제출여부</label>
-			<select class="form-select form-select-sm w-100"
-				style="max-width: 300px;" name="s_jechulYn" id="s_jechulYn"
-				title="제출여부">
-			</select>
+		
+		<div class="col-auto d-flex align-items-center gap-2">
+			<label class="form-label text-nowrap mb-0">제출여부</label>
+			<select class="form-select form-select-sm" name="s_jechulYn" id="s_jechulYn" title="제출여부" style="width: 100px;"></select>
 		</div>
-		<div class="col-md-1 d-flex align-items-center gap-1"
-			style="max-width: 200px;">
-			<input type="checkbox" class="form-check-input" id="yeoloeYn"
-				name="yeoloeYn"> <label class="form-label text-nowrap"
-				style="margin-bottom: 0;">열외자만 보기</label>
-		</div>
-		<div class="col-auto">
-			<button type="button" class="btn btn-sm btn-outline-primary w-10"
-				id="btnCandidator">
-				<i class="bx bx-search"></i> 조회
-			</button>
+		
+		<div class="col-auto d-flex align-items-center gap-2">
+			<input type="checkbox" class="form-check-input" id="yeoloeYn" name="yeoloeYn">
+			<label class="form-label text-nowrap mb-0">열외자만 보기</label>
 		</div>
 	</div>
+
+
+	
+	
+<!-- 	
 	<div class="card mb-1 flex-fill">
 		<div class="card-body" style="padding: 8px;">
 			<div class="row align-items-center mb-2">
@@ -415,7 +401,12 @@
 			</div>
 		</div>
 	</div>
+-->	
+	
 </div>
+
+
+
 <script>	
 	var assessmentRegisterTraining = {
 		menuInfo : null,
@@ -528,11 +519,24 @@
 			});
 
 			assessmentRegisterTraining.dataView01.onRowsChanged.subscribe(function (e, args) {
+				
+				//console.log("onRowsChanged 1");
+				
 				assessmentRegisterTraining.grid01.invalidateRows(args.rows);
 				assessmentRegisterTraining.grid01.render();
 			});
+			
+			assessmentRegisterTraining.grid01.onClick.subscribe(function (e, args) {
+				
+				//console.log("onClick 1");
+				//assessmentRegisterTraining.grid01.invalidateRows(args.rows);
+				//assessmentRegisterTraining.grid01.render();
+			});			
 
 			assessmentRegisterTraining.grid01.onDblClick.subscribe(function (e, args) {
+				
+				//console.log("onDblClick 0");
+				
 				var item = assessmentRegisterTraining.dataView01.getItem(args.row);
 				if (item) {
 					assessmentRegisterTraining.gwamokCd = item.gwamokCd;
@@ -843,17 +847,23 @@
 				vAdminYn  : "${LoginUserVO.assessmentAdminYn}"
 			}
 			// 조회 실행
-			var ajaxOption = {
-				url : contextRoot +"/assessment/assessment/grade/registerTraining/selectSubjectList.do",
-				data : param,
-				success : function(responseData) {
-					if (responseData && responseData.resultList) {
-						var resultList = responseData.resultList;
-						assessmentRegisterTraining.selectList02Callback(responseData, resultList);
-					}
-				}
-			};
-			ajaxRequest(ajaxOption);
+			return new Promise((resolve, reject) => {
+				var ajaxOption = {
+					url : contextRoot + "/assessment/assessment/grade/registerTraining/selectSubjectList.do",
+					data : param,
+					success : function(responseData) {
+						if (responseData && responseData.resultList) {
+							var resultList = responseData.resultList;
+							assessmentRegisterTraining.selectList02Callback(responseData, resultList);
+						}
+					},
+		            error: function(xhr, status, error) {
+		                reject(error);
+		            }				
+				};
+				ajaxRequest(ajaxOption);
+			});				
+			
 		},
 		//resultList 데이터에 맞춰 그리드 행을 추가하는 콜백 함수
 		selectList02Callback : function(responseData, resultList) {
@@ -1033,11 +1043,12 @@
 
 	var assessmentRegisterTrainingFunction = {
 		setClickBtnEnent(assessmentRegisterTraining){
-			$('#assessmentRegisterTraining').find("#btnSelect01").on("click", function() {
+			$('#assessmentRegisterTraining').find("#s_btnSearchCadet").on("click", function() {
 				userSelectClickEvent('#assessmentRegisterTraining');
 			});
 			$('#assessmentRegisterTraining').find("#btnSelect02").on("click", function() {
-				subjectSelectClickEvent('#assessmentRegisterTraining');
+				//subjectSelectClickEvent('#assessmentRegisterTraining');
+				assessmentRegisterTraining.selectList02();
 			});
 			$('#assessmentRegisterTraining').find("#btnSelect03").on("click", function() {
 				assessmentRegisterTraining.selectList02();
@@ -1059,5 +1070,13 @@
 		$('#assessmentRegisterTraining').find("#s_jechulYn").empty(); // 기존 옵션 제거
 		$('#assessmentRegisterTraining').find("#s_jechulYn").append(new Option("제출", "Y"));
 		$('#assessmentRegisterTraining').find("#s_jechulYn").append(new Option("미제출", "N"));
+		
+		
+	    $('#assessmentRegisterTraining').find('#s_gwmokNm').setCommonCodeList({
+		     sayongYn 	 : "Y"
+		    ,item03 	 : "Y"
+		    ,callbackFunc : function() {
+	  		}
+		});	
 	})
 </script>
