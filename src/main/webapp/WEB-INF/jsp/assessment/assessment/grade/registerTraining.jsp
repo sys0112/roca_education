@@ -316,8 +316,6 @@
 	</div>
 
 
-	
-	
 <!-- 	
 	<div class="card mb-1 flex-fill">
 		<div class="card-body" style="padding: 8px;">

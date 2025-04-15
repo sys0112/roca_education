@@ -211,9 +211,9 @@ var searchScoreMngModal = {
 
 		columnsCommon = [
 		  	{id: "no"			,name: "SEQ."		,field: "no"			,maxWidth:  60	,cssClass: "text-center",resizable: false	,sortable: false},
-		  	{id: "codeNm"		,name: "평가과목"	,field: "codeNm"		,minWidth:  80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Integer	},
+		  	{id: "codeNm"		,name: "평가과목"	,field: "codeNm"		,minWidth:  80	,cssClass: "text-center",resizable: true	,sortable: false},
 		  	{id: "baejeomBiyul"	,name: "배점비(%)"	,field: "baejeomBiyul"	,minWidth:  80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Integer	},
-		  	{id: "hsJeomsu"		,name: "환산점수"	,field: "hsJeomsu"		,minWidth:  80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Integer	},
+		  	{id: "hsJeomsu"		,name: "환산점수"	,field: "hsJeomsu"		,minWidth:  80	,cssClass: "text-center",resizable: true	,sortable: false},
 		];
 
 		// instantiate SlickGrid and SlickDataView
@@ -257,6 +257,22 @@ var searchScoreMngModal = {
 		
 		gridCommon.onDblClick.subscribe(function (e, args) {
 		});
+		
+		// 클릭 이벤트 처리
+		gridCommon.onClick.subscribe(function (e, args) {
+			// 변경사항 반영
+			gridCommon.getEditController().commitCurrentEdit();
+
+			var item = dataViewCommon.getItem(args.row);
+			
+			//console.log("choice : ", item);
+			searchScoreMngModal.choiceRow = item;
+	    	    	
+			// 신규(C) 아니면 return
+			if (item.stat != "C") return;
+
+		});		
+		
 	},
 	
 	//---------------------------------------------------
