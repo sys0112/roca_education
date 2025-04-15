@@ -220,6 +220,7 @@ public class RegisterTaskInstructorService {
 	}
 	
 	// 평가과목 저장
+	@SuppressWarnings("unused")
 	public ReturnHashMap copyRegisterTaskInstructor(ParamMap paramMap, List<Map<String, Object>> paramMapList)  {
 		ReturnHashMap resultMap = new ReturnHashMap();
 		
@@ -232,6 +233,8 @@ public class RegisterTaskInstructorService {
 			paramMap.put("updateId", SessionUtil.getUserId());
 			// 수정 URI
 			paramMap.put("updatePg", EgovHttpRequestHelper.getRequestURI());
+			int vfRankCnt = commonDao.selectOne(SQLNAMESPACE, "vfRankCnt", paramMap);
+			int vfNewCd = commonDao.selectOne(SQLNAMESPACE, "vfNewCd", paramMap);
 			for (int i = 0; i < paramMapList.size(); i++) {
 				// 사용자 IP
 				paramMapList.get(i).put("updateIp", EgovHttpRequestHelper.getRequestIp());
@@ -244,15 +247,25 @@ public class RegisterTaskInstructorService {
 				if(i == 0) {
 					paramMapList.get(i).put("gwajeCdChk", "0");
 				} else if (paramMapList.get(i).get("gwajeCd") != paramMapList.get(j).get("gwajeCd")) {
+					vfNewCd++;
+					paramMapList.get(i).put("newGwajeCd", vfNewCd);
 					paramMapList.get(i).put("gwajeCdChk", "1");
 				} else if (paramMapList.get(i).get("gwajeCd") == paramMapList.get(j).get("gwajeCd")) {
 					paramMapList.get(i).put("gwajeCdChk", "2");
 				}
 			}
+			
+			
+			//int vfNewCdP = commonDao.selectOne(SQLNAMESPACE, "vfNewCdP", paramMap);
+			//paramMap.put("vfNewCdP", vfNewCdP);
+			
+			paramMap.put("vfNewCd", vfNewCd);
+			paramMap.put("vfRankCnt", vfRankCnt);
 			// 저장 처리
 			log.debug("dataList : {}", paramMap);
 			log.debug("paramMapList : {}", paramMapList);
 			paramMap.put("dataList", paramMapList);
+			log.debug("dataList2 : {}", paramMap);
 			resultCount = commonDao.update(SQLNAMESPACE, "copyRegisterTaskInstructor", paramMap);
 			if (resultCount > 0) {
 				resultMap.put("resultCode", "0");
