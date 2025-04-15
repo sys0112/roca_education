@@ -291,6 +291,16 @@ var assessmentRegisterSubject = {
         minWidth: 300
     });
     assessmentRegisterSubject.grid01.registerPlugin(assessmentRegisterSubject.resizer01);
+    assessmentRegisterSubject.grid01.onClick.subscribe(function(e, args) {
+        console.log("✔ 행 클릭 이벤트 발생!");
+        var activeRow = args.row;
+        console.log("클릭된 행 번호:", activeRow);
+        console.log("선택된 행 데이터:", assessmentRegisterSubject.grid01.getDataItem(activeRow));
+
+        // 행 클릭 시 selectList02 함수 호출
+        //assessmentStatusSubmitTask.selectList02(activeRow);
+    });
+    
  // 총 건수 초기화
     $('#assessmentRegisterSubject').find('#rowCnt01').text("총 0 건");
  	
