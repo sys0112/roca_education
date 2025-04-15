@@ -21,6 +21,7 @@
 					       inner join CS_COMMON_C B on B.DAE_CD = 'CS210' and B.SO_CD = A.EOPMU_GB and B.SAYONG_YN = 'Y'
 					 where 1 = 1
 					   and MENU_LEVEL = '0'
+					   and A.SAYONG_YN = 'Y'
 					   and EXISTS(
 					         select distinct EOPMU_CD
 					                    from CS_ROLEMENU_M Z1
@@ -60,6 +61,7 @@
 					       inner join CS_COMMON_C B on B.DAE_CD = 'CS210' and B.SO_CD = A.EOPMU_GB and B.SAYONG_YN = 'Y'
 					 where 1 = 1
 					   and MENU_LEVEL = '0'
+					   and A.SAYONG_YN = 'Y'
 					   and EXISTS(
 					         select distinct EOPMU_CD
 					                    from CS_ROLEMENU_M Z1
@@ -99,6 +101,7 @@
 					       inner join CS_COMMON_C B on B.DAE_CD = 'CS210' and B.SO_CD = A.EOPMU_GB and B.SAYONG_YN = 'Y'
 					 where 1 = 1
 					   and MENU_LEVEL = '0'
+					   and A.SAYONG_YN = 'Y'
 					   and EXISTS(
 					         select distinct EOPMU_CD
 					                    from CS_ROLEMENU_M Z1

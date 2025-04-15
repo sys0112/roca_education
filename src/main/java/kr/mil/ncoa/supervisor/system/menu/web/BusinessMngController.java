@@ -48,7 +48,7 @@ public class BusinessMngController {
 
 		// 업무구분 리스트 가져오기(CS210)
 		paramMap.put("daeCd", "CS210");
-		paramMap.put("sayongYn", "Y");
+		//paramMap.put("sayongYn", "Y");
 		ReturnHashMap eopmuGbMap = commonService.selectCommonCodeList(paramMap);
 		if (eopmuGbMap != null && eopmuGbMap.containsKey("resultList")) {
 			model.addAttribute("eopmuGbList", CommonUtil.convertListToJson( (List<Map<String, Object>>) eopmuGbMap.get("resultList") ));
