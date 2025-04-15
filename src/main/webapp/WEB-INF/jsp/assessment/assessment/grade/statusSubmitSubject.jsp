@@ -452,6 +452,17 @@ var assessmentStatusSubmitSubject = {
 			$("#warningModal").find(".confirm").off("click").on("click", function () {
 				$('#assessmentStatusSubmitSubject').find("select[name=s_hunryeonChasu]").focus();
 			});
+			
+			// ✅ 그리드 초기화 상태로 되돌림
+            assessmentStatusSubmitSubject.dataView01.beginUpdate();
+            assessmentStatusSubmitSubject.dataView01.setItems([]);
+            assessmentStatusSubmitSubject.dataView01.endUpdate();
+
+            assessmentStatusSubmitSubject.dataView02.beginUpdate();
+            assessmentStatusSubmitSubject.dataView02.setItems([]);
+            assessmentStatusSubmitSubject.dataView02.endUpdate();
+
+            $("#grid02-section-2").hide();
 			return;
 		}
 		

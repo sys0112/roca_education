@@ -615,6 +615,23 @@ var assessmentStatusCheckTask = {
 			$("#warningModal").find(".confirm").off("click").on("click", function () {
 				$('#assessmentStatusCheckTask').find("select[name=s_hunryeonChasu]").focus();
 			});
+			
+			// ✅ 그리드 초기화 상태로 되돌림
+            assessmentStatusCheckTask.dataView01.beginUpdate();
+            assessmentStatusCheckTask.dataView01.setItems([]);
+            assessmentStatusCheckTask.dataView01.endUpdate();
+
+            assessmentStatusCheckTask.dataView02.beginUpdate();
+            assessmentStatusCheckTask.dataView02.setItems([]);
+            assessmentStatusCheckTask.dataView02.endUpdate();
+            
+            assessmentStatusCheckTask.dataView03.beginUpdate();
+            assessmentStatusCheckTask.dataView03.setItems([]);
+            assessmentStatusCheckTask.dataView03.endUpdate();
+
+            $("#grid03-section").hide();
+            $("#grid02-section-1").hide();
+            
 			return;
 		}
 		
@@ -668,6 +685,23 @@ var assessmentStatusCheckTask = {
 			$("#warningModal").find(".confirm").off("click").on("click", function () {
 				$('#assessmentStatusCheckTask').find("select[name=s_hunryeonChasu]").focus();
 			});
+			
+			// ✅ 그리드 초기화 상태로 되돌림
+            assessmentStatusCheckTask.dataView01.beginUpdate();
+            assessmentStatusCheckTask.dataView01.setItems([]);
+            assessmentStatusCheckTask.dataView01.endUpdate();
+
+            assessmentStatusCheckTask.dataView02.beginUpdate();
+            assessmentStatusCheckTask.dataView02.setItems([]);
+            assessmentStatusCheckTask.dataView02.endUpdate();
+            
+            assessmentStatusCheckTask.dataView03.beginUpdate();
+            assessmentStatusCheckTask.dataView03.setItems([]);
+            assessmentStatusCheckTask.dataView03.endUpdate();
+
+            $("#grid03-section").hide();
+            $("#grid02-section-1").hide();
+            
 			return;
 		}
 		
@@ -726,6 +760,23 @@ var assessmentStatusCheckTask = {
 			$("#warningModal").find(".confirm").off("click").on("click", function () {
 				$('#assessmentStatusCheckTask').find("select[name=s_hunryeonChasu]").focus();
 			});
+			
+			// ✅ 그리드 초기화 상태로 되돌림
+            assessmentStatusCheckTask.dataView01.beginUpdate();
+            assessmentStatusCheckTask.dataView01.setItems([]);
+            assessmentStatusCheckTask.dataView01.endUpdate();
+
+            assessmentStatusCheckTask.dataView02.beginUpdate();
+            assessmentStatusCheckTask.dataView02.setItems([]);
+            assessmentStatusCheckTask.dataView02.endUpdate();
+            
+            assessmentStatusCheckTask.dataView03.beginUpdate();
+            assessmentStatusCheckTask.dataView03.setItems([]);
+            assessmentStatusCheckTask.dataView03.endUpdate();
+
+            $("#grid03-section").hide();
+            $("#grid02-section-1").hide();
+            
 			return;
 		}
 		

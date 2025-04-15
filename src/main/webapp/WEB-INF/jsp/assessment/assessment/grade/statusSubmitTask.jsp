@@ -130,6 +130,9 @@
 // DOMContentLoaded
 //==================================================
 $(document).ready(function() {
+	
+	$("#grid02-section").hide();
+
 	//---------------------------------------------------
 	// 메뉴정보 설정
 	//---------------------------------------------------
@@ -200,8 +203,15 @@ $(document).ready(function() {
 	
 	// 조회
 	$("#assessmentStatusSubmitTask").find("#btnSelect01").on("click", function() {
-		assessmentStatusSubmitTask.initGrid01();
 		assessmentStatusSubmitTask.selectList01();
+		//assessmentReportInquerySubject.selectList02();
+		  if (assessmentStatusSubmitTask.dataView02) {
+			  assessmentStatusSubmitTask.dataView02.beginUpdate();
+			  assessmentStatusSubmitTask.dataView02.setItems([]);
+			  assessmentStatusSubmitTask.dataView02.endUpdate();
+	        }
+
+	        $("#grid02-section").hide();
 		
 	});
 	$('#assessmentStatusSubmitTask').find("#btnSelect02").on("click", function() {
@@ -621,6 +631,18 @@ var assessmentStatusSubmitTask = {
 			$("#warningModal").find(".confirm").off("click").on("click", function () {
 				$('#assessmentStatusSubmitTask').find("select[name=s_hunryeonChasu]").focus();
 			});
+			
+			// ✅ 그리드 초기화 상태로 되돌림
+            assessmentStatusSubmitTask.dataView01.beginUpdate();
+            assessmentStatusSubmitTask.dataView01.setItems([]);
+            assessmentStatusSubmitTask.dataView01.endUpdate();
+
+            assessmentStatusSubmitTask.dataView02.beginUpdate();
+            assessmentStatusSubmitTask.dataView02.setItems([]);
+            assessmentStatusSubmitTask.dataView02.endUpdate();
+
+            $("#grid02-section").hide();
+            
 			return;
 		}
 		
