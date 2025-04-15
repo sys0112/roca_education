@@ -293,7 +293,7 @@ header {
   justify-content: center;
   background-color: #4668a7;
   width: 100%;
-  height: 153px;
+  height: 125px;
   /* padding: 20px 0; */
 }
 header nav {
@@ -315,7 +315,7 @@ header nav > img {
   justify-content: flex-end;
 }
 .header-top-btn button {
-  font-size: 16px;
+  font-size: 15px;
   background-color: transparent;
   border: none;
   outline: none;
@@ -342,7 +342,7 @@ header nav > img {
   display: flex;
   margin-left: 104px;
   align-items: center;
-  margin-bottom: 38px;
+  margin-bottom: 27px;
   padding: 0;
 }
 .offcanvas-body-top-menu {
@@ -353,23 +353,24 @@ header nav > img {
   align-items: center;
   background-size: cover;
   background-repeat: no-repeat;
-  height: 110px;
+  height: 85px;
   /* justify-content: space-between; */
 }
 .header-logo {
-  width: 241px;
-  height: 90px;
-  margin-bottom: 20px;
+  /* width: 241px;
+  height: 90px; */
+  margin-bottom: 7px;
   display: flex;
   align-items: center;
   background: linear-gradient(90deg, #5575ae 0%, #345798 100%);
   border-radius: 0px 75px 75px 0px;
 }
 .header-logo img {
-  /* width: 80%; */
-  width: 200px;
-  padding-top: 25px;
-  padding-bottom: 25px;
+  width: 80%;
+  padding: 10px;
+  /* width: 200px; */
+  /* padding-top: 25px; */
+  /* padding-bottom: 25px; */
   margin-left: 20px;
 }
 .topInnerMenuWrap {
@@ -527,7 +528,7 @@ header nav > img {
 } */
 
 #contentsArea {
-  height: calc(100vh - 200px);
+  height: calc(100vh - 125px);
   overflow: auto;
 }
 

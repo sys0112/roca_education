@@ -43,7 +43,7 @@
 				<button>개인성적조회</button>
 				<button>개인성적조회</button>
 			</div>
-			<div class="offcanvas-body-top-menu" style="background-image: url('${contextRoot}/resources/ncoa/images/headerBackImg.png');
+			<div class="offcanvas-body-top-menu" style="background-image: url('${contextRoot}/resources/ncoa/images/headerBackImg3.png');
 			">
 				<div class="header-logo"><img src="${contextRoot}/resources/ncoa/images/logo.svg" alt=""></div>
 				<ul class="topMenuWrap" id="topMenu">
