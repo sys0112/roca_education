@@ -224,7 +224,7 @@
 		$(".grid-canvas").find(".slick-cell").remove();
 
 		var gridOptions = grid.getOptions();
-		gridOptions.rowHeight = 50;  // 원하는 높이 설정
+		gridOptions.rowHeight = 40;  // 원하는 높이 설정
 		grid.setOptions(gridOptions);
 		grid.render();
 	</script>

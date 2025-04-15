@@ -9,7 +9,7 @@
   display: flex;
   align-items: center;
   left: 0;
-  padding-left: 25px;
+  padding-left: 10px;
   padding-right: 25px;
   box-sizing: border-box;
   width: 100%;
@@ -35,7 +35,7 @@
 }
 
 #menuGrid .grid-canvas > .tabTitle span.spanParentClass {
-  font-size: 22.5px;
+  font-size: 18px;
   margin-left: 15px;
   /* font-weight: 600; */
   color: #79838d;
@@ -54,7 +54,7 @@
 #menuGrid .grid-canvas > div {
   display: flex;
   align-items: center;
-  left: 25px;
+  left: 10px;
   width: 80%;
   /* height: 60px; */
   /* padding: 10px; */
@@ -67,7 +67,7 @@
   height: auto !important;
   /* position: sticky !important; */
   cursor: pointer;
-  font-size: 20px;
+  font-size: 17px;
 }
 
 #menuGrid .slick-cell {

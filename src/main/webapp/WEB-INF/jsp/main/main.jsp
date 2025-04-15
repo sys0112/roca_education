@@ -26,7 +26,7 @@
 			<!--start page wrapper -->
 			<div class="content-main-page" style="margin-bottom: 0px;">
 				<div class="page-content" style="padding: 0px;">
-					<div class="card" id="contentsArea" style="margin-bottom: 0px; margin:30px; padding:24px; padding-top: 0px;">
+					<div class="card" id="contentsArea" style="margin-bottom: 0px; padding:2px; padding-top: 0px;">
 						<div class="card-body" style="padding: 6px;">
 							<ul class="nav nav-tabs nav-primary" role="tablist" id="tabHeader">
 								<li class="nav-item" role="presentation" style="height: 30px;" id="tabHeaderIdx0">
@@ -41,7 +41,7 @@
 							<div class="tab-content" id="tabContents" style="">
 								<div class="tab-pane fade show active" role="tabpanel" id="tabContentsIdx0" style="height: 100%;">
 									<div class="card mb-1" style="margin-bottom: 0px !important;">
-										<div class="card-body" style="padding: 25px;" id="calendarArea">
+										<div class="card-body" style="padding: 5px;" id="calendarArea">
 											<div class="row align-items-center mt-2 mb-2">
 												<div class="col-sm-4">
 														<button class="button is-rounded today noprint">Today</button>
@@ -66,7 +66,7 @@
 											</div>
 											<div class="row align-items-center">
 												<div class="col-sm-12">
-													<div id="calendar" style="height: calc(70vh - 100px);"></div>
+													<div id="calendar" style="height: calc(66vh);"></div>
 												</div>
 											</div>
 										</div>
