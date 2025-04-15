@@ -131,7 +131,6 @@ public class RegisterTaskInstructorController {
 	}
 	
 	// 평가과목 저장
-	@SuppressWarnings("unchecked")
 	@RequestMapping(value ="/assessment/assessment/standard/registerTaskInstructor/saveRegisterTaskInstructor.do")
 	public @ResponseBody ReturnHashMap saveRegisterTaskInstructor(ParamMap paramMap, List<Map<String, Object>> paramMapList) {
 		ReturnHashMap resultMap = new ReturnHashMap();
@@ -186,7 +185,7 @@ public class RegisterTaskInstructorController {
 		return resultMap;
 	}
 	
-	// 세부과제 삭제
+	// 세부과제 삭제 
 	@RequestMapping(value ="/assessment/assessment/standard/registerTaskInstructor/deleteGwaje.do")
 	public @ResponseBody ReturnHashMap deleteGwaje(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
@@ -201,6 +200,43 @@ public class RegisterTaskInstructorController {
 		
 		resultMap = registerTaskInstructorService.deleteGwaje(paramMap);
 		
+		return resultMap;
+	}
+	
+	// 과정별 평가과제 및 평가점검표 리스트 가져오기 
+	@RequestMapping(value ="/assessment/assessment/standard/registerTaskInstructor/selectCopyRegisterTaskInstructorList.do")
+	public @ResponseBody ReturnHashMap selectCopyRegisterTaskInstructorList(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = registerTaskInstructorService.selectCopyRegisterTaskInstructorList(paramMap);
+		
+		return resultMap;
+	}
+	
+	// 평가과목 저장
+	@RequestMapping(value ="/assessment/assessment/standard/registerTaskInstructor/copyRegisterTaskInstructor.do")
+	public @ResponseBody ReturnHashMap copyRegisterTaskInstructor(ParamMap paramMap, List<Map<String, Object>> paramMapList) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		System.out.println("-----------------시작------------------------");
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		System.out.println("paramMap : " + paramMap.toString());
+
+		resultMap = registerTaskInstructorService.copyRegisterTaskInstructor(paramMap, paramMapList);
+
 		return resultMap;
 	}
 }

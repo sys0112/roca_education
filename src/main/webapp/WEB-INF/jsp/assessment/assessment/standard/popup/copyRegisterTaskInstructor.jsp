@@ -2,7 +2,7 @@
 
 <!-- 교관/훈육관 권한 부여 모달 -->
 <div class="modal fade" id="copyRegisterTaskInstructorModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
-	<div class="modal-dialog modal-dialog-centered">
+	<div class="modal-dialog modal-dialog-centered" style="max-width: 1200px;">
 		<div class="modal-content">
 			<div class="modal-header">
 				<h5 class="modal-title" id="copyRegisterTaskInstructorModalTitle"></h5>
@@ -10,23 +10,25 @@
 			</div>
 			<div class="modal-body">
 				<form class="form-valid" name="copyRegisterTaskInstructorForm" id="copyRegisterTaskInstructorForm">
+					<input type="hidden" name="g_year" id="g_year" />
+					<input type="hidden" name="g_gwajeongGb" id="g_gwajeongGb" />
+					<input type="hidden" name="g_hunryeonChasu" id="g_hunryeonChasu" />
+					<input type="hidden" name="g_gwamokCd" id="g_gwamokCd" />
+					<input type="hidden" name="g_gwamokNm" id="g_gwamokNm" />
 					<!-- 상단 영역 -->
 					<div class="card mb-1">
 						<div class="card-body" style="padding: 8px;">
 							<div class="row mb-2">
-								<div class="col-sm-4">
-									<label for="s_gwajeongGb" class="form-label">과정구분</label>
+								<div class="col-sm-auto">
 									<select class="form-select form-select-sm" name="s_gwajeongGb" id="s_gwajeongGb" title="과정구분 선택"></select>
 								</div>
-								<div class="col-sm-4">
-									<label for="s_year" class="form-label">훈련년도</label>
+								<div class="col-sm-auto">
 									<input type="number" size="4" maxlength="4" class="form-control form-control-sm text-center" name="s_year" id="s_year" title="훈련년도 선택" />
 								</div>
-								<div class="col-sm-4">
-									<label for="s_hunryeonChasu" class="form-label">훈련명</label>
+								<div class="col-sm-auto">
 									<select class="form-select form-select-sm" name="s_hunryeonChasu" id="s_hunryeonChasu" title="훈련명 선택"></select>
 								</div>
-								<div class="col-sm">
+								<div class="col-sm-auto">
 									<button type="button" class="font-14 btn btn-sm btn-info btn-outline-primary" style="padding-top: 2px; padding-bottom: 2px;" name="btnSearch" id="btnSearch">조회</button>	
 								</div>
 							</div>
@@ -77,6 +79,18 @@ $(function() {
 		setTimeout(() => {
 			$('#s_hunryeonChasu').val(param.g_hunryeonChasu);
 		}, 300);
+		// 모달 타이틀 설정
+		let titleHtml = 
+			"<span style='color: blue; font-weight: bold;'>평가과제 및 평가점검표 복사</span>" +
+			"<span style='color: blue;'>  -  " + param.g_gwamokNm + "</span>" +
+			"<br>" +
+			"<span style='font-size: 0.9em; color: #5a5a5a;'>선택하신 평가과제, 세부과제, 평가점검표가 모두 복사됩니다.</span>";
+		$("#copyRegisterTaskInstructorModalTitle").html(titleHtml);
+		$('#g_year').val(param.g_year);
+		$('#g_gwajeongGb').val(param.g_gwajeongGb);
+		$('#g_hunryeonChasu').val(param.g_hunryeonChasu);
+		$('#g_gwamokNm').val(param.g_gwamokNm);
+		$('#g_gwamokCd').val(param.g_gwamokCd);
 		
 		// 그리드 초기화
 		copyRegisterTaskInstructorModal.initGrid();
@@ -136,11 +150,43 @@ $(function() {
 	//---------------------------------------------------
 	// 이벤트 핸들러
 	//---------------------------------------------------
+	// 조회 버튼
+    $("#copyRegisterTaskInstructorModal").find("#btnSearch").on('click', function() {
+    	copyRegisterTaskInstructorModal.selectList();
+    });
  	// 복사 버튼
     $("#copyRegisterTaskInstructorModal").find(".confirm").on('click', function() {
     	copyRegisterTaskInstructorModal.confirm();
     });
 });
+
+//커스텀 confirm 유틸
+function showConfirmAsync(title, message) {
+	return new Promise((resolve, reject) => {
+		const $confirmModal = $("#confirmModal");
+
+		// 항상 기존 이벤트 제거
+		$confirmModal.find(".confirm").off("click");
+		$confirmModal.find(".cancel, .btn-close, .btn-secondary").off("click");
+
+		// 텍스트 세팅
+		$confirmModal.find(".modal-title").text(title);
+		$confirmModal.find(".modal-body").html(message);
+
+		// 이벤트 등록
+		$confirmModal.find(".confirm").on("click", function () {
+			$confirmModal.modal("hide");
+			resolve(true);
+		});
+		$confirmModal.find(".cancel, .btn-close, .btn-secondary").on("click", function () {
+			$confirmModal.modal("hide");
+			reject(false);
+		});
+
+		// 모달 열기
+		$confirmModal.modal("show");
+	});
+}
 
 //==================================================
 // 교관/훈육관 권한 부여 모달 인스턴스 변수
@@ -252,22 +298,26 @@ var copyRegisterTaskInstructorModal = {
 		if (dataViewCommon) dataViewCommon.destroy();
 		if (gridCommon) gridCommon.destroy();
 		
+		// 헤더 높이 조절
+		optionsCommon.headerHeight = headerHeight*2;		// 헤더 높이 (멀티라인 헤더인 경우 headerHeight*2)
+		optionsCommon.createPreHeaderPanel = true;		// 헤더 grouping 사용하는 경우 사용되는 패널
+		
 		// checkboxSelector 생성
 		checkboxSelector01 = new Slick.CheckboxSelectColumn({ cssClass: "text-center" });
 		
 		columnsCommon = [
 		  	{id: "nyeondo"				,name: "연도"		,field: "nyeondo"			,minWidth:  80	,resizable: true	,sortable: false	,cssClass: 'text-center'},
 		  	{id: "hunryeonNm"			,name: "훈련명"	,field: "hunryeonNm"		,minWidth: 140	,resizable: true	,sortable: false},
-		  	{id: "startDt"				,name: "시작기간"	,field: "startDt"			,minWidth: 60	,resizable: true	,sortable: false	,columnGroup: "훈련기간"	,columnGroupText: "훈련기간"	,headerColspan: true},
-		  	{id: "endDt"				,name: "종료기간"	,field: "endDt"				,minWidth: 60	,resizable: true	,sortable: false	,columnGroup: "훈련기간"	,columnGroupText: "훈련기간"	,headerColspan: true},
+		  	{id: "startDt"				,name: "시작기간"	,field: "startDt"			,minWidth: 80	,resizable: true	,sortable: false	,columnGroup: "훈련기간"	,columnGroupText: "훈련기간"	,headerColspan: true},
+		  	{id: "endDt"				,name: "종료기간"	,field: "endDt"				,minWidth: 80	,resizable: true	,sortable: false	,columnGroup: "훈련기간"	,columnGroupText: "훈련기간"	,headerColspan: true},
 		  	checkboxSelector01.getColumnDefinition(),
 		  	{id: "gwajeNo"				,name: "과제"		,field: "gwajeNo"			,minWidth: 60	,resizable: true	,sortable: false},
 		  	{id: "sebugwajeNmF"			,name: "세부과제"	,field: "sebugwajeNmF"		,minWidth: 140	,resizable: true	,sortable: false},
-		  	{id: "baejeom"				,name: "배점"		,field: "baejeom"			,minWidth: 80	,resizable: true	,sortable: false},
-		  	{id: "inputMethodNm"		,name: "입력방법"	,field: "inputMethodNm"		,minWidth: 80	,resizable: true	,sortable: false},
-		  	{id: "pyeonggaMethodNm"		,name: "평가방법"	,field: "pyeonggaMethodNm"	,minWidth: 80	,resizable: true	,sortable: false},
-		  	{id: "pyeonggaGbNm"			,name: "평가구분"	,field: "pyeonggaGbNm"		,minWidth: 80	,resizable: true	,sortable: false},
-		  	{id: "gamjeomYn"			,name: "가감점"	,field: "gamjeomYn"			,minWidth: 80	,resizable: true	,sortable: false},
+		  	{id: "baejeom"				,name: "배점"		,field: "baejeom"			,minWidth: 100	,resizable: true	,sortable: false},
+		  	{id: "inputMethodNm"		,name: "입력방법"	,field: "inputMethodNm"		,minWidth: 100	,resizable: true	,sortable: false},
+		  	{id: "pyeonggaMethodNm"		,name: "평가방법"	,field: "pyeonggaMethodNm"	,minWidth: 100	,resizable: true	,sortable: false},
+		  	{id: "pyeonggaGbNm"			,name: "평가구분"	,field: "pyeonggaGbNm"		,minWidth: 100	,resizable: true	,sortable: false},
+		  	{id: "gamjeomYn"			,name: "가감점"	,field: "gamjeomYn"			,minWidth: 100	,resizable: true	,sortable: false},
 		];
 
 		// instantiate SlickGrid and SlickDataView
@@ -319,9 +369,19 @@ var copyRegisterTaskInstructorModal = {
 	// 조회
 	//---------------------------------------------------
 	selectList : function() {
+		
 		var ajaxOption = {
-				url : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectInstructorAuthList.do",
-				data : {},
+				url : contextRoot + "/assessment/assessment/standard/registerTaskInstructor/selectCopyRegisterTaskInstructorList.do",
+				data : {
+					s_year			: $("#copyRegisterTaskInstructorModal").find("#s_year").val(),
+					s_gwajeongGb	: $("#copyRegisterTaskInstructorModal").find("#s_gwajeongGb").val(),
+					s_hunryeonChasu	: $("#copyRegisterTaskInstructorModal").find("#s_hunryeonChasu").val(),
+					g_year			: $("#copyRegisterTaskInstructorModal").find("#g_year").val(),
+					g_gwajeongGb	: $("#copyRegisterTaskInstructorModal").find("#g_gwajeongGb").val(),
+					g_chasu			: $("#copyRegisterTaskInstructorModal").find("#g_hunryeonChasu").val(),
+					g_gwamokNm		: $("#copyRegisterTaskInstructorModal").find("#g_gwamokNm").val(),
+					g_gwamokCd		: $("#copyRegisterTaskInstructorModal").find("#g_gwamokCd").val()
+				},
 				success : copyRegisterTaskInstructorModal.selectListCallback
 			};
 			ajaxRequest(ajaxOption);
@@ -347,6 +407,76 @@ var copyRegisterTaskInstructorModal = {
 		gridCommon.invalidate();
 	},
 	
+	//---------------------------------------------------
+	// 복사 버튼
+	//---------------------------------------------------
+	confirm : async function() {
+		// 변경사항 반영
+		gridCommon.getEditController().commitCurrentEdit();
+		var items = gridCommon.data.items;
+		var selctedIdx = gridCommon.getSelectedRows();
+		const selectedCount = selctedIdx.length;
+		if (gridCommon.data.items.length == 0) {
+			warningModal.show("확인", "복사할 평가과제 및 평가점검표가 없습니다.");
+			return;
+		}
+		if (selectedCount <= 0) {
+			warningModal.show("확인", "선택된 평가과제 및 평가점검표가 없습니다.");
+			return;
+		}
+		var data = [];
+		// 선택된 파일 데이터 추가
+		for (var i = 0; i < selctedIdx.length; i++) {
+			const idx = selctedIdx[i];  // 선택된 인덱스 값
+			if (idx >= 0 && items[idx]) {
+				data.push(items[idx]);
+				console.log("items[idx]",items[idx]);
+			}
+		}
+		if (data.length == 0) {
+			warningModal.show("확인", "복사할 평가과제 및 평가점검표가 없습니다.");
+			return;
+		}
+		const $modal = $('#copyRegisterTaskInstructorModal');
+		
+		try {
+			// 첫 번째 확인 모달
+			await showConfirmAsync("확인", "선택하신 평가과제 및 평가점검표를 복사하시겠습니까?");
+			var param = $modal.find('#copyRegisterTaskInstructorForm').serializeFormData();
+			
+			param.dataList = JSON.stringify(data);
+			// 1차 체크 요청
+			const result = await $.ajax({
+				url: contextRoot + "/assessment/assessment/standard/registerTaskInstructor/copyRegisterTaskInstructor.do",
+				data: param,
+				type: "post",
+				dataType: "json"
+			});
+			//$("#confirmModal").modal("hide");
+			setTimeout(async () => {
+			await copyRegisterTaskModal.CopyRegisterTaskCallback(result);
+			}, 100);
+			    
+		} catch (error) {
+			console.error("복사 생성 실패:", error);
+	        dangerModal.show("오류", "복사 중 오류가 발생했습니다.");
+	    }
+	},
+	copyRegisterTaskInstructorCallback : async function(responseData) {
+		try {
+	        if (responseData.resultCode == "0") {
+	            await alertModal.show("확인", responseData.resultMsg);
+	            
+	        } else {
+	            await dangerModal.show("확인", responseData.resultMsg);
+	        }
+	    } catch (error) {
+	    	console.error("복사 생성 실패:", error);
+	        dangerModal.show("오류", "복사 중 오류가 발생했습니다.");
+	    }
+
+		closeModalPopup("copyRegisterTaskInstructorModal");
+	},
 	//---------------------------------------------------
 	// 리턴값 설정
 	//---------------------------------------------------

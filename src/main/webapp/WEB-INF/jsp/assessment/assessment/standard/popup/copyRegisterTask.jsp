@@ -284,8 +284,8 @@ var copyRegisterTaskModal = {
 				await copyRegisterTaskModal.CopyRegisterTaskCallback02(copyResult);
 
 			} catch (error){
-				console.error("대상자 생성 실패:", error);
-		        dangerModal.show("오류", "대상자 생성 중 오류가 발생했습니다.");
+				console.error("복사 생성 실패:", error);
+		        dangerModal.show("오류", "복사 중 오류가 발생했습니다.");
 			}
 		} else if (responseData.resultCode == "1") {
 			try {

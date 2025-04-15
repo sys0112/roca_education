@@ -266,12 +266,12 @@
 	   					   from DC_HAKJEOK_M Z
 	   					  where Z.HAKBEON = TT.HAKBEON)
 	 where 1 = 1
-	   and TT.NYEONDO = <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
-							#{s_year}
-						</if>
-	   and TT.GWAJEONG_GB = <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
-							#{s_gwajeongGb}
-						</if>
+	    <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
+			and TT.NYEONDO = #{s_year}
+		</if>
+  		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+			 and TT.GWAJEONG_GB = #{s_gwajeongGb}
+		</if>
 	</update>
 	
 	<!-- 과목별 성적 반영 -->
