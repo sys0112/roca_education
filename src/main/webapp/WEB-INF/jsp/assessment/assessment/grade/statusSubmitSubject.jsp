@@ -96,7 +96,7 @@
 		  </div>
 		
 		  <!-- 오른쪽: 대대별 입력현황 -->
-		  <div class="col-md-6" id="grid02-section" style="display: none;">
+		  <div class="col-md-6" id="grid02-section-2" style="display: none;">
 		    <div class="card h-100">
 		      <div class="card-body d-flex flex-column h-100" style="padding: 12px;">
 		        <div class="d-flex justify-content-between align-items-center mb-1">
@@ -166,6 +166,19 @@ $(document).ready(function() {
 	        ,s_gwajeongGb: $('#assessmentStatusSubmitSubject').find("#s_gwajeongGb").val()
 		});
 	}); 
+	 // 검색조건
+	 $('#assessmentStatusSubmitSubject').find("#s_year").on("change", function(e) {
+		 $('#assessmentStatusSubmitSubject').find("#s_gwajeongGb").on("change", function(e) {
+			// 훈련명 select 설정
+			    $('#assessmentStatusSubmitSubject').find('#s_hunryeonChasu').setCommonCodeList({
+			        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+			        ,valueField  : 'chasu'
+			        ,labelField  : 'hunryeonNm'
+			        ,s_year      : $('#assessmentStatusSubmitSubject').find("#s_year").val()
+			        ,s_gwajeongGb: $('#assessmentStatusSubmitSubject').find("#s_gwajeongGb").val()
+				});
+		 });
+	 });
 	
 	$('#assessmentStatusSubmitSubject').find('#s_gwajeongGb').setCommonCodeList({
 	     daeCd  	 : 'DC010'
@@ -191,7 +204,7 @@ $(document).ready(function() {
 		assessmentStatusSubmitSubject.selectList01();
 
 		
-		$("#grid02-section").hide();
+		$("#grid02-section-2").hide();
 	});
 	$('#assessmentStatusSubmitSubject').find("#btnSelect02").on("click", function() {
 		assessmentStatusSubmitSubject.selectList02Modal();
@@ -315,7 +328,7 @@ var assessmentStatusSubmitSubject = {
         console.log("클릭된 행 번호:", activeRow);
         console.log("선택된 행 데이터:", assessmentStatusSubmitSubject.grid01.getDataItem(activeRow));
 		
-        $("#grid02-section").show();
+        $("#grid02-section-2").show();
         
         // 행 클릭 시 selectList02 함수 호출
         assessmentStatusSubmitSubject.selectList02(activeRow);
@@ -479,7 +492,7 @@ var assessmentStatusSubmitSubject = {
 	    assessmentStatusSubmitSubject.grid01.setFocus();
 	    assessmentStatusSubmitSubject.grid01.invalidate();
 	    
-	    $("#grid02-section").hide();
+	    $("#grid02-section-2").hide();
 	    
 	},
 	
@@ -545,7 +558,7 @@ var assessmentStatusSubmitSubject = {
 	    assessmentStatusSubmitSubject.grid02.invalidate();
 	    assessmentStatusSubmitSubject.grid02.render();
 	    
-	    $("#grid02-section").show();
+	    $("#grid02-section-2").show();
 	},
 	
 

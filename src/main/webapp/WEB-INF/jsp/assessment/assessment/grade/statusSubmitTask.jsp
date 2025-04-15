@@ -151,11 +151,11 @@ $(document).ready(function() {
 	        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
 	        ,valueField  : 'chasu'
 	        ,labelField  : 'hunryeonNm'
-	        ,s_year      : $('#assessmentInqueryBattalion').find("#s_year").val()
-	        ,s_gwajeongGb: $('#assessmentInqueryBattalion').find("#s_gwajeongGb").val()
+	        ,s_year      : $('#assessmentStatusSubmitTask').find("#s_year").val()
+	        ,s_gwajeongGb: $('#assessmentStatusSubmitTask').find("#s_gwajeongGb").val()
 		});
-	});  
-	// 검색조건: 과정구분 변경
+	 });  
+	 // 검색조건: 과정구분 변경
 	 $('#assessmentStatusSubmitTask').find("#s_gwajeongGb").on("change", function(e) {
 		// 훈련명 select 설정
 	    $('#assessmentStatusSubmitTask').find('#s_hunryeonChasu').setCommonCodeList({
@@ -165,7 +165,20 @@ $(document).ready(function() {
 	        ,s_year      : $('#assessmentStatusSubmitTask').find("#s_year").val()
 	        ,s_gwajeongGb: $('#assessmentStatusSubmitTask').find("#s_gwajeongGb").val()
 		});
-	}); 
+	 }); 
+	 // 검색조건
+	 $('#assessmentStatusSubmitTask').find("#s_year").on("change", function(e) {
+		 $('#assessmentStatusSubmitTask').find("#s_gwajeongGb").on("change", function(e) {
+			// 훈련명 select 설정
+			    $('#assessmentStatusSubmitTask').find('#s_hunryeonChasu').setCommonCodeList({
+			        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+			        ,valueField  : 'chasu'
+			        ,labelField  : 'hunryeonNm'
+			        ,s_year      : $('#assessmentStatusSubmitTask').find("#s_year").val()
+			        ,s_gwajeongGb: $('#assessmentStatusSubmitTask').find("#s_gwajeongGb").val()
+				});
+		 });
+	 });
 	
 	$('#assessmentStatusSubmitTask').find('#s_gwajeongGb').setCommonCodeList({
 	     daeCd  	 : 'DC010'

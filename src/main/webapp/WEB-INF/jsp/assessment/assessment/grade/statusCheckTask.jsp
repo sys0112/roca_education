@@ -101,7 +101,7 @@
 					</div>
 				</div>
 				<div class="col-sm-9" >
-				   <div class="col-md-6" id="grid02-section" style="display: none;">
+				   <div class="col-md-6" id="grid02-section-1" style="display: none;">
 					<div class="row align-items-center mb-2">
 						<div class="col-sm-6 d-flex">
 							<div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
@@ -188,6 +188,20 @@ $(document).ready(function() {
 	        ,s_gwajeongGb: $('#assessmentStatusCheckTask').find("#s_gwajeongGb").val()
 		});
 	}); 
+	
+	 // 검색조건
+	 $('#assessmentStatusCheckTask').find("#s_year").on("change", function(e) {
+		 $('#assessmentStatusCheckTask').find("#s_gwajeongGb").on("change", function(e) {
+			// 훈련명 select 설정
+			    $('#assessmentStatusCheckTask').find('#s_hunryeonChasu').setCommonCodeList({
+			        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+			        ,valueField  : 'chasu'
+			        ,labelField  : 'hunryeonNm'
+			        ,s_year      : $('#assessmentStatusCheckTask').find("#s_year").val()
+			        ,s_gwajeongGb: $('#assessmentStatusCheckTask').find("#s_gwajeongGb").val()
+				});
+		 });
+	 });
 	
 	$('#assessmentStatusCheckTask').find('#s_gwajeongGb').setCommonCodeList({
 	     daeCd  	 : 'DC010'
@@ -404,7 +418,7 @@ var assessmentStatusCheckTask = {
     assessmentStatusCheckTask.grid01.onClick.subscribe(function(e, args) {
         console.log("✔ 행 클릭 이벤트 발생!");
         var activeRow = args.row;
-        $("#grid02-section").show();
+        $("#grid02-section-1").show();
         console.log("클릭된 행 번호:", activeRow);
         console.log("선택된 행 데이터:", assessmentStatusCheckTask.grid01.getDataItem(activeRow));
 
@@ -641,7 +655,7 @@ var assessmentStatusCheckTask = {
 	    assessmentStatusCheckTask.grid01.setFocus();
 	    assessmentStatusCheckTask.grid01.invalidate();
 	    
-	    $("#grid02-section").hide();
+	    $("#grid02-section-1").hide();
 	    $("#grid03-section").hide();
 	},
 	
@@ -700,7 +714,7 @@ var assessmentStatusCheckTask = {
 	    assessmentStatusCheckTask.grid02.setFocus();
 	    assessmentStatusCheckTask.grid02.invalidate();
 	    
-	    $("#grid02-section").show();
+	    $("#grid02-section-1").show();
 	},
 	
 	
