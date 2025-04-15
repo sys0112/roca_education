@@ -44,7 +44,7 @@
 					<input type="number" size="4" maxlength="4" value="${SYSDATE.substring(0, 4)}" class="form-control form-control-sm text-center" name="s_year" id="s_year" title="연도 입력" />
 				</div>
 				<div class="col-sm-2">
-					<select class="form-select form-select-sm" name="s_gwajeongGb" id="s_gwajeongGb" title="과정구분 선택"></select>
+					<select class="form-select form-select-sm" name="s_gwajeongGb" id="s_gwajeongGb" title="과정구분 선택" disabled></select>
 				</div>
 				<div class="col-sm-auto">
 					<div class="input-group input-group-sm d-flex">
@@ -129,6 +129,7 @@ $(document).ready(function() {
 	     daeCd  	: 'DC010'
 	    ,sayongYn 	: "Y"
 	    ,item02		: "Y"
+	    ,defaultValue: "${boardInfo.boardGb}"
 	    ,callbackFunc : function() {
 	    	// 훈련명 조회
 		    $('#educationBoard${boardInfo.boardGb}').find('#s_hunryeonChasu').setCommonCodeList({
