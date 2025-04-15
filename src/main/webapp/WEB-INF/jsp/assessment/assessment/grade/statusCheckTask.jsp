@@ -227,6 +227,7 @@ $(document).ready(function() {
 	
 	// 조회
 	$("#assessmentStatusCheckTask").find("#btnSelect01").on("click", function() {
+		assessmentStatusCheckTask.initGrid01();
 		assessmentStatusCheckTask.selectList01();
 	});
 	$('#assessmentStatusCheckTask').find("#btnSelect02").on("click", function() {
@@ -593,6 +594,16 @@ var assessmentStatusCheckTask = {
 	// 리스트 조회
 	//---------------------------------------------------
 	selectList01 : function() {
+		
+		var chasuVal = $('#assessmentStatusCheckTask').find("select[name=s_hunryeonChasu]").val();
+		if (!chasuVal || chasuVal.trim() === "") {
+			warningModal.show("확인", "훈련 차수를 입력하세요.");
+			$("#warningModal").find(".confirm").off("click").on("click", function () {
+				$('#assessmentStatusCheckTask').find("select[name=s_hunryeonChasu]").focus();
+			});
+			return;
+		}
+		
 	    var ajaxOption = {
 	        url : contextRoot + "/assessment/assessment/grade/selectStatusCheckTaskList.do",
 	        data : { 
@@ -636,6 +647,16 @@ var assessmentStatusCheckTask = {
 	
 	
 	selectList02 : function(activeRow) {
+		
+		var chasuVal2 = $('#assessmentStatusCheckTask').find("select[name=s_hunryeonChasu]").val();
+		if (!chasuVal2 || chasuVal2.trim() === "") {
+			warningModal.show("확인", "훈련 차수를 입력하세요.");
+			$("#warningModal").find(".confirm").off("click").on("click", function () {
+				$('#assessmentStatusCheckTask').find("select[name=s_hunryeonChasu]").focus();
+			});
+			return;
+		}
+		
 	    var ajaxOption = {
 	        url : contextRoot + "/assessment/assessment/grade/selectStatusCheckTaskList2.do",
 	        data : { 
@@ -667,6 +688,8 @@ var assessmentStatusCheckTask = {
 	        
 	       
 	    }
+	    
+	    assessmentStatusCheckTask.initGrid02(); 
 
 	    console.log("Mapped selectStatusCheckTaskList2:", assessmentStatusCheckTask.data02); // Check the final mapped data
 	    
@@ -676,10 +699,23 @@ var assessmentStatusCheckTask = {
 	    
 	    assessmentStatusCheckTask.grid02.setFocus();
 	    assessmentStatusCheckTask.grid02.invalidate();
+	    
+	    $("#grid02-section").show();
 	},
 	
 	
 	selectList03 : function(activeRow) {
+		
+		var chasuVal3 = $('#assessmentStatusCheckTask').find("select[name=s_hunryeonChasu]").val();
+		if (!chasuVal3 || chasuVal3.trim() === "") {
+			warningModal.show("확인", "훈련 차수를 입력하세요.");
+			$("#warningModal").find(".confirm").off("click").on("click", function () {
+				$('#assessmentStatusCheckTask').find("select[name=s_hunryeonChasu]").focus();
+			});
+			return;
+		}
+		
+		
 	    var ajaxOption = {
 	        url : contextRoot + "/assessment/assessment/grade/selectStatusCheckTaskList3.do",
 	        data : { 

@@ -82,7 +82,8 @@
                 and Z.CHASU = SG.CHASU
                 and Z.GWAMOK_CD = SG.GWAMOK_CD
                 and decode(Z.GWAJE_CD, '00', SG.GWAJE_CD, Z.GWAJE_CD) = SG.GWAJE_CD
-                and decode(Z.SEBU_GWAJE_CD, '00000', SG.SEBU_GWAJE_CD, Z.SEBU_GWAJE_CD) = SG.SEBU_GWAJE_CD);
+                and decode(Z.SEBU_GWAJE_CD, '00000', SG.SEBU_GWAJE_CD, Z.SEBU_GWAJE_CD) = SG.SEBU_GWAJE_CD)
+                LIMIT 200;
 
 	</select>
 	
@@ -166,7 +167,8 @@
 										and ((Z.USER_ID = #{userId}) and #{adminYn} <> 'Y') or #{adminYn} = 'Y' 
 									]]>)
 			group by B.PS_DAEDAE
-			order by B.PS_DAEDAE;
+			order by B.PS_DAEDAE
+			LIMIT 200;
 
 
 	</select>

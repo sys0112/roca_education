@@ -187,13 +187,9 @@ $(document).ready(function() {
 	
 	// 조회
 	$("#assessmentStatusSubmitTask").find("#btnSelect01").on("click", function() {
+		assessmentStatusSubmitTask.initGrid01();
 		assessmentStatusSubmitTask.selectList01();
 		
-	 if (assessmentStatusSubmitTask.dataView02) {
-	        assessmentStatusSubmitTask.dataView02.beginUpdate();
-	        assessmentStatusSubmitTask.dataView02.setItems([]);
-	        assessmentStatusSubmitTask.dataView02.endUpdate();
-	    }
 	});
 	$('#assessmentStatusSubmitTask').find("#btnSelect02").on("click", function() {
 		assessmentStatusSubmitTask.selectList02Modal();
@@ -605,6 +601,16 @@ var assessmentStatusSubmitTask = {
 	// 리스트 조회
 	//---------------------------------------------------
 	selectList01 : function() {
+		
+		var chasuVal = $('#assessmentStatusSubmitTask').find("select[name=s_hunryeonChasu]").val();
+		if (!chasuVal || chasuVal.trim() === "") {
+			warningModal.show("확인", "훈련 차수를 입력하세요.");
+			$("#warningModal").find(".confirm").off("click").on("click", function () {
+				$('#assessmentStatusSubmitTask').find("select[name=s_hunryeonChasu]").focus();
+			});
+			return;
+		}
+		
 	    var ajaxOption = {
 	        url : contextRoot + "/assessment/assessment/grade/selectStatusSubmitTaskList.do",
 	        data : { 
@@ -654,6 +660,16 @@ var assessmentStatusSubmitTask = {
 	
 	
 	selectList02 : function(activeRow) {
+		
+		var chasuVal2 = $('#assessmentStatusSubmitTask').find("select[name=s_hunryeonChasu]").val();
+		if (!chasuVal2 || chasuVal2.trim() === "") {
+			warningModal.show("확인", "훈련 차수를 입력하세요.");
+			$("#warningModal").find(".confirm").off("click").on("click", function () {
+				$('#assessmentStatusSubmitTask').find("select[name=s_hunryeonChasu]").focus();
+			});
+			return;
+		}
+		
 	    var ajaxOption = {
 	        url : contextRoot + "/assessment/assessment/grade/selectStatusSubmitTaskList2.do",
 	        data : { 

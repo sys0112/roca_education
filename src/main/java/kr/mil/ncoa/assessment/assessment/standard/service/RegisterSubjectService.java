@@ -98,6 +98,13 @@ public class RegisterSubjectService {
 	        log.info("inputId: {}", inputId);
 	        log.info("updateId: {}", updateId);
 
+	        log.info("paramMap.get(\"year\"): {}", paramMap.get("year"));
+	        log.info("paramMap.get(\"gwajeonggb\"): {}", paramMap.get("gwajeonggb"));
+	        log.info("paramMap.get(\"chasu\"): {}", paramMap.get("chasu"));  // ⚠️ null 나올 가능성 높음
+	        log.info("paramMap.get(\"row_GWAMOK_CD\"): {}", paramMap.get("row_GWAMOK_CD"));
+	        log.info("paramMap.get(\"row_PANJEONG_METHOD\"): {}", paramMap.get("row_PANJEONG_METHOD"));  // ⚠️ 핵심
+	        log.info("paramMap.get(\"row_GIJUN_BIYUL\"): {}", paramMap.get("row_GIJUN_BIYUL"));  // ⚠️ 핵심
+
 	        // ParamMap에 값 추가
 	        paramMap.put("updateIp", updateIp);
 	        paramMap.put("inputId", inputId);

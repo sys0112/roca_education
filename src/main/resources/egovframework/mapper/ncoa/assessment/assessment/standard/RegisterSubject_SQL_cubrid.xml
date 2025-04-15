@@ -39,7 +39,9 @@
 				          from AA_GWAJE_GYOGWAN_M A, CS_USER_M B
 				         where 1 = 1
 				           and A.USER_ID = B.USER_ID(+)
-				           and A.NYEONDO = ${year}
+				           <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(year)">
+							and A.NYEONDO = #{year}
+							</if>
 				           and A.GWAJEONG_GB = '000'
 				           and A.CHASU = '1') B
 				 where 1 = 1
@@ -47,11 +49,19 @@
 				   and nvl(A.JEOMGEOM_YN, 'Y') = 'Y'
 				   and not exists (select *
 				   					 from AA_GAESEOLGWAMOK_M Z
-				   					WHERE Z.CHASU like '%'||#{chasu}||'%' 
-				   					 AND Z.NYEONDO = ${year}
-				   					 and Z.GWAJEONG_GB = ${gwajeonggb}
+				   					WHERE 
+				   					  <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(year)">
+										    Z.NYEONDO = #{year}
+										</if>
+										<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(gwajeonggb)">
+											and Z.GWAJEONG_GB = #{gwajeonggb}
+										</if>
+										<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(chasu)">
+											and Z.CHASU = #{chasu}
+										</if>
 				   					 and Z.GWAMOK_CD = A.GWAMOK_CD)
-				order by GWAMOK_YUHYEONG, GWAMOK_GB, GWAMOK_NM;
+				order by GWAMOK_YUHYEONG, GWAMOK_GB, GWAMOK_NM
+				LIMIT 200;
 		</select>
 		
 		<select id="selectRegisterSubjectList2" parameterType="map" resultType="egovMap">
@@ -68,11 +78,18 @@
 					AA_GWAMOK_C GM
 				where 1 = 1
 					and GG.GWAMOK_CD = GM.GWAMOK_CD
-					and GG.NYEONDO = ${year}
-					and GG.GWAJEONG_GB = ${gwajeonggb}
-					and GG.CHASU like '%'||#{chasu}||'%'
+					<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(year)">
+					    and GG.NYEONDO = #{year}
+					</if>
+					<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(gwajeonggb)">
+						and GG.GWAJEONG_GB = #{gwajeonggb}
+					</if>
+					<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(chasu)">
+						and GG.CHASU = #{chasu}
+					</if>
 					and nvl(GM.JEOMGEOM_YN, 'Y') = 'Y'
 				order by GM.GWAMOK_YUHYEONG, GM.GWAMOK_GB, GM.GWAMOK_NM
+				LIMIT 200;
 		</select>
 		
 		<!-- 삭제 -->
@@ -95,14 +112,20 @@
 									  
 		    insert into AA_GAESEOLGWAMOK_M
 			(
-				NYEONDO, GWAJEONG_GB, CHASU, GWAMOK_CD,
+				NYEONDO, 
+				GWAJEONG_GB, 
+				CHASU, 
+				GWAMOK_CD,
 				UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
 				INPUT_ID, INPUT_DT,
 			    PANJEONG_METHOD, GIJUN_BIYUL
 			)
 			values
 			(
-			    ${year}, ${gwajeonggb}, #{row_CHASU}, #{row_GWAMOK_CD},
+			    ${year}, 
+			    ${gwajeonggb}, 
+				${chasu},
+			    #{row_GWAMOK_CD},
 			    #{inputId}, SYSTIMESTAMP, #{fileName}, #{updateIp}, 
       			#{updateId}, SYSTIMESTAMP, 
 			    #{row_PANJEONG_METHOD}, #{row_GIJUN_BIYUL}
@@ -111,14 +134,18 @@
 			
 			insert into AA_GWAJE_GYOGWAN_M
 			(
-				NYEONDO, GWAJEONG_GB, CHASU,
+				NYEONDO, 
+				GWAJEONG_GB, 
+				CHASU,
 				GWAMOK_CD, GWAJE_CD, SEBU_GWAJE_CD,
 				USER_ID, SODAE_CD,
 				UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
 				INPUT_ID, INPUT_DT,
 				DAEPYO_YN, DAMDANG_GB, GYEGEUP_CD
 			)
-			select ${year}, ${gwajeonggb}, #{row_CHASU},
+			select ${year}, 
+				   ${gwajeonggb},
+				   #{chasu},
 				   GWAMOK_CD, GWAJE_CD, SEBU_GWAJE_CD,
 				   USER_ID, SODAE_CD,
 				   #{inputId}, SYSTIMESTAMP, #{fileName}, #{updateIp}, 
@@ -134,7 +161,7 @@
 			   						 from AA_GWAJE_GYOGWAN_M
 			   						where NYEONDO = ${year}
 									  and GWAJEONG_GB = ${gwajeonggb}
-									  and CHASU like '%'||#{row_CHASU}||'%'
+									  and CHASU = #{chasu}
 									  and GWAMOK_CD = #{row_GWAMOK_CD}
 									  and GWAJE_CD = '00'
 									  and SEBU_GWAJE_CD = '00000'

@@ -187,13 +187,11 @@ $(document).ready(function() {
 	
 	// 조회
 	$("#assessmentStatusSubmitSubject").find("#btnSelect01").on("click", function() {
+		assessmentStatusSubmitSubject.initGrid01();
 		assessmentStatusSubmitSubject.selectList01();
 
-		if (assessmentStatusSubmitSubject.dataView02) {
-			assessmentStatusSubmitSubject.dataView02.beginUpdate();
-			assessmentStatusSubmitSubject.dataView02.setItems([]);
-			assessmentStatusSubmitSubject.dataView02.endUpdate();
-	    }
+		
+		$("#grid02-section").hide();
 	});
 	$('#assessmentStatusSubmitSubject').find("#btnSelect02").on("click", function() {
 		assessmentStatusSubmitSubject.selectList02Modal();
@@ -434,6 +432,16 @@ var assessmentStatusSubmitSubject = {
 	// 리스트 조회
 	//---------------------------------------------------
 	selectList01 : function() {
+		
+		var chasuVal1 = $('#assessmentStatusSubmitSubject').find("select[name=s_hunryeonChasu]").val();
+		if (!chasuVal1 || chasuVal1.trim() === "") {
+			warningModal.show("확인", "훈련 차수를 입력하세요.");
+			$("#warningModal").find(".confirm").off("click").on("click", function () {
+				$('#assessmentStatusSubmitSubject').find("select[name=s_hunryeonChasu]").focus();
+			});
+			return;
+		}
+		
 	    var ajaxOption = {
 	        url : contextRoot + "/assessment/assessment/grade/statusSubmitSubject/selectStatusSubmitSubjectList.do",
 	        data : { 
@@ -473,16 +481,20 @@ var assessmentStatusSubmitSubject = {
 	    
 	    $("#grid02-section").hide();
 	    
-		 // ✅ 약간의 지연 후 grid02 강제 조회
-		    if (assessmentStatusSubmitSubject.data01.length > 0) {
-		        setTimeout(function () {
-		        	assessmentStatusSubmitSubject.selectList02(0);
-		        }, 50);  // 50ms 지연을 줘서 dataView 세팅을 기다림
-		    }
 	},
 	
 	
 	selectList02 : function(activeRow) {
+		
+		var chasuVal2 = $('#assessmentStatusSubmitSubject').find("select[name=s_hunryeonChasu]").val();
+		if (!chasuVal2 || chasuVal2.trim() === "") {
+			warningModal.show("확인", "훈련 차수를 입력하세요.");
+			$("#warningModal").find(".confirm").off("click").on("click", function () {
+				$('#assessmentStatusSubmitSubject').find("select[name=s_hunryeonChasu]").focus();
+			});
+			return;
+		}
+		
 	    var ajaxOption = {
 	        url : contextRoot + "/assessment/assessment/grade/statusSubmitSubject/selectStatusSubmitSubjectList2.do",
 	        data : { 
@@ -533,7 +545,7 @@ var assessmentStatusSubmitSubject = {
 	    assessmentStatusSubmitSubject.grid02.invalidate();
 	    assessmentStatusSubmitSubject.grid02.render();
 	    
-	   // $("#grid02-section").show();
+	    $("#grid02-section").show();
 	},
 	
 

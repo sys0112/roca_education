@@ -74,7 +74,8 @@
 							   and Z.GWAMOK_CD = SG.GWAMOK_CD
 							   and decode(Z.GWAJE_CD, '00', SG.GWAJE_CD, Z.GWAJE_CD) = SG.GWAJE_CD
 							   and decode(Z.SEBU_GWAJE_CD, '00000', SG.SEBU_GWAJE_CD, Z.SEBU_GWAJE_CD) = SG.SEBU_GWAJE_CD
-			order by SG.GWAMOK_CD, SG.GWAJE_CD, SG.SEBU_GWAJE_CD);
+			order by SG.GWAMOK_CD, SG.GWAJE_CD, SG.SEBU_GWAJE_CD)
+			LIMIT 200;
 
 	</select>
 	
@@ -170,7 +171,8 @@
 							   and ((Z.USER_ID = #{userId}) and #{adminYn} <> 'Y') or #{adminYn} = 'Y'
 							   ]]>)
 			group by C.DAEDAE_CD, C.DAEDAE_NM
-			order by C.DAEDAE_CD;
+			order by C.DAEDAE_CD
+			LIMIT 200;
 
 	</select>
 	
@@ -275,7 +277,8 @@
 			   and HR.IPGYO_YN = 'Y'
 			   and HR.IPGYO_SANGTAE in('10', '99')
 			   and nvl(A.HWAKJEONG_YN, 'N') = 'Y'
-			order by HR.PS_DAEDAE, LPAD(HR.GYOBEON, 10, '0');
+			order by HR.PS_DAEDAE, LPAD(HR.GYOBEON, 10, '0')
+			LIMIT 200;
 
 
 

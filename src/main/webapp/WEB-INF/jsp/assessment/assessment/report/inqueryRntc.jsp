@@ -299,6 +299,16 @@ var assessmentInqueryRntc = {
 	// 리스트 조회
 	//---------------------------------------------------
 	selectList01 : function() {
+		
+		var chasuVal1 = $('#assessmentInqueryRntc').find("select[name=s_hunryeonChasu]").val();
+		if (!chasuVal1 || chasuVal1.trim() === "") {
+			warningModal.show("확인", "훈련 차수를 입력하세요.");
+			$("#warningModal").find(".confirm").off("click").on("click", function () {
+				$('#assessmentInqueryRntc').find("select[name=s_hunryeonChasu]").focus();
+			});
+			return;
+		}
+		
 	    var ajaxOption = {
 	        url : contextRoot + "/assessment/assessment/report/selectInqueryRntcList.do",
 	        data : { 
