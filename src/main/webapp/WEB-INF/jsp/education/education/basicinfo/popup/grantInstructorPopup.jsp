@@ -163,6 +163,10 @@ var grantInstructorModal = {
 		if (dataViewCommon) dataViewCommon.destroy();
 		if (gridCommon) gridCommon.destroy();
 
+		// 헤더 높이 조절
+		optionsCommon.headerHeight = headerHeight;		// 헤더 높이 (멀티라인 헤더인 경우 headerHeight*2)
+		optionsCommon.createPreHeaderPanel = true;		// 헤더 grouping 사용하는 경우 사용되는 패널
+
 		columnsCommon = [
 		  	{id: "soCd"		,name: "코드"		,field: "soCd"		,minWidth:  80	,resizable: true	,sortable: false	,cssClass: 'text-center'},
 		  	{id: "codeNm"	,name: "권한명칭"	,field: "codeNm"	,minWidth: 200	,resizable: true	,sortable: false},
