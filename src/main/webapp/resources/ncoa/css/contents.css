@@ -274,6 +274,7 @@ ul li {
 .mainWrap {
   display: flex;
   background-color: #fff;
+  height: 80vh;
   /* align-items: center; */
 }
 .content-main-page {

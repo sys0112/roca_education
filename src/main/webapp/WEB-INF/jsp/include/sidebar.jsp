@@ -40,7 +40,7 @@
 				<button>마이메뉴보기</button>
 		</div> -->
 
-		<div id="menuGrid" class="slick-container" style="width: 100%; height: calc(100vh - 125px);"></div>
+		<div id="menuGrid" class="slick-container" style="width: 100%; height: calc(100vh - 141px);"></div>
 	</ul>
 	<!--end navigation-->
 	</div>
