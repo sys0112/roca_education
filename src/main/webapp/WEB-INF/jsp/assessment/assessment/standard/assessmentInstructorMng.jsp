@@ -486,6 +486,11 @@ var assessmentInstructorMng = {
 		// 리스트 조회
 		//---------------------------------------------------
 		selectList01 : function() {
+			// 훈련차수
+			if ($('#assessmentInstructorMng').find('#s_hunryeonChasu').val() == null || $('#assessmentInstructorMng').find('#s_hunryeonChasu').val() == 0) {
+				warningModal.show("확인", "훈련차수를 선택하세요.");
+				return;
+			}
 			var ajaxOption = {
 					url : contextRoot + "/assessment/assessment/standard/instructorMng/selectSubjectList.do",
 					data : {

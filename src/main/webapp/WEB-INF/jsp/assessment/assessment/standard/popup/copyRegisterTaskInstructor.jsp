@@ -454,7 +454,7 @@ var copyRegisterTaskInstructorModal = {
 			});
 			//$("#confirmModal").modal("hide");
 			setTimeout(async () => {
-			await copyRegisterTaskModal.CopyRegisterTaskCallback(result);
+				await copyRegisterTaskInstructorModal.copyRegisterTaskInstructorCallback(result);
 			}, 100);
 			    
 		} catch (error) {

@@ -325,26 +325,6 @@
 	</select>
 	
 	<!-- 임관종합평가 결과 체크 -->
-	<select id="vfNewCd" parameterType="map" resultType="int">
-		select nvl(max(TO_NUMBER(GWAJE_CD)), 0)
-	        from AA_GWAJE_M
-	        where NYEONDO = #{g_year}
-	          and GWAJEONG_GB = #{g_gwajeongGb}
-	          and CHASU = #{g_hunryeonChasu}
-	          and GWAMOK_CD = #{g_gwamokCd}
-	</select>
-	
-	<!-- 임관종합평가 결과 체크 -->
-	<select id="vfNewCdP" parameterType="map" resultType="int">
-		select nvl(max(TO_NUMBER(GWAJE_CD)), 0) + 1
-             from AA_GWAJE_M
-             where NYEONDO = #{g_year}
-               and GWAJEONG_GB = #{g_gwajeongGb}
-               and CHASU = #{g_hunryeonChasu}
-               and GWAMOK_CD = #{g_gwamokCd}
-	</select>
-	
-	<!-- 임관종합평가 결과 체크 -->
 	<select id="vfRankCnt" parameterType="map" resultType="int">
 		select count(*)
 	        from AA_GWAMOK_RANK_M
@@ -354,12 +334,21 @@
 	          and GWAMOK_CD = #{g_gwamokCd}
 	</select>
 	
+	<select id="vfNewCd" parameterType="map" resultType="int">
+		select nvl(max(TO_NUMBER(GWAJE_CD)), 0)
+		        from AA_GWAJE_M
+		        where NYEONDO = #{g_year}
+		          and GWAJEONG_GB = #{g_gwajeongGb}
+		          and CHASU = #{g_hunryeonChasu}
+		          and GWAMOK_CD = #{g_gwamokCd}
+	</select>
+	
+	
 	<!-- 평가과제 및 평가점검표 복사 -->
 	<update id="copyRegisterTaskInstructor" parameterType="map">
-	
 	    <foreach collection="dataList" item="item" separator=" ">
-	        <if test="item.gwajeCdChk == '0' and item.panjeongMethod == '03'">
-	        	<if test="vfRankCnt == 0">
+	        <if test='item.gwajeCdChk == "0" and item.panjeongMethod == "03"'>
+	        	<if test='vfRankCnt == "0"'>
 		            insert into AA_GWAMOK_RANK_M (
 		                NYEONDO, GWAJEONG_GB, CHASU, GWAMOK_CD,
 		                RANK_CD,
@@ -381,7 +370,7 @@
 		               and GWAMOK_CD = #{item.gwamokCd};
 		        </if>
 			</if>
-	        <if test="item.gwajeCdChk == '1'">
+	        <if test='item.gwajeCdChk == "1"'>
 		        
 	            insert into AA_GWAJE_M (
 	                NYEONDO, GWAJEONG_GB, CHASU,
@@ -391,7 +380,7 @@
 	                GWAJE_NO, GWAJE_NM, BAEJEOM, BIGO
 	            )
 	            select #{g_year}, #{g_gwajeongGb}, #{g_hunryeonChasu},
-	                   #{g_gwamokCd}, LPAD(#{vfNewCdP}, 2, '0'),
+	                   #{g_gwamokCd}, LPAD(#{item.newGwajeCd}, 2, '0'),
 	                   #{item.updateId}, SYSTIMESTAMP, #{item.updatePg}, #{item.updateIp},
 	                   #{item.inputId}, SYSTIMESTAMP,
 	                   GWAJE_NO, GWAJE_NM, 0, BIGO
@@ -412,7 +401,7 @@
 	                INWON_BIYUL, GIJUN_UP, GIJUN_DOWN
 	            )
 	            select #{g_year}, #{g_gwajeongGb}, #{g_hunryeonChasu},
-	                   #{g_gwamokCd}, LPAD(#{vfNewCdP}, 2, '0'), SEBU_GWAJE_CD,
+	                   #{g_gwamokCd}, LPAD(#{item.newGwajeCd}, 2, '0'), SEBU_GWAJE_CD,
 	                   RANK_CD,
 	                   #{item.updateId}, SYSTIMESTAMP, #{item.updatePg}, #{item.updateIp},
 	                   #{item.inputId}, SYSTIMESTAMP, #{item.updateIp},
@@ -438,7 +427,7 @@
 	                GAMJEOM_TYPE, GAMJEOM_JEOMSU, PYEONGGA_NAEYONG2
 	            )
 	            select #{g_year}, #{g_gwajeongGb}, #{g_hunryeonChasu},
-	                   #{g_gwamokCd}, LPAD(#{vfNewCd}, 2, '0'), SEBU_GWAJE_CD,
+	                   #{g_gwamokCd}, LPAD(#{item.newGwajeCd}, 2, '0'), SEBU_GWAJE_CD,
 	                   #{item.updateId}, SYSTIMESTAMP, #{item.updatePg}, #{item.updateIp},
 	                   #{item.inputId}, SYSTIMESTAMP, #{item.updateIp},
 	                   SEBU_GWAJE_NO, SEBU_GWAJE_NM,
@@ -455,5 +444,17 @@
 	               and SEBU_GWAJE_CD = #{item.sebuGwajeCd};
 	        </if>
 	    </foreach>
+	    update AA_GWAJE_M A
+		   set BAEJEOM = (select sum(nvl(BAEJEOM, 0))
+		   				    from AA_SEBUGWAJE_M Z
+		   				   where Z.NYEONDO = A.NYEONDO
+		   				     and Z.GWAJEONG_GB = A.GWAJEONG_GB
+		   				     and Z.CHASU = A.CHASU
+		   				     and Z.GWAMOK_CD = A.GWAMOK_CD
+		   				     and Z.GWAJE_CD = A.GWAJE_CD)
+		 where NYEONDO = #{g_year}
+	          and GWAJEONG_GB = #{g_gwajeongGb}
+	          and CHASU = #{g_hunryeonChasu}
+	          and GWAMOK_CD = #{g_gwamokCd};
 	</update>
 </mapper>

@@ -75,7 +75,7 @@
 							<div class="ms-1">평가과목 상세정보</div>
 						</div>
 						<div class="col-sm-6 text-end">
-							<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnCopy02" style="white-space: nowrap;" hidden><i class="bx bx-plus"></i> 과제 및 점검표 복사</button>
+							<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnCopy02" style="white-space: nowrap;"><i class="bx bx-plus"></i> 과제 및 점검표 복사</button>
 		                    <button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnAdd02" style="white-space: nowrap;"><i class="bx bx-plus"></i> 행추가</button>
 		                    <button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnDelete02" style="white-space: nowrap;"><i class="bx bx-trash"></i> 행삭제</button>
 		                    <button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnSave02" style="white-space: nowrap;"><i class="bx bx-save"></i> 저장</button>								
@@ -658,6 +658,11 @@ var assessmentRegisterTaskInstructor = {
 	// 리스트 조회
 	//---------------------------------------------------
 	selectList01 : function() {
+		// 훈련차수
+		if ($('#assessmentRegisterTaskInstructor').find('#s_hunryeonChasu').val() == null || $('#assessmentRegisterTaskInstructor').find('#s_hunryeonChasu').val() == 0) {
+			warningModal.show("확인", "훈련차수를 선택하세요.");
+			return;
+		}
 		var ajaxOption = {
 				url : contextRoot + "/assessment/assessment/standard/registerTaskInstructor/selectGaeseolgwamokList.do",
 				data : {
