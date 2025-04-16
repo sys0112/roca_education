@@ -418,7 +418,7 @@ var assessmentStatusCheckTask = {
     assessmentStatusCheckTask.grid01.onClick.subscribe(function(e, args) {
         console.log("✔ 행 클릭 이벤트 발생!");
         var activeRow = args.row;
-        $("#grid02-section-1").show();
+        //$("#grid02-section-1").show();
         console.log("클릭된 행 번호:", activeRow);
         console.log("선택된 행 데이터:", assessmentStatusCheckTask.grid01.getDataItem(activeRow));
 

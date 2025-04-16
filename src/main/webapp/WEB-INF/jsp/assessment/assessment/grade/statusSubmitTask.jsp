@@ -653,6 +653,8 @@ var assessmentStatusSubmitTask = {
 	        	year: $('#assessmentStatusSubmitTask').find("#s_year").val(),
 	        	gwamokCd: $('#assessmentStatusSubmitTask').find("#s_gwamokCd").val(),
 	        	gwajeonggb: $('#assessmentStatusSubmitTask').find("#s_gwajeongGb").val(),
+	        	adminYn: "${LoginUserVO.assessmentAdminYn}",
+				userId: "${LoginUserVO.userId}"
 	        },
 	        success : assessmentStatusSubmitTask.selectListCallback01
 	    };

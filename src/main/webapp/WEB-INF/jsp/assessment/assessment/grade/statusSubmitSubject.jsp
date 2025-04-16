@@ -166,6 +166,7 @@ $(document).ready(function() {
 	        ,s_gwajeongGb: $('#assessmentStatusSubmitSubject').find("#s_gwajeongGb").val()
 		});
 	}); 
+	
 	 // 검색조건
 	 $('#assessmentStatusSubmitSubject').find("#s_year").on("change", function(e) {
 		 $('#assessmentStatusSubmitSubject').find("#s_gwajeongGb").on("change", function(e) {

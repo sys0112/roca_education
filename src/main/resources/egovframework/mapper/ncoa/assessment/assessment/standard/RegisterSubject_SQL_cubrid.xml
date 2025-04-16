@@ -123,10 +123,10 @@
 			values
 			(
 			    ${year}, 
-			    ${gwajeonggb}, 
+			    #{row_GWAJEONG_GB}, 
 				${chasu},
 			    #{row_GWAMOK_CD},
-			    #{inputId}, SYSTIMESTAMP, #{fileName}, #{updateIp}, 
+			    #{inputId}, SYSTIMESTAMP, #{updatePg}, #{updateIp}, 
       			#{updateId}, SYSTIMESTAMP, 
 			    #{row_PANJEONG_METHOD}, #{row_GIJUN_BIYUL}
 			);
@@ -145,10 +145,10 @@
 			)
 			select ${year}, 
 				   ${gwajeonggb},
-				   #{chasu},
+				   ${chasu},
 				   GWAMOK_CD, GWAJE_CD, SEBU_GWAJE_CD,
 				   USER_ID, SODAE_CD,
-				   #{inputId}, SYSTIMESTAMP, #{fileName}, #{updateIp}, 
+				   #{inputId}, SYSTIMESTAMP, #{updatePg}, #{updateIp}, 
       			   #{updateId}, SYSTIMESTAMP, 
 				   DAEPYO_YN, DAMDANG_GB, GYEGEUP_CD
 			  from AA_GWAJE_GYOGWAN_M
@@ -161,7 +161,7 @@
 			   						 from AA_GWAJE_GYOGWAN_M
 			   						where NYEONDO = ${year}
 									  and GWAJEONG_GB = ${gwajeonggb}
-									  and CHASU = #{chasu}
+									  and CHASU = ${chasu}
 									  and GWAMOK_CD = #{row_GWAMOK_CD}
 									  and GWAJE_CD = '00'
 									  and SEBU_GWAJE_CD = '00000'

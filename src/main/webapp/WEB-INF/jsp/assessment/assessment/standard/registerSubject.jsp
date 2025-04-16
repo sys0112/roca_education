@@ -392,6 +392,8 @@ var assessmentRegisterSubject = {
 	    console.log("결과 리스트R999:", resultList);    // 결과 리스트 확인
        
 	    assessmentRegisterSubject.data01 = resultList;
+	    
+	    const fixedGwajeongGb = $('#assessmentRegisterSubject').find('#s_gwajeong_gb').val();
 
 	    for (var i = 0; i < assessmentRegisterSubject.data01.length; i++) {
 
@@ -399,7 +401,7 @@ var assessmentRegisterSubject = {
 	        assessmentRegisterSubject.data01[i].id = "id_" + i;
 	        assessmentRegisterSubject.data01[i].no = i + 1; // Set the "No." field for display
 	        
-	       
+	        assessmentRegisterSubject.data01[i].gwajeongGb = fixedGwajeongGb;
 	    }
 
 	    console.log("Mapped data666:", assessmentRegisterSubject.data01); // Check the final mapped data
@@ -567,7 +569,18 @@ var assessmentRegisterSubject = {
 
 
 
-
+			var aaa = {
+				    year: $('#assessmentRegisterSubject').find("#s_year").val(),
+				    gwajeonggb: $('#assessmentRegisterSubject').find("#s_gwajeong_gb").val(),
+				    chasu: $('#assessmentRegisterSubject').find("#s_hunryeon_chasu").val(),
+			        row_GWAJEONG_GB: assessmentRegisterSubject.grid01.data.items[activeRow].gwajeongGb,
+			        row_CHASU: assessmentRegisterSubject.grid01.data.items[activeRow].chasu,
+			        row_GWAMOK_CD: assessmentRegisterSubject.grid01.data.items[activeRow].gwamokCd,
+			        row_GIJUN_BIYUL: assessmentRegisterSubject.grid01.data.items[activeRow].gijunBiyul,
+			        row_PANJEONG_METHOD: assessmentRegisterSubject.grid01.data.items[activeRow].panjeongMethod,					
+			}
+			
+			console.log("aaa : ",aaa);
 
 
 			

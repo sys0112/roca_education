@@ -104,6 +104,18 @@ public class RegisterSubjectService {
 	        log.info("paramMap.get(\"row_GWAMOK_CD\"): {}", paramMap.get("row_GWAMOK_CD"));
 	        log.info("paramMap.get(\"row_PANJEONG_METHOD\"): {}", paramMap.get("row_PANJEONG_METHOD"));  // ⚠️ 핵심
 	        log.info("paramMap.get(\"row_GIJUN_BIYUL\"): {}", paramMap.get("row_GIJUN_BIYUL"));  // ⚠️ 핵심
+	        
+			System.out.println("📦 sendRegisterSubject paramMap: " + paramMap);
+			System.out.println("📌 year: " + paramMap.get("year"));
+			System.out.println("📌 gwajeonggb: " + paramMap.get("gwajeonggb"));
+			System.out.println("📌 chasu: " + paramMap.get("chasu"));
+			System.out.println("📌 row_GWAMOK_CD: " + paramMap.get("row_GWAMOK_CD"));
+			System.out.println("📌 row_PANJEONG_METHOD: " + paramMap.get("row_PANJEONG_METHOD"));
+			System.out.println("📌 row_GIJUN_BIYUL: " + paramMap.get("row_GIJUN_BIYUL"));
+			System.out.println("updateIp: {}"+ updateIp);
+			System.out.println("inputId: {}"+ inputId);
+			System.out.println("updateId: {}"+ updateId);
+			System.out.println("updatePg: {}"+ updatePg);
 
 	        // ParamMap에 값 추가
 	        paramMap.put("updateIp", updateIp);
