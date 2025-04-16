@@ -86,12 +86,6 @@ $(function() {
 			
 			$('#copyRegisterTaskModal').find('#s_hunryeonChasu').val(param.g_hunryeonChasu);
 		}, 300);
-		//$('#s_year').val(param.g_year);
-		// 과정구분 select 설정 (옵션 로딩 기다리기)
-		//$('#s_gwajeongGb').val(param.g_gwajeongGb).trigger('change');
-
-		// 훈련명 select 옵션 로딩 확인 후 값 세팅
-		//$('#s_hunryeonChasu').val(param.g_hunryeonChasu);
 		console.log("년도 : ",$('#copyRegisterTaskModal').find('#s_year').val());
 	});
 	
