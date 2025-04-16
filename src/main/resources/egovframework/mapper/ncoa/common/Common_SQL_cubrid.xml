@@ -402,7 +402,7 @@
 	
 	<!-- 대대 리스트 가져오기 -->
 	<select id="selectDaedaeList" parameterType="map" resultType="egovMap">
-		select substr(DAEDAE_CD, 1, 2) as code, DAEDAE_NM as name
+		select substr(DAEDAE_CD, 1, 2) as code, DAEDAE_NM as name, DAEDAE_CD
 		from AA_DAEDAE_M A
 		where 1 = 1
 		and DAEDAE_GB = '01'
@@ -414,7 +414,7 @@
 	
 	<!-- 중대 리스트 가져오기 -->
 	<select id="selectJungdaeList" parameterType="map" resultType="egovMap">
-		select substr(DAEDAE_CD, 1, 4) as code, DAEDAE_NM as name
+		select substr(DAEDAE_CD, 1, 4) as code, DAEDAE_NM as name, DAEDAE_CD
 		from AA_DAEDAE_M A
 		where 1 = 1
 		and DAEDAE_GB = '02'
