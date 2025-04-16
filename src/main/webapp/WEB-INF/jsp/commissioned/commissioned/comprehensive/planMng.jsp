@@ -272,7 +272,8 @@ var commissionedPlanMng = {
 		const originalItem = commissionedPlanMng.grid01.data.items[activeRow01];
 		const formData = form.serializeFormData();
 		if (!originalItem) return;  // 방어코드
-
+		console.log("originalItem : ",originalItem);
+		console.log("formData : ",formData);
 		// 실제 변경사항이 있는지 비교
 		let hasChanged = false;
 		for (let key in formData) {
@@ -576,7 +577,7 @@ var commissionedPlanMng = {
 		commissionedPlanMng.initGrid01();
 		
 		commissionedPlanMng.data01 = resultList;
-		
+		console.log("data01",commissionedPlanMng.data01);
 		// stat, id, No. 설정
 		for (var i = 0; i < commissionedPlanMng.data01.length; i++){
 			commissionedPlanMng.data01[i].stat 	= "R";
@@ -701,9 +702,7 @@ var commissionedPlanMng = {
 		confirmModal.show("저장확인", "변경사항을 저장 하시겠습니까?");
 		$("#confirmModal").find(".confirm").off("click").on("click", function() {
 			var param = data[0];							// 마스터 데이터
-			if (data[0].fileId == null || data[0].fileId.trim() === ""){
-				param.fileId = $("#commissionedPlanMng").find("#fileId").val(); // fileId 추가
-			}
+			
 			param.dataList = JSON.stringify(dataDetail);	// 디테일 데이터
 			var ajaxOption = {
 				url : contextRoot + "/commissioned/commissioned/comprehensive/planMng/savePlanMng.do",
@@ -714,10 +713,12 @@ var commissionedPlanMng = {
 		});
 	},
 	saveCallback02 : function(responseData) {
+		var activeRow01 = commissionedPlanMng.grid01.activeRow;
 		if (responseData.resultCode == "0") {
 			alertModal.show("확인", responseData.resultMsg);
 			// 저장 성공이므로 재조회
-			commissionedPlanMng.selectList01();
+			commissionedPlanMng.selectFileList(activeRow01.grid01.data.items[activeRow01]);
+			commissionedPlanMng.selectList03(activeRow01.grid01.data.items[activeRow01]);
 		} else {
 			dangerModal.show("확인", responseData.resultMsg);
 		}
@@ -729,7 +730,10 @@ var commissionedPlanMng = {
 		// 그리드01 현재 Row
 		var activeRow01 = commissionedPlanMng.grid01.activeRow;
 		var items = commissionedPlanMng.grid01.data.items;
-		console.log("items : ",items);
+		console.log("items : ",items[activeRow01]);
+		if (items[activeRow01].fileId == null || items[activeRow01].fileId.trim() === ""){
+        	items[activeRow01].fileId = $("#commissionedPlanMng").find("#fileId").val(); // fileId 추가
+		}
 		if (items[activeRow01].stat == "C" || items[activeRow01].stat == "U") {
 			// 평가명
 			if (items[activeRow01].pyeonggaNm == null || items[activeRow01].pyeonggaNm.trim() === "") {
@@ -747,7 +751,8 @@ var commissionedPlanMng = {
 				});
                 return false;
             }
-
+            
+            console.log("items 2 : ",items[activeRow01]);
 			data.push(items[activeRow01]);
 		}
 		
@@ -1025,6 +1030,13 @@ var commissionedPlanMng = {
 				
 				// 첨부파일 리스트 가져오기
 				commissionedPlanMng.selectFileList(items[activeRow01]);
+				
+				if (!items[activeRow01].stat || items[activeRow01].stat !== "U") {
+					items[activeRow01].stat = "U";
+					commissionedPlanMng.grid01.dataView.updateItem(items[activeRow01].id, items[activeRow01]);
+					commissionedPlanMng.grid01.grid.invalidateRow(activeRow01);
+					commissionedPlanMng.grid01.grid.render();
+				}
 			}
 		});
 		
