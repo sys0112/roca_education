@@ -1,7 +1,7 @@
 @charset "UTF-8";
 
 body {
-  overflow: hidden;
+  /* overflow: hidden; */
 }
 .no-padding {
   padding: 0px;
@@ -359,7 +359,7 @@ header nav > img {
 .header-logo {
   /* width: 241px;
   height: 90px; */
-  margin-bottom: 7px;
+  margin-bottom: 12px;
   display: flex;
   align-items: center;
   background: linear-gradient(90deg, #5575ae 0%, #345798 100%);
@@ -371,7 +371,7 @@ header nav > img {
   /* width: 200px; */
   /* padding-top: 25px; */
   /* padding-bottom: 25px; */
-  margin-left: 20px;
+  margin-left: 0;
 }
 .topInnerMenuWrap {
   display: none;
