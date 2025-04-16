@@ -173,7 +173,14 @@ $(document).ready(function() {
 	
 	// 조회
 	$('#assessmentRegisterTask').find("#btnSelect01").on("click", function() {
-		assessmentRegisterTask.selectList01();
+		(async function() {
+			try {
+				await assessmentRegisterTask.selectList01();
+			} catch (error) {
+	            warningModal.show("에러", "데이터 조회 실패: " + error);
+	            return;
+	        }
+		})();
 	});
 	//복사
 	$('#assessmentRegisterTask').find("#btnCopy01").on("click", function() {
@@ -388,11 +395,14 @@ var assessmentRegisterTask = {
 
 			assessmentRegisterTask.grid01.onSelectedRowsChanged.subscribe(function (e, args) {
 				var item = assessmentRegisterTask.dataView01.getItem(args.rows[0]);
-				
-		    	// 세부과제목록 조회
-				setTimeout(function() {
-					assessmentRegisterTask.selectList02(item);
-				}, 100);
+				(async function() {
+					try {
+						await assessmentRegisterTask.selectList02(item);
+					} catch (error) {
+			            warningModal.show("에러", "데이터 조회 실패: " + error);
+			            return;
+			        }
+				})();
 			});
 		},
 		
@@ -506,23 +516,26 @@ var assessmentRegisterTask = {
 		// 리스트 조회
 		//---------------------------------------------------
 		selectList01 : function() {
-			// 훈련차수
-			if ($('#assessmentRegisterTask').find('#s_hunryeonChasu').val() == null || $('#assessmentRegisterTask').find('#s_hunryeonChasu').val() == 0) {
-				warningModal.show("확인", "훈련차수를 선택하세요.");
-				return;
-			}
-			var ajaxOption = {
-					url : contextRoot + "/assessment/assessment/standard/registerTask/selectSubjectList.do",
-					data : {
-						s_year			: $('#assessmentRegisterTask').find("#s_year").val(),
-						s_gwajeongGb	: $('#assessmentRegisterTask').find("#s_gwajeongGb").val(),
-						s_hunryeonChasu	: $('#assessmentRegisterTask').find("#s_hunryeonChasu").val(),
-						adminYn			: "${LoginUserVO.assessmentAdminYn}",
-						userId			: "${LoginUserVO.userId}",
-					},
-					success : assessmentRegisterTask.selectListCallback01
-				};
-				ajaxRequest(ajaxOption);
+			return new Promise((resolve, reject) => {
+				// 훈련차수
+				if ($('#assessmentRegisterTask').find('#s_hunryeonChasu').val() == null || $('#assessmentRegisterTask').find('#s_hunryeonChasu').val() == 0) {
+					warningModal.show("확인", "훈련차수를 선택하세요.");
+					return;
+				}
+			
+				var ajaxOption = {
+						url : contextRoot + "/assessment/assessment/standard/registerTask/selectSubjectList.do",
+						data : {
+							s_year			: $('#assessmentRegisterTask').find("#s_year").val(),
+							s_gwajeongGb	: $('#assessmentRegisterTask').find("#s_gwajeongGb").val(),
+							s_hunryeonChasu	: $('#assessmentRegisterTask').find("#s_hunryeonChasu").val(),
+							adminYn			: "${LoginUserVO.assessmentAdminYn}",
+							userId			: "${LoginUserVO.userId}",
+						},
+						success : assessmentRegisterTask.selectListCallback01
+					};
+					ajaxRequest(ajaxOption);
+			});
 		},
 		selectListCallback01 : function(responseData, resultList) {
 			// 그리드 초기화
@@ -549,12 +562,15 @@ var assessmentRegisterTask = {
 			assessmentRegisterTask.grid01.setActiveCell(0, 0);
 		},
 		selectList02 : function(item) {
-			var ajaxOption = {
-					url : contextRoot + "/assessment/assessment/standard/registerTask/selectGwajeList.do",
-					data : item,
-					success : assessmentRegisterTask.selectListCallback02
-				};
-				ajaxRequest(ajaxOption);
+			return new Promise((resolve, reject) => {
+				var ajaxOption = {
+						url : contextRoot + "/assessment/assessment/standard/registerTask/selectGwajeList.do",
+						data : item,
+						success : assessmentRegisterTask.selectListCallback02
+					};
+					ajaxRequest(ajaxOption);
+			});
+			
 		},
 		selectListCallback02 : function(responseData, resultList) {
 			// 그리드 초기화
@@ -633,22 +649,34 @@ var assessmentRegisterTask = {
 
 			confirmModal.show("저장확인", "변경사항을 저장 하시겠습니까?");
 			$("#confirmModal").find(".confirm").off("click").on("click", function() {
-				var ajaxOption = {
-					url : contextRoot + "/assessment/assessment/standard/registerTask/saveregisterTask.do",
-					data : {"dataList": JSON.stringify(data)},
-					success : assessmentRegisterTask.saveCallback01
-				};
-				ajaxRequest(ajaxOption);
+				(async function() {
+					try {
+	                    var result = await $.ajax({
+	                    	url : contextRoot + "/assessment/assessment/standard/registerTask/saveregisterTask.do",
+	                        data : {"dataList": JSON.stringify(data)},
+	                        type : "post",
+	                        dataType : "json"
+	                    });
+	                    await assessmentRegisterTask.saveCallback01(result);
+	                } catch (error) {
+	                    console.error("저장 실패:", error);
+	                    dangerModal.show("오류", "저장 중 오류가 발생했습니다.");
+	                }
+				})();
 			});
 		},
-		saveCallback01 : function(responseData) {
-			if (responseData.resultCode == "0") {
-				alertModal.show("확인", responseData.resultMsg);
-				// 저장 성공이므로 재조회
-				assessmentRegisterTask.selectList01();
-			} else {
-				dangerModal.show("확인", responseData.resultMsg);
-			}
+		saveCallback01 : async function(responseData) {
+			try {
+		        if (responseData.resultCode == "0") {
+		            await alertModal.show("확인", responseData.resultMsg);
+		            	await assessmentRegisterTask.selectList01();
+		        } else {
+		            await dangerModal.show("확인", responseData.resultMsg);
+		        }
+		    } catch (error) {
+		    	console.error("저장 실패:", error);
+                dangerModal.show("오류", "저장 중 오류가 발생했습니다.");
+		    }
 		},
 		dataSave03 : function() {
 			// 변경사항 반영
@@ -663,23 +691,35 @@ var assessmentRegisterTask = {
 
 			confirmModal.show("저장확인", "변경사항을 저장 하시겠습니까?");
 			$("#confirmModal").find(".confirm").off("click").on("click", function() {
-				var ajaxOption = {
-					url : contextRoot + "/assessment/assessment/standard/registerTask/saveGwaje.do",
-					data : {"dataList": JSON.stringify(data)},
-					success : assessmentRegisterTask.saveCallback02
-				};
-				ajaxRequest(ajaxOption);
+				(async function() {
+					try {
+	                    var result = await $.ajax({
+	                    	url : contextRoot + "/assessment/assessment/standard/registerTask/saveGwaje.do",
+	                        data : {"dataList": JSON.stringify(data)},
+	                        type : "post",
+	                        dataType : "json"
+	                    });
+	                    await assessmentRegisterTask.saveCallback02(result);
+	                } catch (error) {
+	                    console.error("저장 실패:", error);
+	                    dangerModal.show("오류", "저장 중 오류가 발생했습니다.");
+	                }
+				})();
 			});
 		},
-		saveCallback02 : function(responseData) {
+		saveCallback02 : async function(responseData) {
 			var activeRow01 = assessmentRegisterTask.grid01.activeRow;
-			if (responseData.resultCode == "0") {
-				alertModal.show("확인", responseData.resultMsg);
-				// 저장 성공이므로 재조회
-				assessmentRegisterTask.selectList02(assessmentRegisterTask.grid02.data.items[activeRow01]);
-			} else {
-				dangerModal.show("확인", responseData.resultMsg);
-			}
+			try {
+		        if (responseData.resultCode == "0") {
+		            await alertModal.show("확인", responseData.resultMsg);
+	            	await assessmentRegisterTask.selectList02(assessmentRegisterTask.grid01.data.items[activeRow01]);
+		        } else {
+		            await dangerModal.show("확인", responseData.resultMsg);
+		        }
+		    } catch (error) {
+		    	console.error("저장 실패:", error);
+                dangerModal.show("오류", "저장 중 오류가 발생했습니다.");
+		    }
 		},
 		
 		//---------------------------------------------------
@@ -928,19 +968,17 @@ var assessmentRegisterTask = {
 		//---------------------------------------------------
 		// 복사
 		//---------------------------------------------------
-		copy01: async function () {
+		copy01: function () {
 		    // 모달 열면서 값 세팅
-		    copyRegisterTaskModal.setParamItem({
-		        g_year: $("#assessmentRegisterTask").find("#s_year").val(),
-		        g_gwajeongGb: $("#assessmentRegisterTask").find("#s_gwajeongGb").val(),
-		        g_hunryeonChasu: $("#assessmentRegisterTask").find("#s_hunryeonChasu").val(),
-		    });
-		
-		    await openModalPopup("copyRegisterTaskModal");
+		    console.log("s_year : ",$("#assessmentRegisterTask").find("#s_year").val());
+			    copyRegisterTaskModal.setParamItem({
+			        g_year: $("#assessmentRegisterTask").find("#s_year").val(),
+			        g_gwajeongGb: $("#assessmentRegisterTask").find("#s_gwajeongGb").val(),
+			        g_hunryeonChasu: $("#assessmentRegisterTask").find("#s_hunryeonChasu").val(),
+			        
+			    });
+		    openModalPopup("copyRegisterTaskModal");
 		    
-		    setTimeout(() => {
-		        $('#copyRegisterTaskModal').modal('show'); // 강제 show
-		    }, 100);
 		},
 		
 		//---------------------------------------------------

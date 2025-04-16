@@ -74,11 +74,15 @@ $(function() {
 	$("#copyRegisterTaskInstructorModal").on('shown.bs.modal', function() {
 		const param = copyRegisterTaskInstructorModal.paramItem;
 		// 1. input 값 세팅
-		$('#s_year').val(param.g_year);
-		$('#s_gwajeongGb').val(param.g_gwajeongGb).trigger('change');
+		setInputFormat();
+		// 현재 활성화된 탭의 DOM이 완전히 렌더링된 후 모달 처리
+		$('#copyRegisterTaskInstructorModal').find('#s_year').val(param.g_year);
+		$('#copyRegisterTaskInstructorModal').find('#s_gwajeongGb').val(param.g_gwajeongGb).trigger('change');
 		setTimeout(() => {
-			$('#s_hunryeonChasu').val(param.g_hunryeonChasu);
+			
+			$('#copyRegisterTaskInstructorModal').find('#s_hunryeonChasu').val(param.g_hunryeonChasu);
 		}, 300);
+		console.log("년도 : ",$('#copyRegisterTaskInstructorModal').find('#s_year').val());
 		// 모달 타이틀 설정
 		let titleHtml = 
 			"<span style='color: blue; font-weight: bold;'>평가과제 및 평가점검표 복사</span>" +

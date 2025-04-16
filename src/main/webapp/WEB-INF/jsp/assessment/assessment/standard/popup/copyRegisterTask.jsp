@@ -78,13 +78,23 @@ $(function() {
 	// 모달 팝업 열림 이벤트
 	$("#copyRegisterTaskModal").on('shown.bs.modal', function() {
 		const param = copyRegisterTaskModal.paramItem;
-		// 1. input 값 세팅
-		$('#s_year').val(param.g_year);
-		$('#s_gwajeongGb').val(param.g_gwajeongGb).trigger('change');
+		setInputFormat();
+		// 현재 활성화된 탭의 DOM이 완전히 렌더링된 후 모달 처리
+		$('#copyRegisterTaskModal').find('#s_year').val(param.g_year);
+		$('#copyRegisterTaskModal').find('#s_gwajeongGb').val(param.g_gwajeongGb).trigger('change');
 		setTimeout(() => {
-			$('#s_hunryeonChasu').val(param.g_hunryeonChasu);
+			
+			$('#copyRegisterTaskModal').find('#s_hunryeonChasu').val(param.g_hunryeonChasu);
 		}, 300);
-	});	
+		//$('#s_year').val(param.g_year);
+		// 과정구분 select 설정 (옵션 로딩 기다리기)
+		//$('#s_gwajeongGb').val(param.g_gwajeongGb).trigger('change');
+
+		// 훈련명 select 옵션 로딩 확인 후 값 세팅
+		//$('#s_hunryeonChasu').val(param.g_hunryeonChasu);
+		console.log("년도 : ",$('#copyRegisterTaskModal').find('#s_year').val());
+	});
+	
 
 	//---------------------------------------------------
 	// 과정구분 Select 설정
