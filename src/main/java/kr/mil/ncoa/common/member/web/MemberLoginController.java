@@ -34,6 +34,12 @@ public class MemberLoginController {
 	@Resource(name = "egovLoginConfig")
 	EgovLoginConfig egovLoginConfig;
 
+	// 인트로 화면
+	@RequestMapping(value = {"/intro.do"})
+	public String intro(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
+		return "login/intro";
+	}
+	
 	// 로그인 화면
 	@RequestMapping(value = {"/login.do"})
 	public String memberLogin(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
