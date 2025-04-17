@@ -76,9 +76,9 @@
 				</div>
 				<div class="col-sm-5">
 					<div class="row align-items-center">
-						<div class="col-sm-1 text-center">
-							<button type="button" class="btn btn-sm btn-outline-primary mb-4" id="btnSave02"><i class="lni lni-angle-double-left"></i></button>
-							<button type="button" class="btn btn-sm btn-outline-primary" id="btnDelete01"><i class="lni lni-angle-double-right"></i></button>
+						<div class="col-sm-1 text-center ">
+							<button type="button" class="btn btn-sm btn-outline-primary mb-4 btnCenter" id="btnSave02"><i class="lni lni-angle-double-left"></i></button>
+							<button type="button" class="btn btn-sm btn-outline-primary btnCenter" id="btnDelete01"><i class="lni lni-angle-double-right"></i></button>
 						</div>
 						<div class="col-sm-11">
 							<div class="row align-items-center mb-2" style="height: 32px;">
@@ -94,7 +94,7 @@
 										<tr>
 											<td class="table-primary" style="width: 40%;">권한부여기간</td>
 											<td>
-												<div class="input-group input-group-sm d-flex">
+												<div class="input-group input-group-sm d-flex flex-a-c">
 													<input type="text" class="form-control form-control-sm flatpickr date-num text-center" name="s_sdate" id="s_sdate" />
 													&nbsp;~&nbsp;
 													<input type="text" class="form-control form-control-sm flatpickr date-num text-center" name="s_edate" id="s_edate" />

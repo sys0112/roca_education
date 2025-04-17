@@ -74,9 +74,13 @@
 				</div>
 				<div class="col-sm-6">
 					<div class="row align-items-center">
-						<div class="col-sm-1 text-center">
-							<button type="button" class="btn btn-sm btn-outline-primary mb-4" id="btnSave"><i class="lni lni-angle-double-left"></i></button>
-							<button type="button" class="btn btn-sm btn-outline-primary" id="btnDelete"><i class="lni lni-angle-double-right"></i></button>
+						<div class="col-sm-1 text-center ">
+							<button type="button" class="btn btn-sm btn-outline-primary mb-4 btnCenter" id="btnSave">
+								<i class="lni lni-angle-double-left"></i>
+							</button>
+							<button type="button" class="btn btn-sm btn-outline-primary btnCenter" id="btnDelete">
+								<i class="lni lni-angle-double-right"></i>
+							</button>
 						</div>
 						<div class="col-sm-11">
 							<div class="row align-items-center mb-2" style="height: 32px;">

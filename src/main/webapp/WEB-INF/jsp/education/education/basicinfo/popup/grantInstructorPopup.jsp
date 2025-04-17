@@ -43,7 +43,7 @@
 										<tr>
 											<td class="table-primary" style="width: 110px;">권한부여기간</td>
 											<td>
-												<div class="input-group input-group-sm d-flex">
+												<div class="input-group input-group-sm d-flex flex-a-c">
 													<input type="text" class="form-control form-control-sm flatpickr date-num text-center" style="width: 66px;" name="startDt" id="startDt" />
 													<input type="text" class="form-control form-control-sm time-num text-center" name="startTime" id="startTime" />
 													&nbsp;~&nbsp;

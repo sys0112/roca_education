@@ -621,3 +621,20 @@ ul.topInnerMenuWrap > li > a {
   mask-image: var(--sgi-checkbox-marked-outline-icon-svg);
   /* background-color: #1a30b9; */
 }
+
+/* 버튼 중앙 안맞음 */
+.btnCenter {
+  display: flex;
+  align-items: center;
+}
+
+.btnCenter.btn i {
+  vertical-align: middle;
+  font-size: 1.3rem;
+  margin-top: auto;
+  margin-bottom: auto;
+  margin-right: auto;
+}
+.flex-a-c {
+  align-items: center !important;
+}

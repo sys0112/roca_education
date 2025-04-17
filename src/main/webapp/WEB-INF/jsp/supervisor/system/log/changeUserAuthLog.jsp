@@ -35,7 +35,7 @@
 					<input type="text" class="form-control form-control-sm" placeholder="사용자명 입력..." name="s_name" id="s_name" title="사용자명 입력" onChange="supervisorChangeUserAuthLog.initGridAll();" />
 				</div>
 				<div class="col-sm-auto">
-					<div class="input-group input-group-sm d-flex">
+					<div class="input-group input-group-sm d-flex flex-a-c">
 						<input type="text" class="form-control form-control-sm flatpickr date-num text-center" name="s_startDt" id="s_startDt" title="시작일자" onChange="supervisorChangeUserAuthLog.initGridAll();" />
 						&nbsp;~&nbsp;
 						<input type="text" class="form-control form-control-sm flatpickr date-num text-center" name="s_endDt" id="s_endDt" title="종료일자" onChange="supervisorChangeUserAuthLog.initGridAll();" />

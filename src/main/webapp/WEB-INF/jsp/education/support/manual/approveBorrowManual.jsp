@@ -35,7 +35,7 @@
 		<div class="card-body" style="padding: 8px;">
 			<div class="row align-items-center mb-1">
 				<div class="col-sm-2">
-					<div class="input-group input-group-sm d-flex">
+					<div class="input-group input-group-sm d-flex flex-a-c">
 						<input type="text" class="form-control form-control-sm flatpickr date-num text-center" name="s_sdate" id="s_sdate" title="신청시작일자" value="${fn:substring(SYSDATE, 0, 8)}01" />
 						&nbsp;~&nbsp;
 						<input type="text" class="form-control form-control-sm flatpickr date-num text-center" name="s_edate" id="s_edate" title="신청종료일자" value="${SYSDATE}" />
