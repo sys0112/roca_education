@@ -15,7 +15,7 @@
               <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
                 rel="stylesheet">
               <link rel="stylesheet" href="${contextRoot}/resources/ncoa/css/intro.css" type="text/css" />
-              <title>Document</title>
+  			  <title>육군부사관학교 교육정보종합시스템</title>
               <style>
                 body {
                   margin: 0;
