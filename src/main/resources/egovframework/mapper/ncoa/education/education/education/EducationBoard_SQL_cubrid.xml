@@ -91,7 +91,7 @@
 			GONGGAE_YN,
 			BIMIL_NO,
 			JEMOK,
-			NAEYONG,
+			nvl(NAEYONG, '') as NAEYONG,
 			VIEW_CNT,
 			FILE_ID
 		from

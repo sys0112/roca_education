@@ -382,13 +382,13 @@ var educationBoard${boardInfo.boardGb} = {
 	    		item.openWin = "detailEducationBoard${boardInfo.boardGb}Modal";
 	    		
 	    		// 파라미터 설정
-	    		checkPasswordModal.paramItem = item;
+	    		checkPassword${boardInfo.boardGb}Modal.paramItem = item;
 	    		detailEducationBoard${boardInfo.boardGb}Modal.paramItem = item;
 
 	    		// 비밀글 여부에 따라 처리
 	    		if (item.bimilNo) {
 		    		// 비밀번호 확인 모달 열기
-		    		openModalPopup("checkPasswordModal");
+		    		openModalPopup("checkPassword${boardInfo.boardGb}Modal");
 	    		} else {
 		    		// 글보기 모달 열기
 		    		openModalPopup("detailEducationBoard${boardInfo.boardGb}Modal");

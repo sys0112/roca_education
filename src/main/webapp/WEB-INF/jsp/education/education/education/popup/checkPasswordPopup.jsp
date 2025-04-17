@@ -4,12 +4,12 @@
 <script src="${contextRoot}/resources/ncoa/js/CryptoJS_v3.1.2/components/core-min.js"></script>
 
 <!-- 비밀번호 확인 모달 -->
-<div class="modal fade" id="checkPasswordModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+<div class="modal fade" id="checkPassword${boardInfo.boardGb}Modal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
 	<div class="modal-dialog modal-dialog-centered modal">
 		<div class="modal-content">
 			<div class="modal-header">
 				<h5 class="modal-title">비밀번호 홛인</h5>
-				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" onClick="closeModalPopup('checkPasswordModal');"></button>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" onClick="closeModalPopup('checkPassword${boardInfo.boardGb}Modal');"></button>
 			</div>
 			<div class="modal-body">
 				<div class="card mb-1">
@@ -28,7 +28,7 @@
 				</div>
 			</div>
 			<div class="modal-footer">
-				<button type="button" class="btn btn-secondary cancel" data-bs-dismiss="modal" onClick="closeModalPopup('checkPasswordModal');">취소</button>
+				<button type="button" class="btn btn-secondary cancel" data-bs-dismiss="modal" onClick="closeModalPopup('checkPassword${boardInfo.boardGb}Modal');">취소</button>
 				<button type="button" class="btn btn-primary confirm">확인</button>
 			</div>
 		</div>
@@ -38,33 +38,33 @@
 <script>
 $(function() {
 	// 모달 팝업 열림 이벤트
-	$("#checkPasswordModal").on('shown.bs.modal', function() {
+	$("#checkPassword${boardInfo.boardGb}Modal").on('shown.bs.modal', function() {
 		//---------------------------------------------------
 		// 사용자 정보 설정
 		//---------------------------------------------------
-		$("#checkPasswordModal").find("#userPassword").val(checkPasswordModal.paramItem.bimilNo);
-		$("#checkPasswordModal").find("#password").focus();
+		$("#checkPassword${boardInfo.boardGb}Modal").find("#userPassword").val(checkPassword${boardInfo.boardGb}Modal.paramItem.bimilNo);
+		$("#checkPassword${boardInfo.boardGb}Modal").find("#password").focus();
 	});	
 	
 	// 모달 닫힘 이벤트 (modal('hide') 발생시 즉시 실행)
-	$("#checkPasswordModal").on('hide.bs.modal', function() {
+	$("#checkPassword${boardInfo.boardGb}Modal").on('hide.bs.modal', function() {
 	});
 
     // 모달 팝업 닫힌 이후 이벤트
-    $('#checkPasswordModal').on('hidden.bs.modal', function() {
-    	checkPasswordModal.reset();
+    $('#checkPassword${boardInfo.boardGb}Modal').on('hidden.bs.modal', function() {
+    	checkPassword${boardInfo.boardGb}Modal.reset();
     });
     
     // 확인 버튼
-    $("#checkPasswordModal").find(".confirm").on('click', function() {
-    	checkPasswordModal.confirm();
+    $("#checkPassword${boardInfo.boardGb}Modal").find(".confirm").on('click', function() {
+    	checkPassword${boardInfo.boardGb}Modal.confirm();
     });
 });
 
 //==================================================
 // 비밀번호 변경 모달 인스턴스 변수
 //==================================================
-var checkPasswordModal = {
+var checkPassword${boardInfo.boardGb}Modal = {
 	//---------------------------------------------------
 	// 파라미터 저장 변수
 	//---------------------------------------------------
@@ -86,14 +86,14 @@ var checkPasswordModal = {
 	// 파라미터 변수 설정
 	//---------------------------------------------------
 	setParamItem : function(item) {
-		checkPasswordModal.paramItem = item;
+		checkPassword${boardInfo.boardGb}Modal.paramItem = item;
 	},
 
 	//---------------------------------------------------
 	// 확인 버튼
 	//---------------------------------------------------
 	confirm : function() {
-		var form = $("#checkPasswordModal").find("#checkPasswordForm")[0];
+		var form = $("#checkPassword${boardInfo.boardGb}Modal").find("#checkPasswordForm")[0];
 		constraints = {
 			password: {
 				presence: {
@@ -118,21 +118,21 @@ var checkPasswordModal = {
 		}
 
 		// 상세보기 모달 열기
-		openModalPopup(checkPasswordModal.paramItem.openWin);
+		openModalPopup(checkPassword${boardInfo.boardGb}Modal.paramItem.openWin);
 		
-		closeModalPopup("checkPasswordModal");
+		closeModalPopup("checkPassword${boardInfo.boardGb}Modal");
 	},
 
 	//---------------------------------------------------
 	// 리셋
 	//---------------------------------------------------
 	reset : function() {
-		$("#checkPasswordModal").find("#oldPassword").removeClass("is-valid is-invalid");
-		$("#checkPasswordModal").find("#password").removeClass("is-valid is-invalid");
-		$("#checkPasswordModal").find("#oldPassword").val("");
-		$("#checkPasswordModal").find("#password").val("");
-		checkPasswordModal.paramItem = null;
-		checkPasswordModal.returnItem = null;
+		$("#checkPassword${boardInfo.boardGb}Modal").find("#oldPassword").removeClass("is-valid is-invalid");
+		$("#checkPassword${boardInfo.boardGb}Modal").find("#password").removeClass("is-valid is-invalid");
+		$("#checkPassword${boardInfo.boardGb}Modal").find("#oldPassword").val("");
+		$("#checkPassword${boardInfo.boardGb}Modal").find("#password").val("");
+		checkPassword${boardInfo.boardGb}Modal.paramItem = null;
+		checkPassword${boardInfo.boardGb}Modal.returnItem = null;
 	}
 };
 	
