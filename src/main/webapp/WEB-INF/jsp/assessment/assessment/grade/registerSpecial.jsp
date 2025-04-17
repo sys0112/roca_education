@@ -34,7 +34,7 @@
 	<div class="card mb-1">
 		<div class="card-body d-flex flex-row gap-4 w-40" style="padding: 8px;">
 			<!-- 좌측 -->
-			<div class="d-flex flex-column align-items-left gap-2" style="width: 40%;">
+			<div class="d-flex flex-column align-items-left gap-2">
 				<!-- 윗줄 -->
 				<div class="d-flex flex-column gap-2">
 					<div class="d-flex flex-row align-items-center flex-wrap gap-2 w-100">
@@ -307,13 +307,13 @@
 	<div class="card mb-1 flex-fill">
 		<div class="card-body" style="padding: 8px;">
 			<div class="row align-items-center mb-2">
-				<div class="col-sm-1 d-flex">
+			<div class="col-sm-6 d-flex">
 					<div class="font-14 text-primary">
 						<i class="bx bx-right-arrow"></i>
 					</div>
 					<div class="ms-1">후보생별 성적입력</div>
 				</div>
-				<div class="col-sm-6 d-flex">
+				<%-- <div class="col-sm-6 text-end">
 					<div class="d-flex align-items-center gap-4">
 						<div class=" col-sm-auto d-flex align-items-center gap-2 font-14 text-primary" id="scoreForm">
 							<div class="font-14 text-warning"><i class="bx bx-radio-circle"></i></div>
@@ -361,12 +361,15 @@
 							</div>
 						</div>
 					</div>
-				</div>
-				<div class="col-sm-5 text-end">
+				</div> --%>
+				<div class="col-sm-6 text-end">
 					<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnSave01"><i class="bx bx-save"></i>저장</button>
 					<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnDelete01"><i class="bx bx-eraser"></i>삭제</button>
 					<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnPubilc01"><i class="bx bx-book-add"></i>공개</button>
-					<label class="col-sm text-end" id="rowCnt01" style="margin-left :20px">총 0 건</label>
+					<%-- <label class="col-sm text-end" style="margin-left :20px">총 0 건</label> --%>
+				</div>
+				<div class="col-sm text-end w-10"  id="rowCnt01">
+					총 0 건
 				</div>
 			</div>
 
