@@ -56,7 +56,7 @@ public class MemberLoginController {
 		    Map<?,?> mapLockUserInfo = memberLoginService.selectLoginIncorrect(paramMap);
 		    if(mapLockUserInfo != null){			
 				//2.1 로그인인증제한 처리
-				String sLoginIncorrectCode = memberLoginService.processLoginIncorrect(paramMap, mapLockUserInfo);
+				String sLoginIncorrectCode = memberLoginService.processLoginIncorrect(request, paramMap, mapLockUserInfo);
 				if(!sLoginIncorrectCode.equals("E")){
 					if(sLoginIncorrectCode.equals("L")){
 						model.addAttribute("loginMessage", egovMessageSource.getMessageArgs("fail.common.loginIncorrect", new Object[] {egovLoginConfig.getLockCount(),request.getLocale()}));
@@ -129,9 +129,13 @@ public class MemberLoginController {
 	@RequestMapping(value = "/logout.do")
 	public String memberLogout(ParamMap paramMap, HttpServletRequest request) {
 
-		// 사용자 정보 세션 삭제
 		HttpSession session = request.getSession();
 
+		// 로그아웃 로그 남기기
+		paramMap.put("logNo", session.getAttribute("logNo"));
+		memberLoginService.updateLogout(paramMap);
+		
+		// 사용자 정보 세션 삭제
 		session.removeAttribute("LoginUserVO");
 		session.removeAttribute("loginVO");
 		session.removeAttribute("accessUser");

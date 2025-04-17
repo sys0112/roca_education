@@ -199,6 +199,9 @@
 
 	<!-- 로그인인증제한 변경 -->
 	<update id="updateLoginIncorrect">
+		<selectKey keyProperty="logNo" resultType="java.lang.String" order="BEFORE">
+		    select TO_CHAR(SYS_DATETIME, 'YYYYMMDDHH24MISSFF');
+		</selectKey>
 		<!-- LOCK 해제 -->
 		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isEquals(updateAt,'E')">
 			MERGE INTO CS_LOGIN_JEEO_M a
@@ -234,7 +237,17 @@
 				 , 0
 				 , 'N'
 				 , SYSTIMESTAMP
+			);
+			
+			/* 로그인 성공이므로 로그인 로그 생성 */
+			insert into CS_LOG_CONN_M
+			(
+			    LOG_NO, USER_ID, START_DT, USER_IP
 			)
+			values
+			(
+				#{logNo}, #{id}, SYSTIMESTAMP, #{ip}
+			);
 		</if>
 		<!-- LOCK 설정 -->
 		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isEquals(updateAt,'L')">
@@ -284,4 +297,10 @@
 		</if>
 	</update>
 
+	<!-- 로그인이력에 로그아웃 시간 업데이트 -->
+	<update id="updateLogout">
+		update CS_LOG_CONN_M
+		   set END_DT = SYSTIMESTAMP
+		 where LOG_NO = #{logNo}
+	</update>
 </mapper>
