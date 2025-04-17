@@ -26,7 +26,7 @@
 			<!--start page wrapper -->
 			<div class="content-main-page" style="margin-bottom: 0px;">
 				<div class="page-content" style="padding: 0px;">
-					<div class="card" id="contentsArea" style="margin-bottom: 0px; padding:2px; padding-top: 0px;">
+					<div class="card" id="contentsArea" style="margin-bottom: 0px; margin-left: 8px; padding:2px; padding-top: 0px; box-shadow: none;">
 						<div class="card-body" style="padding: 6px;">
 							<ul class="nav nav-tabs nav-primary" role="tablist" id="tabHeader">
 								<li class="nav-item" role="presentation" style="height: 30px;" id="tabHeaderIdx0">

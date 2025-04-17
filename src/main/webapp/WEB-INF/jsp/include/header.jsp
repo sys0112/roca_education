@@ -37,11 +37,10 @@
 					</ul>
 				</div> -->
 			<div class="header-top-btn">
-				<button>개인성적조회</button>
-				<button>개인성적조회</button>
-				<button>개인성적조회</button>
-				<button>개인성적조회</button>
-				<button>개인성적조회</button>
+				<button>공지사항</button>
+				<button>자료실</button>
+				<button>교범신청</button>
+				<button>교육장비/교보재신청</button>
 			</div>
 			<div class="offcanvas-body-top-menu" style="background-image: url('${contextRoot}/resources/ncoa/images/headerBackImg3.png');
 			">
@@ -177,6 +176,9 @@
 				<img src="${contextRoot}/resources/ncoa/images/user.svg" alt="">
 				<p class="">${LoginUserVO.userNm}님</p>
 			</div>
+			<a class="" href="">
+				<img src="${contextRoot}/resources/ncoa/images/mypageIcon.svg" alt="">
+			</a>
 			<a class="" href="${contextRoot}/logout.do">
 				<img src="${contextRoot}/resources/ncoa/images/logout.svg" alt="">
 			</a>

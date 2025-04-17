@@ -35,7 +35,7 @@
 }
 
 #menuGrid .grid-canvas > .tabTitle span.spanParentClass {
-  font-size: 18px;
+  font-size: 17px;
   margin-left: 15px;
   /* font-weight: 600; */
   color: #79838d;
@@ -67,7 +67,7 @@
   height: auto !important;
   /* position: sticky !important; */
   cursor: pointer;
-  font-size: 17px;
+  font-size: 16px;
 }
 
 #menuGrid .slick-cell {

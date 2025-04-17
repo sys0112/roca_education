@@ -12,7 +12,7 @@
 </c:set>
 
 <div class="page-content gap-2" id="assessmentRegisterWarrant"
-	style="padding: 10px 3px 3px 3px">
+	style="padding: 0.25rem 3px 3px 3px">
 	<!--breadcrumb-->
 	<div class="page-breadcrumb d-none d-sm-flex align-items-center mb-1">
 		<div class="">

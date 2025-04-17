@@ -11,7 +11,7 @@
 	<fmt:formatDate value="${now}" pattern="yyyy-MM-dd" />
 </c:set>
 
-<div class="page-content gap-2 flex-grow-1" id="assessmentInqueryIndivisual" style="padding: 10px 3px 3px 3px">
+<div class="page-content gap-2 flex-grow-1" id="assessmentInqueryIndivisual" style="padding: 0.25rem 3px 3px 3px">
 	<!--breadcrumb-->
 	<div class="page-breadcrumb d-none d-sm-flex align-items-center mb-1">
 		<div class="">

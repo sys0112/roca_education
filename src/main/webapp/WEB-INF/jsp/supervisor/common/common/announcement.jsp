@@ -13,7 +13,7 @@
 <jsp:include page="./popup/writeAnnouncePopup.jsp" />	<!-- 상세정보 등록 모달 -->
 <jsp:include page="./popup/detailAnnouncePopup.jsp" /> 	<!-- 상세정보 조회 모달 -->
 
-<div class="page-content" id="supervisorAnnouncement" style="padding: 10px 3px 3px 3px">
+<div class="page-content" id="supervisorAnnouncement" style="padding: 0.25rem 3px 3px 3px">
 	<!--breadcrumb-->
 	<div class="page-breadcrumb d-none d-sm-flex align-items-center mb-1">
 		<div class="">

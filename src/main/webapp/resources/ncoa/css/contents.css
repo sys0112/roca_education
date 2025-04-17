@@ -1,6 +1,6 @@
 @charset "UTF-8";
-
 body {
+  font-family: "Inter", sans-serif !important;
   /* overflow: hidden; */
 }
 .no-padding {
@@ -274,7 +274,7 @@ ul li {
 .mainWrap {
   display: flex;
   background-color: #fff;
-  height: 80vh;
+  height: calc(100vh - 119px);
   /* align-items: center; */
 }
 .content-main-page {
@@ -291,14 +291,14 @@ ul li {
 /* 헤더 */
 header {
   display: flex;
-  justify-content: center;
+  justify-content: space-between;
   background-color: #4668a7;
   width: 100%;
-  height: 125px;
+  height: 119px;
   /* padding: 20px 0; */
 }
 header nav {
-  width: 100%;
+  width: 85%;
   /* display: flex;
   align-items: center;
   justify-content: space-between; */
@@ -354,8 +354,9 @@ header nav > img {
   align-items: center;
   background-size: cover;
   background-repeat: no-repeat;
-  height: 85px;
+  height: 81px;
   /* justify-content: space-between; */
+  background-size: contain;
 }
 .header-logo {
   /* width: 241px;
@@ -377,7 +378,7 @@ header nav > img {
 .topInnerMenuWrap {
   display: none;
   position: absolute;
-  /* top: 30px; */
+  top: 40px;
   z-index: 100;
   padding: 10px 0;
   border-top: 1px solid rgba(255, 255, 255, 0.5);
@@ -397,7 +398,9 @@ header nav > img {
   border-bottom-right-radius: 5px;
 }
 .topInnerMenuWrap > li {
-  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   /* margin-top: 5px; */
   width: 100%;
 }
@@ -408,10 +411,13 @@ header nav > img {
   display: inline-block;
   font-size: 16px;
   white-space: nowrap;
-  width: 100%;
+
   padding: 10px;
   font-weight: 600;
   color: #fff;
+}
+ul.topInnerMenuWrap > li > a {
+  width: 70%;
 }
 .topInnerMenuWrap > li > a:hover {
   color: #4a84ff;
@@ -431,11 +437,15 @@ header nav > img {
   margin-right: 0;
   width: 151px;
   text-align: center;
+  display: flex;
+  justify-content: center;
 }
 .topMenuWrap > li a {
-  display: inline-block;
+  display: flex;
+  justify-content: center;
   margin-bottom: 6px;
   text-align: center;
+  width: 100%;
 }
 /* .topMenuWrap > li:nth-child(5),
 .topMenuWrap > li:nth-child(1),
@@ -456,8 +466,8 @@ header nav > img {
 } */
 .topMenuWrap > li > a > p {
   color: #fff;
-  font-size: 18px;
-
+  font-size: 17px;
+  width: 70%;
   margin-bottom: 0;
   padding: 5px;
   text-align: center;
@@ -481,7 +491,7 @@ header nav > img {
   align-items: center;
   /* justify-content: center; */
   border-left: 2px solid rgba(255, 255, 255, 0.5);
-  width: 275px;
+  width: 15%;
 }
 .logInfoWrap > div {
   display: flex;

@@ -2522,7 +2522,7 @@ form select.error:focus {
 
   margin-top: -1em;
 
-  margin-bottom: -1em;
+  margin-bottom: -0.8em;
 
   margin-right: 5px;
 }

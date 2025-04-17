@@ -13,7 +13,7 @@
 <!-- 평가 과목, 과제, 세부과제 복사 모달 -->
 <jsp:include page="./popup/copyRegisterTask.jsp" />
 
-<div class="page-content" id="assessmentRegisterTask" style="padding: 10px 3px 3px 3px">
+<div class="page-content" id="assessmentRegisterTask" style="padding: 0.25rem 3px 3px 3px">
 	<!--breadcrumb-->
 	<div class="page-breadcrumb d-none d-sm-flex align-items-center mb-1">
 		<div class="">

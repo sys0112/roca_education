@@ -1,0 +1,185 @@
+body {
+  font-family: "Inter", sans-serif !important;
+  background-color: #fff;
+}
+input:-webkit-autofill {
+  box-shadow: 0 0 0px 1000px white inset !important;
+  -webkit-text-fill-color: #aeaeae !important;
+}
+/* 로그인 */
+.loginWrap {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+}
+
+/* 상단 크롬 문구  */
+.topInfoText {
+  width: 100%;
+  background-color: #edf1f5;
+}
+.topInfoText p {
+  padding: 5px;
+  width: 87%;
+  color: #000;
+}
+/* 하단 크롬문구 */
+.bottomInfoText {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  /* justify-content: space-between; */
+  background-color: rgba(0, 0, 0, 0.8);
+  position: absolute;
+  bottom: 0;
+}
+.bottomInfoText > div {
+  width: 87%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.bottomInfoText p {
+  color: #fff;
+  padding: 5px;
+}
+
+.infoTextCommon {
+  display: flex;
+  justify-content: center;
+}
+.infoTextCommon p {
+  display: flex;
+  font-size: 15px;
+  margin-bottom: 0;
+}
+
+/* 메인 로그인 컨텐츠 */
+.loginMainLogo {
+  margin-bottom: 50px;
+}
+.loginMainImg {
+  width: 50%;
+}
+.loginMainImg img {
+  width: 100%;
+  height: 100%;
+}
+
+.loginCenterWrap {
+  display: flex;
+  width: 100%;
+  height: calc(100vh - 33px);
+}
+
+.loginCenterWrap form {
+  width: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.loginFormWrap {
+  width: 50%;
+  margin-bottom: 31px;
+}
+.loginCenterWrap form h2 {
+  font-size: 54px;
+  color: #000000;
+  margin-bottom: 20px;
+}
+.loginCenterWrap form h4 {
+  font-size: 20px;
+  color: #000000;
+  margin-bottom: 50px;
+}
+/* 중앙 로고 */
+.centerLogoImg {
+  /* background-color: #fff; */
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  /* border-radius: 50%; */
+}
+
+/* 로그인 인풋 */
+.loginInputCommon {
+  display: flex;
+  flex-direction: column;
+}
+.loginInputId {
+  margin-bottom: 36px;
+}
+.loginInputCommon label {
+  font-size: 20px;
+  margin-bottom: 5px;
+  color: #000;
+}
+.loginInputCommon input {
+  border: 1px solid #c3c4c8;
+  border-radius: 7.5px;
+  padding: 10px 30px;
+  color: #aeaeae;
+  font-size: 20px;
+  outline: none;
+}
+.loginInputCommon input:placeholder {
+  font-size: 24px;
+  color: #aeaeae;
+}
+/* 아이디 저장 */
+/* 숨겨진 체크박스 */
+.custom-checkbox {
+  display: flex;
+  margin-top: 20px;
+}
+.custom-checkbox input[type="checkbox"] {
+  display: none;
+}
+
+/* 체크박스 스타일 */
+.custom-checkbox label {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-family: "Inter", sans-serif;
+  font-size: 18px;
+  position: relative;
+  color: #999; /* 회색 텍스트 */
+}
+
+/* 체크박스 박스 */
+.custom-checkbox label::before {
+  content: "";
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  background-color: #ccc;
+  margin-right: 8px;
+  position: relative;
+  background-color: #e0e0e0;
+}
+
+/* 체크됐을 때 박스 변경 */
+.custom-checkbox input[type="checkbox"]:checked + label::before {
+  background-color: #1a30b9; /* 파란 배경 */
+}
+
+.loginBtn {
+  width: 100%;
+  margin-top: 30px;
+}
+.loginBtn button {
+  width: 100%;
+  background-color: #1a30b9;
+  font-size: 20px;
+  border-radius: 7.5px;
+  color: #fff;
+  outline: none;
+  padding: 12px 0;
+  border: none;
+}

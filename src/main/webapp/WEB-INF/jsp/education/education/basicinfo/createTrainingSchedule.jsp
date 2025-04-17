@@ -13,7 +13,7 @@
 <!-- 교관/훈육관 권한 부여 모달 -->
 <jsp:include page="./popup/grantInstructorPopup.jsp" />
 
-<div class="page-content" id="educationCreateTrainingSchedule" style="padding: 10px 3px 3px 3px">
+<div class="page-content" id="educationCreateTrainingSchedule" style="padding: 0.25rem 3px 3px 3px">
 	<!--breadcrumb-->
 	<div class="page-breadcrumb d-none d-sm-flex align-items-center mb-1">
 		<div class="">
