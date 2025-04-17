@@ -55,6 +55,8 @@ public class StatusSubmitTaskController {
 			return resultMap;
 		}
 		
+		System.out.println("📦 sendRegisterSubject paramMap: " + paramMap);
+		
 		resultMap = statusSubmitTaskService.selectStatusSubmitTaskList(paramMap);
 		
 		return resultMap;

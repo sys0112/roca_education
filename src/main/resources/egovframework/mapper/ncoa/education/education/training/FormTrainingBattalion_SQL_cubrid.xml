@@ -166,6 +166,23 @@
 				from AA_DAEDAE_M J
 				where NYEONDO = V.NYEONDO and GWAJEONG_GB= V.GWAJEONG_GB and CHASU = V.CHASU  and DAEDAE_CD = V.HIGH_CD and DAEDAE_GB = '02') /* 중대 */
 				||'>'|| V.DAEDAE_NM as DAEDAE_NM
+			,(
+				select CONCAT('[', GROUP_CONCAT(
+										CONCAT('{',
+										'"code":"', DAEDAE_CD, '"',
+										',"name":"', DAEDAE_NM, '"}')
+									), ']')
+				  from (
+						select DAEDAE_CD, DAEDAE_NM
+						from AA_DAEDAE_M
+						where 1=1
+						and DAEDAE_GB = '04'
+						and NYEONDO = HD.NYEONDO
+						and GWAJEONG_GB = HD.GWAJEONG_GB
+						and CHASU = HD.CHASU
+						and HIGH_CD = HD.PS_SODAE
+				  ) 
+			) as DATASOURCE	/* 분대 datasource JSON */
 		  from AA_HUNRYEON_DAESANG_M HD  join DC_HAKJEOK_M HJ  on HD.HAKBEON = HJ.HAKBEON
 			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
 															   and HD.NYEONDO = #{s_year}
@@ -201,7 +218,14 @@
 			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_chasu)">
 		   and HD.CHASU = #{s_chasu}
 			</if>
-		   /* and substr(HD.PS_DAEDAE, 1, 2) = substr(::List1.DAEDAE_CD, 1, 2) */
+			
+			<if test='daedaeCd == "00ZZZZZZ"'>
+		   and (HD.PS_DAEDAE = '' OR HD.PS_DAEDAE IS NULL)
+			</if>
+			<if test='daedaeCd != "00ZZZZZZ"'>
+		   and substr(HD.PS_DAEDAE, 1, 2) = substr(#{daedaeCd}, 1,2 )
+			</if>
+			
 			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_kname)">
 		   and HJ.KNAME like '%' || #{s_kname} || '%'
 			</if>
@@ -216,7 +240,7 @@
 			<if test='item.stat == "U"'>
 				update AA_HUNRYEON_DAESANG_M
 				   set PS_DAEDAE = substr(#{item.psSodae}, 1,2) || '000000'
-				      ,PS_JUNGDAE = substr(#{item.psSodae, 1,4) || '0000'
+				      ,PS_JUNGDAE = substr(#{item.psSodae}, 1,4) || '0000'
 				      ,PS_SODAE = #{item.psSodae}
 				      ,PS_BUNDAE = #{item.psBundae}
 				      ,GYOBEON = #{item.gyobeon}
@@ -288,7 +312,7 @@
 	    update AA_HUNRYEON_DAESANG_M
 	       set GYOBEON = 0
 	     where 1 = 1
-		 where NYEONDO = #{s_year}
+		   and NYEONDO = #{s_year}
 		   and GWAJEONG_GB = #{s_gwajeongGb}
 		   and CHASU = #{s_chasu};
 		   
@@ -308,7 +332,7 @@
 										and B.DS_IPGYO_YN = 'Y') B
 						  where T.HAKBEON = B.HAKBEON)
 	     where 1 = 1
-		 where NYEONDO = #{s_year}
+		   and NYEONDO = #{s_year}
 		   and GWAJEONG_GB = #{s_gwajeongGb}
 		   and CHASU = #{s_chasu}
 	       and DS_IPGYO_YN = 'Y';
@@ -330,8 +354,8 @@
 			      ,UPDATE_IP	= #{item.updateIp}
 			 where NYEONDO = #{item.nyeondo}
 			 and GWAJEONG_GB = #{item.gwajeongGb}
-			 and CHASU = #{item.chasu
-			 and HAKBEON = #{item.hakbeon}
+			 and CHASU = #{item.chasu}
+			 and HAKBEON = #{item.hakbeon};
 		</foreach>
 	</update>
 
@@ -711,8 +735,7 @@
 	       and A.NYEONDO = #{s_year}
 	       and A.GWAJEONG_GB = #{s_gwajeongGb}
 	       and A.CHASU = #{s_chasu}
-		   and A.DS_IPGYO_YN = 'Y'
-		   DBID = 1;
+		   and A.DS_IPGYO_YN = 'Y';
 	
 	    update AA_HUNRYEON_DAESANG_M A
 	       set (GYOBEON, PS_GWAN) = (select GYOBEON, PS_GWAN
@@ -731,6 +754,7 @@
 	<!-- 편성현황 리스트 가져오기(권역/학군단 단위 팝업) -->
 	<select id="selectStatusList" parameterType="map" resultType="egovMap">
 		select GWONYEOK_GB
+		      ,(select CODE_NM from CS_COMMON_C where DAE_CD = 'RA010' and SO_CD = GWONYEOK_GB) as GWONYEOK_NM
 		      ,A.HAKGUNDAN_CD
 		      ,C.HAKGUNDAN_NM
 		      ,count(*) as A_INWON

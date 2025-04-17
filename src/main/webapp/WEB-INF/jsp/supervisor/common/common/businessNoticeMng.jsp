@@ -26,7 +26,7 @@
 		<div class="card-body" style="padding: 8px;">
 			<div class="row align-items-center">
 				<div class="col-sm-auto d-flex align-items-center">
-					<label for="S_START_DT" class="me-2">조회기간</label>
+					<!-- <label for="S_START_DT" class="me-2">조회기간</label> -->
 					<input type="date" class="form-control form-control-sm" name="S_START_DT" id="S_START_DT" title="시작일 입력" />
 					<span class="mx-2">~</span>
 					<input type="date" class="form-control form-control-sm" name="S_END_DT" id="S_END_DT" title="종료일 입력" />

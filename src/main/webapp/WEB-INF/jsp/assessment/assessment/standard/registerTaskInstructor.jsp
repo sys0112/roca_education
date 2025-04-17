@@ -501,8 +501,8 @@ var assessmentRegisterTaskInstructor = {
 		  	{id: "rankNm"			,name: "등급명"			,field: "rankNm"		,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Text},
 		  	{id: "gijunUp"			,name: "이상"				,field: "gijunUp"		,minWidth: 60	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Text		,columnGroup: "점수비율(%)"	,columnGroupText: "점수비율(%)"	,headerColspan: true},
 		  	{id: "gijunDown"		,name: "이하"				,field: "gijunDown"		,minWidth: 60	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Text		,columnGroup: "점수비율(%)"	,columnGroupText: "점수비율(%)"	,headerColspan: true},
-		  	{id: "baejeomBiyul"		,name: "환산점수비율(%)"	,field: "baejeomBiyul"	,minWidth:  100	,cssClass: "text-center",resizable: false	,sortable: false	,editor: Slick.Editors.Text},
-		  	{id: "rankNaeyong"		,name: "등급별 평가기준"		,field: "rankNaeyong"	,minWidth:  100	,cssClass: "text-center",resizable: false	,sortable: false	,editor: Slick.Editors.Text},
+		  	{id: "baejeomBiyul"		,name: "환산점수비율(%)"	,field: "baejeomBiyul"	,minWidth:  120	,cssClass: "text-center",resizable: false	,sortable: false	,editor: Slick.Editors.Text},
+		  	{id: "rankNaeyong"		,name: "등급별 평가기준"		,field: "rankNaeyong"	,minWidth:  120	,cssClass: "text-center",resizable: false	,sortable: false	,editor: Slick.Editors.Text},
 		];
 
 		// instantiate SlickGrid and SlickDataView
@@ -1013,10 +1013,6 @@ var assessmentRegisterTaskInstructor = {
 		if (responseData.resultCode == "0") {
 			alertModal.show("확인", responseData.resultMsg);
 			// 저장 성공이므로 재조회
-			assessmentRegisterTaskInstructor.selectList01();
-			setTimeout(function() {
-	    		assessmentRegisterTaskInstructor.selectFormList(assessmentRegisterTaskInstructor.grid01.data.items[activeRow01]);
-	    	}, 100);
 			setTimeout(function() {
 				assessmentRegisterTaskInstructor.selectList02(assessmentRegisterTaskInstructor.grid01.data.items[activeRow01]);
 			}, 200);

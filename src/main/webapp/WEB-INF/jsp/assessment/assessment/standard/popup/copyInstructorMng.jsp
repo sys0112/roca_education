@@ -78,11 +78,13 @@ $(function() {
 	// 모달 팝업 열림 이벤트
 	$("#copyInstructorMngModal").on('shown.bs.modal', function() {
 		const param = copyInstructorMngModal.paramItem;
-		// 1. input 값 세팅
-		$('#s_year').val(param.g_year);
-		$('#s_gwajeongGb').val(param.g_gwajeongGb).trigger('change');
+		setInputFormat();
+		// 현재 활성화된 탭의 DOM이 완전히 렌더링된 후 모달 처리
+		$('#copyInstructorMngModal').find('#s_year').val(param.g_year);
+		$('#copyInstructorMngModal').find('#s_gwajeongGb').val(param.g_gwajeongGb).trigger('change');
 		setTimeout(() => {
-			$('#s_hunryeonChasu').val(param.g_hunryeonChasu);
+			
+			$('#copyInstructorMngModal').find('#s_hunryeonChasu').val(param.g_hunryeonChasu);
 		}, 300);
 	});	
 

@@ -85,6 +85,7 @@
 		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hakjeoksangtae)">
 			and instr(#{s_hakjeoksangtae}, HJ.HAKJEOKSANGTAE ) > 0 
 		</if>
+		and rownum &lt; 200
 		)
 		order by GWAJEONG_GB, HAKGUNDAN_CD, GISU, HAKJEOKSANGTAE, SAGWAN_NO
 	</select>

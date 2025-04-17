@@ -132,13 +132,13 @@ $(document).ready(function() {
 	    ,defaultValue: "${boardInfo.boardGb}"
 	    ,callbackFunc : function() {
 	    	// 훈련명 조회
-		    $('#educationBoard${boardInfo.boardGb}').find('#s_hunryeonChasu').setCommonCodeList({
-		        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
-		        ,valueField  : 'chasu'
-		        ,labelField  : 'hunryeonNm'
-		        ,s_year      : $('#educationBoard${boardInfo.boardGb}').find("#s_year").val()
-		        ,s_gwajeongGb: $('#educationBoard${boardInfo.boardGb}').find("#s_gwajeongGb").val()
-			});
+		    //$('#educationBoard${boardInfo.boardGb}').find('#s_hunryeonChasu').setCommonCodeList({
+		    //    url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+		    //    ,valueField  : 'chasu'
+		    //    ,labelField  : 'hunryeonNm'
+		    //    ,s_year      : $('#educationBoard${boardInfo.boardGb}').find("#s_year").val()
+		    //    ,s_gwajeongGb: $('#educationBoard${boardInfo.boardGb}').find("#s_gwajeongGb").val()
+			//});
 	    }
 	});
 

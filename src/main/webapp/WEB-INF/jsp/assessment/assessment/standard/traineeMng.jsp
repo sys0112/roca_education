@@ -405,7 +405,7 @@ var assessmentTraineeMng = {
 			  	{id: "gwajeCd"			,name: "과제코드"		,field: "gwajeCd"			,minWidth: 100	,hidden: true},
 			  	{id: "sebuGwajeCd"		,name: "세부과제코드"	,field: "sebuGwajeCd"		,minWidth: 100	,hidden: true},
 			  	{id: "sagwanNo"			,name: "후보생번호"	,field: "sagwanNo"			,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false},
-			  	{id: "kName"			,name: "성명"			,field: "kName"				,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false},
+			  	{id: "kname"			,name: "성명"			,field: "kname"				,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false},
 			  	{id: "hakgundanNm"		,name: "소속"			,field: "hakgundanNm"		,minWidth: 400	,cssClass: ""			,resizable: true	,sortable: false},
 			  	{id: "gisu"				,name: "기수"			,field: "gisu"				,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false},
 			  	{id: "hwansanJeomsu"	,name: "최종점수"		,field: "hwansanJeomsu"		,minWidth:  80	,cssClass: "text-center",resizable: false	,sortable: false,							formatter: Slick.Formatters.Checkmark,		editor: Slick.Editors.Checkbox },
@@ -559,7 +559,7 @@ var assessmentTraineeMng = {
 			assessmentTraineeMng.initGrid02();
 			
 			assessmentTraineeMng.data02 = resultList;
-			
+			console.log("data02 : ",assessmentTraineeMng.data02);
 			// stat, id, No. 설정
 			for (var i = 0; i < assessmentTraineeMng.data02.length; i++){
 				assessmentTraineeMng.data02[i].stat 	= "R";
