@@ -48,11 +48,11 @@
               <div class="userBtnWrap">
                 <div class="TraineeMain">
                   <p>후보생/교육생</p>
-                  <button>로그인 <img src="${contextRoot}/resources/ncoa/images/introLinkicon.svg" alt=""></button>
+                  <button onClick="location.href='/login.do';">로그인 <img src="${contextRoot}/resources/ncoa/images/introLinkicon.svg" alt=""></button>
                 </div>
                 <div class="userMain">
                   <p>일반사용자</p>
-                  <button>로그인 <img src="${contextRoot}/resources/ncoa/images/introLinkicon.svg" alt=""></button>
+                  <button onClick="location.href='/login.do';">로그인 <img src="${contextRoot}/resources/ncoa/images/introLinkicon.svg" alt=""></button>
                 </div>
               </div>
               <script>
