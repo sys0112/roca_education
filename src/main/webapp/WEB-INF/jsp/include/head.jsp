@@ -3,7 +3,6 @@
 	request.setAttribute("contextRoot", request.getContextPath() != null ? request.getContextPath() : "");
 %>
 	<!-- Inter 폰트 -->
-	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
 	<!-- Required meta tags -->
 	<meta charset="utf-8"/>
 	<meta name="viewport" content="width=device-width, initial-scale=1"/>
@@ -87,8 +86,6 @@
 	<script src="${contextRoot}/resources/ncoa/js/slickgrid/plugins/slick.cellrangedecorator.js" type="text/javascript"></script>	
 	<script src="${contextRoot}/resources/ncoa/js/slickgrid/plugins/slick.cellrangeselector.js" type="text/javascript"></script>	
 	<script src="${contextRoot}/resources/ncoa/js/slickgrid/plugins/slick.cellselectionmodel.js" type="text/javascript"></script>	
-	<!--행 높이용 확장-->
-	<script src="https://cdn.jsdelivr.net/gh/mleibman/SlickGrid@2.4.18/plugins/slick.rowmetadataprovider.js"></script>
 
 	<script src="${contextRoot}/resources/ncoa/js/validate.min.js" type="text/javascript"></script>
 	<script src="${contextRoot}/resources/ncoa/js/printThis.js" type="text/javascript"></script>

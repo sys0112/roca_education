@@ -1,7 +1,7 @@
 @charset "UTF-8";
 body {
+  --alpine-font-family: "Inter", sans-serif;
   font-family: "Inter", sans-serif !important;
-  /* overflow: hidden; */
 }
 .no-padding {
   padding: 0px;
@@ -269,6 +269,45 @@ ul li {
 
  .inp:focus { outline: none; background-color: #eee; } 
  */
+/* font-weight: 100 (Light) */
+@font-face {
+  font-family: "Inter";
+  src: url("/static/fonts/Inter-Light.woff2") format("woff2");
+  font-weight: 100;
+  font-style: normal;
+}
+
+/* font-weight: 400 (Regular) */
+@font-face {
+  font-family: "Inter";
+  src: url("/static/fonts/Inter-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* font-weight: 700 (Bold) */
+@font-face {
+  font-family: "Inter";
+  src: url("/static/fonts/Inter-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+}
+
+/* font-weight: 900 (Black) */
+@font-face {
+  font-family: "Inter";
+  src: url("/static/fonts/Inter-Black.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+}
+
+/* font-weight: bold */
+@font-face {
+  font-family: "Inter";
+  src: url("/static/fonts/Inter-Bold.woff2") format("woff2");
+  font-weight: bold;
+  font-style: normal;
+}
 
 /* 메인 */
 .mainWrap {
