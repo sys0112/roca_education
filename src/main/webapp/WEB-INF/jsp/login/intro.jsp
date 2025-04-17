@@ -11,11 +11,8 @@
             <head>
               <meta charset="UTF-8">
               <meta name="viewport" content="width=device-width, initial-scale=1.0">
-              <!-- Inter 폰트 -->
-              <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
-                rel="stylesheet">
               <link rel="stylesheet" href="${contextRoot}/resources/ncoa/css/intro.css" type="text/css" />
-  			  <title>육군부사관학교 교육정보종합시스템</title>
+              <title>육군부사관학교 교육정보종합시스템</title>
               <style>
                 body {
                   margin: 0;
@@ -48,11 +45,13 @@
               <div class="userBtnWrap">
                 <div class="TraineeMain">
                   <p>후보생/교육생</p>
-                  <button onClick="location.href='/login.do';">로그인 <img src="${contextRoot}/resources/ncoa/images/introLinkicon.svg" alt=""></button>
+                  <button onClick="location.href='/login.do';">로그인 <img
+                      src="${contextRoot}/resources/ncoa/images/introLinkicon.svg" alt=""></button>
                 </div>
                 <div class="userMain">
                   <p>일반사용자</p>
-                  <button onClick="location.href='/login.do';">로그인 <img src="${contextRoot}/resources/ncoa/images/introLinkicon.svg" alt=""></button>
+                  <button onClick="location.href='/login.do';">로그인 <img
+                      src="${contextRoot}/resources/ncoa/images/introLinkicon.svg" alt=""></button>
                 </div>
               </div>
               <script>

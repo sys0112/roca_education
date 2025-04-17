@@ -11,9 +11,6 @@
 						<head>
 							<!-- Required meta tags -->
 							<meta charset="utf-8">
-							<!-- Inter 폰트 -->
-							<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
-								rel="stylesheet">
 							<meta name="viewport" content="width=device-width, initial-scale=1">
 							<!--favicon-->
 							<link rel="icon" href="${contextRoot}/assets/images/favicon-32x32.png" type="image/png" />
@@ -211,8 +208,8 @@
 												</div>
 												<div class="col-12 loginInputCommon">
 													<label for="inputChoosePassword" class="">비밀번호</label>
-													<input type="password" class=" border-end" name="password" id="password"
-														placeholder="비밀번호" required>
+													<input type="password" class=" border-end" name="password" id="password" placeholder="비밀번호"
+														required>
 													<div class="invalid-feedback">
 														비밀번호 입력해주세요.
 													</div>
