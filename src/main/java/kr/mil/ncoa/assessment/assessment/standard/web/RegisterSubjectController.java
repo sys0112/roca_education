@@ -1,5 +1,8 @@
 package kr.mil.ncoa.assessment.assessment.standard.web;
 
+import java.util.List;
+import java.util.Map;
+
 import javax.annotation.Resource;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpSession;
@@ -26,16 +29,30 @@ public class RegisterSubjectController {
 	@Resource(name = "CommonService")
 	private CommonService commonService;
 	
-	
+	@SuppressWarnings("unchecked")
 	@RequestMapping(value ="/assessment/assessment/standard/registerSubject.do")
 	public String registerSubject(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
 		
+		
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			model.addAttribute("loginMessage", "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return "login/sessionExpired";
+		}
 		
 		// 메뉴 접속로그 저장
 		commonService.insertLogMenu(paramMap);
 
 		// 메뉴정보
 		model.addAttribute("menuInfo", CommonUtil.convertMapToJson( paramMap.getMap() ));
+		
+		// 판정방법  리스트 가져오기(AA210)
+	    paramMap.put("daeCd", "AA210");
+	    paramMap.put("sayongYn", "Y");
+	    ReturnHashMap panjeongMethodMap = commonService.selectCommonCodeList(paramMap);
+	    if (panjeongMethodMap != null && panjeongMethodMap.containsKey("resultList")) {
+	        model.addAttribute("panjeongMethodList", CommonUtil.convertListToJson((List<Map<String, Object>>) panjeongMethodMap.get("resultList")));
+	    }
 		
 		return "assessment/assessment/standard/registerSubject";
 	}
