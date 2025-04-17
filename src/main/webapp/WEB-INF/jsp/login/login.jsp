@@ -112,7 +112,8 @@
 																	</div>
 																	<div class="col-12">
 																		<label for="inputEmailAddress" class="form-label">ID</label>
-																		<input type="text" class="form-control" name="id" id="id" placeholder="id" required>
+																		<input type="text" class="form-control" name="id" id="id" placeholder="아이디"
+																			required>
 																		<div class="invalid-feedback">
 																			아이디를 입력하세요.
 																		</div>
@@ -120,7 +121,7 @@
 																	<div class="col-12">
 																		<label for="inputChoosePassword" class="form-label">Password</label>
 																		<input type="password" class="form-control border-end" name="password" id="password"
-																			placeholder="Enter Password" required>
+																			placeholder="비밀번호" required>
 																		<div class="invalid-feedback">
 																			비밀번호를 입력하세요.
 																		</div>
@@ -203,7 +204,7 @@
 												</div>
 												<div class="col-12 loginInputCommon loginInputId">
 													<label for="inputEmailAddress" class="">아이디</label>
-													<input type="text" class="" name="id" id="id" placeholder="id" required>
+													<input type="text" class="" name="id" id="id" placeholder="아이디" required>
 													<div class="invalid-feedback">
 														아이디를 입력해주세요.
 													</div>
@@ -211,7 +212,7 @@
 												<div class="col-12 loginInputCommon">
 													<label for="inputChoosePassword" class="">비밀번호</label>
 													<input type="password" class=" border-end" name="password" id="password"
-														placeholder="Enter Password" required>
+														placeholder="비밀번호" required>
 													<div class="invalid-feedback">
 														비밀번호 입력해주세요.
 													</div>
@@ -292,7 +293,7 @@
 						</body>
 
 						<script type="text/javaScript">
-(function () {
+	(function () {
 	const loginAlert = document.querySelector('#loginError');
 	<c:if test="${not empty fn:trim(loginMessage) &&  loginMessage ne ''}">
 		loginAlert.classList.remove('d-none');

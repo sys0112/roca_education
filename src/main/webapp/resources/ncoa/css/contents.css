@@ -590,3 +590,34 @@ ul.topInnerMenuWrap > li > a {
 .warning-message {
   padding: 10px;
 }
+
+/*  */
+.editor-checkbox {
+  display: none;
+}
+
+.sgi {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  background-color: currentColor;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+/* 체크 X 상태 */
+.sgi-checkbox-blank-outline {
+  --sgi-checkbox-blank-outline-icon-svg: url(data:image/svg+xml;utf8,%3Csvg ... %3E);
+  -webkit-mask-image: var(--sgi-checkbox-blank-outline-icon-svg);
+  mask-image: var(--sgi-checkbox-blank-outline-icon-svg);
+}
+
+/* 체크 O 상태 */
+.sgi-checkbox-marked-outline {
+  --sgi-checkbox-marked-outline-icon-svg: url(data:image/svg+xml;utf8,%3Csvg ... %3E);
+  -webkit-mask-image: var(--sgi-checkbox-marked-outline-icon-svg);
+  mask-image: var(--sgi-checkbox-marked-outline-icon-svg);
+  /* background-color: #1a30b9; */
+}
