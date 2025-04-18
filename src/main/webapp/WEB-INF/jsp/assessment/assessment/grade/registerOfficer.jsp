@@ -298,12 +298,18 @@
 			<label class="form-label text-nowrap" style="margin-bottom: 0;">열외자만 보기</label>
 		</div>
 		<div class="col-auto">
+						<!--
 			<button type="button" class="btn btn-sm btn-outline-primary w-10"
 				id="btnCandidator">
+ 
 				<i class="bx bx-search"></i> 조회
+
 			</button>
+				-->			
 		</div>
-	</div>
+	</div>	
+	
+	<!-- 학사/간부사관 등록
 	<div class="card mb-1 flex-fill">
 		<div class="card-body" style="padding: 8px;">
 			<div class="row align-items-center mb-2">
@@ -313,7 +319,7 @@
 					</div>
 					<div class="ms-1">후보생별 성적입력</div>
 				</div>
-				<%-- <div class="col-sm-6 text-end">
+				<div class="col-sm-6 text-end">
 					<div class="d-flex align-items-center gap-4">
 						<div class=" col-sm-auto d-flex align-items-center gap-2 font-14 text-primary" id="scoreForm">
 							<div class="font-14 text-warning"><i class="bx bx-radio-circle"></i></div>
@@ -381,7 +387,10 @@
 				<div id="assessmentRegisterOfficer-pagination01" class="tui-pagination"></div>
 			</div>
 		</div>
+		
+		 -->
 	</div>
+	
 </div>
 <script>	
 	var assessmentRegisterOfficer = {
@@ -592,20 +601,20 @@
 			this.initGrid02();
 		},
 		selectList03 : function() {
-			var hunryeonChasu = $('#assessmentRegisterTraining').find("#s_hunryeonChasu").val();
+			var hunryeonChasu = $('#assessmentRegisterOfficer').find("#s_hunryeonChasu").val();
 
 			if (!hunryeonChasu) {
 				alert("훈련명을 선택하세요.");
-				$('#assessmentRegisterTraining').find("#s_hunryeonChasu").focus();
+				$('#assessmentRegisterOfficer').find("#s_hunryeonChasu").focus();
 				return;
 			}
 			
 			const param = {
-				sYear   : $('#assessmentRegisterTraining').find("#s_year").val(),
-				sGwajeongGb: $('#assessmentRegisterTraining').find("#s_gwajeongGb").val(),
-				sHunryeonChasu     : $('#assessmentRegisterTraining').find("#s_hunryeonChasu").val(),
-				sGwamokCd  : $('#assessmentRegisterTraining').find("#s_gwamokCd").val(),
-				sUserId  : $('#assessmentRegisterTraining').find("#s_userId").val(),
+				sYear   : $('#assessmentRegisterOfficer').find("#s_year").val(),
+				sGwajeongGb: $('#assessmentRegisterOfficer').find("#s_gwajeongGb").val(),
+				sHunryeonChasu     : $('#assessmentRegisterOfficer').find("#s_hunryeonChasu").val(),
+				sGwamokCd  : $('#assessmentRegisterOfficer').find("#s_gwamokCd").val(),
+				sUserId  : $('#assessmentRegisterOfficer').find("#s_userId").val(),
 				vAdminYn  : "${LoginUserVO.assessmentAdminYn}"
 			}
 			// 조회 실행
@@ -616,7 +625,7 @@
 					console.log("responseData:",responseData);
 					if (responseData && responseData.resultList) {
 						var resultList = responseData.resultList;
-						assessmentRegisterTraining.selectList03Callback(responseData, resultList);
+						assessmentRegisterOfficer.selectList03Callback(responseData, resultList);
 					}
 				}
 			};
@@ -624,7 +633,7 @@
 		},
 		//resultList 데이터에 맞춰 그리드 행을 추가하는 콜백 함수
 		selectList03Callback : function(responseData, resultList) {
-			assessmentRegisterTraining.initGrid01();
+			assessmentRegisterOfficer.initGrid01();
 			var count = 0;
 
 			for (var j = 0; j < resultList.length; j++){
@@ -634,12 +643,12 @@
 				resultList[j].sort = resultList[j].sort ? resultList[j].sort + "" : "";
 			}
 
-			assessmentRegisterTraining.dataView01.beginUpdate();
-			assessmentRegisterTraining.dataView01.setItems(resultList);
-			assessmentRegisterTraining.dataView01.endUpdate();
-			assessmentRegisterTraining.grid01.setFocus();
-			assessmentRegisterTraining.grid01.invalidate();
-			assessmentRegisterTraining.grid01.setActiveCell(0, 0);
+			assessmentRegisterOfficer.dataView01.beginUpdate();
+			assessmentRegisterOfficer.dataView01.setItems(resultList);
+			assessmentRegisterOfficer.dataView01.endUpdate();
+			assessmentRegisterOfficer.grid01.setFocus();
+			assessmentRegisterOfficer.grid01.invalidate();
+			assessmentRegisterOfficer.grid01.setActiveCell(0, 0);
 		},
 		selectList04 : function() {
 			
@@ -771,5 +780,49 @@
 		$('#assessmentRegisterOfficer').find("#s_submitYn").append(new Option("", ""));
 		$('#assessmentRegisterOfficer').find("#s_submitYn").append(new Option("제출", "Y"));
 		$('#assessmentRegisterOfficer').find("#s_submitYn").append(new Option("미제출", "N"));
+		
+	    $('#assessmentRegisterOfficer').find('#s_gwmokNm').setCommonCodeList({
+		     sayongYn 	 : "Y"
+		    ,item03 	 : "Y"
+		    ,callbackFunc : function() {
+	  		}
+		});	
+	    
+		$('#assessmentRegisterOfficer').find("#s_year").on("change", function(e) {
+			// 훈련명 select 설정
+		    $('#assessmentRegisterOfficer').find('#s_hunryeonChasu').setCommonCodeList({
+		        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+		        ,valueField  : 'chasu'
+		        ,labelField  : 'hunryeonNm'
+		        ,s_year      : $('#assessmentRegisterOfficer').find("#s_year").val()
+		        ,s_gwajeongGb: $('#assessmentRegisterOfficer').find("#s_gwajeongGb").val()
+		        ,callbackFunc : function() {
+		    		
+		    		var value =  $('#assessmentRegisterOfficer').find("#s_hunryeonChasu").val();
+		    		var label = $("#s_hunryeonChasu option[value='" + value + "']").text();
+		    		assessmentScoringMng.hunryeonNm = label;
+		        }
+			});
+			console.log( "s_year : ", $(this) );
+
+		});
+		
+		$('#assessmentRegisterOfficer').find('#s_gwajeongGb').setCommonCodeList({
+		     daeCd  	 : 'DC010'
+		    ,sayongYn 	 : "Y"
+		    ,item02		 : "Y"
+		    ,callbackFunc : function() {
+		    	// 훈련명 조회
+			    $('#assessmentRegisterOfficer').find('#s_hunryeonChasu').setCommonCodeList({
+			        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+			        ,valueField  : 'chasu'
+			        ,labelField  : 'hunryeonNm'
+			        ,s_year      : $('#assessmentRegisterOfficer').find("#s_year").val()
+			        ,s_gwajeongGb: $('#assessmentRegisterOfficer').find("#s_gwajeongGb").val()
+				});
+				console.log( "s_gwajeongGb : ", $(this) );
+	  		}
+		}); 		    
+	    
 	})
 </script>
