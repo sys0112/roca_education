@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+<mapper namespace="commissioned.commissioned.comprehensive.subjectMng">
+	<!-- 임평차추 셀렉트 박스 리스트 가져오기 -->
+	<select id="selectIpChasuList" parameterType="map" resultType="egovMap">
+		select CHASU, PYEONGGA_NM
+		  from GC_IP_CHASU_M
+		 where 1 = 1
+		 <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
+			and NYEONDO = #{s_year}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+			and GWAJEONG_GB = #{s_gwajeongGb}
+		</if>
+		order by CHASU
+	</select>
+	
+	<!-- 평가과목 리스트 가져오기 -->
+	<select id="selectIpGwamokList" parameterType="map" resultType="egovMap">
+		select A.NYEONDO
+		      ,A.GWAJEONG_GB
+		      ,A.CHASU
+		      ,A.PG_HANGMOK_CD
+		      ,B.PG_HANGMOK_NM
+		      ,A.GIBON_YN
+		      ,A.BIGO
+		  from GC_IP_GWAMOK_M A
+		      ,GC_GWAMOK_C B
+		 where 1 = 1
+		   and A.PG_HANGMOK_CD = B.PG_HANGMOK_CD
+		 <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
+			and A.NYEONDO = #{s_year}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+			and A.GWAJEONG_GB = #{s_gwajeongGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_chasu)">
+			and A.CHASU = #{s_chasu}
+		</if>
+		order by A.PG_HANGMOK_CD
+	</select>
+	
+	<!-- 평가과목 저장 -->
+	<update id="saveSubjectMng" parameterType="map">
+		<foreach collection="dataList" item="item" separator=" ">
+			<if test='item.stat == "C"'>
+				insert into GC_IP_GWAMOK_M
+				(
+					NYEONDO, GWAJEONG_GB, CHASU, PG_HANGMOK_CD,
+				    UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
+				    INPUT_ID, INPUT_DT, INPUT_IP,
+				    GIBON_YN , BIGO
+				)
+				values
+				(
+					#{item.nyeondo}, #{item.gwajeongGb}, #{item.chasu}, #{item.pgHangmokCd},
+					#{item.updateId}, SYSTIMESTAMP, #{item.updatePg}, #{item.updateIp},
+					#{item.inputId}, SYSTIMESTAMP, #{item.inputIp},
+					#{item.gibonYn}, #{item.bigo}
+				);
+			</if>
+
+			<if test='item.stat == "U"'>
+				update GC_IP_GWAMOK_M
+				   set UPDATE_ID = #{item.updateId},
+					   UPDATE_DT = SYSTIMESTAMP,
+					   UPDATE_PG = #{item.updatePg},
+					   UPDATE_IP = #{item.updateIp},
+					   GIBON_YN = #{item.gibonYn},
+					   BIGO = #{item.bigo}
+				 where NYEONDO = #{item.nyeondo}
+				   and GWAJEONG_GB = #{item.gwajeongGb}
+				   and CHASU = #{item.chasu}
+				   and PG_HANGMOK_CD = #{item.pgHangmokCd};
+			</if>
+		</foreach>
+	</update>
+	
+	<!-- 임평차수 체크 -->
+	<select id="checkIpChasuCount" parameterType="map" resultType="int">
+		select count(*)
+	    from GC_IP_CHASU_M
+	    where NYEONDO = #{nyeondo}
+		   and GWAJEONG_GB = #{gwajeongGb}
+		   and CHASU = #{chasu}
+		   and HWAKJEONG_YN = 'Y'
+	</select>
+	
+	<!-- 해당과목 체크 -->
+	<select id="checkIpGwamokRstCount" parameterType="map" resultType="int">
+		select count(*)
+	    from GC_IP_GWAMOK_RST_M
+	    where NYEONDO = #{nyeondo}
+		   and GWAJEONG_GB = #{gwajeongGb}
+		   and CHASU = #{chasu}
+		   and PG_HANGMOK_CD = #{pgHangmokCd}
+	</select>
+	
+	<!-- 임평대상자 체크 -->
+	<select id="checkIpDaesangCount" parameterType="map" resultType="int">
+		select count(*)
+	    from GC_IP_DAESANG_M
+	    where NYEONDO = #{nyeondo}
+		   and GWAJEONG_GB = #{gwajeongGb}
+		   and CHASU = #{chasu}
+		   and PG_HANGMOK_CD = #{pgHangmokCd}
+	</select>
+	
+	<!-- 과제 체크 -->
+	<select id="checkIpGwajeCount" parameterType="map" resultType="int">
+		select count(*)
+	    from GC_IP_GWAJE_C
+	    where NYEONDO = #{nyeondo}
+		   and GWAJEONG_GB = #{gwajeongGb}
+		   and CHASU = #{chasu}
+		   and PG_HANGMOK_CD = #{pgHangmokCd}
+	</select>
+	
+	<!-- 평가과목 삭제 -->
+	<delete id="deleteSubjectMng" parameterType="map">
+		delete from GC_IP_GWAMOK_M
+		 where NYEONDO = #{nyeondo}
+		   and GWAJEONG_GB = #{gwajeongGb}
+		   and CHASU = #{chasu}
+		   and PG_HANGMOK_CD = #{pgHangmokCd}
+	</delete>
+</mapper>

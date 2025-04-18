@@ -115,28 +115,29 @@
 								</div>
 							</div>
 						</div>
-					<div class="row align-items-center mb-2">
-						<div class="col-sm-6 d-flex">
-							<div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
-							<div class="ms-1">차수별 임관종합평가 일정관리</div>
+						<div class="row align-items-center mb-2">
+							<div class="col-sm-6 d-flex">
+								<div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
+								<div class="ms-1">차수별 임관종합평가 일정관리</div>
+							</div>
+							<div class="col-sm-5 text-end">
+								<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnAdd04"><i class="bx bx-plus"></i>행추가</button>
+								<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnDelete04"><i class="bx bx-minus"></i>행삭제</button>									
+							</div>
+							<div class="col-sm text-end" id="rowCnt03">총 0 건</div>
 						</div>
-						<div class="col-sm-5 text-end">
-							<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnAdd04"><i class="bx bx-plus"></i>행추가</button>
-							<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnDelete04"><i class="bx bx-minus"></i>행삭제</button>									
-						</div>
-						<div class="col-sm text-end" id="rowCnt03">총 0 건</div>
-					</div>
-					<div class="row align-items-center">
-						<div class="row">
-							<div class="col-sm-12" id="commissionedPlanMng-myContainer03">
-								<div id="commissionedPlanMng-myGrid03" class="slick-container alpine-theme"></div>
+						<div class="row align-items-center">
+							<div class="row">
+								<div class="col-sm-12" id="commissionedPlanMng-myContainer03">
+									<div id="commissionedPlanMng-myGrid03" class="slick-container alpine-theme"></div>
+								</div>
 							</div>
 						</div>
 					</div>
 				</div>
 			</div>
-		</div>
-	</div>		
+		</div>	
+	</div>	
 </div>
 
 <script>
