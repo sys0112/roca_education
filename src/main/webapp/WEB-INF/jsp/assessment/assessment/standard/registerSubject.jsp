@@ -70,13 +70,13 @@
 		</div>
 	</div>
 	
-	<!-- 리스트 영역 
+ 
 	<div class="card mb-1 warning-message">
 		  <p style="color: red;">- 판정방법이 합불제일 경우 합격기준 비율, 등급제일 경우 세부 등급기준표를 반드시 입력하여야 합니다. </p>
 		  <p>- 합불제 : 평가성적에 따라서 합격, 불합격 여부를 판정</p>
 		  <p>- 이수제 : 해당 과목 이수, 미이수 여부만을 판정 (배점이 없는 과목)</p>
 		  <p>- 등급제 : 과목별 총 취득점수의 구간에 따라 등급과 환산점수를 부여</p>
-	</div>	-->
+	</div>	
 	
 	<div class="row">
   
@@ -151,19 +151,21 @@ $(document).ready(function() {
 	//---------------------------------------------------
 	assessmentRegisterSubject.menuInfo = ${menuInfo};
 	
+	
+	//---------------------------------------------------
+	// 그리드 SelectBox 목록 할당
+	//---------------------------------------------------
+	
+	assessmentRegisterSubject = assessmentRegisterSubject || {};
+	assessmentRegisterSubject.panjeongMethodList = ${panjeongMethodList};
+	
+	console.log("판정방법리스트 👉 ", '${panjeongMethodList}');
+	
 	//---------------------------------------------------
 	// 전체 그리드 초기화
 	//---------------------------------------------------
 	assessmentRegisterSubject.initGridAll();
 	
-	
-	
-	//---------------------------------------------------
-	// 그리드 SelectBox 목록 할당
-	//---------------------------------------------------
-	assessmentRegisterSubject.panjeongMethodList = ${panjeongMethodList};
-	
-	console.log("판정방법리스트 👉 ", '${panjeongMethodList}');
 	
 	//---------------------------------------------------
 	// 이벤트 핸들러
@@ -257,12 +259,86 @@ var assessmentRegisterSubject = {
 		//createPreHeaderPanel: true,	// 헤더 grouping 사용하는 경우 true (default: false)
 	    //showPreHeaderPanel: true,		// 단일행 헤더 grouping 사용인 경우 false, 2개행 헤더인 경우 true (default: false)
 	    //preHeaderPanelHeight: 30,		// 2개행 헤더 사용하는 경우 상단 행 높이
+		headerHeight: headerHeight*2,		// 헤더 높이 (멀티라인 헤더인 경우 headerHeight*2)
+		createPreHeaderPanel: true,	
 	},
+
 
 	// 그리드 SelectBox 목록 저장할 변수
 	panjeongMethodList : [],
 	
-	panjeongMethodList2 : [{ id: "01", name: "합불제" }, { id: "02", name: "이수제" }, { id: "03", name: "등급제" }],
+	
+	createHeaderRow01 : function() {
+		var header = assessmentRegisterSubject.grid01.getHeader();
+	    var headerColumnWidthDiff = assessmentRegisterSubject.grid01.getHeaderColumnWidthDiff();
+	    const columns = assessmentRegisterSubject.grid01.getColumns();
+
+		var preHeaderPanelElm = assessmentRegisterSubject.grid01.getPreHeaderPanel();
+	    preHeaderPanelElm.innerHTML = "";
+	    preHeaderPanelElm.className = "slick-header-columns";
+	    preHeaderPanelElm.style.left = "-1000px";
+	    preHeaderPanelElm.style.width = `\${assessmentRegisterSubject.grid01.getHeadersWidth()}px`;
+	    preHeaderPanelElm.parentElement.classList.add("slick-header");
+	    preHeaderPanelElm.parentElement.classList.add("slick-group-header");
+	    preHeaderPanelElm.parentElement.classList.remove("slick-preheader-panel");
+	    
+	    var m, headerElm, lastColumnGroup = '', widthTotal = 0, mergeStartInfo = [];
+
+	    for (var i = 0; i < columns.length; i++) {
+	    	m = columns[i];
+	    	
+	    	if ($("#assessmentRegisterSubject").find("#" + m.id + "_colspan")[0]) {
+	    		header.removeChild($("#assessmentRegisterSubject").find("#" + m.id + "_colspan")[0]);
+	    	}
+	    	
+    		if (m) {
+        		if (lastColumnGroup === m.columnGroup && i>0) {
+          			widthTotal += m.width;
+          			headerElm.style.width = `\${widthTotal - headerColumnWidthDiff}px`;
+        		} else {
+            		widthTotal = m.width;
+		            headerElm = document.createElement("div");
+		            headerElm.className = "slick-group-header-span slick-group-header-cell slick-header-column";
+		            headerElm.style.width = `\${m.width - headerColumnWidthDiff}px`;
+		            headerElm.dataset.group = m.columnGroup || "";
+	
+		            const spanElm = document.createElement("span");
+		            spanElm.className = "slick-column-name";
+		            spanElm.textContent = m.columnGroupText || "";
+		            headerElm.appendChild(spanElm);
+		            if (spanElm.textContent == "") headerElm.classList.remove("slick-group-header-span");
+		            preHeaderPanelElm.appendChild(headerElm);
+		        }
+		        
+        		// 헤더 Merge 처리 시작
+		        if (i>0 && m.headerColspan && lastColumnGroup != m.columnGroup) {
+		        	// 병합 대상 첫번째 컬럼 정보
+		        	var info = {"id": m.id, "left": $("#"+ assessmentRegisterSubject.grid01.getHeaderColumn(m.id).id).position().left};
+		        	mergeStartInfo.push(info);
+		        }
+		        
+		        if (m.headerColspan && (i == (columns.length-1) || m.columnGroup != columns[i+1].columnGroup)) {
+		        	var mergeCol = headerElm.cloneNode(true);
+		        	mergeCol.id = m.id + "_colspan";
+		        	//mergeCol.classList.remove("slick-group-header-span");
+		        	mergeCol.style.position = "absolute";
+		        	//mergeCol.style.backgroundColor = "var(--alpine-header-bg-color,#f8f8f8)";
+		        	mergeCol.style.left = mergeStartInfo.pop().left + "px";
+		        	header.appendChild(mergeCol);
+		        }
+		        
+		        if (m.headerColspan) {
+		        	// 헤더 Merge 대상 컬럼인 경우  height, top 조정
+		        	$("#"+ assessmentRegisterSubject.grid01.getHeaderColumn(m.id).id)[0].style.height = headerHeight + "px";
+		        	$("#"+ assessmentRegisterSubject.grid01.getHeaderColumn(m.id).id)[0].style.top = headerHeight + "px";
+		        }
+		        // 헤더 Merge 처리 끝		        
+
+		        lastColumnGroup = m.columnGroup;
+    		}
+    	}
+	},
+	
 	//---------------------------------------------------
 	// 전체 그리드 초기화 
 	//---------------------------------------------------
@@ -284,8 +360,8 @@ var assessmentRegisterSubject = {
     assessmentRegisterSubject.columns01 = [
     	{ id: "no", name: "No.", field: "no", minWidth: 60, cssClass: "text-center", resizable: false, sortable: false },
     	{ id: "gwamokNm", name: "과목명", field: "gwamokNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
-    	//{id: "panjeongMethod"	,name: "판정방법"	,field: "panjeongMethod"	,minWidth: 80	,cssClass: ""			,resizable: true	,sortable: false	,editor: SelectEditor	,formatter: SelectFormatter	,dataSource: assessmentRegisterSubject.panjeongMethodList2	},
-	  	//{id: "gijunBiyul"		,name: "합격기준"	,field: "gijunBiyul"		,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Integer},
+    	{id: "panjeongMethod"	,name: "판정방법"	,field: "panjeongMethod"	,minWidth: 80	,cssClass: ""			,resizable: true	,sortable: false	,editor: SelectEditor	,formatter: SelectFormatter	,dataSource: assessmentRegisterSubject.panjeongMethodList, columnGroup: "평가기준"	,columnGroupText: "평가기준"	,headerColspan: true	},
+	  	{id: "gijunBiyul"		,name: "합격기준"	,field: "gijunBiyul"		,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Integer, columnGroup: "평가기준"	,columnGroupText: "평가기준"	,headerColspan: true},
     	//{ id: "userNm", name: "교관명", field: "userNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
     	//{ id: "buseoCd", name: "소속", field: "buseoCd", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
     	//{ id: "gyegeupCd", name: "계급", field: "gyegeupCd", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
@@ -310,6 +386,8 @@ var assessmentRegisterSubject = {
         var activeRow = args.row;
         console.log("클릭된 행 번호:", activeRow);
         console.log("선택된 행 데이터:", assessmentRegisterSubject.grid01.getDataItem(activeRow));
+        
+        
 
         // 행 클릭 시 selectList02 함수 호출
         //assessmentStatusSubmitTask.selectList02(activeRow);
@@ -331,7 +409,12 @@ var assessmentRegisterSubject = {
 	});
   	
   	
-
+	 if (assessmentRegisterSubject.createHeaderRow01) assessmentRegisterSubject.createHeaderRow01();	
+	    
+	 // 헤더 grouping 관련 다시 그리기
+		assessmentRegisterSubject.grid01.onRendered.subscribe(function (e, args) {
+			assessmentRegisterSubject.createHeaderRow01();
+		});
 		
 	},
 	
@@ -562,6 +645,25 @@ var assessmentRegisterSubject = {
 			
 			var activeRow = assessmentRegisterSubject.grid01.activeRow;
 			
+			var selectedRow = assessmentRegisterSubject.grid01.data.items[activeRow];
+
+			// ✅ 판정방법 유효성 검사 간소화
+			if (!selectedRow.panjeongMethod || selectedRow.panjeongMethod.trim() === "") {
+				warningModal.show("확인", "성적 판정방법을 선택하세요.");
+				assessmentRegisterSubject.grid01.scrollRowIntoView(activeRow);
+				assessmentRegisterSubject.grid01.setActiveCell(activeRow, 2);
+				return;
+			}
+			
+			if (!selectedRow.gijunBiyul || String(selectedRow.gijunBiyul).trim() === "") {
+				warningModal.show("확인", "합격기준비율을 입력하세요.");
+				assessmentRegisterSubject.grid01.scrollRowIntoView(activeRow);
+				assessmentRegisterSubject.grid01.setActiveCell(activeRow, 2);  // 셀 포커싱
+				return;
+			}
+			
+			
+			
 			// ✅ 훈련명 유효성 검사 여기 추가!
 			var chasuVal = $('#assessmentRegisterSubject').find("select[name=s_hunryeon_chasu]").val();
 			if (!chasuVal || chasuVal.trim() === "") {
@@ -615,19 +717,6 @@ var assessmentRegisterSubject = {
 		if (responseData.resultCode == "0") {
 			alertModal.show("확인", responseData.resultMsg);
 			
-			alertModal.show("확인", responseData.resultMsg);
-
-	        // ✅ Grid1의 판정방법 값 가져오기
-	        var selectedPanjeongMethod = assessmentRegisterSubject.grid01.data.items[activeRow01].panjeongMethod;
-
-	        // ✅ Grid2의 해당 row에 값 복사
-	        var targetRow = assessmentRegisterSubject.grid02.data.items[activeRow01];  // 인덱스 일치한다고 가정
-	        targetRow.panjeongMethod = selectedPanjeongMethod;
-
-	        // ✅ Grid2에 적용
-	        assessmentRegisterSubject.dataView02.updateItem(targetRow.id, targetRow);
-	        assessmentRegisterSubject.grid02.invalidate();
-	        assessmentRegisterSubject.grid02.render();
 	        
 			// 저장 성공이므로 재조회
 			assessmentRegisterSubject.selectList01(assessmentRegisterSubject.grid01.data.items[activeRow01]);
