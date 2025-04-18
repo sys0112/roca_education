@@ -849,7 +849,8 @@
         this.input.type = "checkbox";
         this.input.id = uniqueId;
         this.input.className = "editor-checkbox";
-        this.input.value = "true";
+        this.input.value = "Y";
+		this.input.checked = (this.args.item[this.args.column.field]) == "Y" ? 1 : 0;
 
         // 마스크를 표시할 span
         const iconSpan = document.createElement("span");
