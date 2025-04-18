@@ -321,6 +321,10 @@ var supervisorAuthProgram = {
 		
 		supervisorAuthProgram.grid01.setFocus();
 		supervisorAuthProgram.grid01.invalidate();
+
+		$("#tabHeaderLinkIdx0").get(0).click();				// 일정탭 이동
+		window.dispatchEvent(new Event("resize"));			// resize 이벤트 발생
+		$("#tabHeaderLinkIdx" + currentIdx).get(0).click();	// 현재탭 이동
 	},
 	
 	//---------------------------------------------------
