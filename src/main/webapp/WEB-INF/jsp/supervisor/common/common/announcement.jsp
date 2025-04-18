@@ -375,6 +375,7 @@ var supervisorAnnouncement = {
 	    $('#supervisorAnnouncement').find('#s_boardGb').setCommonCodeList({
 	         codeLvl     : '4'
 	        ,daeCd       : 'CS110'
+    	    ,soCd 		 : "1"
 			,callbackFunc: function() {
 				// 첫번째 선택
 				$('#supervisorAnnouncement').find('#s_boardGb').prop("selectedIndex", 0).trigger("change");
