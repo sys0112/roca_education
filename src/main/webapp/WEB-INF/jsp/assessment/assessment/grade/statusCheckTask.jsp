@@ -61,29 +61,20 @@
 					    <option value="" disabled selected hidden>훈련명</option>
 					  </select>
 					</div>
-			</div>   
-			<!-- 조회 버튼 영역 -->
-			<div class="d-flex align-items-start">
-				<button type="button" class="btn btn-sm btn-outline-primary"
-					id="btnSelect01">
-					<i class="bx bx-search"></i> 조회
-				</button>
+				</div>   
+				<!-- 조회 버튼 영역 -->
+				<div class="d-flex align-items-start">
+					<button type="button" class="btn btn-sm btn-outline-primary"
+						id="btnSelect01">
+						<i class="bx bx-search"></i> 조회
+					</button>
+				</div>
 			</div>
 		</div>
 	</div>
-</div>
 
-<div class="col-12">
-  <div class="card mb-1">
-    <div class="card-body" style="padding: 8px;">
-    
-    
-    
-    
-    
-      
-      
-      <div class="card mb-1">
+    	<!-- 리스트 영역 -->
+	<div class="card mb-1">
 		<div class="card-body" style="padding: 8px;">
 			<div class="row">
 				<div class="col-sm-3">
@@ -101,13 +92,11 @@
 					</div>
 				</div>
 				<div class="col-sm-9" >
-				   <div class="col-md-6" id="grid02-section-1" style="display: none;">
 					<div class="row align-items-center mb-2">
 						<div class="col-sm-6 d-flex">
 							<div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
 							<div class="ms-1">대대별 성적확인내역</div>
 						</div>
-						<span style="color: red; margin-left: 10px;">상세조회할 내역을 클릭하세요</span>
 					</div>
 					<div class="row align-items-center mb-2">
 						<div class="row">
@@ -115,36 +104,31 @@
 								<div id="assessmentStatusCheckTask-myGrid02" class="slick-container alpine-theme"></div>
 							</div>
 						</div>
-					 </div>
 					</div>
-					<div class="col-md-6" id="grid03-section" style="display: none;">
-						<div class="row align-items-center mb-2">
-							<div class="col-sm-6 d-flex">
-								<div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
-								<div class="ms-1">후보생별 성적확인내역</div>
-							</div>
-							<div class="col-sm text-end" id="rowCnt02">총 0 건</div>
+					<div class="row align-items-center mb-2">
+						<div class="col-sm-6 d-flex">
+							<div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
+							<div class="ms-1">후보생별 성적확인내역</div>
 						</div>
-						<div class="row align-items-center mb-2">
-							<div class="row">
-								<div class="col-sm-12" id="assessmentStatusCheckTask-myContainer03">
-									<div id="assessmentStatusCheckTask-myGrid03" class="slick-container alpine-theme"></div>
-								</div>
+						<div class="col-sm text-end" id="rowCnt02">총 0 건</div>
+					</div>
+					<div class="row align-items-center mb-2">
+						<div class="row">
+							<div class="col-sm-12" id="assessmentStatusCheckTask-myContainer03">
+								<div id="assessmentStatusCheckTask-myGrid03" class="slick-container alpine-theme"></div>
 							</div>
 						</div>
-					</div>
+					</div>	
+				</div>
 				</div>
 			</div>
 		</div>
 	</div>		
 
-		
-    </div>
-  </div>
-</div>
+      
+     
+	
 
-
-</div>
 
 <script>
 /* jshint esversion : 6 */
@@ -749,6 +733,11 @@ var assessmentStatusCheckTask = {
 	    assessmentStatusCheckTask.grid02.invalidate();
 	    
 	    $("#grid02-section-1").show();
+	    
+	 // ✅ DOM 렌더링 이후 강제 리사이즈
+	    setTimeout(function () {
+	        assessmentStatusCheckTask.grid02.resizeCanvas();
+	    }, 50);  // 50~100ms 사이 적당함
 	},
 	
 	

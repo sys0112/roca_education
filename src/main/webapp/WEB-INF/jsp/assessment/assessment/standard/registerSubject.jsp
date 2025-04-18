@@ -28,47 +28,33 @@
 	
 	<!-- 검색 영역 -->
 	<div class="card mb-1">
-		<div class="card-body" style="padding: 8px;">
-		
-		
-			<div class="d-flex flex-column align-items-left gap-2">
-				<!-- 윗줄 -->
-				<div class="d-flex flex-column gap-2 w-80">
-				  <!-- 첫 번째 줄 -->
-				  <div class="d-flex flex-row align-items-center flex-wrap gap-2 w-100">
-				    <div class="col-4 d-flex gap-2 align-items-center">
-					  <label for="s_gwajeongGb" class="form-label mb-0" style="white-space: nowrap;">훈련년도:</label>
-					  <input type="number" size="4" maxlength="4" value="${SYSDATE.substring(0, 4)}"
-					         class="form-control form-control-sm text-center" name="s_year" id="s_year" title="연도 입력" />
-					
-					  <label for="s_gwajeongGb" class="form-label mb-0" style="white-space: nowrap;">과정구분:</label>
-					  <select class="form-select form-select-sm" name="s_gwajeong_gb" id="s_gwajeong_gb" title="과정구분 선택">
-					    <option value="" disabled selected hidden>과정구분</option>
-					  </select>
-					</div>
-				  </div>
-				
-				  <div class="d-flex align-items-center gap-2">
-					  <label for="s_hunryeonChasu" class="form-label mb-0" style="white-space: nowrap;">훈련명:</label>
-					  <select class="form-select form-select-sm" name="s_hunryeon_chasu" id="s_hunryeon_chasu" title="훈련명 선택" style="width: 200px;">
-					    <option value="" disabled selected hidden>훈련명</option>
-					  </select>
-					</div>
-			</div>   
-			<!-- 조회 버튼 영역 -->
-			<div class="d-flex align-items-start">
-				<button type="button" class="btn btn-sm btn-outline-primary"
-					id="btnSelect01">
-					<i class="bx bx-search"></i> 조회
-				</button>
-			</div>
-		</div>
-		
-		
-		
-			
-		</div>
+	  <div class="card-body" style="padding: 8px;">
+	    <div class="d-flex flex-row align-items-center flex-wrap gap-2">
+	      <!-- 훈련년도 -->
+	      <label for="s_year" class="form-label mb-0" style="white-space: nowrap;">훈련년도:</label>
+	      <input type="number" size="4" maxlength="4" value="${SYSDATE.substring(0, 4)}"
+	             class="form-control form-control-sm text-center" name="s_year" id="s_year" title="연도 입력" style="width: 100px;" />
+	
+	      <!-- 과정구분 -->
+	      <label for="s_gwajeong_gb" class="form-label mb-0" style="white-space: nowrap;">과정구분:</label>
+	      <select class="form-select form-select-sm" name="s_gwajeong_gb" id="s_gwajeong_gb" title="과정구분 선택" style="width: 120px;">
+	        <option value="" disabled selected hidden>과정구분</option>
+	      </select>
+	
+	      <!-- 훈련명 -->
+	      <label for="s_hunryeon_chasu" class="form-label mb-0" style="white-space: nowrap;">훈련명:</label>
+	      <select class="form-select form-select-sm" name="s_hunryeon_chasu" id="s_hunryeon_chasu" title="훈련명 선택" style="width: 200px;">
+	        <option value="" disabled selected hidden>훈련명</option>
+	      </select>
+	
+	      <!-- 조회 버튼 -->
+	      <button type="button" class="btn btn-sm btn-outline-primary" id="btnSelect01">
+	        <i class="bx bx-search"></i> 조회
+	      </button>
+	    </div>
+	  </div>
 	</div>
+
 	
  
 	<div class="card mb-1 warning-message">
@@ -658,7 +644,7 @@ var assessmentRegisterSubject = {
 			if (!selectedRow.gijunBiyul || String(selectedRow.gijunBiyul).trim() === "") {
 				warningModal.show("확인", "합격기준비율을 입력하세요.");
 				assessmentRegisterSubject.grid01.scrollRowIntoView(activeRow);
-				assessmentRegisterSubject.grid01.setActiveCell(activeRow, 2);  // 셀 포커싱
+				assessmentRegisterSubject.grid01.setActiveCell(activeRow, 3);  // 셀 포커싱
 				return;
 			}
 			
