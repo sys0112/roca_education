@@ -99,7 +99,7 @@ $(function() {
 			$("#writeAnnounceModal").find("#jemok").focus();
 			
 			// 타이틀 설정
-			$("#writeAnnounceModal").find(".modal-title").text("자료실 글쓰기");			
+			$("#writeAnnounceModal").find(".modal-title").text("공지사항 글쓰기");			
 			// 삭제버튼 숨기기
 			$("#writeAnnounceModal").find(".delete").addClass("d-none");
 		} else {
@@ -110,7 +110,7 @@ $(function() {
 			CKEDITOR.instances.announceNaeyong.setData(writeAnnounceModal.paramItem.announceNaeyong);				// 내용 재할당
 
 			// 타이틀 설정
-			$("#writeAnnounceModal").find(".modal-title").text("자료실 글수정");
+			$("#writeAnnounceModal").find(".modal-title").text("공지사항 글수정");
 			// 삭제버튼 보이기
 			$("#writeAnnounceModal").find(".delete").removeClass("d-none");
 		}
