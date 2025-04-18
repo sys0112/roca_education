@@ -14,7 +14,7 @@
 		    from CS_ROLE_C
 		   where 1 = 1
 		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_roleNm)">
-			and ROLE_NM like ''%'||#{s_roleNm}||'%'
+			and ROLE_NM like '%'||#{s_roleNm}||'%'
 		</if>
 		order by SORT_NO, ROLE_CD
 	</select>
