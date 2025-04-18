@@ -31,7 +31,7 @@
 							<ul class="nav nav-tabs nav-primary" role="tablist" id="tabHeader">
 								<li class="nav-item" role="presentation" style="height: 30px;" id="tabHeaderIdx0">
 									<a class="nav-link active" data-bs-toggle="tab" href="#tabContentsIdx0" role="tab" aria-selected="true" style="height: 30px;  padding: 1px 0px 1px 10px;" id="tabHeaderLinkIdx0">
-										<div class="d-flex align-items-center">
+										<div class="d-flex align-items-center" onClick="window.dispatchEvent(new Event('resize'));">
 											<div class="tab-icon"><i class='bx bx-calendar font-18 me-1'></i></div>
 											<div class="tab-title" onclick="currentTab($(this).parent().parent().parent());">일정&nbsp;&nbsp;</div>
 										</div>
