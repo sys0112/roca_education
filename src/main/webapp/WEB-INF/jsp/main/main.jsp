@@ -279,7 +279,71 @@
 		// Tab Contents div 추가
 		var contentsHTML = "";
 		var parent = grid.data.items[parentIdx(grid.data.items, "menuCd", item.highCd)];
-		contentsHTML += `<div class="tab-pane fade show active" role="tabpanel" id="tabContentsIdx` + tabIdx + `" style="" data-page="` + item.menuPath + `?eopmuCd=` + item.eopmuCd + `&menuNm1=` + gMenuNm1 + `&menuNm2=` + gMenuNm2 + `&menuNm3=` + parent.title + `&menuCd=` + item.menuCd + `&menuNm=` + item.title + `&menuPath=` + item.menuPath + `&privacyYn=` + item.privacyYn + `"></div>`;
+		contentsHTML += `<div class="tab-pane fade show active" role="tabpanel" id="tabContentsIdx` + tabIdx + `" style="" data-page="` + item.menuPath + `?eopmuCd=` + item.eopmuCd + `&menuNm1=` + item.menuNm1 + `&menuNm2=` + item.menuNm2 + `&menuNm3=` + parent.title + `&menuCd=` + item.menuCd + `&menuNm=` + item.title + `&menuPath=` + item.menuPath + `&privacyYn=` + item.privacyYn + `"></div>`;
+		
+		$("#tabContents").append(contentsHTML);
+		
+		var el = $("#tabContentsIdx" + tabIdx);
+		var xhttp = new XMLHttpRequest();
+		xhttp.open('GET', el[0].dataset.page, true);
+		xhttp.send();
+		xhttp.onreadystatechange = function () {
+			if (this.readyState == 4 && this.status == 200) {
+				el.html(this.responseText);
+			}
+			// 추가한 탭 클릭이벤트 발생
+			$("#tabHeaderLinkIdx" + tabIdx).get(0).click();
+
+			//=========================================
+			// 탭 클릭시 대응코드
+			//=========================================
+			$("#tabHeaderLinkIdx" + tabIdx).on("click", function() {
+				// Window reize event 강제 발생
+				window.dispatchEvent(new Event("resize"));
+			});
+		};
+	}	
+	
+	//=========================================
+	// 프로그램 페이지 호출(헤더 퀵메뉴용)
+	//=========================================
+	function callPageForQuickMenu(item) {
+		// 페이지 리스트에 활성화 되어 있는지 확인
+		for (var i=0; i < pageList.length; i++) {
+			if (item.menuCd == pageList[i].menuCd && pageList[i].idx != -1) {
+				$("#tabHeaderLinkIdx" + i).get(0).click();
+				currentIdx = i;
+				return;
+			}
+		}
+		
+		// .do 아닌 값은 미구현 페이지임
+		if (item.menuPath.indexOf(".do") < 0) {
+			alert("준비중 입니다.");
+			return;
+		}
+		
+		tabIdx++;
+		pageList.push({idx: tabIdx, title: item.title, menuCd: item.menuCd});
+		
+		currentIdx = tabIdx;
+		
+		// Tab Header 추가
+		var headerHTML = "";
+		headerHTML += `<li class="nav-item" role="presentation" style="height: 30px;" id="tabHeaderIdx` + tabIdx + `">`;
+		headerHTML += `    <a class="nav-link" data-bs-toggle="tab" href="#tabContentsIdx` + tabIdx + `" role="tab" aria-selected="true" style="height: 30px;  padding: 1px 0px 1px 10px;" id="tabHeaderLinkIdx` + tabIdx + `">`;
+		headerHTML += `        <div class="d-flex align-items-center">`;
+		headerHTML += `            <div class="tab-title" onclick="currentTab($(this).parent().parent().parent());">` + item.title + `</div>`;
+		headerHTML += `            <div class="tab-icon" onclick="removeTab($(this).parent().parent().parent());"><i class='bx bx-x font-18 me-1'></i></div>`;
+		headerHTML += `        </div>`;
+		headerHTML += `    </a>`;
+		headerHTML += `</li>`;
+		
+		$("#tabHeader").append(headerHTML);
+		
+		// Tab Contents div 추가
+		var contentsHTML = "";
+		contentsHTML += `<div class="tab-pane fade show active" role="tabpanel" id="tabContentsIdx` + tabIdx + `" style="" data-page="` + item.menuPath + `?eopmuCd=` + item.eopmuCd + `&menuNm1=` + item.menuNm1 + `&menuNm2=` + item.menuNm2 + `&menuNm3=` + item.menuNm3 + `&menuCd=` + item.menuCd + `&menuNm=` + item.title + `&menuPath=` + item.menuPath + `&privacyYn=` + item.privacyYn + `"></div>`;
 		
 		$("#tabContents").append(contentsHTML);
 		
