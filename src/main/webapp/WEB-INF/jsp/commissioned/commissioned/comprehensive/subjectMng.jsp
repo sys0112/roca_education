@@ -50,32 +50,27 @@
 	<!-- 리스트 영역 -->
 	<div class="card mb-1">
 		<div class="card-body" style="padding: 8px;">
-			<div class="row">
-				<div class="col-sm-12">
-					<div class="row align-items-center mb-2">
-						<div class="col-sm-6 d-flex">
-							<div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
-							<div class="ms-1">평가과목</div>
-						</div>
-					</div>
-					<div class="row align-items-center mb-2">
-						<div class="col-sm-6 text-end">
-							<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnAdd02"><i class="bx bx-book-add"></i>신규</button>									
-							<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnSave02"><i class="bx bx-save"></i>저장</button>									
-							<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnDelete02"><i class="bx bx-eraser"></i>삭제</button>									
-						</div>
-						<div class="col-sm text-end" id="rowCnt01">총 0 건</div>
-					</div>
-					<div class="row align-items-center">
-						<div class="col-sm-12 d-flex" id="commissionedSubjectMng-myContainer01">
-							<div id="commissionedSubjectMng-myGrid01" class="slick-container alpine-theme"></div>
-						</div>
-						<div id="commissionedSubjectMng-pagination01" class="tui-pagination"></div>
-					</div>
+			<div class="row align-items-center mb-2">
+				<div class="col-sm-6 d-flex">
+					<div class="font-14"><i class="bx bx-list-ul"></i></div>
+					<div class="ms-1">평가과목</div>
 				</div>
+				<div class="col-sm-5 text-end">
+					<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnAdd02"><i class="bx bx-book-add"></i>신규</button>									
+					<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnSave02"><i class="bx bx-save"></i>저장</button>									
+					<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnDelete02"><i class="bx bx-eraser"></i>삭제</button>	
+				</div>
+				<div class="col-sm-1 text-end" id="rowCnt01">총 0 건</div>
 			</div>
-		</div>	
-	</div>	
+	
+			<div class="row align-items-center">
+				<div class="col-sm-12 d-flex" id="commissionedSubjectMng-myContainer01">
+					<div id="commissionedSubjectMng-myGrid01" class="slick-container alpine-theme"></div>
+				</div>
+				<div id="commissionedSubjectMng-pagination01" class="tui-pagination"></div>
+			</div>
+		</div>
+	</div>
 </div>
 
 <script>
