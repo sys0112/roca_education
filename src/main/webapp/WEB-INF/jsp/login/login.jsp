@@ -110,7 +110,7 @@
 																	<div class="col-12">
 																		<label for="inputEmailAddress" class="form-label">ID</label>
 																		<input type="text" class="form-control" name="id" id="id" placeholder="아이디"
-																			required>
+																			autocomplete="username" required>
 																		<div class="invalid-feedback">
 																			아이디를 입력하세요.
 																		</div>

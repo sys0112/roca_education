@@ -13,6 +13,13 @@
 }
 </style>
 -->
+<style>
+	#supervisorChangeOrganizationMng-myGrid01 div div div  .slick-cell.l0.r0,
+	#supervisorChangeOrganizationMng-myGrid02 div div div  .slick-cell.l0.r0 {
+		display: flex;
+	}
+</style>
+
 
 <%-- 오늘날짜 yyyy-MM-dd --%>
 <c:set var="now" value="<%=new java.util.Date() %>"/>

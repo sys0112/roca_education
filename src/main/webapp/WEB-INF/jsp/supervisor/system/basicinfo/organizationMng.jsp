@@ -185,6 +185,13 @@
 	</div>		
 </div>
 
+<style>
+	#supervisorOrganizationMng-myGrid01 div div div  .slick-cell.l0.r0,
+	#supervisorOrganizationMng-myGrid02 div div div  .slick-cell.l0.r0 {
+		display: flex;
+	}
+</style>
+
 <script>
 /* jshint esversion : 6 */
 //==================================================

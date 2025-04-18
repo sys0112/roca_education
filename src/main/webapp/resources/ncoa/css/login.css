@@ -59,7 +59,7 @@ input:-webkit-autofill {
 
 /* 메인 로그인 컨텐츠 */
 .loginMainLogo {
-  margin-bottom: 50px;
+  margin-bottom: 40px;
 }
 .loginMainImg {
   width: 50%;
@@ -86,14 +86,14 @@ input:-webkit-autofill {
   margin-bottom: 31px;
 }
 .loginCenterWrap form h2 {
-  font-size: 54px;
+  font-size: 48px;
   color: #000000;
   margin-bottom: 20px;
 }
 .loginCenterWrap form h4 {
-  font-size: 20px;
+  font-size: 18px;
   color: #000000;
-  margin-bottom: 50px;
+  margin-bottom: 40px;
 }
 /* 중앙 로고 */
 .centerLogoImg {
@@ -114,7 +114,7 @@ input:-webkit-autofill {
   margin-bottom: 36px;
 }
 .loginInputCommon label {
-  font-size: 20px;
+  font-size: 18px;
   margin-bottom: 5px;
   color: #000;
 }
@@ -127,8 +127,11 @@ input:-webkit-autofill {
   outline: none;
 }
 .loginInputCommon input:placeholder {
-  font-size: 24px;
+  font-size: 20px;
   color: #aeaeae;
+}
+.loginInputCommon input:-webkit-autofill::placeholder {
+  font-size: 20px !important;
 }
 /* 아이디 저장 */
 /* 숨겨진 체크박스 */
