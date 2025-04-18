@@ -209,7 +209,7 @@
 		// Top Menu 가져오기 Callback
 		function selectMenuTopCallback(responseData, resultList) {
 			var html = "";
-			var openBiz = "";
+			var openBiz = "", openMenuNm1 = "", openMenuNm2 = "";
 			var flag = true;
 			var menuNm1 = "";
 			for (var i = 0; i < resultList.length; i++) {
@@ -233,6 +233,8 @@
 				} else {
 					if (flag) {
 						openBiz = resultList[i].eopmuCd;
+						openMenuNm1 = resultList[i].menuNm;
+						openMenuNm2 = resultList[i].menuNm;
 						flag = false;
 					}
 					if (resultList[i - 1].menuCd == "") {
@@ -255,7 +257,7 @@
 			$('#topMenu').html(html);
 
 			// 첫번째 업무영역 Left Menu 구성
-			selectMenuLeft(openBiz, "공통", "공통");
+			selectMenuLeft(openBiz, openMenuNm1, openMenuNm2);
 			// 모든 메뉴 열기
 			document.querySelectorAll('.topMenuWrap > li').forEach(li => {
 				li.addEventListener('mouseenter', () => {
