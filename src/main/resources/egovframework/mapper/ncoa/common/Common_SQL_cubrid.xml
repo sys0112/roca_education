@@ -51,6 +51,9 @@
 		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(item10)">
 			and ITEM10 = #{item10}
 		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(like)">
+			and SO_CD like #{like}
+		</if>
 		order by SORT, SO_CD
 	</select>
 	

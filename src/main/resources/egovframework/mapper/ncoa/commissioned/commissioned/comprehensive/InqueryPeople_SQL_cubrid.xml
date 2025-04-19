@@ -2,5 +2,110 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
 
 <mapper namespace="commissioned.commissioned.comprehensive.inqueryPeople">
-	
+	<!-- 대대,하군단별 리스트 가져오기 -->
+	<select id="selectSubjectList" parameterType="map" resultType="egovMap">
+		select '' as PS_DAEDAE
+		      ,'전 체' as DAEDAE_NM
+		      ,count(distinct A.HAKBEON) as DAESANG_INWON
+		  from GC_IP_DAESANG_M A
+		      ,DC_HAKJEOK_M B
+		      ,AA_DAEDAE_V C
+		 where 1 = 1
+		   and A.HAKBEON = B.HAKBEON
+		   and A.HUNRYEON_NYEONDO = C.NYEONDO
+		   and A.HUNRYEON_GWAJEONG = C.GWAJEONG_GB
+		   and A.HUNRYEON_CHASU = C.CHASU
+		   and A.PS_DAEDAE = C.DAEDAE_CD
+	    <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
+			and A.NYEONDO = #{s_year}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+			and A.GWAJEONG_GB = #{s_gwajeongGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_chasu)">
+			and A.CHASU = #{s_chasu}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_sexCd)">
+			and B.SEX_CD = #{s_sexCd}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_name)">
+			and B.KNAME like #{s_name}
+		</if>
+		    and A.DAESANG_YN = 'Y'
+	    <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_daesangYn)">
+			and A.HWAKJEONG_YN = #{s_daesangYn}
+		</if>
+		<if test='s_selGb == "1"'>
+			union all
+			select A.PS_DAEDAE
+			      ,C.DAEDAE_NM
+			      ,count(distinct A.HAKBEON) as DAESANG_INWON
+			  from GC_IP_DAESANG_M A
+			      ,DC_HAKJEOK_M B
+			      ,AA_DAEDAE_V C
+			 where 1 = 1
+			 	and A.HAKBEON = B.HAKBEON
+			    and A.HUNRYEON_NYEONDO = C.NYEONDO
+			    and A.HUNRYEON_GWAJEONG = C.GWAJEONG_GB
+			    and A.HUNRYEON_CHASU = C.CHASU
+		    <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
+				and A.NYEONDO = #{s_year}
+			</if>
+			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+				and A.GWAJEONG_GB = #{s_gwajeongGb}
+			</if>
+			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_chasu)">
+				and A.CHASU = #{s_chasu}
+			</if>
+			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_sexCd)">
+				and B.SEX_CD = #{s_sexCd}
+			</if>
+			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_name)">
+				and B.KNAME like #{s_name}
+			</if>
+			    and A.DAESANG_YN = 'Y'
+		    <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_daesangYn)">
+				and A.HWAKJEONG_YN = #{s_daesangYn}
+			</if>
+			group by A.PS_DAEDAE, C.DAEDAE_NM
+		</if>
+		<if test='s_selGb == "2"'>
+		union all
+			select B.HAKGUNDAN_CD
+			      ,D.HAKGUNDAN_NM
+			      ,count(distinct A.HAKBEON) as DAESANG_INWON
+			  from GC_IP_DAESANG_M A
+			      ,DC_HAKJEOK_M B
+			      ,AA_DAEDAE_V C
+			      ,RA_HAKGUNDAN_M D
+			 where 1 = 1
+			   and A.HAKBEON = B.HAKBEON
+			   and A.HUNRYEON_NYEONDO = C.NYEONDO
+			   and A.HUNRYEON_GWAJEONG = C.GWAJEONG_GB
+			   and A.HUNRYEON_CHASU = C.CHASU
+			   and A.PS_DAEDAE = C.DAEDAE_CD
+			   and B.HAKGUNDAN_CD = D.HAKGUNDAN_CD
+		    <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
+				and A.NYEONDO = #{s_year}
+			</if>
+			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+				and A.GWAJEONG_GB = #{s_gwajeongGb}
+			</if>
+			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_chasu)">
+				and A.CHASU = #{s_chasu}
+			</if>
+			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_sexCd)">
+				and B.SEX_CD = #{s_sexCd}
+			</if>
+			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_name)">
+				and B.KNAME like #{s_name}
+			</if>
+			    and A.DAESANG_YN = 'Y'
+		    <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_daesangYn)">
+				and A.HWAKJEONG_YN = #{s_daesangYn}
+			</if>
+			group by B.HAKGUNDAN_CD, D.HAKGUNDAN_NM
+			order by PS_DAEDAE
+		</if>
+	</select>
 </mapper>

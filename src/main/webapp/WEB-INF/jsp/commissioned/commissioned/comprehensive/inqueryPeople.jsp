@@ -105,6 +105,7 @@
 						<div class="col-sm-12" id="commissionedInqueryPeople-myContainer02">
 							<div id="commissionedInqueryPeople-myGrid02" class="slick-container alpine-theme"></div>
 						</div>
+						<div id="commissionedInqueryPeople-pagination01" class="tui-pagination"></div>
 					</div>
 				</div>
 			</div>
@@ -174,7 +175,7 @@ $(document).ready(function() {
 	//---------------------------------------------------
 	// 전체 그리드 초기화
 	//---------------------------------------------------
-	//commissionedInqueryPeople.initGridAll();
+	commissionedInqueryPeople.initGridAll();
 	
 	//---------------------------------------------------
 	// 이벤트 핸들러
@@ -207,6 +208,8 @@ $(document).ready(function() {
 		const selectedOption = $(this).find("option:selected").text(); // name(label)
 		const titleText = selectedOption + ' 평가대상';
 		$('#commissionedInqueryPeople').find('#TITLE').text(titleText);
+		// 컬럼명 다시 설정 및 그리드 재초기화
+		commissionedInqueryPeople.initGrid01();
 	});
 	
 	// 조회
@@ -339,10 +342,14 @@ var commissionedInqueryPeople = {
 		initGrid01 : function() {
 			if (commissionedInqueryPeople.dataView01) commissionedInqueryPeople.dataView01.destroy();
 			if (commissionedInqueryPeople.grid01) commissionedInqueryPeople.grid01.destroy();
-
+			
+			// s_selGb 값에 따라 컬럼명 설정
+			let selGbVal = $('#commissionedInqueryPeople').find('#s_selGb').val();
+			let columnName = (selGbVal === '1') ? '대대' : (selGbVal === '2') ? '학군단' : '';
+			
 			commissionedInqueryPeople.columns01 = [
-			  	{id: "daedaeNm"		,name: ""		,field: "daedaeNm"		,maxWidth:  80	,cssClass: ""				,resizable: true	,sortable: false},
-			  	{id: "daesangInwon"	,name: "대상인원"	,field: "daesangInwon"	,minWidth: 60	,cssClass: "text-center"	,resizable: true	,sortable: false},
+			  	{id: "daedaeNm"		,name: columnName	,field: "daedaeNm"		,maxWidth:  80	,cssClass: ""				,resizable: true	,sortable: false},
+			  	{id: "daesangInwon"	,name: "대상인원"		,field: "daesangInwon"	,minWidth: 60	,cssClass: "text-center"	,resizable: true	,sortable: false},
 			];
 
 			// instantiate SlickGrid and SlickDataView
@@ -408,9 +415,7 @@ var commissionedInqueryPeople = {
 				var item = commissionedInqueryPeople.dataView01.getItem(args.rows[0]);
 				
 		    	// 세부과제목록 조회
-				setTimeout(function() {
-					commissionedInqueryPeople.selectList02(item);
-				}, 100);
+				
 			});
 		},
 		
