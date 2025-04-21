@@ -330,14 +330,14 @@ var commissionedGradeMng = {
 		  	{id: "byeonggwaCd"		,name: "병과분류"							,field: "byeonggwaCd"	,minWidth: 200	,cssClass: ""			,resizable: true	,sortable: false},
 		  	{id: "jeomsu"			,name: "총점"								,field: "jeomsu"		,minWidth:  60	,cssClass: "text-center",resizable: true	,sortable: false},
 		  	{id: "gr3FirGyonae"		,name: "1학기"							,field: "gr3FirGyonae"	,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false	,columnGroup: "3학년"	,columnGroupText: "3학년"	,headerColspan: true},
-		  	{id: "gr3SumIpyeong"	,name: "하계입영"							,field: "gr3SumIpyeong"	,minWidth:  60	,cssClass: "text-center",resizable: true	,sortable: false	,columnGroup: "3학년"	,columnGroupText: "3학년"	,headerColspan: true},
+		  	{id: "gr3SumIpyeong"	,name: "하계입영"							,field: "gr3SumIpyeong"	,minWidth:  100	,cssClass: "text-center",resizable: true	,sortable: false	,columnGroup: "3학년"	,columnGroupText: "3학년"	,headerColspan: true},
 		  	{id: "gr3SecGwonae"		,name: "2학기"							,field: "gr3SecGwonae"	,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false	,columnGroup: "3학년"	,columnGroupText: "3학년"	,headerColspan: true},
-		  	{id: "gr3WinIpyeong"	,name: "동계입영"							,field: "gr3WinIpyeong"	,minWidth: 200	,cssClass: ""			,resizable: true	,sortable: false	,columnGroup: "3학년"	,columnGroupText: "3학년"	,headerColspan: true},
+		  	{id: "gr3WinIpyeong"	,name: "동계입영"							,field: "gr3WinIpyeong"	,minWidth: 100	,cssClass: ""			,resizable: true	,sortable: false	,columnGroup: "3학년"	,columnGroupText: "3학년"	,headerColspan: true},
 		  	{id: "gr4FirGyonae"		,name: "1학기"							,field: "gr4FirGyonae"	,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false	,columnGroup: "4학년"	,columnGroupText: "4학년"	,headerColspan: true},
-		  	{id: "gr4SumIpyeong"	,name: "하계입영"							,field: "gr4SumIpyeong"	,minWidth:  60	,cssClass: "text-center",resizable: true	,sortable: false	,columnGroup: "4학년"	,columnGroupText: "4학년"	,headerColspan: true},
+		  	{id: "gr4SumIpyeong"	,name: "하계입영"							,field: "gr4SumIpyeong"	,minWidth:  100	,cssClass: "text-center",resizable: true	,sortable: false	,columnGroup: "4학년"	,columnGroupText: "4학년"	,headerColspan: true},
 		  	{id: "gr4SecGwonae"		,name: "2학기"							,field: "gr4SecGwonae"	,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false	,columnGroup: "4학년"	,columnGroupText: "4학년"	,headerColspan: true},
-		  	{id: "gr4WinIpyeong"	,name: "동계입영"							,field: "gr4WinIpyeong"	,minWidth: 200	,cssClass: ""			,resizable: true	,sortable: false	,columnGroup: "4학년"	,columnGroupText: "4학년"	,headerColspan: true},
-		  	{id: "gunsaJeomsu"		,name: "군사지식/규정평가"					,field: "gunsaJeomsu"	,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false},
+		  	{id: "gr4WinIpyeong"	,name: "동계입영"							,field: "gr4WinIpyeong"	,minWidth: 100	,cssClass: ""			,resizable: true	,sortable: false	,columnGroup: "4학년"	,columnGroupText: "4학년"	,headerColspan: true},
+		  	{id: "gunsaJeomsu"		,name: "군사지식/<br>규정평가"					,field: "gunsaJeomsu"	,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false},
 		  	{id: "bigo"				,name: "비고"								,field: "bigo"			,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Text}
 	  	];
 

@@ -23,7 +23,7 @@ import kr.mil.ncoa.common.util.CommonUtil;
 import kr.mil.ncoa.common.vo.ParamMap;
 import kr.mil.ncoa.common.vo.ReturnHashMap;
 
-import kr.mil.ncoa.commissioned.commissioned.comprehensive.service.SubjectMngService;
+import kr.mil.ncoa.commissioned.commissioned.comprehensive.service.InqueryPeopleService;
 
 @Controller
 public class InqueryPeopleController {
@@ -31,10 +31,13 @@ public class InqueryPeopleController {
 	@Resource(name = "CommonService")
 	private CommonService commonService;
 	
+	@Resource(name = "commissionedInqueryPeopleService")
+	private InqueryPeopleService inqueryPeopleService;
+	
 	//평가과목 관리 화면
 	@SuppressWarnings("unchecked")
 	@RequestMapping(value = {"/commissioned/commissioned/comprehensive/inqueryPeople.do"})
-	public String registerChecklist(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
+	public String inqueryPeople(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
 
 		// 사용자권한 처리
 		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
@@ -69,5 +72,39 @@ public class InqueryPeopleController {
 		}
 		
 		return "/commissioned/commissioned/comprehensive/inqueryPeople";
+	}
+	
+	// 대대,학군단별 리스트 가져오기
+	@RequestMapping(value ="/commissioned/commissioned/comprehensive/inqueryPeople/selectSubjectList.do")
+	public @ResponseBody ReturnHashMap selectIpChasuList(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = inqueryPeopleService.selectSubjectList(paramMap);
+		return resultMap;
+	}
+	
+	// 대대,학군단별 임관종합평가 대상자리스트 가져오기
+	@RequestMapping(value ="/commissioned/commissioned/comprehensive/inqueryPeople/selectSubjectDetailList.do")
+	public @ResponseBody ReturnHashMap selectSubjectDetailList(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = inqueryPeopleService.selectSubjectDetailList(paramMap);
+		return resultMap;
 	}
 }

@@ -92,7 +92,7 @@
 							<div class="ms-1">임관대상자 리스트</div>
 						</div>
 						<div class="col-sm-auto">
-							<input type="text" class="form-control form-control-sm text-center" name="s_gisu" id="s_gisu" title="대상기수 입력"
+							<input type="text" class="form-control form-control-sm text-center" name="s_gisu" id="s_gisu" placeholder="대상기수 입력" title="대상기수 입력"
        						step="1" min="1" pattern="\d+" oninput="this.value = this.value.replace(/[^0-9]/g, '')" />
 						</div>
 						<div class="col-sm-auto">
@@ -413,11 +413,11 @@ var commissionedPeopleMnged = {
 		  	{id: "hakgundanNm"		,name: "학군단"							,field: "hakgundanNm"	,minWidth: 120	,cssClass: ""			,resizable: true	,sortable: false},
 		  	{id: "gisu"				,name: "기수"								,field: "gisu"			,minWidth:  60	,cssClass: "text-center",resizable: true	,sortable: false},
 		  	{id: "jeoeYn"			,name: "대상여부"							,field: "jeoeYn"		,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false	,columnGroup: "임관대상"		,columnGroupText: "임관대상"	,headerColspan: true,editor: Slick.Editors.Checkbox	,formatter: Slick.Formatters.Checkbox},
-		  	{id: "jeoeSayu"			,name: "제외사유"							,field: "jeoeSayu"		,minWidth:  60	,cssClass: "text-center",resizable: true	,sortable: false	,columnGroup: "임관대상"		,columnGroupText: "임관대상"	,headerColspan: true	,editor: Slick.Editors.Text},
+		  	{id: "jeoeSayu"			,name: "제외사유"							,field: "jeoeSayu"		,minWidth:  100	,cssClass: "text-center",resizable: true	,sortable: false	,columnGroup: "임관대상"		,columnGroupText: "임관대상"	,headerColspan: true	,editor: Slick.Editors.Text},
 		  	{id: "impyeongRst"		,name: "결과"								,field: "impyeongRst"	,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false	,columnGroup: "임관종합평가"	,columnGroupText: "임관종합평가"	,headerColspan: true	,formatter: SelectFormatter	,dataSource: commissionedPeopleMnged.impyeongRstList},
 		  	{id: "impyeonggwamok"	,name: "불합격과목"							,field: "impyeonggwamok",minWidth: 200	,cssClass: ""			,resizable: true	,sortable: false	,columnGroup: "임관종합평가"	,columnGroupText: "임관종합평가"	,headerColspan: true},
-		  	{id: "jeokbuDaesangYn"	,name: "임관적부 심의대상"					,field: "jeokbuDaesangYn",minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false	,columnGroup: "임관자격심의"	,columnGroupText: "임관자격심의"	,headerColspan: true	,editor: SelectEditor	,formatter: SelectFormatter	,dataSource: commissionedPeopleMnged.jeokbuDaesangYnList},
-		  	{id: "jeokbuRst"		,name: "임관적부 심의"						,field: "jeokbuRst"		,minWidth:  60	,cssClass: "text-center",resizable: true	,sortable: false	,columnGroup: "임관자격심의"	,columnGroupText: "임관자격심의"	,headerColspan: true	,formatter: SelectFormatter	,dataSource: commissionedPeopleMnged.jeokbuRstList},
+		  	{id: "jeokbuDaesangYn"	,name: "임관적부 심의대상"					,field: "jeokbuDaesangYn",minWidth: 140	,cssClass: "text-center",resizable: true	,sortable: false	,columnGroup: "임관자격심의"	,columnGroupText: "임관자격심의"	,headerColspan: true	,editor: SelectEditor	,formatter: SelectFormatter	,dataSource: commissionedPeopleMnged.jeokbuDaesangYnList},
+		  	{id: "jeokbuRst"		,name: "임관적부 심의"						,field: "jeokbuRst"		,minWidth:  100	,cssClass: "text-center",resizable: true	,sortable: false	,columnGroup: "임관자격심의"	,columnGroupText: "임관자격심의"	,headerColspan: true	,formatter: SelectFormatter	,dataSource: commissionedPeopleMnged.jeokbuRstList},
 		  	{id: "sinwonRst"		,name: "신원조사"							,field: "sinwonRst"		,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false	,columnGroup: "임관자격심의"	,columnGroupText: "임관자격심의"	,headerColspan: true	,editor: SelectEditor	,formatter: SelectFormatter	,dataSource: commissionedPeopleMnged.sinwonRstList},
 		  	{id: "singeomRst"		,name: "신체검사"							,field: "singeomRst"	,minWidth: 200	,cssClass: ""			,resizable: true	,sortable: false	,columnGroup: "임관자격심의"	,columnGroupText: "임관자격심의"	,headerColspan: true	,editor: SelectEditor	,formatter: SelectFormatter	,dataSource: commissionedPeopleMnged.singeomRstList},
 		  	{id: "joleopRst"		,name: "졸업사정"							,field: "joleopRst"		,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false	,columnGroup: "임관자격심의"	,columnGroupText: "임관자격심의"	,headerColspan: true	,editor: SelectEditor	,formatter: SelectFormatter	,dataSource: commissionedPeopleMnged.joleopRstList},

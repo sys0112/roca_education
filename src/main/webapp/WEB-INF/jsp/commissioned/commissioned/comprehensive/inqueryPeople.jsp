@@ -415,7 +415,10 @@ var commissionedInqueryPeople = {
 				var item = commissionedInqueryPeople.dataView01.getItem(args.rows[0]);
 				
 		    	// 세부과제목록 조회
-				
+				setTimeout(function() {
+					commissionedInqueryPeople.selectList02(item);
+					
+				}, 300);
 			});
 		},
 		
@@ -516,6 +519,93 @@ var commissionedInqueryPeople = {
 				
 				
 			});
+		},
+		
+		//---------------------------------------------------
+		// 리스트 조회
+		//---------------------------------------------------
+		selectList01 : function() {
+			var ajaxOption = {
+					url : contextRoot + "/commissioned/commissioned/comprehensive/inqueryPeople/selectSubjectList.do",
+					data : {
+						s_year			: $('#commissionedInqueryPeople').find("#s_year").val(),
+						s_gwajeongGb	: $('#commissionedInqueryPeople').find("#s_gwajeongGb").val(),
+						s_chasu			: $('#commissionedInqueryPeople').find("#s_chasu").val(),
+						s_sexCd			: $('#commissionedInqueryPeople').find("#s_sexCd").val(),
+						s_name			: $('#commissionedInqueryPeople').find("#s_name").val(),
+						s_daesangYn		: $('#commissionedInqueryPeople').find("#s_daesangYn").val(),
+						s_selGb			: $('#commissionedInqueryPeople').find("#s_selGb").val(),
+						adminYn			: "${LoginUserVO.assessmentAdminYn}",
+						userId			: "${LoginUserVO.userId}",
+					},
+					success : commissionedInqueryPeople.selectListCallback01
+				};
+				ajaxRequest(ajaxOption);
+		},
+		selectListCallback01 : function(responseData, resultList) {
+			// 그리드 초기화
+			commissionedInqueryPeople.initGrid01();
+			
+			commissionedInqueryPeople.data01 = resultList;
+			console.log("commissionedInqueryPeople.data01 : ",commissionedInqueryPeople.data01);
+			// stat, id, No. 설정
+			for (var i = 0; i < commissionedInqueryPeople.data01.length; i++){
+				commissionedInqueryPeople.data01[i].stat 	= "R";
+				commissionedInqueryPeople.data01[i].id 	= "id_" + i;
+				commissionedInqueryPeople.data01[i].no 	= i + 1;
+				commissionedInqueryPeople.data01[i].sort 	= (commissionedInqueryPeople.data01[i].sort) ? commissionedInqueryPeople.data01[i].sort + "" : "";	// 숫자형 컬럼값 문자형으로 변환
+			}
+			commissionedInqueryPeople.dataView01.beginUpdate();
+			commissionedInqueryPeople.dataView01.setItems(commissionedInqueryPeople.data01);
+			commissionedInqueryPeople.dataView01.endUpdate();
+			
+			commissionedInqueryPeople.grid01.setFocus();
+			commissionedInqueryPeople.grid01.invalidate();
+			
+			// 첫번째 Row 선택
+			commissionedInqueryPeople.grid01.setActiveCell(0, 0);
+		},
+		
+		selectList02 : function(item) {
+			
+			var ajaxOption = {
+					url : contextRoot + "/commissioned/commissioned/comprehensive/inqueryPeople/selectSubjectDetailList.do",
+					data : {
+						...item,
+						s_year			: $('#commissionedInqueryPeople').find("#s_year").val(),
+						s_gwajeongGb	: $('#commissionedInqueryPeople').find("#s_gwajeongGb").val(),
+						s_chasu			: $('#commissionedInqueryPeople').find("#s_chasu").val(),
+						s_sexCd			: $('#commissionedInqueryPeople').find("#s_sexCd").val(),
+						s_name			: $('#commissionedInqueryPeople').find("#s_name").val(),
+						s_daesangYn		: $('#commissionedInqueryPeople').find("#s_daesangYn").val(),
+						s_selGb			: $('#commissionedInqueryPeople').find("#s_selGb").val()
+					},
+					success : commissionedInqueryPeople.selectListCallback02
+				};
+				ajaxRequest(ajaxOption);
+		},
+		selectListCallback02 : function(responseData, resultList) {
+			// 그리드 초기화
+			commissionedInqueryPeople.initGrid02();
+			
+			commissionedInqueryPeople.data02 = resultList;
+			console.log("commissionedInqueryPeople.data02 : ",commissionedInqueryPeople.data02);
+			// stat, id, No. 설정
+			for (var i = 0; i < commissionedInqueryPeople.data02.length; i++){
+				commissionedInqueryPeople.data02[i].stat 	= "R";
+				commissionedInqueryPeople.data02[i].id 		= "id_" + i;
+				commissionedInqueryPeople.data02[i].no 		= i + 1;
+				commissionedInqueryPeople.data02[i].sort 	= (commissionedInqueryPeople.data02[i].sort) ? commissionedInqueryPeople.data02[i].sort + "" : "";	// 숫자형 컬럼값 문자형으로 변환
+			}
+			commissionedInqueryPeople.dataView02.beginUpdate();
+			commissionedInqueryPeople.dataView02.setItems(commissionedInqueryPeople.data02);
+			commissionedInqueryPeople.dataView02.endUpdate();
+			
+			commissionedInqueryPeople.grid02.setFocus();
+			commissionedInqueryPeople.grid02.invalidate();
+			
+			// 첫번째 Row 선택
+			commissionedInqueryPeople.grid02.setActiveCell(0, 0);
 		},
 }
 </script>

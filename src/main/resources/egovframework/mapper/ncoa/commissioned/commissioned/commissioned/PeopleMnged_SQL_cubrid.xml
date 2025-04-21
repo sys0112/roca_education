@@ -214,8 +214,8 @@
 					#{s_year},
 				</if> 
 				A.GWAJEONG_GB, A.HAKBEON,
-			   #{item.updateId}, SYSTIMESTAMP, #{item.updatePg}, #{item.updateIp},
-			   #{item.inputId}, SYSTIMESTAMP,
+			   #{updateId}, SYSTIMESTAMP, #{updatePg}, #{updateIp},
+			   #{inputId}, SYSTIMESTAMP,
 		       A.GISU, H.GWONYEOK_GB, A.HAKGUNDAN_CD,
 		       A.DAEHAK_CD, A.DAEHAK_NM,
 		       case when A.HAKJEOKSANGTAE = '12' then 'Y' else 'N' end,
@@ -247,8 +247,8 @@
 		    INPUT_ID, INPUT_DT
 		)
 		select A.NYEONDO, A.GWAJEONG_GB, A.HAKBEON,
-			   #{item.updateId}, SYSTIMESTAMP, #{item.updatePg}, #{item.updateIp},
-			   #{item.inputId}, SYSTIMESTAMP
+			   #{updateId}, SYSTIMESTAMP, #{updatePg}, #{updateIp},
+			   #{inputId}, SYSTIMESTAMP
 		  from GC_IMGWANDAESANG_M A
 		 where 1 = 1
 		   and NYEONDO = <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">

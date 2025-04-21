@@ -36,7 +36,7 @@ public class SubjectMngController {
 	
 	//평가과목 관리 화면
 	@RequestMapping(value = {"/commissioned/commissioned/comprehensive/subjectMng.do"})
-	public String registerChecklist(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
+	public String subjectMng(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
 
 		// 사용자권한 처리
 		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();

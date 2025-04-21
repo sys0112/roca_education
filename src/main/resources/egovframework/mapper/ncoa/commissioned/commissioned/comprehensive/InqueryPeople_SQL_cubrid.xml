@@ -2,7 +2,7 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
 
 <mapper namespace="commissioned.commissioned.comprehensive.inqueryPeople">
-	<!-- 대대,하군단별 리스트 가져오기 -->
+	<!-- 대대,학군단별 리스트 가져오기 -->
 	<select id="selectSubjectList" parameterType="map" resultType="egovMap">
 		select '' as PS_DAEDAE
 		      ,'전 체' as DAEDAE_NM
@@ -106,6 +106,95 @@
 			</if>
 			group by B.HAKGUNDAN_CD, D.HAKGUNDAN_NM
 			order by PS_DAEDAE
+		</if>
+	</select>
+	
+	<!-- 대대,하군단별 리스트 가져오기 -->
+	<select id="selectSubjectDetailList" parameterType="map" resultType="egovMap">
+		select A.NYEONDO
+		      ,A.GWAJEONG_GB
+		      ,A.CHASU
+		      ,A.PG_HANGMOK_CD
+		      ,B.PG_HANGMOK_NM
+		      ,DS.HAKBEON
+		      ,DS.PS_DAEDAE
+		      ,DS.SAGWAN_NO
+		      ,DS.KNAME
+		      ,DS.GISU
+		      ,DS.SEX_CD
+		      ,DS.SEX_NM
+		      ,DS.HAKGUNDAN_CD
+		      ,DS.BIRTH_DT
+		      ,DS.HAKGUNDAN_NM
+		      ,DS.DAEDAE_NM
+		      ,DS.DAESANG_YN
+		      ,'임관종합평가 대상과목' as LIST_TITLE
+		  from GC_IP_GWAMOK_M A
+		      ,GC_GWAMOK_C B
+		      ,(select A.NYEONDO
+		              ,A.GWAJEONG_GB
+		              ,A.CHASU
+		              ,A.HAKBEON
+		              ,A.PG_HANGMOK_CD
+		              ,A.PS_DAEDAE
+		              ,A.DAESANG_YN
+		              ,B.SAGWAN_NO
+		              ,B.KNAME
+		              ,B.GISU
+		              ,B.SEX_CD
+		              ,(select CODE_NM
+		                  from CS_COMMON_C Z
+		                 where Z.DAE_CD = 'CS180'
+		                   and Z.SO_CD = B.SEX_CD) as SEX_NM
+		              ,B.HAKGUNDAN_CD
+		              ,B.BIRTH_DT
+		              ,D.HAKGUNDAN_NM
+		              ,C.DAEDAE_NM
+		          from GC_IP_DAESANG_M A
+		              ,DC_HAKJEOK_M B
+		              ,AA_DAEDAE_V C
+		              ,RA_HAKGUNDAN_M D
+		         where 1 = 1
+		           and A.HAKBEON = B.HAKBEON
+		           and A.HUNRYEON_NYEONDO = C.NYEONDO
+		           and A.HUNRYEON_GWAJEONG = C.GWAJEONG_GB
+		           and A.HUNRYEON_CHASU = C.CHASU
+		           and A.PS_DAEDAE = C.DAEDAE_CD
+		           and B.HAKGUNDAN_CD = D.HAKGUNDAN_CD(+)
+		        <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
+					and A.NYEONDO = #{s_year}
+				</if>
+				<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+					and A.GWAJEONG_GB = #{s_gwajeongGb}
+				</if>
+				<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_chasu)">
+					and A.CHASU = #{s_chasu}
+				</if>
+				<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_sexCd)">
+					and B.SEX_CD = #{s_sexCd}
+				</if>
+				<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_name)">
+					and B.KNAME like #{s_name}
+				</if>
+				    and A.DAESANG_YN = 'Y'
+			    <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_daesangYn)">
+					and A.HWAKJEONG_YN = #{s_daesangYn}
+				</if>
+		           and decode(#{s_selGb}, '1', A.PS_DAEDAE, B.HAKGUNDAN_CD) = #{psDaedae}) DS
+		 where 1 = 1
+		   and A.PG_HANGMOK_CD = B.PG_HANGMOK_CD
+		   and A.NYEONDO = DS.NYEONDO(+)
+		   and A.GWAJEONG_GB = DS.GWAJEONG_GB(+)
+		   and A.CHASU = DS.CHASU(+)
+		   and A.PG_HANGMOK_CD = DS.PG_HANGMOK_CD(+)
+	    <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
+			and A.NYEONDO = #{s_year}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+			and A.GWAJEONG_GB = #{s_gwajeongGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_chasu)">
+			and A.CHASU = #{s_chasu}
 		</if>
 	</select>
 </mapper>

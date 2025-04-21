@@ -39,7 +39,7 @@ public class PlanMngController {
 	// 코드관리 화면 
 	@SuppressWarnings("unchecked")
 	@RequestMapping(value = {"/commissioned/commissioned/comprehensive/planMng.do"})
-	public String registerChecklist(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
+	public String planMng(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
 
 		// 사용자권한 처리
 		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
