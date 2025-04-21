@@ -129,7 +129,7 @@ $(document).ready(function() {
 	    		
 	    		var value =  $('#assessmentScoringMng').find("#s_hunryeonChasu").val();
 	    		var label = $("#s_hunryeonChasu option[value='" + value + "']").text();
-	    		assessmentScoringMng.hunryeonNm = label;
+	    		assessmentScoringMng.choiceValue = value;
 	        }
 		});
 
@@ -148,7 +148,10 @@ $(document).ready(function() {
 		        ,s_year      : $('#assessmentScoringMng').find("#s_year").val()
 		        ,s_gwajeongGb: $('#assessmentScoringMng').find("#s_gwajeongGb").val()
 			});
-			console.log( "22", $(this) );
+	    	
+    		var value =  $('#assessmentScoringMng').find("#s_hunryeonChasu").val();
+    		var label = $("#s_hunryeonChasu option[value='" + value + "']").text();
+    		assessmentScoringMng.choiceValue = value;
   		}
 	}); 		
 
@@ -201,6 +204,7 @@ var assessmentScoringMng = {
 	gwajeongGb : null,
 	hrName : null, 
 	snd : {},
+	choiceValue : 0,
 	List1 : {
         GWAMOK_JEOKYONG_YN: '', // 'Y' 또는 'N' 
         GWAMOK_CD: '',          // 과목 코드
@@ -445,6 +449,10 @@ var assessmentScoringMng = {
 			
 			 
 			console.log("args : ", args);
+			$('#searchScoreMngModal02').find("#hunryeonNm").val( assessmentScoringMng.hunryeonNm );
+			console.log("assessmentScoringMng.hunryeonNm  :  ", assessmentScoringMng.hunryeonNm );
+			console.log("assessmentScoringMng.s_hunryeonChasu  :  ", assessmentScoringMng.s_hunryeonChasu );
+			
 			
 			// 변경사항 반영
 			assessmentScoringMng.grid01.getEditController().commitCurrentEdit();
@@ -504,7 +512,12 @@ var assessmentScoringMng = {
 			$('#searchScoreMngModal02').find("#gwamokNm").val(item.gwamokNm);
 			$('#searchScoreMngModal02').find("#baejeom").val(item.baejeom);
 			$('#searchScoreMngModal02').find("#gwajeongGb").val(item.gwajeongGb);
-			$('#searchScoreMngModal02').find("#chasu").val(item.chasu);			
+			$('#searchScoreMngModal02').find("#chasu").val(item.chasu);
+			
+			
+			console.log("assessmentScoringMng.hunryeonNm  :  ", assessmentScoringMng.hunryeonNm );
+			
+			
 			
 			openModalPopup("searchScoreMngModal02");
 			
@@ -663,6 +676,10 @@ var assessmentScoringMng = {
 			assessmentScoringMng.data01[i].btnSearchGwamok= "검색";		// 버튼의 텍스트로 사용할 문구 설정
 			// append
 			assessmentScoringMng.data01[i].hunryeonChasu = $("#assessmentScoringMng").find("#s_hunryeonChasu").val();
+			assessmentScoringMng.hunryeonNm =  $('#s_hunryeonChasu option').eq(assessmentScoringMng.choiceValue).text() ;
+			
+			//console.log("assessmentScoringMng.data01[i]. --  : ", $('#s_hunryeonChasu option').eq(assessmentScoringMng.choiceValue).text() );
+			
 //			assessmentScoringMng.data01[i].hunryeonNm = $("#assessmentScoringMng").find("#s_hunryeonChasu").val();
 
 
