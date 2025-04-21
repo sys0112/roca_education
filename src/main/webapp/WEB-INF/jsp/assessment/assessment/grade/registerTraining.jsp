@@ -279,10 +279,10 @@
 			</div>
 		</div>
 	</div>
-	<!-- todo id name s_gwajeongGb-->
+	<!-- todo id name s_gwajeongGb
 	<div
 		class="card card-body d-flex flex-row align-items-center justify-content-center gap-4 mb-2 w-100"
-		style="overflow: visible !important; position: relative !important; z-index: 10;">
+		style="overflow: visible !important; position: relative !important; z-index: 10;" >
 		
 		<div class="col-auto d-flex align-items-center gap-2">
 			<label class="form-label text-nowrap mb-0">교육대대</label>
@@ -313,7 +313,7 @@
 			<input type="checkbox" class="form-check-input" id="yeoloeYn" name="yeoloeYn">
 			<label class="form-label text-nowrap mb-0">열외자만 보기</label>
 		</div>
-	</div>
+	</div>-->
 
 
 <!-- 	
