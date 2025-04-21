@@ -266,8 +266,8 @@
 			</div>
 		</div>
 	</div>
-	<!-- todo id name s_gwajeongGb-->
-	<div class="card card-body d-flex flex-row align-items-center justify-content-center gap-4 mb-2 w-100">
+	<!-- todo id name s_gwajeongGb
+	<div class="card card-body d-flex flex-row align-items-center justify-content-center gap-4 mb-2 w-100" hidden>
 		<div class="col-md-1 d-flex align-items-center gap-2">
 			<label class="form-label text-nowrap" style="margin-bottom: 0;">교육대대</label>
 			<select class="form-select form-select-sm w-100" name="s_psDaedae" id="s_psDaedae" title="교육대대">
@@ -298,16 +298,16 @@
 			<label class="form-label text-nowrap" style="margin-bottom: 0;">열외자만 보기</label>
 		</div>
 		<div class="col-auto">
-						<!--
+					
 			<button type="button" class="btn btn-sm btn-outline-primary w-10"
 				id="btnCandidator">
  
 				<i class="bx bx-search"></i> 조회
 
 			</button>
-				-->			
+			
 		</div>
-	</div>	
+	</div>	-->
 	
 	<!-- 학사/간부사관 등록
 	<div class="card mb-1 flex-fill">
