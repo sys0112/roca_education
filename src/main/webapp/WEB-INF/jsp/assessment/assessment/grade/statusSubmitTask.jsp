@@ -83,11 +83,17 @@
 		    <div class="card h-100">
 		      <div class="card-body d-flex flex-column h-100" style="padding: 12px;">
 		        <div class="d-flex justify-content-between align-items-center mb-1">
-		          <div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
-		          <h6 class="mb-0">과제별 성적입력현황</h6>
-		          <div class="text-danger small">상세조회하고자 하는 세부과제를 클릭하세요</div>
-		          <div class="col-sm text-end" id="rowCnt01">총 0 건</div>
-		        </div>
+				  <!-- 왼쪽 텍스트 묶음 -->
+				  <div class="d-flex align-items-center">
+				    <div class="font-14 text-primary me-2"><i class="bx bx-right-arrow"></i></div>
+				    <h6 class="mb-0 me-3">과제별 성적입력현황</h6>
+				    <div class="text-danger small">상세조회하고자 하는 세부과제를 클릭하세요</div>
+				  </div>
+				
+				  <!-- 오른쪽 건수 -->
+				  <div class="text-end" id="rowCnt01">총 0 건</div>
+				</div>
+
 		         <div id="assessmentStatusSubmitTask-myContainer01" class="d-flex flex-column flex-grow-1">
 		            <div id="assessmentStatusSubmitTask-myGrid01" class="slick-container alpine-theme" style="height: 100%;"></div>
 		          </div>

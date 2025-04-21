@@ -264,6 +264,17 @@ var assessmentReportInquerySubject = {
 	    //showPreHeaderPanel: true,		// 단일행 헤더 grouping 사용인 경우 false, 2개행 헤더인 경우 true (default: false)
 	    //preHeaderPanelHeight: 30,		// 2개행 헤더 사용하는 경우 상단 행 높이
 	},
+	options02 : {
+		editable: true,
+		enableAddRow: false,
+		enableCellNavigation: true,
+		enableColumnReorder: false,
+		forceFitColumns: true,
+		rowHeight: 30,
+		//createPreHeaderPanel: true,	// 헤더 grouping 사용하는 경우 true (default: false)
+	    //showPreHeaderPanel: true,		// 단일행 헤더 grouping 사용인 경우 false, 2개행 헤더인 경우 true (default: false)
+	    //preHeaderPanelHeight: 30,		// 2개행 헤더 사용하는 경우 상단 행 높이
+	},
 	
 	
 	//---------------------------------------------------
@@ -352,7 +363,8 @@ var assessmentReportInquerySubject = {
 	    	{ id: "allAvg", name: "전체평균", field: "allAvg", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
 	    	{ id: "gAvg", name: "권역평균", field: "gAvg", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
 	    	{ id: "hAvg", name: "학군단평균", field: "hAvg", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
-	    	{ id: "jeomsu", name: "취득점수", field: "jeomsu", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
+	    	{ id: "jeomsu", name: "취득점수", field: "jeomsu", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false }
+
 		];
 
 	    // Instantiate SlickGrid and SlickDataView

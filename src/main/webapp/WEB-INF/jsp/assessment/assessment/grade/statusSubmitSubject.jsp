@@ -408,7 +408,7 @@ var assessmentStatusSubmitSubject = {
 
 	    // Instantiate SlickGrid and SlickDataView
 	    assessmentStatusSubmitSubject.dataView02 = new Slick.Data.DataView({ inlineFilters: true });
-	    assessmentStatusSubmitSubject.grid02 = new Slick.Grid("#assessmentStatusSubmitSubject-myGrid02", assessmentStatusSubmitSubject.dataView02, assessmentStatusSubmitSubject.columns02, assessmentStatusSubmitSubject.options02);
+	    assessmentStatusSubmitSubject.grid02 = new Slick.Grid("#assessmentStatusSubmitSubject-myGrid02", assessmentStatusSubmitSubject.dataView02, assessmentStatusSubmitSubject.columns02, assessmentStatusSubmitSubject.options01);
 	    
 	    assessmentStatusSubmitSubject.grid02.onActiveCellChanged.subscribe(function (e, args) {
 	    	assessmentStatusSubmitSubject.grid02.activeRow = args.row;

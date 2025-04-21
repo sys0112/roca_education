@@ -81,7 +81,7 @@
 					<div class="row align-items-center mb-2">
 						<div class="col-sm-6 d-flex">
 							<div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
-							<div class="ms-1">과목별 성적확인현황</div>
+							<div class="ms-1">과제별 성적확인현황</div>
 						</div>
 						<div class="col-sm text-end" id="rowCnt01">총 0 건</div>
 					</div>
@@ -438,12 +438,12 @@ var assessmentStatusCheckTask = {
 	    assessmentStatusCheckTask.columns02 = [
 	    	{ id: "no", name: "No.", field: "no", minWidth: 60, cssClass: "text-center", resizable: false, sortable: false },
 	    	{ id: "daedaeNm", name: "교육대대", field: "daedaeNm", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false },
-   	        { 
- 	    	    id: "hwakjeongYn", name: "확정", field: "hwakjeongYn", width: 40, cssClass: "text-center", resizable: false, sortable: false,
- 	    	    formatter: function(row, cell, value, columnDef, dataContext) {
- 	    	        return '<input type="checkbox" class="row-checkbox" data-row="' + row + '"/>';
- 	    	    }
- 	    	},
+   	        //{ 
+ 	    	//    id: "hwakjeongYn", name: "확정", field: "hwakjeongYn", width: 40, cssClass: "text-center", resizable: false, sortable: false,
+ 	    	//    formatter: function(row, cell, value, columnDef, dataContext) {
+ 	    	//        return '<input type="checkbox" class="row-checkbox" data-row="' + row + '"/>';
+ 	    	//    }
+ 	    	//},
 	    	{ id: "allInwon", name: "전체", field: "allInwon", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, 
  	    		//editor: Slick.Editors.Text, 
  	    		columnGroup: "인원정보"	,columnGroupText: "인원정보"	,headerColspan: true },
@@ -557,7 +557,7 @@ var assessmentStatusCheckTask = {
 
 	    // Instantiate SlickGrid and SlickDataView
 	    assessmentStatusCheckTask.dataView03 = new Slick.Data.DataView({ inlineFilters: true });
-	    assessmentStatusCheckTask.grid03 = new Slick.Grid("#assessmentStatusCheckTask-myGrid03", assessmentStatusCheckTask.dataView03, assessmentStatusCheckTask.columns03, assessmentStatusCheckTask.options03);
+	    assessmentStatusCheckTask.grid03 = new Slick.Grid("#assessmentStatusCheckTask-myGrid03", assessmentStatusCheckTask.dataView03, assessmentStatusCheckTask.columns03, assessmentStatusCheckTask.options01);
 	    assessmentStatusCheckTask.grid03.setSelectionModel(new Slick.RowSelectionModel());
 
 	    // Resizer plugin for grid resizing
