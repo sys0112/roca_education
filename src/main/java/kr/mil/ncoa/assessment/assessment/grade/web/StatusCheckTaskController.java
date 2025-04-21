@@ -71,6 +71,10 @@ public class StatusCheckTaskController {
 			return resultMap;
 		}
 		
+		System.out.println("📦  paramMap: selectStatusCheckTaskList2" + paramMap);
+		System.out.println("📌 BB adminYn: " + paramMap.get("adminYn"));
+		System.out.println("📌 BB userId: " + paramMap.get("userId"));
+		
 		resultMap = statusCheckTaskService.selectStatusCheckTaskList2(paramMap);
 		
 		return resultMap;

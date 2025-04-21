@@ -26,45 +26,19 @@
 	</div>
 	<!--end breadcrumb-->
 	
-	<div class="card mb-1">
-  <div class="card-body px-3 py-2">
-    <!-- 첫 번째 줄 -->
-    <div class="row mb-2 g-2">
-      <!-- 훈련년도 -->
+	      <!-- 성명/번호 
       <div class="col-md-auto">
-        <label for="s_year" class="form-label mb-1">훈련년도</label>
-        <input type="number" class="form-control form-control-sm text-center" id="s_year" name="s_year" value="${SYSDATE.substring(0, 4)}" />
-      </div>
-
-      <!-- 과정구분 -->
-      <div class="col-md-auto">
-        <label for="s_gwajeongGb" class="form-label mb-1">과정구분</label>
-        <select class="form-select form-select-sm" name="s_gwajeongGb" id="s_gwajeongGb">
-          <option value="" disabled selected hidden>선택</option>
-        </select>
-      </div>
-      
-      <!-- 훈련명 -->
-      <div class="col-md-auto">
-        <label for="s_hunryeonChasu" class="form-label mb-1">훈련명</label>
-        <select class="form-select form-select-sm" name="s_hunryeonChasu" id="s_hunryeonChasu">
-          <option value="" disabled selected hidden>선택</option>
-        </select>
-      </div>
-
-      <!-- 과목코드 -->
-      <div class="col-md-auto">
-        <label for="s_gwamokCd" class="form-label mb-1">과목코드</label>
+        <label for="s_sagwanNo" class="form-label mb-1">성명/번호</label>
         <div class="input-group input-group-sm">
-          <input type="text" class="form-control text-center" name="s_gwamokCd" id="s_gwamokCd" />
-          <button class="btn btn-outline-secondary" type="button" id="btnSelect02">
+          <input type="text" class="form-control text-center" name="s_sagwanNo" id="s_sagwanNo" />
+          <button class="btn btn-outline-secondary" type="button" id="btnSelect04">
             <i class="bx bx-search"></i>
           </button>
-          <input type="text" class="form-control form-control-sm text-center" name="s_gwamokNm" id="s_gwamokNm">
+          <input type="text" class="form-control form-control-sm text-center" name="s_kname" id="s_kname">
         </div>
       </div>
-
-
+    </div>-->
+	
       <!-- 성명/번호 
       <div class="col-md-auto">
         <label for="s_sagwanNo" class="form-label mb-1">성명/번호</label>
@@ -77,81 +51,126 @@
         </div>
       </div>
     </div>-->
-
-    <!-- 두 번째 줄 -->
-    <div class="row align-items-end g-2">
-      <!-- 중도퇴소자  -->
-      <div class="col-md-auto">
-        <label class="form-label mb-1">중도퇴소자</label><br />
-        <div class="form-check form-check-inline">
-          <input class="form-check-input" type="radio" name="s_toesoYn" id="s_toesoYn_Y" value="Y" />
-          <label class="form-check-label" for="s_toesoYn_Y">포함</label>
-        </div>
-        <div class="form-check form-check-inline">
-          <input class="form-check-input" type="radio" name="s_toesoYn" id="s_toesoYn_N" value="N" checked />
-          <label class="form-check-label" for="s_toesoYn_N">미포함</label>
-        </div>
-      </div>
-
-	  <input type="hidden" id="s_toesoYn" name="s_toesoYn" value="">
-	  
-	  
-      <!-- 제출여부 -->
-      <div class="col-md-auto">
-        <label class="form-label mb-1">제출여부</label><br />
-        <div class="form-check form-check-inline">
-          <input class="form-check-input" type="radio" name="s_jechulYn" id="s_jechulYn_ALL"  value="" checked />
-          <label class="form-check-label" for="s_jechulYn_ALL">전체</label>
-        </div>
-        <div class="form-check form-check-inline">
-          <input class="form-check-input" type="radio" name="s_jechulYn" id="s_jechulYn_Y" value="Y" />
-          <label class="form-check-label" for="s_jechulYn_Y">제출</label>
-        </div>
-        <div class="form-check form-check-inline">
-          <input class="form-check-input" type="radio" name="s_jechulYn" id="s_jechulYn_N" value="N" />
-          <label class="form-check-label" for="s_jechulYn_N">미제출</label>
-        </div>
-      </div>
-
-		<!-- 선택된 값을 저장할 hidden input -->
-		<input type="hidden" id="s_jechulYn" name="s_jechulYn" value="">
-					
-      <!-- 대대 -->
-      <div class="col-md-auto">
-        <label for="s_psDaedae" class="form-label mb-1">대대</label>
-        <select class="form-select form-select-sm" name="s_psDaedae" id="s_psDaedae" title="대대">
-		</select>
-      </div>
-
-      <!-- 중대 -->
-      <div class="col-md-auto">
-        <label for="s_psJungdae" class="form-label mb-1">중대</label>
-        <select class="form-select form-select-sm" name="s_psJungdae" id="s_psJungdae" title="중대">
-        </select>
-      </div>
-
-      <!-- 소대 -->
-      <div class="col-md-auto">
-        <label for="s_psSodae" class="form-label mb-1">소대</label>
-        <select class="form-select form-select-sm" name="s_psSodae" id="s_psSodae" title="소대">
-        </select>
-      </div>
-
-      <!-- 버튼 -->
-      <div class="col-md-auto">
-        <div class="d-flex gap-1">
-          <button type="button" class="btn btn-sm btn-outline-primary" id="btnSelect01">
-            <i class="bx bx-search"></i> 조회
-          </button>
-          <button type="button" class="btn btn-sm btn-outline-primary" id="btnExcel01">
-            <i class="bx bx-spreadsheet"></i> 엑셀
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
 	
+	<div class="card mb-1">
+		<div class="card-body px-3 py-2">
+		  <!-- 첫 번째 줄 -->
+		  <div class="row mb-2 g-2">
+			<!-- 훈련년도 -->
+			<div class="col-md-auto">
+			  <label for="s_year" class="form-label mb-1">훈련년도</label>
+			  <input type="number" class="form-control form-control-sm text-center" id="s_year" name="s_year" value="${SYSDATE.substring(0, 4)}" />
+			</div>
+	  
+			<!-- 과정구분 -->
+			<div class="col-md-auto">
+			  <label for="s_gwajeongGb" class="form-label mb-1">과정구분</label>
+			  <select class="form-select form-select-sm" name="s_gwajeongGb" id="s_gwajeongGb">
+				<option value="" disabled selected hidden>선택</option>
+			  </select>
+			</div>
+			
+			<!-- 훈련명 -->
+			<div class="col-md-auto">
+			  <label for="s_hunryeonChasu" class="form-label mb-1">훈련명</label>
+			  <select class="form-select form-select-sm" name="s_hunryeonChasu" id="s_hunryeonChasu">
+				<option value="" disabled selected hidden>선택</option>
+			  </select>
+			</div>
+	  
+			<!-- 과목코드 -->
+			<div class="col-md-auto">
+			  <label for="s_gwamokCd" class="form-label mb-1">과목코드</label>
+			  <div class="input-group input-group-sm">
+				<input type="text" class="form-control text-center" name="s_gwamokCd" id="s_gwamokCd" />
+				<button class="btn btn-outline-secondary" type="button" id="btnSelect02">
+				  <i class="bx bx-search"></i>
+				</button>
+				<input type="text" class="form-control form-control-sm text-center" name="s_gwamokNm" id="s_gwamokNm">
+			  </div>
+			</div>
+	  
+	  
+	  
+	  
+		  <!-- 두 번째 줄 -->
+		  <div class="row align-items-end g-2">
+			<!-- 중도퇴소자  -->
+			<div class="col-md-auto">
+			  <label class="form-label mb-1">중도퇴소자</label><br />
+			  <div class="form-check form-check-inline">
+				<input class="form-check-input" type="radio" name="s_toesoYn" id="s_toesoYn_Y" value="Y" />
+				<label class="form-check-label" for="s_toesoYn_Y">포함</label>
+			  </div>
+			  <div class="form-check form-check-inline">
+				<input class="form-check-input" type="radio" name="s_toesoYn" id="s_toesoYn_N" value="N" checked />
+				<label class="form-check-label" for="s_toesoYn_N">미포함</label>
+			  </div>
+			</div>
+	  
+			<input type="hidden" id="s_toesoYn" name="s_toesoYn" value="">
+			
+			
+			<!-- 제출여부 -->
+			<div class="col-md-auto">
+			  <label class="form-label mb-1">제출여부</label><br />
+			  <div class="form-check form-check-inline">
+				<input class="form-check-input" type="radio" name="s_jechulYn" id="s_jechulYn_ALL"  value="" checked />
+				<label class="form-check-label" for="s_jechulYn_ALL">전체</label>
+			  </div>
+			  <div class="form-check form-check-inline">
+				<input class="form-check-input" type="radio" name="s_jechulYn" id="s_jechulYn_Y" value="Y" />
+				<label class="form-check-label" for="s_jechulYn_Y">제출</label>
+			  </div>
+			  <div class="form-check form-check-inline">
+				<input class="form-check-input" type="radio" name="s_jechulYn" id="s_jechulYn_N" value="N" />
+				<label class="form-check-label" for="s_jechulYn_N">미제출</label>
+			  </div>
+			</div>
+	  
+			  <!-- 선택된 값을 저장할 hidden input -->
+			  <input type="hidden" id="s_jechulYn" name="s_jechulYn" value="">
+						  
+			<!-- 대대 -->
+			<div class="col-md-auto">
+			  <label for="s_psDaedae" class="form-label mb-1">대대</label>
+			  <select class="form-select form-select-sm" name="s_psDaedae" id="s_psDaedae" title="대대">
+			  </select>
+			</div>
+	  
+			<!-- 중대 -->
+			<div class="col-md-auto">
+			  <label for="s_psJungdae" class="form-label mb-1">중대</label>
+			  <select class="form-select form-select-sm" name="s_psJungdae" id="s_psJungdae" title="중대">
+			  </select>
+			</div>
+	  
+			<!-- 소대 -->
+			<div class="col-md-auto">
+			  <label for="s_psSodae" class="form-label mb-1">소대</label>
+			  <select class="form-select form-select-sm" name="s_psSodae" id="s_psSodae" title="소대">
+			  </select>
+			</div>
+	  
+			<!-- 버튼 -->
+			<div class="col-md-auto">
+			  <div class="d-flex gap-1">
+				<button type="button" class="btn btn-sm btn-outline-primary" id="btnSelect01">
+				  <i class="bx bx-search"></i> 조회
+				</button>
+				<button type="button" class="btn btn-sm btn-outline-primary" id="btnExcel01">
+				  <i class="bx bx-spreadsheet"></i> 엑셀
+				</button>
+			  </div>
+			</div>
+		  </div>
+		</div>
+	  </div>
+	  </div>
+	  
+
+
+
 
 
 	

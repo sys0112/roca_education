@@ -85,7 +85,7 @@
 		        <div class="d-flex justify-content-between align-items-center mb-1">
 		          <div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
 		          <h6 class="mb-0">과목별 성적입력현황</h6>
-		          <div class="text-danger small">상세조회하고자 하는 세부과제를 클릭하세요</div>
+		          <div class="text-danger small ms-3">상세조회하고자 하는 세부과제를 클릭하세요</div>
 		          <div class="col-sm text-end" id="rowCnt01">총 0 건</div>
 		        </div>
 		         <div id="assessmentStatusSubmitSubject-myContainer01" class="d-flex flex-column flex-grow-1">

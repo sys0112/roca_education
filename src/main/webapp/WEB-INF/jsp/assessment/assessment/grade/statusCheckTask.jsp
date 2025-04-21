@@ -96,6 +96,7 @@
 						<div class="col-sm-6 d-flex">
 							<div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
 							<div class="ms-1">대대별 성적확인내역</div>
+							<div class="text-danger small ms-3">(상세조회할 내역을 클릭하세요)</div>
 						</div>
 					</div>
 					<div class="row align-items-center mb-2">

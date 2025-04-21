@@ -41,7 +41,7 @@
 				<div class="col-sm-auto">
 					<select class="form-select form-select-sm" name="s_hunryeonGb" id="s_hunryeonGb" title="훈련구분 선택"></select>
 				</div>
-				<div class="col-sm-1">
+				<div class="col-sm-1" style="display: none;">
 					<input type="number" size="3" maxlength="3" value="" class="form-control form-control-sm text-center" name="s_gisu" id="s_gisu" title="기수 입력" />
 				</div>
 				<div class="col-sm-auto" id="searchSub">
