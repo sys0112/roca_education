@@ -232,7 +232,7 @@
 		);
 		
 		/* 신상 입력 */
-		insert into DC_SINSANG_M( HAKBEON )  values( #{newHakbeon} );
+		insert into DC_SINSANG_M( HAKBEON, SINJANG )  values( #{newHakbeon}, #{sinjang} );
 		
 		/* 비밀번호 입력 */
 		insert into CS_PASSWORD_M(
@@ -289,6 +289,10 @@
 			 , UPDATE_IP		= #{updateIp}
 			 , GUNBEON 			= #{gunbeon}
 		where HAKBEON = #{hakbeon};
+		
+		update DC_SINSANG_M
+		   set SINJANG = #{sinjang}
+		 where HAKBEON = #{hakbeon};
 	</update>	
 
 </mapper>

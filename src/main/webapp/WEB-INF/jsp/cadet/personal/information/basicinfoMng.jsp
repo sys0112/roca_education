@@ -435,12 +435,18 @@ var cadetBasicinfoMng = {
 	    	}
 		});
 		
-		// 신규(C)인 경우 수정불가 컬럼 처리
+		// 상태에 따른 수정불가 컬럼 처리
 		cadetBasicinfoMng.grid01.onBeforeEditCell.subscribe(function (e, args) {
 	    	var item = cadetBasicinfoMng.dataView01.getItem(args.row);
 
+	    	if (args.column.field == "gwajeongGb") return false;	// 과정구분
+	    	
 	    	if (item.stat == "C") {
 	    		if (args.column.field == "sagwanNo") return false;	// 후보생번호
+	    	} else {
+	    		if (args.column.field == "kname") 			return false;	// 성명
+	    		if (args.column.field == "juminNo") 		return false;	// 주민번호
+	    		if (args.column.field == "hakjeokSangtae") 	return false;	// 학적상태
 	    	}
 		});
 	},
