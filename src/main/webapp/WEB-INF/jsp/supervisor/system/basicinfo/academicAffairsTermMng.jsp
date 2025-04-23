@@ -407,9 +407,9 @@ var supervisorAcademicAffairsTermMng = {
 			
 			// 삭제 대상건 학사력 유형명 가져오기
 			var obj = supervisorAcademicAffairsTermMng.haksaryeokYuhyeongList.filter(function(e) {
-				return e.soCd == supervisorAcademicAffairsTermMng.grid01.data.items[activeRow].haksaryeokYuhyeong;
+				return e.code == supervisorAcademicAffairsTermMng.grid01.data.items[activeRow].haksaryeokYuhyeong;
 			});
-			confirmModal.show("삭제확인", "[" + obj[0].codeNm + "] 삭제 하시겠습니까?");
+			confirmModal.show("삭제확인", "[" + obj[0].name + "] 삭제 하시겠습니까?");
 			$("#confirmModal").find(".confirm").off("click").on("click", function() {
 				var ajaxOption = {
 					url : contextRoot + "/supervisor/system/basicinfo/academicAffairsTermMng/deleteAffairsTerm.do",
