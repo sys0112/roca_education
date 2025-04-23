@@ -44,18 +44,6 @@
 $(function() {
 	// 모달 팝업 열림 이벤트
 	$("#batchTotalCourseModal").on('shown.bs.modal', function() {
-		//---------------------------------------------------
-		// 과정구분 Select 설정
-		//---------------------------------------------------
-		// 학군단
-	    $('#batchTotalCourseModal').find('#s_hakgundanCd').setCommonCodeList({
-	        url  	     : contextRoot + "/common/selectRntcList.do"
-	        ,valueField  : 'hakgundanCd'
-	        ,labelField  : 'hakgundanNm'
-	        ,sayongYn	 : 'Y'
-		    ,optionLabel : "선택"
-	      	,defaultValue: batchTotalCourseModal.paramItem.s_hakgundanCd		// 파라미터의 학군단 값으로 설정
-		});
 	});	
 	
 	// 모달 닫힘 이벤트 (modal('hide') 발생시 즉시 실행)
@@ -130,8 +118,10 @@ var batchTotalCourseModal = {
 	saveBatchCallback : function(responseData) {
 		if (responseData.resultCode == "0") {
 			alertModal.show("확인", responseData.resultMsg);
-			// 성공이므로 그리드01 재조회
-			educationTotalCourse.selectList01();
+			$("#alertModal").find(".confirm").off("click").on("click", function() {
+				// 성공이므로 그리드01 재조회
+				educationTotalCourse.selectList01();
+			});
 		} else {
 			dangerModal.show("확인", responseData.resultMsg);
 		}
