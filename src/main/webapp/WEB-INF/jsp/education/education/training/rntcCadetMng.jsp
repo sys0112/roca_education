@@ -162,7 +162,7 @@ $(document).ready(function() {
 	// 권역구분
     $('#educationRntcCadetMng').find('#s_gwonyeokGb').setCommonCodeList({
 	     daeCd       : 'RA010'
-	    ,optionLabel : "전체"
+	    ,optionLabel : "권역 선택"
 	    ,callbackFunc : function() {
 	    	// 학군단 훈육관인 경우
 	    	if ("${LoginUserVO.rntcYn}" == "Y") {
@@ -178,7 +178,7 @@ $(document).ready(function() {
         ,labelField  : 'hakgundanNm'
         //,s_gwonyeokGb: $('#educationRntcCadetMng').find("#s_gwonyeokGb").val()
         ,sayongYn	 : "Y"
-	    ,optionLabel : "선택"
+	    ,optionLabel : "학군단 선택"
 	    ,callbackFunc : function() {
 	    	// 학군단 훈육관인 경우
 	    	if ("${LoginUserVO.rntcYn}" == "Y") {
@@ -193,7 +193,7 @@ $(document).ready(function() {
 	           	,valueField   : 'hakgundanCdSub'
 	           	,labelField   : 'hakgundanNmSub'
 	           	,s_hakgundanCd: item.s_hakgundanCd
-		   	    ,optionLabel  : "선택"
+		   	    ,optionLabel  : "분리학군단 선택"
 	   		    ,callbackFunc : function() {
 	   				// 분리학군단 데이터 그디르 SelectBox 변수에 할당
 	   				educationRntcCadetMng.hakgundanCdSubList = params.dataList;
@@ -212,7 +212,7 @@ $(document).ready(function() {
     $('#educationRntcCadetMng').find('#s_ipgyoSangtae').setCommonCodeList({
 	     daeCd       : 'EE050'
 	    ,sayongYn	 : 'Y'
-	    ,optionLabel : "전체"
+	    ,optionLabel : "입교상태 선택"
 	});
 
 	//---------------------------------------------------
@@ -279,7 +279,7 @@ $(document).ready(function() {
 	        ,labelField  : 'hakgundanNm'
 	        ,sayongYn	 : "Y"
 	        ,s_gwonyeokGb: $('#educationRntcCadetMng').find("#s_gwonyeokGb").val()
-		    ,optionLabel : "전체"
+		    ,optionLabel : "학군단 선택"
 		});
 	});
 	// 검색조건: 학군단 변경

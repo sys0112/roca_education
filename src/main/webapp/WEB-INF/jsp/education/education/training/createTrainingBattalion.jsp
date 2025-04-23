@@ -184,7 +184,7 @@ $(document).ready(function() {
    			            ,s_year		 : $('#educationCreateTrainingBattalion').find("#s_year").val()
    			            ,s_gwajeongGb: $('#educationCreateTrainingBattalion').find("#s_gwajeongGb").val()
    			            ,s_chasu	 : $('#educationCreateTrainingBattalion').find("#s_chasu").val()
-	   			 	    ,optionLabel : "전체"
+	   			 	    ,optionLabel : "편성대대 선택"
 	    	    	});
 	    	    }
 	    	});
@@ -197,7 +197,7 @@ $(document).ready(function() {
         ,s_gwajeongGb: $('#educationCreateTrainingBattalion').find("#s_gwajeongGb").val()
         ,s_chasu	 : $('#educationCreateTrainingBattalion').find("#s_chasu").val()
         ,s_psDaedae	 : $('#educationCreateTrainingBattalion').find("#s_psDaedae").val()
-		,optionLabel : "전체"
+		,optionLabel : "편성중대 선택"
 	});
 
 	//---------------------------------------------------
@@ -248,7 +248,7 @@ $(document).ready(function() {
             ,s_year		 : $('#educationCreateTrainingBattalion').find("#s_year").val()
             ,s_gwajeongGb: $('#educationCreateTrainingBattalion').find("#s_gwajeongGb").val()
             ,s_chasu	 : $('#educationCreateTrainingBattalion').find("#s_chasu").val()
-	 	    ,optionLabel : "전체"
+	 	    ,optionLabel : "편성대대 선택"
 		});
 	});
 	// 검색조건: 편성대대 변경
@@ -263,7 +263,7 @@ $(document).ready(function() {
 	        ,s_gwajeongGb: $('#educationCreateTrainingBattalion').find("#s_gwajeongGb").val()
 	        ,s_chasu	 : $('#educationCreateTrainingBattalion').find("#s_chasu").val()
 	        ,s_psDaedae	 : $('#educationCreateTrainingBattalion').find("#s_psDaedae").val()
-			,optionLabel : "전체"
+			,optionLabel : "편성중대 선택"
 		});
 	});
 

@@ -97,7 +97,7 @@ $(document).ready(function() {
     $('#educationCurriculumMng').find('#s_gwajeongGb').setCommonCodeList({
 	     daeCd  	 : 'DC010'
 	    ,item02 	 : "Y"
-	    ,optionLabel : "전체"
+	    ,optionLabel : "과정구분 선택"
 	});
 
 	//---------------------------------------------------

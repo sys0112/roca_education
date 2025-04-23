@@ -145,7 +145,7 @@ $(document).ready(function() {
 	            ,labelField  : 'hunryeonNm'
 	            ,s_year		 : $('#educationTotalCourse').find("#s_year").val()
 	            ,s_gwajeongGb: $('#educationTotalCourse').find("#s_gwajeongGb").val()
-	    	    ,optionLabel : "전체"
+	    	    ,optionLabel : "훈련명 선택"
 	    	    ,callbackFunc : function() {
 	    	    	// 훈련기간인 경우
 	    	    	if ("${trainingSchedule.curYn}" == "Y") $('#educationTotalCourse').find('#s_chasu').val("${trainingSchedule.curChasu}");
@@ -156,7 +156,7 @@ $(document).ready(function() {
 	// 권역구분
     $('#educationTotalCourse').find('#s_gwonyeokGb').setCommonCodeList({
 	     daeCd       : 'RA010'
-	    ,optionLabel : "전체"
+	    ,optionLabel : "권역 선택"
 	    ,callbackFunc : function() {
 	    	// 학군단 훈육관인 경우
 	    	if ("${LoginUserVO.rntcYn}" == "Y") {
@@ -172,7 +172,7 @@ $(document).ready(function() {
         ,labelField  : 'hakgundanNm'
         ,s_gwonyeokGb: $('#educationTotalCourse').find("#s_gwonyeokGb").val()
         ,sayongYn	 : "Y"
-	    ,optionLabel : "전체"
+	    ,optionLabel : "학군단 선택"
 	    ,callbackFunc : function() {
 	    	// 학군단 훈육관인 경우
 	    	if ("${LoginUserVO.rntcYn}" == "Y") {
@@ -185,7 +185,7 @@ $(document).ready(function() {
     $('#educationTotalCourse').find('#s_ipgyoSangtae').setCommonCodeList({
 	     daeCd       : 'EE050'
 	    ,sayongYn	 : 'Y'
-	    ,optionLabel : "전체"
+	    ,optionLabel : "입교상태 선택"
 	});
 
 	//---------------------------------------------------
@@ -256,7 +256,7 @@ $(document).ready(function() {
 	        ,valueField  : 'hakgundanCd'
 	        ,labelField  : 'hakgundanNm'
 	        ,s_gwonyeokGb: $('#educationTotalCourse').find("#s_gwonyeokGb").val()
-		    ,optionLabel : "전체"
+		    ,optionLabel : "학군단 선택"
 		});
 	});
 	// 검색조건: 학군단 변경

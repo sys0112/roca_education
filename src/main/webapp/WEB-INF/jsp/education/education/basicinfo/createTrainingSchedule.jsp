@@ -100,7 +100,7 @@ $(document).ready(function() {
     $('#educationCreateTrainingSchedule').find('#s_hunryeonGb').setCommonCodeList({
 	     daeCd       : 'EE020'
 	    ,sayongYn	 : 'Y'
-	    ,optionLabel : "전체"
+	    ,optionLabel : "훈련구분 선택"
 	});
 
 	//---------------------------------------------------

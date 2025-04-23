@@ -198,14 +198,14 @@ $(document).ready(function() {
     $('#educationFormTrainingBattalion').find('#s_haknyeon').setCommonCodeList({
 	     daeCd       : 'DC040'
 	    ,sayongYn	 : 'Y'
-	    ,optionLabel : "전체"
+	    ,optionLabel : "학년 선택"
 	    ,callbackFunc : function() {
 	    }
 	});
 	// 권역구분
     $('#educationFormTrainingBattalion').find('#s_gwonyeokGb').setCommonCodeList({
 	     daeCd       : 'RA010'
-	    ,optionLabel : "전체"
+	    ,optionLabel : "권역 선택"
 	    ,callbackFunc : function() {
 	    }
 	});
@@ -216,7 +216,7 @@ $(document).ready(function() {
         ,labelField  : 'hakgundanNm'
         ,s_gwonyeokGb: $('#educationFormTrainingBattalion').find("#s_gwonyeokGb").val()
 	    ,sayongYn	 : 'Y'
-	    ,optionLabel : "전체"
+	    ,optionLabel : "학군단 선택"
 	    ,callbackFunc : function() {
 	    }
 	});
@@ -279,7 +279,7 @@ $(document).ready(function() {
             ,s_year		 : $('#educationFormTrainingBattalion').find("#s_year").val()
             ,s_gwajeongGb: $('#educationFormTrainingBattalion').find("#s_gwajeongGb").val()
             ,s_chasu	 : $('#educationFormTrainingBattalion').find("#s_chasu").val()
-	 	    ,optionLabel : "선택"
+	 	    ,optionLabel : "대대 선택"
 		});
 	});
 	// 검색조건: 권역구분 변경
@@ -291,7 +291,7 @@ $(document).ready(function() {
 	        ,labelField  : 'hakgundanNm'
 	        ,sayongYn	 : "Y"
 	        ,s_gwonyeokGb: $('#educationFormTrainingBattalion').find("#s_gwonyeokGb").val()
-		    ,optionLabel : "전체"
+		    ,optionLabel : "학군단 선택"
 		});
 	});
 	// 검색조건: 학군단 변경

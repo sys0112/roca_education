@@ -87,7 +87,7 @@ $(document).ready(function() {
     $('#educationCodeMng').find('#s_gwamokGb').setCommonCodeList({
 	     daeCd       : 'AA010'
 	    ,sayongYn	 : 'Y'
-	    ,optionLabel : "전체"
+	    ,optionLabel : "과목구분 선택"
 	});
 
 	//---------------------------------------------------

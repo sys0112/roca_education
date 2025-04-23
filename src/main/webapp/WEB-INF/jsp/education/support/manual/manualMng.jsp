@@ -118,7 +118,7 @@ $(document).ready(function() {
     $('#educationManualMng').find('#s_gyobeomGb').setCommonCodeList({
 	     daeCd       : 'ES010'
 	    ,sayongYn	 : 'Y'
-	    ,optionLabel : "전체"
+	    ,optionLabel : "교범구분 선택"
 	});
 	// 교범분류
     $('#educationManualMng').find('#s_gyobeomBunryuCd').setCommonCodeList({
@@ -126,13 +126,13 @@ $(document).ready(function() {
         ,valueField  : 'gyobeomBunryuCd'
         ,labelField  : 'gyobeomBunryuNm'
         ,s_gyobeomGb : $('#educationManualMng').find("#s_gyobeomGb").val()
-	    ,optionLabel : "전체"
+	    ,optionLabel : "교범분류 선택"
 	});
 	// 교범상태
     $('#educationManualMng').find('#s_jaryoSangtae').setCommonCodeList({
 	     daeCd       : 'ES210'
 	    ,sayongYn	 : 'Y'
-	    ,optionLabel : "전체"
+	    ,optionLabel : "교범상태 선택"
 	});
 
 	//---------------------------------------------------
@@ -151,7 +151,7 @@ $(document).ready(function() {
 	        ,valueField  : 'gyobeomBunryuCd'
 	        ,labelField  : 'gyobeomBunryuNm'
 	        ,s_gyobeomGb : $('#educationManualMng').find("#s_gyobeomGb").val()
-		    ,optionLabel : "전체"
+		    ,optionLabel : "교범분류 선택"
 		});
 	});
 	

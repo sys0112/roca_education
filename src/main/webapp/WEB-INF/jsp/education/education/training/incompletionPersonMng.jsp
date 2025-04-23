@@ -149,7 +149,7 @@ $(document).ready(function() {
     $('#educationIncompletionPersonMng').find('#s_hunryeonGb').setCommonCodeList({
 	     daeCd       : 'EE020'
 	    ,sayongYn	 : 'Y'
-	    ,optionLabel : "선택"
+	    ,optionLabel : "훈련구분 선택"
 	    ,callbackFunc : function() {
 	    }
 	});
@@ -159,7 +159,7 @@ $(document).ready(function() {
         ,valueField  : 'hakgundanCd'
         ,labelField  : 'hakgundanNm'
         ,s_gwonyeokGb: $('#educationIncompletionPersonMng').find("#s_gwonyeokGb").val()
-	    ,optionLabel : "전체"
+	    ,optionLabel : "학군단 선택"
 	    ,callbackFunc : function() {
 	    	// 학군단 훈육관인 경우
 	    	if ("${LoginUserVO.rntcYn}" == "Y") {
@@ -194,7 +194,7 @@ $(document).ready(function() {
            	,s_year		 : item.s_year
            	,s_gwajeongGb: item.s_gwajeongGb
            	,s_hunryeonGb: item.s_hunryeonGb
-	   	    ,optionLabel : "선택"
+	   	    ,optionLabel : "훈련명 선택"
    		    ,callbackFunc : function() {
    		    }
 		};
@@ -225,7 +225,7 @@ $(document).ready(function() {
            	,s_year		 : item.s_year
            	,s_gwajeongGb: item.s_gwajeongGb
            	,s_hunryeonGb: item.s_hunryeonGb
-	   	    ,optionLabel : "선택"
+	   	    ,optionLabel : "훈련명 선택"
    		    ,callbackFunc : function() {
    		    }
 		};
@@ -248,7 +248,7 @@ $(document).ready(function() {
            	,s_year		 : item.s_year
            	,s_gwajeongGb: item.s_gwajeongGb
            	,s_hunryeonGb: item.s_hunryeonGb
-	   	    ,optionLabel : "선택"
+	   	    ,optionLabel : "훈련명 선택"
    		    ,callbackFunc : function() {
    		    }
 		};

@@ -159,12 +159,12 @@ $(document).ready(function() {
     $('#educationEnrollCourse').find('#s_hunryeonGb').setCommonCodeList({
 	     daeCd       : 'EE020'
 	    ,sayongYn	 : 'Y'
-	    ,optionLabel : "전체"
+	    ,optionLabel : "훈련구분 선택"
 	});
 	// 권역구분
     $('#educationEnrollCourse').find('#s_gwonyeokGb').setCommonCodeList({
 	     daeCd       : 'RA010'
-	    ,optionLabel : "전체"
+	    ,optionLabel : "권역구분 선택"
 	    ,callbackFunc : function() {
 	    	// 학군단 훈육관인 경우
 	    	if ("${LoginUserVO.rntcYn}" == "Y") {
@@ -179,7 +179,7 @@ $(document).ready(function() {
         ,valueField  : 'hakgundanCd'
         ,labelField  : 'hakgundanNm'
         ,s_gwonyeokGb: $('#educationEnrollCourse').find("#s_gwonyeokGb").val()
-	    ,optionLabel : "전체"
+	    ,optionLabel : "학군단 선택"
 	    ,callbackFunc : function() {
 	    	// 학군단 훈육관인 경우
 	    	if ("${LoginUserVO.rntcYn}" == "Y") {
@@ -218,7 +218,7 @@ $(document).ready(function() {
 	        ,valueField  : 'hakgundanCd'
 	        ,labelField  : 'hakgundanNm'
 	        ,s_gwonyeokGb: $('#educationEnrollCourse').find("#s_gwonyeokGb").val()
-		    ,optionLabel : "전체"
+		    ,optionLabel : "학군단 선택"
 		});
 	});
 	// 검색조건: 학군단 변경

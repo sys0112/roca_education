@@ -133,26 +133,26 @@ $(document).ready(function() {
     $('#educationApproveBorrowManual').find('#s_gyobeomGb').setCommonCodeList({
 	     daeCd       : 'ES010'
 	    ,sayongYn	 : 'Y'
-	    ,optionLabel : "전체"
+	    ,optionLabel : "교범구분 선택"
 	});
 	// 과정구분
     $('#educationApproveBorrowManual').find('#s_gwajeongGb').setCommonCodeList({
 	     daeCd       : 'DC010'
 	    ,sayongYn	 : 'Y'
 	    ,item02	 	 : 'Y'
-	    ,optionLabel : "전체"
+	    ,optionLabel : "과정구분 선택"
 	});
 	// 통제구분
     $('#educationApproveBorrowManual').find('#s_tongjeGb').setCommonCodeList({
 	     daeCd       : 'ES220'
 	    ,sayongYn	 : 'Y'
-	    ,optionLabel : "전체"
+	    ,optionLabel : "통제구분 선택"
 	});
 	// 대여상태
     $('#educationApproveBorrowManual').find('#s_daeyeoSangtae').setCommonCodeList({
 	     daeCd       : 'ES230'
 	    ,sayongYn	 : 'Y'
-	    ,optionLabel : "전체"
+	    ,optionLabel : "대여상태 선택"
 	});
 
 	//---------------------------------------------------

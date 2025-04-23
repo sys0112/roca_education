@@ -87,7 +87,7 @@ $(document).ready(function() {
     $('#educationRegistManualClass').find('#s_gyobeomGb').setCommonCodeList({
 	     daeCd       : 'ES010'
 	    ,sayongYn	 : 'Y'
-	    ,optionLabel : "전체"
+	    ,optionLabel : "교범구분 선택"
 	});
 
 	//---------------------------------------------------

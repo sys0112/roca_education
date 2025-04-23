@@ -153,13 +153,13 @@ $(document).ready(function() {
 	     daeCd       : 'DC010'
 	    ,sayongYn	 : 'Y'
 	    ,item02	 	 : 'Y'
-	    ,optionLabel : "전체"
+	    ,optionLabel : "과정구분 선택"
 	});
 	// 진행상태
     $('#educationApproveEquipment').find('#s_jinhaengSangtae').setCommonCodeList({
 	     daeCd       : 'ES120'
 	    ,sayongYn	 : 'Y'
-	    ,optionLabel : "전체"
+	    ,optionLabel : "진행상태 선택"
 	});
 
 	//---------------------------------------------------
@@ -169,7 +169,7 @@ $(document).ready(function() {
     $('#educationApproveEquipment').find('#s_jechulGb').setCommonCodeList({
 	     daeCd       : 'ES120'
 	    ,sayongYn	 : 'Y'
-	    ,optionLabel : "선택"
+	    ,optionLabel : "승인구분 선택"
 	    ,callbackFunc : function() {
 	    	// 불출(04), 반납(05) 제거
 	    	$('#educationApproveEquipment').find('#s_jechulGb option[value=04]').remove();

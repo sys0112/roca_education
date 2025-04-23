@@ -119,7 +119,7 @@ $(document).ready(function() {
     $('#educationCode').find('#s_jangbiGb').setCommonCodeList({
 	     daeCd       : 'ES020'
 	    ,sayongYn	 : 'Y'
-	    ,optionLabel : "전체"
+	    ,optionLabel : "장비구분 선택"
 	    ,callbackFunc : function() {
 	    	// 장비분류 select 설정
 		    $('#educationCode').find('#s_jangbiBunryuCd').setCommonCodeList({
@@ -127,7 +127,7 @@ $(document).ready(function() {
 		        ,valueField  : 'jangbiBunryuCd'
 		        ,labelField  : 'jangbiBunryuNm'
 		        ,s_jangbiGb	 : $('#educationCode').find("#s_jangbiGb").val()
-			    ,optionLabel : "전체"
+			    ,optionLabel : "장비분류 선택"
 			});
 	    }
 	});
@@ -153,7 +153,7 @@ $(document).ready(function() {
 	        ,valueField  : 'jangbiBunryuCd'
 	        ,labelField  : 'jangbiBunryuNm'
 	        ,s_jangbiGb	 : $('#educationCode').find("#s_jangbiGb").val()
-		    ,optionLabel : "전체"
+		    ,optionLabel : "장비분류 선택"
 		});
 	});
 

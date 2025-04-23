@@ -148,13 +148,13 @@ $(document).ready(function() {
 	     daeCd       : 'DC010'
 	    ,sayongYn	 : 'Y'
 	    ,item02	 	 : 'Y'
-	    ,optionLabel : "전체"
+	    ,optionLabel : "과정구분 선택"
 	});
 	// 진행상태
     $('#educationSubmitEquipment').find('#s_jinhaengSangtae').setCommonCodeList({
 	     daeCd       : 'ES120'
 	    ,sayongYn	 : 'Y'
-	    ,optionLabel : "전체"
+	    ,optionLabel : "진행상태 선택"
 	    ,defaultValue: "02"	// 승인
 	});
 

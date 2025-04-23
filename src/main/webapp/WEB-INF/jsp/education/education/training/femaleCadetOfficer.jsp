@@ -123,7 +123,7 @@ $(document).ready(function() {
 	            ,labelField  : 'hunryeonNm'
 	            ,s_year		 : $('#educationFemaleCadetOfficer').find("#s_year").val()
 	            ,s_gwajeongGb: $('#educationFemaleCadetOfficer').find("#s_gwajeongGb").val()
-	    	    ,optionLabel : "전체"
+	    	    ,optionLabel : "훈련명 선택"
 	    	    ,callbackFunc : function() {
 	    	    	// 훈련기간인 경우
 	    	    	if ("${trainingSchedule.curYn}" == "Y") $('#educationFemaleCadetOfficer').find('#s_chasu').val("${trainingSchedule.curChasu}");
