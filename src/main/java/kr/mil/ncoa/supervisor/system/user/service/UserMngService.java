@@ -125,6 +125,14 @@ public class UserMngService {
 				
 				// 신규(C)인 경우 임시폴더의 파일 체크하여 파일 이동
 				if ("C".equals(paramMapList.get(i).get("stat"))) {
+					// 사용자ID 중복 체크
+					resultCount = commonDao.selectOne(SQLNAMESPACE, "checkCount", paramMapList.get(i));
+					if (resultCount > 0) {
+						resultMap.put("resultCode", "-1");
+						resultMap.put("resultMsg" , "[" + paramMapList.get(i).get("userId") + "] 이미 사용중인 아이디입니다.");
+						return resultMap;
+					}
+
 					// 사인 파일ID 있는 경우
 					String userSignFileId = paramMapList.get(i).get("userSignFileId").toString();
 					if (StringUtil.isNotEmpty(userSignFileId)) {
@@ -139,7 +147,6 @@ public class UserMngService {
 			            FileHelper.deleteFileDays(newFileVO.getFileStreCours(), 1);
 					}
 				} else {	// 수정인 경우
-					System.err.println("-1");
 					// 사인 파일ID 변경되었으면 임시폴더의 파일 실제 폴더로 이동
 					String userSignFileId = paramMapList.get(i).get("userSignFileId").toString();
 					System.err.println("0");

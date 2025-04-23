@@ -135,11 +135,18 @@
 		 where USER_ID = #{userId};
 		 
 		delete from CS_PASSWORD_M
-		 where USER_ID = ::List1.USER_ID;
+		 where USER_ID = #{userId};
 		 
-		delete from cs_usermenu_m where user_id=#{userId};
-		delete from cs_userrole_m where user_id=#{userId};
+		delete from cs_usermenu_m where user_id = #{userId};
+		delete from cs_userrole_m where user_id = #{userId};
 	</delete>	
+
+	<!-- ID 사용중 체크 -->
+	<select id="checkCount" parameterType="map" resultType="int">
+		select count(*)
+		  from CS_USER_M
+		 where USER_ID = #{userId}
+	</select>
 
 	<!-- 사용자 저장 -->
 	<update id="saveUser" parameterType="map">
