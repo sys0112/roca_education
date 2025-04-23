@@ -380,6 +380,7 @@ var educationBoard${boardInfo.boardGb} = {
 	    		// 상세보기 팝업
 	    		//---------------------------------------------------
 	    		item.openWin = "detailEducationBoard${boardInfo.boardGb}Modal";
+	    		item.stat = "R";
 	    		
 	    		// 파라미터 설정
 	    		checkPassword${boardInfo.boardGb}Modal.paramItem = item;
@@ -495,15 +496,40 @@ var educationBoard${boardInfo.boardGb} = {
 			var activePage = educationBoard${boardInfo.boardGb}.pagination01.getCurrentPage();
 			var activeRow = educationBoard${boardInfo.boardGb}.grid01.activeRow + (educationBoard${boardInfo.boardGb}.pagination01._options.itemsPerPage * (educationBoard${boardInfo.boardGb}.pagination01.getCurrentPage() - 1));
 			
-			confirmModal.show("삭제확인", "해당 게시글을 삭제 하시겠습니까?");
-			$("#confirmModal").find(".confirm").off("click").on("click", function() {
-				var ajaxOption = {
-					url : contextRoot + "/education/education/education/educationBoard/deleteBoard.do",
-					data : educationBoard${boardInfo.boardGb}.grid01.data.items[activeRow],
-					success : educationBoard${boardInfo.boardGb}.deleteCallback01
-				};
-				ajaxRequest(ajaxOption);
-			});
+    		// 파라미터 설정
+    		var item = educationBoard${boardInfo.boardGb}.dataView01.getItem(activeRow);
+    		item.stat = "D";
+    		checkPassword${boardInfo.boardGb}Modal.paramItem = item;
+    		detailEducationBoard${boardInfo.boardGb}Modal.paramItem = item;
+
+    		// 비밀글 여부에 따라 처리
+    		if (item.bimilNo) {
+	    		// 비밀번호 확인 모달 열기
+	    		openModalPopup("checkPassword${boardInfo.boardGb}Modal");
+				$("#checkPassword${boardInfo.boardGb}Modal").find(".confirm").off("click").on("click", function() {
+					if (!checkPassword${boardInfo.boardGb}Modal.confirm()) return;
+					
+					confirmModal.show("삭제확인", "해당 게시글을 삭제 하시겠습니까?");
+					$("#confirmModal").find(".confirm").off("click").on("click", function() {
+						var ajaxOption = {
+							url : contextRoot + "/education/education/education/educationBoard/deleteBoard.do",
+							data : educationBoard${boardInfo.boardGb}.grid01.data.items[activeRow],
+							success : educationBoard${boardInfo.boardGb}.deleteCallback01
+						};
+						ajaxRequest(ajaxOption);
+					});
+				});
+    		} else {
+    			confirmModal.show("삭제확인", "해당 게시글을 삭제 하시겠습니까?");
+    			$("#confirmModal").find(".confirm").off("click").on("click", function() {
+    				var ajaxOption = {
+    					url : contextRoot + "/education/education/education/educationBoard/deleteBoard.do",
+    					data : educationBoard${boardInfo.boardGb}.grid01.data.items[activeRow],
+    					success : educationBoard${boardInfo.boardGb}.deleteCallback01
+    				};
+    				ajaxRequest(ajaxOption);
+    			});
+    		}
 		}
 	},
 	deleteCallback01 : function(responseData) {

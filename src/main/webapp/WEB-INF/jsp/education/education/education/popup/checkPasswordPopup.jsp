@@ -68,12 +68,12 @@ var checkPassword${boardInfo.boardGb}Modal = {
 	//---------------------------------------------------
 	// 파라미터 저장 변수
 	//---------------------------------------------------
-	paramItem : null,
+	paramItem : {},
 
 	//---------------------------------------------------
 	// 리턴값 저장 변수
 	//---------------------------------------------------
-	returnItem : null,
+	returnItem : {},
 		
 	//---------------------------------------------------
 	// 리턴값 설정
@@ -114,11 +114,16 @@ var checkPassword${boardInfo.boardGb}Modal = {
 		};
 		
 		if (!formValid(form)) {
-			return;
+			return false;
 		}
 
-		// 상세보기 모달 열기
-		openModalPopup(checkPassword${boardInfo.boardGb}Modal.paramItem.openWin);
+		if (checkPassword${boardInfo.boardGb}Modal.paramItem.stat == "D") {
+			closeModalPopup("checkPassword${boardInfo.boardGb}Modal");
+			return true;
+		} else {
+			// 상세보기 모달 열기
+			openModalPopup(checkPassword${boardInfo.boardGb}Modal.paramItem.openWin);
+		}
 		
 		closeModalPopup("checkPassword${boardInfo.boardGb}Modal");
 	},
@@ -131,8 +136,8 @@ var checkPassword${boardInfo.boardGb}Modal = {
 		$("#checkPassword${boardInfo.boardGb}Modal").find("#password").removeClass("is-valid is-invalid");
 		$("#checkPassword${boardInfo.boardGb}Modal").find("#oldPassword").val("");
 		$("#checkPassword${boardInfo.boardGb}Modal").find("#password").val("");
-		checkPassword${boardInfo.boardGb}Modal.paramItem = null;
-		checkPassword${boardInfo.boardGb}Modal.returnItem = null;
+		checkPassword${boardInfo.boardGb}Modal.paramItem = {};
+		checkPassword${boardInfo.boardGb}Modal.returnItem = {};
 	}
 };
 	
