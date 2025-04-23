@@ -74,7 +74,7 @@ public class TraineeMngService {
 			paramMap.put("updatePg", EgovHttpRequestHelper.getRequestURI());
 			
 			// 저장 처리 
-			resultCount = commonDao.insert(SQLNAMESPACE, "createSugang", paramMap);
+			//resultCount = commonDao.insert(SQLNAMESPACE, "createSugang", paramMap);
 			resultCount = commonDao.insert(SQLNAMESPACE, "createSugangIsu", paramMap);
 			if (resultCount > 0) {
 				resultMap.put("resultCode", "0");

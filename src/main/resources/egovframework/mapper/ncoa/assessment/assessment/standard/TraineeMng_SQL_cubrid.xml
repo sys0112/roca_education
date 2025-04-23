@@ -217,7 +217,62 @@
 			                      and Z.HAKBEON = A.HAKBEON)
 			   and nvl(A.IPGYO_SANGTAE, '01') = '10'
 			   and nvl(A.GWAMOK_ISU_YN, 'N') = 'N'
-			   and A.WITAK_YN = 'N'
+			   and A.WITAK_YN = 'N';
+			   
+			   insert into AA_SUGANG_M
+		(
+		    NYEONDO, GWAJEONG_GB, CHASU,
+		    GWAMOK_CD, GWAJE_CD, SEBU_GWAJE_CD, HAKBEON,
+		    UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
+		    INPUT_ID, INPUT_DT, HWAKJEONG_YN, LAST_HWAKJEONG_YN
+		)
+		select A.NYEONDO
+		      ,A.GWAJEONG_GB
+		      ,A.CHASU
+		      ,B.GWAMOK_CD
+		      ,B.GWAJE_CD
+		      ,B.SEBU_GWAJE_CD
+		      ,A.HAKBEON
+		      ,#{updateId}
+		      ,SYSTIMESTAMP
+		      ,#{updatePg}
+		      ,#{updateIp}
+		      ,#{inputId}
+		      ,SYSTIMESTAMP
+		      ,'N' as HWAKJEONG_YN
+		      ,'N' as LAST_HWAKJEONG_YN
+		  from AA_HUNRYEON_DAESANG_M A
+		       join AA_SEBUGWAJE_M B on A.NYEONDO = B.NYEONDO and A.GWAJEONG_GB = B.GWAJEONG_GB and A.CHASU = B.CHASU
+		       join AA_GAESEOLGWAMOK_M C on A.NYEONDO = C.NYEONDO and A.GWAJEONG_GB = C.GWAJEONG_GB and A.CHASU = C.CHASU and B.GWAMOK_CD = C.GWAMOK_CD
+		 where 1 = 1
+		    <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
+				and A.NYEONDO = #{s_year}
+			</if>
+			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+				and A.GWAJEONG_GB = #{s_gwajeongGb}
+			</if>
+			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
+				and A.CHASU = #{s_hunryeonChasu}
+			</if>
+		   and exists (select *
+		   				 from AA_GWAMOK_ISU_M Z
+		                    where Z.NYEONDO = A.NYEONDO
+		                      and Z.GWAJEONG_GB = A.GWAJEONG_GB
+		                      and Z.CHASU = A.CHASU
+		                      and Z.GWAMOK_CD = B.GWAMOK_CD
+		                      and Z.HAKBEON = A.HAKBEON)
+		   and not exists (select *
+		                     from AA_SUGANG_M Z
+		                    where Z.NYEONDO = A.NYEONDO
+		                      and Z.GWAJEONG_GB = A.GWAJEONG_GB
+		                      and Z.CHASU = A.CHASU
+		                      and Z.GWAMOK_CD = B.GWAMOK_CD
+		                      and Z.GWAJE_CD = B.GWAJE_CD
+		                      and Z.SEBU_GWAJE_CD = B.SEBU_GWAJE_CD
+		                      and Z.HAKBEON = A.HAKBEON)
+		   and nvl(A.IPGYO_SANGTAE, '01') = '10'
+		   and nvl(A.GWAMOK_ISU_YN, 'N') = 'Y'
+		   and A.WITAK_YN = 'N';
 	</insert>
 	<insert id="createSugang" parameterType="map">
 	   insert into AA_SUGANG_M

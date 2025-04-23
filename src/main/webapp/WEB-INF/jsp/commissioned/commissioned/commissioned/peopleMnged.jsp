@@ -839,5 +839,18 @@ var commissionedPeopleMnged = {
 			dangerModal.show("확인", responseData.resultMsg);
 		}
 	},
+	
+	//--------------------------------------------------- 
+	// Excel 저장
+	//---------------------------------------------------
+	excel01 : function() {
+		if (commissionedPeopleMnged.grid01.data.items.length == 0) {
+			warningModal.show("확인", "저장할 데이터가 없습니다.");
+		} else {
+						
+			exportExcelForGrid("수료대상자 목록", commissionedPeopleMnged.grid01.getColumns(), commissionedPeopleMnged.dataView01.getItems(), commissionedPeopleMnged.menuInfo);
+		
+		}
+	},
 }
 </script>
