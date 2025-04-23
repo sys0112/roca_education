@@ -848,7 +848,7 @@ var commissionedPeopleMnged = {
 			warningModal.show("확인", "저장할 데이터가 없습니다.");
 		} else {
 						
-			exportExcelForGrid("수료대상자 목록", commissionedPeopleMnged.grid01.getColumns(), commissionedPeopleMnged.dataView01.getItems(), commissionedPeopleMnged.menuInfo);
+			exportExcelForGrid("임관대상자 목록", commissionedPeopleMnged.grid01.getColumns(), commissionedPeopleMnged.dataView01.getItems(), commissionedPeopleMnged.menuInfo);
 		
 		}
 	},
