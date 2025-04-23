@@ -227,40 +227,6 @@ $(document).ready(function() {
 		});
 	});  
 	
-	 $('#assessmentInquerySubject').find("#s_year").on("change", function(e) {
-			// 훈련명 select 설정
-			 $('#assessmentInquerySubject').find('#s_psDaedae').setNdaeCodeList({
-				 daedae_gb     : '01'
-			    ,s_year 	   : $('#assessmentInquerySubject').find("#s_year").val()
-			    ,s_gwajeongGb  : $('#assessmentInquerySubject').find("#s_gwajeongGb").val()
-			    ,s_chasu       : $('#assessmentInquerySubject').find("#s_hunryeonChasu").val()
-			    ,optionLabel   : "전체"	
-			});  
-	 });  
-	 
-	 $('#assessmentInquerySubject').find("#s_year").on("change", function(e) {
-			// 훈련명 select 설정
-			 $('#assessmentInquerySubject').find('#s_psJungdae').setNdaeCodeList({
-				 daedae_gb     : '02'
-			    ,s_year 	   : $('#assessmentInquerySubject').find("#s_year").val()
-			    ,s_gwajeongGb  : $('#assessmentInquerySubject').find("#s_gwajeongGb").val()
-			    ,s_chasu       : $('#assessmentInquerySubject').find("#s_hunryeonChasu").val()
-			    ,s_psDaedae    : $('#assessmentInquerySubject').find("#s_psDaedae").val() 	
-			    ,optionLabel   : "전체"
-			}); 
-	 });  
-	 
-	 $('#assessmentInquerySubject').find("#s_year").on("change", function(e) {
-			// 훈련명 select 설정
-			 $('#assessmentInquerySubject').find('#s_psSodae').setNdaeCodeList({
-				 daedae_gb     : '03'
-			    ,s_year 	   : $('#assessmentInquerySubject').find("#s_year").val()
-			    ,s_gwajeongGb  : $('#assessmentInquerySubject').find("#s_gwajeongGb").val()
-			    ,s_chasu       : $('#assessmentInquerySubject').find("#s_hunryeonChasu").val()
-			    ,s_psJungdae   : $('#assessmentInquerySubject').find("#s_psJungdae").val() 	
-			    ,optionLabel   : "전체"
-			}); 
-	 });  
 	
 	// 검색조건: 과정구분 변경
 	 $('#assessmentInquerySubject').find("#s_gwajeongGb").on("change", function(e) {
@@ -324,6 +290,8 @@ $(document).ready(function() {
 		    ,optionLabel   : "전체"
 		}); 
 	});	
+	
+	
 	
 	
 	$(document).ready(function() {
