@@ -459,7 +459,7 @@ var supervisorDutyCodeMng = {
 	    $('#supervisorDutyCodeMng').find('#s_bojikGb').setCommonCodeList({
 	         daeCd       : 'CS030'
 	        ,sayongYn    : 'Y'
-	        ,optionLabel : '전체'
+	        ,optionLabel : '보직구분 선택'
 			,callbackFunc: supervisorDutyCodeMng.setBojikGbCallback
 	    });
 	},

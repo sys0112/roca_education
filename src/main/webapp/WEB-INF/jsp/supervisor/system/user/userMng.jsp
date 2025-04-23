@@ -131,17 +131,17 @@ $(document).ready(function() {
 	// 사용자구분
     $('#supervisorUserMng').find('#s_userGb').setCommonCodeList({
 	     daeCd       : 'CS130'
-	    ,optionLabel : "전체"
+	    ,optionLabel : "사용자구분 선택"
 	});
 	// 재직상태
     $('#supervisorUserMng').find('#s_jaejikGb').setCommonCodeList({
 	     daeCd       : 'CS080'
-	    ,optionLabel : "전체"
+	    ,optionLabel : "재직상태 선택"
 	});
 	// 계급
     $('#supervisorUserMng').find('#s_gyegeupCd').setCommonCodeList({
 	     daeCd       : 'CS020'
-	    ,optionLabel : "전체"
+	    ,optionLabel : "계급 선택"
 	});
 
 	//---------------------------------------------------

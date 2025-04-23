@@ -112,7 +112,7 @@ $(document).ready(function() {
 	     daeCd       : 'DC010'
 	    ,sayongYn	 : 'Y'
 	    ,item02	 	 : 'Y'
-	    ,optionLabel : "전체"
+	    ,optionLabel : "교육과정 선택"
 	    ,callbackFunc : function() {
 	    }
 	});
@@ -120,7 +120,7 @@ $(document).ready(function() {
     $('#cadetBasicinfoMng').find('#s_sexCd').setCommonCodeList({
 	     daeCd  	 : 'CS180'
 	    ,sayongYn 	 : "Y"
-	    ,optionLabel : "전체"
+	    ,optionLabel : "성별 선택"
 	    ,callbackFunc : function() {
     	}
 	});

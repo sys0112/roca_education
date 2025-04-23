@@ -188,13 +188,13 @@ $(document).ready(function() {
     $('#supervisorProgramMng').find('#detailForm').find('#roleLevel').setCommonCodeList({
          daeCd       : 'CS360'
         ,sayongYn    : 'Y'
-      	,optionLabel : '-선택-'
+      	,optionLabel : '권한등급 선택'
 	});
 	// 세부업무
     $('#supervisorProgramMng').find('#detailForm').find('#sebueopmuGb').setCommonCodeList({
          daeCd       : 'SYS220'
         ,sayongYn    : 'Y'
-      	,optionLabel : '-선택-'
+      	,optionLabel : '세부업무 선택'
 	});
 	
 	//---------------------------------------------------

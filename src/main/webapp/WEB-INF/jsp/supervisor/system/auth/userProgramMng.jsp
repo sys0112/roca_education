@@ -143,7 +143,7 @@ $(document).ready(function() {
     	 codeLvl	 : '4'
 	    ,daeCd       : 'CS210'
 	 	,sayongYn	 : 'Y'
-      	,optionLabel : '전체'
+      	,optionLabel : '업무구분 선택'
 	});
 
 	//---------------------------------------------------
@@ -770,7 +770,7 @@ var supervisorUserProgramMng = {
 	         url  	     : contextRoot + '/supervisor/system/menu/programMng/selectEopmuGbList.do'
 	        ,valueField  : 'eopmuCd'
 	        ,labelField  : 'eopmuNm'
-          	,optionLabel : '전체'
+          	,optionLabel : '상세업무 선택'
 	        ,s_sysGb     : $('#supervisorUserProgramMng').find("#s_sysGb").val()
 			,callbackFunc: supervisorUserProgramMng.setEopmuGbCallback
 		});

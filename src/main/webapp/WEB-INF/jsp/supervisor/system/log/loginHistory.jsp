@@ -105,7 +105,7 @@ $(document).ready(function() {
 	// 사용자구분
     $('#supervisorLoginHistory').find('#s_userGb').setCommonCodeList({
 	     daeCd       : 'CS130'
-	    ,optionLabel : "전체"
+	    ,optionLabel : "사용자구분 선택"
 	});
 
 	//---------------------------------------------------

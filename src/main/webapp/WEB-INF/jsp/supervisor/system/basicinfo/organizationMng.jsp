@@ -216,14 +216,14 @@ $(document).ready(function() {
          codeLvl     : '4'
         ,daeCd       : 'CS300'
         ,sayongYn    : 'Y'
-      	,optionLabel : '-선택-'
+      	,optionLabel : '부서구분 선택'
 	});
 	// 교정구분
     $('#supervisorOrganizationMng').find('#detailForm').find('#gyojeongGb').setCommonCodeList({
          codeLvl     : '4'
         ,daeCd       : 'CS290'
         ,sayongYn    : 'Y'
-      	,optionLabel : '-선택-'
+      	,optionLabel : '교정구분 선택'
 	});
 	
 	//---------------------------------------------------

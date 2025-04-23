@@ -94,14 +94,14 @@ $(document).ready(function() {
     	 url		 : contextRoot + "/supervisor/system/auth/authMng/selectAuthList.do"
         ,valueField  : 'roleCd'
         ,labelField  : 'roleNm'
-      	,optionLabel : '-선택-'
+      	,optionLabel : '권한명 선택''
 	});
 	// 업무구분
     $('#supervisorAuthProgram').find('#s_eopmuGb').setCommonCodeList({
     	 codeLvl	 : '4'
 	    ,daeCd       : 'CS210'
 	 	,sayongYn	 : 'Y'
-      	,optionLabel : '-선택-'
+      	,optionLabel : '업무구분 선택'
 	});
 
 	//---------------------------------------------------
@@ -346,7 +346,7 @@ var supervisorAuthProgram = {
 	         url  	     : contextRoot + '/supervisor/system/menu/programMng/selectEopmuGbList.do'
 	        ,valueField  : 'eopmuCd'
 	        ,labelField  : 'eopmuNm'
-          	,optionLabel : '-선택-'
+          	,optionLabel : '상세업무 선택'
 	        ,s_sysGb     : $('#supervisorAuthProgram').find("#s_eopmuGb").val()
 			,callbackFunc: supervisorAuthProgram.setEopmuCdCallback
 		});

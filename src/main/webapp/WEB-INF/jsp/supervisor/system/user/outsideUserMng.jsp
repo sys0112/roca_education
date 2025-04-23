@@ -87,7 +87,7 @@ $(document).ready(function() {
 	// 외부인구분
     $('#supervisorOutsideUserMng').find('#s_gubun').setCommonCodeList({
 	     daeCd       : 'CS370'
-	    ,optionLabel : "전체"
+	    ,optionLabel : "외부인구분 선택"
 	});
 
 	//---------------------------------------------------
