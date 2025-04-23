@@ -42,7 +42,7 @@
 					<select class="form-select form-select-sm" name="s_hunryeonGb" id="s_hunryeonGb" title="훈련구분 선택"></select>
 				</div>
 				<div class="col-sm-1" >
-					<input type="number" size="3" maxlength="3" value="" class="form-control form-control-sm text-center" name="s_gisu" id="s_gisu" title="기수 입력" />
+					<input type="number" size="3" maxlength="3" value="" class="form-control form-control-sm text-center" name="s_gisu" id="s_gisu" placeholder="기수 입력" title="기수 입력" />
 				</div>
 				<div class="col-sm-auto" id="searchSub">
 					<select class="form-select form-select-sm" name="s_hakgundanCd" id="s_hakgundanCd" title="학군단 선택"></select>
@@ -723,10 +723,11 @@ var educationRegisterEnlistTraining = {
 	saveCallback01 : function(responseData) {
 		if (responseData.resultCode == "0") {
 			alertModal.show("확인", responseData.resultMsg);
-			
-			// 저장 성공이므로 재조회
-			educationRegisterEnlistTraining.selectList01();
-			//educationRegisterEnlistTraining.selectList02();
+			$("#alertModal").find(".confirm").off("click").on("click", function() {
+				// 저장 성공이므로 재조회
+				educationRegisterEnlistTraining.selectList01();
+				//educationRegisterEnlistTraining.selectList02();
+			});
 		} else {
 			dangerModal.show("확인", responseData.resultMsg);
 		}
@@ -858,8 +859,8 @@ var educationRegisterEnlistTraining = {
 		
 		// 최고관리자인 경우 입력가능
 		if ("${LoginUserVO.adminYn}" == "Y") {
-			//func();
-			//return true;
+			func();
+			return true;
 		}
 
 		if (result.resultDetail.allowYn == "Y") {
