@@ -153,7 +153,7 @@ $(document).ready(function() {
     		var label = $("#s_hunryeonChasu option[value='" + value + "']").text();
     		assessmentScoringMng.choiceValue = value;
   		}
-	}); 		
+	});
 
 	//---------------------------------------------------
 	// 그리드 SelectBox 목록 할당

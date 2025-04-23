@@ -53,6 +53,7 @@
 	      AND A.NYEONDO = #{s_year}
 	      AND A.GWAJEONG_GB = #{s_gwajeongGb}
 	      AND A.CHASU = #{s_hunryeonChasu}
+	      AND rownum &lt; 200 
 	      <if test="s_hakbeon != null and s_hakbeon != ''">
 	        AND A.HAKBEON = #{s_hakbeon}
 	      </if>

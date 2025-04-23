@@ -149,8 +149,8 @@
 				<div class="col-4 pe-2 d-flex flex-column gap-1">
 					<!-- 평가세부 라벨 -->
 					<div class="row g-0 h-100">
-						<div
-							class="col-4 fw-bold d-flex align-items-center justify-content-center"
+						<div 
+							class="col-4 fw-bold d-flex align-items-center justify-content-center  "
 							style="background-color: #cfe2ff;">평가내용</div>
 						<div class="col-8 d-flex align-items-start ps-2 py-1" style="height: 100px;">
 							<div
