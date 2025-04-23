@@ -378,6 +378,7 @@ var supervisorLoginLimitMng = {
 			data : {
 				s_userGb	: $("#supervisorLoginLimitMng").find("#s_userGb").val(),
 				s_userNm	: $("#supervisorLoginLimitMng").find("#s_userNm").val(),
+				s_cnt		: $("#supervisorLoginLimitMng").find("#s_cnt").val(),
 			},
 			success : supervisorLoginLimitMng.selectListCallback01
 		};

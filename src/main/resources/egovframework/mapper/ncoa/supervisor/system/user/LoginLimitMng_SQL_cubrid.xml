@@ -16,15 +16,15 @@
 		      ,B.GYEGEUP_NM
 		      ,B.JIKCHAEK_NM
 		      ,B.HTEL 
-		  from CS_LOGIN_JEEO_M A left outer join CS_USERS_V B on A.USER_ID = B.USER_SUB_ID 
+		  from CS_LOGIN_JEEO_M A inner join CS_USERS_V B on A.USER_ID = B.USER_SUB_ID 
 		                         left outer join CS_BUSEO_M C on decode( B.USER_GB, '20', '99' || B.BUSEO_CD, B.BUSEO_CD ) = C.BUSEO_CD
 		 where 1 = 1
 		   and (A.LOGIN_FAIL_CNT > 0)
 		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_userGb)">
 		   and B.USER_GB = #{s_userGb}
 		</if>
-		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_suerNm)">
-		   and (  B.USER_NM like '%'||#{s_suerNm}||'%'  or  B.USER_ID like '%'||||'%' ) 
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_userNm)">
+		   and (  B.USER_NM like '%'||#{s_userNm}||'%'  or  B.USER_ID like '%'||#{s_userNm}||'%' ) 
 		</if>
 		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_cnt)">
 		   and A.LOGIN_FAIL_CNT >= #{s_cnt}
