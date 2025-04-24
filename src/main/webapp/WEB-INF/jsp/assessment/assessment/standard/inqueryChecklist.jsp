@@ -425,6 +425,9 @@ var assessmentInqueryChecklist = {
 		assessmentInqueryChecklist.grid01.onSelectedRowsChanged.subscribe(function (e, args) {
 			var item = assessmentInqueryChecklist.dataView01.getItem(args.rows[0]);
 			
+			// Detail Form 초기화
+			$('#assessmentInqueryChecklist').find('#detailForm').clearForm();
+			
 	    	// 세부과제목록 조회
 			setTimeout(function() {
 		    	assessmentInqueryChecklist.selectList02(item);
