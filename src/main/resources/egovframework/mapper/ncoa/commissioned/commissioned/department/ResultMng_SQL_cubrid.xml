@@ -149,7 +149,7 @@
 		            where
 		                NYEONDO = #{item.nyeondo}
 	                	and GWAJEONG_GB = #{item.gwajeongGb}
-	                	and HAKBEON = #{item.hakbeon}
+	                	and HAKBEON = #{item.hakbeon};
 			</if>
 		</foreach>
 	</update>
