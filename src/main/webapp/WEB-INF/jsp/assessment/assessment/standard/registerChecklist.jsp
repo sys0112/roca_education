@@ -627,6 +627,9 @@ var assessmentRegisterChecklist = {
 		assessmentRegisterChecklist.grid01.onSelectedRowsChanged.subscribe(function (e, args) {
 			var item = assessmentRegisterChecklist.dataView01.getItem(args.rows[0]);
 			
+			// Detail Form 초기화
+			$('#assessmentRegisterChecklist').find('#detailForm').clearForm();
+			
 	    	// 세부과제목록 조회
 			setTimeout(function() {
 		    	assessmentRegisterChecklist.selectList02(item);
