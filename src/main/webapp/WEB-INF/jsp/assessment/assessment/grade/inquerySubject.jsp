@@ -131,26 +131,26 @@
 			  <!-- 선택된 값을 저장할 hidden input -->
 			  <input type="hidden" id="s_jechulYn" name="s_jechulYn" value="">
 						  
-			<!-- 대대 -->
+			<!-- 대대 
 			<div class="col-md-auto">
 			  <label for="s_psDaedae" class="form-label mb-1">대대</label>
 			  <select class="form-select form-select-sm" name="s_psDaedae" id="s_psDaedae" title="대대">
 			  </select>
-			</div>
+			</div>-->
 	  
-			<!-- 중대 -->
+			<!-- 중대 
 			<div class="col-md-auto">
 			  <label for="s_psJungdae" class="form-label mb-1">중대</label>
 			  <select class="form-select form-select-sm" name="s_psJungdae" id="s_psJungdae" title="중대">
 			  </select>
-			</div>
+			</div>-->
 	  
-			<!-- 소대 -->
+			<!-- 소대 
 			<div class="col-md-auto">
 			  <label for="s_psSodae" class="form-label mb-1">소대</label>
 			  <select class="form-select form-select-sm" name="s_psSodae" id="s_psSodae" title="소대">
 			  </select>
-			</div>
+			</div>-->
 	  
 			<!-- 버튼 -->
 			<div class="col-md-auto">
@@ -214,6 +214,17 @@ $(document).ready(function() {
 	//---------------------------------------------------
 	// 이벤트 핸들러
 	//---------------------------------------------------
+	
+	 //$('#assessmentInquerySubject').find("#s_year").on("change", function(e) {
+			// 훈련명 select 설정
+			 $('#assessmentInquerySubject').find('#s_psDaedae').setNdaeCodeList({
+				 daedae_gb     : '01'
+			    ,s_year 	   : $('#assessmentInquerySubject').find("#s_year").val()
+			    ,s_gwajeongGb  : $('#assessmentInquerySubject').find("#s_gwajeongGb").val()
+			    ,s_chasu       : $('#assessmentInquerySubject').find("#s_hunryeonChasu").val()
+			    ,optionLabel   : "전체"	
+			});  
+	 //});  
 	
 	// 검색조건: 연도 변경
 	 $('#assessmentInquerySubject').find("#s_year").on("change", function(e) {
