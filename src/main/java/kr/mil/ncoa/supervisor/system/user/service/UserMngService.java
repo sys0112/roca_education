@@ -134,8 +134,8 @@ public class UserMngService {
 					}
 
 					// 사인 파일ID 있는 경우
-					String userSignFileId = paramMapList.get(i).get("userSignFileId").toString();
-					if (StringUtil.isNotEmpty(userSignFileId)) {
+					if (paramMapList.get(i).get("userSignFileId") != null) {
+						String userSignFileId = paramMapList.get(i).get("userSignFileId").toString();
 			            FileVO fileVO = new FileVO();
 			            fileVO.setAtchFileId(userSignFileId);
 			            List<FileVO> fileList = fileMngService.selectFileInfs(fileVO);
@@ -149,11 +149,8 @@ public class UserMngService {
 				} else {	// 수정인 경우
 					// 사인 파일ID 변경되었으면 임시폴더의 파일 실제 폴더로 이동
 					String userSignFileId = paramMapList.get(i).get("userSignFileId").toString();
-					System.err.println("0");
 					String orgUserSignFileId = paramMapList.get(i).get("orgUserSignFileId").toString();
-					System.err.println("1");
 					if (StringUtil.isNotEmpty(userSignFileId) && (!userSignFileId.equals(orgUserSignFileId))) {
-						System.err.println("2");
 			            FileVO fileVO = new FileVO();
 			            fileVO.setAtchFileId(userSignFileId);
 			            List<FileVO> fileList = fileMngService.selectFileInfs(fileVO);
@@ -179,6 +176,7 @@ public class UserMngService {
 				resultMap.put("resultMsg" , "저장에 실패하였습니다.");
 			}
 		} catch (Exception e) {
+			System.err.println(e.getMessage());
 			log.info("saveUser error!");
 		}
 
