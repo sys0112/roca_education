@@ -654,7 +654,7 @@ function findDataJSON(item, target, todo) {
 //==================================================
 // 그리드 신규Row 초기값 가져오기
 //==================================================
-function getCreateRowData(grid) {
+function getCreateRowItem(grid) {
 	var item = {};
 	for (var i = 0; i < grid.columns.length; i++) {
 		item[grid.columns[i].field] = "";
