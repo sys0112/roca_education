@@ -652,6 +652,21 @@ function findDataJSON(item, target, todo) {
 */
 
 //==================================================
+// 그리드 신규Row 초기값 가져오기
+//==================================================
+function getCreateRowData(grid) {
+	var item = {};
+	for (var i = 0; i < grid.columns.length; i++) {
+		item[grid.columns[i].field] = "";
+	}
+	item.stat = "C";
+	item.id = "id_" + (new Date()).getTime();
+	item.sayongYn = "Y";
+	
+	return item;
+}
+
+//==================================================
 // Select, Select2 관련 함수
 //==================================================
 function PopulateSelect(select, dataSource, addBlank) {
@@ -661,7 +676,7 @@ function PopulateSelect(select, dataSource, addBlank) {
     	newOption = new Option(value.name, value.code);
         select.appendChild(newOption);
 	});
-};
+}
  
 function SelectEditor(args) {
     var $input;
