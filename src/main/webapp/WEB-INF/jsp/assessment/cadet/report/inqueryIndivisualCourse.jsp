@@ -329,7 +329,7 @@ var assessmentInqueryIndivisualCourse = {
 		}
 		
 	    var ajaxOption = {
-	        url : contextRoot + "/assessment/assessment/report/selectInqueryIndivisualCourseList.do",
+	        url : contextRoot + "/assessment/cadet/report/selectInqueryIndivisualCourseList.do",
 	        data : { 
 	        	s_hunryeonChasu: $('#assessmentInqueryIndivisualCourse').find("#s_hunryeonChasu").val(),
 	        	s_year: $('#assessmentInqueryIndivisualCourse').find("#s_year").val(),

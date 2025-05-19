@@ -468,7 +468,7 @@ var assessmentStatusSubmitSubject = {
 		}
 		
 	    var ajaxOption = {
-	        url : contextRoot + "/assessment/assessment/grade/statusSubmitSubject/selectStatusSubmitSubjectList.do",
+	        url : contextRoot + "/assessment/cadet/grade/statusSubmitSubject/selectStatusSubmitSubjectList.do",
 	        data : { 
 	        	chasu: $('#assessmentStatusSubmitSubject').find("#s_hunryeonChasu").val(),
 	        	year: $('#assessmentStatusSubmitSubject').find("#s_year").val(),
@@ -521,7 +521,7 @@ var assessmentStatusSubmitSubject = {
 		}
 		
 	    var ajaxOption = {
-	        url : contextRoot + "/assessment/assessment/grade/statusSubmitSubject/selectStatusSubmitSubjectList2.do",
+	        url : contextRoot + "/assessment/cadet/grade/statusSubmitSubject/selectStatusSubmitSubjectList2.do",
 	        data : { 
 	        	row_NYEONDO: assessmentStatusSubmitSubject.grid01.data.items[activeRow].nyeondo,
 	        	row_GWAJEONG_GB: assessmentStatusSubmitSubject.grid01.data.items[activeRow].gwajeongGb,

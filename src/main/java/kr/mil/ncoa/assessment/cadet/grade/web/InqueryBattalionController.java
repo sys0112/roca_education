@@ -29,7 +29,7 @@ public class InqueryBattalionController {
 	private CommonService commonService;
 	
 	
-	@RequestMapping(value ="/assessment/assessment/grade/inqueryBattalion.do")
+	@RequestMapping(value ="/assessment/cadet/grade/inqueryBattalion.do")
 	public String registerTaskInstructor(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
 		
 		
@@ -39,21 +39,21 @@ public class InqueryBattalionController {
 		// 메뉴정보
 		model.addAttribute("menuInfo", CommonUtil.convertMapToJson( paramMap.getMap() ));
 		
-		return "/assessment/assessment/grade/inqueryBattalion";
+		return "/assessment/cadet/grade/inqueryBattalion";
 	}
 	
 	
-	@RequestMapping(value ="/assessment/assessment/grade/selectInqueryBattalionList.do")
+	@RequestMapping(value ="/assessment/cadet/grade/selectInqueryBattalionList.do")
 	public @ResponseBody ReturnHashMap selectInqueryBattalionList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
 		// 사용자권한 처리
-//		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
-//		if (!isAuthenticated) {
-//			resultMap.put("resultCode", "-9999");
-//			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
-//			return resultMap;
-//		}
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
 		
 		resultMap = inqueryBattalionService.selectInqueryBattalionList(paramMap);
 		
@@ -61,7 +61,7 @@ public class InqueryBattalionController {
 	}
 	
 	
-	@RequestMapping(value ="/assessment/assessment/grade/selectInqueryBattalionList2.do")
+	@RequestMapping(value ="/assessment/cadet/grade/selectInqueryBattalionList2.do")
 	public @ResponseBody ReturnHashMap selectInqueryBattalionList2(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 

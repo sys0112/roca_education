@@ -29,7 +29,7 @@ public class InqueryRntcController {
 	private CommonService commonService;
 	
 	
-	@RequestMapping(value ="/assessment/assessment/report/inqueryRntc.do")
+	@RequestMapping(value ="/assessment/cadet/report/inqueryRntc.do")
 	public String registerTaskInstructor(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
 		
 		
@@ -39,11 +39,11 @@ public class InqueryRntcController {
 		// 메뉴정보
 		model.addAttribute("menuInfo", CommonUtil.convertMapToJson( paramMap.getMap() ));
 		
-		return "/assessment/assessment/report/inqueryRntc";
+		return "/assessment/cadet/report/inqueryRntc";
 	}
 	
 	
-	@RequestMapping(value ="/assessment/assessment/report/selectInqueryRntcList.do")
+	@RequestMapping(value ="/assessment/cadet/report/selectInqueryRntcList.do")
 	public @ResponseBody ReturnHashMap selectInqueryRntcList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 

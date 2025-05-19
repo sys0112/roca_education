@@ -621,7 +621,7 @@ var assessmentStatusCheckTask = {
 		}
 		
 	    var ajaxOption = {
-	        url : contextRoot + "/assessment/assessment/grade/selectStatusCheckTaskList.do",
+	        url : contextRoot + "/assessment/cadet/grade/selectStatusCheckTaskList.do",
 	        data : { 
 	        	chasu: $('#assessmentStatusCheckTask').find("#s_hunryeonChasu").val(),
 	        	year: $('#assessmentStatusCheckTask').find("#s_year").val(),
@@ -691,7 +691,7 @@ var assessmentStatusCheckTask = {
 		}
 		
 	    var ajaxOption = {
-	        url : contextRoot + "/assessment/assessment/grade/selectStatusCheckTaskList2.do",
+	        url : contextRoot + "/assessment/cadet/grade/selectStatusCheckTaskList2.do",
 	        data : { 
 	        	row_NYEONDO: assessmentStatusCheckTask.grid01.data.items[activeRow].nyeondo,
 	        	row_GWAJEONG_GB: assessmentStatusCheckTask.grid01.data.items[activeRow].gwajeongGb,
@@ -772,7 +772,7 @@ var assessmentStatusCheckTask = {
 		
 		
 	    var ajaxOption = {
-	        url : contextRoot + "/assessment/assessment/grade/selectStatusCheckTaskList3.do",
+	        url : contextRoot + "/assessment/cadet/grade/selectStatusCheckTaskList3.do",
 	        data : { 
 	        	row_NYEONDO: assessmentStatusCheckTask.grid01.data.items[activeRow].nyeondo,
 	        	row_GWAJEONG_GB: assessmentStatusCheckTask.grid01.data.items[activeRow].gwajeongGb,

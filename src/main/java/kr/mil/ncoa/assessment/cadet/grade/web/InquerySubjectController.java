@@ -30,7 +30,7 @@ public class InquerySubjectController {
 	private CommonService commonService;
 	
 	
-	@RequestMapping(value ="/assessment/assessment/grade/inquerySubject.do")
+	@RequestMapping(value ="/assessment/cadet/grade/inquerySubject.do")
 	public String registerTaskInstructor(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
 		
 		
@@ -40,20 +40,20 @@ public class InquerySubjectController {
 		// 메뉴정보
 		model.addAttribute("menuInfo", CommonUtil.convertMapToJson( paramMap.getMap() ));
 		
-		return "/assessment/assessment/grade/inquerySubject";
+		return "/assessment/cadet/grade/inquerySubject";
 	}
 	
-	@RequestMapping(value ="/assessment/assessment/standard/selectInquerySubjectList.do")
+	@RequestMapping(value ="/assessment/cadet/grade/selectInquerySubjectList.do")
 	public @ResponseBody ReturnHashMap selectInquerySubjectList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
 		// 사용자권한 처리
-//		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
-//		if (!isAuthenticated) {
-//			resultMap.put("resultCode", "-9999");
-//			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
-//			return resultMap;
-//		}
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
 		
 		resultMap = inquerySubjectService.selectInquerySubjectList(paramMap);
 		

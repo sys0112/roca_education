@@ -30,7 +30,7 @@ public class RegisterSubjectController {
 	private CommonService commonService;
 	
 	@SuppressWarnings("unchecked")
-	@RequestMapping(value ="/assessment/assessment/standard/registerSubject.do")
+	@RequestMapping(value ="/assessment/cadet/standard/registerSubject.do")
 	public String registerSubject(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
 		
 		
@@ -54,10 +54,10 @@ public class RegisterSubjectController {
 	        model.addAttribute("panjeongMethodList", CommonUtil.convertListToJson((List<Map<String, Object>>) panjeongMethodMap.get("resultList")));
 	    }
 		
-		return "assessment/assessment/standard/registerSubject";
+		return "assessment/cadet/standard/registerSubject";
 	}
 	
-	@RequestMapping(value ="/assessment/assessment/standard/selectRegisterSubjectList.do")
+	@RequestMapping(value ="/assessment/cadet/standard/selectRegisterSubjectList.do")
 	public @ResponseBody ReturnHashMap selectRegisterSubjectList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -74,7 +74,7 @@ public class RegisterSubjectController {
 		return resultMap;
 	}
 
-	@RequestMapping(value ="/assessment/assessment/standard/selectRegisterSubjectList2.do")
+	@RequestMapping(value ="/assessment/cadet/standard/selectRegisterSubjectList2.do")
 	public @ResponseBody ReturnHashMap selectRegisterSubjectList2(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -92,7 +92,7 @@ public class RegisterSubjectController {
 	}
 	
 	// 공지사항 삭제
-	@RequestMapping(value ="/assessment/assessment/standard/deleteRegisterSubjectList.do")
+	@RequestMapping(value ="/assessment/cadet/standard/deleteRegisterSubjectList.do")
 	public @ResponseBody ReturnHashMap deleteRegisterSubject(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -110,7 +110,7 @@ public class RegisterSubjectController {
 	}
 	
 	// 전송
-	@RequestMapping(value ="/assessment/assessment/standard/sendRegisterSubjectList.do")
+	@RequestMapping(value ="/assessment/cadet/standard/sendRegisterSubjectList.do")
 	public @ResponseBody ReturnHashMap sendRegisterSubject(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 

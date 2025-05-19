@@ -25,7 +25,7 @@ public class InqueryRntcService {
 	@Autowired
 	private CommonDao commonDao;
 	
-	private final String SQLNAMESPACE = "assessment.assessment.report.";
+	private final String SQLNAMESPACE = "assessment.cadet.report.";
 	
 	// LIST1 가져오기
 		public ReturnHashMap selectInqueryRntcList(ParamMap paramMap) {

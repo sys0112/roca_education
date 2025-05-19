@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
 
-<mapper namespace="assessment.assessment.standard">
+<mapper namespace="assessment.cadet.standard">
 
 	<!-- 공지리스트 가져오기 -->
 	<select id="selectRegisterSubjectList" parameterType="map" resultType="egovMap">

@@ -358,6 +358,10 @@ $(document).ready(function() {
 	//assessmentInquerySubject.selectList01();
 });
 
+//let gwajeMetaMap = new Map();
+window.gwajeMetaMap = window.gwajeMetaMap || new Map();
+
+
 //==================================================
 //페이지 인스턴스 변수 설정
 //==================================================
@@ -392,7 +396,83 @@ var assessmentInqueryBattalion = {
 		//createPreHeaderPanel: true,	// 헤더 grouping 사용하는 경우 true (default: false)
 	    //showPreHeaderPanel: true,		// 단일행 헤더 grouping 사용인 경우 false, 2개행 헤더인 경우 true (default: false)
 	    //preHeaderPanelHeight: 30,		// 2개행 헤더 사용하는 경우 상단 행 높이
+		headerHeight: headerHeight*2,		// 헤더 높이 (멀티라인 헤더인 경우 headerHeight*2)
+		createPreHeaderPanel: true,	
 	},
+	
+	
+	
+	createHeaderRow01 : function() {
+		var header = assessmentInqueryBattalion.grid01.getHeader();
+	    var headerColumnWidthDiff = assessmentInqueryBattalion.grid01.getHeaderColumnWidthDiff();
+	    const columns = assessmentInqueryBattalion.grid01.getColumns();
+
+		var preHeaderPanelElm = assessmentInqueryBattalion.grid01.getPreHeaderPanel();
+	    preHeaderPanelElm.innerHTML = "";
+	    preHeaderPanelElm.className = "slick-header-columns";
+	    preHeaderPanelElm.style.left = "-1000px";
+	    preHeaderPanelElm.style.width = `\${assessmentInqueryBattalion.grid01.getHeadersWidth()}px`;
+	    preHeaderPanelElm.parentElement.classList.add("slick-header");
+	    preHeaderPanelElm.parentElement.classList.add("slick-group-header");
+	    preHeaderPanelElm.parentElement.classList.remove("slick-preheader-panel");
+	    
+	    var m, headerElm, lastColumnGroup = '', widthTotal = 0, mergeStartInfo = [];
+
+	    for (var i = 0; i < columns.length; i++) {
+	    	m = columns[i];
+	    	
+	    	if ($("#assessmentInqueryBattalion").find("#" + m.id + "_colspan")[0]) {
+	    		header.removeChild($("#assessmentInqueryBattalion").find("#" + m.id + "_colspan")[0]);
+	    	}
+	    	
+    		if (m) {
+        		if (lastColumnGroup === m.columnGroup && i>0) {
+          			widthTotal += m.width;
+          			headerElm.style.width = `\${widthTotal - headerColumnWidthDiff}px`;
+        		} else {
+            		widthTotal = m.width;
+		            headerElm = document.createElement("div");
+		            headerElm.className = "slick-group-header-span slick-group-header-cell slick-header-column";
+		            headerElm.style.width = `\${m.width - headerColumnWidthDiff}px`;
+		            headerElm.dataset.group = m.columnGroup || "";
+	
+		            const spanElm = document.createElement("span");
+		            spanElm.className = "slick-column-name";
+		            spanElm.textContent = m.columnGroupText || "";
+		            headerElm.appendChild(spanElm);
+		            if (spanElm.textContent == "") headerElm.classList.remove("slick-group-header-span");
+		            preHeaderPanelElm.appendChild(headerElm);
+		        }
+		        
+        		// 헤더 Merge 처리 시작
+		        if (i>0 && m.headerColspan && lastColumnGroup != m.columnGroup) {
+		        	// 병합 대상 첫번째 컬럼 정보
+		        	var info = {"id": m.id, "left": $("#"+ assessmentInqueryBattalion.grid01.getHeaderColumn(m.id).id).position().left};
+		        	mergeStartInfo.push(info);
+		        }
+		        
+		        if (m.headerColspan && (i == (columns.length-1) || m.columnGroup != columns[i+1].columnGroup)) {
+		        	var mergeCol = headerElm.cloneNode(true);
+		        	mergeCol.id = m.id + "_colspan";
+		        	//mergeCol.classList.remove("slick-group-header-span");
+		        	mergeCol.style.position = "absolute";
+		        	//mergeCol.style.backgroundColor = "var(--alpine-header-bg-color,#f8f8f8)";
+		        	mergeCol.style.left = mergeStartInfo.pop().left + "px";
+		        	header.appendChild(mergeCol);
+		        }
+		        
+		        if (m.headerColspan) {
+		        	// 헤더 Merge 대상 컬럼인 경우  height, top 조정
+		        	$("#"+ assessmentInqueryBattalion.grid01.getHeaderColumn(m.id).id)[0].style.height = headerHeight + "px";
+		        	$("#"+ assessmentInqueryBattalion.grid01.getHeaderColumn(m.id).id)[0].style.top = headerHeight + "px";
+		        }
+		        // 헤더 Merge 처리 끝		        
+
+		        lastColumnGroup = m.columnGroup;
+    		}
+    	}
+	},
+	
 	
 	
 	//---------------------------------------------------
@@ -402,9 +482,11 @@ var assessmentInqueryBattalion = {
 	},
 	
 	
+	
 	//---------------------------------------------------
 	// grid01, grid02, dataView01 초기화 
 	//---------------------------------------------------
+
 	initGrid01: function() {
     if (assessmentInqueryBattalion.dataView01) assessmentInqueryBattalion.dataView01.destroy();
     if (assessmentInqueryBattalion.grid01) assessmentInqueryBattalion.grid01.destroy();
@@ -419,27 +501,63 @@ var assessmentInqueryBattalion = {
 	];
     
      // gwajeNo 값을 배열로 가정
-    const gwajeNos = assessmentInqueryBattalion.gwajeNos || [];
+    //const uniqueGwajeNos = Array.from(gwajeMetaMap.keys());
+     
+    //console.log("🔍 uniqueGwajeNos 값 확인987:", uniqueGwajeNos);
+     
+ // 먼저 Map → 배열 변환 후 정렬 (같은 그룹끼리 묶이도록)
+    const sortedGwajeNos = Array.from(gwajeMetaMap.entries())
+        .sort((a, b) => {
+        	//console.log("🔍 a:", a);
+            //console.log("🔍 b:", b);
+            
+            const groupA = a[1].trim().replace(/\s+/g, "").replace(/\//g, "_");
+            const groupB = b[1].trim().replace(/\s+/g, "").replace(/\//g, "_");
+        	//console.log("🔍 groupA:", groupA);
+            //console.log("🔍 groupB:", groupB);
+            if (groupA === groupB) return a[0].localeCompare(b[0]); // 같은 그룹 내 정렬
+            return groupA.localeCompare(groupB); // 그룹끼리 정렬
+        })
+        .map(entry => entry[0]); // gwajeNo만 추출
+        //.map(entry => ({
+        //    gwajeNo: entry[0],     // 과제명
+        //    gwamokNm: entry[1]     // 과목명
+        //  }));
 
- 	const testz = ['af', 'af' ,'gf'];
     
-    console.log("🔍 gwajeNos 값 확인:", gwajeNos);
+    console.log("🔍 sortedGwajeNos 값 확인987:", sortedGwajeNos);
     
+  
 
     
     // 각 gwajeNo를 컬럼으로 변환해서 추가
-    const gwajeColumns = gwajeNos.map(no => ({
-        id: no,
-        name: no,
-        field: no,
-        minWidth: 120,
-        cssClass: "text-center",
-        resizable: true,
-        sortable: false,
-        editor: Slick.Editors.Text
-    }));
     
+   const gwajeColumns = sortedGwajeNos.map(no => {
+	    const safeId = "gwaje_" + no.replace(/[^\w가-힣]/g, "_");
+	    const gwamokNm = gwajeMetaMap.get(no) || "기타";
+	    //const cleanGwamokNm = gwamokNm.trim().replace(/\s+/g, "").replace(/\//g, "_");
+	    const groupKey = gwamokNm.trim().replace(/\s+/g, "").replace(/\//g, "_"); // 정렬 기준과 동일하게
+	    const cleanGwamokNm = groupKey; // 동일한 키를 병합에도 사용
+	
+	    console.log("🔍 safeId:", safeId);
+	    console.log("🔍 gwamokNm:", gwamokNm);
+	    console.log("🔍 cleanGwamokNm:", cleanGwamokNm);
+	    return {
+	        id: safeId,
+	        name: no,
+	        field: safeId,
+	        minWidth: 120,
+	        cssClass: "text-center",
+	        resizable: true,
+	        sortable: false,
+	        editor: Slick.Editors.Text,
+	        columnGroup: cleanGwamokNm, // 과목명으로 그룹핑
+	        columnGroupText: gwamokNm,
+	        headerColspan: true
+	    };
+	});
     
+
 
     // 기존 컬럼 + 동적 gwaje 컬럼들 결합
     assessmentInqueryBattalion.columns01 = [
@@ -447,6 +565,17 @@ var assessmentInqueryBattalion = {
         ...gwajeColumns,
     ];
 		 
+    assessmentInqueryBattalion.columns01.push({
+	    id: 'total_sum',
+	    name: '전체합계',
+	    field: 'total_sum',
+	    minWidth: 120,
+	    cssClass: "text-center font-bold",
+	    resizable: false,
+	    sortable: false,
+	    editor: null,
+	    headerColspan: false
+	});
 
     
     
@@ -479,6 +608,15 @@ var assessmentInqueryBattalion = {
 		// 총 건수 표시
 		$('#assessmentInqueryBattalion').find('#rowCnt01').text("총 " + args.itemCount + " 건");
 	});
+  	
+  	
+		 if (assessmentInqueryBattalion.createHeaderRow01) assessmentInqueryBattalion.createHeaderRow01();	
+		    
+		 // 헤더 grouping 관련 다시 그리기
+			assessmentInqueryBattalion.grid01.onRendered.subscribe(function (e, args) {
+				assessmentInqueryBattalion.createHeaderRow01();
+			});
+		 
 	},
 	
 	
@@ -499,7 +637,7 @@ var assessmentInqueryBattalion = {
 		}
 		
 	    var ajaxOption = {
-	        url : contextRoot + "/assessment/assessment/grade/selectInqueryBattalionList.do",
+	        url : contextRoot + "/assessment/cadet/grade/selectInqueryBattalionList.do",
 	        data : { 
 	        	chasu: $('#assessmentInqueryBattalion').find("#s_hunryeonChasu").val(),
 	        	year: $('#assessmentInqueryBattalion').find("#s_year").val(),
@@ -518,8 +656,13 @@ var assessmentInqueryBattalion = {
 	
 	selectListCallback01 : function(responseData, resultList) {
 	    console.log("응답 데이터_selectInqueryBattalionList1:", responseData);  // 응답 데이터 확인
+	    
+	    assessmentInqueryBattalion.columns01 = [];
+	    window.gwajeMetaMap = new Map();
+	    
 	    console.log("결과 리스트_selectInqueryBattalionList1:", resultList);    // 결과 리스트 확인
        
+
 	    assessmentInqueryBattalion.data01 = resultList;
 	    
 	    // ? 중복 제거 로직 추가 (kname 기준)
@@ -534,7 +677,26 @@ var assessmentInqueryBattalion = {
 	    });
 	  
 	  	const dataList = Array.isArray(resultList) ? resultList : [];
-
+	  	
+	  	
+	  	const gwajeNos = {};
+	  	
+	  	
+	 	resultList.forEach(row => {
+	 	    if (row.gwajeNo && row.gwamokNm) {
+	 	        const gwajeNos = row.gwajeNo.split(',').map(s => s.trim());
+	 	        gwajeNos.forEach(gwaje => {
+	 	            if (!gwajeMetaMap.has(gwaje)) {
+	 	                gwajeMetaMap.set(gwaje, row.gwamokNm); // gwajeNo → gwamokNm
+	 	            }
+	 	        });
+	 	    }
+	 	});
+	 	
+	 	console.log("🔍 gwajeMetaMap 값 확인:", gwajeMetaMap);
+	 	
+	  	
+		//과제 세팅
 		const gwajeSet = new Set();
 		
 		for (const row of dataList) {
@@ -543,8 +705,8 @@ var assessmentInqueryBattalion = {
 		    }
 		}
 		
-		assessmentInqueryBattalion.gwajeNos = Array.from(gwajeSet);  // 👈 이렇게 전역 객체에 저장
-		console.log("gwajeNos:", assessmentInqueryBattalion.gwajeNos);
+		assessmentInqueryBattalion.gwajeNoss = Array.from(gwajeSet);  // 👈 이렇게 전역 객체에 저장
+		console.log("gwajeNoss:", assessmentInqueryBattalion.gwajeNoss);
 		
 		
 		const groupedData = {};
@@ -562,47 +724,50 @@ var assessmentInqueryBattalion = {
 	        }
 	    });
 	    
-	    
-	    const groupedScore = {};
-
-	    dataList.forEach(row => {
-	        const name = row.kname;
-	        const subject = row.gwamokNm;
-	        const score = parseFloat(row.hwansanJeomsu); // 숫자로 변환
-
-	        if (!isNaN(score)) {
-	            if (!groupedScore[name]) {
-	                groupedScore[name] = {};
-	            }
-	            if (!groupedScore[name][subject]) {
-	                groupedScore[name][subject] = 0;
-	            }
-	            groupedScore[name][subject] += score;
-	        }
-	    });
-
-	    console.log("이름별 환산점수의 합 매핑:",groupedScore);
-	    
-	    
 	    assessmentInqueryBattalion.groupedData = groupedData;
 	    
 	    console.log("이름별 환산점수 매핑:", groupedData);
 	    
+
+	    
 	    
 	 // 최종 그리드용 데이터 구성
-	    const gwajeNos = assessmentInqueryBattalion.gwajeNos || [];
+	    const gwajeNoss = assessmentInqueryBattalion.gwajeNoss || [];
 	 
 	    const gridData = Object.entries(groupedData).map(([kname, scoreMap]) => {
 	        const row = { kname };
-	        gwajeNos.forEach(gwaje => {
-	            row[gwaje] = scoreMap[gwaje] || ""; // 없으면 빈칸
+	        
+	        const groupSumMap = {}; // 그룹별 합계용
+	        
+	        gwajeNoss.forEach(gwaje => {
+	            const safeId = "gwaje_" + gwaje.replace(/[^\w가-힣]/g, "_");
+	            const gwamokNm = gwajeMetaMap.get(gwaje) || "기타";
+	            const groupKey = gwamokNm.trim().replace(/\s+/g, "").replace(/\//g, "_");
+
+	            const score = Number(scoreMap[gwaje] || 0);
+	            row[safeId] = score || "";
+
+	            // 그룹 합계 누적
+	            groupSumMap[groupKey] = (groupSumMap[groupKey] || 0) + (score || 0);
 	        });
+
+	        // 그룹별 합계 삽입
+	        Object.entries(groupSumMap).forEach(([groupKey, sum]) => {
+	            row[`${groupKey}_sum`] = sum;
+	        });
+
+	        // ✅ 전체 합계 (그룹별 합계들의 합산) 추가
+	        const totalSum = Object.values(groupSumMap).reduce((acc, curr) => acc + curr, 0);
+	        row['total_sum'] = totalSum;
+
+	        console.log("최종 그리드용 매핑 row:", row);
 	        return row;
 	    });
 
 	    assessmentInqueryBattalion.gridData = gridData;
-	    
+
 	    console.log("최종 그리드용 매핑:", gridData);
+
 	    
 		
 		// ✅ 여기서 initGrid01 실행
@@ -619,7 +784,8 @@ var assessmentInqueryBattalion = {
 	        if (matchedGrid) {
 	            // 컬럼 name 들과 매칭되는 값들을 dataItem에 넣어줌
 	            for (const col of assessmentInqueryBattalion.columns01) {
-	                const fieldName = col.name;
+	                const fieldName = col.field;
+	                console.log("fieldName:", fieldName);
 	                if (matchedGrid.hasOwnProperty(fieldName)) {
 	                    dataItem[fieldName] = matchedGrid[fieldName];
 	                }

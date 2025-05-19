@@ -29,7 +29,7 @@ public class InqueryIndivisualCourseController {
 	private CommonService commonService;
 	
 	
-	@RequestMapping(value ="/assessment/assessment/report/inqueryIndivisualCourse.do")
+	@RequestMapping(value ="/assessment/cadet/report/inqueryIndivisualCourse.do")
 	public String registerTaskInstructor(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
 		
 		
@@ -39,11 +39,11 @@ public class InqueryIndivisualCourseController {
 		// 메뉴정보
 		model.addAttribute("menuInfo", CommonUtil.convertMapToJson( paramMap.getMap() ));
 		
-		return "/assessment/assessment/report/inqueryIndivisualCourse";
+		return "/assessment/cadet/report/inqueryIndivisualCourse";
 	}
 	
 	
-	@RequestMapping(value ="/assessment/assessment/report/selectInqueryIndivisualCourseList.do")
+	@RequestMapping(value ="/assessment/cadet/report/selectInqueryIndivisualCourseList.do")
 	public @ResponseBody ReturnHashMap selectInqueryIndivisualCourseList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 

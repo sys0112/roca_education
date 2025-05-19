@@ -22,7 +22,7 @@ public class RegisterSubjectService {
 	@Autowired
 	private CommonDao commonDao;
 	
-	private final String SQLNAMESPACE = "assessment.assessment.standard.";
+	private final String SQLNAMESPACE = "assessment.cadet.standard.";
 	
 	
 	// 공지사항 리스트 가져오기

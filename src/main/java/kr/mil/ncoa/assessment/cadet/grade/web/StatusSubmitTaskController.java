@@ -29,7 +29,7 @@ public class StatusSubmitTaskController {
 	private CommonService commonService;
 	
 	
-	@RequestMapping(value ="/assessment/assessment/grade/statusSubmitTask.do")
+	@RequestMapping(value ="/assessment/cadet/grade/statusSubmitTask.do")
 	public String registerTaskInstructor(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
 		
 		
@@ -43,7 +43,7 @@ public class StatusSubmitTaskController {
 	}
 	
 	
-	@RequestMapping(value ="/assessment/assessment/grade/selectStatusSubmitTaskList.do")
+	@RequestMapping(value ="/assessment/cadet/grade/selectStatusSubmitTaskList.do")
 	public @ResponseBody ReturnHashMap selectStatusSubmitTaskList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -64,7 +64,7 @@ public class StatusSubmitTaskController {
 		return resultMap;
 	}
 	
-	@RequestMapping(value ="/assessment/assessment/grade/selectStatusSubmitTaskList2.do")
+	@RequestMapping(value ="/assessment/cadet/grade/selectStatusSubmitTaskList2.do")
 	public @ResponseBody ReturnHashMap selectStatusSubmitTaskList2(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 

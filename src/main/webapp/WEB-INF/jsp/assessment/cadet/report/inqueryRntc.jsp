@@ -310,7 +310,7 @@ var assessmentInqueryRntc = {
 		}
 		
 	    var ajaxOption = {
-	        url : contextRoot + "/assessment/assessment/report/selectInqueryRntcList.do",
+	        url : contextRoot + "/assessment/cadet/report/selectInqueryRntcList.do",
 	        data : { 
 	        	s_hunryeonChasu: $('#assessmentInqueryRntc').find("#s_hunryeonChasu").val(),
 	        	s_year: $('#assessmentInqueryRntc').find("#s_year").val(),

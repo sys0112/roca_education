@@ -413,7 +413,7 @@ var assessmentReportInquerySubject = {
 		}
 		
 	    var ajaxOption = {
-	        url : contextRoot + "/assessment/assessment/report/selectReportInquerySubjectList.do",
+	        url : contextRoot + "/assessment/cadet/report/selectReportInquerySubjectList.do",
 	        data : { 
 	        	s_hunryeonChasu: $('#assessmentReportInquerySubject').find("#s_hunryeonChasu").val(),
 	        	s_year: $('#assessmentReportInquerySubject').find("#s_year").val(),
@@ -457,7 +457,7 @@ var assessmentReportInquerySubject = {
 	
 	selectList02 : function(activeRow) {
 	    var ajaxOption = {
-	        url : contextRoot + "/assessment/assessment/report/selectReportInquerySubjectList2.do",
+	        url : contextRoot + "/assessment/cadet/report/selectReportInquerySubjectList2.do",
 	        data : { 
 			    row_GWAMOK_CD: assessmentReportInquerySubject.grid01.data.items[activeRow].gwamokCd,
 			    s_hunryeonChasu: $('#assessmentReportInquerySubject').find("#s_hunryeonChasu").val(),

@@ -29,7 +29,7 @@ public class StatusCheckTaskController {
 	private CommonService commonService;
 	
 	
-	@RequestMapping(value ="/assessment/assessment/grade/statusCheckTask.do")
+	@RequestMapping(value ="/assessment/cadet/grade/statusCheckTask.do")
 	public String registerTaskInstructor(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
 		
 		
@@ -39,10 +39,10 @@ public class StatusCheckTaskController {
 		// 메뉴정보
 		model.addAttribute("menuInfo", CommonUtil.convertMapToJson( paramMap.getMap() ));
 		
-		return "/assessment/assessment/grade/statusCheckTask";
+		return "/assessment/cadet/grade/statusCheckTask";
 	}
 	
-	@RequestMapping(value ="/assessment/assessment/grade/selectStatusCheckTaskList.do")
+	@RequestMapping(value ="/assessment/cadet/grade/selectStatusCheckTaskList.do")
 	public @ResponseBody ReturnHashMap selectStatusCheckTaskList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -59,7 +59,7 @@ public class StatusCheckTaskController {
 		return resultMap;
 	}
 	
-	@RequestMapping(value ="/assessment/assessment/grade/selectStatusCheckTaskList2.do")
+	@RequestMapping(value ="/assessment/cadet/grade/selectStatusCheckTaskList2.do")
 	public @ResponseBody ReturnHashMap selectStatusCheckTaskList2(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -80,7 +80,7 @@ public class StatusCheckTaskController {
 		return resultMap;
 	}
 	
-	@RequestMapping(value ="/assessment/assessment/grade/selectStatusCheckTaskList3.do")
+	@RequestMapping(value ="/assessment/cadet/grade/selectStatusCheckTaskList3.do")
 	public @ResponseBody ReturnHashMap selectStatusCheckTaskList3(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 

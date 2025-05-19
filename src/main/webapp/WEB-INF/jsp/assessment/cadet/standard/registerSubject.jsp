@@ -454,7 +454,7 @@ var assessmentRegisterSubject = {
 		
 		var chasu = $('#assessmentRegisterSubject').find("#s_hunryeon_chasu").val();
 	    var ajaxOption = {
-	        url : contextRoot + "/assessment/assessment/standard/selectRegisterSubjectList.do",
+	        url : contextRoot + "/assessment/cadet/standard/selectRegisterSubjectList.do",
 	        data : { 
 	        	chasu: chasu,
 	        	year: $('#assessmentRegisterSubject').find("#s_year").val(),
@@ -505,7 +505,7 @@ var assessmentRegisterSubject = {
 			return;
 		}
 	    var ajaxOption2 = {
-	        url : contextRoot + "/assessment/assessment/standard/selectRegisterSubjectList2.do",
+	        url : contextRoot + "/assessment/cadet/standard/selectRegisterSubjectList2.do",
 	        data : { 
 	        	chasu: $('#assessmentRegisterSubject').find("#s_hunryeon_chasu").val(),
 	        	year: $('#assessmentRegisterSubject').find("#s_year").val(),
@@ -573,7 +573,7 @@ var assessmentRegisterSubject = {
 				
 			    
 				var ajaxOption = {
-					url : contextRoot + "/assessment/assessment/standard/deleteRegisterSubjectList.do",
+					url : contextRoot + "/assessment/cadet/standard/deleteRegisterSubjectList.do",
 					 data: {
 					        row_NYEONDO: assessmentRegisterSubject.grid02.data.items[activeRow].nyeondo,
 					        row_GWAJEONG_GB: assessmentRegisterSubject.grid02.data.items[activeRow].gwajeongGb,
@@ -673,7 +673,7 @@ var assessmentRegisterSubject = {
 			
 			$("#confirmModal").find(".confirm").off("click").on("click", function() {
 				var ajaxOption = {
-					url : contextRoot + "/assessment/assessment/standard/sendRegisterSubjectList.do",
+					url : contextRoot + "/assessment/cadet/standard/sendRegisterSubjectList.do",
 					 data: {
 						    year: $('#assessmentRegisterSubject').find("#s_year").val(),
 						    gwajeonggb: $('#assessmentRegisterSubject').find("#s_gwajeong_gb").val(),

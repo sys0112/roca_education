@@ -465,7 +465,7 @@ var assessmentInquerySubject = {
 		}
 		
 	    var ajaxOption = {
-	        url : contextRoot + "/assessment/assessment/standard/selectInquerySubjectList.do",
+	        url : contextRoot + "/assessment/cadet/grade/selectInquerySubjectList.do",
 	        data : { 
 	        	chasu: $('#assessmentInquerySubject').find("#s_hunryeonChasu").val(),
 	        	year: $('#assessmentInquerySubject').find("#s_year").val(),

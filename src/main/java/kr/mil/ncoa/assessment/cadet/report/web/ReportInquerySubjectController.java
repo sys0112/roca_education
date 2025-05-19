@@ -29,7 +29,7 @@ public class ReportInquerySubjectController {
 	private CommonService commonService;
 	
 	
-	@RequestMapping(value ="/assessment/assessment/report/inquerySubject.do")
+	@RequestMapping(value ="/assessment/cadet/report/inquerySubject.do")
 	public String registerTaskInstructor(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
 		
 		
@@ -39,11 +39,11 @@ public class ReportInquerySubjectController {
 		// 메뉴정보
 		model.addAttribute("menuInfo", CommonUtil.convertMapToJson( paramMap.getMap() ));
 		
-		return "/assessment/assessment/report/inquerySubject";
+		return "/assessment/cadet/report/inquerySubject";
 	}
 	
 
-	@RequestMapping(value ="/assessment/assessment/report/selectReportInquerySubjectList.do")
+	@RequestMapping(value ="/assessment/cadet/report/selectReportInquerySubjectList.do")
 	public @ResponseBody ReturnHashMap selectInquerySubjectList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -60,7 +60,7 @@ public class ReportInquerySubjectController {
 		return resultMap;
 	}
 	
-	@RequestMapping(value ="/assessment/assessment/report/selectReportInquerySubjectList2.do")
+	@RequestMapping(value ="/assessment/cadet/report/selectReportInquerySubjectList2.do")
 	public @ResponseBody ReturnHashMap selectInquerySubjectList2(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 

@@ -24,7 +24,7 @@ public class StatusSubmitSubjectService {
 	@Autowired
 	private CommonDao commonDao;
 	
-	private final String SQLNAMESPACE = "assessment.assessment.grade.statusSubmitSubject.";
+	private final String SQLNAMESPACE = "assessment.cadet.grade.statusSubmitSubject.";
 	
 	// LIST1 가져오기
 		public ReturnHashMap selectStatusSubmitSubjectList(ParamMap paramMap) {

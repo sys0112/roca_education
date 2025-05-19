@@ -653,7 +653,7 @@ var assessmentStatusSubmitTask = {
 		}
 		
 	    var ajaxOption = {
-	        url : contextRoot + "/assessment/assessment/grade/selectStatusSubmitTaskList.do",
+	        url : contextRoot + "/assessment/cadet/grade/selectStatusSubmitTaskList.do",
 	        data : { 
 	        	chasu: $('#assessmentStatusSubmitTask').find("#s_hunryeonChasu").val(),
 	        	year: $('#assessmentStatusSubmitTask').find("#s_year").val(),
@@ -714,7 +714,7 @@ var assessmentStatusSubmitTask = {
 		}
 		
 	    var ajaxOption = {
-	        url : contextRoot + "/assessment/assessment/grade/selectStatusSubmitTaskList2.do",
+	        url : contextRoot + "/assessment/cadet/grade/selectStatusSubmitTaskList2.do",
 	        data : { 
 	        	row_NYEONDO: assessmentStatusSubmitTask.grid01.data.items[activeRow].nyeondo,
 	        	row_GWAJEONG_GB: assessmentStatusSubmitTask.grid01.data.items[activeRow].gwajeongGb,
@@ -785,7 +785,7 @@ var assessmentStatusSubmitTask = {
 		console.log("전송될 selectedPeriodChangeData929:", selectedPeriodChangeData);
 		
 	    var ajaxOption = {
-	        url : contextRoot + "/assessment/assessment/grade/updateSeongjuckDateChange3.do",
+	        url : contextRoot + "/assessment/cadet/grade/updateSeongjuckDateChange3.do",
 	        data : { 
 	        	 psDaedae: selectedPeriodChangeData.psDaedae,
 	             nyeondo: selectedPeriodChangeData.nyeondo,
