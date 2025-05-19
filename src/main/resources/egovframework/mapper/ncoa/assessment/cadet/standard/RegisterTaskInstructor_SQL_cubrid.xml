@@ -1,0 +1,460 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+<mapper namespace="assessment.cadet.standard.registerTaskInstructor">
+
+	<!-- 평가과목 리스트 가져오기  -->
+	<select id="selectGaeseolgwamokList" parameterType="map" resultType="egovMap">
+		select GG.NYEONDO
+		      ,GG.GWAJEONG_GB
+		      ,GG.CHASU
+		      ,GG.GWAMOK_CD
+		      ,GM.GWAMOK_NM
+		      ,GM.GWAMOK_GB
+		      ,(select CODE_NM
+		          from CS_COMMON_C
+		         where DAE_CD = 'AA010'
+		           and SO_CD = GM.GWAMOK_GB) as GWAMOK_GB_NM
+		  from AA_GAESEOLGWAMOK_M GG
+		      ,AA_GWAMOK_C GM
+		 where 1 = 1
+		   and GG.GWAMOK_CD = GM.GWAMOK_CD
+		   and exists ( select *
+						  from AA_GWAJE_GYOGWAN_M Z
+						 where 1 = 1
+						   and Z.GWAJE_CD = '00'
+						   and nvl(Z.DAEPYO_YN, 'N') = 'Y'
+						   and Z.SODAE_CD = '00000000'
+						   and Z.NYEONDO = GG.NYEONDO
+						   and Z.GWAJEONG_GB = GG.GWAJEONG_GB
+						   and Z.CHASU = GG.CHASU
+						   and Z.GWAMOK_CD = GG.GWAMOK_CD
+						   and Z.USER_ID = #{userId})
+		  <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
+			and GG.NYEONDO = #{s_year}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+			and GG.GWAJEONG_GB = #{s_gwajeongGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
+			and GG.CHASU = #{s_hunryeonChasu}
+		</if>
+		   and nvl(GM.JEOMGEOM_YN, 'Y') = 'Y'
+	</select>
+	
+	<!-- 평가 등급 리스트 가져오기 -->
+	<select id="selectgwamokRankList" parameterType="map" resultType="egovMap">
+		select NYEONDO
+		      ,GWAJEONG_GB
+		      ,CHASU
+		      ,GWAMOK_CD
+		      ,RANK_CD
+		      ,RANK_NM
+		      ,RANK_NAEYONG
+		      ,BAEJEOM_BIYUL
+		      ,INWON_BIYUL
+		      ,GIJUN_UP
+		      ,GIJUN_DOWN
+		  from AA_GWAMOK_RANK_M
+		 where 1 = 1
+		    and NYEONDO = #{nyeondo}
+			and GWAJEONG_GB = #{gwajeongGb}
+			and CHASU = #{chasu}
+			and GWAMOK_CD = #{gwamokCd}
+		order by RANK_CD
+	</select>
+	
+	<select id="selectGwajeList" parameterType="map" resultType="egovMap">
+		select
+			GJ.NYEONDO,
+			GJ.GWAJEONG_GB,
+			GJ.CHASU,
+			GJ.GWAMOK_CD,
+			GM.GWAMOK_NM,
+			GJ.GWAJE_CD,
+			GJ.GWAJE_NO,
+			GJ.GWAJE_NM,
+			GJ.BAEJEOM,
+			GJ.BIGO
+		from
+			AA_GWAJE_M GJ,
+			AA_GWAMOK_C GM
+		where 1=1
+		and GJ.GWAMOK_CD = GM.GWAMOK_CD
+		    and GJ.NYEONDO = #{nyeondo}
+			and GJ.GWAJEONG_GB = #{gwajeongGb}
+			and GJ.CHASU = #{chasu}
+			and GJ.GWAMOK_CD = #{gwamokCd}
+	</select>
+	
+	<!-- 평가과목 상세정보 리스트 가져오기 -->
+	<select id="selectFormList" parameterType="map" resultType="egovMap">
+		select PANJEONG_METHOD,
+			   GIJUN_BIYUL
+		  from AA_GAESEOLGWAMOK_M
+		where 1=1
+		    and NYEONDO = #{nyeondo}
+			and GWAJEONG_GB = #{gwajeongGb}
+			and CHASU = #{chasu}
+			and GWAMOK_CD = #{gwamokCd}
+	</select>
+	
+	<!-- 평가과목 저장 -->
+	<update id="saveRegisterTaskInstructor" parameterType="map">
+		update AA_GAESEOLGWAMOK_M
+		   set PANJEONG_METHOD = #{panjeongMethod}
+		     , GIJUN_BIYUL = #{gijunBiyul}
+		     , UPDATE_ID = #{updateId}
+		     , UPDATE_DT = SYSTIMESTAMP
+		     , UPDATE_PG = #{updatePg}
+		     , UPDATE_IP = #{updateIp}
+		 where 1=1
+		   and NYEONDO = #{nyeondo}
+		   and GWAJEONG_GB = #{gwajeongGb}
+		   and CHASU = #{chasu}
+		   and GWAMOK_CD = #{gwamokCd};
+		<foreach collection="dataList" item="item" separator=" ">
+			<if test='item.grid == "02"'>
+			   <if test='panjeongMethod == "03"'>
+					<if test='item.stat == "C"'>
+						insert into AA_GWAMOK_RANK_M
+						(
+							NYEONDO, GWAJEONG_GB, CHASU, GWAMOK_CD,
+							RANK_CD,
+						    UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
+						    INPUT_ID, INPUT_DT,
+						    RANK_NM, RANK_NAEYONG, BAEJEOM_BIYUL,
+						    INWON_BIYUL, GIJUN_UP, GIJUN_DOWN
+						)
+						values
+						(
+						    #{item.nyeondo}, #{item.gwajeongGb}, #{item.chasu}, #{item.gwamokCd},
+						    (select LPAD(nvl(max(RANK_CD), 0) + 1, 2, '0')
+						       from AA_GWAMOK_RANK_M
+						      where NYEONDO = #{item.nyeondo}
+						        and GWAJEONG_GB = #{item.gwajeongGb}
+						        and CHASU = #{item.chasu}
+						        and GWAMOK_CD = #{item.gwamokCd}),
+						    #{item.updateId}, SYSTIMESTAMP, #{item.updatePg}, #{item.updateIp},
+							#{item.inputId}, SYSTIMESTAMP,
+						    #{item.rankNm}, #{item.rankNaeyong}, #{item.baejeomBiyul}, 
+							#{item.inwonBiyul}, #{item.gijunUp}, #{item.gijunDown}
+						);
+					</if>
+		
+					<if test='item.stat == "U"'>
+						update AA_GWAMOK_RANK_M
+						   set RANK_NM = #{item.rankNm}
+						      ,RANK_NAEYONG = #{item.rankNaeyong}
+						      ,BAEJEOM_BIYUL = #{item.baejeomBiyul}
+						      ,INWON_BIYUL = #{item.inwonBiyul}
+						      ,GIJUN_UP = #{item.gijunUp}
+						      ,GIJUN_DOWN = #{item.gijunDown}
+						      , UPDATE_ID = #{item.updateId}
+						      , UPDATE_DT = SYSTIMESTAMP
+						      , UPDATE_PG = #{item.updatePg}
+						      , UPDATE_IP = #{item.updateIp}
+						 where 1 = 1
+						   and NYEONDO = #{item.nyeondo}
+						   and GWAJEONG_GB = #{item.gwajeongGb}
+						   and CHASU = #{item.chasu}
+						   and GWAMOK_CD = #{item.gwamokCd}
+						   and RANK_CD = #{item.rankCd};
+					</if>
+				</if >
+				
+				<if test='panjeongMethod == "01" or panjeongMethod == "02"'>
+					delete from AA_GWAMOK_RANK_M
+				     where NYEONDO = #{item.nyeondo}
+				       and GWAJEONG_GB = #{item.gwajeongGb}
+				       and CHASU = #{item.chasu}
+				       and GWAMOK_CD = #{item.gwamokCd};
+				</if >
+			</if>
+			<if test='item.grid == "03"'>
+				<if test='item.stat == "C"'>
+					insert into AA_GWAJE_M
+					(
+						NYEONDO, GWAJEONG_GB, CHASU, GWAMOK_CD,
+						GWAJE_CD,
+					    UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
+					    INPUT_ID, INPUT_DT,
+					    GWAJE_NO, GWAJE_NM, BAEJEOM, BIGO
+					)
+					values
+					(
+					    #{item.nyeondo}, #{item.gwajeongGb}, #{item.chasu}, #{item.gwamokCd},
+					    (select LPAD(nvl(max(GWAJE_CD), 0) + 1, 2, '0')
+				       		from AA_GWAJE_M
+					      where NYEONDO = #{item.nyeondo}
+					        and GWAJEONG_GB = #{item.gwajeongGb}
+					        and CHASU = #{item.chasu}
+					        and GWAMOK_CD = #{item.gwamokCd}),
+					    #{item.updateId}, SYSTIMESTAMP, #{item.updatePg}, #{item.updateIp},
+						#{item.inputId}, SYSTIMESTAMP,
+					    #{item.gwajeNo}, #{item.gwajeNm}, #{item.baejeom}, #{item.bigo}
+					);
+				</if>
+	
+				<if test='item.stat == "U"'>
+					update AA_GWAJE_M
+					   set GWAJE_NO = #{item.gwajeNo}
+					      ,GWAJE_NM = #{item.gwajeNm}
+					      ,BAEJEOM = #{item.baejeom}
+					      ,BIGO = #{item.bigo}
+					      , UPDATE_ID = #{item.updateId}
+					      , UPDATE_DT = SYSTIMESTAMP
+					      , UPDATE_PG = #{item.updatePg}
+					      , UPDATE_IP = #{item.updateIp}
+					 where 1 = 1
+					   and NYEONDO = #{item.nyeondo}
+					   and GWAJEONG_GB = #{item.gwajeongGb}
+					   and CHASU = #{item.chasu}
+					   and GWAMOK_CD = #{item.gwamokCd}
+					   and GWAJE_CD = #{item.gwajeCd};
+				</if>
+			</if>
+		</foreach>
+	</update>
+	
+	<!-- 평가 등급 삭제 -->
+	<delete id="deleteGwamokRank" parameterType="map">
+		delete from AA_GWAMOK_RANK_M
+		 where NYEONDO = #{nyeondo}
+		   and GWAJEONG_GB = #{gwajeongGb}
+		   and CHASU = #{chasu}
+		   and GWAMOK_CD = #{gwamokCd}
+		   and RANK_CD = #{rankCd}
+	</delete>
+	
+	<!-- 세부과제 결과 체크 -->
+	<select id="checkSebuCount" parameterType="map" resultType="int">
+		select count(*)
+	    from AA_SEBUGWAJE_M
+	    where NYEONDO = #{nyeondo}
+		   and GWAJEONG_GB = #{gwajeongGb}
+		   and CHASU = #{chasu}
+		   and GWAMOK_CD = #{gwamokCd}
+		   and GWAJE_CD = #{gwajeCd}
+	</select>
+	
+	<!-- 세부과제 삭제 -->
+	<delete id="deleteGwaje" parameterType="map">
+		delete from AA_GWAJE_M
+		 where NYEONDO = #{nyeondo}
+		   and GWAJEONG_GB = #{gwajeongGb}
+		   and CHASU = #{chasu}
+		   and GWAMOK_CD = #{gwamokCd}
+		   and GWAJE_CD = #{gwajeCd};
+		   
+		delete from AA_GWAJE_GYOGWAN_M
+		 where NYEONDO = #{nyeondo}
+		   and GWAJEONG_GB = #{gwajeongGb}
+		   and CHASU = #{chasu}
+		   and GWAMOK_CD = #{gwamokCd}
+		   and GWAJE_CD = #{gwajeCd};
+	</delete>
+	
+	<!-- 과정별 평가과제 및 평가점검표 리스트 가져오기 -->
+	<select id="selectCopyRegisterTaskInstructorList" parameterType="map" resultType="egovMap">
+		select A.NYEONDO
+		      ,A.GWAJEONG_GB
+		      ,A.CHASU
+		      ,B.GWAMOK_CD
+		      ,A.HUNRYEON_NM
+		      ,A.START_DT
+		      ,A.END_DT
+		      ,B.PANJEONG_METHOD
+		      ,B.GIJUN_BIYUL
+		      ,GJ.GWAJE_CD
+		      ,GJ.GWAJE_NO
+		      ,GJ.GWAJE_NM
+		      ,SJ.SEBU_GWAJE_CD
+		      ,SJ.SEBU_GWAJE_NO
+		      ,SJ.SEBU_GWAJE_NM
+		      ,'#' || Replace(SJ.SEBU_GWAJE_NO, '#', '') || ' ' || SJ.SEBU_GWAJE_NM as SEBU_GWAJE_NM_F
+		      ,SJ.BAEJEOM
+		      ,(select CODE_NM
+		          from CS_COMMON_C
+		         where DAE_CD = 'AA030'
+		           and SO_CD = SJ.INPUT_METHOD) as INPUT_METHOD_NM
+		      ,(select CODE_NM
+		          from CS_COMMON_C
+		         where DAE_CD = 'AA020'
+		           and SO_CD = SJ.PYEONGGA_METHOD) as PYEONGGA_METHOD_NM
+		      ,(select CODE_NM
+		          from CS_COMMON_C
+		         where DAE_CD = 'AA050'
+		           and SO_CD = SJ.PYEONGGA_GB) as PYEONGGA_GB_NM
+		      ,decode(SJ.GAMJEOM_YN, 'Y', '○', '') as GAMJEOM_YN
+		      ,ROWNUM as SEQ_NO
+		  from AA_HUNRYEON_ILJEONG_M A
+		      ,AA_GAESEOLGWAMOK_M B
+		      ,AA_GWAJE_M GJ
+		      ,AA_SEBUGWAJE_M SJ
+		 where 1 = 1
+		   and A.NYEONDO = B.NYEONDO
+		   and A.GWAJEONG_GB = B.GWAJEONG_GB
+		   and A.CHASU = B.CHASU
+		   and A.NYEONDO = GJ.NYEONDO
+		   and A.GWAJEONG_GB = GJ.GWAJEONG_GB
+		   and A.CHASU = GJ.CHASU
+		   and B.GWAMOK_CD = GJ.GWAMOK_CD
+		   and A.NYEONDO = SJ.NYEONDO
+		   and A.GWAJEONG_GB = SJ.GWAJEONG_GB
+		   and A.CHASU = SJ.CHASU
+		   and B.GWAMOK_CD = SJ.GWAMOK_CD
+		   and GJ.GWAJE_CD = SJ.GWAJE_CD
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
+			and A.NYEONDO = #{s_year}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+			and A.GWAJEONG_GB = #{s_gwajeongGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
+			and A.CHASU = #{s_hunryeonChasu}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
+			and B.GWAMOK_CD = #{g_gwamokCd}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
+			and A.NYEONDO || A.GWAJEONG_GB || A.CHASU <![CDATA[ <> ]]> #{g_year} || #{g_gwajeongGb} || #{g_chasu}
+		</if>
+		and rownum &lt; 100
+		order by START_DT desc, A.NYEONDO, A.CHASU, GJ.GWAJE_NO, SJ.SEBU_GWAJE_NO
+	</select>
+	
+	<!-- 임관종합평가 결과 체크 -->
+	<select id="vfRankCnt" parameterType="map" resultType="int">
+		select count(*)
+	        from AA_GWAMOK_RANK_M
+	        where NYEONDO = #{g_year}
+	          and GWAJEONG_GB = #{g_gwajeongGb}
+	          and CHASU = #{g_hunryeonChasu}
+	          and GWAMOK_CD = #{g_gwamokCd}
+	</select>
+	
+	<select id="vfNewCd" parameterType="map" resultType="int">
+		select nvl(max(TO_NUMBER(GWAJE_CD)), 0)
+		        from AA_GWAJE_M
+		        where NYEONDO = #{g_year}
+		          and GWAJEONG_GB = #{g_gwajeongGb}
+		          and CHASU = #{g_hunryeonChasu}
+		          and GWAMOK_CD = #{g_gwamokCd}
+	</select>
+	
+	
+	<!-- 평가과제 및 평가점검표 복사 -->
+	<update id="copyRegisterTaskInstructor" parameterType="map">
+	    <foreach collection="dataList" item="item" separator=" ">
+	        <if test='item.gwajeCdChk == "0" and item.panjeongMethod == "03"'>
+	        	<if test='vfRankCnt == "0"'>
+		            insert into AA_GWAMOK_RANK_M (
+		                NYEONDO, GWAJEONG_GB, CHASU, GWAMOK_CD,
+		                RANK_CD,
+		                UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
+		                INPUT_ID, INPUT_DT,
+		                RANK_NM, RANK_NAEYONG, BAEJEOM_BIYUL,
+		                GIJUN_UP, GIJUN_DOWN
+		            )
+		            select #{g_year}, #{g_gwajeongGb}, #{g_hunryeonChasu}, #{g_gwamokCd},
+		                   RANK_CD,
+		                   #{item.updateId}, SYSTIMESTAMP, #{item.updatePg}, #{item.updateIp},
+		                   #{item.inputId}, SYSTIMESTAMP,
+		                   RANK_NM, RANK_NAEYONG, BAEJEOM_BIYUL,
+		                   GIJUN_UP, GIJUN_DOWN
+		              from AA_GWAMOK_RANK_M
+		             where NYEONDO = #{item.nyeondo}
+		               and GWAJEONG_GB = #{item.gwajeongGb}
+		               and CHASU = #{item.chasu}
+		               and GWAMOK_CD = #{item.gwamokCd};
+		        </if>
+			</if>
+	        <if test='item.gwajeCdChk == "1"'>
+		        
+	            insert into AA_GWAJE_M (
+	                NYEONDO, GWAJEONG_GB, CHASU,
+	                GWAMOK_CD, GWAJE_CD,
+	                UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
+	                INPUT_ID, INPUT_DT,
+	                GWAJE_NO, GWAJE_NM, BAEJEOM, BIGO
+	            )
+	            select #{g_year}, #{g_gwajeongGb}, #{g_hunryeonChasu},
+	                   #{g_gwamokCd}, LPAD(#{item.newGwajeCd}, 2, '0'),
+	                   #{item.updateId}, SYSTIMESTAMP, #{item.updatePg}, #{item.updateIp},
+	                   #{item.inputId}, SYSTIMESTAMP,
+	                   GWAJE_NO, GWAJE_NM, 0, BIGO
+	              from AA_GWAJE_M
+	             where NYEONDO = #{item.nyeondo}
+	               and GWAJEONG_GB = #{item.gwajeongGb}
+	               and CHASU = #{item.chasu}
+	               and GWAMOK_CD = #{item.gwamokCd}
+	               and GWAJE_CD = #{item.gwajeCd};
+	
+	            insert into AA_SEBUGWAJE_RANK_M (
+	                NYEONDO, GWAJEONG_GB, CHASU,
+	                GWAMOK_CD, GWAJE_CD, SEBU_GWAJE_CD,
+	                RANK_CD,
+	                UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
+	                INPUT_ID, INPUT_DT, INPUT_IP,
+	                RANK_NM, RANK_NAEYONG, BAEJEOM_BIYUL,
+	                INWON_BIYUL, GIJUN_UP, GIJUN_DOWN
+	            )
+	            select #{g_year}, #{g_gwajeongGb}, #{g_hunryeonChasu},
+	                   #{g_gwamokCd}, LPAD(#{item.newGwajeCd}, 2, '0'), SEBU_GWAJE_CD,
+	                   RANK_CD,
+	                   #{item.updateId}, SYSTIMESTAMP, #{item.updatePg}, #{item.updateIp},
+	                   #{item.inputId}, SYSTIMESTAMP, #{item.updateIp},
+	                   RANK_NM, RANK_NAEYONG, BAEJEOM_BIYUL,
+	                   INWON_BIYUL, GIJUN_UP, GIJUN_DOWN
+	              from AA_SEBUGWAJE_RANK_M
+	             where NYEONDO = #{item.nyeondo}
+	               and GWAJEONG_GB = #{item.gwajeongGb}
+	               and CHASU = #{item.chasu}
+	               and GWAMOK_CD = #{item.gwamokCd}
+	               and GWAJE_CD = #{item.gwajeCd}
+	               and SEBU_GWAJE_CD = #{item.sebuGwajeCd};
+	
+	            insert into AA_SEBUGWAJE_M (
+	                NYEONDO, GWAJEONG_GB, CHASU,
+	                GWAMOK_CD, GWAJE_CD, SEBU_GWAJE_CD,
+	                UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
+	                INPUT_ID, INPUT_DT, INPUT_IP,
+	                SEBU_GWAJE_NO, SEBU_GWAJE_NM,
+	                PYEONGGA_GB, GWAJE_TEUKSEONG, BAEJEOM,
+	                GYOYUK_TIME, PYEONGGA_METHOD, INPUT_METHOD,
+	                GAMJEOM_YN, PYEONGGA_NAEYONG, BIGO,
+	                GAMJEOM_TYPE, GAMJEOM_JEOMSU, PYEONGGA_NAEYONG2
+	            )
+	            select #{g_year}, #{g_gwajeongGb}, #{g_hunryeonChasu},
+	                   #{g_gwamokCd}, LPAD(#{item.newGwajeCd}, 2, '0'), SEBU_GWAJE_CD,
+	                   #{item.updateId}, SYSTIMESTAMP, #{item.updatePg}, #{item.updateIp},
+	                   #{item.inputId}, SYSTIMESTAMP, #{item.updateIp},
+	                   SEBU_GWAJE_NO, SEBU_GWAJE_NM,
+	                   PYEONGGA_GB, GWAJE_TEUKSEONG, BAEJEOM,
+	                   GYOYUK_TIME, PYEONGGA_METHOD, INPUT_METHOD,
+	                   GAMJEOM_YN, PYEONGGA_NAEYONG, BIGO,
+	                   GAMJEOM_TYPE, GAMJEOM_JEOMSU, PYEONGGA_NAEYONG2
+	              from AA_SEBUGWAJE_M
+	             where NYEONDO = #{item.nyeondo}
+	               and GWAJEONG_GB = #{item.gwajeongGb}
+	               and CHASU = #{item.chasu}
+	               and GWAMOK_CD = #{item.gwamokCd}
+	               and GWAJE_CD = #{item.gwajeCd}
+	               and SEBU_GWAJE_CD = #{item.sebuGwajeCd};
+	        </if>
+	    </foreach>
+	    update AA_GWAJE_M A
+		   set BAEJEOM = (select sum(nvl(BAEJEOM, 0))
+		   				    from AA_SEBUGWAJE_M Z
+		   				   where Z.NYEONDO = A.NYEONDO
+		   				     and Z.GWAJEONG_GB = A.GWAJEONG_GB
+		   				     and Z.CHASU = A.CHASU
+		   				     and Z.GWAMOK_CD = A.GWAMOK_CD
+		   				     and Z.GWAJE_CD = A.GWAJE_CD)
+		 where NYEONDO = #{g_year}
+	          and GWAJEONG_GB = #{g_gwajeongGb}
+	          and CHASU = #{g_hunryeonChasu}
+	          and GWAMOK_CD = #{g_gwamokCd};
+	</update>
+</mapper>

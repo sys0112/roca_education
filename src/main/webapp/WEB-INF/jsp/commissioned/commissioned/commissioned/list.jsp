@@ -100,7 +100,7 @@
 </div>
 
 <script>
-
+//src="${contextRoot}/assets/js/commissioned/commissioned/commissioned/list.js" type="text/javascript"
 $(document).ready(function() {
 	//---------------------------------------------------
 	// 메뉴정보 설정
@@ -190,7 +190,6 @@ $(document).ready(function() {
 		commissionedList.excel01();
 	});
 });
-
 //==================================================
 //페이지 인스턴스 변수 설정
 //==================================================
@@ -357,6 +356,7 @@ var commissionedList = {
 	// 리스트 조회
 	//---------------------------------------------------
 	selectList01 : function() {
+		console.log("selectList");
 		var ajaxOption = {
 				url : contextRoot + "/commissioned/commissioned/commissioned/list/selectImgwanList.do",
 				data : {
@@ -408,4 +408,5 @@ var commissionedList = {
 		}
 	},
 }
+
 </script>
