@@ -814,16 +814,6 @@ var assessmentInqueryBattalion = {
 	
 	selectList03 : function() {
 		openModalPopup('searchSubjectModal');
-		$("#searchSubjectModal").find(".confirm").on("click", function(e) {
-			if (searchSubjectModal.setReturnItem()) {
-				var returnItem = searchSubjectModal.returnItem;
-				
-				// 과목 코드와 과목명 설정
-				$('#assessmentInqueryBattalion').find("#s_gwamokCd").val(returnItem.gwamokCd);
-				$('#assessmentInqueryBattalion').find("#s_gwamokNm").val(returnItem.gwamokNm);
-				closeModalPopup('searchSubjectModal');
-			}
-		});
 	},
 	
 	

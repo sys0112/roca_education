@@ -9,6 +9,10 @@
 	<fmt:formatDate value="${now}" pattern="yyyy-MM-dd"/>
 </c:set>
 
+<!-- 평가 과목, 과제, 세부과제 모달 -->
+<jsp:include page="./popup/objectionTask.jsp" />
+
+
 <div class="page-content" id="assessmentGradeInquiry" style="padding: 0.25rem 3px 3px 3px">
 	<!--breadcrumb-->
 	<div class="page-breadcrumb d-none d-sm-flex align-items-center mb-1">
@@ -30,28 +34,8 @@
 		  <!-- 첫 번째 줄 -->
 		  <div class="row mb-2 g-2">
 			<!-- 훈련년도 -->
-			<div class="col-md-auto">
-			  <label for="s_year" class="form-label mb-1">훈련년도</label>
-			  <input type="number" class="form-control form-control-sm text-center" id="s_year" name="s_year" value="${SYSDATE.substring(0, 4)}" />
-			</div>
-	  
-			<!-- 과정구분 -->
-			<div class="col-md-auto">
-			  <label for="s_gwajeongGb" class="form-label mb-1">과정구분</label>
-			  <select class="form-select form-select-sm" name="s_gwajeongGb" id="s_gwajeongGb">
-				<option value="" disabled selected hidden>선택</option>
-			  </select>
-			</div>
-			
-			<!-- 훈련명 -->
-			<div class="col-md-auto">
-			  <label for="s_hunryeonChasu" class="form-label mb-1">훈련명</label>
-			  <select class="form-select form-select-sm" name="s_hunryeonChasu" id="s_hunryeonChasu">
-				<option value="" disabled selected hidden>선택</option>
-			  </select>
-			</div>
-	  
-	  
+			<input type="text" id="s_kname" name="s_kname" style="max-width: 200px;" class="form-control" placeholder="이름">
+
 	  
 			<!-- 버튼 -->
 			<div class="col-md-auto">
@@ -67,7 +51,7 @@
 		  </div>
 		</div>
 	  </div>
-	  </div>
+	  
 	  
 
 
@@ -80,11 +64,18 @@
 	    <div class="card mb-1">
 	      <div class="card-body" style="padding: 8px;">
 	        <div class="row align-items-center mb-2">
-	          <div class="col-12 d-flex">
-	            <div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
-	            <div class="ms-1">개인성적조회</div>
-	            <div class="col-sm text-end" id="rowCnt01">총 0 건</div>
-	          </div>
+	         <div class="col-12 d-flex justify-content-between align-items-center">
+			  <div class="d-flex align-items-center">
+			    <div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
+			    <div class="ms-1">개인성적조회</div>
+			  </div>
+			  <div class="d-flex align-items-center">
+			    <div id="rowCnt01" class="me-2">총 0 건</div>
+			    <button type="button" class="btn btn-sm btn-outline-primary" id="btnObjection01">
+			      <i class="bx bx-spreadsheet"></i> 이의제기
+			    </button>
+			  </div>
+			</div>
 	        </div>
 	        <div class="row align-items-center">
 	          <div class="col-sm d-flex" id="assessmentGradeInquiry-myContainer01">
@@ -102,6 +93,8 @@
 // DOMContentLoaded
 //==================================================
 $(document).ready(function() {
+	
+	console.log("8888");
 	//---------------------------------------------------
 	// 메뉴정보 설정
 	//---------------------------------------------------
@@ -130,6 +123,13 @@ $(document).ready(function() {
 	$('#assessmentGradeInquiry').find("#btnExcel01").on("click", function() {
 		assessmentGradeInquiry.excel01();
 	});
+	
+	// 이의제기
+	$('#assessmentGradeInquiry').find("#btnObjection01").on("click", function() {
+		console.log("11144");
+		assessmentGradeInquiry.objectionTask();
+	});
+	
 	
 	
 	//---------------------------------------------------
@@ -172,6 +172,80 @@ var assessmentGradeInquiry = {
 		//createPreHeaderPanel: true,	// 헤더 grouping 사용하는 경우 true (default: false)
 	    //showPreHeaderPanel: true,		// 단일행 헤더 grouping 사용인 경우 false, 2개행 헤더인 경우 true (default: false)
 	    //preHeaderPanelHeight: 30,		// 2개행 헤더 사용하는 경우 상단 행 높이
+		headerHeight: headerHeight*2,		// 헤더 높이 (멀티라인 헤더인 경우 headerHeight*2)
+		createPreHeaderPanel: true,	
+	},
+	
+	
+	createHeaderRow01 : function() {
+		var header = assessmentGradeInquiry.grid01.getHeader();
+	    var headerColumnWidthDiff = assessmentGradeInquiry.grid01.getHeaderColumnWidthDiff();
+	    const columns = assessmentGradeInquiry.grid01.getColumns();
+
+		var preHeaderPanelElm = assessmentGradeInquiry.grid01.getPreHeaderPanel();
+	    preHeaderPanelElm.innerHTML = "";
+	    preHeaderPanelElm.className = "slick-header-columns";
+	    preHeaderPanelElm.style.left = "-1000px";
+	    preHeaderPanelElm.style.width = `\${assessmentGradeInquiry.grid01.getHeadersWidth()}px`;
+	    preHeaderPanelElm.parentElement.classList.add("slick-header");
+	    preHeaderPanelElm.parentElement.classList.add("slick-group-header");
+	    preHeaderPanelElm.parentElement.classList.remove("slick-preheader-panel");
+	    
+	    var m, headerElm, lastColumnGroup = '', widthTotal = 0, mergeStartInfo = [];
+
+	    for (var i = 0; i < columns.length; i++) {
+	    	m = columns[i];
+	    	
+	    	if ($("#assessmentGradeInquiry").find("#" + m.id + "_colspan")[0]) {
+	    		header.removeChild($("#assessmentGradeInquiry").find("#" + m.id + "_colspan")[0]);
+	    	}
+	    	
+    		if (m) {
+        		if (lastColumnGroup === m.columnGroup && i>0) {
+          			widthTotal += m.width;
+          			headerElm.style.width = `\${widthTotal - headerColumnWidthDiff}px`;
+        		} else {
+            		widthTotal = m.width;
+		            headerElm = document.createElement("div");
+		            headerElm.className = "slick-group-header-span slick-group-header-cell slick-header-column";
+		            headerElm.style.width = `\${m.width - headerColumnWidthDiff}px`;
+		            headerElm.dataset.group = m.columnGroup || "";
+	
+		            const spanElm = document.createElement("span");
+		            spanElm.className = "slick-column-name";
+		            spanElm.textContent = m.columnGroupText || "";
+		            headerElm.appendChild(spanElm);
+		            if (spanElm.textContent == "") headerElm.classList.remove("slick-group-header-span");
+		            preHeaderPanelElm.appendChild(headerElm);
+		        }
+		        
+        		// 헤더 Merge 처리 시작
+		        if (i>0 && m.headerColspan && lastColumnGroup != m.columnGroup) {
+		        	// 병합 대상 첫번째 컬럼 정보
+		        	var info = {"id": m.id, "left": $("#"+ assessmentGradeInquiry.grid01.getHeaderColumn(m.id).id).position().left};
+		        	mergeStartInfo.push(info);
+		        }
+		        
+		        if (m.headerColspan && (i == (columns.length-1) || m.columnGroup != columns[i+1].columnGroup)) {
+		        	var mergeCol = headerElm.cloneNode(true);
+		        	mergeCol.id = m.id + "_colspan";
+		        	//mergeCol.classList.remove("slick-group-header-span");
+		        	mergeCol.style.position = "absolute";
+		        	//mergeCol.style.backgroundColor = "var(--alpine-header-bg-color,#f8f8f8)";
+		        	mergeCol.style.left = mergeStartInfo.pop().left + "px";
+		        	header.appendChild(mergeCol);
+		        }
+		        
+		        if (m.headerColspan) {
+		        	// 헤더 Merge 대상 컬럼인 경우  height, top 조정
+		        	$("#"+ assessmentGradeInquiry.grid01.getHeaderColumn(m.id).id)[0].style.height = headerHeight + "px";
+		        	$("#"+ assessmentGradeInquiry.grid01.getHeaderColumn(m.id).id)[0].style.top = headerHeight + "px";
+		        }
+		        // 헤더 Merge 처리 끝		        
+
+		        lastColumnGroup = m.columnGroup;
+    		}
+    	}
 	},
 	
 	
@@ -200,9 +274,25 @@ var assessmentGradeInquiry = {
     	{ id: "sexCdNm", name: "성별", field: "sexCdNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
     	{ id: "baejeom", name: "배점", field: "baejeom", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
     	{ id: "jeomsu", name: "득점", field: "jeomsu", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
+    	
+    	{ id: 'gwaje1',  name: '지식', field: 'gwaje1', minWidth: 100, cssClass: "text-center", resizable: true, sortable: false, columnGroup: "학습활동평가"	,columnGroupText: "학습활동평가"	,headerColspan: true },
+ 	    { id: 'gwaje2',  name: '정신전력', field: 'gwaje2', minWidth: 100, cssClass: "text-center", resizable: true, sortable: false, columnGroup: "학습활동평가"	,columnGroupText: "학습활동평가"	,headerColspan: true },
+ 	    { id: 'gwaje3',  name: '군인성', field: 'gwaje3', minWidth: 100, cssClass: "text-center", resizable: true, sortable: false, columnGroup: "학습활동평가"	,columnGroupText: "학습활동평가"	,headerColspan: true },
+ 	    { id: 'gwaje4',  name: '체력측정', field: 'gwaje4', minWidth: 100, cssClass: "text-center", resizable: true, sortable: false, columnGroup: "학습활동평가"	,columnGroupText: "학습활동평가"	,headerColspan: true },
+ 	    { id: 'gwaje5',  name: '개인화기', field: 'gwaje5', minWidth: 100, cssClass: "text-center", resizable: true, sortable: false, columnGroup: "학습활동평가"	,columnGroupText: "학습활동평가"	,headerColspan: true },
+ 	    { id: 'gwaje6',  name: '핵 및 화생방 개인 보호', field: 'gwaje6', minWidth: 150, cssClass: "text-center", resizable: true, sortable: false, columnGroup: "학습활동평가"	,columnGroupText: "학습활동평가"	,headerColspan: true },
+ 	    { id: 'gwaje7',  name: '독도법', field: 'gwaje7', minWidth: 100, cssClass: "text-center", resizable: true, sortable: false, columnGroup: "학습활동평가"	,columnGroupText: "학습활동평가"	,headerColspan: true },
+ 	    { id: 'gwaje8',  name: '유격훈련', field: 'gwaje8', minWidth: 100, cssClass: "text-center", resizable: true, sortable: false, columnGroup: "학습활동평가"	,columnGroupText: "학습활동평가"	,headerColspan: true },
+ 	    { id: 'gwaje9',  name: '분대전투(공격)', field: 'gwaje9', minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, columnGroup: "학습활동평가"	,columnGroupText: "학습활동평가"	,headerColspan: true },
+ 	    { id: 'gwaje10', name: '분대전투(방어)', field: 'gwaje10', minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, columnGroup: "학습활동평가"	,columnGroupText: "학습활동평가"	,headerColspan: true},
+ 	    { id: 'gwaje11', name: '군사지식/규정', field: 'gwaje11', minWidth: 120, cssClass: "text-center", resizable: true, sortable: false, columnGroup: "학습활동평가"	,columnGroupText: "학습활동평가"	,headerColspan: true },
+ 	    { id: 'gwaje12', name: '군사보안', field: 'gwaje12', minWidth: 100, cssClass: "text-center", resizable: true, sortable: false, columnGroup: "학습활동평가"	,columnGroupText: "학습활동평가"	,headerColspan: true },
+ 	    { id: 'gwaje13', name: '훈육평가', field: 'gwaje13', minWidth: 100, cssClass: "text-center", resizable: true, sortable: false, columnGroup: "훈육평가"	,columnGroupText: "훈육평가"	,headerColspan: true },
+ 	   
     	{ id: "bigo", name: "비고", field: "bigo", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
 	];
-
+    
+    
     // Instantiate SlickGrid and SlickDataView
     assessmentGradeInquiry.dataView01 = new Slick.Data.DataView({ inlineFilters: true });
     assessmentGradeInquiry.grid01 = new Slick.Grid("#assessmentGradeInquiry-myGrid01", assessmentGradeInquiry.dataView01, assessmentGradeInquiry.columns01, assessmentGradeInquiry.options01);
@@ -230,6 +320,13 @@ var assessmentGradeInquiry = {
 		// 총 건수 표시
 		$('#assessmentGradeInquiry').find('#rowCnt01').text("총 " + args.itemCount + " 건");
 	});
+  	
+		 if (assessmentGradeInquiry.createHeaderRow01) assessmentGradeInquiry.createHeaderRow01();	
+		    
+		 // 헤더 grouping 관련 다시 그리기
+			assessmentGradeInquiry.grid01.onRendered.subscribe(function (e, args) {
+				assessmentGradeInquiry.createHeaderRow01();
+			});
 	},
 	
 	
@@ -244,7 +341,7 @@ var assessmentGradeInquiry = {
 	    var ajaxOption = {
 	        url : contextRoot + "/assessment/trainee/grade/selectGradeInquiryList.do",
 	        data : { 
-	        	year: $('#assessmentGradeInquiry').find("#s_year").val(),
+	        	s_kname: $('#assessmentGradeInquiry').find("#s_kname").val(),
 	        },
 	        success : assessmentGradeInquiry.selectListCallback01
 	    };
@@ -274,6 +371,15 @@ var assessmentGradeInquiry = {
 	    
 	    assessmentGradeInquiry.grid01.setFocus();
 	    assessmentGradeInquiry.grid01.invalidate();
+	},
+	
+	//---------------------------------------------------
+	// 이의제기 버튼 클릭 이벤트
+	//---------------------------------------------------
+	objectionTask : function() {
+		console.log("111144");
+		openModalPopup('objectionTaskModal');
+
 	},
 	
 	
