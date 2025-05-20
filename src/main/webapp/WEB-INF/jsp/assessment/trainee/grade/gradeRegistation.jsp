@@ -38,11 +38,12 @@
 							<div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
 							<div class="ms-1">엑셀 업로드</div>
 						</div>
-						<div class="col-sm-auto text-end">
-							<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnDownloadForm"><i class="bx bx-download"></i>양식다운로드</button>
+						<div class="card mb-1 warning-message">
+							  <p style="color: red;">※ 엑셀 업로드가 완료되면 데이터 목록이 표시됩니다. 내용을 확인하신 후, <strong>[저장]</strong> 버튼을 <strong>반드시</strong> 눌러야 데이터가 반영됩니다.</p>
+						</div>
+						<div class="col-sm-11 text-end">
 							<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnUploadExcel"><i class="bx bx-upload"></i>엑셀업로드</button>
 							<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnSave02"><i class="bx bx-save"></i>저장</button>									
-							<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnDelete02"><i class="bx bx-eraser"></i>삭제</button>									
 						</div>
 						<div class="col-sm text-end" id="rowCnt01">총 0 건</div>
 					</div>
@@ -56,9 +57,7 @@
 			</div>
 		</div>
 	</div>
-	
-	<!-- 양식다운로드용 그리드 -->
-	<div id="assessmentGradeRegistation-downloadFormGrid" class="d-none"></div>
+
 	<!-- 파일 선택 실행용-->
 	<input type="file" name="uploadFile" id="uploadFile" class="d-none" accept=".xls,.xlsx," onchange="assessmentGradeRegistation.uploadExcel();" />		
 </div>
@@ -98,10 +97,6 @@ $(document).ready(function() {
 	// 이벤트 핸들러
 	//---------------------------------------------------
 
-	// 양식다운로드
-	$('#assessmentGradeRegistation').find("#btnDownloadForm").on("click", function() {
-		assessmentGradeRegistation.downloadForm();
-	});
 	// 엑셀업로드
 	$('#assessmentGradeRegistation').find("#btnUploadExcel").on("click", function() {
 		assessmentGradeRegistation.uploadFile();
@@ -110,11 +105,6 @@ $(document).ready(function() {
 	$('#assessmentGradeRegistation').find("#btnSave02").on("click", function() {
 		// 입력기간 확인 및 함수실행
 		assessmentGradeRegistation.dataSave02();
-	});
-	// 삭제
-	$('#assessmentGradeRegistation').find("#btnDelete02").on("click", function() {
-		// 입력기간 확인 및 함수실행
-		assessmentGradeRegistation.rowDelete02();
 	});
 
 	//---------------------------------------------------
@@ -163,8 +153,19 @@ var assessmentGradeRegistation = {
 
 		assessmentGradeRegistation.columns01 = [
 		  	{id: "no"				,name: "No."							,field: "no"			,maxWidth:  40	,cssClass: "text-center",resizable: false	,sortable: false},
+		  	{id: "gwajeongGb"		,name: "과정구분"							,field: "gwajeongGb"	,minWidth: 120	,cssClass: ""			,resizable: true	,sortable: false},
 		  	{id: "sagwanNo"			,name: "후보생번호"						,field: "sagwanNo"		,minWidth: 120	,cssClass: ""			,resizable: true	,sortable: false},
-		  	{id: "kname"			,name: "성명"								,field: "kname"			,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false}
+		  	{id: "kname"			,name: "성명"								,field: "kname"			,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false},
+		  	{id: "cname"			,name: "한자이름"							,field: "cname"			,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false},
+		  	{id: "birthDt"			,name: "생년월일"							,field: "birthDt"		,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false},
+		  	{id: "hyeolaekType"		,name: "혈액형"							,field: "hyeolaekType"	,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false},
+		  	{id: "hakgundanNm"		,name: "학군단"							,field: "hakgundanNm"	,minWidth: 120	,cssClass: ""			,resizable: true	,sortable: false},
+		  	{id: "gisu"				,name: "기수"								,field: "gisu"			,minWidth:  60	,cssClass: "text-center",resizable: true	,sortable: false},
+		  	{id: "gyeolgwaGb"		,name: "최종 임관여부"						,field: "gyeolgwaGb"	,minWidth: 120	,cssClass: ""			,resizable: true	,sortable: false},
+		  	{id: "imgwanGyegeup"	,name: "임관계급"							,field: "imgwanGyegeup"	,minWidth: 200	,cssClass: ""			,resizable: true	,sortable: false},
+		  	{id: "gunbeon"			,name: "군번"								,field: "gunbeon"		,minWidth:  60	,cssClass: "text-center",resizable: true	,sortable: false},
+		  	{id: "byeonggwaCd"		,name: "병과분류"							,field: "byeonggwaCd"	,minWidth: 120	,cssClass: ""			,resizable: true	,sortable: false},
+		  	{id: "bigo"				,name: "비고"								,field: "bigo"			,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Text}
 	  	];
 
 		// instantiate SlickGrid and SlickDataView
@@ -193,20 +194,20 @@ var assessmentGradeRegistation = {
 		assessmentGradeRegistation.grid01.registerPlugin(assessmentGradeRegistation.resizer01);
 		
 	  	// 페이징 처리
-	    assessmentGradeRegistation.pagination01 = new tui.Pagination('#assessmentGradeRegistation-pagination01', {
-	        totalItems: 0,
-	        itemsPerPage: 20,
-	        visiblePages: 10,
-	    });
-	    assessmentGradeRegistation.dataView01.setPagingOptions({ pageSize: 20 });
-	    assessmentGradeRegistation.pagination01.on('beforeMove', function(eventData) {
+	    //assessmentGradeRegistation.pagination01 = new tui.Pagination('#assessmentGradeRegistation-pagination01', {
+	    //    totalItems: 0,
+	    //    itemsPerPage: 20,
+	    //    visiblePages: 10,
+	    //});
+	    //assessmentGradeRegistation.dataView01.setPagingOptions({ pageSize: 20 });
+	    //assessmentGradeRegistation.pagination01.on('beforeMove', function(eventData) {
 			// 변경사항 반영
-			assessmentGradeRegistation.grid01.getEditController().commitCurrentEdit();
-			assessmentGradeRegistation.dataView01.setPagingOptions({ pageNum: eventData.page - 1 });
+			//assessmentGradeRegistation.grid01.getEditController().commitCurrentEdit();
+			//assessmentGradeRegistation.dataView01.setPagingOptions({ pageNum: eventData.page - 1 });
 
 			// 체크박스 행 선택기 사용하는 경우 전체 선택행 선택해제
-			assessmentGradeRegistation.grid01.setSelectedRows([]);
-	    });
+			//assessmentGradeRegistation.grid01.setSelectedRows([]);
+	    //});
 		
 		// 총 건수 초기화
 	    $('#assessmentGradeRegistation').find('#rowCnt01').text("총 0 건");
@@ -220,7 +221,7 @@ var assessmentGradeRegistation = {
 			
 			// 총 건수 표시
 			$('#assessmentGradeRegistation').find('#rowCnt01').text("총 " + args.itemCount + " 건");
-			assessmentGradeRegistation.pagination01.reset(args.itemCount);
+			//assessmentGradeRegistation.pagination01.reset(args.itemCount);
 		});
 		
 		assessmentGradeRegistation.dataView01.onRowsChanged.subscribe(function (e, args) {
@@ -245,6 +246,33 @@ var assessmentGradeRegistation = {
 			
 		});
 		
+	},
+	//---------------------------------------------------
+	// 리스트 조회
+	//---------------------------------------------------
+
+	selectList01 : function(resultList) {
+		// 그리드 초기화
+		assessmentGradeRegistation.initGrid01();
+		
+		assessmentGradeRegistation.data01 = resultList;
+		
+		// stat, id, No. 설정
+		for (var i = 0; i < resultList.length; i++){
+			assessmentGradeRegistation.data01[i].stat 	= "R";
+			assessmentGradeRegistation.data01[i].id 	= "id_" + i;
+			assessmentGradeRegistation.data01[i].no 	= i + 1;
+			assessmentGradeRegistation.data01[i].sort 	= (assessmentGradeRegistation.data01[i].sort) ? assessmentGradeRegistation.data01[i].sort + "" : "";	// 숫자형 컬럼값 문자형으로 변환
+		}
+		assessmentGradeRegistation.dataView01.beginUpdate();
+		assessmentGradeRegistation.dataView01.setItems(assessmentGradeRegistation.data01);
+		assessmentGradeRegistation.dataView01.endUpdate();
+		
+		assessmentGradeRegistation.grid01.setFocus();
+		assessmentGradeRegistation.grid01.invalidate();
+		
+		// 첫번째 Row 선택
+		assessmentGradeRegistation.grid01.setActiveCell(0, 0);
 	},
 	
 	//---------------------------------------------------
@@ -283,27 +311,114 @@ var assessmentGradeRegistation = {
 		}
 		
 		formData.append("file", files[0]);
-		formData.append("jsonData", new Blob([JSON.stringify(jsonData)], {type: "application/json"}));
 		
-		for (let [key, value] of formData.entries()) {
-		    if (key === 'jsonData') {
-		        const reader = new FileReader();
-		        reader.onload = function () {
-		            try {
-		                console.log(`${key} (parsed JSON):`, JSON.parse(reader.result));
-		            } catch (e) {
-		                console.error(`${key} is not valid JSON`, reader.result);
-		            }
-		        };
-		        reader.readAsText(value);
-		    } else if (value instanceof File) {
-		        console.log(`${key} (File): name=${value.name}, size=${value.size}, type=${value.type}`);
-		    } else {
-		        console.log(`${key}:`, value);
-		    }
+		$.ajax({
+			url : contextRoot + "/assessment/trainee/grade/gradeRegistation/uploadExcel.do",
+			processData : false,
+			contentType : false,
+			data : formData,
+			type : 'POST',
+			success : function(responseData){
+				//----------------------------------------
+				// 세션 종료 체크
+				//----------------------------------------
+				
+
+				// 결과 메시지 처리
+				if (responseData.resultCode == "0") {
+					alertModal.show("확인", responseData.resultMsg);
+					const mappedList = assessmentGradeRegistation.convertToMappedData(responseData.dataList);
+					assessmentGradeRegistation.selectList01(mappedList);
+					console.log(responseData.dataList);
+				} else {
+					dangerModal.show("확인", responseData.resultMsg);
+				}
+				
+				// 파일 초기화
+				$("#assessmentGradeRegistation").find("#uploadFile").val("");
+			}
+		});
+
+
+	},
+	//---------------------------------------------------
+	// 엑셀 한글 컬럼 그리드와 매핑
+	//---------------------------------------------------
+	convertToMappedData : function(dataList) {
+		const columnMapping = {
+			"NO.": "no",
+			"후보생번호": "sagwanNo",
+			"성명": "kname",
+			"한자이름": "cname",
+			"생년월일": "birthDt",
+			"혈액형": "hyeolaekType",
+			"학군단": "hakgundanNm",
+			"기수": "gisu",
+			"최종 임관여부": "gyeolgwaGb",
+			"임관계급": "imgwanGyegeup",
+			"군번": "gunbeon",
+			"병과분류": "byeonggwaCd",
+			"비고": "bigo"
+		};
+
+		return dataList.map(item => {
+			const mappedItem = {};
+			for (const key in item) {
+				const newKey = columnMapping[key] || key;
+				mappedItem[newKey] = item[key];
+			}
+			return mappedItem;
+		});
+	},
+	
+	//---------------------------------------------------
+	// Data 저장
+	//---------------------------------------------------
+	dataSave02 : function() {
+		// 변경사항 반영
+		assessmentGradeRegistation.grid01.getEditController().commitCurrentEdit();
+		var data = [];
+		if (!assessmentGradeRegistation.checkValid01(data)) return;
+		const countData = data.length;
+		if (countData == 0) {
+			warningModal.show("확인", "저장할 데이터가 없습니다.");
+			return;
+		}
+		const message = countData + "명의 데이터를 저장하시겠습니까?"
+		confirmModal.show("저장확인", message);
+		$("#confirmModal").find(".confirm").off("click").on("click", function() {
+			var ajaxOption = {
+				url : contextRoot + "/assessment/trainee/grade/gradeRegistation/saveExcelData.do",
+				data : {"dataList": JSON.stringify(data)},
+				success : assessmentGradeRegistation.saveCallback02
+			};
+			ajaxRequest(ajaxOption);
+		});
+	},
+	saveCallback02 : function(responseData) {
+		var activeRow01 = assessmentGradeRegistation.grid01.activeRow;
+		if (responseData.resultCode == "0") {
+			alertModal.show("확인", responseData.resultMsg);
+			// 저장 성공이므로 그리드 초기화
+			assessmentGradeRegistation.initGrid01();
+		} else {
+			dangerModal.show("확인", responseData.resultMsg);
+		}
+	},
+	checkValid01 : function(data) {
+		var items = assessmentGradeRegistation.grid01.data.items;
+		if (items.length == 0){
+			warningModal.show("확인", "업로드된 데이터가 없습니다. 엑셀 파일을 먼저 업로드해 주세요.");
+			return false;
 		}
 
-
+		for (var i = 0; i < items.length; i++) {
+			assessmentGradeRegistation.grid01.scrollRowIntoView(items.length - 1);
+			assessmentGradeRegistation.grid01.setActiveCell(items.length - 1, 0);
+			data.push(items[i]);
+		}
+		
+		return true;
 	},
 }
 </script>

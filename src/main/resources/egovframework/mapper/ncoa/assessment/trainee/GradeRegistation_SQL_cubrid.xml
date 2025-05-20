@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+<mapper namespace="assessment.trainee.grade.gradeRegistation">
+	<!-- 대대별 담당교관 저장 -->
+	<update id="saveExcelData" parameterType="map">
+		<foreach collection="dataList" item="item" separator=" ">
+			INSERT INTO EXCELUPLOADTEST
+		    (
+		      	GWAJEONGGB,
+		        SAGWANNO,
+		        KNAME,
+		        CNAME,
+		        BIRTHDT,
+		        HYEOLAEKTYPE,
+		        HAKGUNDANNM,
+		        GISU,
+		        GYEOLGWAGB,
+		        IMGWANGYEGEUP,
+		        GUNBEON,
+		        BYEONGGWACD,
+		        BIGO
+		    )
+		    VALUES
+		    (
+		      #{item.gwajeongGb},
+		      #{item.sagwanNo},
+		      #{item.kname},
+		      #{item.cname},
+		      #{item.birthDt},
+		      #{item.hyeolaekType},
+		      #{item.hakgundanNm},
+		      #{item.gisu},
+		      #{item.gyeolgwaGb},
+		      #{item.imgwanGyegeup},
+		      #{item.gunbeon},
+		      #{item.byeonggwaCd},
+		      #{item.bigo}
+		    );
+		</foreach>
+	</update>
+</mapper>
