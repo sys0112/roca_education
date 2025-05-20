@@ -105,141 +105,30 @@ $(document).ready(function() {
 	//---------------------------------------------------
 	// 메뉴정보 설정
 	//---------------------------------------------------
-	assessmentInquerySubject.menuInfo = ${menuInfo};
+	assessmentGradeInquiry.menuInfo = ${menuInfo};
 	
 	//---------------------------------------------------
 	// 전체 그리드 초기화
 	//---------------------------------------------------
-	assessmentInquerySubject.initGridAll();
+	assessmentGradeInquiry.initGridAll();
 	
 	//---------------------------------------------------
 	// 이벤트 핸들러
 	//---------------------------------------------------
+
 	
-	 //$('#assessmentInquerySubject').find("#s_year").on("change", function(e) {
-			// 훈련명 select 설정
-			 $('#assessmentInquerySubject').find('#s_psDaedae').setNdaeCodeList({
-				 daedae_gb     : '01'
-			    ,s_year 	   : $('#assessmentInquerySubject').find("#s_year").val()
-			    ,s_gwajeongGb  : $('#assessmentInquerySubject').find("#s_gwajeongGb").val()
-			    ,s_chasu       : $('#assessmentInquerySubject').find("#s_hunryeonChasu").val()
-			    ,optionLabel   : "전체"	
-			});  
-	 //});  
-	
-	// 검색조건: 연도 변경
-	 $('#assessmentInquerySubject').find("#s_year").on("change", function(e) {
-		// 훈련명 select 설정
-	    $('#assessmentInquerySubject').find('#s_hunryeonChasu').setCommonCodeList({
-	        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
-	        ,valueField  : 'chasu'
-	        ,labelField  : 'hunryeonNm'
-	        ,s_year      : $('#assessmentInquerySubject').find("#s_year").val()
-	        ,s_gwajeongGb: $('#assessmentInquerySubject').find("#s_gwajeongGb").val()
-		});
-	});  
-	
-	
-	// 검색조건: 과정구분 변경
-	 $('#assessmentInquerySubject').find("#s_gwajeongGb").on("change", function(e) {
-		// 훈련명 select 설정
-	    $('#assessmentInquerySubject').find('#s_hunryeonChasu').setCommonCodeList({
-	        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
-	        ,valueField  : 'chasu'
-	        ,labelField  : 'hunryeonNm'
-	        ,s_year      : $('#assessmentInquerySubject').find("#s_year").val()
-	        ,s_gwajeongGb: $('#assessmentInquerySubject').find("#s_gwajeongGb").val()
-		});
-	}); 
-	
-	$('#assessmentInquerySubject').find('#s_gwajeongGb').setCommonCodeList({
-	     daeCd  	 : 'DC010'
-	    ,sayongYn 	 : "Y"
-	    ,item02		 : "Y"
-	     ,callbackFunc : function() {
-	    	// 훈련명 조회
-		    $('#assessmentInquerySubject').find('#s_hunryeonChasu').setCommonCodeList({
-		        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
-		        ,valueField  : 'chasu'
-		        ,labelField  : 'hunryeonNm'
-		        ,s_year      : $('#assessmentInquerySubject').find("#s_year").val()
-		        ,s_gwajeongGb: $('#assessmentInquerySubject').find("#s_gwajeongGb").val()
-			});
-   		} 
-	});  
-	
-	
-	$('#assessmentInquerySubject').find("#s_gwajeongGb").on("change", function(e) {
-		$('#assessmentInquerySubject').find('#s_psDaedae').setNdaeCodeList({
-			 daedae_gb     : '01'
-		    ,s_year 	   : $('#assessmentInquerySubject').find("#s_year").val()
-		    ,s_gwajeongGb  : $('#assessmentInquerySubject').find("#s_gwajeongGb").val()
-		    ,s_chasu       : $('#assessmentInquerySubject').find("#s_hunryeonChasu").val()
-		    ,optionLabel   : "전체"	
-		});  
-	});	
-	
-	
-	 
-	$('#assessmentInquerySubject').find("#s_psDaedae").on("change", function(e) {
-		$('#assessmentInquerySubject').find('#s_psJungdae').setNdaeCodeList({
-			 daedae_gb     : '02'
-		    ,s_year 	   : $('#assessmentInquerySubject').find("#s_year").val()
-		    ,s_gwajeongGb  : $('#assessmentInquerySubject').find("#s_gwajeongGb").val()
-		    ,s_chasu       : $('#assessmentInquerySubject').find("#s_hunryeonChasu").val()
-		    ,s_psDaedae    : $('#assessmentInquerySubject').find("#s_psDaedae").val() 	
-		    ,optionLabel   : "전체"
-		}); 
-	});	
-	
-	$('#assessmentInquerySubject').find("#s_psJungdae").on("change", function(e) {
-		$('#assessmentInquerySubject').find('#s_psSodae').setNdaeCodeList({
-			 daedae_gb     : '03'
-		    ,s_year 	   : $('#assessmentInquerySubject').find("#s_year").val()
-		    ,s_gwajeongGb  : $('#assessmentInquerySubject').find("#s_gwajeongGb").val()
-		    ,s_chasu       : $('#assessmentInquerySubject').find("#s_hunryeonChasu").val()
-		    ,s_psJungdae   : $('#assessmentInquerySubject').find("#s_psJungdae").val() 	
-		    ,optionLabel   : "전체"
-		}); 
-	});	
-	
-	
-	
-	
-	$(document).ready(function() {
-	    $('input[name="s_jechulYn"]').on("change", function() {
-	        let selectedValue = $("input[name='s_jechulYn']:checked").val();
-	        $("#s_jechulYn").val(selectedValue); // hidden input 값 업데이트
-	        console.log("선택된 값:", selectedValue);
-	    });
-	});
-	
-	
-	$(document).ready(function() {
-	    $('input[name="s_toesoYn"]').on("change", function() {
-	        let selectedValue = $("input[name='s_toesoYn']:checked").val();
-	        $("#s_toesoYn").val(selectedValue); // hidden input 값 업데이트
-	        console.log("선택된 값:", selectedValue);
-	    });
-	});
 
 
 
 	
 	// 조회
-	$("#assessmentInquerySubject").find("#btnSelect01").on("click", function() {
-		assessmentInquerySubject.selectList01();
-	});
-	$('#assessmentInquerySubject').find("#btnSelect02").on("click", function() {
-		assessmentInquerySubject.selectList02();
-	});
-	$('#assessmentInquerySubject').find("#btnSelect04").on("click", function() {
-		assessmentInquerySubject.selectList04();
+	$("#assessmentGradeInquiry").find("#btnSelect01").on("click", function() {
+		assessmentGradeInquiry.selectList01();
 	});
 	
 	// 엑셀
-	$('#assessmentInquerySubject').find("#btnExcel01").on("click", function() {
-		assessmentInquerySubject.excel01();
+	$('#assessmentGradeInquiry').find("#btnExcel01").on("click", function() {
+		assessmentGradeInquiry.excel01();
 	});
 	
 	
@@ -252,7 +141,7 @@ $(document).ready(function() {
 //==================================================
 //페이지 인스턴스 변수 설정
 //==================================================
-var assessmentInquerySubject = {
+var assessmentGradeInquiry = {
 	//---------------------------------------------------
 	// 페이지 변수
 	//---------------------------------------------------
@@ -290,7 +179,7 @@ var assessmentInquerySubject = {
 	// 전체 그리드 초기화 
 	//---------------------------------------------------
 	initGridAll : function() {
-		assessmentInquerySubject.initGrid01();
+		assessmentGradeInquiry.initGrid01();
 	},
 	
 	
@@ -298,53 +187,48 @@ var assessmentInquerySubject = {
 	// grid01, dataView01 초기화 
 	//---------------------------------------------------
 	initGrid01: function() {
-    if (assessmentInquerySubject.dataView01) assessmentInquerySubject.dataView01.destroy();
-    if (assessmentInquerySubject.grid01) assessmentInquerySubject.grid01.destroy();
+    if (assessmentGradeInquiry.dataView01) assessmentGradeInquiry.dataView01.destroy();
+    if (assessmentGradeInquiry.grid01) assessmentGradeInquiry.grid01.destroy();
 
     // Define the columns to match the fields in the resultList
-    assessmentInquerySubject.columns01 = [
-    	{ id: "no", name: "No.", field: "no", minWidth: 60, cssClass: "text-center", resizable: false, sortable: false },
-    	{ id: "gyobeon", name: "교번", field: "gyobeon", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false },
-    	{ id: "sagwanNo", name: "후보생번호", field: "sagwanNo", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
+    assessmentGradeInquiry.columns01 = [
+    	{ id: "sunwi", name: "순위", field: "sunwi", minWidth: 60, cssClass: "text-center", resizable: false, sortable: false },
+    	{ id: "gunbeon", name: "군번", field: "gunbeon", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false },
     	{ id: "kname", name: "성명", field: "kname", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
-    	{ id: "daedaeNm", name: "소속", field: "daedaeNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
-    	{ id: "hakgundanNm", name: "학군단", field: "hakgundanNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
-    	{ id: "gwamokNm", name: "과목명", field: "gwamokNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
-    	{ id: "sebuGwajeNmF", name: "세부과제", field: "sebuGwajeNmF", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
-    	{ id: "rankJeomsu", name: "평가점수", field: "rankJeomsu", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
-    	{ id: "gajeomJeomsu", name: "가감점", field: "gajeomJeomsu", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
-    	{ id: "hwansanJeomsu", name: "최종점수", field: "hwansanJeomsu", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
-    	{ id: "hwakjeongYnNm", name: "제출여부", field: "hwakjeongYnNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
-    	{ id: "jeongjeongYn", name: "정정신청", field: "jeongjeongYn", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
+    	{ id: "sosokBudaeNm", name: "소속부대", field: "sosokBudaeNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
+    	{ id: "gyegeupNm", name: "계급", field: "gyegeupNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
+    	{ id: "sexCdNm", name: "성별", field: "sexCdNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
+    	{ id: "baejeom", name: "배점", field: "baejeom", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
+    	{ id: "jeomsu", name: "득점", field: "jeomsu", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
     	{ id: "bigo", name: "비고", field: "bigo", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
 	];
 
     // Instantiate SlickGrid and SlickDataView
-    assessmentInquerySubject.dataView01 = new Slick.Data.DataView({ inlineFilters: true });
-    assessmentInquerySubject.grid01 = new Slick.Grid("#assessmentInquerySubject-myGrid01", assessmentInquerySubject.dataView01, assessmentInquerySubject.columns01, assessmentInquerySubject.options01);
-    assessmentInquerySubject.grid01.setSelectionModel(new Slick.RowSelectionModel());
+    assessmentGradeInquiry.dataView01 = new Slick.Data.DataView({ inlineFilters: true });
+    assessmentGradeInquiry.grid01 = new Slick.Grid("#assessmentGradeInquiry-myGrid01", assessmentGradeInquiry.dataView01, assessmentGradeInquiry.columns01, assessmentGradeInquiry.options01);
+    assessmentGradeInquiry.grid01.setSelectionModel(new Slick.RowSelectionModel());
 
     // Resizer plugin for grid resizing
-    assessmentInquerySubject.resizer01 = new Slick.Plugins.Resizer({
-        container: '#assessmentInquerySubject-myContainer01',
+    assessmentGradeInquiry.resizer01 = new Slick.Plugins.Resizer({
+        container: '#assessmentGradeInquiry-myContainer01',
         rightPadding: 0,
         bottomPadding: 90,
         minHeight: 180,
         minWidth: 300
     });
-    assessmentInquerySubject.grid01.registerPlugin(assessmentInquerySubject.resizer01);
+    assessmentGradeInquiry.grid01.registerPlugin(assessmentGradeInquiry.resizer01);
  	// 총 건수 초기화
-    $('#assessmentInquerySubject').find('#rowCnt01').text("총 0 건");
+    $('#assessmentGradeInquiry').find('#rowCnt01').text("총 0 건");
  	
   	//---------------------------------------------------
 	// 그리드 이벤트 처리
 	//---------------------------------------------------
-		assessmentInquerySubject.dataView01.onRowsOrCountChanged.subscribe(function (e, args) {
-		assessmentInquerySubject.grid01.updateRowCount();
-		assessmentInquerySubject.grid01.render();
+		assessmentGradeInquiry.dataView01.onRowsOrCountChanged.subscribe(function (e, args) {
+		assessmentGradeInquiry.grid01.updateRowCount();
+		assessmentGradeInquiry.grid01.render();
 		
 		// 총 건수 표시
-		$('#assessmentInquerySubject').find('#rowCnt01').text("총 " + args.itemCount + " 건");
+		$('#assessmentGradeInquiry').find('#rowCnt01').text("총 " + args.itemCount + " 건");
 	});
 	},
 	
@@ -356,88 +240,40 @@ var assessmentInquerySubject = {
 	selectList01 : function() {
 		
 		// ✅ 훈련명 유효성 검사 여기 추가!
-		var chasuVal = $('#assessmentInquerySubject').find("select[name=s_hunryeonChasu]").val();
-		if (!chasuVal || chasuVal.trim() === "") {
-			warningModal.show("확인", "훈련 차수를 입력하세요.");
-			$("#warningModal").find(".confirm").off("click").on("click", function () {
-				$('#assessmentInquerySubject').find("select[name=s_hunryeonChasu]").focus();
-			});
-			return;
-		}
 		
 	    var ajaxOption = {
-	        url : contextRoot + "/assessment/cadet/grade/selectInquerySubjectList.do",
+	        url : contextRoot + "/assessment/trainee/grade/selectGradeInquiryList.do",
 	        data : { 
-	        	chasu: $('#assessmentInquerySubject').find("#s_hunryeonChasu").val(),
-	        	year: $('#assessmentInquerySubject').find("#s_year").val(),
-	        	gwamokCd: $('#assessmentInquerySubject').find("#s_gwamokCd").val(),
-	        	gwajeonggb: $('#assessmentInquerySubject').find("#s_gwajeongGb").val(),
-	        	gwajeonggb: $('#assessmentInquerySubject').find("#s_gwajeongGb").val(),
-	        	s_psDaedae: $('#assessmentInquerySubject').find("#s_psDaedae").val(),
-	        	s_psJungdae: $('#assessmentInquerySubject').find("#s_psJungdae").val(),
-	        	s_psSodae: $('#assessmentInquerySubject').find("#s_psSodae").val(),
-	        	s_jechulYn: $('#assessmentInquerySubject').find("#s_jechulYn").val(),
-	        	s_toesoYn: $('#assessmentInquerySubject').find("#s_toesoYn").val(),
-	        	s_sagwanNo: $('#assessmentInquerySubject').find("#s_sagwanNo").val(),
-	        	
+	        	year: $('#assessmentGradeInquiry').find("#s_year").val(),
 	        },
-	        success : assessmentInquerySubject.selectListCallback01
+	        success : assessmentGradeInquiry.selectListCallback01
 	    };
 	    ajaxRequest(ajaxOption);
 	},
 	
 	selectListCallback01 : function(responseData, resultList) {
-	    console.log("응답 데이터_selectInquerySubjectList1:", responseData);  // 응답 데이터 확인
-	    console.log("결과 리스트_selectInquerySubjectList1:", resultList);    // 결과 리스트 확인
+	    console.log("응답 데이터_selectGradeInquiryList:", responseData);  // 응답 데이터 확인
+	    console.log("결과 리스트_selectGradeInquiryList:", resultList);    // 결과 리스트 확인
        
-	    assessmentInquerySubject.data01 = resultList;
+	    assessmentGradeInquiry.data01 = resultList;
 
-	    for (var i = 0; i < assessmentInquerySubject.data01.length; i++) {
+	    for (var i = 0; i < assessmentGradeInquiry.data01.length; i++) {
 
-	    	assessmentInquerySubject.data01[i].stat = "R";
-	    	assessmentInquerySubject.data01[i].id = "id_" + i;
-	    	assessmentInquerySubject.data01[i].no = i + 1; // Set the "No." field for display
+	    	assessmentGradeInquiry.data01[i].stat = "R";
+	    	assessmentGradeInquiry.data01[i].id = "id_" + i;
+	    	assessmentGradeInquiry.data01[i].no = i + 1; // Set the "No." field for display
 	        
 	       
 	    }
 
-	    console.log("Mapped selectInquerySubjectList1:", assessmentInquerySubject.data01); // Check the final mapped data
+	    console.log("Mapped _selectGradeInquiryList:", assessmentGradeInquiry.data01); // Check the final mapped data
 	    
-	    assessmentInquerySubject.dataView01.beginUpdate();
-	    assessmentInquerySubject.dataView01.setItems(assessmentInquerySubject.data01);
-	    assessmentInquerySubject.dataView01.endUpdate();
+	    assessmentGradeInquiry.dataView01.beginUpdate();
+	    assessmentGradeInquiry.dataView01.setItems(assessmentGradeInquiry.data01);
+	    assessmentGradeInquiry.dataView01.endUpdate();
 	    
-	    assessmentInquerySubject.grid01.setFocus();
-	    assessmentInquerySubject.grid01.invalidate();
-	},
-	
-	selectList02 : function() {
-		openModalPopup('searchSubjectModal');
-		$("#searchSubjectModal").find(".confirm").on("click", function(e) {
-			if (searchSubjectModal.setReturnItem()) {
-				var returnItem = searchSubjectModal.returnItem;
-				
-				// 과목 코드와 과목명 설정
-				$('#assessmentInquerySubject').find("#s_gwamokCd").val(returnItem.gwamokCd);
-				$('#assessmentInquerySubject').find("#s_gwamokNm").val(returnItem.gwamokNm);
-				closeModalPopup('searchSubjectModal');
-			}
-		});
-	},
-	
-	
-	selectList04 : function() {
-		openModalPopup('searchCadetModal');
-		$("#searchCadetModal").find(".confirm").on("click", function(e) {
-			if (searchCadetModal.setReturnItem()) {
-				var returnItem = searchCadetModal.returnItem;
-				
-				// 과목 코드와 과목명 설정
-				$('#assessmentInquerySubject').find("#s_sagwanNo").val(returnItem.sagwanNo);
-				$('#assessmentInquerySubject').find("#s_kname").val(returnItem.kname);
-				closeModalPopup('searchCadetModal');
-			}
-		});
+	    assessmentGradeInquiry.grid01.setFocus();
+	    assessmentGradeInquiry.grid01.invalidate();
 	},
 	
 	
@@ -445,10 +281,10 @@ var assessmentInquerySubject = {
 	// Excel 저장
 	//---------------------------------------------------
 	excel01 : function() {
-		if (assessmentInquerySubject.grid01.data.items.length == 0) {
+		if (assessmentGradeInquiry.grid01.data.items.length == 0) {
 			warningModal.show("확인", "저장할 데이터가 없습니다.");
 		} else {
-			exportExcelForGrid("평가점검표", assessmentInquerySubject.grid01.getColumns(), assessmentInquerySubject.dataView01.getItems(), assessmentInquerySubject.menuInfo);
+			exportExcelForGrid("평가점검표", assessmentGradeInquiry.grid01.getColumns(), assessmentGradeInquiry.dataView01.getItems(), assessmentGradeInquiry.menuInfo);
 		}
 	},
 	

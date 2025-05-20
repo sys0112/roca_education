@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+<mapper namespace="assessment.trainee.grade.gradeInquiry">
+
+	<!-- 공지리스트 가져오기 -->
+	<select id="selectGradeInquiryList" parameterType="map" resultType="egovMap">
+			select A.NYEONDO
+			      ,A.GWAJEONG_GB
+			      ,A.CHASU
+			      ,A.HAKBEON
+			      ,A.GYOBEON
+			      ,A.GUNBEON
+			      ,LPAD(A.GYOBEON, 6, '0') as GYOBEON_SORT
+			      ,LPAD(B.SUNWI, 6, '0') as SUNWI_SORT
+			      ,A.KNAME
+			      ,A.SOSOK_BUDAE_NM
+			      ,A.GYEGEUP_NM
+			      ,A.SEX_CD
+			      ,(select CODE_YAKEO_NM from CS_COMMON_C where DAE_CD = 'CS180' and SO_CD = A.SEX_CD) as SEX_CD_NM
+			      ,B.BAEJEOM
+			      ,B.JEOMSU
+			      ,B.PANJEONG_GB
+			      ,B.SUNWI
+			      ,B.BIGO
+			      ,C.PG_HANGMOK_GB
+			      ,(select GWAMOK_NM from MA_GWAMOK_C Z where Z.GWAMOK_CD = C.PG_HANGMOK_GB) as PG_HANGMOK_NM
+			      ,C.JEOMSU as PG_HANGMOK_JEOMSU
+			      ,'평가과목별 점수' as TITLE
+			  from MA_HUNRYEON_DAESANG_M A,
+			  	    MA_JIPGYE_SEONGJEOK_M B,
+			  	    MA_JIPGYE_HANGMOK_M C
+			 where 1 = 1
+			   and A.NYEONDO = B.NYEONDO(+)
+			   and A.GWAJEONG_GB = B.GWAJEONG_GB(+)
+			   and A.CHASU = B.CHASU(+)
+			   and A.HAKBEON = B.HAKBEON(+)
+			   and A.NYEONDO = C.NYEONDO(+)
+			   and A.GWAJEONG_GB = C.GWAJEONG_GB(+)
+			   and A.CHASU = C.CHASU(+)
+			   and A.HAKBEON = C.HAKBEON(+)
+			order by B.SUNWI
+			LIMIT 100;
+	</select>
+	
+	
+	<select id="selectGradeInquiryList2" parameterType="map" resultType="egovMap">
+			select A.NYEONDO
+			      ,A.GWAJEONG_GB
+			      ,A.CHASU
+			      ,A.HAKBEON
+			      ,A.GYOBEON
+			      ,A.GUNBEON
+			      ,LPAD(A.GYOBEON, 6, '0') as GYOBEON_SORT
+			      ,LPAD(B.SUNWI, 6, '0') as SUNWI_SORT
+			      ,A.KNAME
+			      ,A.SOSOK_BUDAE_NM
+			      ,A.GYEGEUP_NM
+			      ,A.SEX_CD
+			      ,(select CODE_YAKEO_NM from CS_COMMON_C where DAE_CD = 'CS180' and SO_CD = A.SEX_CD) as SEX_CD_NM
+			      ,B.BAEJEOM
+			      ,B.JEOMSU
+			      ,B.PANJEONG_GB
+			      ,B.SUNWI
+			      ,B.BIGO
+			      ,C.PG_HANGMOK_GB
+			      ,(select GWAMOK_NM from MA_GWAMOK_C Z where Z.GWAMOK_CD = C.PG_HANGMOK_GB) as PG_HANGMOK_NM
+			      ,C.JEOMSU as PG_HANGMOK_JEOMSU
+			      ,'평가과목별 점수' as TITLE
+			  from MA_HUNRYEON_DAESANG_M A,
+			  	    MA_JIPGYE_SEONGJEOK_M B,
+			  	    MA_JIPGYE_HANGMOK_M C
+			 where 1 = 1
+			   and A.NYEONDO = B.NYEONDO(+)
+			   and A.GWAJEONG_GB = B.GWAJEONG_GB(+)
+			   and A.CHASU = B.CHASU(+)
+			   and A.HAKBEON = B.HAKBEON(+)
+			   and A.NYEONDO = C.NYEONDO(+)
+			   and A.GWAJEONG_GB = C.GWAJEONG_GB(+)
+			   and A.CHASU = C.CHASU(+)
+			   and A.HAKBEON = C.HAKBEON(+)
+			   and A.NYEONDO = :option.S_YEAR
+			   and A.GWAJEONG_GB = :option.S_GWAJEONG_GB
+			   and A.CHASU = :option.S_HUNRYEON_CHASU
+			   and A.KNAME like ::option.S_NAME
+			   and A.SOSOK_BUDAE_NM like ::option.S_SOSOK_NM
+			   and A.PS_BAN = :option.S_PS_BAN
+			order by B.SUNWI;
+			
+	</select>
+
+	
+</mapper>
