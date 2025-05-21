@@ -29,8 +29,7 @@
 						  </div>
 						  
 						  <div class="text-center">
-						    <button type="button" class="btn btn-primary btn-sm" onclick="submitObjection()">이의제기 제출</button>
-						    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">닫기</button>
+						    <button type="button" class="btn btn-primary btn-sm" id="btnSubmitObjection">이의제기 제출</button>
 						  </div>
 						</form>
 					</div>
@@ -46,12 +45,22 @@
 $(function() {
 	// 모달 팝업 열림 이벤트
 	$("#objectionTaskModal").on('shown.bs.modal', function() {
+		const param = objectionTaskModal.paramItem;
+		setInputFormat();
+		// 현재 활성화된 탭의 DOM이 완전히 렌더링된 후 모달 처리
+		$('#objectionTaskModal').find('#studentName').val(param.userNm);
 		
 	});	
 
 	//---------------------------------------------------
 	// 과정구분 Select 설정
 	//---------------------------------------------------
+	// 기준과정구분
+    $('#objectionTaskModal').find('#s_gwajeongGb').setCommonCodeList({
+	     daeCd  	 : 'DC010'
+	    ,sayongYn 	 : "Y"
+	    ,item02		 : "Y"
+	});
 	// 기준과정구분
    
 	// 모달 닫힘 이벤트 (modal('hide') 발생시 즉시 실행)
@@ -63,7 +72,10 @@ $(function() {
     	objectionTaskModal.reset();
     });
     
-    // 복사 버튼
+ // 조회
+	$("#objectionTaskModal").find("#btnSubmitObjection").on("click", function() {
+		objectionTaskModal.submitObjection();
+	});
    
 });
 
@@ -120,7 +132,8 @@ var objectionTaskModal = {
 	// 파라미터 변수 설정
 	//---------------------------------------------------
 	setParamItem : function(item) {
-		copyInstructorMngModal.paramItem = item;
+		objectionTaskModal.paramItem = item;
+		console.log(item);
 	},
 
 	//---------------------------------------------------
@@ -133,6 +146,28 @@ var objectionTaskModal = {
 		$modal.find('#c_gwajeongGbNm').val($modal.find('#c_gwajeongGb option:checked').text());
 		$modal.find('#s_chasu').val($modal.find('#s_hunryeonChasu option:checked').text());
 		$modal.find('#c_chasu').val($modal.find('#c_hunryeonChasu option:checked').text());
+	},
+	
+	
+	submitObjection : function() {
+		
+	    var ajaxOption = {
+	        url : contextRoot + "/assessment/cadet/standard/updateSubmitObjection.do",
+	        data : { 
+	        	studentName: $('#objectionTaskModal').find("#studentName").val(),
+	        	objectionReason: $('#objectionTaskModal').find("#objectionReason").val(),
+	        },
+	        success : function(responseData, resultList) {
+	        	objectionTaskModal.submitCallback01(responseData, resultList);
+	        }
+	    };
+	    ajaxRequest(ajaxOption);
+	},
+	
+	submitCallback01 : function(responseData, resultList) {
+	    console.log("응답 데이터000:", responseData);  // 응답 데이터 확인
+	    console.log("결과 리스트000:", resultList);    // 결과 리스트 확인
+
 	},
 	
 	//---------------------------------------------------

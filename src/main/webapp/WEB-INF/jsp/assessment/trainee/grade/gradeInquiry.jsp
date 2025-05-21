@@ -29,7 +29,7 @@
 		</div>
 	</div>
 	
-	<div class="card mb-1">
+	<div class="card mb-1" hidden>
 		<div class="card-body px-3 py-2">
 		  <!-- 첫 번째 줄 -->
 		  <div class="row mb-2 g-2">
@@ -40,7 +40,7 @@
 			<!-- 버튼 -->
 			<div class="col-md-auto">
 			  <div class="d-flex gap-1">
-				<button type="button" class="btn btn-sm btn-outline-primary" id="btnSelect01">
+				<button type="button" class="btn btn-sm btn-outline-primary" id="btnSelect012">
 				  <i class="bx bx-search"></i> 조회
 				</button>
 				<button type="button" class="btn btn-sm btn-outline-primary" id="btnExcel01">
@@ -70,11 +70,16 @@
 			    <div class="ms-1">개인성적조회</div>
 			  </div>
 			  <div class="d-flex align-items-center">
-			    <div id="rowCnt01" class="me-2">총 0 건</div>
-			    <button type="button" class="btn btn-sm btn-outline-primary" id="btnObjection01">
-			      <i class="bx bx-spreadsheet"></i> 이의제기
-			    </button>
-			  </div>
+				  <div id="rowCnt01" class="me-3" hidden>총 0 건</div> <!-- 기존 me-2 → me-3 -->
+				
+				  <button type="button" class="btn btn-sm btn-outline-primary ms-2 me-2" id="btnObjection01">
+				    <i class="bx bx-spreadsheet"></i> 이의제기
+				  </button>
+				
+				  <button type="button" class="btn btn-sm btn-outline-primary ms-2" id="btnSelect01">
+				    <i class="bx bx-search"></i> 조회
+				  </button>
+			</div>
 			</div>
 	        </div>
 	        <div class="row align-items-center">
@@ -378,8 +383,17 @@ var assessmentGradeInquiry = {
 	//---------------------------------------------------
 	objectionTask : function() {
 		console.log("111144");
+		// 모달 열면서 값 세팅
+		var userNm2 = "${LoginUserVO.userNm}";
+		var userNm = "표혜연";
+		
+		console.log(userNm, "rr");
+		
+		    objectionTaskModal.setParamItem({
+		    	userNm: userNm,
+		    });
 		openModalPopup('objectionTaskModal');
-
+		
 	},
 	
 	
