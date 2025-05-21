@@ -81,12 +81,14 @@
 			<div class="row">
 				<div class="col-sm-12">
 					<div class="row align-items-center mb-2">
-						<div class="col-sm-auto d-flex">
+						<div class="col-sm-5 d-flex">
 							<div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
 							<div class="ms-1">성적합산관리</div>
 						</div>
 						<div class="col-sm-auto">
 							<div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
+						</div>
+						<div class="col-sm-auto">
 							<input type="text" class="form-control form-control-sm text-center" name="s_manjeom" id="s_manjeom" placeholder="합격기준 입력" title="합격기준 입력"
        						step="1" min="1" pattern="\d+" oninput="this.value = this.value.replace(/[^0-9]/g, '')" />
 						</div>
@@ -126,14 +128,12 @@ $(document).ready(function() {
 	
 	// 과정구분
 	$('#reserveSumMng').find('#s_gwajeongGb').setCommonCodeList({
-	     daeCd  	 : 'DC010'
+	     daeCd  	 : 'MA020'
 	    ,sayongYn 	 : "Y"
-	    ,item02		 : "Y"
-    	,item07		 : "Y"
 	    ,callbackFunc : function() {
 	    	// 훈련명 조회
 		    $('#reserveSumMng').find('#s_hunryeonChasu').setCommonCodeList({
-		        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+		        url  	     : contextRoot + "/reserve/supervisor/assessment/sumMng/selectHunryeonList.do"
 		        ,valueField  : 'chasu'
 		        ,labelField  : 'hunryeonNm'
 		        ,s_year      : $('#reserveSumMng').find("#s_year").val()
@@ -141,6 +141,17 @@ $(document).ready(function() {
 			});
    		}
 	});
+	
+	// 학군단 셀렉트 박스 설정
+    $('#reserveSumMng').find('#s_psBan').setCommonCodeList({
+        url  : contextRoot + "/reserve/supervisor/assessment/sumMng/selectPsBanList.do"
+       ,valueField : 'banCd'
+       ,labelField : 'banNm'
+   	   ,s_year      : $('#reserveSumMng').find("#s_year").val()
+       ,s_gwajeongGb: $('#reserveSumMng').find("#s_gwajeongGb").val()
+       ,s_chasu: $('#reserveSumMng').find("#s_hunryeonChasu").val()
+   	   ,optionLabel : "전체"
+   });
 	
 	//---------------------------------------------------
 	// 그리드 SelectBox 목록 할당
@@ -161,14 +172,63 @@ $(document).ready(function() {
 	$('#reserveSumMng').find("#s_year").on("change", function(e) {
 		// 훈련명 select 설정
 	    $('#reserveSumMng').find('#s_hunryeonChasu').setCommonCodeList({
-	        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+	        url  	     : contextRoot + "/reserve/supervisor/assessment/sumMng/selectHunryeonList.do"
 	        ,valueField  : 'chasu'
 	        ,labelField  : 'hunryeonNm'
 	        ,s_year      : $('#reserveSumMng').find("#s_year").val()
 	        ,s_gwajeongGb: $('#reserveSumMng').find("#s_gwajeongGb").val()
+	        ,callbackFunc : function() {
+		    	// 훈련명 조회
+	        	$('#reserveSumMng').find('#s_psBan').setCommonCodeList({
+	    	        url  : contextRoot + "/reserve/supervisor/assessment/sumMng/selectPsBanList.do"
+	    	        ,valueField : 'banCd'
+    	            ,labelField : 'banNm'
+	        	   ,s_year      : $('#reserveSumMng').find("#s_year").val()
+	    	       ,s_gwajeongGb: $('#reserveSumMng').find("#s_gwajeongGb").val()
+	    	       ,s_chasu: $('#reserveSumMng').find("#s_hunryeonChasu").val()
+	    	   	   ,optionLabel : "전체"
+	    	   });
+	    	}
 		});
+	    
 	});
 	
+	// 검색조건: 과정구분 변경
+	$('#reserveSumMng').find("#s_gwajeongGb").on("change", function(e) {
+		// 훈련명 select 설정
+	    $('#reserveSumMng').find('#s_hunryeonChasu').setCommonCodeList({
+	        url  	     : contextRoot + "/reserve/supervisor/assessment/sumMng/selectHunryeonList.do"
+	        ,valueField  : 'chasu'
+	        ,labelField  : 'hunryeonNm'
+	        ,s_year      : $('#reserveSumMng').find("#s_year").val()
+	        ,s_gwajeongGb: $('#reserveSumMng').find("#s_gwajeongGb").val()
+	        ,callbackFunc : function() {
+		    	// 훈련명 조회
+	        	$('#reserveSumMng').find('#s_psBan').setCommonCodeList({
+	    	        url  : contextRoot + "/reserve/supervisor/assessment/sumMng/selectPsBanList.do"
+	    	        ,valueField : 'banCd'
+    	            ,labelField : 'banNm'
+	        	   ,s_year      : $('#reserveSumMng').find("#s_year").val()
+	    	       ,s_gwajeongGb: $('#reserveSumMng').find("#s_gwajeongGb").val()
+	    	       ,s_chasu: $('#reserveSumMng').find("#s_hunryeonChasu").val()
+	    	   	   ,optionLabel : "전체"
+	    	   });
+	    	}
+		});
+
+	});
+	$('#reserveSumMng').find("#s_hunryeonChasu").on("change", function(e) {
+		console.log($('#reserveSumMng').find("#s_hunryeonChasu").val());
+	    $('#reserveSumMng').find('#s_psBan').setCommonCodeList({
+	        url  : contextRoot + "/reserve/supervisor/assessment/sumMng/selectPsBanList.do"
+	        ,valueField : 'banCd'
+            ,labelField : 'banNm'
+    	   ,s_year      : $('#reserveSumMng').find("#s_year").val()
+	       ,s_gwajeongGb: $('#reserveSumMng').find("#s_gwajeongGb").val()
+	       ,s_chasu: $('#reserveSumMng').find("#s_hunryeonChasu").val()
+	   	   ,optionLabel : "전체"
+	   });
+	});
 	// 조회
 	$('#reserveSumMng').find("#btnSelect01").on("click", function() {
 		reserveSumMng.selectList01();
@@ -214,7 +274,72 @@ var reserveSumMng = {
 		headerHeight: headerHeight,		// 헤더 높이 (멀티라인 헤더인 경우 headerHeight*2)
 	},
 
-	
+
+	crossTabData : function(data) {
+	  const resultMap = {};
+	  const resultList = [];
+	  
+	  data.forEach(row => {
+	    const key = row.hakbeon;
+	    if (!resultMap[key]) {
+	      resultMap[key] = {
+	        sunwi: row.sunwi,
+	        gunbeon: row.gunbeon,
+	        kname: row.kname,
+	        sosokBudaeNm: row.sosokBudaeNm,
+	        gyegeupNm: row.gyegeupNm,
+	        sexCdNm: row.sexCdNm,
+	        baejeom: row.baejeom,
+	        jeomsu: row.jeomsu,
+	        bigo: row.bigo,
+	        hakbeon: row.hakbeon
+	      };
+	    }
+	    const pgHangmokNmKey = "pgHangmokNm_" + row.pgHangmokGb;
+	    const pgHangmokJeomsuKey = "pgHangmokJeomsu_" + row.pgHangmokGb;
+	    // 핵심: pgHangmokNm => pgHangmokJeomsu
+	    if (row.pgHangmokNm) {
+	      resultMap[key][pgHangmokNmKey] = row.pgHangmokNm ?? "";
+	      resultMap[key][pgHangmokJeomsuKey] = row.pgHangmokJeomsu ?? "";
+	    }
+	  });
+
+	  for (let key in resultMap) {
+	    resultList.push(resultMap[key]);
+	  }
+
+	  return resultList;
+	},
+	crossTabColumns : function(rawData) {
+		const dynamicColumns = [];
+	    
+	    if (!rawData || rawData.length === 0) return dynamicColumns;
+
+	    // 첫 번째 행에서 컬럼 정보를 추출합니다.
+	    const firstRow = rawData[0];
+
+	    Object.keys(firstRow).forEach(key => {
+	        if (key.startsWith("pgHangmokNm_")) {
+	            const index = key.split("_")[1];
+	            const headerName = firstRow[key];
+	            const fieldName = `pgHangmokJeomsu_${index}`;
+
+	            dynamicColumns.push({
+	                id: fieldName,
+	                name: headerName,
+	                field: fieldName,
+	                minWidth: 100,
+	                cssClass: "text-center",
+	                resizable: true,
+	                sortable: false
+	            });
+	        }
+	    });
+
+	    return dynamicColumns;
+	},
+
+
 	//---------------------------------------------------
 	// 전체 그리드 초기화 
 	//---------------------------------------------------
@@ -225,7 +350,8 @@ var reserveSumMng = {
 	//---------------------------------------------------
 	// grid01, dataView01 초기화 
 	//---------------------------------------------------
-	initGrid01 : function() {
+	initGrid01 : function(rawData) {
+		console.log("rawData : " ,rawData);
 		if (reserveSumMng.dataView01) reserveSumMng.dataView01.destroy();
 		if (reserveSumMng.grid01) reserveSumMng.grid01.destroy();
 
@@ -239,6 +365,7 @@ var reserveSumMng = {
 		  	{id: "sexCdNm"			,name: "성별"								,field: "sexCdNm"		,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false},
 		  	{id: "baejeom"			,name: "배점"								,field: "baejeom"		,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false},
 		  	{id: "jeomsu"			,name: "득점"								,field: "jeomsu"		,minWidth: 120	,cssClass: ""			,resizable: true	,sortable: false},
+		  	...reserveSumMng.crossTabColumns(rawData),
 		  	{id: "bigo"				,name: "비고"								,field: "bigo"			,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Text}
 	  	];
 
@@ -248,7 +375,7 @@ var reserveSumMng = {
 		reserveSumMng.grid01.setSelectionModel(new Slick.RowSelectionModel({ selectActiveRow: false }));
 
 		reserveSumMng.resizer01 = new Slick.Plugins.Resizer({
-		 	container: '#commissionedList-myContainer01', // DOM element selector, can be an ID or a class name
+		 	container: '#reserveSumMng-myContainer01', // DOM element selector, can be an ID or a class name
 		
 		     // optionally define some padding and dimensions
 		     rightPadding: 0,    // defaults to 0
@@ -320,6 +447,58 @@ var reserveSumMng = {
 			
 		});
 		
+	},
+	
+	//---------------------------------------------------
+	// 리스트 조회
+	//---------------------------------------------------
+	selectList01 : function() {
+		// 훈련차수
+		//if ($('#assessmentInstructorMng').find('#s_hunryeonChasu').val() == null || $('#assessmentInstructorMng').find('#s_hunryeonChasu').val() == 0) {
+			//warningModal.show("확인", "훈련차수를 선택하세요.");
+			//return;
+		//}
+		var ajaxOption = {
+				url : contextRoot + "/reserve/supervisor/assessment/sumMng/selectJeomsulList.do",
+				data : {
+					s_year			: $('#reserveSumMng').find("#s_year").val(),
+					s_gwajeongGb	: $('#reserveSumMng').find("#s_gwajeongGb").val(),
+					s_hunryeonChasu	: $('#reserveSumMng').find("#s_hunryeonChasu").val(),
+					s_psBan			: $('#reserveSumMng').find("#s_psBan").val(),
+					s_name			: $('#reserveSumMng').find("#s_name").val(),
+					s_sosokNm		: $('#reserveSumMng').find("#s_sosokNm").val(),
+					adminYn			: "${LoginUserVO.assessmentAdminYn}",
+					userId			: "${LoginUserVO.userId}",
+				},
+				success : reserveSumMng.selectListCallback01
+			};
+			ajaxRequest(ajaxOption);
+	},
+	selectListCallback01 : function(responseData, resultList) {
+		console.log("resultList : ",resultList);
+		// 그리드 초기화
+		var rawData = reserveSumMng.crossTabData(resultList);
+		reserveSumMng.initGrid01(rawData);
+		
+		reserveSumMng.data01 = rawData;
+		
+		// stat, id, No. 설정
+		for (var i = 0; i < reserveSumMng.data01.length; i++){
+			reserveSumMng.data01[i].stat 	= "R";
+			reserveSumMng.data01[i].id 	= "id_" + i;
+			reserveSumMng.data01[i].no 	= i + 1;
+			reserveSumMng.data01[i].sort 	= (reserveSumMng.data01[i].sort) ? reserveSumMng.data01[i].sort + "" : "";	// 숫자형 컬럼값 문자형으로 변환
+		}
+		reserveSumMng.dataView01.beginUpdate();
+		reserveSumMng.dataView01.setItems(reserveSumMng.data01);
+		reserveSumMng.dataView01.endUpdate();
+		
+		reserveSumMng.grid01.setFocus();
+		reserveSumMng.grid01.invalidate();
+		
+		// 첫번째 Row 선택
+		reserveSumMng.grid01.setActiveCell(0, 0);
+		//assessmentInstructorMng.grid01.setSelectedRows([0]);
 	},
 }
 </script>
