@@ -81,7 +81,7 @@
 			<div class="row">
 				<div class="col-sm-12">
 					<div class="row align-items-center mb-2">
-						<div class="col-sm-5 d-flex">
+						<div class="col-sm-4 d-flex">
 							<div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
 							<div class="ms-1">성적합산관리</div>
 						</div>
@@ -92,9 +92,12 @@
 							<input type="text" class="form-control form-control-sm text-center" name="s_manjeom" id="s_manjeom" placeholder="합격기준 입력" title="합격기준 입력"
        						step="1" min="1" pattern="\d+" oninput="this.value = this.value.replace(/[^0-9]/g, '')" />
 						</div>
+						<div class="col-sm-auto" style="color: blue">만점</div>
 						<div class="col-sm-auto">
 							<input type="number" size="4" maxlength="4" class="form-control form-control-sm text-center" name="s_per" id="s_per" title="% 이상" />
 						</div>
+						<div class="col-sm-auto" style="color: red">% 이상</div>
+						<input type="hidden" name="s_jechulGb" id="s_jechulGb" />
 						<div class="col-sm-auto">
 							<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnCreate02"><i class="bx bx-check-square"></i>평가집계</button>
 							<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnSave02"><i class="bx bx-save"></i>저장</button>				
@@ -156,7 +159,7 @@ $(document).ready(function() {
 	//---------------------------------------------------
 	// 그리드 SelectBox 목록 할당
 	//---------------------------------------------------
-
+	reserveSumMng.panjeongGbList = ${panjeongGbList};
 	
 	//---------------------------------------------------
 	// 전체 그리드 초기화
@@ -229,6 +232,15 @@ $(document).ready(function() {
 	   	   ,optionLabel : "전체"
 	   });
 	});
+	
+	$('#reserveSumMng').find("#s_per").on("change", function(e) {
+		console.log("1111111111111111111");
+		const jechulGb = $('#reserveSumMng').find("#s_manjeom").val() * ($('#reserveSumMng').find("#s_per").val() / 100)
+		console.log("jechulGb",jechulGb);
+		$('#reserveSumMng').find("#s_jechulGb").val(jechulGb);
+		console.log("s_jechulGb",$('#reserveSumMng').find("#s_jechulGb").val());
+		
+	});
 	// 조회
 	$('#reserveSumMng').find("#btnSelect01").on("click", function() {
 		reserveSumMng.selectList01();
@@ -239,7 +251,7 @@ $(document).ready(function() {
 	});
 	// 대상자 생성
 	$('#reserveSumMng').find("#btnCreate02").on("click", function() {
-		reserveSumMng.Create02();
+		reserveSumMng.Seongjeok02();
 	});
 	// 저장
 	$('#reserveSumMng').find("#btnSave02").on("click", function() {
@@ -271,10 +283,86 @@ var reserveSumMng = {
 		enableColumnReorder: false,
 		forceFitColumns: true,
 		rowHeight: 30,
-		headerHeight: headerHeight,		// 헤더 높이 (멀티라인 헤더인 경우 headerHeight*2)
+		headerHeight: headerHeight * 2,		// 헤더 높이 (멀티라인 헤더인 경우 headerHeight*2)
+		createPreHeaderPanel: true,		// 헤더 grouping 사용하는 경우 true (default: false)
 	},
+	
+	panjeongGbList : [],
 
+	//---------------------------------------------------
+	// 헤더 Grouping 함수
+	//---------------------------------------------------
+	createHeaderRow01 : function() {
+		var header = reserveSumMng.grid01.getHeader();
+	    var headerColumnWidthDiff = reserveSumMng.grid01.getHeaderColumnWidthDiff();
+	    const columns = reserveSumMng.grid01.getColumns();
 
+		var preHeaderPanelElm = reserveSumMng.grid01.getPreHeaderPanel();
+	    preHeaderPanelElm.innerHTML = "";
+	    preHeaderPanelElm.className = "slick-header-columns";
+	    preHeaderPanelElm.style.left = "-1000px";
+	    preHeaderPanelElm.style.width = `\${reserveSumMng.grid01.getHeadersWidth()}px`;
+	    preHeaderPanelElm.parentElement.classList.add("slick-header");
+	    preHeaderPanelElm.parentElement.classList.add("slick-group-header");
+	    preHeaderPanelElm.parentElement.classList.remove("slick-preheader-panel");
+	    
+	    var m, headerElm, lastColumnGroup = '', widthTotal = 0, mergeStartInfo = [];
+
+	    for (var i = 0; i < columns.length; i++) {
+	    	m = columns[i];
+	    	
+	    	if ($("#reserveSumMng").find("#" + m.id + "_colspan")[0]) {
+	    		header.removeChild($("#reserveSumMng").find("#" + m.id + "_colspan")[0]);
+	    	}
+	    	
+    		if (m) {
+        		if (lastColumnGroup === m.columnGroup && i>0) {
+          			widthTotal += m.width;
+          			headerElm.style.width = `\${widthTotal - headerColumnWidthDiff}px`;
+        		} else {
+            		widthTotal = m.width;
+		            headerElm = document.createElement("div");
+		            headerElm.className = "slick-group-header-span slick-group-header-cell slick-header-column";
+		            headerElm.style.width = `\${m.width - headerColumnWidthDiff}px`;
+		            headerElm.dataset.group = m.columnGroup || "";
+	
+		            const spanElm = document.createElement("span");
+		            spanElm.className = "slick-column-name";
+		            spanElm.textContent = m.columnGroupText || "";
+		            headerElm.appendChild(spanElm);
+		            if (spanElm.textContent == "") headerElm.classList.remove("slick-group-header-span");
+		            preHeaderPanelElm.appendChild(headerElm);
+		        }
+		        
+        		// 헤더 Merge 처리 시작
+		        if (i>0 && m.headerColspan && lastColumnGroup != m.columnGroup) {
+		        	// 병합 대상 첫번째 컬럼 정보
+		        	var info = {"id": m.id, "left": $("#"+ reserveSumMng.grid01.getHeaderColumn(m.id).id).position().left};
+		        	mergeStartInfo.push(info);
+		        }
+		        
+		        if (m.headerColspan && (i == (columns.length-1) || m.columnGroup != columns[i+1].columnGroup)) {
+		        	var mergeCol = headerElm.cloneNode(true);
+		        	mergeCol.id = m.id + "_colspan";
+		        	//mergeCol.classList.remove("slick-group-header-span");
+		        	mergeCol.style.position = "absolute";
+		        	//mergeCol.style.backgroundColor = "var(--alpine-header-bg-color,#f8f8f8)";
+		        	mergeCol.style.left = mergeStartInfo.pop().left + "px";
+		        	header.appendChild(mergeCol);
+		        }
+		        
+		        if (m.headerColspan) {
+		        	// 헤더 Merge 대상 컬럼인 경우  height, top 조정
+		        	$("#"+ reserveSumMng.grid01.getHeaderColumn(m.id).id)[0].style.height = headerHeight + "px";
+		        	$("#"+ reserveSumMng.grid01.getHeaderColumn(m.id).id)[0].style.top = headerHeight + "px";
+		        }
+		        // 헤더 Merge 처리 끝
+
+		        lastColumnGroup = m.columnGroup;
+    		}
+    	}
+	},
+	
 	crossTabData : function(data) {
 	  const resultMap = {};
 	  const resultList = [];
@@ -283,16 +371,24 @@ var reserveSumMng = {
 	    const key = row.hakbeon;
 	    if (!resultMap[key]) {
 	      resultMap[key] = {
+	    	nyeondo: row.nyeondo,
+	    	gwajeongGb: row.gwajeongGb,
+	    	chasu: row.chasu,
 	        sunwi: row.sunwi,
+	        sunwiSort: row.sunwiSort,
 	        gunbeon: row.gunbeon,
 	        kname: row.kname,
 	        sosokBudaeNm: row.sosokBudaeNm,
 	        gyegeupNm: row.gyegeupNm,
+	        sexCd: row.sexCd,
 	        sexCdNm: row.sexCdNm,
 	        baejeom: row.baejeom,
 	        jeomsu: row.jeomsu,
 	        bigo: row.bigo,
-	        hakbeon: row.hakbeon
+	        hakbeon: row.hakbeon,
+	        panjeongGb : row.panjeongGb,
+	        title: row.title,
+	        gyobeonSort: row.gyobeonSort
 	      };
 	    }
 	    const pgHangmokNmKey = "pgHangmokNm_" + row.pgHangmokGb;
@@ -317,13 +413,15 @@ var reserveSumMng = {
 
 	    // 첫 번째 행에서 컬럼 정보를 추출합니다.
 	    const firstRow = rawData[0];
+	    
+	 	// title 값을 미리 추출
+		const groupTitle = firstRow.title || "";
 
 	    Object.keys(firstRow).forEach(key => {
 	        if (key.startsWith("pgHangmokNm_")) {
 	            const index = key.split("_")[1];
 	            const headerName = firstRow[key];
-	            const fieldName = `pgHangmokJeomsu_${index}`;
-
+	            const fieldName = "pgHangmokJeomsu_" + index;
 	            dynamicColumns.push({
 	                id: fieldName,
 	                name: headerName,
@@ -331,7 +429,10 @@ var reserveSumMng = {
 	                minWidth: 100,
 	                cssClass: "text-center",
 	                resizable: true,
-	                sortable: false
+	                sortable: false,
+	                columnGroup: groupTitle, 
+	                columnGroupText: groupTitle,
+	                headerColspan: true
 	            });
 	        }
 	    });
@@ -348,7 +449,7 @@ var reserveSumMng = {
 	},
 	
 	//---------------------------------------------------
-	// grid01, dataView01 초기화 
+	// grid01, dataView01 초기화 panjeongGbList
 	//---------------------------------------------------
 	initGrid01 : function(rawData) {
 		console.log("rawData : " ,rawData);
@@ -366,6 +467,7 @@ var reserveSumMng = {
 		  	{id: "baejeom"			,name: "배점"								,field: "baejeom"		,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false},
 		  	{id: "jeomsu"			,name: "득점"								,field: "jeomsu"		,minWidth: 120	,cssClass: ""			,resizable: true	,sortable: false},
 		  	...reserveSumMng.crossTabColumns(rawData),
+		  	{id: "panjeongGb"		,name: "판정구분"							,field: "panjeongGb"	,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false	,editor: SelectEditor	,formatter: SelectFormatter	,dataSource: reserveSumMng.panjeongGbList},
 		  	{id: "bigo"				,name: "비고"								,field: "bigo"			,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Text}
 	  	];
 
@@ -412,6 +514,9 @@ var reserveSumMng = {
 		
 		// 총 건수 초기화
 	    $('#reserveSumMng').find('#rowCnt01').text("총 0 건");
+		
+	 	// 헤더 grouping 함수 있는 경우 실행
+	    if (reserveSumMng.createHeaderRow01) reserveSumMng.createHeaderRow01();	
 	    
 		//---------------------------------------------------
 		// 그리드 이벤트 처리
@@ -447,6 +552,13 @@ var reserveSumMng = {
 			
 		});
 		
+		// 헤더 grouping 관련 다시 그리기
+		reserveSumMng.grid01.onRendered.subscribe(function (e, args) {
+			setTimeout(function() {
+				reserveSumMng.createHeaderRow01();
+			}, 10);
+		});
+		
 	},
 	
 	//---------------------------------------------------
@@ -477,6 +589,9 @@ var reserveSumMng = {
 	selectListCallback01 : function(responseData, resultList) {
 		console.log("resultList : ",resultList);
 		// 그리드 초기화
+		const manjeom = responseData.BAEJEOM;
+		$('#reserveSumMng').find("#s_manjeom").val(manjeom)
+		console.log("manjeom : ",manjeom);
 		var rawData = reserveSumMng.crossTabData(resultList);
 		reserveSumMng.initGrid01(rawData);
 		
@@ -499,6 +614,164 @@ var reserveSumMng = {
 		// 첫번째 Row 선택
 		reserveSumMng.grid01.setActiveCell(0, 0);
 		//assessmentInstructorMng.grid01.setSelectedRows([0]);
+	},
+	
+	//---------------------------------------------------
+	// Data 저장
+	//---------------------------------------------------
+	dataSave02 : function() {
+		// 변경사항 반영
+		reserveSumMng.grid01.getEditController().commitCurrentEdit();
+		var data = [];
+		if (!reserveSumMng.checkValid01(data)) return;
+		
+		if (data.length == 0) {
+			warningModal.show("확인", "저장할 데이터가 없습니다.");
+			return;
+		}
+
+		confirmModal.show("저장확인", "최종 판정구분을 저장하시겠습니까?");
+		$("#confirmModal").find(".confirm").off("click").on("click", function() {
+			(async function() {
+				try {
+                    var result = await $.ajax({
+                    	url : contextRoot + "/reserve/supervisor/assessment/sumMng/saveSumMng.do",
+                        data : {"dataList": JSON.stringify(data)},
+                        type : "post",
+                        dataType : "json"
+                    });
+                    await reserveSumMng.saveCallback01(result);
+                } catch (error) {
+                    console.error("저장 실패:", error);
+                    dangerModal.show("오류", "저장 중 오류가 발생했습니다.");
+                }
+			})();
+		});
+	},
+	saveCallback01 : async function(responseData) {
+		try {
+	        if (responseData.resultCode == "0") {
+	            await alertModal.show("확인", responseData.resultMsg);
+	            	await reserveSumMng.selectList01();
+	        } else {
+	            await dangerModal.show("확인", responseData.resultMsg);
+	        }
+	    } catch (error) {
+	    	console.error("저장 실패:", error);
+            dangerModal.show("오류", "저장 중 오류가 발생했습니다.");
+	    }
+	},
+	//---------------------------------------------------
+	// 데이터 유효성 체크
+	//---------------------------------------------------
+	checkValid01 : function(data) {
+		var items = reserveSumMng.grid01.data.items;
+		for (var i = 0; i < items.length; i++) {
+			reserveSumMng.grid01.scrollRowIntoView((items.length - (reserveSumMng.pagination01._options.itemsPerPage * (reserveSumMng.pagination01._getLastPage() - 1))) - 1);
+			reserveSumMng.grid01.setActiveCell((reserveSumMng.dataView01.items.length - (reserveSumMng.pagination01._options.itemsPerPage * (reserveSumMng.pagination01._getLastPage() - 1))) - 1, 1);
+
+			var activePage = parseInt(i / reserveSumMng.pagination01._options.itemsPerPage) + 1;
+			var activeRow = i % reserveSumMng.pagination01._options.itemsPerPage;
+			
+			if (items[i].stat == "C" || items[i].stat == "U") {
+				reserveSumMng.pagination01.movePageTo(activePage);
+				
+				// 판정구분
+				if (!items[i].panjeongGb || items[i].panjeongGb.trim() === "") {
+					warningModal.show("확인", "판정구분을 선택하세요.");
+					reserveSumMng.grid01.scrollRowIntoView(activeRow);
+					reserveSumMng.grid01.setActiveCell(activeRow, 2);
+					return false;
+				}
+				
+				data.push(items[i]);
+			}
+		}
+		
+		return true;
+	},
+	
+	//---------------------------------------------------
+	// 과목성적집계 
+	//--------------------------------------------------- 
+	Seongjeok02 : async function() {
+		const s_per = $('#reserveSumMng').find("#s_per").val();
+		const s_jechulGb = $('#reserveSumMng').find("#s_jechulGb").val();
+		if (!s_per || s_per.trim() === "") {
+			warningModal.show("확인", "합격 기준 비율을 입력하세요.\n입력된 합격 기준 비율에 따라서 합격/불합격이 판정됩니다.");
+			return;
+		}
+		if (!s_jechulGb || s_jechulGb.trim() === "") {
+			warningModal.show("확인", "합격 기준 비율을 입력하세요.\n입력된 합격 기준 비율에 따라서 합격/불합격이 판정됩니다.");
+			return;
+		}
+	    try {
+	        var result = await $.ajax({
+	            url : contextRoot + "/reserve/supervisor/assessment/sumMng/checkSeongjeok.do",
+	            data : {
+	                s_year       : $('#reserveSumMng').find("#s_year").val(),
+	                s_gwajeongGb : $('#reserveSumMng').find("#s_gwajeongGb").val(),
+	                s_hunryeonChasu : $('#reserveSumMng').find("#s_hunryeonChasu").val()
+	            },
+	            type : "post",
+	            dataType : "json"
+	        });
+
+	        await reserveSumMng.SeongjeokCallback01(result);
+	    } catch (error) {
+	        console.error("성적집계 실패:", error);
+	        dangerModal.show("오류", "성적집계 중 오류가 발생했습니다.");
+	    }
+	},
+
+	SeongjeokCallback01 : function(responseData) {
+	    var activeRow01 = reserveSumMng.grid01.activeRow;
+
+	    if (responseData.resultCode == "1") {
+	        confirmModal.show("확인", responseData.resultMsg);
+	        $("#confirmModal").find(".confirm").off("click").on("click", function(e) {
+	            e.currentTarget.blur();
+
+	            (async function() {
+	                try {
+	                    var result = await $.ajax({
+	                        url : contextRoot + "/reserve/supervisor/assessment/sumMng/totSeongjeok.do",
+	                        data : {
+	                            s_year       	: $('#reserveSumMng').find("#s_year").val(),
+	                            s_gwajeongGb 	: $('#reserveSumMng').find("#s_gwajeongGb").val(),
+	                            s_hunryeonChasu : $('#reserveSumMng').find("#s_hunryeonChasu").val(),
+	                            s_per 		 	: $('#reserveSumMng').find("#s_per").val(),
+	                            s_jechulGb		: $('#reserveSumMng').find("#s_jechulGb").val()
+	                        },
+	                        type : "post",
+	                        dataType : "json"
+	                    });
+	                    await reserveSumMng.SeongjeokCallback02(result);
+	                } catch (error) {
+	                    console.error("성적집계 실패:", error);
+	                    dangerModal.show("오류", "성적집계 중 오류가 발생했습니다.");
+	                }
+	            })(); // 즉시실행 async 함수로 감싸줌
+	        });
+	    } else {
+	        dangerModal.show("확인", responseData.resultMsg);
+	    }
+	},
+
+	SeongjeokCallback02 : async function(responseData) {
+	    try {
+	        if (responseData.resultCode == "0") {
+	            await alertModal.show("확인", responseData.resultMsg);
+	            setTimeout(function() {
+	            	reserveSumMng.selectList01();
+	            }, 100);
+	        } else {
+	            await dangerModal.show("확인", responseData.resultMsg);
+	        }
+	    } catch (error) {
+	        console.error("성적집계 실패:", error);
+	        dangerModal.show("오류", "성적집계 중 오류가 발생했습니다.");
+	    }
 	},
 }
 </script>

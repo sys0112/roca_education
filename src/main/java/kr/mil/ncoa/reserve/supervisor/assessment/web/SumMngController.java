@@ -31,6 +31,7 @@ public class SumMngController {
 	private CommonService commonService;
 	
 	// 임관지원 연명부 화면 
+	@SuppressWarnings("unchecked")
 	@RequestMapping(value ="/reserve/supervisor/assessment/sumMng.do")
 	public String commissionedList(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
 		// 사용자권한 처리
@@ -45,6 +46,14 @@ public class SumMngController {
 
 		// 메뉴정보
 		model.addAttribute("menuInfo", CommonUtil.convertMapToJson( paramMap.getMap() ));
+		
+		// 판정구분 리스트 가져오기(RA010)
+		paramMap.put("daeCd", "MA110");
+		paramMap.put("sayongYn", "Y");
+		ReturnHashMap panjeongGbMap = commonService.selectCommonCodeList(paramMap);
+		if (panjeongGbMap != null && panjeongGbMap.containsKey("resultList")) {
+			model.addAttribute("panjeongGbList", CommonUtil.convertListToJson( (List<Map<String, Object>>) panjeongGbMap.get("resultList") ));
+		}
 		
         return "reserve/supervisor/assessment/sumMng";
     }
@@ -84,6 +93,23 @@ public class SumMngController {
 		return resultMap;
 	}
 	
+	@RequestMapping(value ="/reserve/supervisor/assessment/sumMng/selectBaejeom.do")
+	public @ResponseBody ReturnHashMap selectBaejeom(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = sumMngService.selectBaejeom(paramMap);
+		
+		return resultMap;
+	}
+	
 	// 과정별 평가과목 리스트 가져오기 
 	@RequestMapping(value ="/reserve/supervisor/assessment/sumMng/selectJeomsulList.do")
 	public @ResponseBody ReturnHashMap selectJeomsulList(ParamMap paramMap) {
@@ -99,6 +125,24 @@ public class SumMngController {
 		
 		resultMap = sumMngService.selectJeomsulList(paramMap);
 		
+		return resultMap;
+	}
+	
+	// 평가과목 저장
+	@RequestMapping(value ="/reserve/supervisor/assessment/sumMng/saveSumMng.do")
+	public @ResponseBody ReturnHashMap saveSumMng(List<Map<String, Object>> paramMapList) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+
+		resultMap = sumMngService.saveSumMng(paramMapList);
+
 		return resultMap;
 	}
 }

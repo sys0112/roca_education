@@ -31,6 +31,22 @@
 		</if>
 	</select>
 	
+	<!-- 교육대대 셀렉트 박스 리스트 가져오기 -->
+	<select id="selectBaejeom" parameterType="map" resultType="int">
+		select sum(BAEJEOM)
+			  from MA_GAESEOLGWAMOK_M A
+			 where 1 = 1
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
+			and A.NYEONDO = #{s_year}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+			and A.GWAJEONG_GB = #{s_gwajeongGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
+			and A.CHASU = #{s_hunryeonChasu}
+		</if>
+	</select>
+	
 	<!-- 세부과제 리스트 가져오기 -->
 	<select id="selectJeomsulList" parameterType="map" resultType="egovMap">
 		select A.NYEONDO
@@ -87,4 +103,23 @@
 			</if>
 		order by B.SUNWI
 	</select>
+	
+	<!-- 평가과목 저장 -->
+	<update id="saveSumMng" parameterType="map">
+		<foreach collection="dataList" item="item" separator=" ">
+			<if test='item.stat == "U"'>
+				update MA_JIPGYE_SEONGJEOK_M
+				   set UPDATE_ID = #{item.updateId},
+					   UPDATE_DT = SYSTIMESTAMP,
+					   UPDATE_PG = #{item.updatePg},
+					   UPDATE_IP = #{item.updateIp},
+				       PANJEONG_GB = #{item.panjeongGb},
+				       BIGO = #{item.bigo}
+				 where NYEONDO = #{item.nyeondo}
+				   and GWAJEONG_GB = #{item.gwajeongGb}
+				   and CHASU = #{item.chasu}
+				   and HAKBEON = #{item.hakbeon};
+			</if>
+		</foreach>
+	</update>
 </mapper>
