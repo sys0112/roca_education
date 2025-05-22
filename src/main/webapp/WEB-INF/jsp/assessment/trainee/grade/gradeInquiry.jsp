@@ -54,10 +54,6 @@
 	  
 	  
 
-
-
-
-
 	
 		  <!-- 평가과목 -->
 	  <div class="col-12">
@@ -294,7 +290,7 @@ var assessmentGradeInquiry = {
  	    { id: 'gwaje12', name: '군사보안', field: 'gwaje12', minWidth: 100, cssClass: "text-center", resizable: true, sortable: false, columnGroup: "학습활동평가"	,columnGroupText: "학습활동평가"	,headerColspan: true },
  	    { id: 'gwaje13', name: '훈육평가', field: 'gwaje13', minWidth: 100, cssClass: "text-center", resizable: true, sortable: false, columnGroup: "훈육평가"	,columnGroupText: "훈육평가"	,headerColspan: true },
  	   
-    	{ id: "bigo", name: "비고", field: "bigo", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
+    	//{ id: "bigo", name: "비고", field: "bigo", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
 	];
     
     
@@ -392,7 +388,29 @@ var assessmentGradeInquiry = {
 		    objectionTaskModal.setParamItem({
 		    	userNm: userNm,
 		    });
-		openModalPopup('objectionTaskModal');
+		
+		
+	 // 이의제기 사유 조회 후 모달 오픈
+	    $.ajax({
+	        url : contextRoot + "/assessment/trainee/grade/selectGradeInquiryList.do",
+	        data: { studentName: userNm },
+	        success: function(response) {
+	            console.log("이의", response);
+
+	            // objectionReason이 있으면 세팅
+	            if (response && response.resultList && response.resultList.length > 0) {
+	                const item = response.resultList[0];
+	                console.log("이의제기//", item);
+	                $('#objectionTaskModal').find('#objectionReason').val(item.bigo || '');
+	            } else {
+	                // 없는 경우 빈칸 초기화
+	                $('#objectionTaskModal').find('#objectionReason').val('');
+	            }
+
+	            // 반드시 Ajax 이후에 모달 오픈!
+	            openModalPopup('objectionTaskModal');
+	        }
+	    });
 		
 	},
 	

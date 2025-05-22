@@ -27,9 +27,11 @@
 						    <textarea class="form-control form-control-sm" id="objectionReason" name="objectionReason" rows="4"
 						      placeholder="이의제기 내용을 입력하세요" required></textarea>
 						  </div>
+
 						  
 						  <div class="text-center">
 						    <button type="button" class="btn btn-primary btn-sm" id="btnSubmitObjection">이의제기 제출</button>
+						    <button type="button" class="btn btn-dark  btn-sm" id="btnCancleObjection">이의제기 취소</button>
 						  </div>
 						</form>
 					</div>
@@ -72,25 +74,34 @@ $(function() {
     	objectionTaskModal.reset();
     });
     
- // 조회
+
 	$("#objectionTaskModal").find("#btnSubmitObjection").on("click", function() {
 		objectionTaskModal.submitObjection();
+	});
+	
+	$("#objectionTaskModal").find("#btnCancleObjection").on("click", function() {
+	    objectionTaskModal.submitObjection(true); // '취소' 동작임을 알려주는 플래그 전달
 	});
    
 });
 
 //커스텀 confirm 유틸
-function showConfirmAsync(title, message) {
+function showConfirmAsync(title, message, hideCancel = false) {
 	return new Promise((resolve, reject) => {
 		const $confirmModal = $("#confirmModal");
 
-		// 항상 기존 이벤트 제거
-		$confirmModal.find(".confirm").off("click");
-		$confirmModal.find(".cancel, .btn-close, .btn-secondary").off("click");
+		// 버튼 초기화
+		$confirmModal.find(".confirm").off("click").show();
+		$confirmModal.find(".cancel, .btn-close, .btn-secondary").off("click").show(); // 기본은 다 보여줌
 
 		// 텍스트 세팅
 		$confirmModal.find(".modal-title").text(title);
 		$confirmModal.find(".modal-body").html(message);
+
+		// 취소 숨기기 모드인 경우
+		if (hideCancel) {
+			$confirmModal.find(".cancel, .btn-close, .btn-secondary").hide(); // ❌ 취소, X 버튼 숨김
+		}
 
 		// 이벤트 등록
 		$confirmModal.find(".confirm").on("click", function () {
@@ -102,10 +113,10 @@ function showConfirmAsync(title, message) {
 			reject(false);
 		});
 
-		// 모달 열기
 		$confirmModal.modal("show");
 	});
 }
+
 
 //==================================================
 // 과정별 시간 편성 및 배점 복사 모달 인스턴스 변수
@@ -149,25 +160,43 @@ var objectionTaskModal = {
 	},
 	
 	
-	submitObjection : function() {
-		
-	    var ajaxOption = {
-	        url : contextRoot + "/assessment/cadet/standard/updateSubmitObjection.do",
-	        data : { 
-	        	studentName: $('#objectionTaskModal').find("#studentName").val(),
-	        	objectionReason: $('#objectionTaskModal').find("#objectionReason").val(),
-	        },
-	        success : function(responseData, resultList) {
-	        	objectionTaskModal.submitCallback01(responseData, resultList);
-	        }
-	    };
-	    ajaxRequest(ajaxOption);
+	submitObjection: function (isCancel = false) {
+	    const title = isCancel ? "이의제기 취소" : "이의제기 제출";
+	    const message = isCancel ? "이의제기를 취소하시겠습니까?" : "이의제기를 제출하시겠습니까?";
+	    const reasonValue = isCancel ? null : $('#objectionTaskModal').find("#objectionReason").val();
+
+	    showConfirmAsync(title, message)
+	        .then(() => {
+	            var ajaxOption = {
+	                url: contextRoot + "/assessment/cadet/standard/updateSubmitObjection.do",
+	                data: {
+	                    studentName: $('#objectionTaskModal').find("#studentName").val(),
+	                    objectionReason: reasonValue,
+	                },
+	                success: function (responseData, resultList) {
+	                    objectionTaskModal.submitCallback01(responseData, resultList);
+
+	                    setTimeout(() => {
+	                        showConfirmAsync("안내", responseData.resultMsg || (isCancel ? "이의제기가 취소되었습니다." : "제출되었습니다."), true)
+	                            .then(() => {
+	                                closeModalPopup('objectionTaskModal');
+	                            });
+	                    }, 300);
+	                }
+	            };
+	            ajaxRequest(ajaxOption);
+	        })
+	        .catch(() => {
+	            console.log(isCancel ? "이의제기 취소가 중단되었습니다." : "이의제기 제출이 취소되었습니다.");
+	        });
 	},
+
+
 	
 	submitCallback01 : function(responseData, resultList) {
 	    console.log("응답 데이터000:", responseData);  // 응답 데이터 확인
 	    console.log("결과 리스트000:", resultList);    // 결과 리스트 확인
-
+		
 	},
 	
 	//---------------------------------------------------

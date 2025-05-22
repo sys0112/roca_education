@@ -1,5 +1,6 @@
 package kr.mil.ncoa.assessment.trainee.grade.web;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -11,6 +12,7 @@ import javax.servlet.http.HttpSession;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.ModelMap;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 
 import egovframework.com.cmm.util.EgovUserDetailsHelper;
@@ -57,6 +59,7 @@ public class GradeInquiryController {
 
 		return resultMap;
 	}
+	
 	
 	// 이의제기 제출
 	@RequestMapping(value ="/assessment/cadet/standard/updateSubmitObjection.do")
