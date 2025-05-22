@@ -11,6 +11,7 @@
 
 <!-- 평가 과목, 과제, 세부과제 모달 -->
 <jsp:include page="./popup/objectionTask.jsp" />
+<jsp:include page="./popup/objectionTaskManage.jsp" />
 
 
 <div class="page-content" id="assessmentGradeInquiry" style="padding: 0.25rem 3px 3px 3px">
@@ -69,7 +70,11 @@
 				  <div id="rowCnt01" class="me-3" hidden>총 0 건</div> <!-- 기존 me-2 → me-3 -->
 				
 				  <button type="button" class="btn btn-sm btn-outline-primary ms-2 me-2" id="btnObjection01">
-				    <i class="bx bx-spreadsheet"></i> 이의제기
+				    <i class="bx bx-spreadsheet"></i> 이의제기 신청
+				  </button>
+				  
+				  <button type="button" class="btn btn-sm btn-outline-primary ms-2 me-2" id="btnObjectionManage01">
+				    <i class="bx bx-spreadsheet"></i> 이의제기 관리
 				  </button>
 				
 				  <button type="button" class="btn btn-sm btn-outline-primary ms-2" id="btnSelect01">
@@ -129,6 +134,12 @@ $(document).ready(function() {
 	$('#assessmentGradeInquiry').find("#btnObjection01").on("click", function() {
 		console.log("11144");
 		assessmentGradeInquiry.objectionTask();
+	});
+	
+	// 이의제기
+	$('#assessmentGradeInquiry').find("#btnObjectionManage01").on("click", function() {
+		console.log("11155");
+		assessmentGradeInquiry.objectionTaskManage();
 	});
 	
 	
@@ -375,7 +386,7 @@ var assessmentGradeInquiry = {
 	},
 	
 	//---------------------------------------------------
-	// 이의제기 버튼 클릭 이벤트
+	// 이의제기 신청 버튼 클릭 이벤트
 	//---------------------------------------------------
 	objectionTask : function() {
 		console.log("111144");
@@ -388,8 +399,7 @@ var assessmentGradeInquiry = {
 		    objectionTaskModal.setParamItem({
 		    	userNm: userNm,
 		    });
-		
-		
+
 	 // 이의제기 사유 조회 후 모달 오픈
 	    $.ajax({
 	        url : contextRoot + "/assessment/trainee/grade/selectGradeInquiryList.do",
@@ -409,6 +419,46 @@ var assessmentGradeInquiry = {
 
 	            // 반드시 Ajax 이후에 모달 오픈!
 	            openModalPopup('objectionTaskModal');
+	        }
+	    });
+		
+	},
+	
+	
+	//---------------------------------------------------
+	// 이의제기 관리 버튼 클릭 이벤트
+	//---------------------------------------------------
+	objectionTaskManage : function() {
+		console.log("111155");
+		// 모달 열면서 값 세팅
+		var userNm2 = "${LoginUserVO.userNm}";
+		var userNm = "표혜연";
+		
+		console.log(userNm, "rr");
+		
+			objectionTaskManageModal.setParamItem({
+		    	userNm: userNm,
+		    });
+
+	 // 이의제기 사유 조회 후 모달 오픈
+	    $.ajax({
+	        url : contextRoot + "/assessment/trainee/grade/selectGradeInquiryList.do",
+	        data: { studentName: userNm },
+	        success: function(response) {
+	            console.log("이의", response);
+
+	            // objectionReason이 있으면 세팅
+	            if (response && response.resultList && response.resultList.length > 0) {
+	                const item = response.resultList[0];
+	                console.log("이의제기//", item);
+	                $('#objectionTaskManageModal').find('#objectionReason').val(item.bigo || '');
+	            } else {
+	                // 없는 경우 빈칸 초기화
+	                $('#objectionTaskManageModal').find('#objectionReason').val('');
+	            }
+
+	            // 반드시 Ajax 이후에 모달 오픈!
+	            openModalPopup('objectionTaskManageModal');
 	        }
 	    });
 		

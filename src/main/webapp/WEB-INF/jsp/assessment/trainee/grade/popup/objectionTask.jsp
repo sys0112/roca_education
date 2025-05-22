@@ -5,7 +5,7 @@
 	<div class="modal-dialog modal-dialog-centered modal">
 		<div class="modal-content">
 			<div class="modal-header">
-				<h5 class="modal-title">이의제기</h5>
+				<h5 class="modal-title">이의제기 신청</h5>
 				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" onClick="closeModalPopup('objectionTaskModal');"></button>
 			</div>
 			<div class="modal-body">
