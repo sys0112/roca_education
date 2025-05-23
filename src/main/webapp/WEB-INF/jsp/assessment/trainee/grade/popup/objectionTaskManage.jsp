@@ -42,7 +42,7 @@
 					</div>
 				</div>	
 				
-				<!-- 이의제기 신청 영역 -->	
+				<!-- 이의제기 신청 영역 
 				<div class="card mb-1" id="objectionFormSection" style="display: none;">
 					<div class="card-body" style="padding: 8px;">
 						<form class="form-valid" name="objectionTaskManageModalForm" id="objectionTaskManageModalForm">
@@ -69,7 +69,43 @@
 						  </div>
 						</form>
 					</div>
+				</div> -->	
+				
+				<div class="card mb-1" id="objectionFormSection" style="display: none;">
+				  <div class="card-body" style="padding: 8px;">
+				    <form class="form-valid" name="objectionTaskManageModalForm" id="objectionTaskManageModalForm">
+				      <table class="table table-bordered table-sm mb-3">
+				        <tbody>
+				          <tr>
+				            <th style="width: 100px;">학생명</th>
+				            <td><input type="text" class="form-control form-control-sm" id="studentName1" name="studentName1" readonly /></td>
+				            <th style="width: 100px;">학생 아이디</th>
+				            <td><input type="text" class="form-control form-control-sm" id="s_userId" name="s_userId" readonly /></td>
+				          </tr>
+				          <tr>
+				            <th style="width: 100px;">학번</th>
+				            <td><input type="text" class="form-control form-control-sm" id="s_hakbeon" name="s_hakbeon" readonly /></td>
+				            <th style="width: 100px;">성별</th>
+				            <td><input type="text" class="form-control form-control-sm" id="s_sexCdNm" name="s_sexCdNm" readonly /></td>
+				          </tr>
+				          <tr>
+				            <th>이의제기 사유</th>
+				            <td colspan="3">
+				              <textarea class="form-control form-control-sm" id="objectionReason1" name="objectionReason1" rows="4"
+				                placeholder="이의제기 내용을 입력하세요" required></textarea>
+				            </td>
+				          </tr>
+				        </tbody>
+				      </table>
+				
+				      <div class="text-center">
+				        <button type="button" class="btn btn-dark btn-sm" id="btnSubmitObjection">이의제기 제출</button>
+				        <button type="button" class="btn btn-dark btn-sm" id="btnCancleObjection">이의제기 취소</button>
+				      </div>
+				    </form>
+				  </div>
 				</div>
+
 				
 				
 				
@@ -199,14 +235,18 @@ var objectionTaskManageModal = {
 		    console.log(item.kname, "ssss1");
 		    console.log(item.bigo, "ssss2");
 		    
-		    // DOM이 존재하는지 확인
-		    console.log("studentName exists?", $("#studentName").length);  // → 1이어야 정상
-		    console.log("objectionReason exists?", $("#objectionReason").length);  // → 1이어야 정상
 		    
 		 // 값 세팅
 		    $("#studentName1").val(item.kname || "");
 		    $("#objectionReason1").val(item.bigo || "");
 		    $("#s_userId").val("${LoginUserVO.userId}" || "");
+		    $("#s_hakbeon").val(item.hakbeon || "");
+		    $("#s_sexCdNm").val(item.sexCdNm || "");
+		    
+		 // 숨겨둔 정보 다시 보이기
+		    $("#studentName1").closest("tr").show();
+		    $("#s_userId").closest("tr").show();
+		    $("#s_hakbeon").closest("td").closest("tr").show();
 		    
 		 // 버튼 제어: 행 클릭 시에는 둘 다 보여줌
 		    $("#btnSubmitObjection").show();
@@ -288,11 +328,17 @@ var objectionTaskManageModal = {
 		$("#studentName1").val(user1 || "");
 		$("#s_userId").val(user3 || "");
 		
-		   // 버튼 제어: 제출만 보여주고 취소는 숨기기
+		// 버튼 제어: 제출만 보여주고 취소는 숨기기
 	    $("#btnSubmitObjection").text("이의제기 제출").show();
 	    $("#btnCancleObjection").hide();
 	    
 	    $("#objectionReason1").val("");
+	    
+	    // 기본 정보 row 숨기기
+	    $("#studentName1").closest("tr").hide();
+	    $("#s_userId").closest("tr").hide();
+	    $("#s_hakbeon").closest("td").closest("tr").hide(); 
+	    
 		// 이의제기 신청 영역 노출
 	    $("#objectionFormSection").show();
 	},
