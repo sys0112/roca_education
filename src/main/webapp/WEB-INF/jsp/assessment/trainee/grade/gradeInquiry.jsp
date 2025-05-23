@@ -10,7 +10,6 @@
 </c:set>
 
 <!-- 평가 과목, 과제, 세부과제 모달 -->
-<jsp:include page="./popup/objectionTask.jsp" />
 <jsp:include page="./popup/objectionTaskManage.jsp" />
 
 
@@ -69,12 +68,12 @@
 			  <div class="d-flex align-items-center">
 				  <div id="rowCnt01" class="me-3" hidden>총 0 건</div> <!-- 기존 me-2 → me-3 -->
 				
-				  <button type="button" class="btn btn-sm btn-outline-primary ms-2 me-2" id="btnObjection01">
+				  <button type="button" class="btn btn-sm btn-outline-primary ms-2 me-2" id="btnObjection01" hidden>
 				    <i class="bx bx-spreadsheet"></i> 이의제기 신청
 				  </button>
 				  
 				  <button type="button" class="btn btn-sm btn-outline-primary ms-2 me-2" id="btnObjectionManage01">
-				    <i class="bx bx-spreadsheet"></i> 이의제기 관리
+				    <i class="bx bx-spreadsheet"></i> 이의제기
 				  </button>
 				
 				  <button type="button" class="btn btn-sm btn-outline-primary ms-2" id="btnSelect01">
@@ -149,6 +148,38 @@ $(document).ready(function() {
 	//---------------------------------------------------
 	//assessmentInquerySubject.selectList01();
 });
+
+//커스텀 confirm 유틸
+function showConfirmAsync(title, message, hideCancel = false) {
+	return new Promise((resolve, reject) => {
+		const $confirmModal = $("#confirmModal");
+
+		// 버튼 초기화
+		$confirmModal.find(".confirm").off("click").show();
+		$confirmModal.find(".cancel, .btn-close, .btn-secondary").off("click").show(); // 기본은 다 보여줌
+
+		// 텍스트 세팅
+		$confirmModal.find(".modal-title").text(title);
+		$confirmModal.find(".modal-body").html(message);
+
+		// 취소 숨기기 모드인 경우
+		if (hideCancel) {
+			$confirmModal.find(".cancel, .btn-close, .btn-secondary").hide(); // ❌ 취소, X 버튼 숨김
+		}
+
+		// 이벤트 등록
+		$confirmModal.find(".confirm").on("click", function () {
+			$confirmModal.modal("hide");
+			resolve(true);
+		});
+		$confirmModal.find(".cancel, .btn-close, .btn-secondary").on("click", function () {
+			$confirmModal.modal("hide");
+			reject(false);
+		});
+
+		$confirmModal.modal("show");
+	});
+}
 
 //==================================================
 //페이지 인스턴스 변수 설정
@@ -436,32 +467,9 @@ var assessmentGradeInquiry = {
 		
 		console.log(userNm, "rr");
 		
-			objectionTaskManageModal.setParamItem({
-		    	userNm: userNm,
-		    });
 
-	 // 이의제기 사유 조회 후 모달 오픈
-	    $.ajax({
-	        url : contextRoot + "/assessment/trainee/grade/selectGradeInquiryList.do",
-	        data: { studentName: userNm },
-	        success: function(response) {
-	            console.log("이의", response);
-
-	            // objectionReason이 있으면 세팅
-	            if (response && response.resultList && response.resultList.length > 0) {
-	                const item = response.resultList[0];
-	                console.log("이의제기//", item);
-	                $('#objectionTaskManageModal').find('#objectionReason').val(item.bigo || '');
-	            } else {
-	                // 없는 경우 빈칸 초기화
-	                $('#objectionTaskManageModal').find('#objectionReason').val('');
-	            }
-
-	            // 반드시 Ajax 이후에 모달 오픈!
-	            openModalPopup('objectionTaskManageModal');
-	        }
-	    });
-		
+	
+	    openModalPopup('objectionTaskManageModal');
 	},
 	
 	

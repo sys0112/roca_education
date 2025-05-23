@@ -1,244 +1,394 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
-<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
-<%@ taglib prefix="ui" uri="http://egovframework.gov/ctl/ui"%>
-<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
-<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt"%>
-
-<!-- 이의제기 모달 -->
+ 
+<!-- 과목검색 모달 (gwamok_p) -->
 <div class="modal fade" id="objectionTaskManageModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
-	<div class="modal-dialog modal-dialog-centered modal">
+	<div class="modal-dialog modal-dialog-centered">
 		<div class="modal-content">
 			<div class="modal-header">
-				<h5 class="modal-title">이의제기 관리</h5>
-				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" onClick="closeModalPopup('objectionTaskManageModal');"></button>
+				<h5 class="modal-title">이의제기</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 			</div>
-
-
-				  <!-- 평가과목 -->
-			  <div class="col-12">
-			    <div class="card mb-1">
-			      <div class="card-body" style="padding: 8px;">
-			        <div class="row align-items-center mb-2">
-			         <div class="col-12 d-flex justify-content-between align-items-center">
-					  <div class="d-flex align-items-center">
-					    <div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
-					    <div class="ms-1">이의제기 관리</div>
-					  </div>
-					  <div class="d-flex align-items-center">
-						  <div id="rowCnt01" class="me-3" hidden>총 0 건</div> <!-- 기존 me-2 → me-3 -->
-						
-						
-						  <button type="button" class="btn btn-sm btn-outline-primary ms-2" id="btnManageSelect01">
-						    <i class="bx bx-search"></i> 조회
-						  </button>
+			<div class="modal-body">
+				<!-- 검색 영역 -->
+				<div class="card mb-1">
+					<div class="card-body" style="padding: 8px;">
+						<div class="row align-items-center">
+							<div class="col-sm-2 text-end" style="padding-right: 0px;">학생 이름</div>
+							<div class="col-sm-auto">
+								<input type="text" class="form-control form-control-sm" placeholder="학생명 입력..." name="s_name" id="s_name" />
+							</div>
+							<div class="col-sm">
+								<button type="button" class="font-14 btn btn-sm btn-info btn-outline-primary" style="padding-top: 2px; padding-bottom: 2px;" name="btnSearch" id="btnSearch">검색</button>	
+							</div>
 						</div>
+					</div>
+				</div>
+				
+				<!-- 리스트 영역 -->
+				<div class="card mb-1">
+					<div class="card-body" style="padding: 8px;">
+						<div class="row align-items-center mb-2">
+						  <div class="col text-end d-flex justify-content-end align-items-center" id="rowCnt">
+						    <span class="me-2">총 0 건</span>
+						    <button type="button" class="font-14 btn btn-sm btn-info btn-outline-primary" style="padding-top: 2px; padding-bottom: 2px;" name="btnSubmit" id="btnSubmit">추가</button>
+						  </div>
 						</div>
-			        </div>
-			        <div class="row align-items-center">
-			          <div class="col-sm d-flex" id="GradeInquiryManage-myContainer01">
-			            <div id="GradeInquiryManage-myGrid01" class="slick-container alpine-theme"></div>
-			          </div>
-			        </div>
-			      </div>
-			    </div>
-			  </div>
+						<div class="row align-items-center">
+							<div class="col-12 d-flex" id="objectionTaskManageModal-myContainer">
+								<div id="objectionTaskManageModal-myGrid" class="slick-container alpine-theme w-100"></div>
+							</div>
+							<div id="objectionTaskManageModal-pagination" class="tui-pagination"></div>
+						</div>
+					</div>
+				</div>	
+				
+				<!-- 이의제기 신청 영역 -->	
+				<div class="card mb-1" id="objectionFormSection" style="display: none;">
+					<div class="card-body" style="padding: 8px;">
+						<form class="form-valid" name="objectionTaskManageModalForm" id="objectionTaskManageModalForm">
+						  <div class="mb-3">
+						    <label for="studentName" class="form-label">학생명</label>
+						    <input type="text" class="form-control form-control-sm" id="studentName1" name="studentName1" readonly />
+						  </div>
+						
+						  <div class="mb-3">
+							<label for="s_gwajeongGb" class="form-label">학생 아이디</label>
+							<input type="text" class="form-control form-control-sm" name="s_userId" id="s_userId" title="유저 아이디 선택" readonly />
+						  </div>
+						
+						  <div class="mb-3">
+						    <label for="objectionReason" class="form-label">이의제기 사유 <span class="text-danger">*</span></label>
+						    <textarea class="form-control form-control-sm" id="objectionReason1" name="objectionReason1" rows="4"
+						      placeholder="이의제기 내용을 입력하세요" required></textarea>
+						  </div>
+
+						  
+						  <div class="text-center">
+						    <button type="button" class="btn btn-dark btn-sm" id="btnSubmitObjection">이의제기 제출</button>
+						    <button type="button" class="btn btn-dark  btn-sm" id="btnCancleObjection">이의제기 취소</button>
+						  </div>
+						</form>
+					</div>
+				</div>
+				
+				
+				
+			</div>
+			<div class="modal-footer">
+				<button type="button" class="btn btn-secondary cancel" data-bs-dismiss="modal">취소</button>
+				<button type="button" class="btn btn-primary confirm">확인</button>
+			</div>
 		</div>
 	</div>
 </div>
 
-
-
 <script>
-/* jshint esversion : 6 */
-//==================================================
-// DOMContentLoaded
-//==================================================
-$(document).ready(function() {
+$(function() {
+	// 모달 팝업 열림 이벤트
+	$("#objectionTaskManageModal").on('shown.bs.modal', function() {
+		// 그리드 초기화
+		objectionTaskManageModal.initGrid();
+
+		// 조회
+		objectionTaskManageModal.selectList();
+		$("#objectionTaskManageModal").find("input[name=s_gwamokNm]").focus();
+	});	
 	
-	console.log("8888");
-	//---------------------------------------------------
-	// 메뉴정보 설정
-	//---------------------------------------------------
-	assessmentGradeInquiry.menuInfo = ${menuInfo};
+	// 모달 닫힘 이벤트 (modal('hide') 발생시 즉시 실행)
+	$("#objectionTaskManageModal").on('hide.bs.modal', function() {
+	});
+
+    // 모달 팝업 닫힌 이후 이벤트
+    $('#objectionTaskManageModal').on('hidden.bs.modal', function() {
+    	objectionTaskManageModal.reset();
+    });
 	
-	//---------------------------------------------------
-	// 전체 그리드 초기화
-	//---------------------------------------------------
-	assessmentGradeInquiry.initGridAll();
+	//$("#objectionTaskManageModal").find("#btnSubmit").on("click", function() {
+	//	objectionTaskManageModal.submitList();
+	//});
 	
+	$(document).on("click", "#btnSubmit", function () {
+	    objectionTaskManageModal.submitList();
+	});
+	
+	$("#objectionTaskManageModal").find("#btnSubmitObjection").on("click", function() {
+		objectionTaskManageModal.submitObjection();
+	});
+	
+	$("#objectionTaskManageModal").find("#btnCancleObjection").on("click", function() {
+		objectionTaskManageModal.submitObjection(true); // '취소' 동작임을 알려주는 플래그 전달
+	});
 	//---------------------------------------------------
 	// 이벤트 핸들러
 	//---------------------------------------------------
-
-	
-
-
-
-	
 	// 조회
-	$("#assessmentGradeInquiry").find("#btnSelect01").on("click", function() {
-		assessmentGradeInquiry.selectList01();
+	$("#objectionTaskManageModal").find("#btnSearch").on("click", function() {
+		objectionTaskManageModal.selectList();
 	});
-	
-
-	//---------------------------------------------------
-	// 화면 오픈시 조회
-	//---------------------------------------------------
-	//assessmentInquerySubject.selectList01();
 });
 
-//==================================================
-//페이지 인스턴스 변수 설정
-//==================================================
-var assessmentGradeInquiry = {
-	//---------------------------------------------------
-	// 페이지 변수
-	//---------------------------------------------------
-	menuInfo : null,
-	resizer01 : null,
-	resizer02 : null,
-	resizer03 : null,
-	pagination01 : null,
-	grid01 : null,
-	grid02 : null,
-	grid03 : null,
-	dataView01 : null,
-	dataView02 : null,
-	dataView03 : null,
-	data01 : {},
-	data02 : {},
-	data03 : {},
-	columns01 : [],
-	columns02 : [],
-	columns03 : [],
-	options01 : {
-		editable: true,
-		enableAddRow: false,
-		enableCellNavigation: true,
-		enableColumnReorder: false,
-		forceFitColumns: true,
-		rowHeight: 30,
-		//createPreHeaderPanel: true,	// 헤더 grouping 사용하는 경우 true (default: false)
-	    //showPreHeaderPanel: true,		// 단일행 헤더 grouping 사용인 경우 false, 2개행 헤더인 경우 true (default: false)
-	    //preHeaderPanelHeight: 30,		// 2개행 헤더 사용하는 경우 상단 행 높이
-		headerHeight: headerHeight*2,		// 헤더 높이 (멀티라인 헤더인 경우 headerHeight*2)
-		createPreHeaderPanel: true,	
-	},
-	
-	
-	
-	
-	//---------------------------------------------------
-	// 전체 그리드 초기화 
-	//---------------------------------------------------
-	initGridAll : function() {
-		assessmentGradeInquiry.initGrid01();
-	},
-	
-	
-	//---------------------------------------------------
-	// grid01, dataView01 초기화 
-	//---------------------------------------------------
-	initGrid01: function() {
-    if (assessmentGradeInquiry.dataView01) assessmentGradeInquiry.dataView01.destroy();
-    if (assessmentGradeInquiry.grid01) assessmentGradeInquiry.grid01.destroy();
 
-    // Define the columns to match the fields in the resultList
-    assessmentGradeInquiry.columns01 = [
-    	{ id: "sunwi", name: "순위", field: "sunwi", minWidth: 60, cssClass: "text-center", resizable: false, sortable: false },
-    	{ id: "gunbeon", name: "군번", field: "gunbeon", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false },
-    	{ id: "kname", name: "성명", field: "kname", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
-    	{ id: "sosokBudaeNm", name: "소속부대", field: "sosokBudaeNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
-    	{ id: "gyegeupNm", name: "계급", field: "gyegeupNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
-    	{ id: "sexCdNm", name: "성별", field: "sexCdNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
- 
-	];
-    
-    
-    // Instantiate SlickGrid and SlickDataView
-    assessmentGradeInquiry.dataView01 = new Slick.Data.DataView({ inlineFilters: true });
-    assessmentGradeInquiry.grid01 = new Slick.Grid("#assessmentGradeInquiry-myGrid01", assessmentGradeInquiry.dataView01, assessmentGradeInquiry.columns01, assessmentGradeInquiry.options01);
-    assessmentGradeInquiry.grid01.setSelectionModel(new Slick.RowSelectionModel());
 
-    // Resizer plugin for grid resizing
-    assessmentGradeInquiry.resizer01 = new Slick.Plugins.Resizer({
-        container: '#assessmentGradeInquiry-myContainer01',
-        rightPadding: 0,
-        bottomPadding: 90,
-        minHeight: 180,
-        minWidth: 300
-    });
-    assessmentGradeInquiry.grid01.registerPlugin(assessmentGradeInquiry.resizer01);
- 	// 총 건수 초기화
-    $('#assessmentGradeInquiry').find('#rowCnt01').text("총 0 건");
- 	
-  	//---------------------------------------------------
-	// 그리드 이벤트 처리
+//==================================================
+// 과목검색 모달 인스턴스 변수
+//==================================================
+var objectionTaskManageModal = {
 	//---------------------------------------------------
-		assessmentGradeInquiry.dataView01.onRowsOrCountChanged.subscribe(function (e, args) {
-		assessmentGradeInquiry.grid01.updateRowCount();
-		assessmentGradeInquiry.grid01.render();
+	// 리턴값 저장 변수
+	//---------------------------------------------------
+	returnItem : null,
 		
-		// 총 건수 표시
-		$('#assessmentGradeInquiry').find('#rowCnt01').text("총 " + args.itemCount + " 건");
-	});
-  	
-		 if (assessmentGradeInquiry.createHeaderRow01) assessmentGradeInquiry.createHeaderRow01();	
+	//---------------------------------------------------
+	// 그리드 초기화
+	//---------------------------------------------------
+	initGrid : function() {
+		if (dataViewCommon) dataViewCommon.destroy();
+		if (gridCommon) gridCommon.destroy();
+
+		// 헤더 높이 조절
+		optionsCommon.headerHeight = headerHeight;		// 헤더 높이 (멀티라인 헤더인 경우 headerHeight*2)
+		optionsCommon.createPreHeaderPanel = true;		// 헤더 grouping 사용하는 경우 사용되는 패널
+
+		columnsCommon = [
+		  	{id: "no"			,name: "No."	,field: "no"			,maxWidth:  40	,resizable: false	,sortable: false	,cssClass: 'text-center'},
+		  	{id: "kname"	    ,name: "과목구분"	,field: "kname"     	,minWidth: 130	,resizable: true	,sortable: false	,cssClass: 'text-center'},
+		  	{id: "gunbeon"		,name: "군번"	,    field: "gunbeon"	    ,minWidth:  60	,resizable: true	,sortable: false	,cssClass: 'text-center'},
+		  	{id: "sosokBudaeNm" ,name: "소속"	,    field: "sosokBudaeNm"	,minWidth: 130	,resizable: true	,sortable: false},
+		];
+
+		// instantiate SlickGrid and SlickDataView
+		dataViewCommon = new Slick.Data.DataView({ inlineFilters: true });
+		gridCommon = new Slick.Grid("#objectionTaskManageModal-myGrid", dataViewCommon, columnsCommon, optionsCommon);
+		gridCommon.setSelectionModel(new Slick.RowSelectionModel());
+	  	
+	  	// 페이징 처리
+	    paginationCommon = new tui.Pagination('#objectionTaskManageModal-pagination', {
+	        totalItems: 0,
+	        itemsPerPage: 10,
+	        visiblePages: 5
+	    });
+	    dataViewCommon.setPagingOptions({ pageSize: 10 });
+	    paginationCommon.on('beforeMove', function(eventData) {
+	    	dataViewCommon.setPagingOptions({ pageNum: eventData.page - 1 });
+	    });
+	    
+		//---------------------------------------------------
+		// wire up model events to drive the grid
+		//---------------------------------------------------
+		dataViewCommon.onRowsOrCountChanged.subscribe(function (e, args) {
+			gridCommon.updateRowCount();
+			gridCommon.render();
+			
+			// 총 건수 표시
+			$('#objectionTaskManageModal').find('#rowCnt').text("총 " + args.itemCount + " 건");
+			paginationCommon.reset(args.itemCount);
+		});
+		
+		dataViewCommon.onRowsChanged.subscribe(function (e, args) {
+			gridCommon.invalidateRows(args.rows);
+			gridCommon.render();
+		});
+		
+		gridCommon.onClick.subscribe(function(e, args) {
+			
+			console.log("ssll");
+		    // 해당 행 정보
+		    var item = dataViewCommon.getItem(args.row);
 		    
-		 // 헤더 grouping 관련 다시 그리기
-			assessmentGradeInquiry.grid01.onRendered.subscribe(function (e, args) {
-				assessmentGradeInquiry.createHeaderRow01();
-			});
+		    console.log(item, "sssll");
+		    console.log(item.kname, "ssss1");
+		    console.log(item.bigo, "ssss2");
+		    
+		    // DOM이 존재하는지 확인
+		    console.log("studentName exists?", $("#studentName").length);  // → 1이어야 정상
+		    console.log("objectionReason exists?", $("#objectionReason").length);  // → 1이어야 정상
+		    
+		 // 값 세팅
+		    $("#studentName1").val(item.kname || "");
+		    $("#objectionReason1").val(item.bigo || "");
+		    $("#s_userId").val("${LoginUserVO.userId}" || "");
+		    
+		 // 버튼 제어: 행 클릭 시에는 둘 다 보여줌
+		    $("#btnSubmitObjection").show();
+		    $("#btnCancleObjection").show();
+		    
+		    if (item.bigo && item.bigo.trim() !== "") {
+		        // 이미 이의제기된 항목이면 '수정' 텍스트
+		        $("#btnSubmitObjection").text("이의제기 수정").show();
+		    } else {
+		        // 새 항목은 '제출'
+		        $("#btnSubmitObjection").text("이의제기 제출").show();
+		    }
+		    
+		    // 이의제기 신청 영역 노출
+		    $("#objectionFormSection").show();
+
+		});
+		
+		gridCommon.onDblClick.subscribe(function (e, args) {
+			// 확인 이벤트 실행
+			$("#objectionTaskManageModal").find(".confirm").trigger("click");
+		});
 	},
 	
-	
-	
 	//---------------------------------------------------
-	// 리스트 조회
+	// 조회
 	//---------------------------------------------------
-	selectList01 : function() {
+	selectList : function() {
+		console.log("ppp");
+		var ajaxOption = {
+				url : contextRoot + "/assessment/trainee/grade/selectGradeInquiryList.do",
+				data : {
+					s_name: $("#objectionTaskManageModal").find("#s_name").val(),
+				},
+				success : objectionTaskManageModal.selectListCallback
+			};
+			ajaxRequest(ajaxOption);
+	},
+	selectListCallback : function(responseData, resultList) {
+		console.log("pppp");
+
+		// 그리드 초기화
+		objectionTaskManageModal.initGrid();
+
+		// bigo 값이 null 또는 공백이 아닌 항목만 필터링
+		var filteredData = resultList.filter(function(item) {
+			return item.bigo && item.bigo.trim() !== "";
+		});
+
+		// stat, id, No. 설정
+		for (var i = 0; i < filteredData.length; i++) {
+			filteredData[i].stat = "R";
+			filteredData[i].id = "id_" + i;
+			filteredData[i].no = i + 1;
+			filteredData[i].sort = filteredData[i].sort || ""; // 숫자형 컬럼값 문자형으로 변환
+		}
+
+		dataViewCommon.beginUpdate();
+		dataViewCommon.setItems(filteredData);
+		dataViewCommon.endUpdate();
+
+		gridCommon.setFocus();
+		gridCommon.invalidate();
 		
-		// ✅ 훈련명 유효성 검사 여기 추가!
-		
-	    var ajaxOption = {
-	        url : contextRoot + "/assessment/trainee/grade/selectGradeInquiryList.do",
-	        data : { 
-	        	s_kname: $('#assessmentGradeInquiry').find("#s_kname").val(),
-	        },
-	        success : assessmentGradeInquiry.selectListCallback01
-	    };
-	    ajaxRequest(ajaxOption);
 	},
 	
-	selectListCallback01 : function(responseData, resultList) {
-	    console.log("응답 데이터_selectGradeInquiryList:", responseData);  // 응답 데이터 확인
-	    console.log("결과 리스트_selectGradeInquiryList:", resultList);    // 결과 리스트 확인
-       
-	    assessmentGradeInquiry.data01 = resultList;
+	//---------------------------------------------------
+	// 이의제기 신청
+	//---------------------------------------------------
+	submitList: function () {
 
-	    for (var i = 0; i < assessmentGradeInquiry.data01.length; i++) {
+		
+		var user2 = "${LoginUserVO.userNm}";
+		var user3 = "${LoginUserVO.userId}";
+		var user1 = "표혜연";
+		console.log(user3, "user")
+		
+		// 값 세팅
+		$("#studentName1").val(user1 || "");
+		$("#s_userId").val(user3 || "");
+		
+		   // 버튼 제어: 제출만 보여주고 취소는 숨기기
+	    $("#btnSubmitObjection").text("이의제기 제출").show();
+	    $("#btnCancleObjection").hide();
+	    
+	    $("#objectionReason1").val("");
+		// 이의제기 신청 영역 노출
+	    $("#objectionFormSection").show();
+	},
+	
 
-	    	assessmentGradeInquiry.data01[i].stat = "R";
-	    	assessmentGradeInquiry.data01[i].id = "id_" + i;
-	    	assessmentGradeInquiry.data01[i].no = i + 1; // Set the "No." field for display
-	        
-	       
+	
+	//---------------------------------------------------
+	// 이의제기 제출, 취소
+	//---------------------------------------------------
+	submitObjection: function (isCancel = false) {
+	    const title = isCancel ? "이의제기 취소" : "이의제기 제출";
+	    const message = isCancel ? "이의제기를 취소하시겠습니까?" : "이의제기를 제출하시겠습니까?";
+	    const reasonValue = isCancel ? null : $('#objectionTaskManageModal').find("#objectionReason1").val();
+	    
+	 // ✅ 입력값이 없을 경우 경고 모달 띄우기
+	    if (!isCancel && (!reasonValue || reasonValue.trim() === "")) {
+	        showConfirmAsync("입력 확인", "이의제기 사유를 작성해주세요.", true);
+	        return;
 	    }
+	 
 
-	    console.log("Mapped _selectGradeInquiryList:", assessmentGradeInquiry.data01); // Check the final mapped data
-	    
-	    assessmentGradeInquiry.dataView01.beginUpdate();
-	    assessmentGradeInquiry.dataView01.setItems(assessmentGradeInquiry.data01);
-	    assessmentGradeInquiry.dataView01.endUpdate();
-	    
-	    assessmentGradeInquiry.grid01.setFocus();
-	    assessmentGradeInquiry.grid01.invalidate();
+	    showConfirmAsync(title, message)
+	        .then(() => {
+	            var ajaxOption = {
+	                url: contextRoot + "/assessment/cadet/standard/updateSubmitObjection.do",
+	                data: {
+	                    studentName: $('#objectionTaskManageModal').find("#studentName1").val(),
+	                    objectionReason: reasonValue,
+	                },
+	                success: function (responseData, resultList) {
+	                	objectionTaskManageModal.submitCallback01(responseData, resultList);
+
+	                    // ✅ 이의제기 취소 성공 시 목록 다시 조회
+	                    if (isCancel) {
+	                        objectionTaskManageModal.selectList();
+	                    }
+	                    
+	                    setTimeout(() => {
+	                        showConfirmAsync("안내", responseData.resultMsg || (isCancel ? "이의제기가 취소되었습니다." : "제출되었습니다."), true)
+	                            .then(() => {
+	                                closeModalPopup('objectionTaskManageModal');
+	                            });
+	                    }, 300);
+	                }
+	            };
+	            ajaxRequest(ajaxOption);
+	        })
+	        .catch(() => {
+	            console.log(isCancel ? "이의제기 취소가 중단되었습니다." : "이의제기 제출이 취소되었습니다.");
+	        });
 	},
 	
-
+	submitCallback01 : function(responseData, resultList) {
+	    console.log("응답 데이터000:", responseData);  // 응답 데이터 확인
+	    console.log("결과 리스트000:", resultList);    // 결과 리스트 확인
+		
+	},
 	
+	//---------------------------------------------------
+	// 리턴값 설정
+	//---------------------------------------------------
+	setReturnItem : function() {
+		if (gridCommon.activeRow === undefined || gridCommon.activeRow === null) {
+			warningModal.show("확인", "과목을 선택하십시오.");
+			return false;
+		}
+		
+		var activePage = paginationCommon.getCurrentPage();
+		var activeRow = gridCommon.activeRow + (paginationCommon._options.itemsPerPage * (paginationCommon.getCurrentPage() - 1));
+
+		// 리턴값 설정
+		objectionTaskManageModal.returnItem = {
+			kname : gridCommon.data.items[activeRow].kname, // regusterTask 리턴값필요하여 추가
+			bigo : gridCommon.data.items[activeRow].bigo,
+			//gwamokNm : gridCommon.data.items[activeRow].gwamokNm,
+		};
+		
+		return true;
+	},
+	
+	//---------------------------------------------------
+	// 리셋
+	//---------------------------------------------------
+	reset : function() {
+		// 그리드 초기화
+		objectionTaskManageModal.initGrid();
+
+		$("#objectionTaskManageModal").find("input[name=s_name]").val('');
+		objectionTaskManageModal.returnItem = null;
+
+		
+		$("#objectionFormSection").hide();
+		
+	    // ✅ 총 건수 리셋
+	    $('#objectionTaskManageModal').find('#rowCnt').html('<span class="me-2">총 0 건</span><button type="button" class="font-14 btn btn-sm btn-info btn-outline-primary" style="padding-top: 2px; padding-bottom: 2px;" name="btnSubmit" id="btnSubmit">추가</button>');
+	}
 };
-
-
-
+	
 </script>
