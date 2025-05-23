@@ -773,5 +773,68 @@ var reserveSumMng = {
 	        dangerModal.show("오류", "성적집계 중 오류가 발생했습니다.");
 	    }
 	},
+	
+	//---------------------------------------------------
+	// Excel 저장
+	//---------------------------------------------------
+	excel02 : function() {
+		if (reserveSumMng.grid01.data.items.length == 0) {
+			warningModal.show("확인", "저장할 데이터가 없습니다.");
+		} else {
+						
+			exportExcelForGrid("성적합산관리", reserveSumMng.grid01.getColumns(), reserveSumMng.dataView01.getItems(), reserveSumMng.menuInfo);
+		
+		}
+	},
+	
+	print01: function () {
+	    reserveSumMng.grid01.getEditController().commitCurrentEdit();
+
+	    const data = reserveSumMng.grid01.getData().getItems();
+	    const columns = reserveSumMng.grid01.getColumns();
+
+	    const newWindow = window.open('', '', 'width=1000,height=800');
+
+	    let html = '';
+	    html += '<html><head><title>성적합산관리 출력</title>';
+	    html += '<style>';
+	    html += 'body { font-family: sans-serif; font-size: 12px; padding: 20px; }';
+	    html += 'table { border-collapse: collapse; width: 100%; }';
+	    html += 'th, td { border: 1px solid #000; padding: 5px; text-align: center; }';
+	    html += 'h3 { margin-bottom: 20px; }';
+	    html += '</style></head><body>';
+	    html += '<h3>성적합산관리 출력</h3>';
+	    html += '<table><thead><tr>';
+
+	    columns.forEach(col => {
+	        html += '<th>' + (col.name || '-') + '</th>';
+	    });
+
+	    html += '</tr></thead><tbody>';
+
+	    data.forEach(row => {
+	        html += '<tr>';
+	        columns.forEach(col => {
+	            let val = row[col.field];
+	            html += '<td>' + (val === null || val === undefined || val === '' ? '-' : val) + '</td>';
+	        });
+	        html += '</tr>';
+	    });
+
+	    html += '</tbody></table></body></html>';
+
+	    newWindow.document.write(html);
+	    newWindow.document.close();
+
+	    setTimeout(() => {
+	        newWindow.focus();
+	        newWindow.print();
+	        newWindow.close();
+	    }, 500);
+	}
+
+
+
+
 }
 </script>

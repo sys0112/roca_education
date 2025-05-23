@@ -106,4 +106,73 @@ public class SumMngService {
 
 		return resultMap;
 	}
+	
+	//  대상자 생성 전 체크 
+	public ReturnHashMap checkSeongjeok(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		
+		int resultCount = 0;
+		
+		try {
+			// 사용자 IP
+			paramMap.put("updateIp", EgovHttpRequestHelper.getRequestIp());
+			// 사용자 ID
+			paramMap.put("inputId", SessionUtil.getUserId());
+			paramMap.put("updateId", SessionUtil.getUserId());
+			// 수정 URI
+			paramMap.put("updatePg", EgovHttpRequestHelper.getRequestURI());
+			
+			// 이관된 자료가 있는지 확인
+			resultCount = commonDao.selectOne(SQLNAMESPACE, "checkSeongjeokCount", paramMap);
+			if (resultCount > 0) {
+				resultMap.put("resultCode", "-1");
+				resultMap.put("resultMsg" , "이미 성적집계된 내역이 있습니다.\n삭제 후 재집계하시겠습니까?");
+				return resultMap;
+			} else {
+				resultMap.put("resultCode", "1");
+				resultMap.put("resultMsg" , "최종 교육성적을 집계하시겠습니까?");
+				return resultMap;
+			}
+			
+		} catch (Exception e) {
+			log.info("checkSeongjeok error!");
+		}
+
+		return resultMap;
+	}
+	
+	//  성적집계 
+	public ReturnHashMap totSeongjeok(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		
+		int resultCount = 0;
+		
+		try {
+			// 사용자 IP
+			paramMap.put("updateIp", EgovHttpRequestHelper.getRequestIp());
+			// 사용자 ID
+			paramMap.put("inputId", SessionUtil.getUserId());
+			paramMap.put("updateId", SessionUtil.getUserId());
+			// 수정 URI
+			paramMap.put("updatePg", EgovHttpRequestHelper.getRequestURI());
+			
+			
+
+			// 삭제 처리
+			resultCount = commonDao.delete(SQLNAMESPACE, "deleteSeongjeok", paramMap);
+			// 복사 처리
+			resultCount = commonDao.update(SQLNAMESPACE, "totSeongjeok", paramMap);
+			if (resultCount > -1) {
+				resultMap.put("resultCode", "0");
+				resultMap.put("resultMsg" , "과목성적 집계가 완료되었습니다.");
+			} else {
+				resultMap.put("resultCode", "-1");
+				resultMap.put("resultMsg" , "과목성적집계를 실패하였습니다.");
+			}
+		} catch (Exception e) {
+			log.info("totSeongjeok error!");
+		}
+
+		return resultMap;
+	}
 }
