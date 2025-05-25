@@ -65,8 +65,17 @@ $(function() {
 		// 파라미터값 할당
 		$('#batchFormTrainingBattalionModal2').find('#searchForm').setDataToForm(batchFormTrainingBattalionModal2.paramItem);
 		
+		// 타이틀 설정
+		if (batchFormTrainingBattalionModal2.paramItem.s_type == "2") {
+			$('#batchFormTrainingBattalionModal2').find('#title').text("권역별 교육대대 일괄 편성");
+			$('#batchFormTrainingBattalionModal2').find('#searchSub').addClass("d-none");
+		} else {
+			$('#batchFormTrainingBattalionModal2').find('#title').text("학군단별 교육대대 일괄 편성");
+			$('#batchFormTrainingBattalionModal2').find('#searchSub').removeClass("d-none");
+		}
+		
 		// 조회
-		batchFormTrainingBattalionModal2.selectList();
+		//batchFormTrainingBattalionModal2.selectList();
 	});	
 	
 	// 모달 닫힘 이벤트 (modal('hide') 발생시 즉시 실행)
