@@ -10,13 +10,13 @@ import kr.mil.ncoa.common.dao.CommonDao;
 import kr.mil.ncoa.common.vo.ParamMap;
 import kr.mil.ncoa.common.vo.ReturnHashMap;
 
-@Service("educationInqueryEnlistTrainingService")
+@Service("cadetInqueryEnlistTrainingService")
 public class InqueryEnlistTrainingService {
 
 	@Autowired
 	private CommonDao commonDao;
 
-	private final String SQLNAMESPACE = "education.education.training.inqueryEnlistTraining.";
+	private final String SQLNAMESPACE = "cadet.education.training.inqueryEnlistTraining.";
 
 	// 훈련일정별 인원 집계 가져오기
 	public ReturnHashMap selectTotalList(ParamMap paramMap) {

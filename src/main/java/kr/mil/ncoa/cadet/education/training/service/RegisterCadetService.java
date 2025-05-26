@@ -16,13 +16,13 @@ import kr.mil.ncoa.common.vo.ReturnHashMap;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
-@Service("educationRegisterCadetService")
+@Service("cadetRegisterCadetService")
 public class RegisterCadetService {
 
 	@Autowired
 	private CommonDao commonDao;
 
-	private final String SQLNAMESPACE = "education.education.training.registerCadet.";
+	private final String SQLNAMESPACE = "cadet.education.training.registerCadet.";
 
 	// 과정별 훈련대상자 리스트 가져오기
 	public ReturnHashMap selectCadetList(ParamMap paramMap) {

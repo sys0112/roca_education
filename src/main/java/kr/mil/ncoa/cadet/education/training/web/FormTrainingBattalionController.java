@@ -22,14 +22,14 @@ import kr.mil.ncoa.common.vo.ReturnHashMap;
 @Controller
 public class FormTrainingBattalionController {
 
-	@Resource(name = "educationFormTrainingBattalionService")
+	@Resource(name = "cadetFormTrainingBattalionService")
 	private FormTrainingBattalionService formTrainingBattalionService;
 
 	@Resource(name = "CommonService")
 	private CommonService commonService;
 
 	// 교육대대 편성 화면
-	@RequestMapping(value = {"/education/education/training/formTrainingBattalion.do"})
+	@RequestMapping(value = {"/cadet/education/training/formTrainingBattalion.do"})
 	public String createTrainingBattalion(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
 
 		// 사용자권한 처리
@@ -48,11 +48,11 @@ public class FormTrainingBattalionController {
 		// 현재 훈련정보
 		model.addAttribute("TrainingSchedule", CommonUtil.convertMapToJson( commonService.selectTrainingSchedule(paramMap) ).get("result"));
 		
-		return "/education/education/training/formTrainingBattalion";
+		return "/cadet/education/training/formTrainingBattalion";
 	}
 
 	// 대대/중대 편성현황 가져오기
-	@RequestMapping(value ="/education/education/training/formTrainingBattalion/selectSituationList.do")
+	@RequestMapping(value ="/cadet/education/training/formTrainingBattalion/selectSituationList.do")
 	public @ResponseBody ReturnHashMap selectSituationList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -70,7 +70,7 @@ public class FormTrainingBattalionController {
 	}
 
 	// 사관후보생 편성현황 가져오기
-	@RequestMapping(value ="/education/education/training/formTrainingBattalion/selectCadetList.do")
+	@RequestMapping(value ="/cadet/education/training/formTrainingBattalion/selectCadetList.do")
 	public @ResponseBody ReturnHashMap selectCadetList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -88,7 +88,7 @@ public class FormTrainingBattalionController {
 	}
 
 	// 사관후보생 편성현황 저장
-	@RequestMapping(value ="/education/education/training/formTrainingBattalion/saveCadet.do")
+	@RequestMapping(value ="/cadet/education/training/formTrainingBattalion/saveCadet.do")
 	public @ResponseBody ReturnHashMap saveBattalion(List<Map<String, Object>> paramMapList) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -106,7 +106,7 @@ public class FormTrainingBattalionController {
 	}
 
 	// 교육대대 편성여부 가져오기
-	@RequestMapping(value ="/education/education/training/formTrainingBattalion/checkExist.do")
+	@RequestMapping(value ="/cadet/education/training/formTrainingBattalion/checkExist.do")
 	public @ResponseBody ReturnHashMap checkExist(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -124,7 +124,7 @@ public class FormTrainingBattalionController {
 	}
 
 	// 후보생 교번 부여여부 가져오기
-	@RequestMapping(value ="/education/education/training/formTrainingBattalion/checkGrant.do")
+	@RequestMapping(value ="/cadet/education/training/formTrainingBattalion/checkGrant.do")
 	public @ResponseBody ReturnHashMap checkGrant(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -142,7 +142,7 @@ public class FormTrainingBattalionController {
 	}
 
 	// 교번 일괄생성
-	@RequestMapping(value ="/education/education/training/formTrainingBattalion/batchGyobeon.do")
+	@RequestMapping(value ="/cadet/education/training/formTrainingBattalion/batchGyobeon.do")
 	public @ResponseBody ReturnHashMap saveBatch(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -160,7 +160,7 @@ public class FormTrainingBattalionController {
 	}
 
 	// 대대 일괄변경(관리자용)
-	@RequestMapping(value ="/education/education/training/formTrainingBattalion/batchDaedae.do")
+	@RequestMapping(value ="/cadet/education/training/formTrainingBattalion/batchDaedae.do")
 	public @ResponseBody ReturnHashMap batchDaedae(List<Map<String, Object>> paramMapList) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -178,7 +178,7 @@ public class FormTrainingBattalionController {
 	}
 	
 	// 교육대대 훈련대상인원 가져오기(전국단위 팝업)
-	@RequestMapping(value ="/education/education/training/formTrainingBattalion/selectPersonList.do")
+	@RequestMapping(value ="/cadet/education/training/formTrainingBattalion/selectPersonList.do")
 	public @ResponseBody ReturnHashMap selectPersonList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -196,7 +196,7 @@ public class FormTrainingBattalionController {
 	}
 	
 	// 전국단위 교육대대 편성(전국단위 팝업)
-	@RequestMapping(value ="/education/education/training/formTrainingBattalion/batchDaedaeAll.do")
+	@RequestMapping(value ="/cadet/education/training/formTrainingBattalion/batchDaedaeAll.do")
 	public @ResponseBody ReturnHashMap batchDaedaeAll(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -214,7 +214,7 @@ public class FormTrainingBattalionController {
 	}
 	
 	// 편성현황 리스트 가져오기(권역/학군단 단위 팝업)
-	@RequestMapping(value ="/education/education/training/formTrainingBattalion/selectStatusList.do")
+	@RequestMapping(value ="/cadet/education/training/formTrainingBattalion/selectStatusList.do")
 	public @ResponseBody ReturnHashMap selectStatusList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -232,7 +232,7 @@ public class FormTrainingBattalionController {
 	}
 	
 	// 권역/학군단 단위 교육대대 편성(권역/학군단 단위 팝업)
-	@RequestMapping(value ="/assessment/assessment/standard/formTrainingBattalion/batchDaedaeRntc.do")
+	@RequestMapping(value ="/cadet/education/training/formTrainingBattalion/batchDaedaeRntc.do")
 	public @ResponseBody ReturnHashMap batchDaedaeRntc(ParamMap paramMap, List<Map<String, Object>> paramMapList) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 

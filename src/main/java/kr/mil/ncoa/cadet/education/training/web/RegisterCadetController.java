@@ -22,14 +22,14 @@ import kr.mil.ncoa.common.vo.ReturnHashMap;
 @Controller
 public class RegisterCadetController {
 
-	@Resource(name = "educationRegisterCadetService")
+	@Resource(name = "cadetRegisterCadetService")
 	private RegisterCadetService registerCadetService;
 
 	@Resource(name = "CommonService")
 	private CommonService commonService;
 
 	// 과목미이수자 관리 화면
-	@RequestMapping(value = {"/education/education/training/registerCadet.do"})
+	@RequestMapping(value = {"/cadet/education/training/registerCadet.do"})
 	public String registerCadet(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
 
 		// 사용자권한 처리
@@ -52,7 +52,7 @@ public class RegisterCadetController {
 	}
 
 	// 과정별 훈련대상자 리스트 가져오기
-	@RequestMapping(value ="/education/education/training/registerCadet/selectCadetList.do")
+	@RequestMapping(value ="/cadet/education/training/registerCadet/selectCadetList.do")
 	public @ResponseBody ReturnHashMap selectCadetList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -70,7 +70,7 @@ public class RegisterCadetController {
 	}
 	
 	// 훈련대상자 저장
-	@RequestMapping(value ="/education/education/training/registerCadet/saveCadet.do")
+	@RequestMapping(value ="/cadet/education/training/registerCadet/saveCadet.do")
 	public @ResponseBody ReturnHashMap saveCadet(List<Map<String, Object>> paramMapList) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 

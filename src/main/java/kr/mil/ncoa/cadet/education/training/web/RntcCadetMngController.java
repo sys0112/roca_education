@@ -22,14 +22,14 @@ import kr.mil.ncoa.common.vo.ReturnHashMap;
 @Controller
 public class RntcCadetMngController {
 
-	@Resource(name = "educationRntcCadetMngService")
+	@Resource(name = "cadetRntcCadetMngService")
 	private RntcCadetMngService rntcCadetMngService;
 
 	@Resource(name = "CommonService")
 	private CommonService commonService;
 
 	// 후보생별 학군단관리 화면
-	@RequestMapping(value = {"/education/education/training/rntcCadetMng.do"})
+	@RequestMapping(value = {"/cadet/education/training/rntcCadetMng.do"})
 	public String registerCadet(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
 
 		// 사용자권한 처리
@@ -48,11 +48,11 @@ public class RntcCadetMngController {
 		// 현재 훈련정보
 		model.addAttribute("TrainingSchedule", CommonUtil.convertMapToJson( commonService.selectTrainingScheduleRntc(paramMap) ).get("result"));
 		
-		return "/education/education/training/rntcCadetMng";
+		return "/cadet/education/training/rntcCadetMng";
 	}
 
 	// 과정별 훈련대상자 리스트 가져오기
-	@RequestMapping(value ="/education/education/training/rntcCadetMng/selectCadetList.do")
+	@RequestMapping(value ="/cadet/education/training/rntcCadetMng/selectCadetList.do")
 	public @ResponseBody ReturnHashMap selectCadetList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -70,7 +70,7 @@ public class RntcCadetMngController {
 	}
 	
 	// 훈련대상자 저장
-	@RequestMapping(value ="/education/education/training/rntcCadetMng/saveCadet.do")
+	@RequestMapping(value ="/cadet/education/training/rntcCadetMng/saveCadet.do")
 	public @ResponseBody ReturnHashMap saveCadet(List<Map<String, Object>> paramMapList) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 

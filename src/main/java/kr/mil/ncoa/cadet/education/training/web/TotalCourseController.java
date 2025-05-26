@@ -25,14 +25,14 @@ import kr.mil.ncoa.common.vo.ReturnHashMap;
 @Controller
 public class TotalCourseController {
 
-	@Resource(name = "educationTotalCourseService")
+	@Resource(name = "cadetTotalCourseService")
 	private TotalCourseService totalCourseService;
 
 	@Resource(name = "CommonService")
 	private CommonService commonService;
 
 	// 과정별 교육대상(총괄) 화면
-	@RequestMapping(value = {"/education/education/training/totalCourse.do"})
+	@RequestMapping(value = {"/cadet/education/training/totalCourse.do"})
 	public String enrollCourse(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
 
 		// 사용자권한 처리
@@ -51,11 +51,11 @@ public class TotalCourseController {
 		// 현재 훈련정보
 		model.addAttribute("TrainingSchedule", CommonUtil.convertMapToJson( commonService.selectTrainingSchedule(paramMap) ).get("result"));
 		
-		return "/education/education/training/totalCourse";
+		return "/cadet/education/training/totalCourse";
 	}
 
 	// 훈련대상자 리스트 가져오기
-	@RequestMapping(value ="/education/education/training/totalCourse/selectPersonList.do")
+	@RequestMapping(value ="/cadet/education/training/totalCourse/selectPersonList.do")
 	public @ResponseBody ReturnHashMap selectPersonList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -73,7 +73,7 @@ public class TotalCourseController {
 	}
 	
 	// 훈련대상자 입력기간 여부 가져오기
-	@RequestMapping(value ="/education/education/training/totalCourse/selectAllowInput.do")
+	@RequestMapping(value ="/cadet/education/training/totalCourse/selectAllowInput.do")
 	public @ResponseBody ReturnHashMap selectAllowInput(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -91,7 +91,7 @@ public class TotalCourseController {
 	}
 	
 	// 대상자 삭제
-	@RequestMapping(value ="/education/education/training/totalCourse/deletePerson.do")
+	@RequestMapping(value ="/cadet/education/training/totalCourse/deletePerson.do")
 	public @ResponseBody ReturnHashMap deletePerson(List<Map<String, Object>> paramMapList) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -109,7 +109,7 @@ public class TotalCourseController {
 	}
 
 	// 대상자 저장
-	@RequestMapping(value ="/education/education/training/totalCourse/savePerson.do")
+	@RequestMapping(value ="/cadet/education/training/totalCourse/savePerson.do")
 	public @ResponseBody ReturnHashMap saveManual(List<Map<String, Object>> paramMapList) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -127,7 +127,7 @@ public class TotalCourseController {
 	}
 	
 	// 엑셀 업로드
-	@PostMapping(value ="/education/education/training/totalCourse/uploadExcel.do")
+	@PostMapping(value ="/cadet/education/training/totalCourse/uploadExcel.do")
 	public @ResponseBody ReturnHashMap uploadExcel(@RequestPart(value = "jsonData") Map<String, Object> paramMap,
 			                                       @RequestPart(value = "file", required = false) MultipartFile file) {
 		ReturnHashMap resultMap = new ReturnHashMap();
@@ -146,7 +146,7 @@ public class TotalCourseController {
 	}
 	
 	// 일괄생성
-	@RequestMapping(value ="/education/education/training/totalCourse/saveBatch.do")
+	@RequestMapping(value ="/cadet/education/training/totalCourse/saveBatch.do")
 	public @ResponseBody ReturnHashMap saveBatch(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 

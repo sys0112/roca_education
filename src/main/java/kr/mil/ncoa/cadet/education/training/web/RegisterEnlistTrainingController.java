@@ -22,14 +22,14 @@ import kr.mil.ncoa.common.vo.ReturnHashMap;
 @Controller
 public class RegisterEnlistTrainingController {
 
-	@Resource(name = "educationRegisterEnlistTrainingService")
+	@Resource(name = "cadetRegisterEnlistTrainingService")
 	private RegisterEnlistTrainingService registerEnlistTrainingService;
 
 	@Resource(name = "CommonService")
 	private CommonService commonService;
 
 	// 입영훈련 대상자 등록 화면
-	@RequestMapping(value = {"/education/education/training/registerEnlistTraining.do"})
+	@RequestMapping(value = {"/cadet/education/training/registerEnlistTraining.do"})
 	public String enrollCourse(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
 
 		// 사용자권한 처리
@@ -48,11 +48,11 @@ public class RegisterEnlistTrainingController {
 		// 현재 학군단 훈련정보
 		model.addAttribute("TrainingSchedule", CommonUtil.convertMapToJson( commonService.selectTrainingScheduleRntc(paramMap) ).get("result"));
 		
-		return "/education/education/training/registerEnlistTraining";
+		return "/cadet/education/training/registerEnlistTraining";
 	}
 
 	// 후보생별 훈련일정 리스트 가져오기
-	@RequestMapping(value ="/education/education/training/registerEnlistTraining/selectTrainingList.do")
+	@RequestMapping(value ="/cadet/education/training/registerEnlistTraining/selectTrainingList.do")
 	public @ResponseBody ReturnHashMap selectTrainingList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -70,7 +70,7 @@ public class RegisterEnlistTrainingController {
 	}
 	
 	// 훈련일정별 인원 집계 리스트 가져오기
-	@RequestMapping(value ="/education/education/training/registerEnlistTraining/selectTotalList.do")
+	@RequestMapping(value ="/cadet/education/training/registerEnlistTraining/selectTotalList.do")
 	public @ResponseBody ReturnHashMap selectTotalList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -88,7 +88,7 @@ public class RegisterEnlistTrainingController {
 	}
 	
 	// 훈련대상자 입력기간 여부 가져오기
-	@RequestMapping(value ="/education/education/training/registerEnlistTraining/selectAllowInput.do")
+	@RequestMapping(value ="/cadet/education/training/registerEnlistTraining/selectAllowInput.do")
 	public @ResponseBody ReturnHashMap selectAllowInput(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -106,7 +106,7 @@ public class RegisterEnlistTrainingController {
 	}
 	
 	// 대상자 삭제
-	@RequestMapping(value ="/education/education/training/registerEnlistTraining/deletePerson.do")
+	@RequestMapping(value ="/cadet/education/training/registerEnlistTraining/deletePerson.do")
 	public @ResponseBody ReturnHashMap deletePerson(List<Map<String, Object>> paramMapList) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -124,7 +124,7 @@ public class RegisterEnlistTrainingController {
 	}
 
 	// 대상자 저장
-	@RequestMapping(value ="/education/education/training/registerEnlistTraining/savePerson.do")
+	@RequestMapping(value ="/cadet/education/training/registerEnlistTraining/savePerson.do")
 	public @ResponseBody ReturnHashMap saveManual(List<Map<String, Object>> paramMapList) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 

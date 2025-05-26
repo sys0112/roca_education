@@ -23,7 +23,7 @@ import kr.mil.ncoa.common.vo.ReturnHashMap;
 @Controller
 public class InstructorMngController {
 
-	@Resource(name = "educationInstructorMngService")
+	@Resource(name = "cadetInstructorMngService")
 	private InstructorMngService instructorMngService;
 
 	@Resource(name = "CommonService")
@@ -31,7 +31,7 @@ public class InstructorMngController {
 
 	// 교육훈련 코드관리 화면
 	@SuppressWarnings("unchecked")
-	@RequestMapping(value = {"/education/education/basicinfo/instructorMng.do"})
+	@RequestMapping(value = {"/cadet/education/basicinfo/instructorMng.do"})
 	public String instructorMng(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
 
 		// 사용자권한 처리
@@ -47,11 +47,11 @@ public class InstructorMngController {
 		// 메뉴정보
 		model.addAttribute("menuInfo", CommonUtil.convertMapToJson( paramMap.getMap() ));
 		
-		return "education/education/basicinfo/instructorMng";
+		return "cadet/education/basicinfo/instructorMng";
 	}
 	
 	// 과목코드 리스트 가져오기
-	@RequestMapping(value ="/education/education/basicinfo/instructorMng/selectInstructorList.do")
+	@RequestMapping(value ="/cadet/education/basicinfo/instructorMng/selectInstructorList.do")
 	public @ResponseBody ReturnHashMap selectCodeList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -69,7 +69,7 @@ public class InstructorMngController {
 	}
 
 	// 과목코드 삭제
-	@RequestMapping(value ="/education/education/basicinfo/instructorMng/deleteInstructor.do")
+	@RequestMapping(value ="/cadet/education/basicinfo/instructorMng/deleteInstructor.do")
 	public @ResponseBody ReturnHashMap deleteCode(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -87,7 +87,7 @@ public class InstructorMngController {
 	}
 
 	// 과목코드 저장
-	@RequestMapping(value ="/education/education/basicinfo/instructorMng/saveInstructor.do")
+	@RequestMapping(value ="/cadet/education/basicinfo/instructorMng/saveInstructor.do")
 	public @ResponseBody ReturnHashMap saveInstructor(List<Map<String, Object>> paramMapList) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 

@@ -22,7 +22,7 @@ import kr.mil.ncoa.common.vo.ReturnHashMap;
 @Controller
 public class CurriculumMngController {
 
-	@Resource(name = "educationCurriculumMngService")
+	@Resource(name = "cadetCurriculumMngService")
 	private CurriculumMngService curriculumMngService;
 
 	@Resource(name = "CommonService")
@@ -30,7 +30,7 @@ public class CurriculumMngController {
 
 	// 기수별 교육과정관리 화면
 	@SuppressWarnings("unchecked")
-	@RequestMapping(value = {"/education/education/basicinfo/curriculumMng.do"})
+	@RequestMapping(value = {"/cadet/education/basicinfo/curriculumMng.do"})
 	public String codeMng(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
 
 		// 사용자권한 처리
@@ -70,11 +70,11 @@ public class CurriculumMngController {
 			model.addAttribute("hunryeonGbList", CommonUtil.convertListToJson( (List<Map<String, Object>>) hunryeonGbMap.get("resultList") ));
 		}
 
-		return "education/education/basicinfo/curriculumMng";
+		return "cadet/education/basicinfo/curriculumMng";
 	}
 	
 	// 과정별 교육과목 및 배점 리스트 가져오기
-	@RequestMapping(value ="/education/education/basicinfo/curriculumMng/selectCurriculumList.do")
+	@RequestMapping(value ="/cadet/education/basicinfo/curriculumMng/selectCurriculumList.do")
 	public @ResponseBody ReturnHashMap selectCurriculumList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -92,7 +92,7 @@ public class CurriculumMngController {
 	}
 
 	// 과정별 교육과목 및 배점 삭제
-	@RequestMapping(value ="/education/education/basicinfo/curriculumMng/deleteCurriculum.do")
+	@RequestMapping(value ="/cadet/education/basicinfo/curriculumMng/deleteCurriculum.do")
 	public @ResponseBody ReturnHashMap deleteCode(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -110,7 +110,7 @@ public class CurriculumMngController {
 	}
 
 	// 과정별 교육과목 및 배점 저장
-	@RequestMapping(value ="/education/education/basicinfo/curriculumMng/saveCurriculum.do")
+	@RequestMapping(value ="/cadet/education/basicinfo/curriculumMng/saveCurriculum.do")
 	public @ResponseBody ReturnHashMap saveCode(List<Map<String, Object>> paramMapList) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -128,7 +128,7 @@ public class CurriculumMngController {
 	}
 
 	// 과정별 교육과목 및 배점 복사
-	@RequestMapping(value ="/education/education/basicinfo/curriculumMng/copyCurriculum.do")
+	@RequestMapping(value ="/cadet/education/basicinfo/curriculumMng/copyCurriculum.do")
 	public @ResponseBody ReturnHashMap copyCurriculum(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 

@@ -15,13 +15,13 @@ import kr.mil.ncoa.common.vo.ReturnHashMap;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
-@Service("educationFormGroupMngService")
+@Service("cadetFormGroupMngService")
 public class FormGroupMngService {
 
 	@Autowired
 	private CommonDao commonDao;
 
-	private final String SQLNAMESPACE = "education.education.training.formGroupMng.";
+	private final String SQLNAMESPACE = "cadet.education.training.formGroupMng.";
 
 	// 교육대대 편성현황 가져오기
 	public ReturnHashMap selectSituationList(ParamMap paramMap) {

@@ -22,7 +22,7 @@ import kr.mil.ncoa.common.vo.ReturnHashMap;
 @Controller
 public class CreateTrainingBattalionController {
 
-	@Resource(name = "educationCreateTrainingBattalionService")
+	@Resource(name = "cadetCreateTrainingBattalionService")
 	private CreateTrainingBattalionService createTrainingBattalionService;
 
 	@Resource(name = "CommonService")
@@ -30,7 +30,7 @@ public class CreateTrainingBattalionController {
 
 	// 교육대대 생성 화면
 	@SuppressWarnings("unchecked")
-	@RequestMapping(value = {"/education/education/training/createTrainingBattalion.do"})
+	@RequestMapping(value = {"/cadet/education/training/createTrainingBattalion.do"})
 	public String createTrainingBattalion(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
 
 		// 사용자권한 처리
@@ -56,11 +56,11 @@ public class CreateTrainingBattalionController {
 			model.addAttribute("daedaeGbList", CommonUtil.convertListToJson( (List<Map<String, Object>>) daedaeGbMap.get("resultList") ));
 		}
 
-		return "/education/education/training/createTrainingBattalion";
+		return "/cadet/education/training/createTrainingBattalion";
 	}
 
 	// 교육대대 리스트 가져오기
-	@RequestMapping(value ="/education/education/training/createTrainingBattalion/selectBattalionList.do")
+	@RequestMapping(value ="/cadet/education/training/createTrainingBattalion/selectBattalionList.do")
 	public @ResponseBody ReturnHashMap selectBattalionList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -78,7 +78,7 @@ public class CreateTrainingBattalionController {
 	}
 
 	// 교육대대 편성현황 트리 리스트 가져오기
-	@RequestMapping(value ="/education/education/training/createTrainingBattalion/selectBattalionTreeList.do")
+	@RequestMapping(value ="/cadet/education/training/createTrainingBattalion/selectBattalionTreeList.do")
 	public @ResponseBody ReturnHashMap selectBattalionTreeList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -96,7 +96,7 @@ public class CreateTrainingBattalionController {
 	}
 
 	// 교육대대 삭제
-	@RequestMapping(value ="/education/education/training/createTrainingBattalion/deleteBattalion.do")
+	@RequestMapping(value ="/cadet/education/training/createTrainingBattalion/deleteBattalion.do")
 	public @ResponseBody ReturnHashMap deleteBattalion(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -114,7 +114,7 @@ public class CreateTrainingBattalionController {
 	}
 
 	// 교육대대 저장
-	@RequestMapping(value ="/education/education/training/createTrainingBattalion/saveBattalion.do")
+	@RequestMapping(value ="/cadet/education/training/createTrainingBattalion/saveBattalion.do")
 	public @ResponseBody ReturnHashMap saveBattalion(List<Map<String, Object>> paramMapList) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -132,7 +132,7 @@ public class CreateTrainingBattalionController {
 	}
 
 	// 교육대대 편성여부 체크
-	@RequestMapping(value ="/education/education/training/createTrainingBattalion/checkExist.do")
+	@RequestMapping(value ="/cadet/education/training/createTrainingBattalion/checkExist.do")
 	public @ResponseBody ReturnHashMap checkExist(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -150,7 +150,7 @@ public class CreateTrainingBattalionController {
 	}
 
 	// 일괄생성
-	@RequestMapping(value ="/education/education/training/createTrainingBattalion/saveBatch.do")
+	@RequestMapping(value ="/cadet/education/training/createTrainingBattalion/saveBatch.do")
 	public @ResponseBody ReturnHashMap saveBatch(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 

@@ -19,14 +19,14 @@ import kr.mil.ncoa.common.vo.ReturnHashMap;
 @Controller
 public class InqueryEnlistTrainingController {
 
-	@Resource(name = "educationInqueryEnlistTrainingService")
+	@Resource(name = "cadetInqueryEnlistTrainingService")
 	private InqueryEnlistTrainingService inqueryEnlistTrainingService;
 
 	@Resource(name = "CommonService")
 	private CommonService commonService;
 
 	// 입영훈련 대상자 조회 화면
-	@RequestMapping(value = {"/education/education/training/inqueryEnlistTraining.do"})
+	@RequestMapping(value = {"/cadet/education/training/inqueryEnlistTraining.do"})
 	public String inqueryEnlistTraining(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
 
 		// 사용자권한 처리
@@ -45,11 +45,11 @@ public class InqueryEnlistTrainingController {
 		// 현재 훈련정보
 		model.addAttribute("TrainingSchedule", CommonUtil.convertMapToJson( commonService.selectTrainingScheduleRntc(paramMap) ).get("result"));
 		
-		return "/education/education/training/inqueryEnlistTraining";
+		return "/cadet/education/training/inqueryEnlistTraining";
 	}
 
 	// 훈련일정별 인원 집계 가져오기
-	@RequestMapping(value ="/education/education/training/inqueryEnlistTraining/selectTotalList.do")
+	@RequestMapping(value ="/cadet/education/training/inqueryEnlistTraining/selectTotalList.do")
 	public @ResponseBody ReturnHashMap selectAllowInput(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -67,7 +67,7 @@ public class InqueryEnlistTrainingController {
 	}
 
 	// 후보생 리스트 가져오기
-	@RequestMapping(value ="/education/education/training/inqueryEnlistTraining/selectTrainingList.do")
+	@RequestMapping(value ="/cadet/education/training/inqueryEnlistTraining/selectTrainingList.do")
 	public @ResponseBody ReturnHashMap selectPersonList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 

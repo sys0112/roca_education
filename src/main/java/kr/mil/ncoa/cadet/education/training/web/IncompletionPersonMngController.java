@@ -22,14 +22,14 @@ import kr.mil.ncoa.common.vo.ReturnHashMap;
 @Controller
 public class IncompletionPersonMngController {
 
-	@Resource(name = "educationIncompletionPersonMngService")
+	@Resource(name = "cadetIncompletionPersonMngService")
 	private IncompletionPersonMngService incompletionPersonMngService;
 
 	@Resource(name = "CommonService")
 	private CommonService commonService;
 
 	// 과목미이수자 관리 화면
-	@RequestMapping(value = {"/education/education/training/incompletionPersonMng.do"})
+	@RequestMapping(value = {"/cadet/education/training/incompletionPersonMng.do"})
 	public String incompletionPersonMng(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
 
 		// 사용자권한 처리
@@ -48,11 +48,11 @@ public class IncompletionPersonMngController {
 		// 현재 훈련정보
 		model.addAttribute("TrainingSchedule", CommonUtil.convertMapToJson( commonService.selectTrainingSchedule(paramMap) ).get("result"));
 		
-		return "/education/education/training/incompletionPersonMng";
+		return "/cadet/education/training/incompletionPersonMng";
 	}
 
 	// 과목미이수 후보생 리스트 가져오기
-	@RequestMapping(value ="/education/education/training/incompletionPersonMng/selectCadetList.do")
+	@RequestMapping(value ="/cadet/education/training/incompletionPersonMng/selectCadetList.do")
 	public @ResponseBody ReturnHashMap selectCadetList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -70,7 +70,7 @@ public class IncompletionPersonMngController {
 	}
 	
 	// 차수별 진행과목 리스트 가져오기
-	@RequestMapping(value ="/education/education/training/incompletionPersonMng/selectSubjectList.do")
+	@RequestMapping(value ="/cadet/education/training/incompletionPersonMng/selectSubjectList.do")
 	public @ResponseBody ReturnHashMap selectSubjectList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -88,7 +88,7 @@ public class IncompletionPersonMngController {
 	}
 	
 	// 미이수과목 저장
-	@RequestMapping(value ="/education/education/training/incompletionPersonMng/saveSubject.do")
+	@RequestMapping(value ="/cadet/education/training/incompletionPersonMng/saveSubject.do")
 	public @ResponseBody ReturnHashMap saveSubject(ParamMap paramMap, List<Map<String, Object>> paramMapList) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -106,7 +106,7 @@ public class IncompletionPersonMngController {
 	}
 
 	// 엑셀 저장용 데이터 가져오기
-	@RequestMapping(value ="/education/education/training/incompletionPersonMng/selectDataForExcel.do")
+	@RequestMapping(value ="/cadet/education/training/incompletionPersonMng/selectDataForExcel.do")
 	public @ResponseBody ReturnHashMap selectDataForExcel(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 

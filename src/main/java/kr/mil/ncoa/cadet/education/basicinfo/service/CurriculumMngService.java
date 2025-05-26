@@ -16,13 +16,13 @@ import kr.mil.ncoa.common.vo.ReturnHashMap;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
-@Service("educationCurriculumMngService")
+@Service("cadetCurriculumMngService")
 public class CurriculumMngService {
 
 	@Autowired
 	private CommonDao commonDao;
 
-	private final String SQLNAMESPACE = "education.education.basicinfo.curriculumMng.";
+	private final String SQLNAMESPACE = "cadet.education.basicinfo.curriculumMng.";
 
 	// 과정별 교육과목 및 배점 리스트 가져오기
 	public ReturnHashMap selectCurriculumList(ParamMap paramMap) {

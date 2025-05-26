@@ -22,14 +22,14 @@ import kr.mil.ncoa.common.vo.ReturnHashMap;
 @Controller
 public class FemaleCadetOfficerController {
 
-	@Resource(name = "educationFemaleCadetOfficerService")
+	@Resource(name = "cadetFemaleCadetOfficerService")
 	private FemaleCadetOfficerService femaleCadetOfficerService;
 
 	@Resource(name = "CommonService")
 	private CommonService commonService;
 
 	// 여후보생대대 훈육관 화면
-	@RequestMapping(value = {"/education/education/training/femaleCadetOfficer.do"})
+	@RequestMapping(value = {"/cadet/education/training/femaleCadetOfficer.do"})
 	public String femaleCadetOfficer(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
 
 		// 사용자권한 처리
@@ -48,11 +48,11 @@ public class FemaleCadetOfficerController {
 		// 현재 훈련정보
 		model.addAttribute("TrainingSchedule", CommonUtil.convertMapToJson( commonService.selectTrainingSchedule(paramMap) ).get("result"));
 		
-		return "/education/education/training/femaleCadetOfficer";
+		return "/cadet/education/training/femaleCadetOfficer";
 	}
 
 	// 여후보생대대 훈육관 리스트 가져오기
-	@RequestMapping(value ="/education/education/training/femaleCadetOfficer/selectFemaleList.do")
+	@RequestMapping(value ="/cadet/education/training/femaleCadetOfficer/selectFemaleList.do")
 	public @ResponseBody ReturnHashMap selectFemaleList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -70,7 +70,7 @@ public class FemaleCadetOfficerController {
 	}
 	
 	// 훈육관 삭제
-	@RequestMapping(value ="/education/education/training/femaleCadetOfficer/deletePerson.do")
+	@RequestMapping(value ="/cadet/education/training/femaleCadetOfficer/deletePerson.do")
 	public @ResponseBody ReturnHashMap deletePerson(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -88,7 +88,7 @@ public class FemaleCadetOfficerController {
 	}
 
 	// 훈육관 저장
-	@RequestMapping(value ="/education/education/training/femaleCadetOfficer/savePerson.do")
+	@RequestMapping(value ="/cadet/education/training/femaleCadetOfficer/savePerson.do")
 	public @ResponseBody ReturnHashMap savePerson(List<Map<String, Object>> paramMapList) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 

@@ -23,7 +23,7 @@ import kr.mil.ncoa.common.vo.ReturnHashMap;
 @Controller
 public class CreateTrainingScheduleController {
 
-	@Resource(name = "educationCreateTrainingScheduleService")
+	@Resource(name = "cadetCreateTrainingScheduleService")
 	private CreateTrainingScheduleService createTrainingScheduleService;
 
 	@Resource(name = "CommonService")
@@ -31,7 +31,7 @@ public class CreateTrainingScheduleController {
 
 	// 훈련 일정생성 화면
 	@SuppressWarnings("unchecked")
-	@RequestMapping(value = {"/education/education/basicinfo/createTrainingSchedule.do"})
+	@RequestMapping(value = {"/cadet/education/basicinfo/createTrainingSchedule.do"})
 	public String createTrainingSchedule(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
 
 		// 사용자권한 처리
@@ -82,11 +82,11 @@ public class CreateTrainingScheduleController {
 			model.addAttribute("hunryeonGwajeongList", CommonUtil.convertListToJson( (List<Map<String, Object>>) hunryeonGwajeongMap.get("resultList") ));
 		}
 
-		return "education/education/basicinfo/createTrainingSchedule";
+		return "cadet/education/basicinfo/createTrainingSchedule";
 	}
 	
 	// 훈련일정 리스트 가져오기
-	@RequestMapping(value ="/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do")
+	@RequestMapping(value ="/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do")
 	public @ResponseBody ReturnHashMap selectTrainingScheduleList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -104,7 +104,7 @@ public class CreateTrainingScheduleController {
 	}
 
 	// 교관/훈육관 권한 리스트 가져오기
-	@RequestMapping(value ="/education/education/basicinfo/createTrainingSchedule/selectInstructorAuthList.do")
+	@RequestMapping(value ="/cadet/education/basicinfo/createTrainingSchedule/selectInstructorAuthList.do")
 	public @ResponseBody ReturnHashMap selectInstructorAuthList() {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -122,7 +122,7 @@ public class CreateTrainingScheduleController {
 	}
 
 	// 훈련일정 삭제
-	@RequestMapping(value ="/education/education/basicinfo/createTrainingSchedule/deleteTrainingSchedule.do")
+	@RequestMapping(value ="/cadet/education/basicinfo/createTrainingSchedule/deleteTrainingSchedule.do")
 	public @ResponseBody ReturnHashMap deleteTrainingSchedule(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -140,7 +140,7 @@ public class CreateTrainingScheduleController {
 	}
 
 	// 훈련일정 저장
-	@RequestMapping(value ="/education/education/basicinfo/createTrainingSchedule/saveTrainingSchedule.do")
+	@RequestMapping(value ="/cadet/education/basicinfo/createTrainingSchedule/saveTrainingSchedule.do")
 	public @ResponseBody ReturnHashMap saveTrainingSchedule(List<Map<String, Object>> paramMapList) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -158,7 +158,7 @@ public class CreateTrainingScheduleController {
 	}
 	
 	// 교관/훈육관 권한 부여
-	@RequestMapping(value ="/education/education/basicinfo/createTrainingSchedule/grantInstructorAuth.do")
+	@RequestMapping(value ="/cadet/education/basicinfo/createTrainingSchedule/grantInstructorAuth.do")
 	public @ResponseBody ReturnHashMap grantInstructorAuth(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -176,7 +176,7 @@ public class CreateTrainingScheduleController {
 	}
 
 	// 교관/훈육관 권한 초기화
-	@RequestMapping(value ="/education/education/basicinfo/createTrainingSchedule/clearInstructorAuth.do")
+	@RequestMapping(value ="/cadet/education/basicinfo/createTrainingSchedule/clearInstructorAuth.do")
 	public @ResponseBody ReturnHashMap clearInstructorAuth(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
