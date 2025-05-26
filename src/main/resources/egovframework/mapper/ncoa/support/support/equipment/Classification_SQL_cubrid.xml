@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+<mapper namespace="support.support.equipment.classification">
+
+	<!-- 교육장비/교보재 분류 리스트 가져오기 -->
+	<select id="selectClassificationList" parameterType="map" resultType="egovMap">
+		select
+		    JANGBI_BUNRYU_CD,
+		    JANGBI_GB,
+		    JANGBI_BUNRYU_NM,
+		    SAYONG_YN,
+		    Sort,
+		    BIGO,
+		    (select CODE_NM from CS_COMMON_C where DAE_CD = 'ES020' and SO_CD = JANGBI_GB) as JANGBI_GB_NM
+		 FROM ES_JANGBI_BUNRYU_C
+		where 1 = 1
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jangbiGb)">
+		  and JANGBI_GB = #{s_jangbiGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_name)">
+		  and JANGBI_BUNRYU_NM like '%' || #{s_name} || '%'
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jangbiBunryuCd)">
+		  and JANGBI_BUNRYU_CD = #{s_jangbiBunryuCd}
+		</if>
+	</select>
+	
+	<!-- 교육장비/교보재 분류로 등록된 장비 체크 -->
+	<select id="checkCount" parameterType="map" resultType="int">
+		select count(*)
+		  from ES_JANGBI_C
+         where JANGBI_BUNRYU_CD = #{jangbiBunryuCd}
+	</select>
+	
+	<!-- 교육장비/교보재 분류 삭제 -->
+	<delete id="deleteClassification" parameterType="map">
+		delete from ES_JANGBI_BUNRYU_C
+		 where JANGBI_BUNRYU_CD = #{jangbiBunryuCd}
+	</delete>	
+
+	<!-- 교육장비/교보재 분류 저장 -->
+	<update id="saveClassification" parameterType="map">
+		<foreach collection="dataList" item="item" separator=" ">
+			<if test='item.stat == "C"'>
+				insert into ES_JANGBI_BUNRYU_C
+	            (
+	            	JANGBI_BUNRYU_CD
+	            	,UPDATE_ID
+	            	,UPDATE_DT
+	            	,UPDATE_PG
+	            	,UPDATE_IP
+	            	,INPUT_ID
+	            	,INPUT_DT
+	            	,JANGBI_GB
+	            	,JANGBI_BUNRYU_NM
+	            	,SAYONG_YN
+	            	,BIGO
+	            )
+				values
+				(
+				    LPAD((select nvl(max(JANGBI_BUNRYU_CD), 0) + 1 from ES_JANGBI_BUNRYU_C), 4, '0'),
+				    #{item.updateId},
+				    SYSTIMESTAMP,
+				    #{item.updatePg},
+				    #{item.updateIp},
+				    #{item.inputId},
+				    SYSTIMESTAMP,
+				    #{item.jangbiGb},
+				    #{item.jangbiBunryuNm},
+				    #{item.sayongYn},
+				    #{item.bigo}
+				);
+			</if>
+			<if test='item.stat == "U"'>
+				update ES_JANGBI_BUNRYU_C
+				   set JANGBI_GB = #{item.jangbiGb}
+				    , JANGBI_BUNRYU_NM = #{item.jangbiBunryuNm}
+				   	, SAYONG_YN = #{item.sayongYn}
+				   	, BIGO = #{item.bigo}
+				    , UPDATE_ID = #{item.updateId}
+				    , UPDATE_DT = SYSTIMESTAMP
+				    , UPDATE_PG = #{item.updatePg}
+				    , UPDATE_IP = #{item.updateIp}
+			    where JANGBI_BUNRYU_CD = #{item.jangbiBunryuCd};
+			</if>
+		</foreach>
+	</update>	
+
+</mapper>

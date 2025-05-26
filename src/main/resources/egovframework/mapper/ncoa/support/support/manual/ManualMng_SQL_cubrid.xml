@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+<mapper namespace="support.support.manual.manualMng">
+
+	<!-- 교범 리스트 가져오기 -->
+	<select id="selectManualList" parameterType="map" resultType="egovMap">
+		select SUBSTRING(A.DEUNGROK_NO, 1, 4)||'-'||SUBSTRING(A.DEUNGROK_NO, 5, 2)||'-'||SUBSTRING(A.DEUNGROK_NO, 7, 3)||'-'||SUBSTRING(A.DEUNGROK_NO, 10, 2) as DEUNGROK_NO
+		      ,A.GYOBEOM_BUNRYU_CD
+		      ,A.GYOBEOM_NM
+		      ,A.GYOBEOM_NO
+		      ,A.TONGJE_GB
+		      ,to_char(to_date(decode(A.DEUNGROK_DT, '00000000', null, '', null, A.DEUNGROK_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as DEUNGROK_DT
+		      ,to_char(to_date(decode(A.BALHAENG_DT, '00000000', null, '', null, A.BALHAENG_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as BALHAENG_DT
+		      ,A.BALHAENG_YEAR
+		      ,A.BALHAENGJA
+		      ,A.JEOJA
+		      ,A.JARYO_GB
+		      ,A.JARYO_SANGTAE
+		      ,A.ISBN
+		      ,A.ISSN
+		      ,A.JEHAN_GB
+		      ,A.BALHAENG_HYEONGTAE
+		      ,A.GYOBEOM_WICHI
+		      ,format(A.SURYANG, 0) as SURYANG
+		      ,A.BIGO
+		      ,TO_CHAR(A.INPUT_DT, 'YYYY-MM-DD HH24:MI') as INPUT_DT
+		      ,(coalesce (
+					(select USER_NM from cs_users_v1 where USER_ID = A.INPUT_ID),
+					(select USER_NM from cs_users_v2 where USER_ID = A.INPUT_ID),
+					(select USER_NM from cs_users_v3 where USER_ID = A.INPUT_ID),
+					(select USER_NM from cs_users_v4 where USER_ID = A.INPUT_ID)
+				)) as INPUT_ID
+		      ,(select CODE_NM from CS_COMMON_C where DAE_CD = 'ES200' and SO_CD = A.BALHAENG_HYEONGTAE) as BALHAENG_HYEONGTAE_NM
+		      ,(select CODE_NM from CS_COMMON_C where DAE_CD = 'ES220' and SO_CD = A.TONGJE_GB) as TONGJE_GB_NM
+		      ,(select CODE_NM from CS_COMMON_C where DAE_CD = 'ES210' and SO_CD = A.JARYO_SANGTAE) as JARYO_SANGTAE_NM
+		      ,B.GYOBEOM_GB
+		      ,(select CODE_NM from CS_COMMON_C where DAE_CD = 'ES010' and SO_CD = B.GYOBEOM_GB) as GYOBEOM_GB_NM
+		      ,B.GYOBEOM_BUNRYU_NM
+		      ,format(nvl((select sum(Z.SURYANG)
+		      	  from ES_GYOBEOM_DAEYEO_M Z
+		      	 where Z.DEUNGROK_NO = A.DEUNGROK_NO
+		      	   and substr(Z.DAEYEO_SANGTAE, 1, 1) in ('2')), 0), 0) as DAEYEO_CNT
+		      ,format(nvl((select sum(Z.SURYANG)
+		      	  from ES_GYOBEOM_DAEYEO_M Z
+		      	 where Z.DEUNGROK_NO = A.DEUNGROK_NO
+		      	   and substr(Z.DAEYEO_SANGTAE, 1, 1) in ('1')), 0), 0) as DAEGI_CNT
+		  from ES_GYOBEOM_GWANRI_M A left outer join ES_GYOBEOM_BUNRYU_C B on A.GYOBEOM_BUNRYU_CD = B.GYOBEOM_BUNRYU_CD
+		 where 1 = 1
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gyobeomGb)">
+		   and B.GYOBEOM_GB = #{s_gyobeomGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gyobeomBunryuCd)">
+		   and A.GYOBEOM_BUNRYU_CD = #{s_gyobeomBunryuCd}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_name)">
+		   and (Replace(A.GYOBEOM_NM, ' ', '') like '%' || #{s_name} || '%' or Replace(A.GYOBEOM_NO, ' ', '') like '%' || #{s_name} || '%')
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jaryoSangtae)">
+		   and A.JARYO_SANGTAE = #{s_jaryoSangtae}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jeoja)">
+		   and A.JEOJA like #{s_jeoja}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_balhaengja)">
+		   and A.BALHAENGJA like #{s_balhaengja}
+		</if>
+		order by A.DEUNGROK_NO
+	</select>
+	
+	<!-- 교범 분할 리스트 가져오기 -->
+	<select id="selectDivideManualList" parameterType="map" resultType="egovMap">
+		select substr(A.DEUNGROK_NO, 1, 4) || '-' || 
+			   substr(A.DEUNGROK_NO, 5, 2) || '-' || 
+			   substr(A.DEUNGROK_NO, 7, 3) || '-' || 
+			   substr(A.DEUNGROK_NO, 10, 2) as DEUNGROK_NO
+		      ,1 as SUNBEON
+		      ,A.SURYANG as BUN_CNT
+		      ,'원 교범내역' as BIGO
+		      ,'Y' as ORG_YN
+		      ,(
+		      select sum(SURYANG)
+		        from ES_GYOBEOM_DAEYEO_M
+		       where DEUNGROK_NO = replace(#{deungrokNo}, '-', '')
+		         and substr(DAEYEO_SANGTAE, 1, 1) in ('2')
+		      ) as DAEYEO_CNT
+		  from ES_GYOBEOM_GWANRI_M A
+		 where 1 = 1
+		   and A.DEUNGROK_NO = replace(#{deungrokNo}, '-', '')
+	</select>
+
+	<!-- 교범 분할처리 -->
+	<update id="divideManual" parameterType="map">
+		<selectKey keyProperty="newSubNo" resultType="int" order="BEFORE">
+		    select nvl(max(substr(DEUNGROK_NO, 10, 2)), 0)
+			  from ES_GYOBEOM_GWANRI_M
+			 where substr(DEUNGROK_NO, 1, 9) = substr(replace(#{deungrokNo}, '-', ''), 1, 9)
+		</selectKey>
+		
+		<foreach collection="dataList" item="item" index="i" separator=" ">
+			<if test='item.orgYn == "Y"'>
+				/* 원 분할 내역 */
+				update ES_GYOBEOM_GWANRI_M
+				   set UPDATE_ID = #{item.updateId}
+				      ,UPDATE_DT = SYSTIMESTAMP
+				      ,UPDATE_PG = #{item.updatePg}
+				      ,UPDATE_IP = #{item.updateIp}
+				      ,SURYANG = #{item.bunCnt}
+				 where DEUNGROK_NO = replace(#{deungrokNo}, '-', '');
+			</if>
+			<if test='item.orgYn == "N"'>
+				insert into ES_GYOBEOM_GWANRI_M
+				(
+				    DEUNGROK_NO,
+				    UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
+				    INPUT_ID, INPUT_DT,
+				    GYOBEOM_BUNRYU_CD, GYOBEOM_NM, GYOBEOM_NO,
+				    TONGJE_GB, DEUNGROK_DT, BALHAENG_DT, BALHAENG_YEAR,
+				    BALHAENGJA, JEOJA, JARYO_SANGTAE,
+				    ISBN, ISSN, BALHAENG_HYEONGTAE,
+				    GYOBEOM_WICHI, SURYANG, BIGO
+				)
+				select substr(DEUNGROK_NO, 1, 9) || LPAD((#{newSubNo} + #{i}), 2, '0'),
+					   #{item.updateId}, SYSTIMESTAMP, #{item.updatePg}, #{item.updateIp},
+					   #{item.inputId}, SYSTIMESTAMP,
+					   GYOBEOM_BUNRYU_CD, GYOBEOM_NM, GYOBEOM_NO,
+					   TONGJE_GB, TO_CHAR(SYSTIMESTAMP, 'YYYYMMDD'), BALHAENG_DT, BALHAENG_YEAR,
+					   BALHAENGJA, JEOJA, JARYO_SANGTAE,
+					   ISBN, ISSN, BALHAENG_HYEONGTAE,
+					   GYOBEOM_WICHI, #{item.bunCnt}, #{item.bigo}
+				  from ES_GYOBEOM_GWANRI_M
+				 where DEUNGROK_NO = replace(#{deungrokNo}, '-', '');
+			</if>			
+		</foreach>
+		
+		/* 이력 저장 */
+		insert into ES_GYOBEOM_IRYEOK_H
+		(
+		    DEUNGROK_NO, SUNBEON,
+		    UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
+		    INPUT_ID, INPUT_DT,
+		    BYEONDONG_DT, BYEONDONG_GB, BYEONDONG_NAEYONG,
+		    SURYANG, BIGO
+		)
+		values
+		(
+		    replace(#{deungrokNo}, '-', ''),
+		    (select nvl(max(sunbeon), 0) + 1
+		       from ES_GYOBEOM_IRYEOK_H
+		      where 1 = 1
+		        and DEUNGROK_NO = replace(#{deungrokNo}, '-', '')),
+		    #{updateId}, SYSTIMESTAMP, #{updatePg}, #{updateIp},
+		    #{inputId}, SYSTIMESTAMP,
+		    TO_CHAR(SYSTIMESTAMP, 'YYYYMMDD'), '03',
+		    '분할처리 (원수량:' || #{suryang} || ', 분할건수:' || #{rowCnt} || ')',
+		    #{suryang}, 
+		    <foreach collection="dataList" item="item" index="i" separator="||','||">
+		    	<if test='i > 0'>
+		    		substr(#{deungrokNo}, 1, 12) || LPAD((#{newSubNo} + #{i}), 2, '0')
+		    	</if>
+		    </foreach>
+		);
+	</update>	
+
+	<!-- 대여이력건수 체크 -->
+	<select id="checkCount" parameterType="map" resultType="int">
+		select count(*)
+	      from ES_GYOBEOM_DAEYEO_M
+         where DEUNGROK_NO = replace(#{deungrokNo}, '-', '')
+	</select>
+	
+	<!-- 교범 삭제 -->
+	<delete id="deleteManual" parameterType="map">
+		<foreach collection="dataList" item="item" separator=" ">
+			delete from ES_GYOBEOM_GWANRI_M
+			 where DEUNGROK_NO = replace(#{item.deungrokNo}, '-', '');
+			 
+			delete from ES_GYOBEOM_IRYEOK_H
+			 where DEUNGROK_NO = replace(#{item.deungrokNo}, '-', '');
+		</foreach>
+	</delete>	
+
+	<!-- 교범 폐기처리 -->
+	<update id="discardManual" parameterType="map">
+		<foreach collection="dataList" item="item" separator=" ">
+			insert into ES_GYOBEOM_IRYEOK_H
+			(
+			    DEUNGROK_NO, SUNBEON,
+			    UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
+			    INPUT_ID, INPUT_DT,
+			    BYEONDONG_DT, BYEONDONG_GB, BYEONDONG_NAEYONG,
+			    SURYANG, BIGO
+			)
+			values
+			(
+			    replace(#{item.deungrokNo}, '-', ''),
+			    (select nvl(max(sunbeon), 0) + 1
+			       from ES_GYOBEOM_IRYEOK_H
+			      where 1 = 1
+			        and DEUNGROK_NO = replace(#{item.deungrokNo}, '-', '')),
+			    #{item.updateId}, SYSTIMESTAMP, #{item.updatePg}, #{item.updateIp},
+			    #{item.inputId}, SYSTIMESTAMP,
+			    TO_CHAR(SYSTIMESTAMP, 'YYYYMMDD'), '04', '폐기처리',
+			    replace(#{item.suryang}, ',', ''), ''
+			);
+
+			update ES_GYOBEOM_GWANRI_M
+			   set JARYO_SANGTAE = '99'
+			   	 , UPDATE_ID = #{item.updateId}
+			     , UPDATE_DT = SYSTIMESTAMP
+			     , UPDATE_PG = #{item.updatePg}
+			     , UPDATE_IP = #{item.updateIp}
+			 where DEUNGROK_NO = replace(#{item.deungrokNo}, '-', '');
+		</foreach>
+	</update>	
+
+	<!-- 교범 저장 -->
+	<update id="saveManual" parameterType="map">
+		<foreach collection="dataList" item="item" separator=" ">
+			<if test='item.stat == "C"'>
+				insert into ES_GYOBEOM_GWANRI_M
+				(
+				    DEUNGROK_NO,
+				    UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
+				    INPUT_ID, INPUT_DT,
+				    GYOBEOM_BUNRYU_CD, GYOBEOM_NM, GYOBEOM_NO,
+				    TONGJE_GB, DEUNGROK_DT, BALHAENG_DT, BALHAENG_YEAR,
+				    BALHAENGJA, JEOJA, JARYO_SANGTAE,
+				    ISBN, ISSN, BALHAENG_HYEONGTAE,
+				    GYOBEOM_WICHI, SURYANG, BIGO
+				)
+				values
+				(
+				    (
+				    select TO_CHAR(SYSTIMESTAMP, 'YYYYMM') ||
+				            LPAD(nvl(max(substr(DEUNGROK_NO, 7, 3)), 0) + 1, 3, '0') || '00'
+					  from ES_GYOBEOM_GWANRI_M
+					 where substr(DEUNGROK_NO, 1, 6) = TO_CHAR(SYSTIMESTAMP, 'YYYYMM')
+					),
+				    #{item.updateId}, SYSTIMESTAMP, #{item.updatePg}, #{item.updateIp},
+				    #{item.inputId}, SYSTIMESTAMP,
+				    #{item.gyobeomBunryuCd}, #{item.gyobeomNm}, #{item.gyobeomNo},
+				    #{item.tongjeGb}, TO_CHAR(SYSTIMESTAMP, 'YYYYMMDD'), replace(#{item.balhaengDt}, '-', ''), substr(#{item.balhaengDt}, 1, 4),
+				    #{item.balhaengja}, #{item.jeoja}, #{item.jaryoSangtae},
+				    #{item.isbn}, #{item.issn}, #{item.balhaengHyeongtae},
+				    #{item.gyobeomWichi}, replace(#{item.suryang}, ',', ''), #{item.bigo}
+				);
+			</if>
+			<if test='item.stat == "U"'>
+				update ES_GYOBEOM_GWANRI_M
+				   set UPDATE_ID = #{item.updateId}
+				      ,UPDATE_DT = SYSTIMESTAMP
+				      ,UPDATE_PG = #{item.updatePg}
+				      ,UPDATE_IP = #{item.updateIp}
+				      ,GYOBEOM_BUNRYU_CD = #{item.gyobeomBunryuCd}
+				      ,GYOBEOM_NM = #{item.gyobeomNm}
+				      ,GYOBEOM_NO = #{item.gyobeomNo}
+				      ,TONGJE_GB = #{item.tongjeGb}
+				      ,BALHAENG_DT = replace(#{item.balhaengDt}, '-', '')
+				      ,BALHAENG_YEAR = substr(#{item.balhaengDt}, 1, 4)
+				      ,BALHAENGJA = #{item.balhaengja}
+				      ,JEOJA = #{item.jeoja}
+				      ,JARYO_SANGTAE = #{item.jaryoSangtae}
+				      ,ISBN = #{item.isbn}
+				      ,ISSN = #{item.issn}
+				      ,BALHAENG_HYEONGTAE = #{item.balhaengHyeongtae}
+				      ,GYOBEOM_WICHI = #{item.gyobeomWichi}
+				      ,SURYANG = replace(#{item.suryang}, ',', '')
+				      ,BIGO = #{item.bigo}
+				 where DEUNGROK_NO = replace(#{item.deungrokNo}, '-', '');
+			</if>
+		</foreach>
+	</update>	
+
+</mapper>

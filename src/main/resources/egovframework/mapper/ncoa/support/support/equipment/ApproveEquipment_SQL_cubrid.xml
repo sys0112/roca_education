@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+<mapper namespace="support.support.equipment.approveEquipment">
+
+	<!-- 일괄처리 -->
+	<update id="saveBatch" parameterType="map">
+		<foreach collection="dataList" item="item" separator=" ">
+			update ES_JANGBI_DAEYEO_SUB_M
+			   set UPDATE_ID = #{item.updateId}
+			      ,UPDATE_DT = SYSTIMESTAMP
+			      ,UPDATE_PG = #{item.updatePg}
+			      ,UPDATE_IP = #{item.updateIp}
+			      ,SEUNGIN_GB = #{item.s_jechulGb}
+			 where SINCHEONG_NO = #{item.sincheongNo};
+
+			update ES_JANGBI_DAEYEO_MST_M
+			   set UPDATE_ID = #{item.updateId}
+			      ,UPDATE_DT = SYSTIMESTAMP
+			      ,UPDATE_PG = #{item.updatePg}
+			      ,UPDATE_IP = #{item.updateIp}
+			      ,SAYU = case when #{item.s_jechulGb} = '03' then #{item.s_sayu} else '' end
+			      ,JINHAENG_SANGTAE = #{item.s_jechulGb}
+			 where SINCHEONG_NO = #{item.sincheongNo};
+		</foreach>
+	</update>	
+
+</mapper>

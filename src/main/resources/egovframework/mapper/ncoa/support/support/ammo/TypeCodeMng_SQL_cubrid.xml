@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+<mapper namespace="support.support.ammo.typeCodeMng">
+
+	<!-- 탄종 코드 리스트 가져오기 -->
+	<select id="selectTypeCodeList" parameterType="map" resultType="egovMap">
+		select
+		    DODIC_CD,    
+		    TANJONG_NM,
+		    SAYONG_HWAGI,
+		    SIKBYEOL_BUHO,
+		    JEONGMILDO,
+		    TANJA_JIKGYEONG,
+		    Sort,
+		    SAYONG_YN,
+		    BIGO
+		FROM
+		    ES_TANJONG_C
+		where 1 = 1
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_name)">
+		  and UPPER(TANJONG_NM) like '%' || UPPER(#{s_name}) || '%'
+		</if>
+		order by  DODIC_CD, SAYONG_YN
+	</select>
+	
+	<!-- 사용중 체크 -->
+	<select id="checkCount" parameterType="map" resultType="int">
+		select count(*)
+	      from ES_YEAR_TANYAK_M
+         where DODIC_CD = #{dodicCd}
+	</select>
+	
+	<!-- 탄종 코드 삭제 -->
+	<delete id="deleteTypeCode" parameterType="map">
+		delete from ES_TANJONG_C
+		 where DODIC_CD = #{dodicCd}
+	</delete>	
+
+	<!-- 탄종 코드 저장 -->
+	<update id="saveTypeCode" parameterType="map">
+		<foreach collection="dataList" item="item" separator=" ">
+			<if test='item.stat == "C"'>
+				insert into ES_TANJONG_C
+	            (
+	            	 DODIC_CD
+	            	,UPDATE_ID
+	            	,UPDATE_DT
+	            	,UPDATE_PG
+	            	,UPDATE_IP
+	            	,INPUT_ID
+	            	,INPUT_DT
+	            	,TANJONG_NM
+	            	,SAYONG_HWAGI
+	            	,SIKBYEOL_BUHO
+	            	,JEONGMILDO
+	            	,TANJA_JIKGYEONG
+	                ,SAYONG_YN
+	                ,BIGO
+	            )
+				values
+				(
+				    #{item.dodicCd},
+				    #{item.updateId},
+				    SYSTIMESTAMP,
+				    #{item.updatePg},
+				    #{item.updateIp},
+				    #{item.inputId},
+				    SYSTIMESTAMP,
+				    #{item.tanjongNm},
+	    			#{item.sayongHwagi},
+	    			#{item.sikbyeolBuho},
+	    			#{item.jeongmildo},
+	    			#{item.tanjaJikgyeong},
+	    			#{item.sayongYn},
+	    			#{item.bigo}
+				);
+			</if>
+			<if test='item.stat == "U"'>
+				update ES_TANJONG_C
+				   set TANJONG_NM = #{item.tanjongNm}
+				    , SAYONG_HWAGI = #{item.sayongHwagi}
+				    , SIKBYEOL_BUHO = #{item.sikbyeolBuho}
+				    , JEONGMILDO = #{item.jeongmildo}
+				    , TANJA_JIKGYEONG = #{item.tanjaJikgyeong}
+				   	, SAYONG_YN = #{item.sayongYn}
+				   	, BIGO = #{item.bigo}
+				    , UPDATE_ID = #{item.updateId}
+				    , UPDATE_DT = SYSTIMESTAMP
+				    , UPDATE_PG = #{item.updatePg}
+				    , UPDATE_IP = #{item.updateIp}
+			    where DODIC_CD = #{item.dodicCd};
+			</if>
+		</foreach>
+	</update>	
+
+</mapper>

@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+<mapper namespace="support.support.equipment.registEquipment">
+
+	<!-- 교육장비/교보재 리스트 가져오기 -->
+	<select id="selectEquipmentList" parameterType="map" resultType="egovMap">
+		select
+			SUBSTRING(A.DEUNGROK_NO, 1, 4)||'-'||SUBSTRING(A.DEUNGROK_NO, 5, 2)||'-'||SUBSTRING(A.DEUNGROK_NO, 7, 3)||'-'||SUBSTRING(A.DEUNGROK_NO, 10, 2) as DEUNGROK_NO,
+			A.JANGBI_CD,
+			to_char(to_date(decode(A.DEUNGROK_DT, '00000000', null, '', null, A.DEUNGROK_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as DEUNGROK_DT,
+			A.JANGBI_SANGTAE,
+			A.JEHAN_GB,
+			A.GUIPCHEO,
+			to_char(to_date(decode(A.GUIP_DT, '00000000', null, '', null, A.GUIP_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as  GUIP_DT,
+			A.LOT_NO,
+		    format(A.SURYANG, 0) as SURYANG,
+		    A.BIGO,
+		    C.JANGBI_GB,
+		    (select CODE_NM from CS_COMMON_C where DAE_CD = 'ES020' and SO_CD = C.JANGBI_GB) as JANGBI_GB_NM,
+		    C.JANGBI_BUNRYU_CD,
+		    C.JANGBI_BUNRYU_NM,
+		    B.JANGBI_NM,
+		    B.TONGJE_GB,
+		    B.SAYONG_YN
+		from
+		    ES_JANGBI_GWANRI_M A, 
+		    ES_JANGBI_C B, 
+		    ES_JANGBI_BUNRYU_C C
+		where A.JANGBI_CD = B.JANGBI_CD
+		  and B.JANGBI_BUNRYU_CD = C.JANGBI_BUNRYU_CD
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jangbiGb)">
+		  and C.JANGBI_GB = #{s_jangbiGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jangbiBunryuCd)">
+		  and C.JANGBI_BUNRYU_CD = #{s_jangbiBunryuCd}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_name)">
+		  and B.JANGBI_NM like '%' || #{s_name} || '%'
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jangbiSangtae)">
+		  and A.JANGBI_SANGTAE = #{s_jangbiSangtae}
+		</if>
+		order by DEUNGROK_NO
+	</select>
+	
+	<!-- 교육장비/교보재 대여이력 체크 -->
+	<select id="checkCount" parameterType="map" resultType="int">
+		select count(*)
+		  from ES_JANGBI_DAEYEO_SUB_M
+		 where DEUNGROK_NO = replace(#{deungrokNo}, '-', '')
+	</select>
+
+	<!-- 교육장비/교보재 삭제 -->
+	<delete id="deleteEquipment" parameterType="map">
+		delete from ES_JANGBI_GWANRI_M
+		 where DEUNGROK_NO = replace(#{deungrokNo}, '-', '')
+	</delete>	
+
+	<!-- 교육장비/교보재 폐기처리 -->
+	<update id="discardEquipment" parameterType="map">
+		<foreach collection="dataList" item="item" separator=" ">
+			update ES_JANGBI_GWANRI_M
+			   set JANGBI_SANGTAE = '99'
+			   	  ,UPDATE_ID = #{item.updateId}
+			      ,UPDATE_DT = SYSTIMESTAMP
+			      ,UPDATE_PG = #{item.updatePg}
+			      ,UPDATE_IP = #{item.updateIp}
+			 where DEUNGROK_NO = replace(#{item.deungrokNo}, '-', '');
+		</foreach>
+	</update>
+
+	<!-- 교육장비/교보재 저장 -->
+	<update id="saveEquipment" parameterType="map">
+		<foreach collection="dataList" item="item" separator=" ">
+			<if test='item.stat == "C"'>
+				insert into ES_JANGBI_GWANRI_M
+				(
+				    DEUNGROK_NO,
+				    UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
+				    INPUT_ID, INPUT_DT,
+				    JANGBI_CD, JANGBI_SANGTAE, JEHAN_GB, GUIPCHEO,
+					GUIP_DT, LOT_NO, SURYANG,
+		    		BIGO
+				)
+				values
+				(
+					(
+					select TO_CHAR(SYSTIMESTAMP, 'YYYYMM') ||
+						   LPAD(nvl(max(substr(DEUNGROK_NO, 7, 3)), 0) + 1, 3, '0') || '00'
+					  from ES_JANGBI_GWANRI_M
+					 where substr(DEUNGROK_NO, 1, 6) = TO_CHAR(SYSTIMESTAMP, 'YYYYMM')
+					),
+				    #{item.updateId}, SYSTIMESTAMP, #{item.updatePg}, #{item.updateIp},
+				    #{item.inputId}, SYSTIMESTAMP,
+				    #{item.jangbiCd}, #{item.jangbiSangtae}, #{item.jehanGb}, #{item.guipcheo},
+				    replace(#{item.guipDt}, '-', ''), #{item.lotNo}, replace(#{item.suryang}, ',', ''),
+				    #{item.bigo}
+				);
+			</if>
+			<if test='item.stat == "U"'>
+				update ES_JANGBI_GWANRI_M
+				   set UPDATE_ID = #{item.updateId}
+				      ,UPDATE_DT = SYSTIMESTAMP
+				      ,UPDATE_PG = #{item.updatePg}
+				      ,UPDATE_IP = #{item.updateIp}
+				      ,JANGBI_CD = #{item.jangbiCd}
+				      ,JANGBI_SANGTAE = #{item.jangbiSangtae}
+				      ,JEHAN_GB = #{item.jehanGb}
+				      ,GUIPCHEO = #{item.guipcheo}
+				      ,GUIP_DT = replace(#{item.guipDt}, '-', '')
+				      ,LOT_NO = #{item.lotNo}
+				      ,SURYANG = replace(#{item.suryang}, ',', '')
+				      ,BIGO = #{item.bigo}
+				 where DEUNGROK_NO = replace(#{item.deungrokNo}, '-', '');
+			</if>
+		</foreach>
+	</update>	
+
+</mapper>
