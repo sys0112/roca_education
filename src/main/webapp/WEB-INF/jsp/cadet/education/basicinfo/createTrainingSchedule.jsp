@@ -379,7 +379,7 @@ var educationCreateTrainingSchedule = {
 	//---------------------------------------------------
 	selectList01 : function() {
 		var ajaxOption = {
-			url : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do",
+			url : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do",
 			data : {
 				s_year		: $("#educationCreateTrainingSchedule").find("#s_year").val(),
 				s_gwajeongGb: $("#educationCreateTrainingSchedule").find("#s_gwajeongGb").val(),
@@ -473,7 +473,7 @@ var educationCreateTrainingSchedule = {
 			confirmModal.show("삭제확인", "[" + educationCreateTrainingSchedule.grid01.data.items[activeRow].hunryeonNm + "] 삭제 하시겠습니까?");
 			$("#confirmModal").find(".confirm").off("click").on("click", function() {
 				var ajaxOption = {
-					url : contextRoot + "/education/education/basicinfo/createTrainingSchedule/deleteTrainingSchedule.do",
+					url : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/deleteTrainingSchedule.do",
 					data : educationCreateTrainingSchedule.grid01.data.items[activeRow],
 					success : educationCreateTrainingSchedule.deleteCallback01
 				};
@@ -509,7 +509,7 @@ var educationCreateTrainingSchedule = {
 		confirmModal.show("저장확인", "변경사항을 저장 하시겠습니까?");
 		$("#confirmModal").find(".confirm").off("click").on("click", function() {
 			var ajaxOption = {
-				url : contextRoot + "/education/education/basicinfo/createTrainingSchedule/saveTrainingSchedule.do",
+				url : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/saveTrainingSchedule.do",
 				data : {"dataList": JSON.stringify(data)},
 				success : educationCreateTrainingSchedule.saveCallback01
 			};

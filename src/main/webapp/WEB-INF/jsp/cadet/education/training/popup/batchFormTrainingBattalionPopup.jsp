@@ -251,7 +251,7 @@ var batchFormTrainingBattalionModal = {
 	//---------------------------------------------------
 	selectList : function() {
 		var ajaxOption = {
-				url : contextRoot + "/education/education/training/formTrainingBattalion/selectPersonList.do",
+				url : contextRoot + "/cadet/education/training/formTrainingBattalion/selectPersonList.do",
 				data : batchFormTrainingBattalionModal.paramItem,
 				success : batchFormTrainingBattalionModal.selectListCallback
 			};
@@ -305,7 +305,7 @@ var batchFormTrainingBattalionModal = {
 		
 		// 교육대대 편성여부 가져오기
 		var result = await $.ajax({
-			url : contextRoot + "/education/education/training/formTrainingBattalion/checkExist.do",
+			url : contextRoot + "/cadet/education/training/formTrainingBattalion/checkExist.do",
 			data : item,
 			type : "post",
 			dataType : "json"
@@ -329,7 +329,7 @@ var batchFormTrainingBattalionModal = {
 		}
 		$("#confirmModal").find(".confirm").off("click").on("click", function() {
 			var ajaxOption = {
-				url : contextRoot + "/education/education/training/formTrainingBattalion/batchDaedaeAll.do",
+				url : contextRoot + "/cadet/education/training/formTrainingBattalion/batchDaedaeAll.do",
 				data : $('#batchFormTrainingBattalionModal').find('#searchForm').serializeFormData(),
 				success : batchFormTrainingBattalionModal.batchCreateCallback
 			};

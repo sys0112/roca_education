@@ -658,7 +658,7 @@ var educationEnrollCourse = {
 		}
 		
 		var ajaxOption = {
-			url : contextRoot + "/education/education/training/enrollCourse/selectTrainingList.do",
+			url : contextRoot + "/cadet/education/training/enrollCourse/selectTrainingList.do",
 			data : {
 				s_year				: $("#educationEnrollCourse").find("#s_year").val(),
 				s_gwajeongGb		: $("#educationEnrollCourse").find("#s_gwajeongGb").val(),
@@ -694,7 +694,7 @@ var educationEnrollCourse = {
 
 	selectList02 : function(item) {
 		var ajaxOption = {
-				url : contextRoot + "/education/education/training/enrollCourse/selectPersonList.do",
+				url : contextRoot + "/cadet/education/training/enrollCourse/selectPersonList.do",
 				data : item,
 				success : educationEnrollCourse.selectListCallback02
 			};
@@ -777,7 +777,7 @@ var educationEnrollCourse = {
 		confirmModal.show("저장확인", "선택한 " + data.length + "명의 후보생을 훈련대상자에서 삭제하시겠습니까?");
 		$("#confirmModal").find(".confirm").off("click").on("click", function() {
 			var ajaxOption = {
-				url : contextRoot + "/education/education/training/enrollCourse/deletePerson.do",
+				url : contextRoot + "/cadet/education/training/enrollCourse/deletePerson.do",
 				data : {"dataList": JSON.stringify(data)},
 				success : educationEnrollCourse.deleteCallback02
 			};
@@ -815,7 +815,7 @@ var educationEnrollCourse = {
 		confirmModal.show("저장확인", "입영훈련대상자를 저장하시겠습니까?");
 		$("#confirmModal").find(".confirm").off("click").on("click", function() {
 			var ajaxOption = {
-				url : contextRoot + "/education/education/training/enrollCourse/savePerson.do",
+				url : contextRoot + "/cadet/education/training/enrollCourse/savePerson.do",
 				data : {"dataList": JSON.stringify(data)},
 				success : educationEnrollCourse.saveCallback02
 			};
@@ -1031,7 +1031,7 @@ var educationEnrollCourse = {
 		formData.append("jsonData", new Blob([JSON.stringify(jsonData)], {type: "application/json"}));
 		
 		$.ajax({
-			url : contextRoot + "/education/education/training/enrollCourse/uploadExcel.do",
+			url : contextRoot + "/cadet/education/training/enrollCourse/uploadExcel.do",
 			processData : false,
 			contentType : false,
 			data : formData,
@@ -1072,7 +1072,7 @@ var educationEnrollCourse = {
 		
 		// 훈련대상자 입력기간 여부 가져오기
 		var result = await $.ajax({
-			url : contextRoot + "/education/education/training/enrollCourse/selectAllowInput.do",
+			url : contextRoot + "/cadet/education/training/enrollCourse/selectAllowInput.do",
 			data : item,
 			type : "post",
 			dataType : "json"

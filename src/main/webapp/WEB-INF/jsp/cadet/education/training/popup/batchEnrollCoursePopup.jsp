@@ -133,7 +133,7 @@ var batchEnrollCourseModal = {
 		confirmModal.show("확인", "이미 생성된 훈련대상자가 있는 경우, 삭제 후 재생성됩니다.\n훈련대상자를 일괄생성하시겠습니까?");
 		$("#confirmModal").find(".confirm").off("click").on("click", function() {
 			var ajaxOption = {
-				url : contextRoot + "/education/education/training/enrollCourse/saveBatch.do",
+				url : contextRoot + "/cadet/education/training/enrollCourse/saveBatch.do",
 				data : batchEnrollCourseModal.paramItem,
 				success : batchEnrollCourseModal.saveBatchCallback
 			};

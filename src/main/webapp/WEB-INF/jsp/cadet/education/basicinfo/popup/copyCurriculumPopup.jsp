@@ -126,7 +126,7 @@ var copyCurriculumModal = {
 		confirmModal.show("확인", $('#copyCurriculumModal').find('#s_gwajeongGb option:checked').text() + " " + $("#copyCurriculumModal").find("#s_gisu").val() + "기수의 시간편성 및 배점을 복사하시겠습니까?");
 		$("#confirmModal").find(".confirm").off("click").on("click", function() {
 			var ajaxOption = {
-				url : contextRoot + "/education/education/basicinfo/curriculumMng/copyCurriculum.do",
+				url : contextRoot + "/cadet/education/basicinfo/curriculumMng/copyCurriculum.do",
 				data : $('#copyCurriculumModal').find('#copyCurriculumForm').serializeFormData(),
 				success : copyCurriculumModal.copyCurriculumCallback
 			};

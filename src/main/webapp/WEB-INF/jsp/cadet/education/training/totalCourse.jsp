@@ -140,7 +140,7 @@ $(document).ready(function() {
 	    	
 	    	// 훈련명 설정
 	        $('#educationTotalCourse').find('#s_chasu').setCommonCodeList({
-	            url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+	            url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
 	            ,valueField  : 'chasu'
 	            ,labelField  : 'hunryeonNm'
 	            ,s_year		 : $('#educationTotalCourse').find("#s_year").val()
@@ -211,7 +211,7 @@ $(document).ready(function() {
 	$('#educationTotalCourse').find('#s_year').on("change", function(e) {
     	// 훈련명 설정
         $('#educationTotalCourse').find('#s_chasu').setCommonCodeList({
-            url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+            url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
             ,valueField  : 'chasu'
             ,labelField  : 'hunryeonNm'
             ,s_year		 : $('#educationTotalCourse').find("#s_year").val()
@@ -226,7 +226,7 @@ $(document).ready(function() {
 	$('#educationTotalCourse').find('#s_gwajeongGb').on("change", function(e) {
     	// 훈련명 설정
         $('#educationTotalCourse').find('#s_chasu').setCommonCodeList({
-            url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+            url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
             ,valueField  : 'chasu'
             ,labelField  : 'hunryeonNm'
             ,s_year		 : $('#educationTotalCourse').find("#s_year").val()
@@ -606,7 +606,7 @@ var educationTotalCourse = {
 		}
 
 		var ajaxOption = {
-			url : contextRoot + "/education/education/training/totalCourse/selectPersonList.do",
+			url : contextRoot + "/cadet/education/training/totalCourse/selectPersonList.do",
 			data : item,
 			success : educationTotalCourse.selectListCallback01
 		};
@@ -698,7 +698,7 @@ var educationTotalCourse = {
 		confirmModal.show("저장확인", "선택한 " + data.length + "명의 후보생을 입영훈련대상자에서 삭제하시겠습니까?");
 		$("#confirmModal").find(".confirm").off("click").on("click", function() {
 			var ajaxOption = {
-				url : contextRoot + "/education/education/training/totalCourse/deletePerson.do",
+				url : contextRoot + "/cadet/education/training/totalCourse/deletePerson.do",
 				data : {"dataList": JSON.stringify(data)},
 				success : educationTotalCourse.deleteCallback01
 			};
@@ -734,7 +734,7 @@ var educationTotalCourse = {
 		confirmModal.show("저장확인", "입영훈련대상자를 저장하시겠습니까?");
 		$("#confirmModal").find(".confirm").off("click").on("click", function() {
 			var ajaxOption = {
-				url : contextRoot + "/education/education/training/totalCourse/savePerson.do",
+				url : contextRoot + "/cadet/education/training/totalCourse/savePerson.do",
 				data : {"dataList": JSON.stringify(data)},
 				success : educationTotalCourse.saveCallback01
 			};
@@ -967,7 +967,7 @@ var educationTotalCourse = {
 		formData.append("jsonData", new Blob([JSON.stringify(jsonData)], {type: "application/json"}));
 		
 		$.ajax({
-			url : contextRoot + "/education/education/training/totalCourse/uploadExcel.do",
+			url : contextRoot + "/cadet/education/training/totalCourse/uploadExcel.do",
 			processData : false,
 			contentType : false,
 			data : formData,
@@ -1011,7 +1011,7 @@ var educationTotalCourse = {
 
 		// 훈련대상자 입력기간 여부 가져오기
 		var result = await $.ajax({
-			url : contextRoot + "/education/education/training/totalCourse/selectAllowInput.do",
+			url : contextRoot + "/cadet/education/training/totalCourse/selectAllowInput.do",
 			data : item,
 			type : "post",
 			dataType : "json"

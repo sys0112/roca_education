@@ -142,7 +142,7 @@ $(document).ready(function() {
 	    	
 	    	// 훈련명 설정
 	        $('#educationRegisterCadet').find('#s_chasu').setCommonCodeList({
-	            url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+	            url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
 	            ,valueField  : 'chasu'
 	            ,labelField  : 'hunryeonNm'
 	            ,s_year		 : $('#educationRegisterCadet').find("#s_year").val()
@@ -221,7 +221,7 @@ $(document).ready(function() {
 	$('#educationRegisterCadet').find('#s_year').on("change", function(e) {
     	// 훈련명 설정
         $('#educationRegisterCadet').find('#s_chasu').setCommonCodeList({
-            url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+            url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
             ,valueField  : 'chasu'
             ,labelField  : 'hunryeonNm'
             ,s_year		 : $('#educationRegisterCadet').find("#s_year").val()
@@ -236,7 +236,7 @@ $(document).ready(function() {
 	$('#educationRegisterCadet').find('#s_gwajeongGb').on("change", function(e) {
     	// 훈련명 설정
         $('#educationRegisterCadet').find('#s_chasu').setCommonCodeList({
-            url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+            url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
             ,valueField  : 'chasu'
             ,labelField  : 'hunryeonNm'
             ,s_year		 : $('#educationRegisterCadet').find("#s_year").val()
@@ -484,7 +484,7 @@ var educationRegisterCadet = {
 		}
 
 		var ajaxOption = {
-			url : contextRoot + "/education/education/training/registerCadet/selectCadetList.do",
+			url : contextRoot + "/cadet/education/training/registerCadet/selectCadetList.do",
 			data : item,
 			success : educationRegisterCadet.selectListCallback01
 		};
@@ -529,7 +529,7 @@ var educationRegisterCadet = {
 		confirmModal.show("저장확인", "대상자별 학군단 정보를 저장하시겠습니까?");
 		$("#confirmModal").find(".confirm").off("click").on("click", function() {
 			var ajaxOption = {
-				url : contextRoot + "/education/education/training/registerCadet/saveCadet.do",
+				url : contextRoot + "/cadet/education/training/registerCadet/saveCadet.do",
 				data : {"dataList": JSON.stringify(data)},
 				success : educationRegisterCadet.saveCallback01
 			};

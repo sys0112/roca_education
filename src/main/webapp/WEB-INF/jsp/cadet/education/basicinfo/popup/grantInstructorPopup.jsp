@@ -199,7 +199,7 @@ var grantInstructorModal = {
 	//---------------------------------------------------
 	selectList : function() {
 		var ajaxOption = {
-				url : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectInstructorAuthList.do",
+				url : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectInstructorAuthList.do",
 				data : {},
 				success : grantInstructorModal.selectListCallback
 			};
@@ -250,7 +250,7 @@ var grantInstructorModal = {
 		confirmModal.show("확인", "권한을 해제하시겠습니까?");
 		$("#confirmModal").find(".confirm").off("click").on("click", function() {
 			var ajaxOption = {
-				url : contextRoot + "/education/education/basicinfo/createTrainingSchedule/clearInstructorAuth.do",
+				url : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/clearInstructorAuth.do",
 				data : $('#grantInstructorModal').find('#grantInstructorForm').serializeFormData(),
 				success : grantInstructorModal.clearCallback
 			};
@@ -299,7 +299,7 @@ var grantInstructorModal = {
 		confirmModal.show("확인", "권한 기간 설정하시겠습니까?\n일정이 변경되는 경우 재부여가 필요합니다.");
 		$("#confirmModal").find(".confirm").off("click").on("click", function() {
 			var ajaxOption = {
-				url : contextRoot + "/education/education/basicinfo/createTrainingSchedule/grantInstructorAuth.do",
+				url : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/grantInstructorAuth.do",
 				data : $('#grantInstructorModal').find('#grantInstructorForm').serializeFormData(),
 				success : grantInstructorModal.grantCallback
 			};

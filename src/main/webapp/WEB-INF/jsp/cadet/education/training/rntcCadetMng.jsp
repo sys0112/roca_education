@@ -147,7 +147,7 @@ $(document).ready(function() {
 	    	
 	    	// 훈련명 설정
 	        $('#educationRntcCadetMng').find('#s_chasu').setCommonCodeList({
-	            url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+	            url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
 	            ,valueField  : 'chasu'
 	            ,labelField  : 'hunryeonNm'
 	            ,s_year		 : $('#educationRntcCadetMng').find("#s_year").val()
@@ -233,7 +233,7 @@ $(document).ready(function() {
 	$('#educationRntcCadetMng').find('#s_year').on("change", function(e) {
     	// 훈련명 설정
         $('#educationRntcCadetMng').find('#s_chasu').setCommonCodeList({
-            url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+            url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
             ,valueField  : 'chasu'
             ,labelField  : 'hunryeonNm'
             ,s_year		 : $('#educationRntcCadetMng').find("#s_year").val()
@@ -248,7 +248,7 @@ $(document).ready(function() {
 	$('#educationRntcCadetMng').find('#s_gwajeongGb').on("change", function(e) {
     	// 훈련명 설정
         $('#educationRntcCadetMng').find('#s_chasu').setCommonCodeList({
-            url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+            url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
             ,valueField  : 'chasu'
             ,labelField  : 'hunryeonNm'
             ,s_year		 : $('#educationRntcCadetMng').find("#s_year").val()
@@ -571,7 +571,7 @@ var educationRntcCadetMng = {
 		}
 
 		var ajaxOption = {
-			url : contextRoot + "/education/education/training/rntcCadetMng/selectCadetList.do",
+			url : contextRoot + "/cadet/education/training/rntcCadetMng/selectCadetList.do",
 			data : item,
 			success : educationRntcCadetMng.selectListCallback01
 		};
@@ -617,7 +617,7 @@ var educationRntcCadetMng = {
 		confirmModal.show("저장확인", "대상자별 학군단 정보를 저장하시겠습니까?");
 		$("#confirmModal").find(".confirm").off("click").on("click", function() {
 			var ajaxOption = {
-				url : contextRoot + "/education/education/training/rntcCadetMng/saveCadet.do",
+				url : contextRoot + "/cadet/education/training/rntcCadetMng/saveCadet.do",
 				data : {"dataList": JSON.stringify(data)},
 				success : educationRntcCadetMng.saveCallback01
 			};

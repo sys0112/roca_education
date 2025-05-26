@@ -181,7 +181,7 @@ $(document).ready(function() {
 	    	
 	    	// 훈련명 설정
 	        $('#educationFormTrainingBattalion').find('#s_chasu').setCommonCodeList({
-	            url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+	            url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
 	            ,valueField  : 'chasu'
 	            ,labelField  : 'hunryeonNm'
 	            ,s_year		 : $('#educationFormTrainingBattalion').find("#s_year").val()
@@ -237,7 +237,7 @@ $(document).ready(function() {
 		// 검색조건: 훈련명 설정
 		var item = $('#educationFormTrainingBattalion').find('#searchForm').serializeFormData()
 		var params = {
-           	url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+           	url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
            	,valueField  : 'chasu'
            	,labelField  : 'hunryeonNm'
            	,s_year		 : item.s_year
@@ -256,7 +256,7 @@ $(document).ready(function() {
 		// 검색조건: 훈련명 설정
 		var item = $('#educationFormTrainingBattalion').find('#searchForm').serializeFormData()
 		var params = {
-           	url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+           	url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
            	,valueField  : 'chasu'
            	,labelField  : 'hunryeonNm'
            	,s_year		 : item.s_year
@@ -767,7 +767,7 @@ var educationFormTrainingBattalion = {
 		}
 		
 		var ajaxOption = {
-			url : contextRoot + "/education/education/training/formTrainingBattalion/selectSituationList.do",
+			url : contextRoot + "/cadet/education/training/formTrainingBattalion/selectSituationList.do",
 			data : item,
 			success : educationFormTrainingBattalion.selectListCallback01
 		};
@@ -799,7 +799,7 @@ var educationFormTrainingBattalion = {
 		var paramItem = Object.assign(item, $('#educationFormTrainingBattalion').find('#searchForm').serializeFormData());
 		
 		var ajaxOption = {
-				url : contextRoot + "/education/education/training/formTrainingBattalion/selectCadetList.do",
+				url : contextRoot + "/cadet/education/training/formTrainingBattalion/selectCadetList.do",
 				data : paramItem,
 				success : educationFormTrainingBattalion.selectListCallback02
 			};
@@ -845,7 +845,7 @@ var educationFormTrainingBattalion = {
 		confirmModal.show("저장확인", "사관후보생 편성을 저장하시겠습니까?");
 		$("#confirmModal").find(".confirm").off("click").on("click", function() {
 			var ajaxOption = {
-				url : contextRoot + "/education/education/training/formTrainingBattalion/saveCadet.do",
+				url : contextRoot + "/cadet/education/training/formTrainingBattalion/saveCadet.do",
 				data : {"dataList": JSON.stringify(data)},
 				success : educationFormTrainingBattalion.dataSave02Callback
 			};
@@ -906,7 +906,7 @@ var educationFormTrainingBattalion = {
 		
 		// 후보생 교번 부여여부 가져오기
 		var result = await $.ajax({
-			url : contextRoot + "/education/education/training/formTrainingBattalion/checkGrant.do",
+			url : contextRoot + "/cadet/education/training/formTrainingBattalion/checkGrant.do",
 			data : item,
 			type : "post",
 			dataType : "json"
@@ -930,7 +930,7 @@ var educationFormTrainingBattalion = {
 		}
 		$("#confirmModal").find(".confirm").off("click").on("click", function() {
 			var ajaxOption = {					
-				url : contextRoot + "/education/education/training/formTrainingBattalion/batchGyobeon.do",
+				url : contextRoot + "/cadet/education/training/formTrainingBattalion/batchGyobeon.do",
 				data : item,
 				success : educationFormTrainingBattalion.grantGyobeonCallback
 			};
@@ -980,7 +980,7 @@ var educationFormTrainingBattalion = {
 		confirmModal.show("일괄적용확인", "선택한 " + data.length + "명 사관후보생의 교육대대를 일괄변경하시겠습니까?\n(선택된 사관후보생의 교육중대, 소대, 분대, 생활관, 교번 정보는 초기화됩니다.)");
 		$("#confirmModal").find(".confirm").off("click").on("click", function() {
 			var ajaxOption = {					
-				url : contextRoot + "/education/education/training/formTrainingBattalion/batchDaedae.do",
+				url : contextRoot + "/cadet/education/training/formTrainingBattalion/batchDaedae.do",
 				data : {"dataList": JSON.stringify(data)},
 				success : educationFormTrainingBattalion.batchCallback
 			};

@@ -144,7 +144,7 @@ var batchCreateTrainingBattalionModal = {
 		
 		// 교육대대 편성여부 가져오기
 		var result = await $.ajax({
-			url : contextRoot + "/education/education/training/createTrainingBattalion/checkExist.do",
+			url : contextRoot + "/cadet/education/training/createTrainingBattalion/checkExist.do",
 			data : batchCreateTrainingBattalionModal.paramItem,	// 파라미터로 전달 받은 값
 			type : "post",
 			dataType : "json"
@@ -171,7 +171,7 @@ var batchCreateTrainingBattalionModal = {
 			var paramData = Object.assign(item, batchCreateTrainingBattalionModal.paramItem);
 				
 			var ajaxOption = {					
-				url : contextRoot + "/education/education/training/createTrainingBattalion/saveBatch.do",
+				url : contextRoot + "/cadet/education/training/createTrainingBattalion/saveBatch.do",
 				data : paramData,
 				success : batchCreateTrainingBattalionModal.saveBatchCallback
 			};

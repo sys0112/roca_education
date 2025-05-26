@@ -118,7 +118,7 @@ $(document).ready(function() {
 	    	
 	    	// 훈련명 설정
 	        $('#educationFemaleCadetOfficer').find('#s_chasu').setCommonCodeList({
-	            url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+	            url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
 	            ,valueField  : 'chasu'
 	            ,labelField  : 'hunryeonNm'
 	            ,s_year		 : $('#educationFemaleCadetOfficer').find("#s_year").val()
@@ -144,7 +144,7 @@ $(document).ready(function() {
 	$('#educationFemaleCadetOfficer').find('#s_year').on("change", function(e) {
     	// 훈련명 설정
         $('#educationFemaleCadetOfficer').find('#s_chasu').setCommonCodeList({
-            url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+            url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
             ,valueField  : 'chasu'
             ,labelField  : 'hunryeonNm'
             ,s_year		 : $('#educationFemaleCadetOfficer').find("#s_year").val()
@@ -159,7 +159,7 @@ $(document).ready(function() {
 	$('#educationFemaleCadetOfficer').find('#s_gwajeongGb').on("change", function(e) {
     	// 훈련명 설정
         $('#educationFemaleCadetOfficer').find('#s_chasu').setCommonCodeList({
-            url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+            url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
             ,valueField  : 'chasu'
             ,labelField  : 'hunryeonNm'
             ,s_year		 : $('#educationFemaleCadetOfficer').find("#s_year").val()
@@ -448,7 +448,7 @@ var educationFemaleCadetOfficer = {
 		}
 
 		var ajaxOption = {
-			url : contextRoot + "/education/education/training/femaleCadetOfficer/selectFemaleList.do",
+			url : contextRoot + "/cadet/education/training/femaleCadetOfficer/selectFemaleList.do",
 			data : item,
 			success : educationFemaleCadetOfficer.selectListCallback01
 		};
@@ -544,7 +544,7 @@ var educationFemaleCadetOfficer = {
 			confirmModal.show("삭제확인", "[" + educationFemaleCadetOfficer.grid01.data.items[activeRow].userNm + "]님을 삭제 하시겠습니까?");
 			$("#confirmModal").find(".confirm").off("click").on("click", function() {
 				var ajaxOption = {
-					url : contextRoot + "/education/education/training/femaleCadetOfficer/deletePerson.do",
+					url : contextRoot + "/cadet/education/training/femaleCadetOfficer/deletePerson.do",
 					data : educationFemaleCadetOfficer.grid01.data.items[activeRow],
 					success : educationFemaleCadetOfficer.deleteCallback01
 				};
@@ -581,7 +581,7 @@ var educationFemaleCadetOfficer = {
 		confirmModal.show("저장확인", "여후보생대대 훈육관을 저장하시겠습니까?");
 		$("#confirmModal").find(".confirm").off("click").on("click", function() {
 			var ajaxOption = {
-				url : contextRoot + "/education/education/training/femaleCadetOfficer/savePerson.do",
+				url : contextRoot + "/cadet/education/training/femaleCadetOfficer/savePerson.do",
 				data : {"dataList": JSON.stringify(data)},
 				success : educationFemaleCadetOfficer.saveCallback01
 			};

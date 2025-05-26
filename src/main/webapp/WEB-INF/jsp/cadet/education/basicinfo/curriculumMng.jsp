@@ -410,7 +410,7 @@ var educationCurriculumMng = {
 	//---------------------------------------------------
 	selectList01 : function() {
 		var ajaxOption = {
-			url : contextRoot + "/education/education/basicinfo/curriculumMng/selectCurriculumList.do",
+			url : contextRoot + "/cadet/education/basicinfo/curriculumMng/selectCurriculumList.do",
 			data : {
 				s_gwajeongGb: $("#educationCurriculumMng").find("#s_gwajeongGb").val(),
 				s_gisu		: $("#educationCurriculumMng").find("#s_gisu").val(),
@@ -496,7 +496,7 @@ var educationCurriculumMng = {
 			confirmModal.show("삭제확인", "[" + educationCurriculumMng.grid01.data.items[activeRow].gwamokNm + "] 삭제 하시겠습니까?");
 			$("#confirmModal").find(".confirm").off("click").on("click", function() {
 				var ajaxOption = {
-					url : contextRoot + "/education/education/basicinfo/curriculumMng/deleteCurriculum.do",
+					url : contextRoot + "/cadet/education/basicinfo/curriculumMng/deleteCurriculum.do",
 					data : educationCurriculumMng.grid01.data.items[activeRow],
 					success : educationCurriculumMng.deleteCallback01
 				};
@@ -532,7 +532,7 @@ var educationCurriculumMng = {
 		confirmModal.show("저장확인", "변경사항을 저장 하시겠습니까?");
 		$("#confirmModal").find(".confirm").off("click").on("click", function() {
 			var ajaxOption = {
-				url : contextRoot + "/education/education/basicinfo/curriculumMng/saveCurriculum.do",
+				url : contextRoot + "/cadet/education/basicinfo/curriculumMng/saveCurriculum.do",
 				data : {"dataList": JSON.stringify(data)},
 				success : educationCurriculumMng.saveCallback01
 			};

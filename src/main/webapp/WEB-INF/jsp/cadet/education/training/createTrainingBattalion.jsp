@@ -169,7 +169,7 @@ $(document).ready(function() {
 	    	
 	    	// 훈련명 설정
 	        $('#educationCreateTrainingBattalion').find('#s_chasu').setCommonCodeList({
-	            url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+	            url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
 	            ,valueField  : 'chasu'
 	            ,labelField  : 'hunryeonNm'
 	            ,s_year		 : $('#educationCreateTrainingBattalion').find("#s_year").val()
@@ -217,7 +217,7 @@ $(document).ready(function() {
 	$('#educationCreateTrainingBattalion').find('#s_year').on("change", function(e) {
     	// 훈련명 설정
         $('#educationCreateTrainingBattalion').find('#s_chasu').setCommonCodeList({
-            url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+            url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
             ,valueField  : 'chasu'
             ,labelField  : 'hunryeonNm'
             ,s_year		 : $('#educationCreateTrainingBattalion').find("#s_year").val()
@@ -232,7 +232,7 @@ $(document).ready(function() {
 		
     	// 훈련명 설정
         $('#educationCreateTrainingBattalion').find('#s_chasu').setCommonCodeList({
-            url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+            url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
             ,valueField  : 'chasu'
             ,labelField  : 'hunryeonNm'
             ,s_year		 : $('#educationCreateTrainingBattalion').find("#s_year").val()
@@ -624,7 +624,7 @@ var educationCreateTrainingBattalion = {
 		}
 		
 		var ajaxOption = {
-			url : contextRoot + "/education/education/training/createTrainingBattalion/selectBattalionList.do",
+			url : contextRoot + "/cadet/education/training/createTrainingBattalion/selectBattalionList.do",
 			data : item,
 			success : educationCreateTrainingBattalion.selectListCallback01
 		};
@@ -658,7 +658,7 @@ var educationCreateTrainingBattalion = {
 		var item = $('#educationCreateTrainingBattalion').find('#searchForm').serializeFormData();
 
 		var ajaxOption = {
-			url : contextRoot + "/education/education/training/createTrainingBattalion/selectBattalionTreeList.do",
+			url : contextRoot + "/cadet/education/training/createTrainingBattalion/selectBattalionTreeList.do",
 			data : item,
 			success : educationCreateTrainingBattalion.selectListCallback02
 		};
@@ -815,7 +815,7 @@ var educationCreateTrainingBattalion = {
 			confirmModal.show("삭제확인", "[" + educationCreateTrainingBattalion.grid01.data.items[activeRow].daedaeNm + "]의 교육대대 편성을 삭제 하시겠습니까?");
 			$("#confirmModal").find(".confirm").off("click").on("click", function() {
 				var ajaxOption = {
-					url : contextRoot + "/education/education/training/createTrainingBattalion/deleteBattalion.do",
+					url : contextRoot + "/cadet/education/training/createTrainingBattalion/deleteBattalion.do",
 					data : educationCreateTrainingBattalion.grid01.data.items[activeRow],
 					success : educationCreateTrainingBattalion.deleteCallback01
 				};
@@ -851,7 +851,7 @@ var educationCreateTrainingBattalion = {
 		confirmModal.show("저장확인", "교육대대 편성을 저장 하시겠습니까?");
 		$("#confirmModal").find(".confirm").off("click").on("click", function() {
 			var ajaxOption = {
-				url : contextRoot + "/education/education/training/createTrainingBattalion/saveBattalion.do",
+				url : contextRoot + "/cadet/education/training/createTrainingBattalion/saveBattalion.do",
 				data : {"dataList": JSON.stringify(data)},
 				success : educationCreateTrainingBattalion.saveCallback01
 			};

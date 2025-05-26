@@ -370,7 +370,7 @@ var educationInstructorMng = {
 	//---------------------------------------------------
 	selectList01 : function() {
 		var ajaxOption = {
-			url : contextRoot + "/education/education/basicinfo/instructorMng/selectInstructorList.do",
+			url : contextRoot + "/cadet/education/basicinfo/instructorMng/selectInstructorList.do",
 			data : {
 				s_year		: $("#educationInstructorMng").find("#s_year").val(),
 				s_gwamokGb	: $("#educationInstructorMng").find("#s_gwamokGb").val(),
@@ -430,7 +430,7 @@ var educationInstructorMng = {
 			confirmModal.show("삭제확인", "[" + educationInstructorMng.grid01.data.items[activeRow].gwamokNm + "] 과목의 주교관을 삭제 하시겠습니까?");
 			$("#confirmModal").find(".confirm").off("click").on("click", function() {
 				var ajaxOption = {
-					url : contextRoot + "/education/education/basicinfo/instructorMng/deleteInstructor.do",
+					url : contextRoot + "/cadet/education/basicinfo/instructorMng/deleteInstructor.do",
 					data : educationInstructorMng.grid01.data.items[activeRow],
 					success : educationInstructorMng.deleteCallback01
 				};
@@ -466,7 +466,7 @@ var educationInstructorMng = {
 		confirmModal.show("저장확인", "변경사항을 저장 하시겠습니까?");
 		$("#confirmModal").find(".confirm").off("click").on("click", function() {
 			var ajaxOption = {
-				url : contextRoot + "/education/education/basicinfo/instructorMng/saveInstructor.do",
+				url : contextRoot + "/cadet/education/basicinfo/instructorMng/saveInstructor.do",
 				data : {"dataList": JSON.stringify(data)},
 				success : educationInstructorMng.saveCallback01
 			};

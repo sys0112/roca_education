@@ -188,7 +188,7 @@ $(document).ready(function() {
 		item.s_gwajeongGb = $('#educationIncompletionPersonMng').find('#s_gwajeongGb').val();
 		item.s_hakgundanCd = $('#educationIncompletionPersonMng').find('#s_hakgundanCd').val();
 		var params = {
-           	url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+           	url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
            	,valueField  : 'chasu'
            	,labelField  : 'hunryeonNm'
            	,s_year		 : item.s_year
@@ -219,7 +219,7 @@ $(document).ready(function() {
 		item.s_gwajeongGb = $('#educationIncompletionPersonMng').find('#s_gwajeongGb').val();
 		item.s_hakgundanCd = $('#educationIncompletionPersonMng').find('#s_hakgundanCd').val();
 		var params = {
-           	url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+           	url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
            	,valueField  : 'chasu'
            	,labelField  : 'hunryeonNm'
            	,s_year		 : item.s_year
@@ -242,7 +242,7 @@ $(document).ready(function() {
 		item.s_gwajeongGb = $('#educationIncompletionPersonMng').find('#s_gwajeongGb').val();
 		item.s_hakgundanCd = $('#educationIncompletionPersonMng').find('#s_hakgundanCd').val();
 		var params = {
-           	url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+           	url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
            	,valueField  : 'chasu'
            	,labelField  : 'hunryeonNm'
            	,s_year		 : item.s_year
@@ -549,7 +549,7 @@ var educationIncompletionPersonMng = {
 		}
 		
 		var ajaxOption = {
-			url : contextRoot + "/education/education/training/incompletionPersonMng/selectCadetList.do",
+			url : contextRoot + "/cadet/education/training/incompletionPersonMng/selectCadetList.do",
 			data : item,
 			success : educationIncompletionPersonMng.selectListCallback01
 		};
@@ -578,7 +578,7 @@ var educationIncompletionPersonMng = {
 
 	selectList02 : function(item) {
 		var ajaxOption = {
-				url : contextRoot + "/education/education/training/incompletionPersonMng/selectSubjectList.do",
+				url : contextRoot + "/cadet/education/training/incompletionPersonMng/selectSubjectList.do",
 				data : item,
 				success : educationIncompletionPersonMng.selectListCallback02
 			};
@@ -635,7 +635,7 @@ var educationIncompletionPersonMng = {
 			param.dataList = JSON.stringify(dataDetail);	// 디테일 데이터
 
 			var ajaxOption = {
-				url : contextRoot + "/education/education/training/incompletionPersonMng/saveSubject.do",
+				url : contextRoot + "/cadet/education/training/incompletionPersonMng/saveSubject.do",
 				data : param,
 				success : educationIncompletionPersonMng.dataSave02Callback
 			};
@@ -678,7 +678,7 @@ var educationIncompletionPersonMng = {
 		var item = $('#educationIncompletionPersonMng').find('#searchForm').serializeFormData()
  
 		var ajaxOption = {
-				url : contextRoot + "/education/education/training/incompletionPersonMng/selectDataForExcel.do",
+				url : contextRoot + "/cadet/education/training/incompletionPersonMng/selectDataForExcel.do",
 				data : item,
 				success : function (responseData, resultList) {
 					downloadExcelData = resultList;

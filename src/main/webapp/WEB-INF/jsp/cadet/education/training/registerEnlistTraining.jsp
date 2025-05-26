@@ -200,7 +200,7 @@ $(document).ready(function() {
 		item.s_gwajeongGb = $('#educationRegisterEnlistTraining').find('#s_gwajeongGb').val();
 		item.s_hakgundanCd = $('#educationRegisterEnlistTraining').find('#s_hakgundanCd').val();
 		var params = {
-           	url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+           	url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
            	,valueField  : 'sValue'
            	,labelField  : 'hunryeonNm'
            	,s_year		 : item.s_year
@@ -595,7 +595,7 @@ var educationRegisterEnlistTraining = {
 		educationRegisterEnlistTraining.initGridAll();
 
 		var ajaxOption = {
-			url : contextRoot + "/education/education/training/registerEnlistTraining/selectTrainingList.do",
+			url : contextRoot + "/cadet/education/training/registerEnlistTraining/selectTrainingList.do",
 			data : item,
 			success : educationRegisterEnlistTraining.selectListCallback01
 		};
@@ -630,7 +630,7 @@ var educationRegisterEnlistTraining = {
 		item.s_hakgundanCd = $('#educationRegisterEnlistTraining').find('#s_hakgundanCd').val();
 
 		var ajaxOption = {
-				url : contextRoot + "/education/education/training/registerEnlistTraining/selectTotalList.do",
+				url : contextRoot + "/cadet/education/training/registerEnlistTraining/selectTotalList.do",
 				data : item,
 				success : educationRegisterEnlistTraining.selectListCallback02
 			};
@@ -676,7 +676,7 @@ var educationRegisterEnlistTraining = {
 		confirmModal.show("삭제확인", "선택한 " + data.length + "명의 후보생을 훈련대상자에서 삭제하시겠습니까?");
 		$("#confirmModal").find(".confirm").off("click").on("click", function() {
 			var ajaxOption = {
-				url : contextRoot + "/education/education/training/registerEnlistTraining/deletePerson.do",
+				url : contextRoot + "/cadet/education/training/registerEnlistTraining/deletePerson.do",
 				data : {"dataList": JSON.stringify(data)},
 				success : educationRegisterEnlistTraining.deleteCallback01
 			};
@@ -713,7 +713,7 @@ var educationRegisterEnlistTraining = {
 		confirmModal.show("저장확인", "입영훈련대상자를 저장하시겠습니까?");
 		$("#confirmModal").find(".confirm").off("click").on("click", function() {
 			var ajaxOption = {
-				url : contextRoot + "/education/education/training/registerEnlistTraining/savePerson.do",
+				url : contextRoot + "/cadet/education/training/registerEnlistTraining/savePerson.do",
 				data : {"dataList": JSON.stringify(data)},
 				success : educationRegisterEnlistTraining.saveCallback01
 			};
@@ -840,7 +840,7 @@ var educationRegisterEnlistTraining = {
 		
 		// 훈련대상자 입력기간 여부 가져오기
 		var result = await $.ajax({
-			url : contextRoot + "/education/education/training/enrollCourse/selectAllowInput.do",
+			url : contextRoot + "/cadet/education/training/enrollCourse/selectAllowInput.do",
 			data : item,
 			type : "post",
 			dataType : "json"

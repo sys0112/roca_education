@@ -595,7 +595,7 @@ var educationInqueryEnlistTraining = {
 		}
 		
 		var ajaxOption = {
-			url : contextRoot + "/education/education/training/inqueryEnlistTraining/selectTotalList.do",
+			url : contextRoot + "/cadet/education/training/inqueryEnlistTraining/selectTotalList.do",
 			data : item,
 			success : educationInqueryEnlistTraining.selectListCallback01
 		};
@@ -630,7 +630,7 @@ var educationInqueryEnlistTraining = {
 
 	selectList02 : function(item) {
 		var ajaxOption = {
-				url : contextRoot + "/education/education/training/inqueryEnlistTraining/selectTrainingList.do",
+				url : contextRoot + "/cadet/education/training/inqueryEnlistTraining/selectTrainingList.do",
 				data : item,
 				success : educationInqueryEnlistTraining.selectListCallback02
 			};
