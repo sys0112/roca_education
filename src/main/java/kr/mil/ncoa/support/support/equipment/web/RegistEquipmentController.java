@@ -29,7 +29,7 @@ public class RegistEquipmentController {
 	@Resource(name = "CommonService")
 	private CommonService commonService;
 	
-	@Resource(name = "educationClassificationService")
+	@Resource(name = "supportClassificationService")
 	private ClassificationService classificationService;
 
 	// 장비/교보재 등록 화면
