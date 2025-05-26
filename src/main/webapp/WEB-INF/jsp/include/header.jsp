@@ -39,8 +39,8 @@
 			<div class="header-top-btn">
 				<button onClick="callPageForQuickMenu({'menuNm1':'시스템', 'menuNm2':'공통', 'menuNm3':'공통', 'title':'공지사항', 'menuCd':'1021005', 'do&privacyYn':'N', 'menuPath':'/supervisor/common/common/announcement.do'});">공지사항</button>
 				<button onClick="callPageForQuickMenu({'menuNm1':'시스템', 'menuNm2':'공통', 'menuNm3':'공통', 'title':'자료실', 'menuCd':'1021055', 'do&privacyYn':'N', 'menuPath':'/supervisor/common/common/dataroom.do'});">자료실</button>
-				<button onClick="callPageForQuickMenu({'menuNm1':'교육생관리', 'menuNm2':'교육지원', 'menuNm3':'교범대여', 'title':'교범신청', 'menuCd':'2022020', 'do&privacyYn':'N', 'menuPath':'/education/support/manual/applyBorrowManual.do'});">교범신청</button>
-				<button onClick="callPageForQuickMenu({'menuNm1':'교육생관리', 'menuNm2':'교육지원', 'menuNm3':'교육장비/교보재', 'title':'교육장비/교보재 신청', 'menuCd':'2023025', 'do&privacyYn':'N', 'menuPath':'/education/support/equipment/applyEquipment.do'});">교육장비/교보재신청</button>
+				<button onClick="callPageForQuickMenu({'menuNm1':'교육생관리', 'menuNm2':'교육지원', 'menuNm3':'교범대여', 'title':'교범신청', 'menuCd':'2022020', 'do&privacyYn':'N', 'menuPath':'/support/support/manual/applyBorrowManual.do'});">교범신청</button>
+				<button onClick="callPageForQuickMenu({'menuNm1':'교육생관리', 'menuNm2':'교육지원', 'menuNm3':'교육장비/교보재', 'title':'교육장비/교보재 신청', 'menuCd':'2023025', 'do&privacyYn':'N', 'menuPath':'/support/support/equipment/applyEquipment.do'});">교육장비/교보재신청</button>
 			</div>
 			<div class="offcanvas-body-top-menu" style="background-image: url('${contextRoot}/resources/ncoa/images/headerBackImg3.png');
 			">
