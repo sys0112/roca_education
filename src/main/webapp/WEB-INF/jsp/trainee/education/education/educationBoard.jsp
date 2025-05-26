@@ -133,7 +133,7 @@ $(document).ready(function() {
 	    ,callbackFunc : function() {
 	    	// 훈련명 조회
 		    //$('#educationBoard${boardInfo.boardGb}').find('#s_hunryeonChasu').setCommonCodeList({
-		    //    url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+		    //    url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
 		    //    ,valueField  : 'chasu'
 		    //    ,labelField  : 'hunryeonNm'
 		    //    ,s_year      : $('#educationBoard${boardInfo.boardGb}').find("#s_year").val()
@@ -154,7 +154,7 @@ $(document).ready(function() {
 	$('#educationBoard${boardInfo.boardGb}').find("#s_year").on("change", function(e) {
 		// 훈련명 select 설정
 	    $('#educationBoard${boardInfo.boardGb}').find('#s_hunryeonChasu').setCommonCodeList({
-	        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+	        url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
 	        ,valueField  : 'chasu'
 	        ,labelField  : 'hunryeonNm'
 	        ,s_year      : $('#educationBoard${boardInfo.boardGb}').find("#s_year").val()
@@ -165,7 +165,7 @@ $(document).ready(function() {
 	$('#educationBoard${boardInfo.boardGb}').find("#s_gwajeongGb").on("change", function(e) {
 		// 훈련명 select 설정
 	    $('#educationBoard${boardInfo.boardGb}').find('#s_hunryeonChasu').setCommonCodeList({
-	        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+	        url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
 	        ,valueField  : 'chasu'
 	        ,labelField  : 'hunryeonNm'
 	        ,s_year      : $('#educationBoard${boardInfo.boardGb}').find("#s_year").val()
@@ -404,7 +404,7 @@ var educationBoard${boardInfo.boardGb} = {
 	//---------------------------------------------------
 	selectList01 : function() {
 		var ajaxOption = {
-			url : contextRoot + "/education/education/education/educationBoard/selectBoardList.do",
+			url : contextRoot + "/trainee/education/education/educationBoard/selectBoardList.do",
 			data : {
 				s_boardGb		: "${boardInfo.boardGb}",
 				s_year			: $("#educationBoard${boardInfo.boardGb}").find("#s_year").val(),
@@ -512,7 +512,7 @@ var educationBoard${boardInfo.boardGb} = {
 					confirmModal.show("삭제확인", "해당 게시글을 삭제 하시겠습니까?");
 					$("#confirmModal").find(".confirm").off("click").on("click", function() {
 						var ajaxOption = {
-							url : contextRoot + "/education/education/education/educationBoard/deleteBoard.do",
+							url : contextRoot + "/trainee/education/education/educationBoard/deleteBoard.do",
 							data : educationBoard${boardInfo.boardGb}.grid01.data.items[activeRow],
 							success : educationBoard${boardInfo.boardGb}.deleteCallback01
 						};
@@ -523,7 +523,7 @@ var educationBoard${boardInfo.boardGb} = {
     			confirmModal.show("삭제확인", "해당 게시글을 삭제 하시겠습니까?");
     			$("#confirmModal").find(".confirm").off("click").on("click", function() {
     				var ajaxOption = {
-    					url : contextRoot + "/education/education/education/educationBoard/deleteBoard.do",
+    					url : contextRoot + "/trainee/education/education/educationBoard/deleteBoard.do",
     					data : educationBoard${boardInfo.boardGb}.grid01.data.items[activeRow],
     					success : educationBoard${boardInfo.boardGb}.deleteCallback01
     				};

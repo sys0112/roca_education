@@ -1,4 +1,4 @@
-package kr.mil.ncoa.cadet.education.education.service;
+package kr.mil.ncoa.trainee.education.education.service;
 
 import java.io.File;
 import java.util.HashMap;
@@ -25,7 +25,7 @@ import kr.mil.ncoa.common.vo.ReturnHashMap;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
-@Service("educationEducationBoardService")
+@Service("traineeEducationBoardService")
 public class EducationBoardService {
 
 	@Autowired
@@ -34,7 +34,7 @@ public class EducationBoardService {
     @Resource(name = "EgovFileMngService")
     private EgovFileMngService fileMngService;
 
-	private final String SQLNAMESPACE = "education.education.education.educationBoard.";
+	private final String SQLNAMESPACE = "trainee.education.education.educationBoard.";
 
 	// 교육게시판 정보 가져오기
 	public ReturnHashMap selectBoardInfo(ParamMap paramMap) {

@@ -266,7 +266,7 @@ var writeEducationBoard${boardInfo.boardGb}Modal = {
 	    var percent = $('.percent');
 
 		var ajaxReq = $.ajax({
-			url : contextRoot + "/education/education/education/educationBoard/uploadFile.do",
+			url : contextRoot + "/trainee/education/education/educationBoard/uploadFile.do",
 			processData : false,
 			contentType : false,
 			data : formData,
@@ -375,7 +375,7 @@ var writeEducationBoard${boardInfo.boardGb}Modal = {
 			data.push($('#writeEducationBoard${boardInfo.boardGb}Modal').find('#writeEducationBoardForm').serializeFormData());
 
 			var ajaxOption = {
-				url : contextRoot + "/education/education/education/educationBoard/saveBoard.do",
+				url : contextRoot + "/trainee/education/education/educationBoard/saveBoard.do",
 				data : {"dataList": JSON.stringify(data)},
 				success : writeEducationBoard${boardInfo.boardGb}Modal.saveCallback
 			};

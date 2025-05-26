@@ -1,4 +1,4 @@
-package kr.mil.ncoa.cadet.education.education.web;
+package kr.mil.ncoa.trainee.education.education.web;
 
 import java.util.List;
 import java.util.Map;
@@ -16,16 +16,16 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.multipart.MultipartFile;
 
 import egovframework.com.cmm.util.EgovUserDetailsHelper;
-import kr.mil.ncoa.cadet.education.education.service.EducationBoardService;
 import kr.mil.ncoa.common.service.CommonService;
 import kr.mil.ncoa.common.util.CommonUtil;
 import kr.mil.ncoa.common.vo.ParamMap;
 import kr.mil.ncoa.common.vo.ReturnHashMap;
+import kr.mil.ncoa.trainee.education.education.service.EducationBoardService;
 
 @Controller
 public class EducationBoardController {
 
-	@Resource(name = "educationEducationBoardService")
+	@Resource(name = "traineeEducationBoardService")
 	private EducationBoardService educationBoardService;
 
 	@Resource(name = "CommonService")
@@ -34,7 +34,7 @@ public class EducationBoardController {
 	static final String FILE_PATH = "educationBoard";
 
 	// 교육게시판 화면
-	@RequestMapping(value = {"/education/education/education/educationBoard.do"})
+	@RequestMapping(value = {"/trainee/education/education/educationBoard.do"})
 	public String dataroom(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
 		ReturnHashMap resultMap = new ReturnHashMap();
 		
@@ -55,11 +55,11 @@ public class EducationBoardController {
 		resultMap = educationBoardService.selectBoardInfo(paramMap);
 		model.addAttribute("boardInfo", resultMap);
 
-		return "/education/education/education/educationBoard";
+		return "/trainee/education/education/educationBoard";
 	}
 	
 	// 교육게시판 게시글 리스트 가져오기
-	@RequestMapping(value ="/education/education/education/educationBoard/selectBoardList.do")
+	@RequestMapping(value ="/trainee/education/education/educationBoard/selectBoardList.do")
 	public @ResponseBody ReturnHashMap selectBoardList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -77,7 +77,7 @@ public class EducationBoardController {
 	}
 	
 	// 교육게시판 게시글 상세내용 가져오기
-	@RequestMapping(value ="/education/education/education/educationBoard/selectBoardDetail.do")
+	@RequestMapping(value ="/trainee/education/education/educationBoard/selectBoardDetail.do")
 	public @ResponseBody ReturnHashMap selectBoardDetail(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -95,7 +95,7 @@ public class EducationBoardController {
 	}
 	
 	// 교육게시판 게시글 저장
-	@RequestMapping(value ="/education/education/education/educationBoard/saveBoard.do")
+	@RequestMapping(value ="/trainee/education/education/educationBoard/saveBoard.do")
 	public @ResponseBody ReturnHashMap saveBoard(List<Map<String, Object>> paramMapList) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -113,7 +113,7 @@ public class EducationBoardController {
 	}
 
 	// 교육게시판 게시글 삭제
-	@RequestMapping(value ="/education/education/education/educationBoard/deleteBoard.do")
+	@RequestMapping(value ="/trainee/education/education/educationBoard/deleteBoard.do")
 	public @ResponseBody ReturnHashMap deleteBoard(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -131,7 +131,7 @@ public class EducationBoardController {
 	}
 
 	// 파일 업로드
-	@PostMapping(value ="/education/education/education/educationBoard/uploadFile.do")
+	@PostMapping(value ="/trainee/education/education/educationBoard/uploadFile.do")
 	public @ResponseBody ReturnHashMap uploadFile(@RequestPart(value = "jsonData") Map<String, Object> paramMap,
 			                                      @RequestPart(value = "file", required = false) MultipartFile file) {
 		ReturnHashMap resultMap = new ReturnHashMap();

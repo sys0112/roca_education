@@ -142,7 +142,7 @@ var detailEducationBoard${boardInfo.boardGb}Modal = {
 	//---------------------------------------------------
 	selectDetail : function() {
 		var ajaxOption = {
-			url : contextRoot + "/education/education/education/educationBoard/selectBoardDetail.do",
+			url : contextRoot + "/trainee/education/education/educationBoard/selectBoardDetail.do",
 			data : detailEducationBoard${boardInfo.boardGb}Modal.paramItem,
 			success : detailEducationBoard${boardInfo.boardGb}Modal.selectDetailCallback
 		};
