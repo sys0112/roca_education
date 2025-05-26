@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
 
-<mapper namespace="assessment.trainee.grade.gradeRegistation">
+<mapper namespace="assessment.trainee.grade.registerGrade">
 	<!-- 대대별 담당교관 저장 -->
 	<update id="saveExcelData" parameterType="map">
 		<foreach collection="dataList" item="item" separator=" ">

@@ -27,13 +27,13 @@ import kr.mil.ncoa.common.vo.ReturnHashMap;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
-@Service("assessmentGradeRegistationService")
-public class GradeRegistationService {
+@Service("assessmentRegisterGradeService")
+public class RegisterGradeService {
 
 	@Autowired
 	private CommonDao commonDao;
 	
-	private final String SQLNAMESPACE = "assessment.trainee.grade.gradeRegistation.";
+	private final String SQLNAMESPACE = "assessment.trainee.grade.registerGrade.";
 	
 	// 엑셀 업로드
 	public ReturnHashMap uploadExcel(MultipartFile excelFile) {

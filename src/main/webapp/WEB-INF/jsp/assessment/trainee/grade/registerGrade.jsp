@@ -10,7 +10,7 @@
 	<fmt:formatDate value="${now}" pattern="yyyy-MM-dd"/>
 </c:set>
 
-<div class="page-content" id="assessmentGradeRegistation" style="padding: 0.25rem 3px 3px 3px">
+<div class="page-content" id="assessmentRegisterGrade" style="padding: 0.25rem 3px 3px 3px">
 	<!--breadcrumb-->
 	<div class="page-breadcrumb d-none d-sm-flex align-items-center mb-1">
 		<div class="">
@@ -48,10 +48,10 @@
 						<div class="col-sm text-end" id="rowCnt01">총 0 건</div>
 					</div>
 					<div class="row align-items-center mb-2">
-						<div class="col-sm d-flex" id="assessmentGradeRegistation-myContainer01">
-							<div id="assessmentGradeRegistation-myGrid01" class="slick-container alpine-theme"></div>
+						<div class="col-sm d-flex" id="assessmentRegisterGrade-myContainer01">
+							<div id="assessmentRegisterGrade-myGrid01" class="slick-container alpine-theme"></div>
 						</div>
-						<div id="assessmentGradeRegistation-pagination01" class="tui-pagination"></div>
+						<div id="assessmentRegisterGrade-pagination01" class="tui-pagination"></div>
 					</div>
 				</div>
 			</div>
@@ -59,7 +59,7 @@
 	</div>
 
 	<!-- 파일 선택 실행용-->
-	<input type="file" name="uploadFile" id="uploadFile" class="d-none" accept=".xls,.xlsx," onchange="assessmentGradeRegistation.uploadExcel();" />		
+	<input type="file" name="uploadFile" id="uploadFile" class="d-none" accept=".xls,.xlsx," onchange="assessmentRegisterGrade.uploadExcel();" />		
 </div>
 
 <script>
@@ -71,7 +71,7 @@ $(document).ready(function() {
 	//---------------------------------------------------
 	// 메뉴정보 설정
 	//---------------------------------------------------
-	assessmentGradeRegistation.menuInfo = ${menuInfo};
+	assessmentRegisterGrade.menuInfo = ${menuInfo};
 
 	//---------------------------------------------------
 	// input 포맷 설정
@@ -91,20 +91,20 @@ $(document).ready(function() {
 	//---------------------------------------------------
 	// 전체 그리드 초기화
 	//---------------------------------------------------
-	assessmentGradeRegistation.initGridAll();
+	assessmentRegisterGrade.initGridAll();
 
 	//---------------------------------------------------
 	// 이벤트 핸들러
 	//---------------------------------------------------
 
 	// 엑셀업로드
-	$('#assessmentGradeRegistation').find("#btnUploadExcel").on("click", function() {
-		assessmentGradeRegistation.uploadFile();
+	$('#assessmentRegisterGrade').find("#btnUploadExcel").on("click", function() {
+		assessmentRegisterGrade.uploadFile();
 	});
 	// 저장
-	$('#assessmentGradeRegistation').find("#btnSave02").on("click", function() {
+	$('#assessmentRegisterGrade').find("#btnSave02").on("click", function() {
 		// 입력기간 확인 및 함수실행
-		assessmentGradeRegistation.dataSave02();
+		assessmentRegisterGrade.dataSave02();
 	});
 
 	//---------------------------------------------------
@@ -116,7 +116,7 @@ $(document).ready(function() {
 //==================================================
 //페이지 인스턴스 변수 설정
 //==================================================
-var assessmentGradeRegistation = {
+var assessmentRegisterGrade = {
 	//---------------------------------------------------
 	// 페이지 변수
 	//---------------------------------------------------
@@ -140,18 +140,18 @@ var assessmentGradeRegistation = {
 	// 전체 그리드 초기화 
 	//---------------------------------------------------
 	initGridAll : function() {
-		assessmentGradeRegistation.initGrid01();
+		assessmentRegisterGrade.initGrid01();
 	},
 	
 	//---------------------------------------------------
 	// grid01, dataView01 초기화 
 	//---------------------------------------------------
 	initGrid01 : function() {
-		if (assessmentGradeRegistation.dataView01) assessmentGradeRegistation.dataView01.destroy();
-		if (assessmentGradeRegistation.grid01) assessmentGradeRegistation.grid01.destroy();
+		if (assessmentRegisterGrade.dataView01) assessmentRegisterGrade.dataView01.destroy();
+		if (assessmentRegisterGrade.grid01) assessmentRegisterGrade.grid01.destroy();
 
 
-		assessmentGradeRegistation.columns01 = [
+		assessmentRegisterGrade.columns01 = [
 		  	{id: "no"				,name: "No."							,field: "no"			,maxWidth:  40	,cssClass: "text-center",resizable: false	,sortable: false},
 		  	{id: "gwajeongGb"		,name: "과정구분"							,field: "gwajeongGb"	,minWidth: 120	,cssClass: ""			,resizable: true	,sortable: false},
 		  	{id: "sagwanNo"			,name: "후보생번호"						,field: "sagwanNo"		,minWidth: 120	,cssClass: ""			,resizable: true	,sortable: false},
@@ -169,12 +169,12 @@ var assessmentGradeRegistation = {
 	  	];
 
 		// instantiate SlickGrid and SlickDataView
-		assessmentGradeRegistation.dataView01 = new Slick.Data.DataView({ inlineFilters: true });
-		assessmentGradeRegistation.grid01 = new Slick.Grid("#assessmentGradeRegistation-myGrid01", assessmentGradeRegistation.dataView01, assessmentGradeRegistation.columns01, assessmentGradeRegistation.options01);
-		assessmentGradeRegistation.grid01.setSelectionModel(new Slick.RowSelectionModel({ selectActiveRow: false }));
+		assessmentRegisterGrade.dataView01 = new Slick.Data.DataView({ inlineFilters: true });
+		assessmentRegisterGrade.grid01 = new Slick.Grid("#assessmentRegisterGrade-myGrid01", assessmentRegisterGrade.dataView01, assessmentRegisterGrade.columns01, assessmentRegisterGrade.options01);
+		assessmentRegisterGrade.grid01.setSelectionModel(new Slick.RowSelectionModel({ selectActiveRow: false }));
 
-		assessmentGradeRegistation.resizer01 = new Slick.Plugins.Resizer({
-		 	container: '#assessmentGradeRegistation-myContainer01', // DOM element selector, can be an ID or a class name
+		assessmentRegisterGrade.resizer01 = new Slick.Plugins.Resizer({
+		 	container: '#assessmentRegisterGrade-myContainer01', // DOM element selector, can be an ID or a class name
 		
 		     // optionally define some padding and dimensions
 		     rightPadding: 0,    // defaults to 0
@@ -191,58 +191,58 @@ var assessmentGradeRegistation = {
 		 // for example if we pass only the height (as shown below), it will use a fixed height but will auto-resize only the width
 		 // { height: 300 }
 		);
-		assessmentGradeRegistation.grid01.registerPlugin(assessmentGradeRegistation.resizer01);
+		assessmentRegisterGrade.grid01.registerPlugin(assessmentRegisterGrade.resizer01);
 		
 	  	// 페이징 처리
-	    //assessmentGradeRegistation.pagination01 = new tui.Pagination('#assessmentGradeRegistation-pagination01', {
+	    //assessmentRegisterGrade.pagination01 = new tui.Pagination('#assessmentRegisterGrade-pagination01', {
 	    //    totalItems: 0,
 	    //    itemsPerPage: 20,
 	    //    visiblePages: 10,
 	    //});
-	    //assessmentGradeRegistation.dataView01.setPagingOptions({ pageSize: 20 });
-	    //assessmentGradeRegistation.pagination01.on('beforeMove', function(eventData) {
+	    //assessmentRegisterGrade.dataView01.setPagingOptions({ pageSize: 20 });
+	    //assessmentRegisterGrade.pagination01.on('beforeMove', function(eventData) {
 			// 변경사항 반영
-			//assessmentGradeRegistation.grid01.getEditController().commitCurrentEdit();
-			//assessmentGradeRegistation.dataView01.setPagingOptions({ pageNum: eventData.page - 1 });
+			//assessmentRegisterGrade.grid01.getEditController().commitCurrentEdit();
+			//assessmentRegisterGrade.dataView01.setPagingOptions({ pageNum: eventData.page - 1 });
 
 			// 체크박스 행 선택기 사용하는 경우 전체 선택행 선택해제
-			//assessmentGradeRegistation.grid01.setSelectedRows([]);
+			//assessmentRegisterGrade.grid01.setSelectedRows([]);
 	    //});
 		
 		// 총 건수 초기화
-	    $('#assessmentGradeRegistation').find('#rowCnt01').text("총 0 건");
+	    $('#assessmentRegisterGrade').find('#rowCnt01').text("총 0 건");
 	    
 		//---------------------------------------------------
 		// 그리드 이벤트 처리
 		//---------------------------------------------------
-		assessmentGradeRegistation.dataView01.onRowsOrCountChanged.subscribe(function (e, args) {
-			assessmentGradeRegistation.grid01.updateRowCount();
-			assessmentGradeRegistation.grid01.render();
+		assessmentRegisterGrade.dataView01.onRowsOrCountChanged.subscribe(function (e, args) {
+			assessmentRegisterGrade.grid01.updateRowCount();
+			assessmentRegisterGrade.grid01.render();
 			
 			// 총 건수 표시
-			$('#assessmentGradeRegistation').find('#rowCnt01').text("총 " + args.itemCount + " 건");
-			//assessmentGradeRegistation.pagination01.reset(args.itemCount);
+			$('#assessmentRegisterGrade').find('#rowCnt01').text("총 " + args.itemCount + " 건");
+			//assessmentRegisterGrade.pagination01.reset(args.itemCount);
 		});
 		
-		assessmentGradeRegistation.dataView01.onRowsChanged.subscribe(function (e, args) {
-			assessmentGradeRegistation.grid01.invalidateRows(args.rows);
-			assessmentGradeRegistation.grid01.render();
+		assessmentRegisterGrade.dataView01.onRowsChanged.subscribe(function (e, args) {
+			assessmentRegisterGrade.grid01.invalidateRows(args.rows);
+			assessmentRegisterGrade.grid01.render();
 		});
 		
-		assessmentGradeRegistation.grid01.onSort.subscribe(function (e, args) {
+		assessmentRegisterGrade.grid01.onSort.subscribe(function (e, args) {
 		    sortCol = args.sortCol.field;
 		    
 		 	// using native sort with comparer
-		    assessmentGradeRegistation.dataView01.sort(comparer, args.sortAsc);
+		    assessmentRegisterGrade.dataView01.sort(comparer, args.sortAsc);
 		 	// 첫 페이지로 이동
-			assessmentGradeRegistation.pagination01.movePageTo(1);
+			assessmentRegisterGrade.pagination01.movePageTo(1);
 		});
 
-		assessmentGradeRegistation.grid01.onCellChange.subscribe(function (e, args) {
+		assessmentRegisterGrade.grid01.onCellChange.subscribe(function (e, args) {
 			// 해당 Row의 stat="R" 이면 "U"로 변경
-			var activePage = assessmentGradeRegistation.pagination01.getCurrentPage();
-			var activeRow = assessmentGradeRegistation.grid01.activeRow + (assessmentGradeRegistation.pagination01._options.itemsPerPage * (assessmentGradeRegistation.pagination01.getCurrentPage() - 1));
-			if (args.item.stat == "R") assessmentGradeRegistation.dataView01.items[activeRow].stat = "U";
+			var activePage = assessmentRegisterGrade.pagination01.getCurrentPage();
+			var activeRow = assessmentRegisterGrade.grid01.activeRow + (assessmentRegisterGrade.pagination01._options.itemsPerPage * (assessmentRegisterGrade.pagination01.getCurrentPage() - 1));
+			if (args.item.stat == "R") assessmentRegisterGrade.dataView01.items[activeRow].stat = "U";
 			
 		});
 		
@@ -253,26 +253,26 @@ var assessmentGradeRegistation = {
 
 	selectList01 : function(resultList) {
 		// 그리드 초기화
-		assessmentGradeRegistation.initGrid01();
+		assessmentRegisterGrade.initGrid01();
 		
-		assessmentGradeRegistation.data01 = resultList;
+		assessmentRegisterGrade.data01 = resultList;
 		
 		// stat, id, No. 설정
 		for (var i = 0; i < resultList.length; i++){
-			assessmentGradeRegistation.data01[i].stat 	= "R";
-			assessmentGradeRegistation.data01[i].id 	= "id_" + i;
-			assessmentGradeRegistation.data01[i].no 	= i + 1;
-			assessmentGradeRegistation.data01[i].sort 	= (assessmentGradeRegistation.data01[i].sort) ? assessmentGradeRegistation.data01[i].sort + "" : "";	// 숫자형 컬럼값 문자형으로 변환
+			assessmentRegisterGrade.data01[i].stat 	= "R";
+			assessmentRegisterGrade.data01[i].id 	= "id_" + i;
+			assessmentRegisterGrade.data01[i].no 	= i + 1;
+			assessmentRegisterGrade.data01[i].sort 	= (assessmentRegisterGrade.data01[i].sort) ? assessmentRegisterGrade.data01[i].sort + "" : "";	// 숫자형 컬럼값 문자형으로 변환
 		}
-		assessmentGradeRegistation.dataView01.beginUpdate();
-		assessmentGradeRegistation.dataView01.setItems(assessmentGradeRegistation.data01);
-		assessmentGradeRegistation.dataView01.endUpdate();
+		assessmentRegisterGrade.dataView01.beginUpdate();
+		assessmentRegisterGrade.dataView01.setItems(assessmentRegisterGrade.data01);
+		assessmentRegisterGrade.dataView01.endUpdate();
 		
-		assessmentGradeRegistation.grid01.setFocus();
-		assessmentGradeRegistation.grid01.invalidate();
+		assessmentRegisterGrade.grid01.setFocus();
+		assessmentRegisterGrade.grid01.invalidate();
 		
 		// 첫번째 Row 선택
-		assessmentGradeRegistation.grid01.setActiveCell(0, 0);
+		assessmentRegisterGrade.grid01.setActiveCell(0, 0);
 	},
 	
 	//---------------------------------------------------
@@ -280,22 +280,22 @@ var assessmentGradeRegistation = {
 	//---------------------------------------------------
 	uploadFile : function() {
 		console.log("11111111111111111111111");
-		$("#assessmentGradeRegistation").find("#uploadFile").trigger("click");
+		$("#assessmentRegisterGrade").find("#uploadFile").trigger("click");
 	},
 	
 	//---------------------------------------------------
 	// 엑셀업로드
 	//---------------------------------------------------
 	uploadExcel : function() {
-		var activeRow = assessmentGradeRegistation.grid01.activeRow;		// 그리드01 현재 Row
-		var item = assessmentGradeRegistation.grid01.data.items[activeRow];
+		var activeRow = assessmentRegisterGrade.grid01.activeRow;		// 그리드01 현재 Row
+		var item = assessmentRegisterGrade.grid01.data.items[activeRow];
 		
 		var regexp = new RegExp("(.*?)\.(xls|xlsx$)");
 		var maxSize = 1048576*10; // 10MB
 		
 		var formData = new FormData();
 		var jsonData = item;
-		var inputFile = $("#assessmentGradeRegistation").find("#uploadFile");
+		var inputFile = $("#assessmentRegisterGrade").find("#uploadFile");
 		var files = inputFile[0].files;
 		
 		if (files.length == 0) return;
@@ -327,15 +327,15 @@ var assessmentGradeRegistation = {
 				// 결과 메시지 처리
 				if (responseData.resultCode == "0") {
 					alertModal.show("확인", responseData.resultMsg);
-					const mappedList = assessmentGradeRegistation.convertToMappedData(responseData.dataList);
-					assessmentGradeRegistation.selectList01(mappedList);
+					const mappedList = assessmentRegisterGrade.convertToMappedData(responseData.dataList);
+					assessmentRegisterGrade.selectList01(mappedList);
 					console.log(responseData.dataList);
 				} else {
 					dangerModal.show("확인", responseData.resultMsg);
 				}
 				
 				// 파일 초기화
-				$("#assessmentGradeRegistation").find("#uploadFile").val("");
+				$("#assessmentRegisterGrade").find("#uploadFile").val("");
 			}
 		});
 
@@ -376,9 +376,9 @@ var assessmentGradeRegistation = {
 	//---------------------------------------------------
 	dataSave02 : function() {
 		// 변경사항 반영
-		assessmentGradeRegistation.grid01.getEditController().commitCurrentEdit();
+		assessmentRegisterGrade.grid01.getEditController().commitCurrentEdit();
 		var data = [];
-		if (!assessmentGradeRegistation.checkValid01(data)) return;
+		if (!assessmentRegisterGrade.checkValid01(data)) return;
 		const countData = data.length;
 		if (countData == 0) {
 			warningModal.show("확인", "저장할 데이터가 없습니다.");
@@ -390,31 +390,31 @@ var assessmentGradeRegistation = {
 			var ajaxOption = {
 				url : contextRoot + "/assessment/trainee/grade/gradeRegistation/saveExcelData.do",
 				data : {"dataList": JSON.stringify(data)},
-				success : assessmentGradeRegistation.saveCallback02
+				success : assessmentRegisterGrade.saveCallback02
 			};
 			ajaxRequest(ajaxOption);
 		});
 	},
 	saveCallback02 : function(responseData) {
-		var activeRow01 = assessmentGradeRegistation.grid01.activeRow;
+		var activeRow01 = assessmentRegisterGrade.grid01.activeRow;
 		if (responseData.resultCode == "0") {
 			alertModal.show("확인", responseData.resultMsg);
 			// 저장 성공이므로 그리드 초기화
-			assessmentGradeRegistation.initGrid01();
+			assessmentRegisterGrade.initGrid01();
 		} else {
 			dangerModal.show("확인", responseData.resultMsg);
 		}
 	},
 	checkValid01 : function(data) {
-		var items = assessmentGradeRegistation.grid01.data.items;
+		var items = assessmentRegisterGrade.grid01.data.items;
 		if (items.length == 0){
 			warningModal.show("확인", "업로드된 데이터가 없습니다. 엑셀 파일을 먼저 업로드해 주세요.");
 			return false;
 		}
 
 		for (var i = 0; i < items.length; i++) {
-			assessmentGradeRegistation.grid01.scrollRowIntoView(items.length - 1);
-			assessmentGradeRegistation.grid01.setActiveCell(items.length - 1, 0);
+			assessmentRegisterGrade.grid01.scrollRowIntoView(items.length - 1);
+			assessmentRegisterGrade.grid01.setActiveCell(items.length - 1, 0);
 			data.push(items[i]);
 		}
 		

@@ -25,7 +25,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 import egovframework.com.cmm.util.EgovUserDetailsHelper;
 import egovframework.rte.psl.dataaccess.util.EgovMap;
-import kr.mil.ncoa.assessment.trainee.grade.service.GradeRegistationService;
+import kr.mil.ncoa.assessment.trainee.grade.service.RegisterGradeService;
 import kr.mil.ncoa.common.service.CommonService;
 import kr.mil.ncoa.common.util.CommonUtil;
 import kr.mil.ncoa.common.vo.ParamMap;
@@ -33,18 +33,18 @@ import kr.mil.ncoa.common.vo.ReturnHashMap;
 import lombok.extern.slf4j.Slf4j;
 
 @Controller
-public class GradeRegistationController {
+public class RegisterGradeController {
 	
 	@Resource(name = "CommonService")
 	private CommonService commonService;
 	
-	@Resource(name = "assessmentGradeRegistationService")
-	private GradeRegistationService gradeRegistationService;
+	@Resource(name = "assessmentRegisterGradeService")
+	private RegisterGradeService gradeRegistationService;
 	
 	private EgovExcelService egovExcelService;
 	
 	// 성적등록 화면
-	@RequestMapping(value ="/assessment/trainee/grade/gradeRegistation.do")
+	@RequestMapping(value ="/assessment/trainee/grade/registerGrade.do")
 	public String GradeRegistation(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
 		// 사용자권한 처리
 		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
@@ -59,11 +59,11 @@ public class GradeRegistationController {
 		// 메뉴정보
 		model.addAttribute("menuInfo", CommonUtil.convertMapToJson( paramMap.getMap() ));
         
-        return "assessment/trainee/grade/gradeRegistation";
+        return "assessment/trainee/grade/registerGrade";
     }
 	
 	// 엑셀 업로드
-	@PostMapping(value ="/assessment/trainee/grade/gradeRegistation/uploadExcel.do")
+	@PostMapping(value ="/assessment/trainee/grade/registerGrade/uploadExcel.do")
 	public @ResponseBody ReturnHashMap uploadExcel(@RequestPart(value = "file", required = false) MultipartFile file) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -79,7 +79,7 @@ public class GradeRegistationController {
 	}
 	
 	// 대대별 담당교관 목록 저장 
-	@RequestMapping(value ="/assessment/trainee/grade/gradeRegistation/saveExcelData.do")
+	@RequestMapping(value ="/assessment/trainee/grade/registerGrade/saveExcelData.do")
 	public @ResponseBody ReturnHashMap saveExcelData(List<Map<String, Object>> paramMapList) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
