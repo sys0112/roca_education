@@ -1,94 +1,95 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
 
-<mapper namespace="education.education.training.statusEnlistTraining">
+<mapper namespace="cadet.education.training.battleSchedule">
 
-	<!-- 권역별 입영훈련 인원현황 리스트 가져오기 -->
-	<select id="selectAreaTotalList" parameterType="map" resultType="egovMap">
-		select HI.NYEONDO
-			  ,HI.GWAJEONG_GB
-			  ,HI.JO_GB
-			  ,HI.HAKNYEON
-		      ,LPAD(HI.BIGO, 5, '0') as BIGO
-		      ,HI.CHASU
-		      ,HI.HUNRYEON_NM
-		      ,HI.HUNRYEON_GWAJEONG
-		      ,R.GWONYEOK_GB
-		      ,(select CODE_NM
-		          from CS_COMMON_C
-		         where DAE_CD = 'RA010'
-		           and SO_CD = R.GWONYEOK_GB) as GWONYEOK_NM
-		      ,count(*) as A_INWON
-		      ,count(decode(HJ.SEX_CD, '1', A.HAKBEON, null)) as M_INWON
-		      ,count(decode(HJ.SEX_CD, '2', A.HAKBEON, null)) as W_INWON
+	<!-- 전투편성표 리스트 가져오기 -->
+	<select id="selectBattleScheduleList" parameterType="map" resultType="egovMap">
+		select A.PS_DAEDAE
+		      ,A.PS_JUNGDAE
+		      ,A.PS_SODAE
+		      ,A.PS_BUNDAE
+		      ,C.PS_DAEDAE_NM ||
+		       chr(13) || C.D_USER_NM ||
+		       chr(13) || chr(13) || '총원 : ' || count(*) OVER(PARTITION by A.PS_DAEDAE) || '명' ||
+		       ' / 남 : ' || count(decode(B.SEX_CD, '1', A.HAKBEON, null)) OVER(PARTITION by A.PS_DAEDAE) || '명' ||
+		       ' / 여 : ' || count(decode(B.SEX_CD, '2', A.HAKBEON, null)) OVER(PARTITION by A.PS_DAEDAE) || '명' as PS_DAEDAE_NM
+		      ,C.PS_JUNGDAE_NM ||
+		       chr(13) || '총원 : ' || count(*) OVER(PARTITION by A.PS_DAEDAE, A.PS_JUNGDAE) || '명' ||
+		       ' / 남 : ' || count(decode(B.SEX_CD, '1', A.HAKBEON, null)) OVER(PARTITION by A.PS_DAEDAE, A.PS_JUNGDAE) || '명' ||
+		       ' / 여 : ' || count(decode(B.SEX_CD, '2', A.HAKBEON, null)) OVER(PARTITION by A.PS_DAEDAE, A.PS_JUNGDAE) || '명' as PS_JUNGDAE_NM
+		      ,C.PS_SODAE_NM || ' (' ||
+		       count(*) OVER(PARTITION by A.PS_JUNGDAE, A.PS_SODAE) || '명)' as PS_SODAE_NM
+		      ,C.PS_BUNDAE_NM || chr(13) || '(' ||
+		       count(*) OVER(PARTITION by A.PS_JUNGDAE, A.PS_SODAE, A.PS_BUNDAE) || '명)' ||
+		       chr(13) || '남 : ' || count(decode(B.SEX_CD, '1', A.HAKBEON, null)) OVER(PARTITION by A.PS_JUNGDAE, A.PS_SODAE, A.PS_BUNDAE) || '명' ||
+		       chr(13) || '여 : ' || count(decode(B.SEX_CD, '2', A.HAKBEON, null)) OVER(PARTITION by A.PS_JUNGDAE, A.PS_SODAE, A.PS_BUNDAE) || '명' as PS_BUNDAE_NM
+		      ,B.SEX_CD
+		      ,A.GYOBEON
+		      ,B.KNAME
+		      ,LPAD(ROW_NUMBER() OVER(PARTITION by A.PS_DAEDAE, A.PS_JUNGDAE, A.PS_SODAE, A.PS_BUNDAE order by A.GYOBEON), 5, '0') as BUNDAE_SEQ
 		  from AA_HUNRYEON_DAESANG_M A
-		      ,AA_HUNRYEON_ILJEONG_M HI
-		      ,RA_HAKGUNDAN_M R
-		      ,DC_HAKJEOK_M HJ
+		      ,DC_HAKJEOK_M B
+		      ,(select D1.DAEDAE_CD as PS_BUNDAE
+		              ,D1.DAEDAE_NM as PS_BUNDAE_NM
+		              ,D2.DAEDAE_CD as PS_SODAE
+		              ,D2.DAEDAE_NM as PS_SODAE_NM
+		              ,D3.DAEDAE_CD as PS_JUNGDAE
+		              ,D3.DAEDAE_NM as PS_JUNGDAE_NM
+		              ,D4.DAEDAE_CD as PS_DAEDAE
+		              ,D4.DAEDAE_NM as PS_DAEDAE_NM
+		              ,DM.USER_NM as D_USER_NM
+		          from AA_DAEDAE_M D1
+		              ,AA_DAEDAE_M D2
+		              ,AA_DAEDAE_M D3
+		              ,AA_DAEDAE_M D4
+		              ,(select A.NYEONDO, A.GWAJEONG_GB, A.CHASU, DAEDAE_CD
+		                      ,trim((select CODE_NM
+		                               from CS_COMMON_C
+		                              where DAE_CD = 'CS020'
+		                                and SO_CD = B.GYEGEUP_CD) || ' ' || USER_NM) as USER_NM
+		                  from AA_DAEDAE_USER_M A
+		                      ,CS_USER_M B
+		                 where A.USER_ID = B.USER_ID
+		                   and A.USER_GB = '20'
+		                   and A.NYEONDO = #{s_year}
+		                   and A.GWAJEONG_GB = #{s_gwajeongGb}
+		                   and A.CHASU = #{s_chasu}) DM
+		         where 1 = 1
+		           and D1.NYEONDO = D2.NYEONDO
+		           and D1.GWAJEONG_GB = D2.GWAJEONG_GB
+		           and D1.CHASU = D2.CHASU
+		           and D1.HIGH_CD = D2.DAEDAE_CD
+		           and D2.NYEONDO = D3.NYEONDO
+		           and D2.GWAJEONG_GB = D3.GWAJEONG_GB
+		           and D2.CHASU = D3.CHASU
+		           and D2.HIGH_CD = D3.DAEDAE_CD
+		           and D3.NYEONDO = D4.NYEONDO
+		           and D3.GWAJEONG_GB = D4.GWAJEONG_GB
+		           and D3.CHASU = D4.CHASU
+		           and D3.HIGH_CD = D4.DAEDAE_CD
+		           and D4.NYEONDO = DM.NYEONDO(+)
+		           and D4.GWAJEONG_GB = DM.GWAJEONG_GB(+)
+		           and D4.CHASU = DM.CHASU(+)
+		           and D4.DAEDAE_CD = DM.DAEDAE_CD(+)
+		           and D1.NYEONDO = #{s_year}
+		           and D1.GWAJEONG_GB = #{s_gwajeongGb}
+		           and D1.CHASU = #{s_chasu}
+		           and D1.DAEDAE_GB = '04'
+		           and D4.DAEDAE_CD = #{s_psDaedae}) C
 		 where 1 = 1
-		   and A.HAKGUNDAN_CD = R.HAKGUNDAN_CD
-		   and A.NYEONDO = HI.NYEONDO
-		   and A.GWAJEONG_GB = HI.GWAJEONG_GB
-		   and A.CHASU = HI.CHASU
-		   and A.HAKBEON = HJ.HAKBEON
-		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
-		   and HI.NYEONDO = #{s_year}
-		</if>
-		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
-		   and HI.GWAJEONG_GB = #{s_gwajeongGb}
-		</if>
-		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonGb)">
-		   and HI.HUNRYEON_GB = #{s_hunryeonGb}
-		</if>
+		   and A.HAKBEON = B.HAKBEON
+		   and A.PS_DAEDAE = C.PS_DAEDAE
+		   and A.PS_JUNGDAE = C.PS_JUNGDAE
+		   and A.PS_SODAE = C.PS_SODAE
+		   and A.PS_BUNDAE = C.PS_BUNDAE
+		   and A.NYEONDO = #{s_chasu}
+		   and A.GWAJEONG_GB = #{s_gwajeongGb}
+		   and A.CHASU = #{s_chasu}
 		   and A.DS_IPGYO_YN = 'Y'
-		group by HI.NYEONDO, HI.GWAJEONG_GB, HI.HAKNYEON, HI.JO_GB,
-			     LPAD(HI.BIGO, 5, '0'), HI.CHASU,
-				 HI.HUNRYEON_NM, HI.HUNRYEON_GWAJEONG, R.GWONYEOK_GB
+		   and A.PS_DAEDAE = #{s_psDaedae}
 	</select>
 	
-	<!-- 학군단 입영훈련 인원현황 리스트 가져오기 -->
-	<select id="selectRntcTotalList" parameterType="map" resultType="egovMap">
-		select HI.NYEONDO
-			  ,HI.GWAJEONG_GB
-			  ,HI.JO_GB
-			  ,HI.HAKNYEON
-		      ,LPAD(HI.BIGO, 5, '0') as BIGO
-		      ,HI.CHASU
-		      ,HI.HUNRYEON_NM
-		      ,HI.HUNRYEON_GWAJEONG
-		      ,A.HAKGUNDAN_CD
-		      ,R.HAKGUNDAN_NM
-		      ,count(*) as A_INWON
-		      ,count(decode(HJ.SEX_CD, '1', A.HAKBEON, null)) as M_INWON
-		      ,count(decode(HJ.SEX_CD, '2', A.HAKBEON, null)) as W_INWON
-		  from AA_HUNRYEON_DAESANG_M A
-		      ,AA_HUNRYEON_ILJEONG_M HI
-		      ,RA_HAKGUNDAN_M R
-		      ,DC_HAKJEOK_M HJ
-		 where 1 = 1
-		   and A.HAKGUNDAN_CD = R.HAKGUNDAN_CD
-		   and A.NYEONDO = HI.NYEONDO
-		   and A.GWAJEONG_GB = HI.GWAJEONG_GB
-		   and A.CHASU = HI.CHASU
-		   and A.HAKBEON = HJ.HAKBEON
-		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
-		   and HI.NYEONDO = #{s_year}
-		</if>
-		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
-		   and HI.GWAJEONG_GB = #{s_gwajeongGb}
-		</if>
-		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonGb)">
-		   and HI.HUNRYEON_GB = #{s_hunryeonGb}
-		</if>
-		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwonyeokGb)">
-		   and R.GWONYEOK_GB = #{s_gwonyeokGb}
-		</if>
-		   and A.DS_IPGYO_YN = 'Y'
-		group by HI.NYEONDO, HI.GWAJEONG_GB, HI.HAKNYEON, HI.JO_GB,
-			     LPAD(HI.BIGO, 5, '0'), HI.CHASU,
-				 HI.HUNRYEON_NM, HI.HUNRYEON_GWAJEONG,
-				 A.HAKGUNDAN_CD, R.HAKGUNDAN_NM
-	</select>	
 	
 	
 	

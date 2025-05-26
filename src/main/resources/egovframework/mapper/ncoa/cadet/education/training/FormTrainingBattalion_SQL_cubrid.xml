@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
 
-<mapper namespace="education.education.training.formTrainingBattalion">
+<mapper namespace="cadet.education.training.formTrainingBattalion">
 
 	<!-- 대대/중대 편성현황 가져오기 -->
 	<select id="selectSituationList" parameterType="map" resultType="egovMap">

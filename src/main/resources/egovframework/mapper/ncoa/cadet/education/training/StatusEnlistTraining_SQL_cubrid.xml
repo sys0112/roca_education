@@ -1,94 +1,94 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
 
-<mapper namespace="education.education.status.classTrainingCompletion">
+<mapper namespace="cadet.education.training.statusEnlistTraining">
 
-	<!-- 학군사관 훈련현황 가져오기 -->
-	<select id="selectStatusList" parameterType="map" resultType="egovMap">
-		select HAKBEON
-		      ,SAGWAN_NO
-		      ,KNAME
-		      ,GISU
-		      ,SEONBAL_GISU
-		      ,HAKGUNDAN_CD
-		      ,HAKGUNDAN_NM
-		      ,GWONYEOK_GB
-		      ,CS.CODE_NM as GWONYEOK_NM
-		      ,HAKJEOKSANGTAE
+	<!-- 권역별 입영훈련 인원현황 리스트 가져오기 -->
+	<select id="selectAreaTotalList" parameterType="map" resultType="egovMap">
+		select HI.NYEONDO
+			  ,HI.GWAJEONG_GB
+			  ,HI.JO_GB
+			  ,HI.HAKNYEON
+		      ,LPAD(HI.BIGO, 5, '0') as BIGO
+		      ,HI.CHASU
+		      ,HI.HUNRYEON_NM
+		      ,HI.HUNRYEON_GWAJEONG
+		      ,R.GWONYEOK_GB
 		      ,(select CODE_NM
 		          from CS_COMMON_C
-		         where DAE_CD = 'DC060'
-		           and SO_CD = HAKJEOKSANGTAE) as HAKJEOKSANGTAE_NM
-		      ,SEX_CD
-		      ,(select CODE_YAKEO_NM
-		          from CS_COMMON_C
-		         where DAE_CD = 'CS180'
-		           and SO_CD = SEX_CD) as SEX_NM
-		      ,TRUNC(GICHO_ST / 10, 0) as GICHO_ST_ORG
-		      ,TRUNC(GYONAE_31 / 10, 0) as GYONAE_31_ORG
-		      ,TRUNC(GYONAE_32 / 10, 0) as GYONAE_32_ORG
-		      ,TRUNC(GYONAE_41 / 10, 0) as GYONAE_41_ORG
-		      ,TRUNC(GYONAE_42 / 10, 0) as GYONAE_42_ORG
-		      ,TRUNC(JEONTOO / 10, 0) as JEONTOO_ORG
-		      ,TRUNC(YAJEON / 10, 0) as YAJEON_ORG
-		      ,decode(GICHO_ST, 10, '○', 1, '△', 'X') as GICHO_ST
-		      ,decode(GYONAE_31, 10, '○', 1, '△', 'X') as GYONAE_31
-		      ,decode(GYONAE_32, 10, '○', 1, '△', 'X') as GYONAE_32
-		      ,decode(GYONAE_41, 10, '○', 1, '△', 'X') as GYONAE_41
-		      ,decode(GYONAE_42, 10, '○', 1, '△', 'X') as GYONAE_42
-		      ,decode(JEONTOO, 10, '○', 1, '△', 'X') as JEONTOO
-		      ,decode(YAJEON, 10, '○', 1, '△', 'X') as YAJEON
-		      ,nvl(GICHO_ST, 0) + nvl(GYONAE_31, 0) + nvl(GYONAE_32, 0) +
-		       nvl(GYONAE_41, 0) + nvl(GYONAE_42, 0) + nvl(JEONTOO, 0) + nvl(YAJEON, 0) as TOTAL_CNT
-		      ,1 as INWON
-		  from (select HJ.HAKBEON
-		              ,HJ.SAGWAN_NO
-		              ,HJ.KNAME
-		              ,HJ.GISU
-		              ,HJ.SEONBAL_GISU
-		              ,HJ.HAKGUNDAN_CD
-		              ,RA.HAKGUNDAN_NM
-		              ,RA.GWONYEOK_GB
-		              ,RA.SORT_NUM
-		              ,HJ.HAKJEOKSANGTAE
-		              ,HJ.SEX_CD
-		              ,nvl(max(decode(HUNRYEON_GWAJEONG, '10', HUNRYEON_SANGTAE)), 0) as GICHO_ST
-		              ,nvl(max(decode(HUNRYEON_GWAJEONG, '211', HUNRYEON_SANGTAE)), 0) as GYONAE_31
-		              ,nvl(max(decode(HUNRYEON_GWAJEONG, '212', HUNRYEON_SANGTAE)), 0) as GYONAE_32
-		              ,nvl(max(decode(HUNRYEON_GWAJEONG, '221', HUNRYEON_SANGTAE)), 0) as GYONAE_41
-		              ,nvl(max(decode(HUNRYEON_GWAJEONG, '221', HUNRYEON_SANGTAE)), 0) as GYONAE_42
-		              ,nvl(max(decode(HUNRYEON_GWAJEONG, '31', HUNRYEON_SANGTAE)), 0) as JEONTOO
-		              ,nvl(max(decode(HUNRYEON_GWAJEONG, '32', HUNRYEON_SANGTAE)), 0) as YAJEON
-		          from DC_HAKJEOK_M HJ
-		              ,AA_HUNRYEON_ISU_M HI
-		              ,RA_HAKGUNDAN_M RA
-		         where 1 = 1
-		           and HJ.HAKBEON = HI.HAKBEON(+)
-		           and HJ.HAKGUNDAN_CD = RA.HAKGUNDAN_CD
-		           and HJ.GWAJEONG_GB = '111'
-		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gisu)">
-		           and HJ.GISU = #{s_gisu}
-		</if>
-		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hakjeoksangtae)">
-		           and instr(#{s_hakjeoksangtae}, HJ.HAKJEOKSANGTAE) > 0
-		</if>
-		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwonyeokGb)">
-		           and RA.GWONYEOK_GB = #{s_gwonyeokGb}
-		</if>
-		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hakgundanCd)">
-		           and HJ.HAKGUNDAN_CD = #{s_hakgundanCd}
-		</if>
-		        group by HJ.HAKBEON)
-		      ,CS_COMMON_C CS
+		         where DAE_CD = 'RA010'
+		           and SO_CD = R.GWONYEOK_GB) as GWONYEOK_NM
+		      ,count(*) as A_INWON
+		      ,count(decode(HJ.SEX_CD, '1', A.HAKBEON, null)) as M_INWON
+		      ,count(decode(HJ.SEX_CD, '2', A.HAKBEON, null)) as W_INWON
+		  from AA_HUNRYEON_DAESANG_M A
+		      ,AA_HUNRYEON_ILJEONG_M HI
+		      ,RA_HAKGUNDAN_M R
+		      ,DC_HAKJEOK_M HJ
 		 where 1 = 1
-		   and CS.DAE_CD = 'RA010'
-		   and CS.SO_CD = GWONYEOK_GB
-		order by CS.SORT
-				,GWONYEOK_GB
-		        ,SORT_NUM
-		        ,SAGWAN_NO
+		   and A.HAKGUNDAN_CD = R.HAKGUNDAN_CD
+		   and A.NYEONDO = HI.NYEONDO
+		   and A.GWAJEONG_GB = HI.GWAJEONG_GB
+		   and A.CHASU = HI.CHASU
+		   and A.HAKBEON = HJ.HAKBEON
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
+		   and HI.NYEONDO = #{s_year}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+		   and HI.GWAJEONG_GB = #{s_gwajeongGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonGb)">
+		   and HI.HUNRYEON_GB = #{s_hunryeonGb}
+		</if>
+		   and A.DS_IPGYO_YN = 'Y'
+		group by HI.NYEONDO, HI.GWAJEONG_GB, HI.HAKNYEON, HI.JO_GB,
+			     LPAD(HI.BIGO, 5, '0'), HI.CHASU,
+				 HI.HUNRYEON_NM, HI.HUNRYEON_GWAJEONG, R.GWONYEOK_GB
 	</select>
 	
+	<!-- 학군단 입영훈련 인원현황 리스트 가져오기 -->
+	<select id="selectRntcTotalList" parameterType="map" resultType="egovMap">
+		select HI.NYEONDO
+			  ,HI.GWAJEONG_GB
+			  ,HI.JO_GB
+			  ,HI.HAKNYEON
+		      ,LPAD(HI.BIGO, 5, '0') as BIGO
+		      ,HI.CHASU
+		      ,HI.HUNRYEON_NM
+		      ,HI.HUNRYEON_GWAJEONG
+		      ,A.HAKGUNDAN_CD
+		      ,R.HAKGUNDAN_NM
+		      ,count(*) as A_INWON
+		      ,count(decode(HJ.SEX_CD, '1', A.HAKBEON, null)) as M_INWON
+		      ,count(decode(HJ.SEX_CD, '2', A.HAKBEON, null)) as W_INWON
+		  from AA_HUNRYEON_DAESANG_M A
+		      ,AA_HUNRYEON_ILJEONG_M HI
+		      ,RA_HAKGUNDAN_M R
+		      ,DC_HAKJEOK_M HJ
+		 where 1 = 1
+		   and A.HAKGUNDAN_CD = R.HAKGUNDAN_CD
+		   and A.NYEONDO = HI.NYEONDO
+		   and A.GWAJEONG_GB = HI.GWAJEONG_GB
+		   and A.CHASU = HI.CHASU
+		   and A.HAKBEON = HJ.HAKBEON
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
+		   and HI.NYEONDO = #{s_year}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+		   and HI.GWAJEONG_GB = #{s_gwajeongGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonGb)">
+		   and HI.HUNRYEON_GB = #{s_hunryeonGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwonyeokGb)">
+		   and R.GWONYEOK_GB = #{s_gwonyeokGb}
+		</if>
+		   and A.DS_IPGYO_YN = 'Y'
+		group by HI.NYEONDO, HI.GWAJEONG_GB, HI.HAKNYEON, HI.JO_GB,
+			     LPAD(HI.BIGO, 5, '0'), HI.CHASU,
+				 HI.HUNRYEON_NM, HI.HUNRYEON_GWAJEONG,
+				 A.HAKGUNDAN_CD, R.HAKGUNDAN_NM
+	</select>	
 	
 	
 	

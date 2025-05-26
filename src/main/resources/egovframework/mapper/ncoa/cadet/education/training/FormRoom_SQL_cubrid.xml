@@ -1,94 +1,118 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
 
-<mapper namespace="education.education.training.battleSchedule">
+<mapper namespace="cadet.education.training.formRoom">
 
-	<!-- 전투편성표 리스트 가져오기 -->
-	<select id="selectBattleScheduleList" parameterType="map" resultType="egovMap">
-		select A.PS_DAEDAE
-		      ,A.PS_JUNGDAE
-		      ,A.PS_SODAE
-		      ,A.PS_BUNDAE
-		      ,C.PS_DAEDAE_NM ||
-		       chr(13) || C.D_USER_NM ||
-		       chr(13) || chr(13) || '총원 : ' || count(*) OVER(PARTITION by A.PS_DAEDAE) || '명' ||
-		       ' / 남 : ' || count(decode(B.SEX_CD, '1', A.HAKBEON, null)) OVER(PARTITION by A.PS_DAEDAE) || '명' ||
-		       ' / 여 : ' || count(decode(B.SEX_CD, '2', A.HAKBEON, null)) OVER(PARTITION by A.PS_DAEDAE) || '명' as PS_DAEDAE_NM
-		      ,C.PS_JUNGDAE_NM ||
-		       chr(13) || '총원 : ' || count(*) OVER(PARTITION by A.PS_DAEDAE, A.PS_JUNGDAE) || '명' ||
-		       ' / 남 : ' || count(decode(B.SEX_CD, '1', A.HAKBEON, null)) OVER(PARTITION by A.PS_DAEDAE, A.PS_JUNGDAE) || '명' ||
-		       ' / 여 : ' || count(decode(B.SEX_CD, '2', A.HAKBEON, null)) OVER(PARTITION by A.PS_DAEDAE, A.PS_JUNGDAE) || '명' as PS_JUNGDAE_NM
-		      ,C.PS_SODAE_NM || ' (' ||
-		       count(*) OVER(PARTITION by A.PS_JUNGDAE, A.PS_SODAE) || '명)' as PS_SODAE_NM
-		      ,C.PS_BUNDAE_NM || chr(13) || '(' ||
-		       count(*) OVER(PARTITION by A.PS_JUNGDAE, A.PS_SODAE, A.PS_BUNDAE) || '명)' ||
-		       chr(13) || '남 : ' || count(decode(B.SEX_CD, '1', A.HAKBEON, null)) OVER(PARTITION by A.PS_JUNGDAE, A.PS_SODAE, A.PS_BUNDAE) || '명' ||
-		       chr(13) || '여 : ' || count(decode(B.SEX_CD, '2', A.HAKBEON, null)) OVER(PARTITION by A.PS_JUNGDAE, A.PS_SODAE, A.PS_BUNDAE) || '명' as PS_BUNDAE_NM
-		      ,B.SEX_CD
-		      ,A.GYOBEON
-		      ,B.KNAME
-		      ,LPAD(ROW_NUMBER() OVER(PARTITION by A.PS_DAEDAE, A.PS_JUNGDAE, A.PS_SODAE, A.PS_BUNDAE order by A.GYOBEON), 5, '0') as BUNDAE_SEQ
-		  from AA_HUNRYEON_DAESANG_M A
-		      ,DC_HAKJEOK_M B
-		      ,(select D1.DAEDAE_CD as PS_BUNDAE
-		              ,D1.DAEDAE_NM as PS_BUNDAE_NM
-		              ,D2.DAEDAE_CD as PS_SODAE
-		              ,D2.DAEDAE_NM as PS_SODAE_NM
-		              ,D3.DAEDAE_CD as PS_JUNGDAE
-		              ,D3.DAEDAE_NM as PS_JUNGDAE_NM
-		              ,D4.DAEDAE_CD as PS_DAEDAE
-		              ,D4.DAEDAE_NM as PS_DAEDAE_NM
-		              ,DM.USER_NM as D_USER_NM
-		          from AA_DAEDAE_M D1
-		              ,AA_DAEDAE_M D2
-		              ,AA_DAEDAE_M D3
-		              ,AA_DAEDAE_M D4
-		              ,(select A.NYEONDO, A.GWAJEONG_GB, A.CHASU, DAEDAE_CD
-		                      ,trim((select CODE_NM
-		                               from CS_COMMON_C
-		                              where DAE_CD = 'CS020'
-		                                and SO_CD = B.GYEGEUP_CD) || ' ' || USER_NM) as USER_NM
-		                  from AA_DAEDAE_USER_M A
-		                      ,CS_USER_M B
-		                 where A.USER_ID = B.USER_ID
-		                   and A.USER_GB = '20'
-		                   and A.NYEONDO = #{s_year}
-		                   and A.GWAJEONG_GB = #{s_gwajeongGb}
-		                   and A.CHASU = #{s_chasu}) DM
-		         where 1 = 1
-		           and D1.NYEONDO = D2.NYEONDO
-		           and D1.GWAJEONG_GB = D2.GWAJEONG_GB
-		           and D1.CHASU = D2.CHASU
-		           and D1.HIGH_CD = D2.DAEDAE_CD
-		           and D2.NYEONDO = D3.NYEONDO
-		           and D2.GWAJEONG_GB = D3.GWAJEONG_GB
-		           and D2.CHASU = D3.CHASU
-		           and D2.HIGH_CD = D3.DAEDAE_CD
-		           and D3.NYEONDO = D4.NYEONDO
-		           and D3.GWAJEONG_GB = D4.GWAJEONG_GB
-		           and D3.CHASU = D4.CHASU
-		           and D3.HIGH_CD = D4.DAEDAE_CD
-		           and D4.NYEONDO = DM.NYEONDO(+)
-		           and D4.GWAJEONG_GB = DM.GWAJEONG_GB(+)
-		           and D4.CHASU = DM.CHASU(+)
-		           and D4.DAEDAE_CD = DM.DAEDAE_CD(+)
-		           and D1.NYEONDO = #{s_year}
-		           and D1.GWAJEONG_GB = #{s_gwajeongGb}
-		           and D1.CHASU = #{s_chasu}
-		           and D1.DAEDAE_GB = '04'
-		           and D4.DAEDAE_CD = #{s_psDaedae}) C
+	<!-- 생활관 편성현황 리스트 가져오기 -->
+	<select id="selectRoomList" parameterType="map" resultType="egovMap">
+		select HD.NYEONDO
+		      ,HD.GWAJEONG_GB
+		      ,HD.CHASU
+		      ,HD.PS_DAEDAE
+		      ,DD.DAEDAE_NM as PS_DAEDAE_NM
+		      ,HD.PS_JUNGDAE
+		      ,JD.DAEDAE_NM as PS_JUNGDAE_NM
+		      ,HD.PS_SODAE
+		      ,SD.DAEDAE_NM as PS_SODAE_NM
+		      ,HD.PS_BUNDAE
+		      ,BD.DAEDAE_NM as PS_BUNDAE_NM
+		      ,HD.PS_GWAN
+		      ,(select CODE_NM
+		          from CS_COMMON_C
+		         where DAE_CD = 'EE090'
+		           and SO_CD = HD.PS_GWAN) as PS_GWAN_NM
+		      ,HJ.HAKBEON
+		      ,HJ.SAGWAN_NO
+		      ,HJ.KNAME
+		      ,HJ.HAKNYEON
+		      ,HJ.GISU
+		      ,HJ.SEX_CD
+		      ,HJ.CHONG_H_GB
+		      ,HJ.CHONG_H_VALUE
+		      ,HJ.CHONG_V_GB
+		      ,HJ.CHONG_V_VALUE
+		      ,HJ.CHONG_LAST_DT
+		      ,HJ.CHONG_LAST_ID
+		      ,HJ.CHONGBEON
+		      ,HD.GYOBEON
+		      ,(select CODE_NM
+		          from CS_COMMON_C
+		         where DAE_CD = 'CS180'
+		           and SO_CD = HJ.SEX_CD) as SEX_NM
+		      ,DU.USER_ID
+		      ,(select USER_NM from CS_USER_M where USER_ID = DU.USER_ID ) as USER_NM
+		      ,D.HAKGUNDAN_NM
+		      ,case when ::option.S_SORT_GB = '1' then ROW_NUMBER() OVER(order by HD.PS_DAEDAE, HD.PS_JUNGDAE, HD.PS_SODAE, HD.PS_BUNDAE, HD.GYOBEON)
+		      		when ::option.S_SORT_GB = '3' then ROW_NUMBER() OVER(order by HD.PS_DAEDAE, HD.GYOBEON)
+		      		else ROW_NUMBER() OVER(order by HJ.HAKGUNDAN_CD, HJ.SAGWAN_NO)
+		       end as SORT_GB
+		  from AA_HUNRYEON_DAESANG_M HD
+		      ,DC_HAKJEOK_M HJ
+		      ,RA_HAKGUNDAN_M D
+		      ,AA_DAEDAE_USER_M DU
+		      ,AA_DAEDAE_M DD
+		      ,AA_DAEDAE_M JD
+		      ,AA_DAEDAE_M SD
+		      ,AA_DAEDAE_M BD
 		 where 1 = 1
-		   and A.HAKBEON = B.HAKBEON
-		   and A.PS_DAEDAE = C.PS_DAEDAE
-		   and A.PS_JUNGDAE = C.PS_JUNGDAE
-		   and A.PS_SODAE = C.PS_SODAE
-		   and A.PS_BUNDAE = C.PS_BUNDAE
-		   and A.NYEONDO = #{s_chasu}
-		   and A.GWAJEONG_GB = #{s_gwajeongGb}
-		   and A.CHASU = #{s_chasu}
-		   and A.DS_IPGYO_YN = 'Y'
-		   and A.PS_DAEDAE = #{s_psDaedae}
+		   and HD.HAKBEON = HJ.HAKBEON
+		   and HJ.HAKGUNDAN_CD = D.HAKGUNDAN_CD(+)
+		   and HD.NYEONDO = DU.NYEONDO(+)
+		   and HD.GWAJEONG_GB = DU.GWAJEONG_GB(+)
+		   and HD.CHASU = DU.CHASU(+)
+		   and HD.PS_BUNDAE = DU.DAEDAE_CD(+)
+		
+		   and HD.NYEONDO = DD.NYEONDO(+)
+		   and HD.GWAJEONG_GB = DD.GWAJEONG_GB(+)
+		   and HD.CHASU = DD.CHASU(+)
+		   and HD.PS_DAEDAE = DD.DAEDAE_CD(+)
+		   and DD.DAEDAE_GB(+)='01'
+		   and DD.DAEDAE_CD =:option.S_PS_DAEDAE
+		
+		   and HD.NYEONDO = JD.NYEONDO(+)
+		   and HD.GWAJEONG_GB = JD.GWAJEONG_GB(+)
+		   and HD.CHASU = JD.CHASU(+)
+		   and HD.PS_JUNGDAE = JD.DAEDAE_CD(+)
+		   and JD.DAEDAE_GB(+)='02'
+		
+		   and HD.NYEONDO = SD.NYEONDO(+)
+		   and HD.GWAJEONG_GB = SD.GWAJEONG_GB(+)
+		   and HD.CHASU = SD.CHASU(+)
+		   and HD.PS_SODAE = SD.DAEDAE_CD(+)
+		   and SD.DAEDAE_GB(+)='03'
+		
+		   and HD.NYEONDO = BD.NYEONDO(+)
+		   and HD.GWAJEONG_GB = BD.GWAJEONG_GB(+)
+		   and HD.CHASU = BD.CHASU(+)
+		   and HD.PS_BUNDAE = BD.DAEDAE_CD(+)
+		   and nvl(HD.DS_IPGYO_YN, 'N') = 'Y'
+		   and HD.WITAK_YN = 'N'
+		   and HD.IPGYO_SANGTAE in ('01', '10', '99')
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
+		   and HD.NYEONDO = #{s_year}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+		   and HD.GWAJEONG_GB = #{s_gwajeongGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_chasu)">
+		   and HD.CHASU = #{s_chasu}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwonyeokGb)">
+		   and D.GWONYEOK_GB = #{s_gwonyeokGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hakgundanCd)">
+		   and D.HAKGUNDAN_CD = #{s_hakgundanCd}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_haknyeon)">
+		   and HJ.HAKNYEON = #{s_haknyeon}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_sexCd)">
+		   and HJ.SEX_CD = #{s_sexCd}
+		</if>
+		order by HD.PS_DAEDAE, HD.PS_JUNGDAE, HD.PS_SODAE, HD.PS_BUNDAE, LPAD(HD.GYOBEON, 6, '0')
 	</select>
+
+	
 	
 	
 	
