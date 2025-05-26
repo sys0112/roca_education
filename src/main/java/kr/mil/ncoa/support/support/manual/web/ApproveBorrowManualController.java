@@ -1,4 +1,4 @@
-package kr.mil.ncoa.education.support.manual.web;
+package kr.mil.ncoa.support.support.manual.web;
  
 import java.util.List;
 import java.util.Map;
@@ -17,19 +17,19 @@ import kr.mil.ncoa.common.service.CommonService;
 import kr.mil.ncoa.common.util.CommonUtil;
 import kr.mil.ncoa.common.vo.ParamMap;
 import kr.mil.ncoa.common.vo.ReturnHashMap;
-import kr.mil.ncoa.education.support.manual.service.ApproveBorrowManualService;
+import kr.mil.ncoa.support.support.manual.service.ApproveBorrowManualService;
 
 @Controller
 public class ApproveBorrowManualController {
 
-	@Resource(name = "educationApproveBorrowManualService")
+	@Resource(name = "supportApproveBorrowManualService")
 	private ApproveBorrowManualService approveBorrowManualService;
 
 	@Resource(name = "CommonService")
 	private CommonService commonService;
 
 	// 대출승인(관리자) 화면
-	@RequestMapping(value = {"/education/support/manual/approveBorrowManual.do"})
+	@RequestMapping(value = {"/support/support/manual/approveBorrowManual.do"})
 	public String applyBorrowManual(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
 
 		// 사용자권한 처리
@@ -45,11 +45,11 @@ public class ApproveBorrowManualController {
 		// 메뉴정보
 		model.addAttribute("menuInfo", CommonUtil.convertMapToJson( paramMap.getMap() ));
 		
-		return "/education/support/manual/approveBorrowManual";
+		return "/support/support/manual/approveBorrowManual";
 	}
 	
 	// 교범 대여신청현황 리스트 가져오기
-	@RequestMapping(value ="/education/support/manual/approveBorrowManual/selectApplyBorrowList.do")
+	@RequestMapping(value ="/support/support/manual/approveBorrowManual/selectApplyBorrowList.do")
 	public @ResponseBody ReturnHashMap selectApplyBorrowList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -67,7 +67,7 @@ public class ApproveBorrowManualController {
 	}
 
 	// 교범대여신청서 삭제
-	@RequestMapping(value ="/education/support/manual/approveBorrowManual/deleteBorrow.do")
+	@RequestMapping(value ="/support/support/manual/approveBorrowManual/deleteBorrow.do")
 	public @ResponseBody ReturnHashMap deleteManualClass(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -85,7 +85,7 @@ public class ApproveBorrowManualController {
 	}
 
 	// 승인/반려 일괄처리
-	@RequestMapping(value ="/education/support/manual/approveBorrowManual/saveBatch.do")
+	@RequestMapping(value ="/support/support/manual/approveBorrowManual/saveBatch.do")
 	public @ResponseBody ReturnHashMap saveBatch(List<Map<String, Object>> paramMapList) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 

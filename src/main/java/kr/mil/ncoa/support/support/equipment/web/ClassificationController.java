@@ -1,4 +1,4 @@
-package kr.mil.ncoa.education.support.equipment.web;
+package kr.mil.ncoa.support.support.equipment.web;
 
 import java.util.List;
 import java.util.Map;
@@ -17,12 +17,12 @@ import kr.mil.ncoa.common.service.CommonService;
 import kr.mil.ncoa.common.util.CommonUtil;
 import kr.mil.ncoa.common.vo.ParamMap;
 import kr.mil.ncoa.common.vo.ReturnHashMap;
-import kr.mil.ncoa.education.support.equipment.service.ClassificationService;
+import kr.mil.ncoa.support.support.equipment.service.ClassificationService;
 
 @Controller
 public class ClassificationController {
 
-	@Resource(name = "educationClassificationService")
+	@Resource(name = "supportClassificationService")
 	private ClassificationService classificationService;
 
 	@Resource(name = "CommonService")
@@ -30,7 +30,7 @@ public class ClassificationController {
 
 	// 장비분류(관리자) 화면
 	@SuppressWarnings("unchecked")
-	@RequestMapping(value = {"/education/support/equipment/classification.do"})
+	@RequestMapping(value = {"/support/support/equipment/classification.do"})
 	public String classification(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
 
 		// 사용자권한 처리
@@ -54,11 +54,11 @@ public class ClassificationController {
 			model.addAttribute("jangbiGbList", CommonUtil.convertListToJson( (List<Map<String, Object>>) jangbiGbMap.get("resultList") ));
 		}
 
-		return "/education/support/equipment/classification";
+		return "/support/support/equipment/classification";
 	}
 	
 	// 교육장비/교보재 분류 리스트 가져오기
-	@RequestMapping(value ="/education/support/equipment/classification/selectClassificationList.do")
+	@RequestMapping(value ="/support/support/equipment/classification/selectClassificationList.do")
 	public @ResponseBody ReturnHashMap selectClassificationList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -76,7 +76,7 @@ public class ClassificationController {
 	}
 
 	// 교육장비/교보재 분류 삭제
-	@RequestMapping(value ="/education/support/equipment/classification/deleteClassification.do")
+	@RequestMapping(value ="/support/support/equipment/classification/deleteClassification.do")
 	public @ResponseBody ReturnHashMap deleteClassification(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -94,7 +94,7 @@ public class ClassificationController {
 	}
 
 	// 교육장비/교보재 분류 저장
-	@RequestMapping(value ="/education/support/equipment/classification/saveClassification.do")
+	@RequestMapping(value ="/support/support/equipment/classification/saveClassification.do")
 	public @ResponseBody ReturnHashMap saveClassification(List<Map<String, Object>> paramMapList) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 

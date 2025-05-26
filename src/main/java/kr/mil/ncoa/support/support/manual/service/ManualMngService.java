@@ -1,4 +1,4 @@
-package kr.mil.ncoa.education.support.manual.service;
+package kr.mil.ncoa.support.support.manual.service;
 
 import java.util.HashMap;
 import java.util.List;
@@ -16,13 +16,13 @@ import kr.mil.ncoa.common.vo.ReturnHashMap;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
-@Service("educationManualMngService")
+@Service("supportManualMngService")
 public class ManualMngService {
 
 	@Autowired
 	private CommonDao commonDao;
 
-	private final String SQLNAMESPACE = "education.support.manual.manualMng.";
+	private final String SQLNAMESPACE = "support.support.manual.manualMng.";
 
 	// 교범 리스트 가져오기
 	public ReturnHashMap selectManualList(ParamMap paramMap) {

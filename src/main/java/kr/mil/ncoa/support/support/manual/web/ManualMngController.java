@@ -1,4 +1,4 @@
-package kr.mil.ncoa.education.support.manual.web;
+package kr.mil.ncoa.support.support.manual.web;
 
 import java.util.List;
 import java.util.Map;
@@ -17,19 +17,19 @@ import kr.mil.ncoa.common.service.CommonService;
 import kr.mil.ncoa.common.util.CommonUtil;
 import kr.mil.ncoa.common.vo.ParamMap;
 import kr.mil.ncoa.common.vo.ReturnHashMap;
-import kr.mil.ncoa.education.support.manual.service.ManualMngService;
+import kr.mil.ncoa.support.support.manual.service.ManualMngService;
 
 @Controller
 public class ManualMngController {
 
-	@Resource(name = "educationManualMngService")
+	@Resource(name = "supportManualMngService")
 	private ManualMngService manualMngService;
 
 	@Resource(name = "CommonService")
 	private CommonService commonService;
 
 	// 교범관리 화면
-	@RequestMapping(value = {"/education/support/manual/manualMng.do"})
+	@RequestMapping(value = {"/support/support/manual/manualMng.do"})
 	public String registManualClass(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
 
 		// 사용자권한 처리
@@ -45,11 +45,11 @@ public class ManualMngController {
 		// 메뉴정보
 		model.addAttribute("menuInfo", CommonUtil.convertMapToJson( paramMap.getMap() ));
 		
-		return "/education/support/manual/manualMng";
+		return "/support/support/manual/manualMng";
 	}
 	
 	// 교범 리스트 가져오기
-	@RequestMapping(value ="/education/support/manual/manualMng/selectManualClassList.do")
+	@RequestMapping(value ="/support/support/manual/manualMng/selectManualClassList.do")
 	public @ResponseBody ReturnHashMap selectManualList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -67,7 +67,7 @@ public class ManualMngController {
 	}
 
 	// 교범 분할 리스트 가져오기
-	@RequestMapping(value ="/education/support/manual/manualMng/selectDivideManualList.do")
+	@RequestMapping(value ="/support/support/manual/manualMng/selectDivideManualList.do")
 	public @ResponseBody ReturnHashMap selectDivideManualList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -85,7 +85,7 @@ public class ManualMngController {
 	}
 
 	// 교범 분할처리
-	@RequestMapping(value ="/education/support/manual/manualMng/divideManual.do")
+	@RequestMapping(value ="/support/support/manual/manualMng/divideManual.do")
 	public @ResponseBody ReturnHashMap divideManual(ParamMap paramMap, List<Map<String, Object>> paramMapList) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -103,7 +103,7 @@ public class ManualMngController {
 	}
 	
 	// 교범 삭제
-	@RequestMapping(value ="/education/support/manual/manualMng/deleteManual.do")
+	@RequestMapping(value ="/support/support/manual/manualMng/deleteManual.do")
 	public @ResponseBody ReturnHashMap deleteManualClass(List<Map<String, Object>> paramMapList) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -121,7 +121,7 @@ public class ManualMngController {
 	}
 
 	// 교범 폐기처리
-	@RequestMapping(value ="/education/support/manual/manualMng/discardManual.do")
+	@RequestMapping(value ="/support/support/manual/manualMng/discardManual.do")
 	public @ResponseBody ReturnHashMap discardManual(List<Map<String, Object>> paramMapList) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -139,7 +139,7 @@ public class ManualMngController {
 	}
 	
 	// 교범 저장
-	@RequestMapping(value ="/education/support/manual/manualMng/saveManual.do")
+	@RequestMapping(value ="/support/support/manual/manualMng/saveManual.do")
 	public @ResponseBody ReturnHashMap saveManual(List<Map<String, Object>> paramMapList) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 

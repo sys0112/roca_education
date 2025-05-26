@@ -1,4 +1,4 @@
-package kr.mil.ncoa.education.support.facility.service;
+package kr.mil.ncoa.support.support.facility.service;
 
 import java.util.HashMap;
 import java.util.List;
@@ -16,13 +16,13 @@ import kr.mil.ncoa.common.vo.ReturnHashMap;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
-@Service("educationFacilityCodeMngService")
+@Service("supportFacilityCodeMngService")
 public class FacilityCodeMngService {
 
 	@Autowired
 	private CommonDao commonDao;
 
-	private final String SQLNAMESPACE = "education.support.facility.facilityCodeMng.";
+	private final String SQLNAMESPACE = "support.support.facility.facilityCodeMng.";
 
 	// 시설물 코드 리스트 가져오기
 	public ReturnHashMap selectFacilityCodeList(ParamMap paramMap) {

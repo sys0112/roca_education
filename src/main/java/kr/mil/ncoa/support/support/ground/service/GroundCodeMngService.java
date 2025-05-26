@@ -1,4 +1,4 @@
-package kr.mil.ncoa.education.support.ground.service;
+package kr.mil.ncoa.support.support.ground.service;
 
 import java.util.HashMap;
 import java.util.List;
@@ -16,13 +16,13 @@ import kr.mil.ncoa.common.vo.ReturnHashMap;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
-@Service("educationGroundCodeMngService")
+@Service("supportGroundCodeMngService")
 public class GroundCodeMngService {
 
 	@Autowired
 	private CommonDao commonDao;
 
-	private final String SQLNAMESPACE = "education.support.ground.groundCodeMng.";
+	private final String SQLNAMESPACE = "support.support.ground.groundCodeMng.";
 
 	// 훈련장 코드 리스트 가져오기
 	public ReturnHashMap selectGroundCodeList(ParamMap paramMap) {

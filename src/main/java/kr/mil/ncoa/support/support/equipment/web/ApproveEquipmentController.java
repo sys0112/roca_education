@@ -1,4 +1,4 @@
-package kr.mil.ncoa.education.support.equipment.web;
+package kr.mil.ncoa.support.support.equipment.web;
 
 import java.util.List;
 import java.util.Map;
@@ -17,19 +17,19 @@ import kr.mil.ncoa.common.service.CommonService;
 import kr.mil.ncoa.common.util.CommonUtil;
 import kr.mil.ncoa.common.vo.ParamMap;
 import kr.mil.ncoa.common.vo.ReturnHashMap;
-import kr.mil.ncoa.education.support.equipment.service.ApproveEquipmentService;
+import kr.mil.ncoa.support.support.equipment.service.ApproveEquipmentService;
 
 @Controller
 public class ApproveEquipmentController {
 
-	@Resource(name = "educationApproveEquipmentService")
+	@Resource(name = "supportApproveEquipmentService")
 	private ApproveEquipmentService approveEquipmentService;
 
 	@Resource(name = "CommonService")
 	private CommonService commonService;
 
 	// 승인(관리자) 화면
-	@RequestMapping(value = {"/education/support/equipment/approveEquipment.do"})
+	@RequestMapping(value = {"/support/support/equipment/approveEquipment.do"})
 	public String applyEquipment(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
 
 		// 사용자권한 처리
@@ -45,11 +45,11 @@ public class ApproveEquipmentController {
 		// 메뉴정보
 		model.addAttribute("menuInfo", CommonUtil.convertMapToJson( paramMap.getMap() ));
 		
-		return "/education/support/equipment/approveEquipment";
+		return "/support/support/equipment/approveEquipment";
 	}
 
 	// 일괄처리
-	@RequestMapping(value ="/education/support/equipment/approveEquipment/saveBatch.do")
+	@RequestMapping(value ="/support/support/equipment/approveEquipment/saveBatch.do")
 	public @ResponseBody ReturnHashMap saveBatch(List<Map<String, Object>> paramMapList) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 

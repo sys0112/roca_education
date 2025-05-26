@@ -1,4 +1,4 @@
-package kr.mil.ncoa.education.support.manual.web;
+package kr.mil.ncoa.support.support.manual.web;
 
 import java.util.List;
 import java.util.Map;
@@ -17,12 +17,12 @@ import kr.mil.ncoa.common.service.CommonService;
 import kr.mil.ncoa.common.util.CommonUtil;
 import kr.mil.ncoa.common.vo.ParamMap;
 import kr.mil.ncoa.common.vo.ReturnHashMap;
-import kr.mil.ncoa.education.support.manual.service.RegistManualClassService;
+import kr.mil.ncoa.support.support.manual.service.RegistManualClassService;
 
 @Controller
 public class RegistManualClassController {
 
-	@Resource(name = "educationRegistManualClassService")
+	@Resource(name = "supportRegistManualClassService")
 	private RegistManualClassService registManualClassService;
 
 	@Resource(name = "CommonService")
@@ -30,7 +30,7 @@ public class RegistManualClassController {
 
 	// 교범등록 화면
 	@SuppressWarnings("unchecked")
-	@RequestMapping(value = {"/education/support/manual/registManualClass.do"})
+	@RequestMapping(value = {"/support/support/manual/registManualClass.do"})
 	public String registManualClass(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
 
 		// 사용자권한 처리
@@ -54,11 +54,11 @@ public class RegistManualClassController {
 			model.addAttribute("gyobeomGbList", CommonUtil.convertListToJson( (List<Map<String, Object>>) gyobeomGbMap.get("resultList") ));
 		}
 
-		return "/education/support/manual/registManualClass";
+		return "/support/support/manual/registManualClass";
 	}
 	
 	// 교범 분류 리스트 가져오기
-	@RequestMapping(value ="/education/support/manual/registManualClass/selectManualClassList.do")
+	@RequestMapping(value ="/support/support/manual/registManualClass/selectManualClassList.do")
 	public @ResponseBody ReturnHashMap selectManualClassList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -76,7 +76,7 @@ public class RegistManualClassController {
 	}
 
 	// 교범 분류 삭제
-	@RequestMapping(value ="/education/support/manual/registManualClass/deleteManualClass.do")
+	@RequestMapping(value ="/support/support/manual/registManualClass/deleteManualClass.do")
 	public @ResponseBody ReturnHashMap deleteManualClass(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -94,7 +94,7 @@ public class RegistManualClassController {
 	}
 
 	// 교범 분류 저장
-	@RequestMapping(value ="/education/support/manual/registManualClass/saveManualClass.do")
+	@RequestMapping(value ="/support/support/manual/registManualClass/saveManualClass.do")
 	public @ResponseBody ReturnHashMap saveManualClass(List<Map<String, Object>> paramMapList) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 

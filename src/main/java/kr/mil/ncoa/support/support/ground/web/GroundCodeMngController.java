@@ -1,4 +1,4 @@
-package kr.mil.ncoa.education.support.ground.web;
+package kr.mil.ncoa.support.support.ground.web;
 
 import java.util.List;
 import java.util.Map;
@@ -17,12 +17,12 @@ import kr.mil.ncoa.common.service.CommonService;
 import kr.mil.ncoa.common.util.CommonUtil;
 import kr.mil.ncoa.common.vo.ParamMap;
 import kr.mil.ncoa.common.vo.ReturnHashMap;
-import kr.mil.ncoa.education.support.ground.service.GroundCodeMngService;
+import kr.mil.ncoa.support.support.ground.service.GroundCodeMngService;
 
 @Controller
 public class GroundCodeMngController {
 
-	@Resource(name = "educationGroundCodeMngService")
+	@Resource(name = "supportGroundCodeMngService")
 	private GroundCodeMngService groundCodeMngService;
 
 	@Resource(name = "CommonService")
@@ -30,7 +30,7 @@ public class GroundCodeMngController {
 
 	// 코드관리 화면
 	@SuppressWarnings("unchecked")
-	@RequestMapping(value = {"/education/support/ground/groundCodeMng.do"})
+	@RequestMapping(value = {"/support/support/ground/groundCodeMng.do"})
 	public String groundCodeMng(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
 
 		// 사용자권한 처리
@@ -55,11 +55,11 @@ public class GroundCodeMngController {
 			model.addAttribute("geonmulDetlGbList", CommonUtil.convertListToJson( (List<Map<String, Object>>) geonmulDetlGbMap.get("resultList") ));
 		}
 
-		return "/education/support/ground/groundCodeMng";
+		return "/support/support/ground/groundCodeMng";
 	}
 	
 	// 훈련장 코드 리스트 가져오기
-	@RequestMapping(value ="/education/support/ground/groundCodeMng/selectGroundCodeList.do")
+	@RequestMapping(value ="/support/support/ground/groundCodeMng/selectGroundCodeList.do")
 	public @ResponseBody ReturnHashMap selectGroundCodeList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -77,7 +77,7 @@ public class GroundCodeMngController {
 	}
 
 	// 훈련장 코드 삭제
-	@RequestMapping(value ="/education/support/ground/groundCodeMng/deleteGroundCode.do")
+	@RequestMapping(value ="/support/support/ground/groundCodeMng/deleteGroundCode.do")
 	public @ResponseBody ReturnHashMap deleteGroundCode(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -95,7 +95,7 @@ public class GroundCodeMngController {
 	}
 
 	// 훈련장 코드 저장
-	@RequestMapping(value ="/education/support/ground/groundCodeMng/saveGroundCode.do")
+	@RequestMapping(value ="/support/support/ground/groundCodeMng/saveGroundCode.do")
 	public @ResponseBody ReturnHashMap saveGroundCode(List<Map<String, Object>> paramMapList) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 

@@ -1,4 +1,4 @@
-package kr.mil.ncoa.education.support.equipment.web;
+package kr.mil.ncoa.support.support.equipment.web;
 
 import java.util.List;
 import java.util.Map;
@@ -17,13 +17,13 @@ import kr.mil.ncoa.common.service.CommonService;
 import kr.mil.ncoa.common.util.CommonUtil;
 import kr.mil.ncoa.common.vo.ParamMap;
 import kr.mil.ncoa.common.vo.ReturnHashMap;
-import kr.mil.ncoa.education.support.equipment.service.ClassificationService;
-import kr.mil.ncoa.education.support.equipment.service.RegistEquipmentService;
+import kr.mil.ncoa.support.support.equipment.service.ClassificationService;
+import kr.mil.ncoa.support.support.equipment.service.RegistEquipmentService;
 
 @Controller
 public class RegistEquipmentController {
 
-	@Resource(name = "educationRegistEquipmentService")
+	@Resource(name = "supportRegistEquipmentService")
 	private RegistEquipmentService registEquipmentService;
 
 	@Resource(name = "CommonService")
@@ -34,7 +34,7 @@ public class RegistEquipmentController {
 
 	// 장비/교보재 등록 화면
 	@SuppressWarnings("unchecked")
-	@RequestMapping(value = {"/education/support/equipment/registEquipment.do"})
+	@RequestMapping(value = {"/support/support/equipment/registEquipment.do"})
 	public String registEquipment(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
 
 		// 사용자권한 처리
@@ -80,11 +80,11 @@ public class RegistEquipmentController {
 			model.addAttribute("jangbiSangtaeList", CommonUtil.convertListToJson( (List<Map<String, Object>>) jangbiSangtaeMap.get("resultList") ));
 		}
 
-		return "/education/support/equipment/registEquipment";
+		return "/support/support/equipment/registEquipment";
 	}
 	
 	// 교육장비/교보재 리스트 가져오기
-	@RequestMapping(value ="/education/support/equipment/registEquipment/selectEquipmentList.do")
+	@RequestMapping(value ="/support/support/equipment/registEquipment/selectEquipmentList.do")
 	public @ResponseBody ReturnHashMap selectEquipmentList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -102,7 +102,7 @@ public class RegistEquipmentController {
 	}
 
 	// 교육장비/교보재 삭제
-	@RequestMapping(value ="/education/support/equipment/registEquipment/deleteEquipment.do")
+	@RequestMapping(value ="/support/support/equipment/registEquipment/deleteEquipment.do")
 	public @ResponseBody ReturnHashMap deleteEquipment(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -120,7 +120,7 @@ public class RegistEquipmentController {
 	}
 
 	// 교육장비/교보재 저장
-	@RequestMapping(value ="/education/support/equipment/registEquipment/saveEquipment.do")
+	@RequestMapping(value ="/support/support/equipment/registEquipment/saveEquipment.do")
 	public @ResponseBody ReturnHashMap saveEquipment(List<Map<String, Object>> paramMapList) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -138,7 +138,7 @@ public class RegistEquipmentController {
 	}
 
 	// 교육장비/교보재 폐기처리
-	@RequestMapping(value ="/education/support/equipment/registEquipment/discardEquipment.do")
+	@RequestMapping(value ="/support/support/equipment/registEquipment/discardEquipment.do")
 	public @ResponseBody ReturnHashMap discardEquipment(List<Map<String, Object>> paramMapList) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 

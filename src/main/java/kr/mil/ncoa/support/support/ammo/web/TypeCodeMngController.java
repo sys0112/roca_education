@@ -1,4 +1,4 @@
-package kr.mil.ncoa.education.support.ammo.web;
+package kr.mil.ncoa.support.support.ammo.web;
 
 import java.util.List;
 import java.util.Map;
@@ -17,19 +17,19 @@ import kr.mil.ncoa.common.service.CommonService;
 import kr.mil.ncoa.common.util.CommonUtil;
 import kr.mil.ncoa.common.vo.ParamMap;
 import kr.mil.ncoa.common.vo.ReturnHashMap;
-import kr.mil.ncoa.education.support.ammo.service.TypeCodeMngService;
+import kr.mil.ncoa.support.support.ammo.service.TypeCodeMngService;
 
 @Controller
 public class TypeCodeMngController {
 
-	@Resource(name = "educationTypeCodeMngService")
+	@Resource(name = "supportTypeCodeMngService")
 	private TypeCodeMngService typeCodeMngService;
 
 	@Resource(name = "CommonService")
 	private CommonService commonService;
 
 	// 탄종 코드관리 화면
-	@RequestMapping(value = {"/education/support/ammo/typeCodeMng.do"})
+	@RequestMapping(value = {"/support/support/ammo/typeCodeMng.do"})
 	public String classification(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
 
 		// 사용자권한 처리
@@ -45,11 +45,11 @@ public class TypeCodeMngController {
 		// 메뉴정보
 		model.addAttribute("menuInfo", CommonUtil.convertMapToJson( paramMap.getMap() ));
 		
-		return "/education/support/ammo/typeCodeMng";
+		return "/support/support/ammo/typeCodeMng";
 	}
 	
 	// 탄종 코드 리스트 가져오기
-	@RequestMapping(value ="/education/support/ammo/typeCodeMng/selectTypeCodeList.do")
+	@RequestMapping(value ="/support/support/ammo/typeCodeMng/selectTypeCodeList.do")
 	public @ResponseBody ReturnHashMap selectTypeCodeList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -67,7 +67,7 @@ public class TypeCodeMngController {
 	}
 
 	// 탄종 코드 삭제
-	@RequestMapping(value ="/education/support/ammo/typeCodeMng/deleteTypeCode.do")
+	@RequestMapping(value ="/support/support/ammo/typeCodeMng/deleteTypeCode.do")
 	public @ResponseBody ReturnHashMap deleteClassification(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -85,7 +85,7 @@ public class TypeCodeMngController {
 	}
 
 	// 탄종 코드 저장
-	@RequestMapping(value ="/education/support/ammo/typeCodeMng/saveTypeCode.do")
+	@RequestMapping(value ="/support/support/ammo/typeCodeMng/saveTypeCode.do")
 	public @ResponseBody ReturnHashMap saveClassification(List<Map<String, Object>> paramMapList) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 

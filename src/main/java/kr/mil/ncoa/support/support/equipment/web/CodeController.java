@@ -1,4 +1,4 @@
-package kr.mil.ncoa.education.support.equipment.web;
+package kr.mil.ncoa.support.support.equipment.web;
 
 import java.util.List;
 import java.util.Map;
@@ -17,12 +17,12 @@ import kr.mil.ncoa.common.service.CommonService;
 import kr.mil.ncoa.common.util.CommonUtil;
 import kr.mil.ncoa.common.vo.ParamMap;
 import kr.mil.ncoa.common.vo.ReturnHashMap;
-import kr.mil.ncoa.education.support.equipment.service.CodeService;
+import kr.mil.ncoa.support.support.equipment.service.CodeService;
 
 @Controller
 public class CodeController {
 
-	@Resource(name = "educationCodeService")
+	@Resource(name = "supportCodeService")
 	private CodeService codeService;
 
 	@Resource(name = "CommonService")
@@ -30,7 +30,7 @@ public class CodeController {
 
 	// 코드부여(관리자) 화면
 	@SuppressWarnings("unchecked")
-	@RequestMapping(value = {"/education/support/equipment/code.do"})
+	@RequestMapping(value = {"/support/support/equipment/code.do"})
 	public String code(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
 
 		// 사용자권한 처리
@@ -54,11 +54,11 @@ public class CodeController {
 			model.addAttribute("tongjeGbList", CommonUtil.convertListToJson( (List<Map<String, Object>>) tongjeGbMap.get("resultList") ));
 		}
 
-		return "/education/support/equipment/code";
+		return "/support/support/equipment/code";
 	}
 	
 	// 교육장비/교보재 코드 리스트 가져오기
-	@RequestMapping(value ="/education/support/equipment/code/selectCodeList.do")
+	@RequestMapping(value ="/support/support/equipment/code/selectCodeList.do")
 	public @ResponseBody ReturnHashMap selectCodeList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -76,7 +76,7 @@ public class CodeController {
 	}
 
 	// 교육장비/교보재 코드 삭제
-	@RequestMapping(value ="/education/support/equipment/code/deleteCode.do")
+	@RequestMapping(value ="/support/support/equipment/code/deleteCode.do")
 	public @ResponseBody ReturnHashMap deleteCode(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -94,7 +94,7 @@ public class CodeController {
 	}
 
 	// 교육장비/교보재 코드 저장
-	@RequestMapping(value ="/education/support/equipment/code/saveCode.do")
+	@RequestMapping(value ="/support/support/equipment/code/saveCode.do")
 	public @ResponseBody ReturnHashMap saveCode(List<Map<String, Object>> paramMapList) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 

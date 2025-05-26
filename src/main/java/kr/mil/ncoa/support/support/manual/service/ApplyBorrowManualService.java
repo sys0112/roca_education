@@ -1,4 +1,4 @@
-package kr.mil.ncoa.education.support.manual.service;
+package kr.mil.ncoa.support.support.manual.service;
 
 import java.util.HashMap;
 import java.util.List;
@@ -16,13 +16,13 @@ import kr.mil.ncoa.common.vo.ReturnHashMap;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
-@Service("educationApplyBorrowManualService")
+@Service("supportApplyBorrowManualService")
 public class ApplyBorrowManualService {
 
 	@Autowired
 	private CommonDao commonDao;
 
-	private final String SQLNAMESPACE = "education.support.manual.applyBorrowManual.";
+	private final String SQLNAMESPACE = "support.support.manual.applyBorrowManual.";
 
 	// 교범 대여현황 리스트 가져오기
 	public ReturnHashMap selectBorrowList(ParamMap paramMap) {

@@ -1,4 +1,4 @@
-package kr.mil.ncoa.education.support.equipment.service;
+package kr.mil.ncoa.support.support.equipment.service;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -11,13 +11,13 @@ import kr.mil.ncoa.common.vo.ReturnHashMap;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
-@Service("educationSubmitEquipmentMngService")
+@Service("supportSubmitEquipmentMngService")
 public class SubmitEquipmentMngService {
 
 	@Autowired
 	private CommonDao commonDao;
 
-	private final String SQLNAMESPACE = "education.support.equipment.submitEquipmentMng.";
+	private final String SQLNAMESPACE = "support.support.equipment.submitEquipmentMng.";
 
 	// 일괄처리
 	public ReturnHashMap saveBatch(ParamMap paramMap) {

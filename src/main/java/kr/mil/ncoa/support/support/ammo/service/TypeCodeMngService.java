@@ -1,4 +1,4 @@
-package kr.mil.ncoa.education.support.ammo.service;
+package kr.mil.ncoa.support.support.ammo.service;
 
 import java.util.HashMap;
 import java.util.List;
@@ -16,13 +16,13 @@ import kr.mil.ncoa.common.vo.ReturnHashMap;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
-@Service("educationTypeCodeMngService")
+@Service("supportTypeCodeMngService")
 public class TypeCodeMngService {
 
 	@Autowired
 	private CommonDao commonDao;
 
-	private final String SQLNAMESPACE = "education.support.ammo.typeCodeMng.";
+	private final String SQLNAMESPACE = "support.support.ammo.typeCodeMng.";
 
 	// 탄종 코드 리스트 가져오기
 	public ReturnHashMap selectTypeCodeList(ParamMap paramMap) {

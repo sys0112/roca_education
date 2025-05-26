@@ -1,4 +1,4 @@
-package kr.mil.ncoa.education.support.manual.web;
+package kr.mil.ncoa.support.support.manual.web;
 
 import java.util.List;
 import java.util.Map;
@@ -17,12 +17,12 @@ import kr.mil.ncoa.common.service.CommonService;
 import kr.mil.ncoa.common.util.CommonUtil;
 import kr.mil.ncoa.common.vo.ParamMap;
 import kr.mil.ncoa.common.vo.ReturnHashMap;
-import kr.mil.ncoa.education.support.manual.service.ApplyBorrowManualService;
+import kr.mil.ncoa.support.support.manual.service.ApplyBorrowManualService;
 
 @Controller
 public class ApplyBorrowManualController {
 
-	@Resource(name = "educationApplyBorrowManualService")
+	@Resource(name = "supportApplyBorrowManualService")
 	private ApplyBorrowManualService applyBorrowManualService;
 
 	@Resource(name = "CommonService")
@@ -30,7 +30,7 @@ public class ApplyBorrowManualController {
 
 	// 교범신청 화면
 	@SuppressWarnings("unchecked")
-	@RequestMapping(value = {"/education/support/manual/applyBorrowManual.do"})
+	@RequestMapping(value = {"/support/support/manual/applyBorrowManual.do"})
 	public String applyBorrowManual(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
 
 		// 사용자권한 처리
@@ -54,11 +54,11 @@ public class ApplyBorrowManualController {
 			model.addAttribute("gyobeomGbList", CommonUtil.convertListToJson( (List<Map<String, Object>>) gyobeomGbMap.get("resultList") ));
 		}
 
-		return "/education/support/manual/applyBorrowManual";
+		return "/support/support/manual/applyBorrowManual";
 	}
 	
 	// 교범 대여현황 리스트 가져오기
-	@RequestMapping(value ="/education/support/manual/applyBorrowManual/selectBorrowList.do")
+	@RequestMapping(value ="/support/support/manual/applyBorrowManual/selectBorrowList.do")
 	public @ResponseBody ReturnHashMap selectManualClassList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -76,7 +76,7 @@ public class ApplyBorrowManualController {
 	}
 
 	// 교범대여신청서 삭제
-	@RequestMapping(value ="/education/support/manual/applyBorrowManual/deleteBorrow.do")
+	@RequestMapping(value ="/support/support/manual/applyBorrowManual/deleteBorrow.do")
 	public @ResponseBody ReturnHashMap deleteManualClass(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -94,7 +94,7 @@ public class ApplyBorrowManualController {
 	}
 
 	// 대여 정보 가져오기(popup)
-	@RequestMapping(value ="/education/support/manual/applyBorrowManual/selectBorrowInfo.do")
+	@RequestMapping(value ="/support/support/manual/applyBorrowManual/selectBorrowInfo.do")
 	public @ResponseBody ReturnHashMap selectBorrowInfo(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -112,7 +112,7 @@ public class ApplyBorrowManualController {
 	}
 
 	// 교범 정보 가져오기(popup)
-	@RequestMapping(value ="/education/support/manual/applyBorrowManual/selectManualInfo.do")
+	@RequestMapping(value ="/support/support/manual/applyBorrowManual/selectManualInfo.do")
 	public @ResponseBody ReturnHashMap selectManualInfo(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -130,7 +130,7 @@ public class ApplyBorrowManualController {
 	}
 
 	// 연체 정보 리스트 가져오기(popup)
-	@RequestMapping(value ="/education/support/manual/applyBorrowManual/selectLateInfoList.do")
+	@RequestMapping(value ="/support/support/manual/applyBorrowManual/selectLateInfoList.do")
 	public @ResponseBody ReturnHashMap selectLateInfoList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -148,7 +148,7 @@ public class ApplyBorrowManualController {
 	}
 
 	// 입력폼 체크전 서버 체크로직
-	@RequestMapping(value ="/education/support/manual/applyBorrowManual/checkLimit.do")
+	@RequestMapping(value ="/support/support/manual/applyBorrowManual/checkLimit.do")
 	public @ResponseBody ReturnHashMap checkProgram(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -166,7 +166,7 @@ public class ApplyBorrowManualController {
 	}
 
 	// 교범 대여 신청서 저장
-	@RequestMapping(value ="/education/support/manual/applyBorrowManual/saveBorrow.do")
+	@RequestMapping(value ="/support/support/manual/applyBorrowManual/saveBorrow.do")
 	public @ResponseBody ReturnHashMap saveBorrow(List<Map<String, Object>> paramMapList) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 

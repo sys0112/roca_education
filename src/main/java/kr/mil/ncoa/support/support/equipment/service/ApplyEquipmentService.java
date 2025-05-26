@@ -1,4 +1,4 @@
-package kr.mil.ncoa.education.support.equipment.service;
+package kr.mil.ncoa.support.support.equipment.service;
 
 import java.util.List;
 import java.util.Map;
@@ -15,13 +15,13 @@ import kr.mil.ncoa.common.vo.ReturnHashMap;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
-@Service("educationApplyEquipmentService")
+@Service("supportApplyEquipmentService")
 public class ApplyEquipmentService {
 
 	@Autowired
 	private CommonDao commonDao;
 
-	private final String SQLNAMESPACE = "education.support.equipment.applyEquipment.";
+	private final String SQLNAMESPACE = "support.support.equipment.applyEquipment.";
 
 	// 교육장비/교보재 신청 리스트 가져오기
 	public ReturnHashMap selectApplyEquipmentList(ParamMap paramMap) {
