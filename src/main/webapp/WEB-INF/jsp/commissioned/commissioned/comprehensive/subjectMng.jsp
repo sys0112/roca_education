@@ -93,7 +93,6 @@ $(document).ready(function() {
 	     daeCd  	 : 'DC010'
 	    ,sayongYn 	 : "Y"
 	    ,item02		 : "Y"
-	    ,item09		 : "Y"
 	    ,callbackFunc : function() {
 	    	// 훈련명 조회
 		    $('#commissionedSubjectMng').find('#s_chasu').setCommonCodeList({

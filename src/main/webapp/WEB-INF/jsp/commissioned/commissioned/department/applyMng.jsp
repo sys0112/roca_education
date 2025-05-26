@@ -120,7 +120,6 @@ $(document).ready(function() {
 	     daeCd  	 : 'DC010'
 	    ,sayongYn 	 : "Y"
 	    ,item02		 : "Y"
-    	,item07		 : "Y"
 	});
 	// 학군단 셀렉트 박스 설정
     $('#commissionedApplyMng').find('#s_hakgundanCd').setCommonCodeList({
@@ -211,6 +210,10 @@ var commissionedApplyMng = {
 		rowHeight: 30,
 		headerHeight: headerHeight,		// 헤더 높이 (멀티라인 헤더인 경우 headerHeight*2)
 	},
+	
+	// 체크박스 행 선택기 할당 변수
+	checkboxSelector01 : null,
+	
 	s_jechulYnList : [],
 	
 	//---------------------------------------------------
@@ -226,7 +229,9 @@ var commissionedApplyMng = {
 	initGrid01 : function() {
 		if (commissionedApplyMng.dataView01) commissionedApplyMng.dataView01.destroy();
 		if (commissionedApplyMng.grid01) commissionedApplyMng.grid01.destroy();
-
+		
+		// checkboxSelector 생성
+		commissionedApplyMng.checkboxSelector01 = new Slick.CheckboxSelectColumn({ cssClass: "text-center" });
 
 		commissionedApplyMng.columns01 = [
 			commissionedApplyMng.checkboxSelector01.getColumnDefinition(),
@@ -248,6 +253,7 @@ var commissionedApplyMng = {
 		commissionedApplyMng.dataView01 = new Slick.Data.DataView({ inlineFilters: true });
 		commissionedApplyMng.grid01 = new Slick.Grid("#commissionedApplyMng-myGrid01", commissionedApplyMng.dataView01, commissionedApplyMng.columns01, commissionedApplyMng.options01);
 		commissionedApplyMng.grid01.setSelectionModel(new Slick.RowSelectionModel({ selectActiveRow: false }));
+		commissionedApplyMng.grid01.registerPlugin(commissionedApplyMng.checkboxSelector01);
 
 		commissionedApplyMng.resizer01 = new Slick.Plugins.Resizer({
 		 	container: '#commissionedApplyMng-myContainer01', // DOM element selector, can be an ID or a class name

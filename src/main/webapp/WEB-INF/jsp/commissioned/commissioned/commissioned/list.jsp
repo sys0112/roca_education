@@ -117,7 +117,6 @@ $(document).ready(function() {
 	     daeCd  	 : 'DC010'
 	    ,sayongYn 	 : "Y"
 	    ,item02		 : "Y"
-    	,item07		 : "Y"
 	    ,callbackFunc : function() {
 	    	// 훈련명 조회
 		    $('#commissionedList').find('#s_hunryeonChasu').setCommonCodeList({
