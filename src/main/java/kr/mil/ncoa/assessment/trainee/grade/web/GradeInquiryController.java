@@ -40,6 +40,16 @@ public class GradeInquiryController {
 
 		// 메뉴정보
 		model.addAttribute("menuInfo", CommonUtil.convertMapToJson(paramMap.getMap()));
+		
+		// 판정방법 리스트 가져오기(AA210)
+				paramMap.put("daeCd", "AA150");
+				paramMap.put("sayongYn", "Y");
+				paramMap.put("item01", "Y");
+				ReturnHashMap jeongjeongMethodMap = commonService.selectCommonCodeList(paramMap);
+				if (jeongjeongMethodMap != null && jeongjeongMethodMap.containsKey("resultList")) {
+					model.addAttribute("jeongjeongMethodList", CommonUtil.convertListToJson( (List<Map<String, Object>>) jeongjeongMethodMap.get("resultList") ));
+				}
+				
 		return "assessment/trainee/grade/gradeInquiry";
 	}
 

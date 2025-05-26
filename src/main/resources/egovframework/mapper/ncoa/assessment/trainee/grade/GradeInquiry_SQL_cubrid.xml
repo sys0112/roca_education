@@ -5,43 +5,70 @@
 
 	<!-- 공지리스트 가져오기 -->
 	<select id="selectGradeInquiryList" parameterType="map" resultType="egovMap">
-			select A.NYEONDO
-			      ,A.GWAJEONG_GB
-			      ,A.CHASU
-			      ,A.HAKBEON
-			      ,A.GYOBEON
-			      ,A.GUNBEON
-			      ,LPAD(A.GYOBEON, 6, '0') as GYOBEON_SORT
-			      ,LPAD(B.SUNWI, 6, '0') as SUNWI_SORT
-			      ,A.KNAME
-			      ,A.SOSOK_BUDAE_NM
-			      ,A.GYEGEUP_NM
-			      ,A.SEX_CD
-			      ,(select CODE_YAKEO_NM from CS_COMMON_C where DAE_CD = 'CS180' and SO_CD = A.SEX_CD) as SEX_CD_NM
-			      ,B.BAEJEOM
-			      ,B.JEOMSU
-			      ,B.PANJEONG_GB
-			      ,B.SUNWI
-			      ,B.BIGO
-			      ,C.PG_HANGMOK_GB
-			      ,(select GWAMOK_NM from MA_GWAMOK_C Z where Z.GWAMOK_CD = C.PG_HANGMOK_GB) as PG_HANGMOK_NM
-			      ,C.JEOMSU as PG_HANGMOK_JEOMSU
-			      ,'평가과목별 점수' as TITLE
-			  from MA_HUNRYEON_DAESANG_M A,
-			  	    MA_JIPGYE_SEONGJEOK_M B,
-			  	    MA_JIPGYE_HANGMOK_M C
+			select JJ.NYEONDO
+			      ,JJ.GWAJEONG_GB
+			      ,JJ.CHASU
+			      ,JJ.GWAMOK_CD
+			      ,JJ.GWAJE_CD
+			      ,JJ.SEBU_GWAJE_CD
+			      ,JJ.HAKBEON
+			      ,JJ.SINCHEONG_DT
+			      ,JJ.BEF_JEOMSU
+			      ,JJ.AFT_JEOMSU
+			      ,JJ.JEONGJEONG_GB
+			      ,JJ.HWAKIN_ID
+			      ,(select CODE_NM
+			          from CS_COMMON_C
+			         where DAE_CD = 'AA150'
+			           and SO_CD = JJ.JEONGJEONG_GB) as JEONGJEONG_GB_NM
+			      ,HJ.SAGWAN_NO
+			      ,HJ.KNAME
+			      ,HJ.HAKGUNDAN_CD
+			      ,(select HAKGUNDAN_NM
+			          from RA_HAKGUNDAN_M Z
+			         where Z.HAKGUNDAN_CD = HJ.HAKGUNDAN_CD) as HAKGUNDAN_NM
+			      ,GM.GWAMOK_NM
+			      ,'#' || SEBU_GWAJE_NO || ' ' || SB.SEBU_GWAJE_NM as SEBU_GWAJE_NM
+			      ,SB.BAEJEOM as ORG_BAEJEOM
+			      ,(select USER_NM
+			          from CS_USERS_V
+			         where USER_ID = JJ.HWAKIN_ID) as USER_NM
+			  from AA_JEONGJEONG_M JJ
+			      ,AA_HUNRYEON_DAESANG_M HD
+			      ,DC_HAKJEOK_M HJ
+			      ,AA_GWAMOK_C GM
+			      ,AA_GWAJE_M GJ
+			      ,AA_SEBUGWAJE_M SB
 			 where 1 = 1
-			   and A.NYEONDO = B.NYEONDO(+)
-			   and A.GWAJEONG_GB = B.GWAJEONG_GB(+)
-			   and A.CHASU = B.CHASU(+)
-			   and A.HAKBEON = B.HAKBEON(+)
-			   and A.NYEONDO = C.NYEONDO(+)
-			   and A.GWAJEONG_GB = C.GWAJEONG_GB(+)
-			   and A.CHASU = C.CHASU(+)
-			   and A.HAKBEON = C.HAKBEON(+)
-			   and A.KNAME = '표혜연'
-			order by B.SUNWI
-			LIMIT 30;
+			   and JJ.NYEONDO = HD.NYEONDO
+			   and JJ.GWAJEONG_GB = HD.GWAJEONG_GB
+			   and JJ.CHASU = HD.CHASU
+			   and JJ.HAKBEON = HD.HAKBEON
+			   and JJ.HAKBEON = HJ.HAKBEON
+			   and JJ.GWAMOK_CD = GM.GWAMOK_CD
+			   and JJ.NYEONDO = GJ.NYEONDO
+			   and JJ.GWAJEONG_GB = GJ.GWAJEONG_GB
+			   and JJ.CHASU = GJ.CHASU
+			   and JJ.GWAMOK_CD = GJ.GWAMOK_CD
+			   and JJ.GWAJE_CD = GJ.GWAJE_CD
+			   and JJ.NYEONDO = SB.NYEONDO
+			   and JJ.GWAJEONG_GB = SB.GWAJEONG_GB
+			   and JJ.CHASU = SB.CHASU
+			   and JJ.GWAMOK_CD = SB.GWAMOK_CD
+			   and JJ.GWAJE_CD = SB.GWAJE_CD
+			   and JJ.SEBU_GWAJE_CD = SB.SEBU_GWAJE_CD
+			   and exists (select *
+			   				   from AA_GWAJE_GYOGWAN_M Z
+			   				  where 1 = 1
+			   				    and Z.NYEONDO = JJ.NYEONDO
+			   				    and Z.GWAJEONG_GB = JJ.GWAJEONG_GB
+			   				    and Z.CHASU = JJ.CHASU
+			   				    and Z.GWAMOK_CD = JJ.GWAMOK_CD
+							    and decode(Z.SODAE_CD, '00000000', HD.PS_DAEDAE, substr(Z.SODAE_CD, 1, 2) || '000000') = HD.PS_DAEDAE
+			                    and decode(Z.GWAJE_CD, '00', JJ.GWAJE_CD, Z.GWAJE_CD) = JJ.GWAJE_CD
+			                    and decode(Z.SEBU_GWAJE_CD, '00000', JJ.SEBU_GWAJE_CD, Z.SEBU_GWAJE_CD) = JJ.SEBU_GWAJE_CD
+			                    and JJ.NYEONDO = '2022')
+			order by SINCHEONG_DT, GYOBEON;
 	</select>
 	
 	<update id="updateGradeInquiry" parameterType="map">
