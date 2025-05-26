@@ -10,7 +10,7 @@
 	<fmt:formatDate value="${now}" pattern="yyyy-MM-dd"/>
 </c:set>
 
-<div class="page-content" id="educationFacilityCodeMng" style="padding: 0.25rem 3px 3px 3px">
+<div class="page-content" id="supportFacilityCodeMng" style="padding: 0.25rem 3px 3px 3px">
 	<!--breadcrumb-->
 	<div class="page-breadcrumb d-none d-sm-flex align-items-center mb-1">
 		<div class="">
@@ -60,10 +60,10 @@
 				<div class="col-sm text-end" id="rowCnt01">총 0 건</div>
 			</div>
 			<div class="row align-items-center">
-				<div class="col-sm d-flex" id="educationFacilityCodeMng-myContainer01">
-					<div id="educationFacilityCodeMng-myGrid01" class="slick-container alpine-theme"></div>
+				<div class="col-sm d-flex" id="supportFacilityCodeMng-myContainer01">
+					<div id="supportFacilityCodeMng-myGrid01" class="slick-container alpine-theme"></div>
 				</div>
-				<div id="educationFacilityCodeMng-pagination01" class="tui-pagination"></div>
+				<div id="supportFacilityCodeMng-pagination01" class="tui-pagination"></div>
 			</div>
 		</div>
 	</div>		
@@ -78,57 +78,57 @@ $(document).ready(function() {
 	//---------------------------------------------------
 	// 메뉴정보 설정
 	//---------------------------------------------------
-	educationFacilityCodeMng.menuInfo = ${menuInfo};
+	supportFacilityCodeMng.menuInfo = ${menuInfo};
 
 	//---------------------------------------------------
 	// 검색조건 SelectBox 설정
 	//---------------------------------------------------
 	// 시설구분
-    $('#educationFacilityCodeMng').find('#s_geonmulGb').setCommonCodeList({
+    $('#supportFacilityCodeMng').find('#s_geonmulGb').setCommonCodeList({
 	     daeCd  	 : 'ES040'
 	    ,sayongYn 	 : "Y"
 	    ,soCd		 : "2"	// 시설물
 	    ,callbackFunc : function() {
 	    	// 조회
-	    	educationFacilityCodeMng.selectList01();
+	    	supportFacilityCodeMng.selectList01();
     	}
 	});
 
 	//---------------------------------------------------
 	// 전체 그리드 초기화
 	//---------------------------------------------------
-	educationFacilityCodeMng.initGridAll();
+	supportFacilityCodeMng.initGridAll();
 
 	//---------------------------------------------------
 	// 이벤트 핸들러
 	//---------------------------------------------------
 	// 조회
-	$("#educationFacilityCodeMng").find("#btnSelect01").on("click", function() {
-		educationFacilityCodeMng.selectList01();
+	$("#supportFacilityCodeMng").find("#btnSelect01").on("click", function() {
+		supportFacilityCodeMng.selectList01();
 	});
 	// 신규
-	$("#educationFacilityCodeMng").find("#btnAdd01").on("click", function() {
-		educationFacilityCodeMng.rowAdd01();
+	$("#supportFacilityCodeMng").find("#btnAdd01").on("click", function() {
+		supportFacilityCodeMng.rowAdd01();
 	});
 	// 저장
-	$("#educationFacilityCodeMng").find("#btnSave01").on("click", function() {
-		educationFacilityCodeMng.dataSave01();
+	$("#supportFacilityCodeMng").find("#btnSave01").on("click", function() {
+		supportFacilityCodeMng.dataSave01();
 	});
 	// 삭제
-	$("#educationFacilityCodeMng").find("#btnDelete01").on("click", function() {
-		educationFacilityCodeMng.rowDelete01();
+	$("#supportFacilityCodeMng").find("#btnDelete01").on("click", function() {
+		supportFacilityCodeMng.rowDelete01();
 	});
 	
 	//---------------------------------------------------
 	// 화면 오픈시 조회
 	//---------------------------------------------------
-	//educationFacilityCodeMng.selectList01();
+	//supportFacilityCodeMng.selectList01();
 });
 
 //==================================================
 // 페이지 인스턴스 변수 설정
 //==================================================
-var educationFacilityCodeMng = {
+var supportFacilityCodeMng = {
 	//---------------------------------------------------
 	// 페이지 변수
 	//---------------------------------------------------
@@ -154,17 +154,17 @@ var educationFacilityCodeMng = {
 	// 전체 그리드 초기화 
 	//---------------------------------------------------
 	initGridAll : function() {
-		educationFacilityCodeMng.initGrid01();
+		supportFacilityCodeMng.initGrid01();
 	},
 
 	//---------------------------------------------------
 	// grid01, dataView01 초기화 
 	//---------------------------------------------------
 	initGrid01 : function() {
-		if (educationFacilityCodeMng.dataView01) educationFacilityCodeMng.dataView01.destroy();
-		if (educationFacilityCodeMng.grid01) educationFacilityCodeMng.grid01.destroy();
+		if (supportFacilityCodeMng.dataView01) supportFacilityCodeMng.dataView01.destroy();
+		if (supportFacilityCodeMng.grid01) supportFacilityCodeMng.grid01.destroy();
 
-		educationFacilityCodeMng.columns01 = [
+		supportFacilityCodeMng.columns01 = [
 		  	{id: "no"				,name: "No."		,field: "no"			,minWidth:  60	,cssClass: "text-center",resizable: false	,sortable: false},
 		  	{id: "geonmulCd"		,name: "코드"			,field: "geonmulCd"		,minWidth:  80	,cssClass: "text-center",resizable: true	,sortable: false},
 		  	{id: "geonmulNm"		,name: "*시설물명"		,field: "geonmulNm"		,minWidth: 200	,cssClass: ""			,resizable: true	,sortable: false	,editor: Slick.Editors.Text},
@@ -175,12 +175,12 @@ var educationFacilityCodeMng = {
 		];
 
 		// instantiate SlickGrid and SlickDataView
-		educationFacilityCodeMng.dataView01 = new Slick.Data.DataView({ inlineFilters: true });
-		educationFacilityCodeMng.grid01 = new Slick.Grid("#educationFacilityCodeMng-myGrid01", educationFacilityCodeMng.dataView01, educationFacilityCodeMng.columns01, educationFacilityCodeMng.options01);
-		educationFacilityCodeMng.grid01.setSelectionModel(new Slick.RowSelectionModel());
+		supportFacilityCodeMng.dataView01 = new Slick.Data.DataView({ inlineFilters: true });
+		supportFacilityCodeMng.grid01 = new Slick.Grid("#supportFacilityCodeMng-myGrid01", supportFacilityCodeMng.dataView01, supportFacilityCodeMng.columns01, supportFacilityCodeMng.options01);
+		supportFacilityCodeMng.grid01.setSelectionModel(new Slick.RowSelectionModel());
 
-		educationFacilityCodeMng.resizer01 = new Slick.Plugins.Resizer({
-	    	container: '#educationFacilityCodeMng-myContainer01', // DOM element selector, can be an ID or a class name
+		supportFacilityCodeMng.resizer01 = new Slick.Plugins.Resizer({
+	    	container: '#supportFacilityCodeMng-myContainer01', // DOM element selector, can be an ID or a class name
 
 	        // optionally define some padding and dimensions
 	        rightPadding: 0,    // defaults to 0
@@ -197,58 +197,58 @@ var educationFacilityCodeMng = {
 	    // for example if we pass only the height (as shown below), it will use a fixed height but will auto-resize only the width
 	    // { height: 300 }
 	  	);
-		educationFacilityCodeMng.grid01.registerPlugin(educationFacilityCodeMng.resizer01);
+		supportFacilityCodeMng.grid01.registerPlugin(supportFacilityCodeMng.resizer01);
 	  	
 	  	// 페이징 처리
-	    educationFacilityCodeMng.pagination01 = new tui.Pagination('#educationFacilityCodeMng-pagination01', {
+	    supportFacilityCodeMng.pagination01 = new tui.Pagination('#supportFacilityCodeMng-pagination01', {
 	        totalItems: 0,
 	        itemsPerPage: 20,
 	        visiblePages: 10
 	    });
-	    educationFacilityCodeMng.dataView01.setPagingOptions({ pageSize: 20 });
-	    educationFacilityCodeMng.pagination01.on('beforeMove', function(eventData) {
+	    supportFacilityCodeMng.dataView01.setPagingOptions({ pageSize: 20 });
+	    supportFacilityCodeMng.pagination01.on('beforeMove', function(eventData) {
 			// 변경사항 반영
-			educationFacilityCodeMng.grid01.getEditController().commitCurrentEdit();
-			educationFacilityCodeMng.dataView01.setPagingOptions({ pageNum: eventData.page - 1 });
+			supportFacilityCodeMng.grid01.getEditController().commitCurrentEdit();
+			supportFacilityCodeMng.dataView01.setPagingOptions({ pageNum: eventData.page - 1 });
 	    });
 	  	
 		// 총 건수 초기화
-	    $('#educationFacilityCodeMng').find('#rowCnt01').text("총 0 건");
+	    $('#supportFacilityCodeMng').find('#rowCnt01').text("총 0 건");
 	    
 	    // 헤더 grouping 함수 있는 경우 실행
-	    if (educationFacilityCodeMng.createHeaderRow01) educationFacilityCodeMng.createHeaderRow01();	    
+	    if (supportFacilityCodeMng.createHeaderRow01) supportFacilityCodeMng.createHeaderRow01();	    
 
 		//---------------------------------------------------
 		// 그리드 이벤트 처리
 		//---------------------------------------------------
-		educationFacilityCodeMng.dataView01.onRowsOrCountChanged.subscribe(function (e, args) {
-			educationFacilityCodeMng.grid01.updateRowCount();
-			educationFacilityCodeMng.grid01.render();
+		supportFacilityCodeMng.dataView01.onRowsOrCountChanged.subscribe(function (e, args) {
+			supportFacilityCodeMng.grid01.updateRowCount();
+			supportFacilityCodeMng.grid01.render();
 			
 			// 총 건수 표시
-			$('#educationFacilityCodeMng').find('#rowCnt01').text("총 " + args.itemCount + " 건");
-			educationFacilityCodeMng.pagination01.reset(args.itemCount);
+			$('#supportFacilityCodeMng').find('#rowCnt01').text("총 " + args.itemCount + " 건");
+			supportFacilityCodeMng.pagination01.reset(args.itemCount);
 		});
 		
-		educationFacilityCodeMng.dataView01.onRowsChanged.subscribe(function (e, args) {
-			educationFacilityCodeMng.grid01.invalidateRows(args.rows);
-			educationFacilityCodeMng.grid01.render();
+		supportFacilityCodeMng.dataView01.onRowsChanged.subscribe(function (e, args) {
+			supportFacilityCodeMng.grid01.invalidateRows(args.rows);
+			supportFacilityCodeMng.grid01.render();
 		});
 		
-		educationFacilityCodeMng.grid01.onSort.subscribe(function (e, args) {
+		supportFacilityCodeMng.grid01.onSort.subscribe(function (e, args) {
 		    sortCol = args.sortCol.field;
 		    
 		 	// using native sort with comparer
-		    educationFacilityCodeMng.dataView01.sort(comparer, args.sortAsc);
+		    supportFacilityCodeMng.dataView01.sort(comparer, args.sortAsc);
 		 	// 첫 페이지로 이동
-			educationFacilityCodeMng.pagination01.movePageTo(1);
+			supportFacilityCodeMng.pagination01.movePageTo(1);
 		});
 
-		educationFacilityCodeMng.grid01.onCellChange.subscribe(function (e, args) {
+		supportFacilityCodeMng.grid01.onCellChange.subscribe(function (e, args) {
 			// 해당 Row의 stat="R" 이면 "U"로 변경
-			var activePage = educationFacilityCodeMng.pagination01.getCurrentPage();
-			var activeRow = educationFacilityCodeMng.grid01.activeRow + (educationFacilityCodeMng.pagination01._options.itemsPerPage * (educationFacilityCodeMng.pagination01.getCurrentPage() - 1));
-			if (args.item.stat == "R") educationFacilityCodeMng.dataView01.items[activeRow].stat = "U";
+			var activePage = supportFacilityCodeMng.pagination01.getCurrentPage();
+			var activeRow = supportFacilityCodeMng.grid01.activeRow + (supportFacilityCodeMng.pagination01._options.itemsPerPage * (supportFacilityCodeMng.pagination01.getCurrentPage() - 1));
+			if (args.item.stat == "R") supportFacilityCodeMng.dataView01.items[activeRow].stat = "U";
 		});
 	},
 	
@@ -259,32 +259,32 @@ var educationFacilityCodeMng = {
 		var ajaxOption = {
 			url : contextRoot + "/support/support/facility/facilityCodeMng/selectFacilityCodeList.do",
 			data : {
-				s_geonmulGb	: $("#educationFacilityCodeMng").find("#s_geonmulGb").val(),
-				s_name		: $("#educationFacilityCodeMng").find("#s_name").val(),
+				s_geonmulGb	: $("#supportFacilityCodeMng").find("#s_geonmulGb").val(),
+				s_name		: $("#supportFacilityCodeMng").find("#s_name").val(),
 			},
-			success : educationFacilityCodeMng.selectListCallback01
+			success : supportFacilityCodeMng.selectListCallback01
 		};
 		ajaxRequest(ajaxOption);
 	},
 	selectListCallback01 : function(responseData, resultList) {
 		// 그리드 초기화
-		educationFacilityCodeMng.initGrid01();
+		supportFacilityCodeMng.initGrid01();
 		
-		educationFacilityCodeMng.data01 = resultList;
+		supportFacilityCodeMng.data01 = resultList;
 		
 		// stat, id, No. 설정
-		for (var i = 0; i < educationFacilityCodeMng.data01.length; i++){
-			educationFacilityCodeMng.data01[i].stat 	= "R";
-			educationFacilityCodeMng.data01[i].id 		= "id_" + i;
-			educationFacilityCodeMng.data01[i].no 		= i + 1;
-			educationFacilityCodeMng.data01[i].sort 	= (educationFacilityCodeMng.data01[i].sort) ? educationFacilityCodeMng.data01[i].sort + "" : "";	// 숫자형 컬럼값 문자형으로 변환
+		for (var i = 0; i < supportFacilityCodeMng.data01.length; i++){
+			supportFacilityCodeMng.data01[i].stat 	= "R";
+			supportFacilityCodeMng.data01[i].id 		= "id_" + i;
+			supportFacilityCodeMng.data01[i].no 		= i + 1;
+			supportFacilityCodeMng.data01[i].sort 	= (supportFacilityCodeMng.data01[i].sort) ? supportFacilityCodeMng.data01[i].sort + "" : "";	// 숫자형 컬럼값 문자형으로 변환
 		}
-		educationFacilityCodeMng.dataView01.beginUpdate();
-		educationFacilityCodeMng.dataView01.setItems(educationFacilityCodeMng.data01);
-		educationFacilityCodeMng.dataView01.endUpdate();
+		supportFacilityCodeMng.dataView01.beginUpdate();
+		supportFacilityCodeMng.dataView01.setItems(supportFacilityCodeMng.data01);
+		supportFacilityCodeMng.dataView01.endUpdate();
 		
-		educationFacilityCodeMng.grid01.setFocus();
-		educationFacilityCodeMng.grid01.invalidate();
+		supportFacilityCodeMng.grid01.setFocus();
+		supportFacilityCodeMng.grid01.invalidate();
 	},
 	
 	//---------------------------------------------------
@@ -292,60 +292,60 @@ var educationFacilityCodeMng = {
 	//---------------------------------------------------
 	rowAdd01 : function() {
 		// 변경사항 반영
-		educationFacilityCodeMng.grid01.getEditController().commitCurrentEdit();
+		supportFacilityCodeMng.grid01.getEditController().commitCurrentEdit();
 
 		var item = {
 				stat			: "C",
 				id				: "id_" + (new Date()).getTime(),
 				sayongYn		: "Y",
-				geonmulGb		: $("#educationFacilityCodeMng").find("#s_geonmulGb").val(),	// 검색조건의 시설구분
+				geonmulGb		: $("#supportFacilityCodeMng").find("#s_geonmulGb").val(),	// 검색조건의 시설구분
 				geonmulCd		: "자동생성",
 				};
-		educationFacilityCodeMng.dataView01.beginUpdate();
-		educationFacilityCodeMng.dataView01.addItem(item);
-		educationFacilityCodeMng.dataView01.endUpdate();
+		supportFacilityCodeMng.dataView01.beginUpdate();
+		supportFacilityCodeMng.dataView01.addItem(item);
+		supportFacilityCodeMng.dataView01.endUpdate();
 		
-		educationFacilityCodeMng.grid01.setFocus();
-		educationFacilityCodeMng.grid01.invalidate();
+		supportFacilityCodeMng.grid01.setFocus();
+		supportFacilityCodeMng.grid01.invalidate();
 		
 		// 마지막 페이지로 이동
-		educationFacilityCodeMng.pagination01.reset(educationFacilityCodeMng.dataView01.items.length);
-		educationFacilityCodeMng.dataView01.setPagingOptions({ pageNum: educationFacilityCodeMng.pagination01._getLastPage() - 1 });
-		educationFacilityCodeMng.pagination01.movePageTo(educationFacilityCodeMng.pagination01._getLastPage());
-		educationFacilityCodeMng.grid01.scrollRowIntoView((educationFacilityCodeMng.dataView01.items.length - (educationFacilityCodeMng.pagination01._options.itemsPerPage * (educationFacilityCodeMng.pagination01._getLastPage() - 1))) - 1);
-		educationFacilityCodeMng.grid01.setActiveCell((educationFacilityCodeMng.dataView01.items.length - (educationFacilityCodeMng.pagination01._options.itemsPerPage * (educationFacilityCodeMng.pagination01._getLastPage() - 1))) - 1, 1);
+		supportFacilityCodeMng.pagination01.reset(supportFacilityCodeMng.dataView01.items.length);
+		supportFacilityCodeMng.dataView01.setPagingOptions({ pageNum: supportFacilityCodeMng.pagination01._getLastPage() - 1 });
+		supportFacilityCodeMng.pagination01.movePageTo(supportFacilityCodeMng.pagination01._getLastPage());
+		supportFacilityCodeMng.grid01.scrollRowIntoView((supportFacilityCodeMng.dataView01.items.length - (supportFacilityCodeMng.pagination01._options.itemsPerPage * (supportFacilityCodeMng.pagination01._getLastPage() - 1))) - 1);
+		supportFacilityCodeMng.grid01.setActiveCell((supportFacilityCodeMng.dataView01.items.length - (supportFacilityCodeMng.pagination01._options.itemsPerPage * (supportFacilityCodeMng.pagination01._getLastPage() - 1))) - 1, 1);
 	},
 	
 	//---------------------------------------------------
 	// Row 삭제
 	//---------------------------------------------------
 	rowDelete01 : function() {
-		if (educationFacilityCodeMng.grid01.data.items.length == 0) {
+		if (supportFacilityCodeMng.grid01.data.items.length == 0) {
 			warningModal.show("확인", "삭제할 데이터가 없습니다.");
-		} else if (educationFacilityCodeMng.grid01.activeRow === undefined || educationFacilityCodeMng.grid01.activeRow === null) {
+		} else if (supportFacilityCodeMng.grid01.activeRow === undefined || supportFacilityCodeMng.grid01.activeRow === null) {
 			warningModal.show("확인", "삭제할 데이터를 선택하십시오.");
 		} else {
 			// 변경사항 반영
-			educationFacilityCodeMng.grid01.getEditController().commitCurrentEdit();
+			supportFacilityCodeMng.grid01.getEditController().commitCurrentEdit();
 			
-			var activePage = educationFacilityCodeMng.pagination01.getCurrentPage();
-			var activeRow = educationFacilityCodeMng.grid01.activeRow + (educationFacilityCodeMng.pagination01._options.itemsPerPage * (educationFacilityCodeMng.pagination01.getCurrentPage() - 1));
+			var activePage = supportFacilityCodeMng.pagination01.getCurrentPage();
+			var activeRow = supportFacilityCodeMng.grid01.activeRow + (supportFacilityCodeMng.pagination01._options.itemsPerPage * (supportFacilityCodeMng.pagination01.getCurrentPage() - 1));
 			
 			// 신규  Row이면 바로 삭제
-			if (educationFacilityCodeMng.grid01.data.items[activeRow].stat == "C") {
-				educationFacilityCodeMng.dataView01.deleteItem(educationFacilityCodeMng.grid01.data.items[activeRow].id);
-				educationFacilityCodeMng.grid01.invalidate();
-				educationFacilityCodeMng.pagination01.reset(educationFacilityCodeMng.grid01.data.items.length);
-				educationFacilityCodeMng.pagination01.movePageTo(activePage);
+			if (supportFacilityCodeMng.grid01.data.items[activeRow].stat == "C") {
+				supportFacilityCodeMng.dataView01.deleteItem(supportFacilityCodeMng.grid01.data.items[activeRow].id);
+				supportFacilityCodeMng.grid01.invalidate();
+				supportFacilityCodeMng.pagination01.reset(supportFacilityCodeMng.grid01.data.items.length);
+				supportFacilityCodeMng.pagination01.movePageTo(activePage);
 				return;
 			}
 			
-			confirmModal.show("삭제확인", "[" + educationFacilityCodeMng.grid01.data.items[activeRow].geonmulNm + "] 삭제 하시겠습니까?");
+			confirmModal.show("삭제확인", "[" + supportFacilityCodeMng.grid01.data.items[activeRow].geonmulNm + "] 삭제 하시겠습니까?");
 			$("#confirmModal").find(".confirm").off("click").on("click", function() {
 				var ajaxOption = {
 					url : contextRoot + "/support/support/facility/facilityCodeMng/deleteFacilityCode.do",
-					data : educationFacilityCodeMng.grid01.data.items[activeRow],
-					success : educationFacilityCodeMng.deleteCallback01
+					data : supportFacilityCodeMng.grid01.data.items[activeRow],
+					success : supportFacilityCodeMng.deleteCallback01
 				};
 				ajaxRequest(ajaxOption);
 			});
@@ -355,7 +355,7 @@ var educationFacilityCodeMng = {
 		if (responseData.resultCode == "0") {
 			alertModal.show("확인", responseData.resultMsg);
 			// 삭제 성공이므로 재조회
-			educationFacilityCodeMng.selectList01();
+			supportFacilityCodeMng.selectList01();
 		} else {
 			dangerModal.show("확인", responseData.resultMsg);
 		}
@@ -366,10 +366,10 @@ var educationFacilityCodeMng = {
 	//---------------------------------------------------
 	dataSave01 : function() {
 		// 변경사항 반영
-		educationFacilityCodeMng.grid01.getEditController().commitCurrentEdit();
+		supportFacilityCodeMng.grid01.getEditController().commitCurrentEdit();
 
 		var data = [];
-		if (!educationFacilityCodeMng.checkValid01(data)) return;
+		if (!supportFacilityCodeMng.checkValid01(data)) return;
 		
 		if (data.length == 0) {
 			warningModal.show("확인", "저장할 데이터가 없습니다.");
@@ -381,7 +381,7 @@ var educationFacilityCodeMng = {
 			var ajaxOption = {
 				url : contextRoot + "/support/support/facility/facilityCodeMng/saveFacilityCode.do",
 				data : {"dataList": JSON.stringify(data)},
-				success : educationFacilityCodeMng.saveCallback01
+				success : supportFacilityCodeMng.saveCallback01
 			};
 			ajaxRequest(ajaxOption);
 		});
@@ -390,7 +390,7 @@ var educationFacilityCodeMng = {
 		if (responseData.resultCode == "0") {
 			alertModal.show("확인", responseData.resultMsg);
 			// 저장 성공이므로 재조회
-			educationFacilityCodeMng.selectList01();
+			supportFacilityCodeMng.selectList01();
 		} else {
 			dangerModal.show("확인", responseData.resultMsg);
 		}
@@ -400,23 +400,23 @@ var educationFacilityCodeMng = {
 	// 데이터 유효성 체크
 	//---------------------------------------------------
 	checkValid01 : function(data) {
-		var items = educationFacilityCodeMng.grid01.data.items;
+		var items = supportFacilityCodeMng.grid01.data.items;
 		for (var i = 0; i < items.length; i++) {
-			educationFacilityCodeMng.grid01.scrollRowIntoView((items.length - (educationFacilityCodeMng.pagination01._options.itemsPerPage * (educationFacilityCodeMng.pagination01._getLastPage() - 1))) - 1);
-			educationFacilityCodeMng.grid01.setActiveCell((educationFacilityCodeMng.dataView01.items.length - (educationFacilityCodeMng.pagination01._options.itemsPerPage * (educationFacilityCodeMng.pagination01._getLastPage() - 1))) - 1, 1);
+			supportFacilityCodeMng.grid01.scrollRowIntoView((items.length - (supportFacilityCodeMng.pagination01._options.itemsPerPage * (supportFacilityCodeMng.pagination01._getLastPage() - 1))) - 1);
+			supportFacilityCodeMng.grid01.setActiveCell((supportFacilityCodeMng.dataView01.items.length - (supportFacilityCodeMng.pagination01._options.itemsPerPage * (supportFacilityCodeMng.pagination01._getLastPage() - 1))) - 1, 1);
 
-			var activePage = parseInt(i / educationFacilityCodeMng.pagination01._options.itemsPerPage) + 1;
-			var activeRow = i % educationFacilityCodeMng.pagination01._options.itemsPerPage;
+			var activePage = parseInt(i / supportFacilityCodeMng.pagination01._options.itemsPerPage) + 1;
+			var activeRow = i % supportFacilityCodeMng.pagination01._options.itemsPerPage;
 			
 			if (items[i].stat == "C" || items[i].stat == "U") {
-				educationFacilityCodeMng.pagination01.movePageTo(activePage);
+				supportFacilityCodeMng.pagination01.movePageTo(activePage);
 				
 				// 시설물명
 				if (items[i].geonmulNm == null || items[i].geonmulNm.trim() === "") {
 					warningModal.show("확인", "시설물명을 입력 하십시오.");
 					$("#warningModal").find(".confirm").off("click").on("click", function() {
-						educationFacilityCodeMng.grid01.scrollRowIntoView(activeRow);
-						educationFacilityCodeMng.grid01.setActiveCell(activeRow, 2);
+						supportFacilityCodeMng.grid01.scrollRowIntoView(activeRow);
+						supportFacilityCodeMng.grid01.setActiveCell(activeRow, 2);
 					});
 					return false;
 				}

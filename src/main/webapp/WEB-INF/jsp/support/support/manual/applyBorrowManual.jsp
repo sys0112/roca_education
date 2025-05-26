@@ -13,7 +13,7 @@
 <!-- 교범 대여신청 모달 -->
 <jsp:include page="./popup/writeApplyBorrowManualPopup.jsp" />
 
-<div class="page-content" id="educationApplyBorrowManual" style="padding: 0.25rem 3px 3px 3px">
+<div class="page-content" id="supportApplyBorrowManual" style="padding: 0.25rem 3px 3px 3px">
 	<!--breadcrumb-->
 	<div class="page-breadcrumb d-none d-sm-flex align-items-center mb-1">
 		<div class="">
@@ -73,10 +73,10 @@
 				<div class="col-sm text-end" id="rowCnt01">총 0 건</div>
 			</div>
 			<div class="row align-items-center">
-				<div class="col-sm d-flex" id="educationApplyBorrowManual-myContainer01">
-					<div id="educationApplyBorrowManual-myGrid01" class="slick-container alpine-theme"></div>
+				<div class="col-sm d-flex" id="supportApplyBorrowManual-myContainer01">
+					<div id="supportApplyBorrowManual-myGrid01" class="slick-container alpine-theme"></div>
 				</div>
-				<div id="educationApplyBorrowManual-pagination01" class="tui-pagination"></div>
+				<div id="supportApplyBorrowManual-pagination01" class="tui-pagination"></div>
 			</div>
 		</div>
 	</div>		
@@ -91,7 +91,7 @@ $(document).ready(function() {
 	//---------------------------------------------------
 	// 메뉴정보 설정
 	//---------------------------------------------------
-	educationApplyBorrowManual.menuInfo = ${menuInfo};
+	supportApplyBorrowManual.menuInfo = ${menuInfo};
 
 	//---------------------------------------------------
 	// input 포맷 설정
@@ -101,56 +101,56 @@ $(document).ready(function() {
 	//---------------------------------------------------
 	// flatpickr 설정
 	//---------------------------------------------------
-    flatpickr($('#educationApplyBorrowManual').find('.flatpickr'), {dateFormat: "Y-m-d", allowInput: true}); 
+    flatpickr($('#supportApplyBorrowManual').find('.flatpickr'), {dateFormat: "Y-m-d", allowInput: true}); 
 
 	//---------------------------------------------------
 	// 검색조건 초기값 설정
 	//---------------------------------------------------
-//    $('#educationApplyBorrowManual').find('#s_sdate').val("2021-03-01");
-//    $('#educationApplyBorrowManual').find('#s_edate').val("${SYSDATE}");
-//    $('#educationApplyBorrowManual').find('#s_userId').val("1913843");
+//    $('#supportApplyBorrowManual').find('#s_sdate').val("2021-03-01");
+//    $('#supportApplyBorrowManual').find('#s_edate').val("${SYSDATE}");
+//    $('#supportApplyBorrowManual').find('#s_userId').val("1913843");
 
-	$('#educationApplyBorrowManual').find('#s_sdate').val("${fn:substring(SYSDATE, 0, 8)}01");
-    $('#educationApplyBorrowManual').find('#s_edate').val("${SYSDATE}");
-    $('#educationApplyBorrowManual').find('#s_userId').val("${LoginUserVO.userId}");
-    $('#educationApplyBorrowManual').find('#s_name').val("${LoginUserVO.userNm}");
-    $('#educationApplyBorrowManual').find('#s_jikgeup').val("${LoginUserVO.gyegeupNm}");
+	$('#supportApplyBorrowManual').find('#s_sdate').val("${fn:substring(SYSDATE, 0, 8)}01");
+    $('#supportApplyBorrowManual').find('#s_edate').val("${SYSDATE}");
+    $('#supportApplyBorrowManual').find('#s_userId').val("${LoginUserVO.userId}");
+    $('#supportApplyBorrowManual').find('#s_name').val("${LoginUserVO.userNm}");
+    $('#supportApplyBorrowManual').find('#s_jikgeup').val("${LoginUserVO.gyegeupNm}");
 
 	//---------------------------------------------------
 	// 전체 그리드 초기화
 	//---------------------------------------------------
-	educationApplyBorrowManual.initGridAll();
+	supportApplyBorrowManual.initGridAll();
 
 	//---------------------------------------------------
 	// 이벤트 핸들러
 	//---------------------------------------------------
 	// 조회
-	$("#educationApplyBorrowManual").find("#btnSelect01").on("click", function() {
-		educationApplyBorrowManual.selectList01();
+	$("#supportApplyBorrowManual").find("#btnSelect01").on("click", function() {
+		supportApplyBorrowManual.selectList01();
 	});
 	// 엑셀
-	$('#educationApplyBorrowManual').find("#btnExcel01").on("click", function() {
+	$('#supportApplyBorrowManual').find("#btnExcel01").on("click", function() {
 		assessmentInqueryChecklist.excel01();
 	});
 	// 대여신청
-	$("#educationApplyBorrowManual").find("#btnAdd01").on("click", function() {
-		educationApplyBorrowManual.rowAdd01();
+	$("#supportApplyBorrowManual").find("#btnAdd01").on("click", function() {
+		supportApplyBorrowManual.rowAdd01();
 	});
 	// 삭제
-	$("#educationApplyBorrowManual").find("#btnDelete01").on("click", function() {
-		educationApplyBorrowManual.rowDelete01();
+	$("#supportApplyBorrowManual").find("#btnDelete01").on("click", function() {
+		supportApplyBorrowManual.rowDelete01();
 	});
 	
 	//---------------------------------------------------
 	// 화면 오픈시 조회
 	//---------------------------------------------------
-	educationApplyBorrowManual.selectList01();
+	supportApplyBorrowManual.selectList01();
 });
 
 //==================================================
 // 페이지 인스턴스 변수 설정
 //==================================================
-var educationApplyBorrowManual = {
+var supportApplyBorrowManual = {
 	//---------------------------------------------------
 	// 페이지 변수
 	//---------------------------------------------------
@@ -188,24 +188,24 @@ var educationApplyBorrowManual = {
 	// 전체 그리드 초기화 
 	//---------------------------------------------------
 	initGridAll : function() {
-		educationApplyBorrowManual.initGrid01();
+		supportApplyBorrowManual.initGrid01();
 	},
 
 	//---------------------------------------------------
 	// grid01, dataView01 초기화 
 	//---------------------------------------------------
 	initGrid01 : function() {
-		if (educationApplyBorrowManual.dataView01) educationApplyBorrowManual.dataView01.destroy();
-		if (educationApplyBorrowManual.grid01) educationApplyBorrowManual.grid01.destroy();
+		if (supportApplyBorrowManual.dataView01) supportApplyBorrowManual.dataView01.destroy();
+		if (supportApplyBorrowManual.grid01) supportApplyBorrowManual.grid01.destroy();
 
-		educationApplyBorrowManual.columns01 = [
+		supportApplyBorrowManual.columns01 = [
 		  	{id: "no"					,name: "No."	,field: "no"				,maxWidth:  60	,cssClass: "text-center",resizable: false	,sortable: false},
 		  	{id: "sincheongDt"			,name: "신청일자"	,field: "sincheongDt"		,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false},
 		  	{id: "sincheongNm"			,name: "신청자"	,field: "sincheongNm"		,minWidth:  80	,cssClass: "text-center",resizable: true	,sortable: false},
 		  	{id: "suryeongGyegeupNm"	,name: "계급"		,field: "suryeongGyegeupNm"	,minWidth:  80	,cssClass: "text-center",resizable: true	,sortable: false},
 		  	{id: "suryeongSosokNm"		,name: "소속"		,field: "suryeongSosokNm"	,minWidth: 200	,cssClass: "text-center",resizable: true	,sortable: false},
 		  	{id: "hunryeonGwajeongNm"	,name: "과정구분"	,field: "hunryeonGwajeongNm",minWidth: 150	,cssClass: "text-center",resizable: true	,sortable: false},
-		  	{id: "gyobeomNm"			,name: "교범명"	,field: "gyobeomNm"			,minWidth: 250	,cssClass: ""			,resizable: true	,sortable: false	,formatter: educationApplyBorrowManual.TaskNameFormatter01},
+		  	{id: "gyobeomNm"			,name: "교범명"	,field: "gyobeomNm"			,minWidth: 250	,cssClass: ""			,resizable: true	,sortable: false	,formatter: supportApplyBorrowManual.TaskNameFormatter01},
 		  	{id: "deungrokNo"			,name: "등록번호"	,field: "deungrokNo"		,minWidth: 150	,cssClass: "text-center",resizable: true	,sortable: false},
 		  	{id: "suryang"				,name: "수량"		,field: "suryang"			,minWidth:  60	,cssClass: "text-end"	,resizable: true	,sortable: false},
 		  	{id: "daeyeoDt"				,name: "대여일자"	,field: "daeyeoDt"			,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false},
@@ -216,12 +216,12 @@ var educationApplyBorrowManual = {
 		];
 
 		// instantiate SlickGrid and SlickDataView
-		educationApplyBorrowManual.dataView01 = new Slick.Data.DataView({ inlineFilters: true });
-		educationApplyBorrowManual.grid01 = new Slick.Grid("#educationApplyBorrowManual-myGrid01", educationApplyBorrowManual.dataView01, educationApplyBorrowManual.columns01, educationApplyBorrowManual.options01);
-		educationApplyBorrowManual.grid01.setSelectionModel(new Slick.RowSelectionModel());
+		supportApplyBorrowManual.dataView01 = new Slick.Data.DataView({ inlineFilters: true });
+		supportApplyBorrowManual.grid01 = new Slick.Grid("#supportApplyBorrowManual-myGrid01", supportApplyBorrowManual.dataView01, supportApplyBorrowManual.columns01, supportApplyBorrowManual.options01);
+		supportApplyBorrowManual.grid01.setSelectionModel(new Slick.RowSelectionModel());
 
-		educationApplyBorrowManual.resizer01 = new Slick.Plugins.Resizer({
-	    	container: '#educationApplyBorrowManual-myContainer01', // DOM element selector, can be an ID or a class name
+		supportApplyBorrowManual.resizer01 = new Slick.Plugins.Resizer({
+	    	container: '#supportApplyBorrowManual-myContainer01', // DOM element selector, can be an ID or a class name
 
 	        // optionally define some padding and dimensions
 	        rightPadding: 0,    // defaults to 0
@@ -238,66 +238,66 @@ var educationApplyBorrowManual = {
 	    // for example if we pass only the height (as shown below), it will use a fixed height but will auto-resize only the width
 	    // { height: 300 }
 	  	);
-		educationApplyBorrowManual.grid01.registerPlugin(educationApplyBorrowManual.resizer01);
+		supportApplyBorrowManual.grid01.registerPlugin(supportApplyBorrowManual.resizer01);
 	  	
 	  	// 페이징 처리
-	    educationApplyBorrowManual.pagination01 = new tui.Pagination('#educationApplyBorrowManual-pagination01', {
+	    supportApplyBorrowManual.pagination01 = new tui.Pagination('#supportApplyBorrowManual-pagination01', {
 	        totalItems: 0,
 	        itemsPerPage: 20,
 	        visiblePages: 10
 	    });
-	    educationApplyBorrowManual.dataView01.setPagingOptions({ pageSize: 20 });
-	    educationApplyBorrowManual.pagination01.on('beforeMove', function(eventData) {
+	    supportApplyBorrowManual.dataView01.setPagingOptions({ pageSize: 20 });
+	    supportApplyBorrowManual.pagination01.on('beforeMove', function(eventData) {
 			// 변경사항 반영
-			educationApplyBorrowManual.grid01.getEditController().commitCurrentEdit();
-			educationApplyBorrowManual.dataView01.setPagingOptions({ pageNum: eventData.page - 1 });
+			supportApplyBorrowManual.grid01.getEditController().commitCurrentEdit();
+			supportApplyBorrowManual.dataView01.setPagingOptions({ pageNum: eventData.page - 1 });
 	    });
 	  	
 		// 총 건수 초기화
-	    $('#educationApplyBorrowManual').find('#rowCnt01').text("총 0 건");
+	    $('#supportApplyBorrowManual').find('#rowCnt01').text("총 0 건");
 	    
 	    // 헤더 grouping 함수 있는 경우 실행
-	    if (educationApplyBorrowManual.createHeaderRow01) educationApplyBorrowManual.createHeaderRow01();	    
+	    if (supportApplyBorrowManual.createHeaderRow01) supportApplyBorrowManual.createHeaderRow01();	    
 
 		//---------------------------------------------------
 		// 그리드 이벤트 처리
 		//---------------------------------------------------
-		educationApplyBorrowManual.dataView01.onRowsOrCountChanged.subscribe(function (e, args) {
-			educationApplyBorrowManual.grid01.updateRowCount();
-			educationApplyBorrowManual.grid01.render();
+		supportApplyBorrowManual.dataView01.onRowsOrCountChanged.subscribe(function (e, args) {
+			supportApplyBorrowManual.grid01.updateRowCount();
+			supportApplyBorrowManual.grid01.render();
 			
 			// 총 건수 표시
-			$('#educationApplyBorrowManual').find('#rowCnt01').text("총 " + args.itemCount + " 건");
-			educationApplyBorrowManual.pagination01.reset(args.itemCount);
+			$('#supportApplyBorrowManual').find('#rowCnt01').text("총 " + args.itemCount + " 건");
+			supportApplyBorrowManual.pagination01.reset(args.itemCount);
 		});
 		
-		educationApplyBorrowManual.dataView01.onRowsChanged.subscribe(function (e, args) {
-			educationApplyBorrowManual.grid01.invalidateRows(args.rows);
-			educationApplyBorrowManual.grid01.render();
+		supportApplyBorrowManual.dataView01.onRowsChanged.subscribe(function (e, args) {
+			supportApplyBorrowManual.grid01.invalidateRows(args.rows);
+			supportApplyBorrowManual.grid01.render();
 		});
 		
-		educationApplyBorrowManual.grid01.onSort.subscribe(function (e, args) {
+		supportApplyBorrowManual.grid01.onSort.subscribe(function (e, args) {
 		    sortCol = args.sortCol.field;
 		    
 		 	// using native sort with comparer
-		    educationApplyBorrowManual.dataView01.sort(comparer, args.sortAsc);
+		    supportApplyBorrowManual.dataView01.sort(comparer, args.sortAsc);
 		 	// 첫 페이지로 이동
-			educationApplyBorrowManual.pagination01.movePageTo(1);
+			supportApplyBorrowManual.pagination01.movePageTo(1);
 		});
 
-		educationApplyBorrowManual.grid01.onCellChange.subscribe(function (e, args) {
+		supportApplyBorrowManual.grid01.onCellChange.subscribe(function (e, args) {
 			// 해당 Row의 stat="R" 이면 "U"로 변경
-			var activePage = educationApplyBorrowManual.pagination01.getCurrentPage();
-			var activeRow = educationApplyBorrowManual.grid01.activeRow + (educationApplyBorrowManual.pagination01._options.itemsPerPage * (educationApplyBorrowManual.pagination01.getCurrentPage() - 1));
-			if (args.item.stat == "R") educationApplyBorrowManual.dataView01.items[activeRow].stat = "U";
+			var activePage = supportApplyBorrowManual.pagination01.getCurrentPage();
+			var activeRow = supportApplyBorrowManual.grid01.activeRow + (supportApplyBorrowManual.pagination01._options.itemsPerPage * (supportApplyBorrowManual.pagination01.getCurrentPage() - 1));
+			if (args.item.stat == "R") supportApplyBorrowManual.dataView01.items[activeRow].stat = "U";
 		});
 
 		// 클릭 이벤트 처리
-		educationApplyBorrowManual.grid01.onClick.subscribe(function (e, args) {
+		supportApplyBorrowManual.grid01.onClick.subscribe(function (e, args) {
 			// 변경사항 반영
-			educationApplyBorrowManual.grid01.getEditController().commitCurrentEdit();
+			supportApplyBorrowManual.grid01.getEditController().commitCurrentEdit();
 
-			var item = educationApplyBorrowManual.dataView01.getItem(args.row);
+			var item = supportApplyBorrowManual.dataView01.getItem(args.row);
 	    	    	
 	    	// 교범명
 	    	if (args.cell == 6) {
@@ -321,33 +321,33 @@ var educationApplyBorrowManual = {
 		var ajaxOption = {
 			url : contextRoot + "/support/support/manual/applyBorrowManual/selectBorrowList.do",
 			data : {
-				s_sdate	: $("#educationApplyBorrowManual").find("#s_sdate").val(),
-				s_edate	: $("#educationApplyBorrowManual").find("#s_edate").val(),
-				s_userId: $("#educationApplyBorrowManual").find("#s_userId").val(),
+				s_sdate	: $("#supportApplyBorrowManual").find("#s_sdate").val(),
+				s_edate	: $("#supportApplyBorrowManual").find("#s_edate").val(),
+				s_userId: $("#supportApplyBorrowManual").find("#s_userId").val(),
 			},
-			success : educationApplyBorrowManual.selectListCallback01
+			success : supportApplyBorrowManual.selectListCallback01
 		};
 		ajaxRequest(ajaxOption);
 	},
 	selectListCallback01 : function(responseData, resultList) {
 		// 그리드 초기화
-		educationApplyBorrowManual.initGrid01();
+		supportApplyBorrowManual.initGrid01();
 		
-		educationApplyBorrowManual.data01 = resultList;
+		supportApplyBorrowManual.data01 = resultList;
 		
 		// stat, id, No. 설정
-		for (var i = 0; i < educationApplyBorrowManual.data01.length; i++){
-			educationApplyBorrowManual.data01[i].stat 	= "R";
-			educationApplyBorrowManual.data01[i].id 	= "id_" + i;
-			educationApplyBorrowManual.data01[i].no 	= i + 1;
-			educationApplyBorrowManual.data01[i].sort 	= (educationApplyBorrowManual.data01[i].sort) ? educationApplyBorrowManual.data01[i].sort + "" : "";	// 숫자형 컬럼값 문자형으로 변환
+		for (var i = 0; i < supportApplyBorrowManual.data01.length; i++){
+			supportApplyBorrowManual.data01[i].stat 	= "R";
+			supportApplyBorrowManual.data01[i].id 	= "id_" + i;
+			supportApplyBorrowManual.data01[i].no 	= i + 1;
+			supportApplyBorrowManual.data01[i].sort 	= (supportApplyBorrowManual.data01[i].sort) ? supportApplyBorrowManual.data01[i].sort + "" : "";	// 숫자형 컬럼값 문자형으로 변환
 		}
-		educationApplyBorrowManual.dataView01.beginUpdate();
-		educationApplyBorrowManual.dataView01.setItems(educationApplyBorrowManual.data01);
-		educationApplyBorrowManual.dataView01.endUpdate();
+		supportApplyBorrowManual.dataView01.beginUpdate();
+		supportApplyBorrowManual.dataView01.setItems(supportApplyBorrowManual.data01);
+		supportApplyBorrowManual.dataView01.endUpdate();
 		
-		educationApplyBorrowManual.grid01.setFocus();
-		educationApplyBorrowManual.grid01.invalidate();
+		supportApplyBorrowManual.grid01.setFocus();
+		supportApplyBorrowManual.grid01.invalidate();
 	},
 	
 	//---------------------------------------------------
@@ -379,23 +379,23 @@ var educationApplyBorrowManual = {
 	// Row 삭제
 	//---------------------------------------------------
 	rowDelete01 : function() {
-		if (educationApplyBorrowManual.grid01.data.items.length == 0) {
+		if (supportApplyBorrowManual.grid01.data.items.length == 0) {
 			warningModal.show("확인", "삭제할 데이터가 없습니다.");
-		} else if (educationApplyBorrowManual.grid01.activeRow === undefined || educationApplyBorrowManual.grid01.activeRow === null) {
+		} else if (supportApplyBorrowManual.grid01.activeRow === undefined || supportApplyBorrowManual.grid01.activeRow === null) {
 			warningModal.show("확인", "삭제할 데이터를 선택하십시오.");
 		} else {
 			// 변경사항 반영
-			educationApplyBorrowManual.grid01.getEditController().commitCurrentEdit();
+			supportApplyBorrowManual.grid01.getEditController().commitCurrentEdit();
 			
-			var activePage = educationApplyBorrowManual.pagination01.getCurrentPage();
-			var activeRow = educationApplyBorrowManual.grid01.activeRow + (educationApplyBorrowManual.pagination01._options.itemsPerPage * (educationApplyBorrowManual.pagination01.getCurrentPage() - 1));
+			var activePage = supportApplyBorrowManual.pagination01.getCurrentPage();
+			var activeRow = supportApplyBorrowManual.grid01.activeRow + (supportApplyBorrowManual.pagination01._options.itemsPerPage * (supportApplyBorrowManual.pagination01.getCurrentPage() - 1));
 			
 			confirmModal.show("삭제확인", "선택하신 교범대여신청서를 삭제하시겠습니까?");
 			$("#confirmModal").find(".confirm").off("click").on("click", function() {
 				var ajaxOption = {
 					url : contextRoot + "/support/support/manual/applyBorrowManual/deleteBorrow.do",
-					data : educationApplyBorrowManual.grid01.data.items[activeRow],
-					success : educationApplyBorrowManual.deleteCallback01
+					data : supportApplyBorrowManual.grid01.data.items[activeRow],
+					success : supportApplyBorrowManual.deleteCallback01
 				};
 				ajaxRequest(ajaxOption);
 			});
@@ -405,7 +405,7 @@ var educationApplyBorrowManual = {
 		if (responseData.resultCode == "0") {
 			alertModal.show("확인", responseData.resultMsg);
 			// 삭제 성공이므로 재조회
-			educationApplyBorrowManual.selectList01();
+			supportApplyBorrowManual.selectList01();
 		} else {
 			dangerModal.show("확인", responseData.resultMsg);
 		}
@@ -416,10 +416,10 @@ var educationApplyBorrowManual = {
 	//---------------------------------------------------
 	dataSave01 : function() {
 		// 변경사항 반영
-		educationApplyBorrowManual.grid01.getEditController().commitCurrentEdit();
+		supportApplyBorrowManual.grid01.getEditController().commitCurrentEdit();
 
 		var data = [];
-		if (!educationApplyBorrowManual.checkValid01(data)) return;
+		if (!supportApplyBorrowManual.checkValid01(data)) return;
 		
 		if (data.length == 0) {
 			warningModal.show("확인", "저장할 데이터가 없습니다.");
@@ -431,7 +431,7 @@ var educationApplyBorrowManual = {
 			var ajaxOption = {
 				url : contextRoot + "/support/support/manual/registManualClass/saveManualClass.do",
 				data : {"dataList": JSON.stringify(data)},
-				success : educationApplyBorrowManual.saveCallback01
+				success : supportApplyBorrowManual.saveCallback01
 			};
 			ajaxRequest(ajaxOption);
 		});
@@ -440,7 +440,7 @@ var educationApplyBorrowManual = {
 		if (responseData.resultCode == "0") {
 			alertModal.show("확인", responseData.resultMsg);
 			// 저장 성공이므로 재조회
-			educationApplyBorrowManual.selectList01();
+			supportApplyBorrowManual.selectList01();
 		} else {
 			dangerModal.show("확인", responseData.resultMsg);
 		}
@@ -450,29 +450,29 @@ var educationApplyBorrowManual = {
 	// 데이터 유효성 체크
 	//---------------------------------------------------
 	checkValid01 : function(data) {
-		var items = educationApplyBorrowManual.grid01.data.items;
+		var items = supportApplyBorrowManual.grid01.data.items;
 		for (var i = 0; i < items.length; i++) {
-			educationApplyBorrowManual.grid01.scrollRowIntoView((items.length - (educationApplyBorrowManual.pagination01._options.itemsPerPage * (educationApplyBorrowManual.pagination01._getLastPage() - 1))) - 1);
-			educationApplyBorrowManual.grid01.setActiveCell((educationApplyBorrowManual.dataView01.items.length - (educationApplyBorrowManual.pagination01._options.itemsPerPage * (educationApplyBorrowManual.pagination01._getLastPage() - 1))) - 1, 1);
+			supportApplyBorrowManual.grid01.scrollRowIntoView((items.length - (supportApplyBorrowManual.pagination01._options.itemsPerPage * (supportApplyBorrowManual.pagination01._getLastPage() - 1))) - 1);
+			supportApplyBorrowManual.grid01.setActiveCell((supportApplyBorrowManual.dataView01.items.length - (supportApplyBorrowManual.pagination01._options.itemsPerPage * (supportApplyBorrowManual.pagination01._getLastPage() - 1))) - 1, 1);
 
-			var activePage = parseInt(i / educationApplyBorrowManual.pagination01._options.itemsPerPage) + 1;
-			var activeRow = i % educationApplyBorrowManual.pagination01._options.itemsPerPage;
+			var activePage = parseInt(i / supportApplyBorrowManual.pagination01._options.itemsPerPage) + 1;
+			var activeRow = i % supportApplyBorrowManual.pagination01._options.itemsPerPage;
 			
 			if (items[i].stat == "C" || items[i].stat == "U") {
-				educationApplyBorrowManual.pagination01.movePageTo(activePage);
+				supportApplyBorrowManual.pagination01.movePageTo(activePage);
 				
 				// 교범구분
 				if (items[i].gyobeomGb == null || items[i].gyobeomGb === "") {
 					warningModal.show("확인", "교범구분을 선택 하십시오.");
-					educationApplyBorrowManual.grid01.scrollRowIntoView(activeRow);
-					educationApplyBorrowManual.grid01.setActiveCell(activeRow, 1);
+					supportApplyBorrowManual.grid01.scrollRowIntoView(activeRow);
+					supportApplyBorrowManual.grid01.setActiveCell(activeRow, 1);
 					return false;
 				}
 				// 교범분류명
 				if (items[i].gyobeomBunryuNm == null || items[i].gyobeomBunryuNm.trim() === "") {
 					warningModal.show("확인", "교범분류명을 입력 하십시오.");
-					educationApplyBorrowManual.grid01.scrollRowIntoView(activeRow);
-					educationApplyBorrowManual.grid01.setActiveCell(activeRow, 3);
+					supportApplyBorrowManual.grid01.scrollRowIntoView(activeRow);
+					supportApplyBorrowManual.grid01.setActiveCell(activeRow, 3);
 					return false;
 				}
 				data.push(items[i]);
@@ -486,10 +486,10 @@ var educationApplyBorrowManual = {
 	// Excel 저장
 	//---------------------------------------------------
 	excel01 : function() {
-		if (educationApplyBorrowManual.grid01.data.items.length == 0) {
+		if (supportApplyBorrowManual.grid01.data.items.length == 0) {
 			warningModal.show("확인", "저장할 데이터가 없습니다.");
 		} else {
-			exportExcelForGrid("교범대여현황", educationApplyBorrowManual.grid01.getColumns(), educationApplyBorrowManual.dataView01.getItems(), educationApplyBorrowManual.menuInfo);
+			exportExcelForGrid("교범대여현황", supportApplyBorrowManual.grid01.getColumns(), supportApplyBorrowManual.dataView01.getItems(), supportApplyBorrowManual.menuInfo);
 		}
 	},
 };

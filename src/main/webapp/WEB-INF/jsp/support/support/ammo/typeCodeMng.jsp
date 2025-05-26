@@ -10,7 +10,7 @@
 	<fmt:formatDate value="${now}" pattern="yyyy-MM-dd"/>
 </c:set>
 
-<div class="page-content" id="educationTypeCodeMng" style="padding: 0.25rem 3px 3px 3px">
+<div class="page-content" id="supportTypeCodeMng" style="padding: 0.25rem 3px 3px 3px">
 	<!--breadcrumb-->
 	<div class="page-breadcrumb d-none d-sm-flex align-items-center mb-1">
 		<div class="">
@@ -58,10 +58,10 @@
 				<div class="col-sm text-end" id="rowCnt01">총 0 건</div>
 			</div>
 			<div class="row align-items-center">
-				<div class="col-sm d-flex" id="educationTypeCodeMng-myContainer01">
-					<div id="educationTypeCodeMng-myGrid01" class="slick-container alpine-theme"></div>
+				<div class="col-sm d-flex" id="supportTypeCodeMng-myContainer01">
+					<div id="supportTypeCodeMng-myGrid01" class="slick-container alpine-theme"></div>
 				</div>
-				<div id="educationTypeCodeMng-pagination01" class="tui-pagination"></div>
+				<div id="supportTypeCodeMng-pagination01" class="tui-pagination"></div>
 			</div>
 		</div>
 	</div>		
@@ -76,47 +76,47 @@ $(document).ready(function() {
 	//---------------------------------------------------
 	// 메뉴정보 설정
 	//---------------------------------------------------
-	educationTypeCodeMng.menuInfo = ${menuInfo};
+	supportTypeCodeMng.menuInfo = ${menuInfo};
 
 	//---------------------------------------------------
 	// 전체 그리드 초기화
 	//---------------------------------------------------
-	educationTypeCodeMng.initGridAll();
+	supportTypeCodeMng.initGridAll();
 
 	//---------------------------------------------------
 	// 이벤트 핸들러
 	//---------------------------------------------------
 	// 조회
-	$("#educationTypeCodeMng").find("#btnSelect01").on("click", function() {
-		educationTypeCodeMng.selectList01();
+	$("#supportTypeCodeMng").find("#btnSelect01").on("click", function() {
+		supportTypeCodeMng.selectList01();
 	});
 	// 엑셀
-	$("#educationTypeCodeMng").find("#btnExcel01").on("click", function() {
-		educationTypeCodeMng.excel01();
+	$("#supportTypeCodeMng").find("#btnExcel01").on("click", function() {
+		supportTypeCodeMng.excel01();
 	});
 	// 신규
-	$("#educationTypeCodeMng").find("#btnAdd01").on("click", function() {
-		educationTypeCodeMng.rowAdd01();
+	$("#supportTypeCodeMng").find("#btnAdd01").on("click", function() {
+		supportTypeCodeMng.rowAdd01();
 	});
 	// 저장
-	$("#educationTypeCodeMng").find("#btnSave01").on("click", function() {
-		educationTypeCodeMng.dataSave01();
+	$("#supportTypeCodeMng").find("#btnSave01").on("click", function() {
+		supportTypeCodeMng.dataSave01();
 	});
 	// 삭제
-	$("#educationTypeCodeMng").find("#btnDelete01").on("click", function() {
-		educationTypeCodeMng.rowDelete01();
+	$("#supportTypeCodeMng").find("#btnDelete01").on("click", function() {
+		supportTypeCodeMng.rowDelete01();
 	});
 	
 	//---------------------------------------------------
 	// 화면 오픈시 조회
 	//---------------------------------------------------
-	educationTypeCodeMng.selectList01();
+	supportTypeCodeMng.selectList01();
 });
 
 //==================================================
 // 페이지 인스턴스 변수 설정
 //==================================================
-var educationTypeCodeMng = {
+var supportTypeCodeMng = {
 	//---------------------------------------------------
 	// 페이지 변수
 	//---------------------------------------------------
@@ -142,17 +142,17 @@ var educationTypeCodeMng = {
 	// 전체 그리드 초기화 
 	//---------------------------------------------------
 	initGridAll : function() {
-		educationTypeCodeMng.initGrid01();
+		supportTypeCodeMng.initGrid01();
 	},
 
 	//---------------------------------------------------
 	// grid01, dataView01 초기화 
 	//---------------------------------------------------
 	initGrid01 : function() {
-		if (educationTypeCodeMng.dataView01) educationTypeCodeMng.dataView01.destroy();
-		if (educationTypeCodeMng.grid01) educationTypeCodeMng.grid01.destroy();
+		if (supportTypeCodeMng.dataView01) supportTypeCodeMng.dataView01.destroy();
+		if (supportTypeCodeMng.grid01) supportTypeCodeMng.grid01.destroy();
 
-		educationTypeCodeMng.columns01 = [
+		supportTypeCodeMng.columns01 = [
 		  	{id: "no"				,name: "No."	,field: "no"			,minWidth:  60	,cssClass: "text-center",resizable: false	,sortable: false},
 		  	{id: "dodicCd"			,name: "*탄종코드"	,field: "dodicCd"		,minWidth:  80	,cssClass: ""			,resizable: true	,sortable: false	,editor: Slick.Editors.Text		,inputFormat: "only-engnumUpper"},
 		  	{id: "sayongHwagi"		,name: "적용화기"	,field: "sayongHwagi"	,minWidth: 100	,cssClass: ""			,resizable: true	,sortable: false	,editor: Slick.Editors.Text},
@@ -165,12 +165,12 @@ var educationTypeCodeMng = {
 		];
 
 		// instantiate SlickGrid and SlickDataView
-		educationTypeCodeMng.dataView01 = new Slick.Data.DataView({ inlineFilters: true });
-		educationTypeCodeMng.grid01 = new Slick.Grid("#educationTypeCodeMng-myGrid01", educationTypeCodeMng.dataView01, educationTypeCodeMng.columns01, educationTypeCodeMng.options01);
-		educationTypeCodeMng.grid01.setSelectionModel(new Slick.RowSelectionModel());
+		supportTypeCodeMng.dataView01 = new Slick.Data.DataView({ inlineFilters: true });
+		supportTypeCodeMng.grid01 = new Slick.Grid("#supportTypeCodeMng-myGrid01", supportTypeCodeMng.dataView01, supportTypeCodeMng.columns01, supportTypeCodeMng.options01);
+		supportTypeCodeMng.grid01.setSelectionModel(new Slick.RowSelectionModel());
 
-		educationTypeCodeMng.resizer01 = new Slick.Plugins.Resizer({
-	    	container: '#educationTypeCodeMng-myContainer01', // DOM element selector, can be an ID or a class name
+		supportTypeCodeMng.resizer01 = new Slick.Plugins.Resizer({
+	    	container: '#supportTypeCodeMng-myContainer01', // DOM element selector, can be an ID or a class name
 
 	        // optionally define some padding and dimensions
 	        rightPadding: 0,    // defaults to 0
@@ -187,58 +187,58 @@ var educationTypeCodeMng = {
 	    // for example if we pass only the height (as shown below), it will use a fixed height but will auto-resize only the width
 	    // { height: 300 }
 	  	);
-		educationTypeCodeMng.grid01.registerPlugin(educationTypeCodeMng.resizer01);
+		supportTypeCodeMng.grid01.registerPlugin(supportTypeCodeMng.resizer01);
 	  	
 	  	// 페이징 처리
-	    educationTypeCodeMng.pagination01 = new tui.Pagination('#educationTypeCodeMng-pagination01', {
+	    supportTypeCodeMng.pagination01 = new tui.Pagination('#supportTypeCodeMng-pagination01', {
 	        totalItems: 0,
 	        itemsPerPage: 20,
 	        visiblePages: 10
 	    });
-	    educationTypeCodeMng.dataView01.setPagingOptions({ pageSize: 20 });
-	    educationTypeCodeMng.pagination01.on('beforeMove', function(eventData) {
+	    supportTypeCodeMng.dataView01.setPagingOptions({ pageSize: 20 });
+	    supportTypeCodeMng.pagination01.on('beforeMove', function(eventData) {
 			// 변경사항 반영
-			educationTypeCodeMng.grid01.getEditController().commitCurrentEdit();
-			educationTypeCodeMng.dataView01.setPagingOptions({ pageNum: eventData.page - 1 });
+			supportTypeCodeMng.grid01.getEditController().commitCurrentEdit();
+			supportTypeCodeMng.dataView01.setPagingOptions({ pageNum: eventData.page - 1 });
 	    });
 	  	
 		// 총 건수 초기화
-	    $('#educationTypeCodeMng').find('#rowCnt01').text("총 0 건");
+	    $('#supportTypeCodeMng').find('#rowCnt01').text("총 0 건");
 	    
 	    // 헤더 grouping 함수 있는 경우 실행
-	    if (educationTypeCodeMng.createHeaderRow01) educationTypeCodeMng.createHeaderRow01();	    
+	    if (supportTypeCodeMng.createHeaderRow01) supportTypeCodeMng.createHeaderRow01();	    
 
 		//---------------------------------------------------
 		// 그리드 이벤트 처리
 		//---------------------------------------------------
-		educationTypeCodeMng.dataView01.onRowsOrCountChanged.subscribe(function (e, args) {
-			educationTypeCodeMng.grid01.updateRowCount();
-			educationTypeCodeMng.grid01.render();
+		supportTypeCodeMng.dataView01.onRowsOrCountChanged.subscribe(function (e, args) {
+			supportTypeCodeMng.grid01.updateRowCount();
+			supportTypeCodeMng.grid01.render();
 			
 			// 총 건수 표시
-			$('#educationTypeCodeMng').find('#rowCnt01').text("총 " + args.itemCount + " 건");
-			educationTypeCodeMng.pagination01.reset(args.itemCount);
+			$('#supportTypeCodeMng').find('#rowCnt01').text("총 " + args.itemCount + " 건");
+			supportTypeCodeMng.pagination01.reset(args.itemCount);
 		});
 		
-		educationTypeCodeMng.dataView01.onRowsChanged.subscribe(function (e, args) {
-			educationTypeCodeMng.grid01.invalidateRows(args.rows);
-			educationTypeCodeMng.grid01.render();
+		supportTypeCodeMng.dataView01.onRowsChanged.subscribe(function (e, args) {
+			supportTypeCodeMng.grid01.invalidateRows(args.rows);
+			supportTypeCodeMng.grid01.render();
 		});
 		
-		educationTypeCodeMng.grid01.onSort.subscribe(function (e, args) {
+		supportTypeCodeMng.grid01.onSort.subscribe(function (e, args) {
 		    sortCol = args.sortCol.field;
 		    
 		 	// using native sort with comparer
-		    educationTypeCodeMng.dataView01.sort(comparer, args.sortAsc);
+		    supportTypeCodeMng.dataView01.sort(comparer, args.sortAsc);
 		 	// 첫 페이지로 이동
-			educationTypeCodeMng.pagination01.movePageTo(1);
+			supportTypeCodeMng.pagination01.movePageTo(1);
 		});
 
-		educationTypeCodeMng.grid01.onCellChange.subscribe(function (e, args) {
+		supportTypeCodeMng.grid01.onCellChange.subscribe(function (e, args) {
 			// 해당 Row의 stat="R" 이면 "U"로 변경
-			var activePage = educationTypeCodeMng.pagination01.getCurrentPage();
-			var activeRow = educationTypeCodeMng.grid01.activeRow + (educationTypeCodeMng.pagination01._options.itemsPerPage * (educationTypeCodeMng.pagination01.getCurrentPage() - 1));
-			if (args.item.stat == "R") educationTypeCodeMng.dataView01.items[activeRow].stat = "U";
+			var activePage = supportTypeCodeMng.pagination01.getCurrentPage();
+			var activeRow = supportTypeCodeMng.grid01.activeRow + (supportTypeCodeMng.pagination01._options.itemsPerPage * (supportTypeCodeMng.pagination01.getCurrentPage() - 1));
+			if (args.item.stat == "R") supportTypeCodeMng.dataView01.items[activeRow].stat = "U";
 		});
 	},
 	
@@ -249,32 +249,32 @@ var educationTypeCodeMng = {
 		var ajaxOption = {
 			url : contextRoot + "/support/support/ammo/typeCodeMng/selectTypeCodeList.do",
 			data : {
-				s_jangbiGb	: $("#educationTypeCodeMng").find("#s_jangbiGb").val(),
-				s_name		: $("#educationTypeCodeMng").find("#s_name").val(),
+				s_jangbiGb	: $("#supportTypeCodeMng").find("#s_jangbiGb").val(),
+				s_name		: $("#supportTypeCodeMng").find("#s_name").val(),
 			},
-			success : educationTypeCodeMng.selectListCallback01
+			success : supportTypeCodeMng.selectListCallback01
 		};
 		ajaxRequest(ajaxOption);
 	},
 	selectListCallback01 : function(responseData, resultList) {
 		// 그리드 초기화
-		educationTypeCodeMng.initGrid01();
+		supportTypeCodeMng.initGrid01();
 		
-		educationTypeCodeMng.data01 = resultList;
+		supportTypeCodeMng.data01 = resultList;
 		
 		// stat, id, No. 설정
-		for (var i = 0; i < educationTypeCodeMng.data01.length; i++){
-			educationTypeCodeMng.data01[i].stat 	= "R";
-			educationTypeCodeMng.data01[i].id 		= "id_" + i;
-			educationTypeCodeMng.data01[i].no 		= i + 1;
-			educationTypeCodeMng.data01[i].sort 	= (educationTypeCodeMng.data01[i].sort) ? educationTypeCodeMng.data01[i].sort + "" : "";	// 숫자형 컬럼값 문자형으로 변환
+		for (var i = 0; i < supportTypeCodeMng.data01.length; i++){
+			supportTypeCodeMng.data01[i].stat 	= "R";
+			supportTypeCodeMng.data01[i].id 		= "id_" + i;
+			supportTypeCodeMng.data01[i].no 		= i + 1;
+			supportTypeCodeMng.data01[i].sort 	= (supportTypeCodeMng.data01[i].sort) ? supportTypeCodeMng.data01[i].sort + "" : "";	// 숫자형 컬럼값 문자형으로 변환
 		}
-		educationTypeCodeMng.dataView01.beginUpdate();
-		educationTypeCodeMng.dataView01.setItems(educationTypeCodeMng.data01);
-		educationTypeCodeMng.dataView01.endUpdate();
+		supportTypeCodeMng.dataView01.beginUpdate();
+		supportTypeCodeMng.dataView01.setItems(supportTypeCodeMng.data01);
+		supportTypeCodeMng.dataView01.endUpdate();
 		
-		educationTypeCodeMng.grid01.setFocus();
-		educationTypeCodeMng.grid01.invalidate();
+		supportTypeCodeMng.grid01.setFocus();
+		supportTypeCodeMng.grid01.invalidate();
 	},
 	
 	//---------------------------------------------------
@@ -282,67 +282,67 @@ var educationTypeCodeMng = {
 	//---------------------------------------------------
 	rowAdd01 : function() {
 		// 변경사항 반영
-		educationTypeCodeMng.grid01.getEditController().commitCurrentEdit();
+		supportTypeCodeMng.grid01.getEditController().commitCurrentEdit();
 
 		var item = {
 				stat			: "C",
 				id				: "id_" + (new Date()).getTime(),
 				sayongYn		: "Y",
 				};
-		educationTypeCodeMng.dataView01.beginUpdate();
-		educationTypeCodeMng.dataView01.addItem(item);
-		educationTypeCodeMng.dataView01.endUpdate();
+		supportTypeCodeMng.dataView01.beginUpdate();
+		supportTypeCodeMng.dataView01.addItem(item);
+		supportTypeCodeMng.dataView01.endUpdate();
 		
-		educationTypeCodeMng.grid01.setFocus();
-		educationTypeCodeMng.grid01.invalidate();
+		supportTypeCodeMng.grid01.setFocus();
+		supportTypeCodeMng.grid01.invalidate();
 		
 		// 마지막 페이지로 이동
-		educationTypeCodeMng.pagination01.reset(educationTypeCodeMng.dataView01.items.length);
-		educationTypeCodeMng.dataView01.setPagingOptions({ pageNum: educationTypeCodeMng.pagination01._getLastPage() - 1 });
-		educationTypeCodeMng.pagination01.movePageTo(educationTypeCodeMng.pagination01._getLastPage());
-		educationTypeCodeMng.grid01.scrollRowIntoView((educationTypeCodeMng.dataView01.items.length - (educationTypeCodeMng.pagination01._options.itemsPerPage * (educationTypeCodeMng.pagination01._getLastPage() - 1))) - 1);
-		educationTypeCodeMng.grid01.setActiveCell((educationTypeCodeMng.dataView01.items.length - (educationTypeCodeMng.pagination01._options.itemsPerPage * (educationTypeCodeMng.pagination01._getLastPage() - 1))) - 1, 1);
+		supportTypeCodeMng.pagination01.reset(supportTypeCodeMng.dataView01.items.length);
+		supportTypeCodeMng.dataView01.setPagingOptions({ pageNum: supportTypeCodeMng.pagination01._getLastPage() - 1 });
+		supportTypeCodeMng.pagination01.movePageTo(supportTypeCodeMng.pagination01._getLastPage());
+		supportTypeCodeMng.grid01.scrollRowIntoView((supportTypeCodeMng.dataView01.items.length - (supportTypeCodeMng.pagination01._options.itemsPerPage * (supportTypeCodeMng.pagination01._getLastPage() - 1))) - 1);
+		supportTypeCodeMng.grid01.setActiveCell((supportTypeCodeMng.dataView01.items.length - (supportTypeCodeMng.pagination01._options.itemsPerPage * (supportTypeCodeMng.pagination01._getLastPage() - 1))) - 1, 1);
 	},
 	
 	//---------------------------------------------------
 	// Row 삭제
 	//---------------------------------------------------
 	rowDelete01 : function() {
-		if (educationTypeCodeMng.grid01.data.items.length == 0) {
+		if (supportTypeCodeMng.grid01.data.items.length == 0) {
 			warningModal.show("확인", "삭제할 데이터가 없습니다.");
-		} else if (educationTypeCodeMng.grid01.activeRow === undefined || educationTypeCodeMng.grid01.activeRow === null) {
+		} else if (supportTypeCodeMng.grid01.activeRow === undefined || supportTypeCodeMng.grid01.activeRow === null) {
 			warningModal.show("확인", "삭제할 데이터를 선택하십시오.");
 		} else {
 			// 변경사항 반영
-			educationTypeCodeMng.grid01.getEditController().commitCurrentEdit();
+			supportTypeCodeMng.grid01.getEditController().commitCurrentEdit();
 			
-			var activePage = educationTypeCodeMng.pagination01.getCurrentPage();
-			var activeRow = educationTypeCodeMng.grid01.activeRow + (educationTypeCodeMng.pagination01._options.itemsPerPage * (educationTypeCodeMng.pagination01.getCurrentPage() - 1));
+			var activePage = supportTypeCodeMng.pagination01.getCurrentPage();
+			var activeRow = supportTypeCodeMng.grid01.activeRow + (supportTypeCodeMng.pagination01._options.itemsPerPage * (supportTypeCodeMng.pagination01.getCurrentPage() - 1));
 			
 			// 신규  Row이면 바로 삭제
-			if (educationTypeCodeMng.grid01.data.items[activeRow].stat == "C") {
-				educationTypeCodeMng.dataView01.deleteItem(educationTypeCodeMng.grid01.data.items[activeRow].id);
-				educationTypeCodeMng.grid01.invalidate();
-				educationTypeCodeMng.pagination01.reset(educationTypeCodeMng.grid01.data.items.length);
-				educationTypeCodeMng.pagination01.movePageTo(activePage);
+			if (supportTypeCodeMng.grid01.data.items[activeRow].stat == "C") {
+				supportTypeCodeMng.dataView01.deleteItem(supportTypeCodeMng.grid01.data.items[activeRow].id);
+				supportTypeCodeMng.grid01.invalidate();
+				supportTypeCodeMng.pagination01.reset(supportTypeCodeMng.grid01.data.items.length);
+				supportTypeCodeMng.pagination01.movePageTo(activePage);
 				return;
 			}
 
 			// 사용중 코드 확인
-			if (educationTypeCodeMng.grid01.data.items[activeRow].sayongYn == "Y") {
+			if (supportTypeCodeMng.grid01.data.items[activeRow].sayongYn == "Y") {
 				warningModal.show("확인", "사용중인 탄종코드는 삭제할 수 없습니다.");
 				$("#warningModal").find(".confirm").off("click").on("click", function() {
-					educationTypeCodeMng.grid01.scrollRowIntoView(activeRow);
+					supportTypeCodeMng.grid01.scrollRowIntoView(activeRow);
 				});
 				return;
 			}
 			
-			confirmModal.show("삭제확인", "[" + educationTypeCodeMng.grid01.data.items[activeRow].tanjongNm + "] 삭제 하시겠습니까?");
+			confirmModal.show("삭제확인", "[" + supportTypeCodeMng.grid01.data.items[activeRow].tanjongNm + "] 삭제 하시겠습니까?");
 			$("#confirmModal").find(".confirm").off("click").on("click", function() {
 				var ajaxOption = {
 					url : contextRoot + "/support/support/ammo/typeCodeMng/deleteTypeCode.do",
-					data : educationTypeCodeMng.grid01.data.items[activeRow],
-					success : educationTypeCodeMng.deleteCallback01
+					data : supportTypeCodeMng.grid01.data.items[activeRow],
+					success : supportTypeCodeMng.deleteCallback01
 				};
 				ajaxRequest(ajaxOption);
 			});
@@ -352,7 +352,7 @@ var educationTypeCodeMng = {
 		if (responseData.resultCode == "0") {
 			alertModal.show("확인", responseData.resultMsg);
 			// 삭제 성공이므로 재조회
-			educationTypeCodeMng.selectList01();
+			supportTypeCodeMng.selectList01();
 		} else {
 			dangerModal.show("확인", responseData.resultMsg);
 		}
@@ -363,10 +363,10 @@ var educationTypeCodeMng = {
 	//---------------------------------------------------
 	dataSave01 : function() {
 		// 변경사항 반영
-		educationTypeCodeMng.grid01.getEditController().commitCurrentEdit();
+		supportTypeCodeMng.grid01.getEditController().commitCurrentEdit();
 
 		var data = [];
-		if (!educationTypeCodeMng.checkValid01(data)) return;
+		if (!supportTypeCodeMng.checkValid01(data)) return;
 		
 		if (data.length == 0) {
 			warningModal.show("확인", "저장할 데이터가 없습니다.");
@@ -378,7 +378,7 @@ var educationTypeCodeMng = {
 			var ajaxOption = {
 				url : contextRoot + "/support/support/ammo/typeCodeMng/saveTypeCode.do",
 				data : {"dataList": JSON.stringify(data)},
-				success : educationTypeCodeMng.saveCallback01
+				success : supportTypeCodeMng.saveCallback01
 			};
 			ajaxRequest(ajaxOption);
 		});
@@ -387,7 +387,7 @@ var educationTypeCodeMng = {
 		if (responseData.resultCode == "0") {
 			alertModal.show("확인", responseData.resultMsg);
 			// 저장 성공이므로 재조회
-			educationTypeCodeMng.selectList01();
+			supportTypeCodeMng.selectList01();
 		} else {
 			dangerModal.show("확인", responseData.resultMsg);
 		}
@@ -397,23 +397,23 @@ var educationTypeCodeMng = {
 	// 데이터 유효성 체크
 	//---------------------------------------------------
 	checkValid01 : function(data) {
-		var items = educationTypeCodeMng.grid01.data.items;
+		var items = supportTypeCodeMng.grid01.data.items;
 		for (var i = 0; i < items.length; i++) {
-			educationTypeCodeMng.grid01.scrollRowIntoView((items.length - (educationTypeCodeMng.pagination01._options.itemsPerPage * (educationTypeCodeMng.pagination01._getLastPage() - 1))) - 1);
-			educationTypeCodeMng.grid01.setActiveCell((educationTypeCodeMng.dataView01.items.length - (educationTypeCodeMng.pagination01._options.itemsPerPage * (educationTypeCodeMng.pagination01._getLastPage() - 1))) - 1, 1);
+			supportTypeCodeMng.grid01.scrollRowIntoView((items.length - (supportTypeCodeMng.pagination01._options.itemsPerPage * (supportTypeCodeMng.pagination01._getLastPage() - 1))) - 1);
+			supportTypeCodeMng.grid01.setActiveCell((supportTypeCodeMng.dataView01.items.length - (supportTypeCodeMng.pagination01._options.itemsPerPage * (supportTypeCodeMng.pagination01._getLastPage() - 1))) - 1, 1);
 
-			var activePage = parseInt(i / educationTypeCodeMng.pagination01._options.itemsPerPage) + 1;
-			var activeRow = i % educationTypeCodeMng.pagination01._options.itemsPerPage;
+			var activePage = parseInt(i / supportTypeCodeMng.pagination01._options.itemsPerPage) + 1;
+			var activeRow = i % supportTypeCodeMng.pagination01._options.itemsPerPage;
 			
 			if (items[i].stat == "C" || items[i].stat == "U") {
-				educationTypeCodeMng.pagination01.movePageTo(activePage);
+				supportTypeCodeMng.pagination01.movePageTo(activePage);
 				
 				// 탄종코드
 				if (items[i].dodicCd == null || items[i].dodicCd.trim() === "") {
 					warningModal.show("확인", "탄종코드를 입력 하십시오.");
 					$("#warningModal").find(".confirm").off("click").on("click", function() {
-						educationTypeCodeMng.grid01.scrollRowIntoView(activeRow);
-						educationTypeCodeMng.grid01.setActiveCell(activeRow, 2);
+						supportTypeCodeMng.grid01.scrollRowIntoView(activeRow);
+						supportTypeCodeMng.grid01.setActiveCell(activeRow, 2);
 					});
 					return false;
 				}
@@ -427,8 +427,8 @@ var educationTypeCodeMng = {
 				if (count > 1) {
 					warningModal.show("확인", "이미 입력된 탄종코드입니다.");
 					$("#warningModal").find(".confirm").off("click").on("click", function() {
-						educationTypeCodeMng.grid01.scrollRowIntoView(activeRow);
-						educationTypeCodeMng.grid01.setActiveCell(activeRow, 1);
+						supportTypeCodeMng.grid01.scrollRowIntoView(activeRow);
+						supportTypeCodeMng.grid01.setActiveCell(activeRow, 1);
 					});
 					return false;
 				}
@@ -436,8 +436,8 @@ var educationTypeCodeMng = {
 				if (items[i].tanjongNm == null || items[i].tanjongNm.trim() === "") {
 					warningModal.show("확인", "탄종명을 입력 하십시오.");
 					$("#warningModal").find(".confirm").off("click").on("click", function() {
-						educationTypeCodeMng.grid01.scrollRowIntoView(activeRow);
-						educationTypeCodeMng.grid01.setActiveCell(activeRow, 3);
+						supportTypeCodeMng.grid01.scrollRowIntoView(activeRow);
+						supportTypeCodeMng.grid01.setActiveCell(activeRow, 3);
 					});
 					return false;
 				}
@@ -453,10 +453,10 @@ var educationTypeCodeMng = {
 	// Excel 저장
 	//---------------------------------------------------
 	excel01 : function() {
-		if (educationTypeCodeMng.grid01.data.items.length == 0) {
+		if (supportTypeCodeMng.grid01.data.items.length == 0) {
 			warningModal.show("확인", "저장할 데이터가 없습니다.");
 		} else {
-			exportExcelForGrid("탄종코드리스트", educationTypeCodeMng.grid01.getColumns(), educationTypeCodeMng.dataView01.getItems(), educationTypeCodeMng.menuInfo);
+			exportExcelForGrid("탄종코드리스트", supportTypeCodeMng.grid01.getColumns(), supportTypeCodeMng.dataView01.getItems(), supportTypeCodeMng.menuInfo);
 		}
 	},
 };

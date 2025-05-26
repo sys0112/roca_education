@@ -20,7 +20,7 @@
 	<fmt:formatDate value="${now}" pattern="yyyy-MM-dd"/>
 </c:set>
 
-<div class="page-content" id="educationCode" style="padding: 0.25rem 3px 3px 3px">
+<div class="page-content" id="supportCode" style="padding: 0.25rem 3px 3px 3px">
 	<!--breadcrumb-->
 	<div class="page-breadcrumb d-none d-sm-flex align-items-center mb-1">
 		<div class="">
@@ -70,8 +70,8 @@
 						<div class="col-sm text-end" id="rowCnt01">총 0 건</div>
 					</div>
 					<div class="row align-items-center">
-						<div class="col-sm-12 d-flex" id="educationCode-myContainer01">
-							<div id="educationCode-myGrid01" class="slick-container alpine-theme"></div>
+						<div class="col-sm-12 d-flex" id="supportCode-myContainer01">
+							<div id="supportCode-myGrid01" class="slick-container alpine-theme"></div>
 						</div>
 					</div>
 				</div>
@@ -90,8 +90,8 @@
 					</div>
 					<div class="row align-items-center mb-2">
 						<div class="row">
-							<div class="col-sm-12" id="educationCode-myContainer02">
-								<div id="educationCode-myGrid02" class="slick-container alpine-theme"></div>
+							<div class="col-sm-12" id="supportCode-myContainer02">
+								<div id="supportCode-myGrid02" class="slick-container alpine-theme"></div>
 							</div>
 						</div>
 					</div>
@@ -110,23 +110,23 @@ $(document).ready(function() {
 	//---------------------------------------------------
 	// 메뉴정보 설정
 	//---------------------------------------------------
-	educationCode.menuInfo = ${menuInfo};
+	supportCode.menuInfo = ${menuInfo};
 
 	//---------------------------------------------------
 	// 검색조건 SelectBox 설정
 	//---------------------------------------------------
 	// 장비구분
-    $('#educationCode').find('#s_jangbiGb').setCommonCodeList({
+    $('#supportCode').find('#s_jangbiGb').setCommonCodeList({
 	     daeCd       : 'ES020'
 	    ,sayongYn	 : 'Y'
 	    ,optionLabel : "장비구분 선택"
 	    ,callbackFunc : function() {
 	    	// 장비분류 select 설정
-		    $('#educationCode').find('#s_jangbiBunryuCd').setCommonCodeList({
+		    $('#supportCode').find('#s_jangbiBunryuCd').setCommonCodeList({
 		        url  	     : contextRoot + "/support/support/equipment/classification/selectClassificationList.do"
 		        ,valueField  : 'jangbiBunryuCd'
 		        ,labelField  : 'jangbiBunryuNm'
-		        ,s_jangbiGb	 : $('#educationCode').find("#s_jangbiGb").val()
+		        ,s_jangbiGb	 : $('#supportCode').find("#s_jangbiGb").val()
 			    ,optionLabel : "장비분류 선택"
 			});
 	    }
@@ -135,55 +135,55 @@ $(document).ready(function() {
 	//---------------------------------------------------
 	// 그리드 SelectBox 목록 할당
 	//---------------------------------------------------
-	educationCode.tongjeGbList = ${tongjeGbList};	// 통제구분
+	supportCode.tongjeGbList = ${tongjeGbList};	// 통제구분
 
 	//---------------------------------------------------
 	// 전체 그리드 초기화
 	//---------------------------------------------------
-	educationCode.initGridAll();
+	supportCode.initGridAll();
 
 	//---------------------------------------------------
 	// 이벤트 핸들러
 	//---------------------------------------------------
 	// 검색조건: 장비구분 변경
-	$('#educationCode').find("#s_jangbiGb").on("change", function(e) {
+	$('#supportCode').find("#s_jangbiGb").on("change", function(e) {
     	// 장비분류 select 설정
-	    $('#educationCode').find('#s_jangbiBunryuCd').setCommonCodeList({
+	    $('#supportCode').find('#s_jangbiBunryuCd').setCommonCodeList({
 	        url  	     : contextRoot + "/support/support/equipment/classification/selectClassificationList.do"
 	        ,valueField  : 'jangbiBunryuCd'
 	        ,labelField  : 'jangbiBunryuNm'
-	        ,s_jangbiGb	 : $('#educationCode').find("#s_jangbiGb").val()
+	        ,s_jangbiGb	 : $('#supportCode').find("#s_jangbiGb").val()
 		    ,optionLabel : "장비분류 선택"
 		});
 	});
 
 	// 조회
-	$('#educationCode').find("#btnSelect01").on("click", function() {
-		educationCode.selectList01();
+	$('#supportCode').find("#btnSelect01").on("click", function() {
+		supportCode.selectList01();
 	});
 	// 신규
-	$('#educationCode').find("#btnAdd02").on("click", function() {
-		educationCode.rowAdd02();
+	$('#supportCode').find("#btnAdd02").on("click", function() {
+		supportCode.rowAdd02();
 	});
 	// 저장
-	$('#educationCode').find("#btnSave02").on("click", function() {
-		educationCode.dataSave02();
+	$('#supportCode').find("#btnSave02").on("click", function() {
+		supportCode.dataSave02();
 	});
 	// 삭제
-	$('#educationCode').find("#btnDelete02").on("click", function() {
-		educationCode.rowDelete02();
+	$('#supportCode').find("#btnDelete02").on("click", function() {
+		supportCode.rowDelete02();
 	});
 
 	//---------------------------------------------------
 	// 화면 오픈시 조회
 	//---------------------------------------------------
-	educationCode.selectList01();
+	supportCode.selectList01();
 });
 
 //==================================================
 // 페이지 인스턴스 변수 설정
 //==================================================
-var educationCode = {
+var supportCode = {
 	//---------------------------------------------------
 	// 페이지 변수
 	//---------------------------------------------------
@@ -225,18 +225,18 @@ var educationCode = {
 	// 전체 그리드 초기화 
 	//---------------------------------------------------
 	initGridAll : function() {
-		educationCode.initGrid01();
-		educationCode.initGrid02();
+		supportCode.initGrid01();
+		supportCode.initGrid02();
 	},
 
 	//---------------------------------------------------
 	// grid01, dataView01 초기화 
 	//---------------------------------------------------
 	initGrid01 : function() {
-		if (educationCode.dataView01) educationCode.dataView01.destroy();
-		if (educationCode.grid01) educationCode.grid01.destroy();
+		if (supportCode.dataView01) supportCode.dataView01.destroy();
+		if (supportCode.grid01) supportCode.grid01.destroy();
 
-		educationCode.columns01 = [
+		supportCode.columns01 = [
 		  	{id: "no"				,name: "No."	,field: "no"			,maxWidth:  40	,cssClass: "text-center",resizable: false	,sortable: false},
 		  	{id: "jangbiGbNm"		,name: "장비구분"	,field: "jangbiGbNm"	,minWidth:  80	,cssClass: ""			,resizable: true	,sortable: false},
 		  	{id: "jangbiBunryuNm"	,name: "장비분류"	,field: "jangbiBunryuNm",minWidth: 120	,cssClass: ""			,resizable: true	,sortable: false},
@@ -244,12 +244,12 @@ var educationCode = {
 		];
 
 		// instantiate SlickGrid and SlickDataView
-		educationCode.dataView01 = new Slick.Data.DataView({ inlineFilters: true });
-		educationCode.grid01 = new Slick.Grid("#educationCode-myGrid01", educationCode.dataView01, educationCode.columns01, educationCode.options01);
-		educationCode.grid01.setSelectionModel(new Slick.RowSelectionModel());
+		supportCode.dataView01 = new Slick.Data.DataView({ inlineFilters: true });
+		supportCode.grid01 = new Slick.Grid("#supportCode-myGrid01", supportCode.dataView01, supportCode.columns01, supportCode.options01);
+		supportCode.grid01.setSelectionModel(new Slick.RowSelectionModel());
 
-		educationCode.resizer01 = new Slick.Plugins.Resizer({
-	    	container: '#educationCode-myContainer01', // DOM element selector, can be an ID or a class name
+		supportCode.resizer01 = new Slick.Plugins.Resizer({
+	    	container: '#supportCode-myContainer01', // DOM element selector, can be an ID or a class name
 
 	        // optionally define some padding and dimensions
 	        rightPadding: 0,    // defaults to 0
@@ -266,44 +266,44 @@ var educationCode = {
 	    // for example if we pass only the height (as shown below), it will use a fixed height but will auto-resize only the width
 	    // { height: 300 }
 	  	);
-		educationCode.grid01.registerPlugin(educationCode.resizer01);
+		supportCode.grid01.registerPlugin(supportCode.resizer01);
 	  	
 		// 총 건수 초기화
-	    $('#educationCode').find('#rowCnt01').text("총 0 건");
+	    $('#supportCode').find('#rowCnt01').text("총 0 건");
 	    
 	    // 헤더 grouping 함수 있는 경우 실행
-	    if (educationCode.createHeaderRow01) educationCode.createHeaderRow01();	    
+	    if (supportCode.createHeaderRow01) supportCode.createHeaderRow01();	    
 
 		//---------------------------------------------------
 		// 그리드 이벤트 처리
 		//---------------------------------------------------
-		educationCode.dataView01.onRowsOrCountChanged.subscribe(function (e, args) {
-			educationCode.grid01.updateRowCount();
-			educationCode.grid01.render();
+		supportCode.dataView01.onRowsOrCountChanged.subscribe(function (e, args) {
+			supportCode.grid01.updateRowCount();
+			supportCode.grid01.render();
 			
 			// 총 건수 표시
-			$('#educationCode').find('#rowCnt01').text("총 " + args.itemCount + " 건");
+			$('#supportCode').find('#rowCnt01').text("총 " + args.itemCount + " 건");
 		});
 		
-		educationCode.dataView01.onRowsChanged.subscribe(function (e, args) {
-			educationCode.grid01.invalidateRows(args.rows);
-			educationCode.grid01.render();
+		supportCode.dataView01.onRowsChanged.subscribe(function (e, args) {
+			supportCode.grid01.invalidateRows(args.rows);
+			supportCode.grid01.render();
 		});
 		
-		educationCode.grid01.onSort.subscribe(function (e, args) {
+		supportCode.grid01.onSort.subscribe(function (e, args) {
 		    sortCol = args.sortCol.field;
 		    
 		 	// using native sort with comparer
-		    educationCode.dataView01.sort(comparer, args.sortAsc);
+		    supportCode.dataView01.sort(comparer, args.sortAsc);
 		});
 
-		educationCode.grid01.onCellChange.subscribe(function (e, args) {
+		supportCode.grid01.onCellChange.subscribe(function (e, args) {
 			// 해당 Row의 stat="R" 이면 "U"로 변경
-			if (args.item.stat == "R") educationCode.dataView01.items[args.row].stat = "U";
+			if (args.item.stat == "R") supportCode.dataView01.items[args.row].stat = "U";
 		});
 		
-		educationCode.grid01.onClick.subscribe(function (e, args) {
-	    	var item = educationCode.dataView01.getItem(args.row);
+		supportCode.grid01.onClick.subscribe(function (e, args) {
+	    	var item = supportCode.dataView01.getItem(args.row);
 		  	if (e.getNativeEvent().target.classList.contains("toggleMenu")) {
 		    	if (item) {
 		      		if (!item._collapsed) {
@@ -312,19 +312,19 @@ var educationCode = {
 		        		item._collapsed = false;
 		      		}
 
-		      		educationCode.dataView01.updateItem(item.id, item);
+		      		supportCode.dataView01.updateItem(item.id, item);
 		    	}
 		    	e.stopImmediatePropagation();
 		  	}
 		});
 
-		educationCode.grid01.onSelectedRowsChanged.subscribe(function (e, args) {
-	    	var item = educationCode.dataView01.getItem(args.rows[0]);
+		supportCode.grid01.onSelectedRowsChanged.subscribe(function (e, args) {
+	    	var item = supportCode.dataView01.getItem(args.rows[0]);
 	    	
 	    	// 선택한 분류에 대한 교육장비/교보재 리스트 조회
-	    	item.s_name = $("#educationCode").find("#s_name").val();
+	    	item.s_name = $("#supportCode").find("#s_name").val();
 			setTimeout(function() {
-				educationCode.selectList02(item);
+				supportCode.selectList02(item);
 			}, 100);
 		});
 	},
@@ -333,28 +333,28 @@ var educationCode = {
 	// grid02, dataView02 초기화 
 	//---------------------------------------------------
 	initGrid02 : function() {
-		if (educationCode.dataView02) educationCode.dataView02.destroy();
-		if (educationCode.grid02) educationCode.grid02.destroy();
+		if (supportCode.dataView02) supportCode.dataView02.destroy();
+		if (supportCode.grid02) supportCode.grid02.destroy();
 
-		educationCode.columns02 = [
+		supportCode.columns02 = [
 		  	{id: "no"			,name: "No."		,field: "no"			,maxWidth:  40	,cssClass: "text-center",resizable: false	,sortable: false},
 		  	{id: "jangbiCd"		,name: "장비코드"		,field: "jangbiCd"		,minWidth:  80	,cssClass: "text-center",resizable: true	,sortable: false},
 		  	{id: "jangbiNm"		,name: "*한글 장비명"	,field: "jangbiNm"		,minWidth: 250	,cssClass: ""			,resizable: true	,sortable: false	,editor: Slick.Editors.Text	},
 		  	{id: "jangbiYakeoNm",name: "약어 한글명"	,field: "jangbiYakeoNm"	,minWidth: 100	,cssClass: ""			,resizable: true	,sortable: false	,editor: Slick.Editors.Text	},
 		  	{id: "jangbiNo"		,name: "장비번호"		,field: "jangbiNo"		,minWidth:  80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Text	},
-		  	{id: "tongjeGb"		,name: "통제구분"		,field: "tongjeGb"		,minWidth:  80	,cssClass: ""			,resizable: true	,sortable: false	,editor: SelectEditor			,formatter: SelectFormatter	,dataSource: educationCode.tongjeGbList	},
+		  	{id: "tongjeGb"		,name: "통제구분"		,field: "tongjeGb"		,minWidth:  80	,cssClass: ""			,resizable: true	,sortable: false	,editor: SelectEditor			,formatter: SelectFormatter	,dataSource: supportCode.tongjeGbList	},
 		  	{id: "sayongYn"		,name: "사용여부"		,field: "sayongYn"		,minWidth:  80	,cssClass: "text-center",resizable: false	,sortable: false	,editor: Slick.Editors.Checkbox	,formatter: Slick.Formatters.Checkbox	},
 		  	{id: "bigo"			,name: "비고"			,field: "bigo"			,minWidth: 500	,cssClass: ""			,resizable: true	,sortable: false	,editor: Slick.Editors.Text},
 		];
 
 		// instantiate SlickGrid and SlickDataView
-		educationCode.dataView02 = new Slick.Data.DataView({ inlineFilters: true });
-		educationCode.grid02 = new Slick.Grid("#educationCode-myGrid02", educationCode.dataView02, educationCode.columns02, educationCode.options02);
-		educationCode.grid02.setSelectionModel(new Slick.RowSelectionModel());
+		supportCode.dataView02 = new Slick.Data.DataView({ inlineFilters: true });
+		supportCode.grid02 = new Slick.Grid("#supportCode-myGrid02", supportCode.dataView02, supportCode.columns02, supportCode.options02);
+		supportCode.grid02.setSelectionModel(new Slick.RowSelectionModel());
 
-		var detailAreaHeight = $('#educationCode').find('#detailArea').height();
-		educationCode.resizer02 = new Slick.Plugins.Resizer({
-		 	container: '#educationCode-myContainer02', // DOM element selector, can be an ID or a class name
+		var detailAreaHeight = $('#supportCode').find('#detailArea').height();
+		supportCode.resizer02 = new Slick.Plugins.Resizer({
+		 	container: '#supportCode-myContainer02', // DOM element selector, can be an ID or a class name
 		
 		     // optionally define some padding and dimensions
 		     rightPadding: 0,    // defaults to 0
@@ -371,44 +371,44 @@ var educationCode = {
 		 // for example if we pass only the height (as shown below), it will use a fixed height but will auto-resize only the width
 		 // { height: 300 }
 		);
-		educationCode.grid02.registerPlugin(educationCode.resizer02);
+		supportCode.grid02.registerPlugin(supportCode.resizer02);
 		
 		// 총 건수 초기화
-	    $('#educationCode').find('#rowCnt02').text("총 0 건");
+	    $('#supportCode').find('#rowCnt02').text("총 0 건");
 	    
 	    // 헤더 grouping 함수 있는 경우 실행
-	    if (educationCode.createHeaderRow02) educationCode.createHeaderRow02();	    
+	    if (supportCode.createHeaderRow02) supportCode.createHeaderRow02();	    
 
 		//---------------------------------------------------
 		// 그리드 이벤트 처리
 		//---------------------------------------------------
-		educationCode.dataView02.onRowsOrCountChanged.subscribe(function (e, args) {
-			educationCode.grid02.updateRowCount();
-			educationCode.grid02.render();
+		supportCode.dataView02.onRowsOrCountChanged.subscribe(function (e, args) {
+			supportCode.grid02.updateRowCount();
+			supportCode.grid02.render();
 			
 			// 총 건수 표시
-			$('#educationCode').find('#rowCnt02').text("총 " + args.itemCount + " 건");
+			$('#supportCode').find('#rowCnt02').text("총 " + args.itemCount + " 건");
 		});
 		
-		educationCode.dataView02.onRowsChanged.subscribe(function (e, args) {
-			educationCode.grid02.invalidateRows(args.rows);
-			educationCode.grid02.render();
+		supportCode.dataView02.onRowsChanged.subscribe(function (e, args) {
+			supportCode.grid02.invalidateRows(args.rows);
+			supportCode.grid02.render();
 		});
 		
-		educationCode.grid02.onSort.subscribe(function (e, args) {
+		supportCode.grid02.onSort.subscribe(function (e, args) {
 		    sortCol = args.sortCol.field;
 		    
 		 	// using native sort with comparer
-		    educationCode.dataView02.sort(comparer, args.sortAsc);
+		    supportCode.dataView02.sort(comparer, args.sortAsc);
 		});
 
-		educationCode.grid02.onCellChange.subscribe(function (e, args) {
+		supportCode.grid02.onCellChange.subscribe(function (e, args) {
 			// 해당 Row의 stat="R" 이면 "U"로 변경
-			if (args.item.stat == "R") educationCode.dataView02.items[args.row].stat = "U";
+			if (args.item.stat == "R") supportCode.dataView02.items[args.row].stat = "U";
 		});
 		
-		educationCode.grid02.onSelectedRowsChanged.subscribe(function (e, args) {
-	    	var item = educationCode.dataView02.getItem(args.rows[0]);
+		supportCode.grid02.onSelectedRowsChanged.subscribe(function (e, args) {
+	    	var item = supportCode.dataView02.getItem(args.rows[0]);
 		});
 	},
 
@@ -419,67 +419,67 @@ var educationCode = {
 		var ajaxOption = {
 				url : contextRoot + "/support/support/equipment/classification/selectClassificationList.do",
 				data : {
-					s_jangbiGb		: $("#educationCode").find("#s_jangbiGb").val(),
-					s_jangbiBunryuCd: $("#educationCode").find("#s_jangbiBunryuCd").val(),
+					s_jangbiGb		: $("#supportCode").find("#s_jangbiGb").val(),
+					s_jangbiBunryuCd: $("#supportCode").find("#s_jangbiBunryuCd").val(),
 				},
-				success : educationCode.selectListCallback01
+				success : supportCode.selectListCallback01
 			};
 			ajaxRequest(ajaxOption);
 	},
 	selectListCallback01 : function(responseData, resultList) {
 		// 그리드 초기화
-		educationCode.initGrid01();
+		supportCode.initGrid01();
 		
-		educationCode.data01 = resultList;
+		supportCode.data01 = resultList;
 		
 		// stat, id, No. 설정
-		for (var i = 0; i < educationCode.data01.length; i++){
-			educationCode.data01[i].stat 	= "R";
-			educationCode.data01[i].id 	= "id_" + i;
-			educationCode.data01[i].no 	= i + 1;
-			educationCode.data01[i].sort 	= (educationCode.data01[i].sort) ? educationCode.data01[i].sort + "" : "";	// 숫자형 컬럼값 문자형으로 변환
+		for (var i = 0; i < supportCode.data01.length; i++){
+			supportCode.data01[i].stat 	= "R";
+			supportCode.data01[i].id 	= "id_" + i;
+			supportCode.data01[i].no 	= i + 1;
+			supportCode.data01[i].sort 	= (supportCode.data01[i].sort) ? supportCode.data01[i].sort + "" : "";	// 숫자형 컬럼값 문자형으로 변환
 		}
-		educationCode.dataView01.beginUpdate();
-		educationCode.dataView01.setItems(educationCode.data01);
-		educationCode.dataView01.endUpdate();
+		supportCode.dataView01.beginUpdate();
+		supportCode.dataView01.setItems(supportCode.data01);
+		supportCode.dataView01.endUpdate();
 		
-		educationCode.grid01.setFocus();
-		educationCode.grid01.invalidate();
+		supportCode.grid01.setFocus();
+		supportCode.grid01.invalidate();
 		
 		// 첫번째 Row 선택
-		educationCode.grid01.setActiveCell(0, 0);
+		supportCode.grid01.setActiveCell(0, 0);
 	},
 
 	selectList02 : function(item) {
 		var ajaxOption = {
 				url : contextRoot + "/support/support/equipment/code/selectCodeList.do",
 				data : item,
-				success : educationCode.selectListCallback02
+				success : supportCode.selectListCallback02
 			};
 			ajaxRequest(ajaxOption);
 	},
 	selectListCallback02 : function(responseData, resultList) {
 		// 그리드 초기화
-		educationCode.initGrid02();
+		supportCode.initGrid02();
 		
-		educationCode.data02 = resultList;
+		supportCode.data02 = resultList;
 		
 		// stat, id, No. 설정
-		for (var i = 0; i < educationCode.data02.length; i++){
-			educationCode.data02[i].stat 	= "R";
-			educationCode.data02[i].id 	= "id_" + i;
-			educationCode.data02[i].no	= i + 1;
-			educationCode.data02[i].sort 	= (educationCode.data02[i].sort) ? educationCode.data02[i].sort + "" : "";	// 숫자형 컬럼값 문자형으로 변환
+		for (var i = 0; i < supportCode.data02.length; i++){
+			supportCode.data02[i].stat 	= "R";
+			supportCode.data02[i].id 	= "id_" + i;
+			supportCode.data02[i].no	= i + 1;
+			supportCode.data02[i].sort 	= (supportCode.data02[i].sort) ? supportCode.data02[i].sort + "" : "";	// 숫자형 컬럼값 문자형으로 변환
 		}
-		educationCode.dataView02.beginUpdate();
-		educationCode.dataView02.setItems(educationCode.data02);
-		educationCode.dataView02.endUpdate();
+		supportCode.dataView02.beginUpdate();
+		supportCode.dataView02.setItems(supportCode.data02);
+		supportCode.dataView02.endUpdate();
 		
-		educationCode.grid02.setFocus();
-		educationCode.grid02.invalidate();
+		supportCode.grid02.setFocus();
+		supportCode.grid02.invalidate();
 
 		// 첫번째 Row 선택
-		educationCode.grid02.setActiveCell(0, 0);
+		supportCode.grid02.setActiveCell(0, 0);
 	},
 
 	//---------------------------------------------------
@@ -491,53 +491,53 @@ var educationCode = {
 			id				: "id_" + (new Date()).getTime(),
 			sayongYn		: "Y",
 			jangbiCd		: "자동생성",
-			jangbiBunryuCd	: educationCode.dataView01.items[educationCode.grid01.activeRow].jangbiBunryuCd,	// 좌측 분류 리스트의 분류코드
+			jangbiBunryuCd	: supportCode.dataView01.items[supportCode.grid01.activeRow].jangbiBunryuCd,	// 좌측 분류 리스트의 분류코드
 		};
-		educationCode.dataView02.beginUpdate();
-		educationCode.dataView02.addItem(item);
-		educationCode.dataView02.endUpdate();
+		supportCode.dataView02.beginUpdate();
+		supportCode.dataView02.addItem(item);
+		supportCode.dataView02.endUpdate();
 
-		educationCode.grid02.setFocus();
-		educationCode.grid02.invalidate();
+		supportCode.grid02.setFocus();
+		supportCode.grid02.invalidate();
 		
 		// 마지막 Row로 이동
-		educationCode.grid02.scrollRowIntoView(educationCode.dataView02.items.length - 1);
-		educationCode.grid02.setActiveCell(educationCode.dataView02.items.length - 1, 2);
+		supportCode.grid02.scrollRowIntoView(supportCode.dataView02.items.length - 1);
+		supportCode.grid02.setActiveCell(supportCode.dataView02.items.length - 1, 2);
 	},
 
 	//---------------------------------------------------
 	// Row 삭제
 	//---------------------------------------------------
 	rowDelete02 : function() {
-		if (educationCode.grid02.data.items.length == 0) {
+		if (supportCode.grid02.data.items.length == 0) {
 			warningModal.show("확인", "삭제할 데이터가 없습니다.");
-		} else if (educationCode.grid02.activeRow === undefined || educationCode.grid02.activeRow === null) {
+		} else if (supportCode.grid02.activeRow === undefined || supportCode.grid02.activeRow === null) {
 			warningModal.show("확인", "삭제할 데이터를 선택하십시오.");
 		} else {
 			// 변경사항 반영
-			educationCode.grid02.getEditController().commitCurrentEdit();
+			supportCode.grid02.getEditController().commitCurrentEdit();
 			
-			var activeRow = educationCode.grid02.activeRow;
+			var activeRow = supportCode.grid02.activeRow;
 			
 			// 신규  Row이면 바로 삭제
-			if (educationCode.grid02.data.items[activeRow].stat == "C") {
-				educationCode.dataView02.deleteItem(educationCode.grid02.data.items[activeRow].id);
-				educationCode.grid02.invalidate();
+			if (supportCode.grid02.data.items[activeRow].stat == "C") {
+				supportCode.dataView02.deleteItem(supportCode.grid02.data.items[activeRow].id);
+				supportCode.grid02.invalidate();
 				return;
 			}
 			
 			// 사용중 코드 확인
-			if (educationCode.grid02.data.items[activeRow].sayongYn == "Y") {
+			if (supportCode.grid02.data.items[activeRow].sayongYn == "Y") {
 				warningModal.show("확인", "사용중인 장비코드는 삭제할 수 없습니다.");
 				return;
 			}
 			
-			confirmModal.show("삭제확인", "[" + educationCode.grid02.data.items[activeRow].jangbiNm + "] 삭제 하시겠습니까?");
+			confirmModal.show("삭제확인", "[" + supportCode.grid02.data.items[activeRow].jangbiNm + "] 삭제 하시겠습니까?");
 			$("#confirmModal").find(".confirm").off("click").on("click", function() {
 				var ajaxOption = {
 					url : contextRoot + "/support/support/equipment/code/deleteCode.do",
-					data : educationCode.grid02.data.items[activeRow],
-					success : educationCode.deleteCallback02
+					data : supportCode.grid02.data.items[activeRow],
+					success : supportCode.deleteCallback02
 				};
 				ajaxRequest(ajaxOption);
 			});
@@ -547,7 +547,7 @@ var educationCode = {
 		if (responseData.resultCode == "0") {
 			alertModal.show("확인", responseData.resultMsg);
 			// 삭제 성공이므로 재조회
-			educationCode.selectList01();
+			supportCode.selectList01();
 		} else {
 			dangerModal.show("확인", responseData.resultMsg);
 		}
@@ -558,10 +558,10 @@ var educationCode = {
 	//---------------------------------------------------
 	dataSave02 : function() {
 		// 변경사항 반영
-		educationCode.grid02.getEditController().commitCurrentEdit();
+		supportCode.grid02.getEditController().commitCurrentEdit();
 
 		var data = [];
-		if (!educationCode.checkValid02(data)) return;
+		if (!supportCode.checkValid02(data)) return;
 		
 		if (data.length == 0) {
 			warningModal.show("확인", "저장할 데이터가 없습니다.");
@@ -573,7 +573,7 @@ var educationCode = {
 			var ajaxOption = {
 				url : contextRoot + "/support/support/equipment/code/saveCode.do",
 				data : {"dataList": JSON.stringify(data)},
-				success : educationCode.saveCallback02
+				success : supportCode.saveCallback02
 			};
 			ajaxRequest(ajaxOption);
 		});
@@ -582,7 +582,7 @@ var educationCode = {
 		if (responseData.resultCode == "0") {
 			alertModal.show("확인", responseData.resultMsg);
 			// 저장 성공이므로 재조회
-			educationCode.selectList01();
+			supportCode.selectList01();
 		} else {
 			dangerModal.show("확인", responseData.resultMsg);
 		}
@@ -592,18 +592,18 @@ var educationCode = {
 	// 데이터 유효성 체크
 	//---------------------------------------------------
 	checkValid02 : function(data) {
-		var items = educationCode.grid02.data.items;
+		var items = supportCode.grid02.data.items;
 		for (var i = 0; i < items.length; i++) {
-			educationCode.grid02.scrollRowIntoView(items.length - 1);
-			educationCode.grid02.setActiveCell(items.length - 1, 0);
+			supportCode.grid02.scrollRowIntoView(items.length - 1);
+			supportCode.grid02.setActiveCell(items.length - 1, 0);
 
 			if (items[i].stat == "C" || items[i].stat == "U") {
 				// 장비명
 				if (items[i].jangbiNm == null || items[i].jangbiNm.trim() === "") {
 					warningModal.show("확인", "장비명을 입력 하십시오.");
 					$("#warningModal").find(".confirm").off("click").on("click", function() {
-						educationCode.grid02.scrollRowIntoView(i);
-						educationCode.grid02.setActiveCell(i, 2);
+						supportCode.grid02.scrollRowIntoView(i);
+						supportCode.grid02.setActiveCell(i, 2);
 					});
 					return false;
 				}

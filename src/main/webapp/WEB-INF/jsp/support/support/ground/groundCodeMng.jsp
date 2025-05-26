@@ -10,7 +10,7 @@
 	<fmt:formatDate value="${now}" pattern="yyyy-MM-dd"/>
 </c:set>
 
-<div class="page-content" id="educationGroundCodeMng" style="padding: 0.25rem 3px 3px 3px">
+<div class="page-content" id="supportGroundCodeMng" style="padding: 0.25rem 3px 3px 3px">
 	<!--breadcrumb-->
 	<div class="page-breadcrumb d-none d-sm-flex align-items-center mb-1">
 		<div class="">
@@ -63,10 +63,10 @@
 				<div class="col-sm text-end" id="rowCnt01">총 0 건</div>
 			</div>
 			<div class="row align-items-center">
-				<div class="col-sm d-flex" id="educationGroundCodeMng-myContainer01">
-					<div id="educationGroundCodeMng-myGrid01" class="slick-container alpine-theme"></div>
+				<div class="col-sm d-flex" id="supportGroundCodeMng-myContainer01">
+					<div id="supportGroundCodeMng-myGrid01" class="slick-container alpine-theme"></div>
 				</div>
-				<div id="educationGroundCodeMng-pagination01" class="tui-pagination"></div>
+				<div id="supportGroundCodeMng-pagination01" class="tui-pagination"></div>
 			</div>
 		</div>
 	</div>		
@@ -81,23 +81,23 @@ $(document).ready(function() {
 	//---------------------------------------------------
 	// 메뉴정보 설정
 	//---------------------------------------------------
-	educationGroundCodeMng.menuInfo = ${menuInfo};
+	supportGroundCodeMng.menuInfo = ${menuInfo};
 
 	//---------------------------------------------------
 	// 검색조건 Select 설정
 	//---------------------------------------------------
 	// 시설구분
-    $('#educationGroundCodeMng').find('#s_geonmulGb').setCommonCodeList({
+    $('#supportGroundCodeMng').find('#s_geonmulGb').setCommonCodeList({
 	     daeCd  	 : 'ES040'
 	    ,sayongYn 	 : "Y"
 	    ,soCd		 : "1"	// 훈련장
 	    ,callbackFunc : function() {
 	    	// 조회
-	    	educationGroundCodeMng.selectList01();
+	    	supportGroundCodeMng.selectList01();
     	}
 	});
 	// 훈련장구분
-    $('#educationGroundCodeMng').find('#s_geonmulDetlGb').setCommonCodeList({
+    $('#supportGroundCodeMng').find('#s_geonmulDetlGb').setCommonCodeList({
 	     daeCd  	 : 'ES045'
 	    ,sayongYn 	 : "Y"
 	    ,optionLabel : "전체"
@@ -106,43 +106,43 @@ $(document).ready(function() {
 	//---------------------------------------------------
 	// 그리드 SelectBox 목록 할당
 	//---------------------------------------------------
-	educationGroundCodeMng.geonmulDetlGbList = ${geonmulDetlGbList};				// 훈련장구분
+	supportGroundCodeMng.geonmulDetlGbList = ${geonmulDetlGbList};				// 훈련장구분
 
 	//---------------------------------------------------
 	// 전체 그리드 초기화
 	//---------------------------------------------------
-	educationGroundCodeMng.initGridAll();
+	supportGroundCodeMng.initGridAll();
 
 	//---------------------------------------------------
 	// 이벤트 핸들러
 	//---------------------------------------------------
 	// 조회
-	$("#educationGroundCodeMng").find("#btnSelect01").on("click", function() {
-		educationGroundCodeMng.selectList01();
+	$("#supportGroundCodeMng").find("#btnSelect01").on("click", function() {
+		supportGroundCodeMng.selectList01();
 	});
 	// 신규
-	$("#educationGroundCodeMng").find("#btnAdd01").on("click", function() {
-		educationGroundCodeMng.rowAdd01();
+	$("#supportGroundCodeMng").find("#btnAdd01").on("click", function() {
+		supportGroundCodeMng.rowAdd01();
 	});
 	// 저장
-	$("#educationGroundCodeMng").find("#btnSave01").on("click", function() {
-		educationGroundCodeMng.dataSave01();
+	$("#supportGroundCodeMng").find("#btnSave01").on("click", function() {
+		supportGroundCodeMng.dataSave01();
 	});
 	// 삭제
-	$("#educationGroundCodeMng").find("#btnDelete01").on("click", function() {
-		educationGroundCodeMng.rowDelete01();
+	$("#supportGroundCodeMng").find("#btnDelete01").on("click", function() {
+		supportGroundCodeMng.rowDelete01();
 	});
 	
 	//---------------------------------------------------
 	// 화면 오픈시 조회
 	//---------------------------------------------------
-	//educationGroundCodeMng.selectList01();
+	//supportGroundCodeMng.selectList01();
 });
 
 //==================================================
 // 페이지 인스턴스 변수 설정
 //==================================================
-var educationGroundCodeMng = {
+var supportGroundCodeMng = {
 	//---------------------------------------------------
 	// 페이지 변수
 	//---------------------------------------------------
@@ -170,15 +170,15 @@ var educationGroundCodeMng = {
 	// 헤더 Grouping 함수
 	//---------------------------------------------------
 	createHeaderRow01 : function() {
-		var header = educationGroundCodeMng.grid01.getHeader();
-	    var headerColumnWidthDiff = educationGroundCodeMng.grid01.getHeaderColumnWidthDiff();
-	    const columns = educationGroundCodeMng.grid01.getColumns();
+		var header = supportGroundCodeMng.grid01.getHeader();
+	    var headerColumnWidthDiff = supportGroundCodeMng.grid01.getHeaderColumnWidthDiff();
+	    const columns = supportGroundCodeMng.grid01.getColumns();
 
-		var preHeaderPanelElm = educationGroundCodeMng.grid01.getPreHeaderPanel();
+		var preHeaderPanelElm = supportGroundCodeMng.grid01.getPreHeaderPanel();
 	    preHeaderPanelElm.innerHTML = "";
 	    preHeaderPanelElm.className = "slick-header-columns";
 	    preHeaderPanelElm.style.left = "-1000px";
-	    preHeaderPanelElm.style.width = `\${educationGroundCodeMng.grid01.getHeadersWidth()}px`;
+	    preHeaderPanelElm.style.width = `\${supportGroundCodeMng.grid01.getHeadersWidth()}px`;
 	    preHeaderPanelElm.parentElement.classList.add("slick-header");
 	    preHeaderPanelElm.parentElement.classList.add("slick-group-header");
 	    preHeaderPanelElm.parentElement.classList.remove("slick-preheader-panel");
@@ -188,8 +188,8 @@ var educationGroundCodeMng = {
 	    for (var i = 0; i < columns.length; i++) {
 	    	m = columns[i];
 	    	
-	    	if ($("#educationGroundCodeMng").find("#" + m.id + "_colspan")[0]) {
-	    		header.removeChild($("#educationGroundCodeMng").find("#" + m.id + "_colspan")[0]);
+	    	if ($("#supportGroundCodeMng").find("#" + m.id + "_colspan")[0]) {
+	    		header.removeChild($("#supportGroundCodeMng").find("#" + m.id + "_colspan")[0]);
 	    	}
 	    	
     		if (m) {
@@ -214,7 +214,7 @@ var educationGroundCodeMng = {
         		// 헤더 Merge 처리 시작
 		        if (i>0 && m.headerColspan && lastColumnGroup != m.columnGroup) {
 		        	// 병합 대상 첫번째 컬럼 정보
-		        	var info = {"id": m.id, "left": $("#"+ educationGroundCodeMng.grid01.getHeaderColumn(m.id).id).position().left};
+		        	var info = {"id": m.id, "left": $("#"+ supportGroundCodeMng.grid01.getHeaderColumn(m.id).id).position().left};
 		        	mergeStartInfo.push(info);
 		        }
 		        
@@ -230,8 +230,8 @@ var educationGroundCodeMng = {
 		        
 		        if (m.headerColspan) {
 		        	// 헤더 Merge 대상 컬럼인 경우  height, top 조정
-		        	$("#"+ educationGroundCodeMng.grid01.getHeaderColumn(m.id).id)[0].style.height = headerHeight + "px";
-		        	$("#"+ educationGroundCodeMng.grid01.getHeaderColumn(m.id).id)[0].style.top = headerHeight + "px";
+		        	$("#"+ supportGroundCodeMng.grid01.getHeaderColumn(m.id).id)[0].style.height = headerHeight + "px";
+		        	$("#"+ supportGroundCodeMng.grid01.getHeaderColumn(m.id).id)[0].style.top = headerHeight + "px";
 		        }
 		        // 헤더 Merge 처리 끝
 
@@ -244,19 +244,19 @@ var educationGroundCodeMng = {
 	// 전체 그리드 초기화 
 	//---------------------------------------------------
 	initGridAll : function() {
-		educationGroundCodeMng.initGrid01();
+		supportGroundCodeMng.initGrid01();
 	},
 
 	//---------------------------------------------------
 	// grid01, dataView01 초기화 
 	//---------------------------------------------------
 	initGrid01 : function() {
-		if (educationGroundCodeMng.dataView01) educationGroundCodeMng.dataView01.destroy();
-		if (educationGroundCodeMng.grid01) educationGroundCodeMng.grid01.destroy();
+		if (supportGroundCodeMng.dataView01) supportGroundCodeMng.dataView01.destroy();
+		if (supportGroundCodeMng.grid01) supportGroundCodeMng.grid01.destroy();
 
-		educationGroundCodeMng.columns01 = [
+		supportGroundCodeMng.columns01 = [
 		  	{id: "no"				,name: "No."		,field: "no"				,maxWidth:  60	,cssClass: "text-center",resizable: false	,sortable: false},
-		  	{id: "geonmulDetlGb"	,name: "*훈련장구분"	,field: "geonmulDetlGb"		,minWidth: 180	,cssClass: ""			,resizable: true	,sortable: false	,editor: SelectEditor			,formatter: SelectFormatter	,dataSource: educationGroundCodeMng.geonmulDetlGbList	},
+		  	{id: "geonmulDetlGb"	,name: "*훈련장구분"	,field: "geonmulDetlGb"		,minWidth: 180	,cssClass: ""			,resizable: true	,sortable: false	,editor: SelectEditor			,formatter: SelectFormatter	,dataSource: supportGroundCodeMng.geonmulDetlGbList	},
 		  	{id: "geonmulCd"		,name: "코드"			,field: "geonmulCd"			,minWidth:  80	,cssClass: "text-center",resizable: true	,sortable: false},
 		  	{id: "geonmulNm"		,name: "*훈련장명"		,field: "geonmulNm"			,minWidth: 200	,cssClass: ""			,resizable: true	,sortable: false	,editor: Slick.Editors.Text},
 		  	{id: "geonmulYakNm"		,name: "표준명칭"		,field: "geonmulYakNm"		,minWidth: 200	,cssClass: ""			,resizable: true	,sortable: false	,editor: Slick.Editors.Text},
@@ -273,12 +273,12 @@ var educationGroundCodeMng = {
 		];
 
 		// instantiate SlickGrid and SlickDataView
-		educationGroundCodeMng.dataView01 = new Slick.Data.DataView({ inlineFilters: true });
-		educationGroundCodeMng.grid01 = new Slick.Grid("#educationGroundCodeMng-myGrid01", educationGroundCodeMng.dataView01, educationGroundCodeMng.columns01, educationGroundCodeMng.options01);
-		educationGroundCodeMng.grid01.setSelectionModel(new Slick.RowSelectionModel());
+		supportGroundCodeMng.dataView01 = new Slick.Data.DataView({ inlineFilters: true });
+		supportGroundCodeMng.grid01 = new Slick.Grid("#supportGroundCodeMng-myGrid01", supportGroundCodeMng.dataView01, supportGroundCodeMng.columns01, supportGroundCodeMng.options01);
+		supportGroundCodeMng.grid01.setSelectionModel(new Slick.RowSelectionModel());
 
-		educationGroundCodeMng.resizer01 = new Slick.Plugins.Resizer({
-	    	container: '#educationGroundCodeMng-myContainer01', // DOM element selector, can be an ID or a class name
+		supportGroundCodeMng.resizer01 = new Slick.Plugins.Resizer({
+	    	container: '#supportGroundCodeMng-myContainer01', // DOM element selector, can be an ID or a class name
 
 	        // optionally define some padding and dimensions
 	        rightPadding: 0,    // defaults to 0
@@ -295,98 +295,98 @@ var educationGroundCodeMng = {
 	    // for example if we pass only the height (as shown below), it will use a fixed height but will auto-resize only the width
 	    // { height: 300 }
 	  	);
-		educationGroundCodeMng.grid01.registerPlugin(educationGroundCodeMng.resizer01);
+		supportGroundCodeMng.grid01.registerPlugin(supportGroundCodeMng.resizer01);
 	  	
 	  	// 페이징 처리
-	    educationGroundCodeMng.pagination01 = new tui.Pagination('#educationGroundCodeMng-pagination01', {
+	    supportGroundCodeMng.pagination01 = new tui.Pagination('#supportGroundCodeMng-pagination01', {
 	        totalItems: 0,
 	        itemsPerPage: 20,
 	        visiblePages: 10
 	    });
-	    educationGroundCodeMng.dataView01.setPagingOptions({ pageSize: 20 });
-	    educationGroundCodeMng.pagination01.on('beforeMove', function(eventData) {
+	    supportGroundCodeMng.dataView01.setPagingOptions({ pageSize: 20 });
+	    supportGroundCodeMng.pagination01.on('beforeMove', function(eventData) {
 			// 변경사항 반영
-			educationGroundCodeMng.grid01.getEditController().commitCurrentEdit();
-			educationGroundCodeMng.dataView01.setPagingOptions({ pageNum: eventData.page - 1 });
+			supportGroundCodeMng.grid01.getEditController().commitCurrentEdit();
+			supportGroundCodeMng.dataView01.setPagingOptions({ pageNum: eventData.page - 1 });
 	    });
 	  	
 		// 총 건수 초기화
-	    $('#educationGroundCodeMng').find('#rowCnt01').text("총 0 건");
+	    $('#supportGroundCodeMng').find('#rowCnt01').text("총 0 건");
 	    
 	    // 헤더 grouping 함수 있는 경우 실행
-	    if (educationGroundCodeMng.createHeaderRow01) educationGroundCodeMng.createHeaderRow01();	    
+	    if (supportGroundCodeMng.createHeaderRow01) supportGroundCodeMng.createHeaderRow01();	    
 
 		//---------------------------------------------------
 		// 그리드 이벤트 처리
 		//---------------------------------------------------
-		educationGroundCodeMng.dataView01.onRowsOrCountChanged.subscribe(function (e, args) {
-			educationGroundCodeMng.grid01.updateRowCount();
-			educationGroundCodeMng.grid01.render();
+		supportGroundCodeMng.dataView01.onRowsOrCountChanged.subscribe(function (e, args) {
+			supportGroundCodeMng.grid01.updateRowCount();
+			supportGroundCodeMng.grid01.render();
 			
 			// 총 건수 표시
-			$('#educationGroundCodeMng').find('#rowCnt01').text("총 " + args.itemCount + " 건");
-			educationGroundCodeMng.pagination01.reset(args.itemCount);
+			$('#supportGroundCodeMng').find('#rowCnt01').text("총 " + args.itemCount + " 건");
+			supportGroundCodeMng.pagination01.reset(args.itemCount);
 		});
 		
-		educationGroundCodeMng.dataView01.onRowsChanged.subscribe(function (e, args) {
-			educationGroundCodeMng.grid01.invalidateRows(args.rows);
-			educationGroundCodeMng.grid01.render();
+		supportGroundCodeMng.dataView01.onRowsChanged.subscribe(function (e, args) {
+			supportGroundCodeMng.grid01.invalidateRows(args.rows);
+			supportGroundCodeMng.grid01.render();
 		});
 		
-		educationGroundCodeMng.grid01.onSort.subscribe(function (e, args) {
+		supportGroundCodeMng.grid01.onSort.subscribe(function (e, args) {
 		    sortCol = args.sortCol.field;
 		    
 		 	// using native sort with comparer
-		    educationGroundCodeMng.dataView01.sort(comparer, args.sortAsc);
+		    supportGroundCodeMng.dataView01.sort(comparer, args.sortAsc);
 		 	// 첫 페이지로 이동
-			educationGroundCodeMng.pagination01.movePageTo(1);
+			supportGroundCodeMng.pagination01.movePageTo(1);
 		});
 
-		educationGroundCodeMng.grid01.onCellChange.subscribe(function (e, args) {
+		supportGroundCodeMng.grid01.onCellChange.subscribe(function (e, args) {
 			// 해당 Row의 stat="R" 이면 "U"로 변경
-			var activePage = educationGroundCodeMng.pagination01.getCurrentPage();
-			var activeRow = educationGroundCodeMng.grid01.activeRow + (educationGroundCodeMng.pagination01._options.itemsPerPage * (educationGroundCodeMng.pagination01.getCurrentPage() - 1));
-			if (args.item.stat == "R") educationGroundCodeMng.dataView01.items[activeRow].stat = "U";
+			var activePage = supportGroundCodeMng.pagination01.getCurrentPage();
+			var activeRow = supportGroundCodeMng.grid01.activeRow + (supportGroundCodeMng.pagination01._options.itemsPerPage * (supportGroundCodeMng.pagination01.getCurrentPage() - 1));
+			if (args.item.stat == "R") supportGroundCodeMng.dataView01.items[activeRow].stat = "U";
 		});
 		
 		// 헤더 grouping 관련 다시 그리기
-		educationGroundCodeMng.grid01.onRendered.subscribe(function (e, args) {
-			educationGroundCodeMng.createHeaderRow01();
+		supportGroundCodeMng.grid01.onRendered.subscribe(function (e, args) {
+			supportGroundCodeMng.createHeaderRow01();
 		});
 
 		// KeyDown 이벤트 처리
-		educationGroundCodeMng.grid01.onKeyDown.subscribe(function (e, args) {
+		supportGroundCodeMng.grid01.onKeyDown.subscribe(function (e, args) {
 			if (e.keyCode == 13) {
 				// 변경사항 반영
-				educationGroundCodeMng.grid01.getEditController().commitCurrentEdit();
-				var item = educationGroundCodeMng.dataView01.getItem(args.row);
+				supportGroundCodeMng.grid01.getEditController().commitCurrentEdit();
+				var item = supportGroundCodeMng.dataView01.getItem(args.row);
 				
 				// 통제부대 검색 실행
-				if (args.cell == 8) educationGroundCodeMng.searchOrganizationTongje01(item);
+				if (args.cell == 8) supportGroundCodeMng.searchOrganizationTongje01(item);
 				// 관리부대 검색 실행
-				if (args.cell == 11) educationGroundCodeMng.searchOrganizationGwanri01(item);
+				if (args.cell == 11) supportGroundCodeMng.searchOrganizationGwanri01(item);
 			}
 		});
 		
 		// 클릭 이벤트 처리
-		educationGroundCodeMng.grid01.onClick.subscribe(function (e, args) {
+		supportGroundCodeMng.grid01.onClick.subscribe(function (e, args) {
 			// 변경사항 반영
-			educationGroundCodeMng.grid01.getEditController().commitCurrentEdit();
+			supportGroundCodeMng.grid01.getEditController().commitCurrentEdit();
 
-			var item = educationGroundCodeMng.dataView01.getItem(args.row);
+			var item = supportGroundCodeMng.dataView01.getItem(args.row);
 	    	    	
 			// 통제부대 검색 버튼
 	    	if (args.cell == 9) {
 			  	if (e.getNativeEvent().target.classList.contains("btnSearch")) {
 			  		// 버튼 클릭인 경우는 전체 검색
-			  		educationGroundCodeMng.searchOrganizationTongje01(item, "all");
+			  		supportGroundCodeMng.searchOrganizationTongje01(item, "all");
 			  	}
 	    	}
 			// 관리부대 검색 버튼
 	    	if (args.cell == 12) {
 			  	if (e.getNativeEvent().target.classList.contains("btnSearch")) {
 			  		// 버튼 클릭인 경우는 전체 검색
-			  		educationGroundCodeMng.searchOrganizationGwanri01(item, "all");
+			  		supportGroundCodeMng.searchOrganizationGwanri01(item, "all");
 			  	}
 	    	}
 		});
@@ -399,35 +399,35 @@ var educationGroundCodeMng = {
 		var ajaxOption = {
 			url : contextRoot + "/support/support/ground/groundCodeMng/selectGroundCodeList.do",
 			data : {
-				s_geonmulGb		: $("#educationGroundCodeMng").find("#s_geonmulGb").val(),
-				s_geonmulDetlGb	: $("#educationGroundCodeMng").find("#s_geonmulDetlGb").val(),
-				s_name			: $("#educationGroundCodeMng").find("#s_name").val(),
+				s_geonmulGb		: $("#supportGroundCodeMng").find("#s_geonmulGb").val(),
+				s_geonmulDetlGb	: $("#supportGroundCodeMng").find("#s_geonmulDetlGb").val(),
+				s_name			: $("#supportGroundCodeMng").find("#s_name").val(),
 			},
-			success : educationGroundCodeMng.selectListCallback01
+			success : supportGroundCodeMng.selectListCallback01
 		};
 		ajaxRequest(ajaxOption);
 	},
 	selectListCallback01 : function(responseData, resultList) {
 		// 그리드 초기화
-		educationGroundCodeMng.initGrid01();
+		supportGroundCodeMng.initGrid01();
 		
-		educationGroundCodeMng.data01 = resultList;
+		supportGroundCodeMng.data01 = resultList;
 		
 		// stat, id, No. 설정
-		for (var i = 0; i < educationGroundCodeMng.data01.length; i++){
-			educationGroundCodeMng.data01[i].stat 			= "R";
-			educationGroundCodeMng.data01[i].id 			= "id_" + i;
-			educationGroundCodeMng.data01[i].no 			= i + 1;
-			educationGroundCodeMng.data01[i].sort 			= (educationGroundCodeMng.data01[i].sort) ? educationGroundCodeMng.data01[i].sort + "" : "";	// 숫자형 컬럼값 문자형으로 변환
-			educationGroundCodeMng.data01[i].btnSearchTongje= "검색";		// 버튼의 텍스트로 사용할 문구 설정
-			educationGroundCodeMng.data01[i].btnSearchGwanri= "검색";		// 버튼의 텍스트로 사용할 문구 설정
+		for (var i = 0; i < supportGroundCodeMng.data01.length; i++){
+			supportGroundCodeMng.data01[i].stat 			= "R";
+			supportGroundCodeMng.data01[i].id 			= "id_" + i;
+			supportGroundCodeMng.data01[i].no 			= i + 1;
+			supportGroundCodeMng.data01[i].sort 			= (supportGroundCodeMng.data01[i].sort) ? supportGroundCodeMng.data01[i].sort + "" : "";	// 숫자형 컬럼값 문자형으로 변환
+			supportGroundCodeMng.data01[i].btnSearchTongje= "검색";		// 버튼의 텍스트로 사용할 문구 설정
+			supportGroundCodeMng.data01[i].btnSearchGwanri= "검색";		// 버튼의 텍스트로 사용할 문구 설정
 		}
-		educationGroundCodeMng.dataView01.beginUpdate();
-		educationGroundCodeMng.dataView01.setItems(educationGroundCodeMng.data01);
-		educationGroundCodeMng.dataView01.endUpdate();
+		supportGroundCodeMng.dataView01.beginUpdate();
+		supportGroundCodeMng.dataView01.setItems(supportGroundCodeMng.data01);
+		supportGroundCodeMng.dataView01.endUpdate();
 		
-		educationGroundCodeMng.grid01.setFocus();
-		educationGroundCodeMng.grid01.invalidate();
+		supportGroundCodeMng.grid01.setFocus();
+		supportGroundCodeMng.grid01.invalidate();
 	},
 	
 	//---------------------------------------------------
@@ -435,62 +435,62 @@ var educationGroundCodeMng = {
 	//---------------------------------------------------
 	rowAdd01 : function() {
 		// 변경사항 반영
-		educationGroundCodeMng.grid01.getEditController().commitCurrentEdit();
+		supportGroundCodeMng.grid01.getEditController().commitCurrentEdit();
 
 		var item = {
 			stat			: "C",
 			id				: "id_" + (new Date()).getTime(),
 			sayongYn		: "Y",
-			geonmulGb		: $("#educationGroundCodeMng").find("#s_geonmulGb").val(),	// 검색조건의 시설구분
+			geonmulGb		: $("#supportGroundCodeMng").find("#s_geonmulGb").val(),	// 검색조건의 시설구분
 			geonmulCd		: "자동생성",
 			btnSearchTongje	: "검색",		// 버튼의 텍스트로 사용할 문구 설정
 			btnSearchGwanri	: "검색",		// 버튼의 텍스트로 사용할 문구 설정
 		};
-		educationGroundCodeMng.dataView01.beginUpdate();
-		educationGroundCodeMng.dataView01.addItem(item);
-		educationGroundCodeMng.dataView01.endUpdate();
+		supportGroundCodeMng.dataView01.beginUpdate();
+		supportGroundCodeMng.dataView01.addItem(item);
+		supportGroundCodeMng.dataView01.endUpdate();
 		
-		educationGroundCodeMng.grid01.setFocus();
-		educationGroundCodeMng.grid01.invalidate();
+		supportGroundCodeMng.grid01.setFocus();
+		supportGroundCodeMng.grid01.invalidate();
 		
 		// 마지막 페이지로 이동
-		educationGroundCodeMng.pagination01.reset(educationGroundCodeMng.dataView01.items.length);
-		educationGroundCodeMng.dataView01.setPagingOptions({ pageNum: educationGroundCodeMng.pagination01._getLastPage() - 1 });
-		educationGroundCodeMng.pagination01.movePageTo(educationGroundCodeMng.pagination01._getLastPage());
-		educationGroundCodeMng.grid01.scrollRowIntoView((educationGroundCodeMng.dataView01.items.length - (educationGroundCodeMng.pagination01._options.itemsPerPage * (educationGroundCodeMng.pagination01._getLastPage() - 1))) - 1);
-		educationGroundCodeMng.grid01.setActiveCell((educationGroundCodeMng.dataView01.items.length - (educationGroundCodeMng.pagination01._options.itemsPerPage * (educationGroundCodeMng.pagination01._getLastPage() - 1))) - 1, 1);
+		supportGroundCodeMng.pagination01.reset(supportGroundCodeMng.dataView01.items.length);
+		supportGroundCodeMng.dataView01.setPagingOptions({ pageNum: supportGroundCodeMng.pagination01._getLastPage() - 1 });
+		supportGroundCodeMng.pagination01.movePageTo(supportGroundCodeMng.pagination01._getLastPage());
+		supportGroundCodeMng.grid01.scrollRowIntoView((supportGroundCodeMng.dataView01.items.length - (supportGroundCodeMng.pagination01._options.itemsPerPage * (supportGroundCodeMng.pagination01._getLastPage() - 1))) - 1);
+		supportGroundCodeMng.grid01.setActiveCell((supportGroundCodeMng.dataView01.items.length - (supportGroundCodeMng.pagination01._options.itemsPerPage * (supportGroundCodeMng.pagination01._getLastPage() - 1))) - 1, 1);
 	},
 	
 	//---------------------------------------------------
 	// Row 삭제
 	//---------------------------------------------------
 	rowDelete01 : function() {
-		if (educationGroundCodeMng.grid01.data.items.length == 0) {
+		if (supportGroundCodeMng.grid01.data.items.length == 0) {
 			warningModal.show("확인", "삭제할 데이터가 없습니다.");
-		} else if (educationGroundCodeMng.grid01.activeRow === undefined || educationGroundCodeMng.grid01.activeRow === null) {
+		} else if (supportGroundCodeMng.grid01.activeRow === undefined || supportGroundCodeMng.grid01.activeRow === null) {
 			warningModal.show("확인", "삭제할 데이터를 선택하십시오.");
 		} else {
 			// 변경사항 반영
-			educationGroundCodeMng.grid01.getEditController().commitCurrentEdit();
+			supportGroundCodeMng.grid01.getEditController().commitCurrentEdit();
 			
-			var activePage = educationGroundCodeMng.pagination01.getCurrentPage();
-			var activeRow = educationGroundCodeMng.grid01.activeRow + (educationGroundCodeMng.pagination01._options.itemsPerPage * (educationGroundCodeMng.pagination01.getCurrentPage() - 1));
+			var activePage = supportGroundCodeMng.pagination01.getCurrentPage();
+			var activeRow = supportGroundCodeMng.grid01.activeRow + (supportGroundCodeMng.pagination01._options.itemsPerPage * (supportGroundCodeMng.pagination01.getCurrentPage() - 1));
 			
 			// 신규  Row이면 바로 삭제
-			if (educationGroundCodeMng.grid01.data.items[activeRow].stat == "C") {
-				educationGroundCodeMng.dataView01.deleteItem(educationGroundCodeMng.grid01.data.items[activeRow].id);
-				educationGroundCodeMng.grid01.invalidate();
-				educationGroundCodeMng.pagination01.reset(educationGroundCodeMng.grid01.data.items.length);
-				educationGroundCodeMng.pagination01.movePageTo(activePage);
+			if (supportGroundCodeMng.grid01.data.items[activeRow].stat == "C") {
+				supportGroundCodeMng.dataView01.deleteItem(supportGroundCodeMng.grid01.data.items[activeRow].id);
+				supportGroundCodeMng.grid01.invalidate();
+				supportGroundCodeMng.pagination01.reset(supportGroundCodeMng.grid01.data.items.length);
+				supportGroundCodeMng.pagination01.movePageTo(activePage);
 				return;
 			}
 			
-			confirmModal.show("삭제확인", "[" + educationGroundCodeMng.grid01.data.items[activeRow].geonmulNm + "] 삭제 하시겠습니까?");
+			confirmModal.show("삭제확인", "[" + supportGroundCodeMng.grid01.data.items[activeRow].geonmulNm + "] 삭제 하시겠습니까?");
 			$("#confirmModal").find(".confirm").off("click").on("click", function() {
 				var ajaxOption = {
 					url : contextRoot + "/support/support/ground/groundCodeMng/deleteGroundCode.do",
-					data : educationGroundCodeMng.grid01.data.items[activeRow],
-					success : educationGroundCodeMng.deleteCallback01
+					data : supportGroundCodeMng.grid01.data.items[activeRow],
+					success : supportGroundCodeMng.deleteCallback01
 				};
 				ajaxRequest(ajaxOption);
 			});
@@ -500,7 +500,7 @@ var educationGroundCodeMng = {
 		if (responseData.resultCode == "0") {
 			alertModal.show("확인", responseData.resultMsg);
 			// 삭제 성공이므로 재조회
-			educationGroundCodeMng.selectList01();
+			supportGroundCodeMng.selectList01();
 		} else {
 			dangerModal.show("확인", responseData.resultMsg);
 		}
@@ -511,10 +511,10 @@ var educationGroundCodeMng = {
 	//---------------------------------------------------
 	dataSave01 : function() {
 		// 변경사항 반영
-		educationGroundCodeMng.grid01.getEditController().commitCurrentEdit();
+		supportGroundCodeMng.grid01.getEditController().commitCurrentEdit();
 
 		var data = [];
-		if (!educationGroundCodeMng.checkValid01(data)) return;
+		if (!supportGroundCodeMng.checkValid01(data)) return;
 		
 		if (data.length == 0) {
 			warningModal.show("확인", "저장할 데이터가 없습니다.");
@@ -526,7 +526,7 @@ var educationGroundCodeMng = {
 			var ajaxOption = {
 				url : contextRoot + "/support/support/ground/groundCodeMng/saveGroundCode.do",
 				data : {"dataList": JSON.stringify(data)},
-				success : educationGroundCodeMng.saveCallback01
+				success : supportGroundCodeMng.saveCallback01
 			};
 			ajaxRequest(ajaxOption);
 		});
@@ -535,7 +535,7 @@ var educationGroundCodeMng = {
 		if (responseData.resultCode == "0") {
 			alertModal.show("확인", responseData.resultMsg);
 			// 저장 성공이므로 재조회
-			educationGroundCodeMng.selectList01();
+			supportGroundCodeMng.selectList01();
 		} else {
 			dangerModal.show("확인", responseData.resultMsg);
 		}
@@ -545,23 +545,23 @@ var educationGroundCodeMng = {
 	// 데이터 유효성 체크
 	//---------------------------------------------------
 	checkValid01 : function(data) {
-		var items = educationGroundCodeMng.grid01.data.items;
+		var items = supportGroundCodeMng.grid01.data.items;
 		for (var i = 0; i < items.length; i++) {
-			educationGroundCodeMng.grid01.scrollRowIntoView((items.length - (educationGroundCodeMng.pagination01._options.itemsPerPage * (educationGroundCodeMng.pagination01._getLastPage() - 1))) - 1);
-			educationGroundCodeMng.grid01.setActiveCell((educationGroundCodeMng.dataView01.items.length - (educationGroundCodeMng.pagination01._options.itemsPerPage * (educationGroundCodeMng.pagination01._getLastPage() - 1))) - 1, 1);
+			supportGroundCodeMng.grid01.scrollRowIntoView((items.length - (supportGroundCodeMng.pagination01._options.itemsPerPage * (supportGroundCodeMng.pagination01._getLastPage() - 1))) - 1);
+			supportGroundCodeMng.grid01.setActiveCell((supportGroundCodeMng.dataView01.items.length - (supportGroundCodeMng.pagination01._options.itemsPerPage * (supportGroundCodeMng.pagination01._getLastPage() - 1))) - 1, 1);
 
-			var activePage = parseInt(i / educationGroundCodeMng.pagination01._options.itemsPerPage) + 1;
-			var activeRow = i % educationGroundCodeMng.pagination01._options.itemsPerPage;
+			var activePage = parseInt(i / supportGroundCodeMng.pagination01._options.itemsPerPage) + 1;
+			var activeRow = i % supportGroundCodeMng.pagination01._options.itemsPerPage;
 			
 			if (items[i].stat == "C" || items[i].stat == "U") {
-				educationGroundCodeMng.pagination01.movePageTo(activePage);
+				supportGroundCodeMng.pagination01.movePageTo(activePage);
 				
 				// 훈련장구분
 				if (items[i].geonmulDetlGb == null || items[i].geonmulDetlGb === "") {
 					warningModal.show("확인", "훈련장 구분을 선택 하십시오.");
 					$("#warningModal").find(".confirm").off("click").on("click", function() {
-						educationGroundCodeMng.grid01.scrollRowIntoView(activeRow);
-						educationGroundCodeMng.grid01.setActiveCell(activeRow, 1);
+						supportGroundCodeMng.grid01.scrollRowIntoView(activeRow);
+						supportGroundCodeMng.grid01.setActiveCell(activeRow, 1);
 					});
 					return false;
 				}
@@ -569,8 +569,8 @@ var educationGroundCodeMng = {
 				if (items[i].geonmulNm == null || items[i].geonmulNm.trim() === "") {
 					warningModal.show("확인", "훈련장명을 입력 하십시오.");
 					$("#warningModal").find(".confirm").off("click").on("click", function() {
-						educationGroundCodeMng.grid01.scrollRowIntoView(activeRow);
-						educationGroundCodeMng.grid01.setActiveCell(activeRow, 3);
+						supportGroundCodeMng.grid01.scrollRowIntoView(activeRow);
+						supportGroundCodeMng.grid01.setActiveCell(activeRow, 3);
 					});
 					return false;
 				}
@@ -598,15 +598,15 @@ var educationGroundCodeMng = {
 			if (!searchOrganizationModal.setReturnItem()) return;
 			
 			// 현재 페이지 변수
-			var activePage = educationGroundCodeMng.pagination01._currentPage;
+			var activePage = supportGroundCodeMng.pagination01._currentPage;
 			
 			item.tongjeBuseoCd = searchOrganizationModal.returnItem.buseoCd;
 			item.tongjeBuseoNm = searchOrganizationModal.returnItem.buseoNm;
 			if (item.stat == "R") item.stat = "U";
-			educationGroundCodeMng.dataView01.updateItem(item.id, item);
+			supportGroundCodeMng.dataView01.updateItem(item.id, item);
 			
 			// 현재 페이지로 이동
-			educationGroundCodeMng.pagination01.movePageTo(activePage);
+			supportGroundCodeMng.pagination01.movePageTo(activePage);
 			
 			closeModalPopup("searchOrganizationModal");
 		});
@@ -628,15 +628,15 @@ var educationGroundCodeMng = {
 			if (!searchOrganizationModal.setReturnItem()) return;
 			
 			// 현재 페이지 변수
-			var activePage = educationGroundCodeMng.pagination01._currentPage;
+			var activePage = supportGroundCodeMng.pagination01._currentPage;
 			
 			item.gwanriBuseoCd = searchOrganizationModal.returnItem.buseoCd;
 			item.gwanriBuseoNm = searchOrganizationModal.returnItem.buseoNm;
 			if (item.stat == "R") item.stat = "U";
-			educationGroundCodeMng.dataView01.updateItem(item.id, item);
+			supportGroundCodeMng.dataView01.updateItem(item.id, item);
 			
 			// 현재 페이지로 이동
-			educationGroundCodeMng.pagination01.movePageTo(activePage);
+			supportGroundCodeMng.pagination01.movePageTo(activePage);
 			
 			closeModalPopup("searchOrganizationModal");
 		});

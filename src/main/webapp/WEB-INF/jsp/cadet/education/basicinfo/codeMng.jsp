@@ -10,7 +10,7 @@
 	<fmt:formatDate value="${now}" pattern="yyyy-MM-dd"/>
 </c:set>
 
-<div class="page-content" id="educationCodeMng" style="padding: 0.25rem 3px 3px 3px">
+<div class="page-content" id="cadetCodeMng" style="padding: 0.25rem 3px 3px 3px">
 	<!--breadcrumb-->
 	<div class="page-breadcrumb d-none d-sm-flex align-items-center mb-1">
 		<div class="">
@@ -60,10 +60,10 @@
 				<div class="col-sm text-end" id="rowCnt01">총 0 건</div>
 			</div>
 			<div class="row align-items-center">
-				<div class="col-sm d-flex" id="educationCodeMng-myContainer01">
-					<div id="educationCodeMng-myGrid01" class="slick-container alpine-theme"></div>
+				<div class="col-sm d-flex" id="cadetCodeMng-myContainer01">
+					<div id="cadetCodeMng-myGrid01" class="slick-container alpine-theme"></div>
 				</div>
-				<div id="educationCodeMng-pagination01" class="tui-pagination"></div>
+				<div id="cadetCodeMng-pagination01" class="tui-pagination"></div>
 			</div>
 		</div>
 	</div>		
@@ -78,13 +78,13 @@ $(document).ready(function() {
 	//---------------------------------------------------
 	// 메뉴정보 설정
 	//---------------------------------------------------
-	educationCodeMng.menuInfo = ${menuInfo};
+	cadetCodeMng.menuInfo = ${menuInfo};
 
 	//---------------------------------------------------
 	// 검색조건 SelectBox 설정
 	//---------------------------------------------------
 	// 과목구분
-    $('#educationCodeMng').find('#s_gwamokGb').setCommonCodeList({
+    $('#cadetCodeMng').find('#s_gwamokGb').setCommonCodeList({
 	     daeCd       : 'AA010'
 	    ,sayongYn	 : 'Y'
 	    ,optionLabel : "과목구분 선택"
@@ -93,44 +93,44 @@ $(document).ready(function() {
 	//---------------------------------------------------
 	// 그리드 SelectBox 목록 할당
 	//---------------------------------------------------
-	educationCodeMng.gwamokYuhyeongList = ${gwamokYuhyeongList};	// 과목유형
-	educationCodeMng.gwamokGbList = ${gwamokGbList};				// 과목구분
+	cadetCodeMng.gwamokYuhyeongList = ${gwamokYuhyeongList};	// 과목유형
+	cadetCodeMng.gwamokGbList = ${gwamokGbList};				// 과목구분
 
 	//---------------------------------------------------
 	// 전체 그리드 초기화
 	//---------------------------------------------------
-	educationCodeMng.initGridAll();
+	cadetCodeMng.initGridAll();
 
 	//---------------------------------------------------
 	// 이벤트 핸들러
 	//---------------------------------------------------
 	// 조회
-	$("#educationCodeMng").find("#btnSelect01").on("click", function() {
-		educationCodeMng.selectList01();
+	$("#cadetCodeMng").find("#btnSelect01").on("click", function() {
+		cadetCodeMng.selectList01();
 	});
 	// 신규
-	$("#educationCodeMng").find("#btnAdd01").on("click", function() {
-		educationCodeMng.rowAdd01();
+	$("#cadetCodeMng").find("#btnAdd01").on("click", function() {
+		cadetCodeMng.rowAdd01();
 	});
 	// 저장
-	$("#educationCodeMng").find("#btnSave01").on("click", function() {
-		educationCodeMng.dataSave01();
+	$("#cadetCodeMng").find("#btnSave01").on("click", function() {
+		cadetCodeMng.dataSave01();
 	});
 	// 삭제
-	$("#educationCodeMng").find("#btnDelete01").on("click", function() {
-		educationCodeMng.rowDelete01();
+	$("#cadetCodeMng").find("#btnDelete01").on("click", function() {
+		cadetCodeMng.rowDelete01();
 	});
 	
 	//---------------------------------------------------
 	// 화면 오픈시 조회
 	//---------------------------------------------------
-	//educationCodeMng.selectList01();
+	//cadetCodeMng.selectList01();
 });
 
 //==================================================
 // 페이지 인스턴스 변수 설정
 //==================================================
-var educationCodeMng = {
+var cadetCodeMng = {
 	//---------------------------------------------------
 	// 페이지 변수
 	//---------------------------------------------------
@@ -159,20 +159,20 @@ var educationCodeMng = {
 	// 전체 그리드 초기화 
 	//---------------------------------------------------
 	initGridAll : function() {
-		educationCodeMng.initGrid01();
+		cadetCodeMng.initGrid01();
 	},
 
 	//---------------------------------------------------
 	// grid01, dataView01 초기화 
 	//---------------------------------------------------
 	initGrid01 : function() {
-		if (educationCodeMng.dataView01) educationCodeMng.dataView01.destroy();
-		if (educationCodeMng.grid01) educationCodeMng.grid01.destroy();
+		if (cadetCodeMng.dataView01) cadetCodeMng.dataView01.destroy();
+		if (cadetCodeMng.grid01) cadetCodeMng.grid01.destroy();
 
-		educationCodeMng.columns01 = [
+		cadetCodeMng.columns01 = [
 		  	{id: "no"				,name: "No."		,field: "no"			,minWidth:  60	,cssClass: "text-center",resizable: false	,sortable: false},
-		  	{id: "gwamokYuhyeong"	,name: "*과목유형"		,field: "gwamokYuhyeong",minWidth: 100	,cssClass: ""			,resizable: true	,sortable: false	,editor: SelectEditor			,formatter: SelectFormatter	,dataSource: educationCodeMng.gwamokYuhyeongList	},
-		  	{id: "gwamokGb"			,name: "*과목구분"		,field: "gwamokGb"		,minWidth: 100	,cssClass: ""			,resizable: true	,sortable: false	,editor: SelectEditor			,formatter: SelectFormatter	,dataSource: educationCodeMng.gwamokGbList	},
+		  	{id: "gwamokYuhyeong"	,name: "*과목유형"		,field: "gwamokYuhyeong",minWidth: 100	,cssClass: ""			,resizable: true	,sortable: false	,editor: SelectEditor			,formatter: SelectFormatter	,dataSource: cadetCodeMng.gwamokYuhyeongList	},
+		  	{id: "gwamokGb"			,name: "*과목구분"		,field: "gwamokGb"		,minWidth: 100	,cssClass: ""			,resizable: true	,sortable: false	,editor: SelectEditor			,formatter: SelectFormatter	,dataSource: cadetCodeMng.gwamokGbList	},
 		  	{id: "gwamokCd"			,name: "과목코드"		,field: "gwamokCd"		,minWidth:  80	,cssClass: "text-center",resizable: true	,sortable: false},
 		  	{id: "gwamokNm"			,name: "*한글 과목명"	,field: "gwamokNm"		,minWidth: 200	,cssClass: ""			,resizable: true	,sortable: false	,editor: Slick.Editors.Text},
 		  	{id: "jeomgeomYn"		,name: "평가점검표 입력"	,field: "jeomgeomYn"	,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Checkbox	,formatter: Slick.Formatters.Checkbox},
@@ -182,12 +182,12 @@ var educationCodeMng = {
 		];
 
 		// instantiate SlickGrid and SlickDataView
-		educationCodeMng.dataView01 = new Slick.Data.DataView({ inlineFilters: true });
-		educationCodeMng.grid01 = new Slick.Grid("#educationCodeMng-myGrid01", educationCodeMng.dataView01, educationCodeMng.columns01, educationCodeMng.options01);
-		educationCodeMng.grid01.setSelectionModel(new Slick.RowSelectionModel());
+		cadetCodeMng.dataView01 = new Slick.Data.DataView({ inlineFilters: true });
+		cadetCodeMng.grid01 = new Slick.Grid("#cadetCodeMng-myGrid01", cadetCodeMng.dataView01, cadetCodeMng.columns01, cadetCodeMng.options01);
+		cadetCodeMng.grid01.setSelectionModel(new Slick.RowSelectionModel());
 
-		educationCodeMng.resizer01 = new Slick.Plugins.Resizer({
-	    	container: '#educationCodeMng-myContainer01', // DOM element selector, can be an ID or a class name
+		cadetCodeMng.resizer01 = new Slick.Plugins.Resizer({
+	    	container: '#cadetCodeMng-myContainer01', // DOM element selector, can be an ID or a class name
 
 	        // optionally define some padding and dimensions
 	        rightPadding: 0,    // defaults to 0
@@ -204,58 +204,58 @@ var educationCodeMng = {
 	    // for example if we pass only the height (as shown below), it will use a fixed height but will auto-resize only the width
 	    // { height: 300 }
 	  	);
-		educationCodeMng.grid01.registerPlugin(educationCodeMng.resizer01);
+		cadetCodeMng.grid01.registerPlugin(cadetCodeMng.resizer01);
 	  	
 	  	// 페이징 처리
-	    educationCodeMng.pagination01 = new tui.Pagination('#educationCodeMng-pagination01', {
+	    cadetCodeMng.pagination01 = new tui.Pagination('#cadetCodeMng-pagination01', {
 	        totalItems: 0,
 	        itemsPerPage: 20,
 	        visiblePages: 10
 	    });
-	    educationCodeMng.dataView01.setPagingOptions({ pageSize: 20 });
-	    educationCodeMng.pagination01.on('beforeMove', function(eventData) {
+	    cadetCodeMng.dataView01.setPagingOptions({ pageSize: 20 });
+	    cadetCodeMng.pagination01.on('beforeMove', function(eventData) {
 			// 변경사항 반영
-			educationCodeMng.grid01.getEditController().commitCurrentEdit();
-			educationCodeMng.dataView01.setPagingOptions({ pageNum: eventData.page - 1 });
+			cadetCodeMng.grid01.getEditController().commitCurrentEdit();
+			cadetCodeMng.dataView01.setPagingOptions({ pageNum: eventData.page - 1 });
 	    });
 	  	
 		// 총 건수 초기화
-	    $('#educationCodeMng').find('#rowCnt01').text("총 0 건");
+	    $('#cadetCodeMng').find('#rowCnt01').text("총 0 건");
 	    
 	    // 헤더 grouping 함수 있는 경우 실행
-	    if (educationCodeMng.createHeaderRow01) educationCodeMng.createHeaderRow01();	    
+	    if (cadetCodeMng.createHeaderRow01) cadetCodeMng.createHeaderRow01();	    
 
 		//---------------------------------------------------
 		// 그리드 이벤트 처리
 		//---------------------------------------------------
-		educationCodeMng.dataView01.onRowsOrCountChanged.subscribe(function (e, args) {
-			educationCodeMng.grid01.updateRowCount();
-			educationCodeMng.grid01.render();
+		cadetCodeMng.dataView01.onRowsOrCountChanged.subscribe(function (e, args) {
+			cadetCodeMng.grid01.updateRowCount();
+			cadetCodeMng.grid01.render();
 			
 			// 총 건수 표시
-			$('#educationCodeMng').find('#rowCnt01').text("총 " + args.itemCount + " 건");
-			educationCodeMng.pagination01.reset(args.itemCount);
+			$('#cadetCodeMng').find('#rowCnt01').text("총 " + args.itemCount + " 건");
+			cadetCodeMng.pagination01.reset(args.itemCount);
 		});
 		
-		educationCodeMng.dataView01.onRowsChanged.subscribe(function (e, args) {
-			educationCodeMng.grid01.invalidateRows(args.rows);
-			educationCodeMng.grid01.render();
+		cadetCodeMng.dataView01.onRowsChanged.subscribe(function (e, args) {
+			cadetCodeMng.grid01.invalidateRows(args.rows);
+			cadetCodeMng.grid01.render();
 		});
 		
-		educationCodeMng.grid01.onSort.subscribe(function (e, args) {
+		cadetCodeMng.grid01.onSort.subscribe(function (e, args) {
 		    sortCol = args.sortCol.field;
 		    
 		 	// using native sort with comparer
-		    educationCodeMng.dataView01.sort(comparer, args.sortAsc);
+		    cadetCodeMng.dataView01.sort(comparer, args.sortAsc);
 		 	// 첫 페이지로 이동
-			educationCodeMng.pagination01.movePageTo(1);
+			cadetCodeMng.pagination01.movePageTo(1);
 		});
 
-		educationCodeMng.grid01.onCellChange.subscribe(function (e, args) {
+		cadetCodeMng.grid01.onCellChange.subscribe(function (e, args) {
 			// 해당 Row의 stat="R" 이면 "U"로 변경
-			var activePage = educationCodeMng.pagination01.getCurrentPage();
-			var activeRow = educationCodeMng.grid01.activeRow + (educationCodeMng.pagination01._options.itemsPerPage * (educationCodeMng.pagination01.getCurrentPage() - 1));
-			if (args.item.stat == "R") educationCodeMng.dataView01.items[activeRow].stat = "U";
+			var activePage = cadetCodeMng.pagination01.getCurrentPage();
+			var activeRow = cadetCodeMng.grid01.activeRow + (cadetCodeMng.pagination01._options.itemsPerPage * (cadetCodeMng.pagination01.getCurrentPage() - 1));
+			if (args.item.stat == "R") cadetCodeMng.dataView01.items[activeRow].stat = "U";
 		});
 	},
 	
@@ -266,32 +266,32 @@ var educationCodeMng = {
 		var ajaxOption = {
 			url : contextRoot + "/cadet/education/basicinfo/codeMng/selectCodeList.do",
 			data : {
-				s_gwamokGb	: $("#educationCodeMng").find("#s_gwamokGb").val(),
-				s_name		: $("#educationCodeMng").find("#s_name").val(),
+				s_gwamokGb	: $("#cadetCodeMng").find("#s_gwamokGb").val(),
+				s_name		: $("#cadetCodeMng").find("#s_name").val(),
 			},
-			success : educationCodeMng.selectListCallback01
+			success : cadetCodeMng.selectListCallback01
 		};
 		ajaxRequest(ajaxOption);
 	},
 	selectListCallback01 : function(responseData, resultList) {
 		// 그리드 초기화
-		educationCodeMng.initGrid01();
+		cadetCodeMng.initGrid01();
 		
-		educationCodeMng.data01 = resultList;
+		cadetCodeMng.data01 = resultList;
 		
 		// stat, id, No. 설정
-		for (var i = 0; i < educationCodeMng.data01.length; i++){
-			educationCodeMng.data01[i].stat 	= "R";
-			educationCodeMng.data01[i].id 		= "id_" + i;
-			educationCodeMng.data01[i].no 		= i + 1;
-			educationCodeMng.data01[i].sort 	= (educationCodeMng.data01[i].sort) ? educationCodeMng.data01[i].sort + "" : "";	// 숫자형 컬럼값 문자형으로 변환
+		for (var i = 0; i < cadetCodeMng.data01.length; i++){
+			cadetCodeMng.data01[i].stat 	= "R";
+			cadetCodeMng.data01[i].id 		= "id_" + i;
+			cadetCodeMng.data01[i].no 		= i + 1;
+			cadetCodeMng.data01[i].sort 	= (cadetCodeMng.data01[i].sort) ? cadetCodeMng.data01[i].sort + "" : "";	// 숫자형 컬럼값 문자형으로 변환
 		}
-		educationCodeMng.dataView01.beginUpdate();
-		educationCodeMng.dataView01.setItems(educationCodeMng.data01);
-		educationCodeMng.dataView01.endUpdate();
+		cadetCodeMng.dataView01.beginUpdate();
+		cadetCodeMng.dataView01.setItems(cadetCodeMng.data01);
+		cadetCodeMng.dataView01.endUpdate();
 		
-		educationCodeMng.grid01.setFocus();
-		educationCodeMng.grid01.invalidate();
+		cadetCodeMng.grid01.setFocus();
+		cadetCodeMng.grid01.invalidate();
 	},
 	
 	//---------------------------------------------------
@@ -299,7 +299,7 @@ var educationCodeMng = {
 	//---------------------------------------------------
 	rowAdd01 : function() {
 		// 변경사항 반영
-		educationCodeMng.grid01.getEditController().commitCurrentEdit();
+		cadetCodeMng.grid01.getEditController().commitCurrentEdit();
 
 		var item = {
 				stat		: "C",
@@ -307,57 +307,57 @@ var educationCodeMng = {
 				sayongYn	: "Y",
 				gwamokCd	: "자동생성",
 				};
-		educationCodeMng.dataView01.beginUpdate();
-		educationCodeMng.dataView01.addItem(item);
-		educationCodeMng.dataView01.endUpdate();
+		cadetCodeMng.dataView01.beginUpdate();
+		cadetCodeMng.dataView01.addItem(item);
+		cadetCodeMng.dataView01.endUpdate();
 		
-		educationCodeMng.grid01.setFocus();
-		educationCodeMng.grid01.invalidate();
+		cadetCodeMng.grid01.setFocus();
+		cadetCodeMng.grid01.invalidate();
 		
 		// 마지막 페이지로 이동
-		educationCodeMng.pagination01.reset(educationCodeMng.dataView01.items.length);
-		educationCodeMng.dataView01.setPagingOptions({ pageNum: educationCodeMng.pagination01._getLastPage() - 1 });
-		educationCodeMng.pagination01.movePageTo(educationCodeMng.pagination01._getLastPage());
-		educationCodeMng.grid01.scrollRowIntoView((educationCodeMng.dataView01.items.length - (educationCodeMng.pagination01._options.itemsPerPage * (educationCodeMng.pagination01._getLastPage() - 1))) - 1);
-		educationCodeMng.grid01.setActiveCell((educationCodeMng.dataView01.items.length - (educationCodeMng.pagination01._options.itemsPerPage * (educationCodeMng.pagination01._getLastPage() - 1))) - 1, 1);
+		cadetCodeMng.pagination01.reset(cadetCodeMng.dataView01.items.length);
+		cadetCodeMng.dataView01.setPagingOptions({ pageNum: cadetCodeMng.pagination01._getLastPage() - 1 });
+		cadetCodeMng.pagination01.movePageTo(cadetCodeMng.pagination01._getLastPage());
+		cadetCodeMng.grid01.scrollRowIntoView((cadetCodeMng.dataView01.items.length - (cadetCodeMng.pagination01._options.itemsPerPage * (cadetCodeMng.pagination01._getLastPage() - 1))) - 1);
+		cadetCodeMng.grid01.setActiveCell((cadetCodeMng.dataView01.items.length - (cadetCodeMng.pagination01._options.itemsPerPage * (cadetCodeMng.pagination01._getLastPage() - 1))) - 1, 1);
 	},
 	
 	//---------------------------------------------------
 	// Row 삭제
 	//---------------------------------------------------
 	rowDelete01 : function() {
-		if (educationCodeMng.grid01.data.items.length == 0) {
+		if (cadetCodeMng.grid01.data.items.length == 0) {
 			warningModal.show("확인", "삭제할 데이터가 없습니다.");
-		} else if (educationCodeMng.grid01.activeRow === undefined || educationCodeMng.grid01.activeRow === null) {
+		} else if (cadetCodeMng.grid01.activeRow === undefined || cadetCodeMng.grid01.activeRow === null) {
 			warningModal.show("확인", "삭제할 데이터를 선택하십시오.");
 		} else {
 			// 변경사항 반영
-			educationCodeMng.grid01.getEditController().commitCurrentEdit();
+			cadetCodeMng.grid01.getEditController().commitCurrentEdit();
 			
-			var activePage = educationCodeMng.pagination01.getCurrentPage();
-			var activeRow = educationCodeMng.grid01.activeRow + (educationCodeMng.pagination01._options.itemsPerPage * (educationCodeMng.pagination01.getCurrentPage() - 1));
+			var activePage = cadetCodeMng.pagination01.getCurrentPage();
+			var activeRow = cadetCodeMng.grid01.activeRow + (cadetCodeMng.pagination01._options.itemsPerPage * (cadetCodeMng.pagination01.getCurrentPage() - 1));
 			
 			// 신규  Row이면 바로 삭제
-			if (educationCodeMng.grid01.data.items[activeRow].stat == "C") {
-				educationCodeMng.dataView01.deleteItem(educationCodeMng.grid01.data.items[activeRow].id);
-				educationCodeMng.grid01.invalidate();
-				educationCodeMng.pagination01.reset(educationCodeMng.grid01.data.items.length);
-				educationCodeMng.pagination01.movePageTo(activePage);
+			if (cadetCodeMng.grid01.data.items[activeRow].stat == "C") {
+				cadetCodeMng.dataView01.deleteItem(cadetCodeMng.grid01.data.items[activeRow].id);
+				cadetCodeMng.grid01.invalidate();
+				cadetCodeMng.pagination01.reset(cadetCodeMng.grid01.data.items.length);
+				cadetCodeMng.pagination01.movePageTo(activePage);
 				return;
 			}
 			
 			// 사용중 코드 확인
-			if (educationCodeMng.grid01.data.items[activeRow].sayongYn == "Y") {
+			if (cadetCodeMng.grid01.data.items[activeRow].sayongYn == "Y") {
 				warningModal.show("확인", "사용중인 과목코드는 삭제할 수 없습니다.");
 				return;
 			}
 			
-			confirmModal.show("삭제확인", "[" + educationCodeMng.grid01.data.items[activeRow].gwamokNm + "] 삭제 하시겠습니까?");
+			confirmModal.show("삭제확인", "[" + cadetCodeMng.grid01.data.items[activeRow].gwamokNm + "] 삭제 하시겠습니까?");
 			$("#confirmModal").find(".confirm").off("click").on("click", function() {
 				var ajaxOption = {
 					url : contextRoot + "/cadet/education/basicinfo/codeMng/deleteCode.do",
-					data : educationCodeMng.grid01.data.items[activeRow],
-					success : educationCodeMng.deleteCallback01
+					data : cadetCodeMng.grid01.data.items[activeRow],
+					success : cadetCodeMng.deleteCallback01
 				};
 				ajaxRequest(ajaxOption);
 			});
@@ -367,7 +367,7 @@ var educationCodeMng = {
 		if (responseData.resultCode == "0") {
 			alertModal.show("확인", responseData.resultMsg);
 			// 삭제 성공이므로 재조회
-			educationCodeMng.selectList01();
+			cadetCodeMng.selectList01();
 		} else {
 			dangerModal.show("확인", responseData.resultMsg);
 		}
@@ -378,10 +378,10 @@ var educationCodeMng = {
 	//---------------------------------------------------
 	dataSave01 : function() {
 		// 변경사항 반영
-		educationCodeMng.grid01.getEditController().commitCurrentEdit();
+		cadetCodeMng.grid01.getEditController().commitCurrentEdit();
 
 		var data = [];
-		if (!educationCodeMng.checkValid01(data)) return;
+		if (!cadetCodeMng.checkValid01(data)) return;
 		
 		if (data.length == 0) {
 			warningModal.show("확인", "저장할 데이터가 없습니다.");
@@ -393,7 +393,7 @@ var educationCodeMng = {
 			var ajaxOption = {
 				url : contextRoot + "/cadet/education/basicinfo/codeMng/saveCode.do",
 				data : {"dataList": JSON.stringify(data)},
-				success : educationCodeMng.saveCallback01
+				success : cadetCodeMng.saveCallback01
 			};
 			ajaxRequest(ajaxOption);
 		});
@@ -402,7 +402,7 @@ var educationCodeMng = {
 		if (responseData.resultCode == "0") {
 			alertModal.show("확인", responseData.resultMsg);
 			// 저장 성공이므로 재조회
-			educationCodeMng.selectList01();
+			cadetCodeMng.selectList01();
 		} else {
 			dangerModal.show("확인", responseData.resultMsg);
 		}
@@ -412,38 +412,38 @@ var educationCodeMng = {
 	// 데이터 유효성 체크
 	//---------------------------------------------------
 	checkValid01 : function(data) {
-		var items = educationCodeMng.grid01.data.items;
+		var items = cadetCodeMng.grid01.data.items;
 		for (var i = 0; i < items.length; i++) {
-			educationCodeMng.grid01.scrollRowIntoView((items.length - (educationCodeMng.pagination01._options.itemsPerPage * (educationCodeMng.pagination01._getLastPage() - 1))) - 1);
-			educationCodeMng.grid01.setActiveCell((educationCodeMng.dataView01.items.length - (educationCodeMng.pagination01._options.itemsPerPage * (educationCodeMng.pagination01._getLastPage() - 1))) - 1, 1);
+			cadetCodeMng.grid01.scrollRowIntoView((items.length - (cadetCodeMng.pagination01._options.itemsPerPage * (cadetCodeMng.pagination01._getLastPage() - 1))) - 1);
+			cadetCodeMng.grid01.setActiveCell((cadetCodeMng.dataView01.items.length - (cadetCodeMng.pagination01._options.itemsPerPage * (cadetCodeMng.pagination01._getLastPage() - 1))) - 1, 1);
 
-			var activePage = parseInt(i / educationCodeMng.pagination01._options.itemsPerPage) + 1;
-			var activeRow = i % educationCodeMng.pagination01._options.itemsPerPage;
+			var activePage = parseInt(i / cadetCodeMng.pagination01._options.itemsPerPage) + 1;
+			var activeRow = i % cadetCodeMng.pagination01._options.itemsPerPage;
 			
 			if (items[i].stat == "C" || items[i].stat == "U") {
-				educationCodeMng.pagination01.movePageTo(activePage);
+				cadetCodeMng.pagination01.movePageTo(activePage);
 				
 				// 과목유형
 				if (items[i].gwamokYuhyeong == null || items[i].gwamokYuhyeong === "") {
 					warningModal.show("확인", "과목유형을 선택 하십시오.");
-					educationCodeMng.grid01.scrollRowIntoView(activeRow);
-					educationCodeMng.grid01.setActiveCell(activeRow, 1);
+					cadetCodeMng.grid01.scrollRowIntoView(activeRow);
+					cadetCodeMng.grid01.setActiveCell(activeRow, 1);
 					return false;
 				}
 				
 				// 과목구분
 				if (items[i].gwamokGb == null || items[i].gwamokGb === "") {
 					warningModal.show("확인", "과목구분을 선택 하십시오.");
-					educationCodeMng.grid01.scrollRowIntoView(activeRow);
-					educationCodeMng.grid01.setActiveCell(activeRow, 2);
+					cadetCodeMng.grid01.scrollRowIntoView(activeRow);
+					cadetCodeMng.grid01.setActiveCell(activeRow, 2);
 					return false;
 				}
 				
 				// 한글 과목명
 				if (items[i].gwamokNm == null || items[i].gwamokNm.trim() === "") {
 					warningModal.show("확인", "한글 과목명을 입력 하십시오.");
-					educationCodeMng.grid01.scrollRowIntoView(activeRow);
-					educationCodeMng.grid01.setActiveCell(activeRow, 4);
+					cadetCodeMng.grid01.scrollRowIntoView(activeRow);
+					cadetCodeMng.grid01.setActiveCell(activeRow, 4);
 					return false;
 				}
 				data.push(items[i]);

@@ -13,7 +13,7 @@
 <!-- 교범 대여신청 내역 모달 -->
 <jsp:include page="./popup/detailApplyBorrowManualPopup2.jsp" />
 
-<div class="page-content" id="educationReturnManual" style="padding: 0.25rem 3px 3px 3px">
+<div class="page-content" id="supportReturnManual" style="padding: 0.25rem 3px 3px 3px">
 	<!--breadcrumb-->
 	<div class="page-breadcrumb d-none d-sm-flex align-items-center mb-1">
 		<div class="">
@@ -93,10 +93,10 @@
 				<div class="col-sm text-end" id="rowCnt01">총 0 건</div>
 			</div>
 			<div class="row align-items-center">
-				<div class="col-sm d-flex" id="educationReturnManual-myContainer01">
-					<div id="educationReturnManual-myGrid01" class="slick-container alpine-theme"></div>
+				<div class="col-sm d-flex" id="supportReturnManual-myContainer01">
+					<div id="supportReturnManual-myGrid01" class="slick-container alpine-theme"></div>
 				</div>
-				<div id="educationReturnManual-pagination01" class="tui-pagination"></div>
+				<div id="supportReturnManual-pagination01" class="tui-pagination"></div>
 			</div>
 		</div>
 	</div>		
@@ -111,7 +111,7 @@ $(document).ready(function() {
 	//---------------------------------------------------
 	// 메뉴정보 설정
 	//---------------------------------------------------
-	educationReturnManual.menuInfo = ${menuInfo};
+	supportReturnManual.menuInfo = ${menuInfo};
 
 	//---------------------------------------------------
 	// input 포맷 설정
@@ -121,32 +121,32 @@ $(document).ready(function() {
 	//---------------------------------------------------
 	// flatpickr 설정
 	//---------------------------------------------------
-    flatpickr($('#educationReturnManual').find('.flatpickr'), {dateFormat: "Y-m-d", allowInput: true}); 
+    flatpickr($('#supportReturnManual').find('.flatpickr'), {dateFormat: "Y-m-d", allowInput: true}); 
 
 	//---------------------------------------------------
 	// 검색조건 SelectBox 설정
 	//---------------------------------------------------
 	// 교범구분
-    $('#educationReturnManual').find('#s_gyobeomGb').setCommonCodeList({
+    $('#supportReturnManual').find('#s_gyobeomGb').setCommonCodeList({
 	     daeCd       : 'ES010'
 	    ,sayongYn	 : 'Y'
 	    ,optionLabel : "교범구분 선택"
 	});
 	// 과정구분
-    $('#educationReturnManual').find('#s_gwajeongGb').setCommonCodeList({
+    $('#supportReturnManual').find('#s_gwajeongGb').setCommonCodeList({
 	     daeCd       : 'DC010'
 	    ,sayongYn	 : 'Y'
 	    ,item02	 	 : 'Y'
 	    ,optionLabel : "과정구분 선택"
 	});
 	// 통제구분
-    $('#educationReturnManual').find('#s_tongjeGb').setCommonCodeList({
+    $('#supportReturnManual').find('#s_tongjeGb').setCommonCodeList({
 	     daeCd       : 'ES220'
 	    ,sayongYn	 : 'Y'
 	    ,optionLabel : "통제구분 선택"
 	});
 	// 대여상태
-    $('#educationReturnManual').find('#s_daeyeoSangtae').setCommonCodeList({
+    $('#supportReturnManual').find('#s_daeyeoSangtae').setCommonCodeList({
 	     daeCd       : 'ES230'
 	    ,sayongYn	 : 'Y'
 	    ,optionLabel : "대여상태 선택"
@@ -155,34 +155,34 @@ $(document).ready(function() {
 	//---------------------------------------------------
 	// 전체 그리드 초기화
 	//---------------------------------------------------
-	educationReturnManual.initGridAll();
+	supportReturnManual.initGridAll();
 
 	//---------------------------------------------------
 	// 이벤트 핸들러
 	//---------------------------------------------------
 	// 조회
-	$("#educationReturnManual").find("#btnSelect01").on("click", function() {
-		educationReturnManual.selectList01();
+	$("#supportReturnManual").find("#btnSelect01").on("click", function() {
+		supportReturnManual.selectList01();
 	});
 	// 엑셀
-	$("#educationReturnManual").find("#btnExcel01").on("click", function() {
-		educationReturnManual.excel01();
+	$("#supportReturnManual").find("#btnExcel01").on("click", function() {
+		supportReturnManual.excel01();
 	});
 	// 반납
-	$("#educationReturnManual").find("#btnReturn").on("click", function() {
-		educationReturnManual.dataSave01("40", "반납완료");
+	$("#supportReturnManual").find("#btnReturn").on("click", function() {
+		supportReturnManual.dataSave01("40", "반납완료");
 	});
 	
 	//---------------------------------------------------
 	// 화면 오픈시 조회
 	//---------------------------------------------------
-	educationReturnManual.selectList01();
+	supportReturnManual.selectList01();
 });
 
 //==================================================
 // 페이지 인스턴스 변수 설정
 //==================================================
-var educationReturnManual = {
+var supportReturnManual = {
 	//---------------------------------------------------
 	// 페이지 변수
 	//---------------------------------------------------
@@ -222,28 +222,28 @@ var educationReturnManual = {
 	// 전체 그리드 초기화 
 	//---------------------------------------------------
 	initGridAll : function() {
-		educationReturnManual.initGrid01();
+		supportReturnManual.initGrid01();
 	},
 
 	//---------------------------------------------------
 	// grid01, dataView01 초기화 
 	//---------------------------------------------------
 	initGrid01 : function() {
-		if (educationReturnManual.dataView01) educationReturnManual.dataView01.destroy();
-		if (educationReturnManual.grid01) educationReturnManual.grid01.destroy();
+		if (supportReturnManual.dataView01) supportReturnManual.dataView01.destroy();
+		if (supportReturnManual.grid01) supportReturnManual.grid01.destroy();
 
 		// checkboxSelector 생성
-		educationReturnManual.checkboxSelector01 = new Slick.CheckboxSelectColumn({ cssClass: "text-center" });
+		supportReturnManual.checkboxSelector01 = new Slick.CheckboxSelectColumn({ cssClass: "text-center" });
 
-		educationReturnManual.columns01 = [
-			educationReturnManual.checkboxSelector01.getColumnDefinition(),
+		supportReturnManual.columns01 = [
+			supportReturnManual.checkboxSelector01.getColumnDefinition(),
 		  	{id: "no"					,name: "No."	,field: "no"				,maxWidth:  60	,cssClass: "text-center",resizable: false	,sortable: false},
 		  	{id: "sincheongDt"			,name: "신청일자"	,field: "sincheongDt"		,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false},
 		  	{id: "sincheongNm"			,name: "신청자"	,field: "sincheongNm"		,minWidth:  80	,cssClass: "text-center",resizable: true	,sortable: false},
 		  	{id: "suryeongGyegeupNm"	,name: "계급"		,field: "suryeongGyegeupNm"	,minWidth:  80	,cssClass: ""			,resizable: true	,sortable: false},
 		  	{id: "suryeongSosokNm"		,name: "소속"		,field: "suryeongSosokNm"	,minWidth: 150	,cssClass: ""			,resizable: true	,sortable: false},
 		  	{id: "hunryeonGwajeongNm"	,name: "과정구분"	,field: "hunryeonGwajeongNm",minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false},
-		  	{id: "gyobeomNm"			,name: "교범명"	,field: "gyobeomNm"			,minWidth: 200	,cssClass: ""			,resizable: true	,sortable: false	,formatter: educationReturnManual.TaskNameFormatter01},
+		  	{id: "gyobeomNm"			,name: "교범명"	,field: "gyobeomNm"			,minWidth: 200	,cssClass: ""			,resizable: true	,sortable: false	,formatter: supportReturnManual.TaskNameFormatter01},
 		  	{id: "deungrokNo"			,name: "등록번호"	,field: "deungrokNo"		,minWidth: 120	,cssClass: "text-center",resizable: true	,sortable: false},
 		  	{id: "suryang"				,name: "수량"		,field: "suryang"			,minWidth:  60	,cssClass: "text-center",resizable: true	,sortable: false},
 		  	{id: "daeyeoDt"				,name: "대여일자"	,field: "daeyeoDt"			,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false},
@@ -255,13 +255,13 @@ var educationReturnManual = {
 		];
 
 		// instantiate SlickGrid and SlickDataView
-		educationReturnManual.dataView01 = new Slick.Data.DataView({ inlineFilters: true });
-		educationReturnManual.grid01 = new Slick.Grid("#educationReturnManual-myGrid01", educationReturnManual.dataView01, educationReturnManual.columns01, educationReturnManual.options01);
-		educationReturnManual.grid01.setSelectionModel(new Slick.RowSelectionModel({ selectActiveRow: false }));
-		educationReturnManual.grid01.registerPlugin(educationReturnManual.checkboxSelector01);
+		supportReturnManual.dataView01 = new Slick.Data.DataView({ inlineFilters: true });
+		supportReturnManual.grid01 = new Slick.Grid("#supportReturnManual-myGrid01", supportReturnManual.dataView01, supportReturnManual.columns01, supportReturnManual.options01);
+		supportReturnManual.grid01.setSelectionModel(new Slick.RowSelectionModel({ selectActiveRow: false }));
+		supportReturnManual.grid01.registerPlugin(supportReturnManual.checkboxSelector01);
 
-		educationReturnManual.resizer01 = new Slick.Plugins.Resizer({
-	    	container: '#educationReturnManual-myContainer01', // DOM element selector, can be an ID or a class name
+		supportReturnManual.resizer01 = new Slick.Plugins.Resizer({
+	    	container: '#supportReturnManual-myContainer01', // DOM element selector, can be an ID or a class name
 
 	        // optionally define some padding and dimensions
 	        rightPadding: 0,    // defaults to 0
@@ -278,69 +278,69 @@ var educationReturnManual = {
 	    // for example if we pass only the height (as shown below), it will use a fixed height but will auto-resize only the width
 	    // { height: 300 }
 	  	);
-		educationReturnManual.grid01.registerPlugin(educationReturnManual.resizer01);
+		supportReturnManual.grid01.registerPlugin(supportReturnManual.resizer01);
 	  	
 	  	// 페이징 처리
-	    educationReturnManual.pagination01 = new tui.Pagination('#educationReturnManual-pagination01', {
+	    supportReturnManual.pagination01 = new tui.Pagination('#supportReturnManual-pagination01', {
 	        totalItems: 0,
 	        itemsPerPage: 20,
 	        visiblePages: 10
 	    });
-	    educationReturnManual.dataView01.setPagingOptions({ pageSize: 20 });
-	    educationReturnManual.pagination01.on('beforeMove', function(eventData) {
+	    supportReturnManual.dataView01.setPagingOptions({ pageSize: 20 });
+	    supportReturnManual.pagination01.on('beforeMove', function(eventData) {
 			// 변경사항 반영
-			educationReturnManual.grid01.getEditController().commitCurrentEdit();
-			educationReturnManual.dataView01.setPagingOptions({ pageNum: eventData.page - 1 });
+			supportReturnManual.grid01.getEditController().commitCurrentEdit();
+			supportReturnManual.dataView01.setPagingOptions({ pageNum: eventData.page - 1 });
 
 			// 체크박스 행 선택기 사용하는 경우 전체 선택행 선택해제
-			educationReturnManual.grid01.setSelectedRows([]);
+			supportReturnManual.grid01.setSelectedRows([]);
 	    });
 	  	
 		// 총 건수 초기화
-	    $('#educationReturnManual').find('#rowCnt01').text("총 0 건");
+	    $('#supportReturnManual').find('#rowCnt01').text("총 0 건");
 	    
 	    // 헤더 grouping 함수 있는 경우 실행
-	    if (educationReturnManual.createHeaderRow01) educationReturnManual.createHeaderRow01();	    
+	    if (supportReturnManual.createHeaderRow01) supportReturnManual.createHeaderRow01();	    
 
 		//---------------------------------------------------
 		// 그리드 이벤트 처리
 		//---------------------------------------------------
-		educationReturnManual.dataView01.onRowsOrCountChanged.subscribe(function (e, args) {
-			educationReturnManual.grid01.updateRowCount();
-			educationReturnManual.grid01.render();
+		supportReturnManual.dataView01.onRowsOrCountChanged.subscribe(function (e, args) {
+			supportReturnManual.grid01.updateRowCount();
+			supportReturnManual.grid01.render();
 			
 			// 총 건수 표시
-			$('#educationReturnManual').find('#rowCnt01').text("총 " + args.itemCount + " 건");
-			educationReturnManual.pagination01.reset(args.itemCount);
+			$('#supportReturnManual').find('#rowCnt01').text("총 " + args.itemCount + " 건");
+			supportReturnManual.pagination01.reset(args.itemCount);
 		});
 		
-		educationReturnManual.dataView01.onRowsChanged.subscribe(function (e, args) {
-			educationReturnManual.grid01.invalidateRows(args.rows);
-			educationReturnManual.grid01.render();
+		supportReturnManual.dataView01.onRowsChanged.subscribe(function (e, args) {
+			supportReturnManual.grid01.invalidateRows(args.rows);
+			supportReturnManual.grid01.render();
 		});
 		
-		educationReturnManual.grid01.onSort.subscribe(function (e, args) {
+		supportReturnManual.grid01.onSort.subscribe(function (e, args) {
 		    sortCol = args.sortCol.field;
 		    
 		 	// using native sort with comparer
-		    educationReturnManual.dataView01.sort(comparer, args.sortAsc);
+		    supportReturnManual.dataView01.sort(comparer, args.sortAsc);
 		 	// 첫 페이지로 이동
-			educationReturnManual.pagination01.movePageTo(1);
+			supportReturnManual.pagination01.movePageTo(1);
 		});
 
-		educationReturnManual.grid01.onCellChange.subscribe(function (e, args) {
+		supportReturnManual.grid01.onCellChange.subscribe(function (e, args) {
 			// 해당 Row의 stat="R" 이면 "U"로 변경
-			var activePage = educationReturnManual.pagination01.getCurrentPage();
-			var activeRow = educationReturnManual.grid01.activeRow + (educationReturnManual.pagination01._options.itemsPerPage * (educationReturnManual.pagination01.getCurrentPage() - 1));
-			if (args.item.stat == "R") educationReturnManual.dataView01.items[activeRow].stat = "U";
+			var activePage = supportReturnManual.pagination01.getCurrentPage();
+			var activeRow = supportReturnManual.grid01.activeRow + (supportReturnManual.pagination01._options.itemsPerPage * (supportReturnManual.pagination01.getCurrentPage() - 1));
+			if (args.item.stat == "R") supportReturnManual.dataView01.items[activeRow].stat = "U";
 		});
 		
 		// 클릭 이벤트 처리
-		educationReturnManual.grid01.onClick.subscribe(function (e, args) {
+		supportReturnManual.grid01.onClick.subscribe(function (e, args) {
 			// 변경사항 반영
-			educationReturnManual.grid01.getEditController().commitCurrentEdit();
+			supportReturnManual.grid01.getEditController().commitCurrentEdit();
 
-			var item = educationReturnManual.dataView01.getItem(args.row);
+			var item = supportReturnManual.dataView01.getItem(args.row);
 	    	    	
 	    	// 교범명
 	    	if (args.cell == 7) {
@@ -364,39 +364,39 @@ var educationReturnManual = {
 		var ajaxOption = {
 			url : contextRoot + "/support/support/manual/returnManual/selectApplyBorrowList.do",
 			data : {
-				s_sdate			: $("#educationReturnManual").find("#s_sdate").val(),
-				s_edate			: $("#educationReturnManual").find("#s_edate").val(),
-				s_gyobeomGb		: $("#educationReturnManual").find("#s_gyobeomGb").val(),
-				s_gwajeongGb	: $("#educationReturnManual").find("#s_gwajeongGb").val(),
-				s_kname			: $("#educationReturnManual").find("#s_kname").val(),
-				s_name			: $("#educationReturnManual").find("#s_name").val(),				
-				s_tongjeGb		: $("#educationReturnManual").find("#s_tongjeGb").val(),
-				s_daeyeoSangtae	: $("#educationReturnManual").find("#s_daeyeoSangtae").val(),
-				s_chk			: ($("#educationReturnManual").find("#s_chk").is(":checked")) ? "Y":"N",
+				s_sdate			: $("#supportReturnManual").find("#s_sdate").val(),
+				s_edate			: $("#supportReturnManual").find("#s_edate").val(),
+				s_gyobeomGb		: $("#supportReturnManual").find("#s_gyobeomGb").val(),
+				s_gwajeongGb	: $("#supportReturnManual").find("#s_gwajeongGb").val(),
+				s_kname			: $("#supportReturnManual").find("#s_kname").val(),
+				s_name			: $("#supportReturnManual").find("#s_name").val(),				
+				s_tongjeGb		: $("#supportReturnManual").find("#s_tongjeGb").val(),
+				s_daeyeoSangtae	: $("#supportReturnManual").find("#s_daeyeoSangtae").val(),
+				s_chk			: ($("#supportReturnManual").find("#s_chk").is(":checked")) ? "Y":"N",
 			},
-			success : educationReturnManual.selectListCallback01
+			success : supportReturnManual.selectListCallback01
 		};
 		ajaxRequest(ajaxOption);
 	},
 	selectListCallback01 : function(responseData, resultList) {
 		// 그리드 초기화
-		educationReturnManual.initGrid01();
+		supportReturnManual.initGrid01();
 		
-		educationReturnManual.data01 = resultList;
+		supportReturnManual.data01 = resultList;
 		
 		// stat, id, No. 설정
-		for (var i = 0; i < educationReturnManual.data01.length; i++){
-			educationReturnManual.data01[i].stat 	= "R";
-			educationReturnManual.data01[i].id 		= "id_" + i;
-			educationReturnManual.data01[i].no 		= i + 1;
-			educationReturnManual.data01[i].sort 	= (educationReturnManual.data01[i].sort) ? educationReturnManual.data01[i].sort + "" : "";	// 숫자형 컬럼값 문자형으로 변환
+		for (var i = 0; i < supportReturnManual.data01.length; i++){
+			supportReturnManual.data01[i].stat 	= "R";
+			supportReturnManual.data01[i].id 		= "id_" + i;
+			supportReturnManual.data01[i].no 		= i + 1;
+			supportReturnManual.data01[i].sort 	= (supportReturnManual.data01[i].sort) ? supportReturnManual.data01[i].sort + "" : "";	// 숫자형 컬럼값 문자형으로 변환
 		}
-		educationReturnManual.dataView01.beginUpdate();
-		educationReturnManual.dataView01.setItems(educationReturnManual.data01);
-		educationReturnManual.dataView01.endUpdate();
+		supportReturnManual.dataView01.beginUpdate();
+		supportReturnManual.dataView01.setItems(supportReturnManual.data01);
+		supportReturnManual.dataView01.endUpdate();
 		
-		educationReturnManual.grid01.setFocus();
-		educationReturnManual.grid01.invalidate();
+		supportReturnManual.grid01.setFocus();
+		supportReturnManual.grid01.invalidate();
 	},
 	
 	//---------------------------------------------------
@@ -404,14 +404,14 @@ var educationReturnManual = {
 	//---------------------------------------------------
 	dataSave01 : function(code, name) {
 		var data = [];
-		var items = educationReturnManual.grid01.data.rows;
+		var items = supportReturnManual.grid01.data.rows;
 		
-		var selctedIdx = educationReturnManual.grid01.getSelectedRows();
+		var selctedIdx = supportReturnManual.grid01.getSelectedRows();
 		
 		// 선택한 데이터 담기
 		for (var i = 0; i < selctedIdx.length; i++) {
 			items[selctedIdx[i]].inGubun = code;
-			items[selctedIdx[i]].s_date = $("#educationReturnManual").find("#s_date").val();
+			items[selctedIdx[i]].s_date = $("#supportReturnManual").find("#s_date").val();
 			data.push(items[selctedIdx[i]]);
 		}
 
@@ -423,10 +423,10 @@ var educationReturnManual = {
 		console.log(data);
 
 		// 반납일자
-		if ($("#educationReturnManual").find("#s_date").val() == null || $("#educationReturnManual").find("#s_date").val().trim() === "") {
+		if ($("#supportReturnManual").find("#s_date").val() == null || $("#supportReturnManual").find("#s_date").val().trim() === "") {
 			warningModal.show("확인", "반납일자를 입력 하십시오.");
 			$("#warningModal").find(".confirm").off("click").on("click", function() {
-				$("#educationReturnManual").find("#s_date").focus();
+				$("#supportReturnManual").find("#s_date").focus();
 			});
 			return;
 		}
@@ -436,7 +436,7 @@ var educationReturnManual = {
 			var ajaxOption = {
 				url : contextRoot + "/support/support/manual/returnManual/saveBatch.do",
 				data : {"dataList": JSON.stringify(data)},
-				success : educationReturnManual.saveCallback01
+				success : supportReturnManual.saveCallback01
 			};
 			ajaxRequest(ajaxOption);
 		});
@@ -445,7 +445,7 @@ var educationReturnManual = {
 		if (responseData.resultCode == "0") {
 			alertModal.show("확인", responseData.resultMsg);
 			// 저장 성공이므로 재조회
-			educationReturnManual.selectList01();
+			supportReturnManual.selectList01();
 		} else {
 			dangerModal.show("확인", responseData.resultMsg);
 		}
@@ -455,10 +455,10 @@ var educationReturnManual = {
 	// Excel 저장
 	//---------------------------------------------------
 	excel01 : function() {
-		if (educationReturnManual.grid01.data.items.length == 0) {
+		if (supportReturnManual.grid01.data.items.length == 0) {
 			warningModal.show("확인", "저장할 데이터가 없습니다.");
 		} else {
-			exportExcelForGrid("교범대여신청현황", educationReturnManual.grid01.getColumns(), educationReturnManual.dataView01.getItems(), educationReturnManual.menuInfo);
+			exportExcelForGrid("교범대여신청현황", supportReturnManual.grid01.getColumns(), supportReturnManual.dataView01.getItems(), supportReturnManual.menuInfo);
 		}
 	},
 };

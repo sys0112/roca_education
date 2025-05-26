@@ -13,7 +13,7 @@
 <!-- 장비 등록/수정 모달 -->
 <jsp:include page="./popup/writeEducationalEquipmentPopup.jsp" />
 
-<div class="page-content" id="educationRegistEquipment" style="padding: 0.25rem 3px 3px 3px">
+<div class="page-content" id="supportRegistEquipment" style="padding: 0.25rem 3px 3px 3px">
 	<!--breadcrumb-->
 	<div class="page-breadcrumb d-none d-sm-flex align-items-center mb-1">
 		<div class="">
@@ -69,10 +69,10 @@
 				<div class="col-sm text-end" id="rowCnt01">총 0 건</div>
 			</div>
 			<div class="row align-items-center">
-				<div class="col-sm d-flex" id="educationRegistEquipment-myContainer01">
-					<div id="educationRegistEquipment-myGrid01" class="slick-container alpine-theme"></div>
+				<div class="col-sm d-flex" id="supportRegistEquipment-myContainer01">
+					<div id="supportRegistEquipment-myGrid01" class="slick-container alpine-theme"></div>
 				</div>
-				<div id="educationRegistEquipment-pagination01" class="tui-pagination"></div>
+				<div id="supportRegistEquipment-pagination01" class="tui-pagination"></div>
 			</div>
 		</div>
 	</div>		
@@ -87,29 +87,29 @@ $(document).ready(function() {
 	//---------------------------------------------------
 	// 메뉴정보 설정
 	//---------------------------------------------------
-	educationRegistEquipment.menuInfo = ${menuInfo};
+	supportRegistEquipment.menuInfo = ${menuInfo};
 
 	//---------------------------------------------------
 	// 검색조건 SelectBox 설정
 	//---------------------------------------------------
 	// 장비구분
-    $('#educationRegistEquipment').find('#s_jangbiGb').setCommonCodeList({
+    $('#supportRegistEquipment').find('#s_jangbiGb').setCommonCodeList({
 	     daeCd       : 'ES020'
 	    ,sayongYn	 : 'Y'
 	    ,optionLabel : "장비구분 선택"
 	    ,callbackFunc : function() {
 	    	// 장비분류 select 설정
-		    $('#educationRegistEquipment').find('#s_jangbiBunryuCd').setCommonCodeList({
+		    $('#supportRegistEquipment').find('#s_jangbiBunryuCd').setCommonCodeList({
 		        url  	     : contextRoot + "/support/support/equipment/classification/selectClassificationList.do"
 		        ,valueField  : 'jangbiBunryuCd'
 		        ,labelField  : 'jangbiBunryuNm'
-		        ,s_jangbiGb	 : $('#educationRegistEquipment').find("#s_jangbiGb").val()
+		        ,s_jangbiGb	 : $('#supportRegistEquipment').find("#s_jangbiGb").val()
 			    ,optionLabel : "장비분류 선택"
 			});
 	    }
 	});
 	// 장비상태
-    $('#educationRegistEquipment').find('#s_jangbiSangtae').setCommonCodeList({
+    $('#supportRegistEquipment').find('#s_jangbiSangtae').setCommonCodeList({
 	     daeCd       : 'ES270'
 	    ,sayongYn	 : 'Y'
 	    ,optionLabel : "장비상태 선택"
@@ -118,13 +118,13 @@ $(document).ready(function() {
 	//---------------------------------------------------
 	// 그리드 SelectBox 목록 할당
 	//---------------------------------------------------
-	educationRegistEquipment.jangbiGbList 	    = ${jangbiGbList};			// 장비구분
-	educationRegistEquipment.jangbiBunryuCdList = ${jangbiBunryuCdList};	// 장비분류
-	educationRegistEquipment.tongjeGbList       = ${tongjeGbList};			// 통제구분
-	educationRegistEquipment.jangbiSangtaeList  = ${jangbiSangtaeList};		// 장비상태
+	supportRegistEquipment.jangbiGbList 	    = ${jangbiGbList};			// 장비구분
+	supportRegistEquipment.jangbiBunryuCdList = ${jangbiBunryuCdList};	// 장비분류
+	supportRegistEquipment.tongjeGbList       = ${tongjeGbList};			// 통제구분
+	supportRegistEquipment.jangbiSangtaeList  = ${jangbiSangtaeList};		// 장비상태
 	
 	// 장비분류 Json 객체의 분류코드, 분류명 키 명칭 code, name으로 변경
-	educationRegistEquipment.jangbiBunryuCdList.forEach(function(item) {
+	supportRegistEquipment.jangbiBunryuCdList.forEach(function(item) {
 		delete Object.assign(item, {code: item.jangbiBunryuCd})['jangbiBunryuCd'];
 		delete Object.assign(item, {name: item.jangbiBunryuNm})['jangbiBunryuNm'];
 	});
@@ -132,50 +132,50 @@ $(document).ready(function() {
 	//---------------------------------------------------
 	// 전체 그리드 초기화
 	//---------------------------------------------------
-	educationRegistEquipment.initGridAll();
+	supportRegistEquipment.initGridAll();
 
 	//---------------------------------------------------
 	// 이벤트 핸들러
 	//---------------------------------------------------
 	// 검색조건: 장비구분 변경
-	$('#educationRegistEquipment').find("#s_jangbiGb").on("change", function(e) {
+	$('#supportRegistEquipment').find("#s_jangbiGb").on("change", function(e) {
     	// 장비분류 select 설정
-	    $('#educationRegistEquipment').find('#s_jangbiBunryuCd').setCommonCodeList({
+	    $('#supportRegistEquipment').find('#s_jangbiBunryuCd').setCommonCodeList({
 	        url  	     : contextRoot + "/support/support/equipment/classification/selectClassificationList.do"
 	        ,valueField  : 'jangbiBunryuCd'
 	        ,labelField  : 'jangbiBunryuNm'
-	        ,s_jangbiGb	 : $('#educationRegistEquipment').find("#s_jangbiGb").val()
+	        ,s_jangbiGb	 : $('#supportRegistEquipment').find("#s_jangbiGb").val()
 		    ,optionLabel : "장비분류 선택"
 		});
 	});
 
 	// 조회
-	$("#educationRegistEquipment").find("#btnSelect01").on("click", function() {
-		educationRegistEquipment.selectList01();
+	$("#supportRegistEquipment").find("#btnSelect01").on("click", function() {
+		supportRegistEquipment.selectList01();
 	});
 	// 신규
-	$("#educationRegistEquipment").find("#btnAdd01").on("click", function() {
-		educationRegistEquipment.rowAdd01();
+	$("#supportRegistEquipment").find("#btnAdd01").on("click", function() {
+		supportRegistEquipment.rowAdd01();
 	});
 	// 삭제
-	$("#educationRegistEquipment").find("#btnDelete01").on("click", function() {
-		educationRegistEquipment.rowDelete01();
+	$("#supportRegistEquipment").find("#btnDelete01").on("click", function() {
+		supportRegistEquipment.rowDelete01();
 	});
 	// 폐기처리
-	$("#educationRegistEquipment").find("#btnDiscard").on("click", function() {
-		educationRegistEquipment.discard();
+	$("#supportRegistEquipment").find("#btnDiscard").on("click", function() {
+		supportRegistEquipment.discard();
 	});
 	
 	//---------------------------------------------------
 	// 화면 오픈시 조회
 	//---------------------------------------------------
-	educationRegistEquipment.selectList01();
+	supportRegistEquipment.selectList01();
 });
 
 //==================================================
 // 페이지 인스턴스 변수 설정
 //==================================================
-var educationRegistEquipment = {
+var supportRegistEquipment = {
 	//---------------------------------------------------
 	// 페이지 변수
 	//---------------------------------------------------
@@ -220,41 +220,41 @@ var educationRegistEquipment = {
 	// 전체 그리드 초기화 
 	//---------------------------------------------------
 	initGridAll : function() {
-		educationRegistEquipment.initGrid01();
+		supportRegistEquipment.initGrid01();
 	},
 
 	//---------------------------------------------------
 	// grid01, dataView01 초기화 
 	//---------------------------------------------------
 	initGrid01 : function() {
-		if (educationRegistEquipment.dataView01) educationRegistEquipment.dataView01.destroy();
-		if (educationRegistEquipment.grid01) educationRegistEquipment.grid01.destroy();
+		if (supportRegistEquipment.dataView01) supportRegistEquipment.dataView01.destroy();
+		if (supportRegistEquipment.grid01) supportRegistEquipment.grid01.destroy();
 
 		// checkboxSelector 생성
-		educationRegistEquipment.checkboxSelector01 = new Slick.CheckboxSelectColumn({ cssClass: "text-center" });
+		supportRegistEquipment.checkboxSelector01 = new Slick.CheckboxSelectColumn({ cssClass: "text-center" });
 
-		educationRegistEquipment.columns01 = [
-			educationRegistEquipment.checkboxSelector01.getColumnDefinition(),
+		supportRegistEquipment.columns01 = [
+			supportRegistEquipment.checkboxSelector01.getColumnDefinition(),
 		  	{id: "no"				,name: "No."	,field: "no"			,maxWidth:  60	,cssClass: "text-center",resizable: false	,sortable: false},
 		  	{id: "deungrokNo"		,name: "등록번호"	,field: "deungrokNo"	,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false},
-		  	{id: "jangbiGb"			,name: "장비구분"	,field: "jangbiGb"		,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Text	,formatter: SelectFormatter	,dataSource: educationRegistEquipment.jangbiGbList	},
-		  	{id: "jangbiBunryuCd"	,name: "장비분류"	,field: "jangbiBunryuCd",minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Text	,formatter: SelectFormatter	,dataSource: educationRegistEquipment.jangbiBunryuCdList},
-		  	{id: "jangbiNm"			,name: "장비명"	,field: "jangbiNm"		,minWidth: 250	,cssClass: ""			,resizable: true	,sortable: false	,formatter: educationRegistEquipment.TaskNameFormatter01},
+		  	{id: "jangbiGb"			,name: "장비구분"	,field: "jangbiGb"		,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Text	,formatter: SelectFormatter	,dataSource: supportRegistEquipment.jangbiGbList	},
+		  	{id: "jangbiBunryuCd"	,name: "장비분류"	,field: "jangbiBunryuCd",minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Text	,formatter: SelectFormatter	,dataSource: supportRegistEquipment.jangbiBunryuCdList},
+		  	{id: "jangbiNm"			,name: "장비명"	,field: "jangbiNm"		,minWidth: 250	,cssClass: ""			,resizable: true	,sortable: false	,formatter: supportRegistEquipment.TaskNameFormatter01},
 		  	{id: "guipcheo"			,name: "구입처"	,field: "guipcheo"		,minWidth: 100	,cssClass: ""			,resizable: true	,sortable: false},
 		  	{id: "guipDt"			,name: "구입일자"	,field: "guipDt"		,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false},
 		  	{id: "suryang"			,name: "수량"		,field: "suryang"		,minWidth: 100	,cssClass: "text-end"	,resizable: true	,sortable: false},
-		  	{id: "tongjeGb"			,name: "통제구분"	,field: "tongjeGb"		,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Text	,formatter: SelectFormatter	,dataSource: educationRegistEquipment.tongjeGbList	},
-		  	{id: "jangbiSangtae"	,name: "장비상태"	,field: "jangbiSangtae"	,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Text	,formatter: SelectFormatter	,dataSource: educationRegistEquipment.jangbiSangtaeList	},
+		  	{id: "tongjeGb"			,name: "통제구분"	,field: "tongjeGb"		,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Text	,formatter: SelectFormatter	,dataSource: supportRegistEquipment.tongjeGbList	},
+		  	{id: "jangbiSangtae"	,name: "장비상태"	,field: "jangbiSangtae"	,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Text	,formatter: SelectFormatter	,dataSource: supportRegistEquipment.jangbiSangtaeList	},
 		];
 
 		// instantiate SlickGrid and SlickDataView
-		educationRegistEquipment.dataView01 = new Slick.Data.DataView({ inlineFilters: true });
-		educationRegistEquipment.grid01 = new Slick.Grid("#educationRegistEquipment-myGrid01", educationRegistEquipment.dataView01, educationRegistEquipment.columns01, educationRegistEquipment.options01);
-		educationRegistEquipment.grid01.setSelectionModel(new Slick.RowSelectionModel({ selectActiveRow: false }));
-		educationRegistEquipment.grid01.registerPlugin(educationRegistEquipment.checkboxSelector01);
+		supportRegistEquipment.dataView01 = new Slick.Data.DataView({ inlineFilters: true });
+		supportRegistEquipment.grid01 = new Slick.Grid("#supportRegistEquipment-myGrid01", supportRegistEquipment.dataView01, supportRegistEquipment.columns01, supportRegistEquipment.options01);
+		supportRegistEquipment.grid01.setSelectionModel(new Slick.RowSelectionModel({ selectActiveRow: false }));
+		supportRegistEquipment.grid01.registerPlugin(supportRegistEquipment.checkboxSelector01);
 
-		educationRegistEquipment.resizer01 = new Slick.Plugins.Resizer({
-	    	container: '#educationRegistEquipment-myContainer01', // DOM element selector, can be an ID or a class name
+		supportRegistEquipment.resizer01 = new Slick.Plugins.Resizer({
+	    	container: '#supportRegistEquipment-myContainer01', // DOM element selector, can be an ID or a class name
 
 	        // optionally define some padding and dimensions
 	        rightPadding: 0,    // defaults to 0
@@ -271,69 +271,69 @@ var educationRegistEquipment = {
 	    // for example if we pass only the height (as shown below), it will use a fixed height but will auto-resize only the width
 	    // { height: 300 }
 	  	);
-		educationRegistEquipment.grid01.registerPlugin(educationRegistEquipment.resizer01);
+		supportRegistEquipment.grid01.registerPlugin(supportRegistEquipment.resizer01);
 	  	
 	  	// 페이징 처리
-	    educationRegistEquipment.pagination01 = new tui.Pagination('#educationRegistEquipment-pagination01', {
+	    supportRegistEquipment.pagination01 = new tui.Pagination('#supportRegistEquipment-pagination01', {
 	        totalItems: 0,
 	        itemsPerPage: 20,
 	        visiblePages: 10
 	    });
-	    educationRegistEquipment.dataView01.setPagingOptions({ pageSize: 20 });
-	    educationRegistEquipment.pagination01.on('beforeMove', function(eventData) {
+	    supportRegistEquipment.dataView01.setPagingOptions({ pageSize: 20 });
+	    supportRegistEquipment.pagination01.on('beforeMove', function(eventData) {
 			// 변경사항 반영
-			educationRegistEquipment.grid01.getEditController().commitCurrentEdit();
-			educationRegistEquipment.dataView01.setPagingOptions({ pageNum: eventData.page - 1 });
+			supportRegistEquipment.grid01.getEditController().commitCurrentEdit();
+			supportRegistEquipment.dataView01.setPagingOptions({ pageNum: eventData.page - 1 });
 			
 			// 체크박스 행 선택기 사용하는 경우 전체 선택행 선택해제
-			educationRegistEquipment.grid01.setSelectedRows([]);
+			supportRegistEquipment.grid01.setSelectedRows([]);
 	    });
 	  	
 		// 총 건수 초기화
-	    $('#educationRegistEquipment').find('#rowCnt01').text("총 0 건");
+	    $('#supportRegistEquipment').find('#rowCnt01').text("총 0 건");
 	    
 	    // 헤더 grouping 함수 있는 경우 실행
-	    if (educationRegistEquipment.createHeaderRow01) educationRegistEquipment.createHeaderRow01();	    
+	    if (supportRegistEquipment.createHeaderRow01) supportRegistEquipment.createHeaderRow01();	    
 
 		//---------------------------------------------------
 		// 그리드 이벤트 처리
 		//---------------------------------------------------
-		educationRegistEquipment.dataView01.onRowsOrCountChanged.subscribe(function (e, args) {
-			educationRegistEquipment.grid01.updateRowCount();
-			educationRegistEquipment.grid01.render();
+		supportRegistEquipment.dataView01.onRowsOrCountChanged.subscribe(function (e, args) {
+			supportRegistEquipment.grid01.updateRowCount();
+			supportRegistEquipment.grid01.render();
 			
 			// 총 건수 표시
-			$('#educationRegistEquipment').find('#rowCnt01').text("총 " + args.itemCount + " 건");
-			educationRegistEquipment.pagination01.reset(args.itemCount);
+			$('#supportRegistEquipment').find('#rowCnt01').text("총 " + args.itemCount + " 건");
+			supportRegistEquipment.pagination01.reset(args.itemCount);
 		});
 		
-		educationRegistEquipment.dataView01.onRowsChanged.subscribe(function (e, args) {
-			educationRegistEquipment.grid01.invalidateRows(args.rows);
-			educationRegistEquipment.grid01.render();
+		supportRegistEquipment.dataView01.onRowsChanged.subscribe(function (e, args) {
+			supportRegistEquipment.grid01.invalidateRows(args.rows);
+			supportRegistEquipment.grid01.render();
 		});
 		
-		educationRegistEquipment.grid01.onSort.subscribe(function (e, args) {
+		supportRegistEquipment.grid01.onSort.subscribe(function (e, args) {
 		    sortCol = args.sortCol.field;
 		    
 		 	// using native sort with comparer
-		    educationRegistEquipment.dataView01.sort(comparer, args.sortAsc);
+		    supportRegistEquipment.dataView01.sort(comparer, args.sortAsc);
 		 	// 첫 페이지로 이동
-			educationRegistEquipment.pagination01.movePageTo(1);
+			supportRegistEquipment.pagination01.movePageTo(1);
 		});
 
-		educationRegistEquipment.grid01.onCellChange.subscribe(function (e, args) {
+		supportRegistEquipment.grid01.onCellChange.subscribe(function (e, args) {
 			// 해당 Row의 stat="R" 이면 "U"로 변경
-			var activePage = educationRegistEquipment.pagination01.getCurrentPage();
-			var activeRow = educationRegistEquipment.grid01.activeRow + (educationRegistEquipment.pagination01._options.itemsPerPage * (educationRegistEquipment.pagination01.getCurrentPage() - 1));
-			if (args.item.stat == "R") educationRegistEquipment.dataView01.items[activeRow].stat = "U";
+			var activePage = supportRegistEquipment.pagination01.getCurrentPage();
+			var activeRow = supportRegistEquipment.grid01.activeRow + (supportRegistEquipment.pagination01._options.itemsPerPage * (supportRegistEquipment.pagination01.getCurrentPage() - 1));
+			if (args.item.stat == "R") supportRegistEquipment.dataView01.items[activeRow].stat = "U";
 		});
 
 		// 클릭 이벤트 처리
-		educationRegistEquipment.grid01.onClick.subscribe(function (e, args) {
+		supportRegistEquipment.grid01.onClick.subscribe(function (e, args) {
 			// 변경사항 반영
-			educationRegistEquipment.grid01.getEditController().commitCurrentEdit();
+			supportRegistEquipment.grid01.getEditController().commitCurrentEdit();
 
-			var item = educationRegistEquipment.dataView01.getItem(args.row);
+			var item = supportRegistEquipment.dataView01.getItem(args.row);
 	    	    	
 	    	// 제목
 	    	if (args.cell == 5) {
@@ -342,7 +342,7 @@ var educationRegistEquipment = {
 	    		//---------------------------------------------------
 	    		// 파라미터 설정
 	    		item.stat = "U";
-	    		educationRegistEquipment.writeEducationalEquipment(item);
+	    		supportRegistEquipment.writeEducationalEquipment(item);
 	    	}
 		});
 	},
@@ -354,34 +354,34 @@ var educationRegistEquipment = {
 		var ajaxOption = {
 			url : contextRoot + "/support/support/equipment/registEquipment/selectEquipmentList.do",
 			data : {
-				s_jangbiGb		: $("#educationRegistEquipment").find("#s_jangbiGb").val(),
-				s_jangbiBunryuCd: $("#educationRegistEquipment").find("#s_jangbiBunryuCd").val(),
-				s_name			: $("#educationRegistEquipment").find("#s_name").val(),
-				s_jangbiSangtae	: $("#educationRegistEquipment").find("#s_jangbiSangtae").val(),
+				s_jangbiGb		: $("#supportRegistEquipment").find("#s_jangbiGb").val(),
+				s_jangbiBunryuCd: $("#supportRegistEquipment").find("#s_jangbiBunryuCd").val(),
+				s_name			: $("#supportRegistEquipment").find("#s_name").val(),
+				s_jangbiSangtae	: $("#supportRegistEquipment").find("#s_jangbiSangtae").val(),
 			},
-			success : educationRegistEquipment.selectListCallback01
+			success : supportRegistEquipment.selectListCallback01
 		};
 		ajaxRequest(ajaxOption);
 	},
 	selectListCallback01 : function(responseData, resultList) {
 		// 그리드 초기화
-		educationRegistEquipment.initGrid01();
+		supportRegistEquipment.initGrid01();
 		
-		educationRegistEquipment.data01 = resultList;
+		supportRegistEquipment.data01 = resultList;
 		
 		// stat, id, No. 설정
-		for (var i = 0; i < educationRegistEquipment.data01.length; i++){
-			educationRegistEquipment.data01[i].stat 	= "R";
-			educationRegistEquipment.data01[i].id 		= "id_" + i;
-			educationRegistEquipment.data01[i].no 		= i + 1;
-			educationRegistEquipment.data01[i].sort 	= (educationRegistEquipment.data01[i].sort) ? educationRegistEquipment.data01[i].sort + "" : "";	// 숫자형 컬럼값 문자형으로 변환
+		for (var i = 0; i < supportRegistEquipment.data01.length; i++){
+			supportRegistEquipment.data01[i].stat 	= "R";
+			supportRegistEquipment.data01[i].id 		= "id_" + i;
+			supportRegistEquipment.data01[i].no 		= i + 1;
+			supportRegistEquipment.data01[i].sort 	= (supportRegistEquipment.data01[i].sort) ? supportRegistEquipment.data01[i].sort + "" : "";	// 숫자형 컬럼값 문자형으로 변환
 		}
-		educationRegistEquipment.dataView01.beginUpdate();
-		educationRegistEquipment.dataView01.setItems(educationRegistEquipment.data01);
-		educationRegistEquipment.dataView01.endUpdate();
+		supportRegistEquipment.dataView01.beginUpdate();
+		supportRegistEquipment.dataView01.setItems(supportRegistEquipment.data01);
+		supportRegistEquipment.dataView01.endUpdate();
 		
-		educationRegistEquipment.grid01.setFocus();
-		educationRegistEquipment.grid01.invalidate();
+		supportRegistEquipment.grid01.setFocus();
+		supportRegistEquipment.grid01.invalidate();
 	},
 	
 	//---------------------------------------------------
@@ -394,30 +394,30 @@ var educationRegistEquipment = {
 			guipDt			: "${SYSDATE}",
 		};
 
-		educationRegistEquipment.writeEducationalEquipment(item);
+		supportRegistEquipment.writeEducationalEquipment(item);
 	},
 	
 	//---------------------------------------------------
 	// Row 삭제
 	//---------------------------------------------------
 	rowDelete01 : function() {
-		if (educationRegistEquipment.grid01.data.items.length == 0) {
+		if (supportRegistEquipment.grid01.data.items.length == 0) {
 			warningModal.show("확인", "삭제할 데이터가 없습니다.");
-		} else if (educationRegistEquipment.grid01.activeRow === undefined || educationRegistEquipment.grid01.activeRow === null) {
+		} else if (supportRegistEquipment.grid01.activeRow === undefined || supportRegistEquipment.grid01.activeRow === null) {
 			warningModal.show("확인", "삭제할 데이터를 선택하십시오.");
 		} else {
 			// 변경사항 반영
-			educationRegistEquipment.grid01.getEditController().commitCurrentEdit();
+			supportRegistEquipment.grid01.getEditController().commitCurrentEdit();
 			
-			var activePage = educationRegistEquipment.pagination01.getCurrentPage();
-			var activeRow = educationRegistEquipment.grid01.activeRow + (educationRegistEquipment.pagination01._options.itemsPerPage * (educationRegistEquipment.pagination01.getCurrentPage() - 1));
+			var activePage = supportRegistEquipment.pagination01.getCurrentPage();
+			var activeRow = supportRegistEquipment.grid01.activeRow + (supportRegistEquipment.pagination01._options.itemsPerPage * (supportRegistEquipment.pagination01.getCurrentPage() - 1));
 			
-			confirmModal.show("삭제확인", "[" + educationRegistEquipment.grid01.data.items[activeRow].jangbiNm + "] 삭제 하시겠습니까?");
+			confirmModal.show("삭제확인", "[" + supportRegistEquipment.grid01.data.items[activeRow].jangbiNm + "] 삭제 하시겠습니까?");
 			$("#confirmModal").find(".confirm").off("click").on("click", function() {
 				var ajaxOption = {
 					url : contextRoot + "/support/support/equipment/registEquipment/deleteEquipment.do",
-					data : educationRegistEquipment.grid01.data.items[activeRow],
-					success : educationRegistEquipment.deleteCallback01
+					data : supportRegistEquipment.grid01.data.items[activeRow],
+					success : supportRegistEquipment.deleteCallback01
 				};
 				ajaxRequest(ajaxOption);
 			});
@@ -427,7 +427,7 @@ var educationRegistEquipment = {
 		if (responseData.resultCode == "0") {
 			alertModal.show("확인", responseData.resultMsg);
 			// 삭제 성공이므로 재조회
-			educationRegistEquipment.selectList01();
+			supportRegistEquipment.selectList01();
 		} else {
 			dangerModal.show("확인", responseData.resultMsg);
 		}
@@ -438,9 +438,9 @@ var educationRegistEquipment = {
 	//---------------------------------------------------
 	discard : function() {
 		var data = [];
-		var items = educationRegistEquipment.grid01.data.rows;
+		var items = supportRegistEquipment.grid01.data.rows;
 		
-		var selctedIdx = educationRegistEquipment.grid01.getSelectedRows();
+		var selctedIdx = supportRegistEquipment.grid01.getSelectedRows();
 		
 		// 선택한 데이터 담기
 		for (var i = 0; i < selctedIdx.length; i++) {
@@ -467,7 +467,7 @@ var educationRegistEquipment = {
 			var ajaxOption = {
 				url : contextRoot + "/support/support/equipment/registEquipment/discardEquipment.do",
 				data : {"dataList": JSON.stringify(data)},
-				success : educationRegistEquipment.discardCallback
+				success : supportRegistEquipment.discardCallback
 			};
 			ajaxRequest(ajaxOption);
 		});
@@ -476,7 +476,7 @@ var educationRegistEquipment = {
 		if (responseData.resultCode == "0") {
 			alertModal.show("확인", responseData.resultMsg);
 			// 처리 성공이므로 재조회
-			educationRegistEquipment.selectList01();
+			supportRegistEquipment.selectList01();
 		} else {
 			dangerModal.show("확인", responseData.resultMsg);
 		}

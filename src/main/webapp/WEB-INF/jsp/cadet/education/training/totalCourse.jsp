@@ -13,7 +13,7 @@
 <!-- 일괄생성 모달 -->
 <jsp:include page="./popup/batchTotalCoursePopup.jsp" />
 
-<div class="page-content" id="educationTotalCourse" style="padding: 0.25rem 3px 3px 3px">
+<div class="page-content" id="cadetTotalCourse" style="padding: 0.25rem 3px 3px 3px">
 	<!--breadcrumb-->
 	<div class="page-breadcrumb d-none d-sm-flex align-items-center mb-1">
 		<div class="">
@@ -90,18 +90,18 @@
 				<div class="col-sm text-end" id="rowCnt01">총 0 건</div>
 			</div>
 			<div class="row align-items-center">
-				<div class="col-sm d-flex" id="educationTotalCourse-myContainer01">
-					<div id="educationTotalCourse-myGrid01" class="slick-container alpine-theme"></div>
+				<div class="col-sm d-flex" id="cadetTotalCourse-myContainer01">
+					<div id="cadetTotalCourse-myGrid01" class="slick-container alpine-theme"></div>
 				</div>
-				<div id="educationTotalCourse-pagination01" class="tui-pagination"></div>
+				<div id="cadetTotalCourse-pagination01" class="tui-pagination"></div>
 			</div>
 		</div>
 	</div>	
 	
 	<!-- 양식다운로드용 그리드 -->
-	<div id="educationTotalCourse-downloadFormGrid" class="d-none"></div>
+	<div id="cadetTotalCourse-downloadFormGrid" class="d-none"></div>
 	<!-- 파일 선택 실행용-->
-	<input type="file" name="uploadFile" id="uploadFile" class="d-none" accept=".xls,.xlsx," onchange="educationTotalCourse.uploadExcel();" />		
+	<input type="file" name="uploadFile" id="uploadFile" class="d-none" accept=".xls,.xlsx," onchange="cadetTotalCourse.uploadExcel();" />		
 </div>
 
 
@@ -114,7 +114,7 @@ $(document).ready(function() {
 	//---------------------------------------------------
 	// 메뉴정보 설정
 	//---------------------------------------------------
-	educationTotalCourse.menuInfo = ${menuInfo};
+	cadetTotalCourse.menuInfo = ${menuInfo};
 
 	//---------------------------------------------------
 	// input 포맷 설정
@@ -124,65 +124,65 @@ $(document).ready(function() {
 	//---------------------------------------------------
 	// flatpickr 설정
 	//---------------------------------------------------
-    flatpickr($('#educationTotalCourse').find('.flatpickr'), {dateFormat: "Y-m-d", allowInput: true}); 
+    flatpickr($('#cadetTotalCourse').find('.flatpickr'), {dateFormat: "Y-m-d", allowInput: true}); 
 
 	//---------------------------------------------------
 	// 검색조건 SelectBox 설정
 	//---------------------------------------------------
 	// 과정구분
-    $('#educationTotalCourse').find('#s_gwajeongGb').setCommonCodeList({
+    $('#cadetTotalCourse').find('#s_gwajeongGb').setCommonCodeList({
 	     daeCd       : 'DC010'
 	    ,sayongYn	 : 'Y'
 	    ,item02	 	 : 'Y'
 	    ,callbackFunc : function() {
 	    	// 훈련기간인 경우
-	    	if ("${trainingSchedule.curYn}" == "Y") $('#educationTotalCourse').find('#s_gwajeongGb').val("${trainingSchedule.curGwajeong}");
+	    	if ("${trainingSchedule.curYn}" == "Y") $('#cadetTotalCourse').find('#s_gwajeongGb').val("${trainingSchedule.curGwajeong}");
 	    	
 	    	// 훈련명 설정
-	        $('#educationTotalCourse').find('#s_chasu').setCommonCodeList({
+	        $('#cadetTotalCourse').find('#s_chasu').setCommonCodeList({
 	            url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
 	            ,valueField  : 'chasu'
 	            ,labelField  : 'hunryeonNm'
-	            ,s_year		 : $('#educationTotalCourse').find("#s_year").val()
-	            ,s_gwajeongGb: $('#educationTotalCourse').find("#s_gwajeongGb").val()
+	            ,s_year		 : $('#cadetTotalCourse').find("#s_year").val()
+	            ,s_gwajeongGb: $('#cadetTotalCourse').find("#s_gwajeongGb").val()
 	    	    ,optionLabel : "훈련명 선택"
 	    	    ,callbackFunc : function() {
 	    	    	// 훈련기간인 경우
-	    	    	if ("${trainingSchedule.curYn}" == "Y") $('#educationTotalCourse').find('#s_chasu').val("${trainingSchedule.curChasu}");
+	    	    	if ("${trainingSchedule.curYn}" == "Y") $('#cadetTotalCourse').find('#s_chasu').val("${trainingSchedule.curChasu}");
 	    	    }
 	    	});
 	    }
 	});
 	// 권역구분
-    $('#educationTotalCourse').find('#s_gwonyeokGb').setCommonCodeList({
+    $('#cadetTotalCourse').find('#s_gwonyeokGb').setCommonCodeList({
 	     daeCd       : 'RA010'
 	    ,optionLabel : "권역 선택"
 	    ,callbackFunc : function() {
 	    	// 학군단 훈육관인 경우
 	    	if ("${LoginUserVO.rntcYn}" == "Y") {
-	    		$('#educationTotalCourse').find('#s_gwonyeokGb').val("");
-	    		$('#educationTotalCourse').find('#s_gwonyeokGb').attr("disabled", true);	// 비활성화
+	    		$('#cadetTotalCourse').find('#s_gwonyeokGb').val("");
+	    		$('#cadetTotalCourse').find('#s_gwonyeokGb').attr("disabled", true);	// 비활성화
 	    	}
 	    }
 	});
 	// 학군단
-    $('#educationTotalCourse').find('#s_hakgundanCd').setCommonCodeList({
+    $('#cadetTotalCourse').find('#s_hakgundanCd').setCommonCodeList({
         url  	     : contextRoot + "/common/selectRntcList.do"
         ,valueField  : 'hakgundanCd'
         ,labelField  : 'hakgundanNm'
-        ,s_gwonyeokGb: $('#educationTotalCourse').find("#s_gwonyeokGb").val()
+        ,s_gwonyeokGb: $('#cadetTotalCourse').find("#s_gwonyeokGb").val()
         ,sayongYn	 : "Y"
 	    ,optionLabel : "학군단 선택"
 	    ,callbackFunc : function() {
 	    	// 학군단 훈육관인 경우
 	    	if ("${LoginUserVO.rntcYn}" == "Y") {
-	    		$('#educationTotalCourse').find('#s_hakgundanCd').val("${LoginUserVO.buseoCd.substring(2)}");
-	    		$('#educationTotalCourse').find('#s_hakgundanCd').attr("disabled", true);	// 비활성화
+	    		$('#cadetTotalCourse').find('#s_hakgundanCd').val("${LoginUserVO.buseoCd.substring(2)}");
+	    		$('#cadetTotalCourse').find('#s_hakgundanCd').attr("disabled", true);	// 비활성화
 	    	}
 	    }
 	});
 	// 입교상태
-    $('#educationTotalCourse').find('#s_ipgyoSangtae').setCommonCodeList({
+    $('#cadetTotalCourse').find('#s_ipgyoSangtae').setCommonCodeList({
 	     daeCd       : 'EE050'
 	    ,sayongYn	 : 'Y'
 	    ,optionLabel : "입교상태 선택"
@@ -191,124 +191,124 @@ $(document).ready(function() {
 	//---------------------------------------------------
 	// 전체 그리드 초기화
 	//---------------------------------------------------
-	educationTotalCourse.initGridAll();
+	cadetTotalCourse.initGridAll();
 
 	//---------------------------------------------------
 	// 이벤트 핸들러
 	//---------------------------------------------------
 	// 검색조건: 후보생 input 엔터키
-	$('#educationTotalCourse').find("#s_sagwanNo").on("keydown", function(e) {
+	$('#cadetTotalCourse').find("#s_sagwanNo").on("keydown", function(e) {
 		// 소속 검색 실행
-		if (e.keyCode == 13) educationTotalCourse.searchCadet();
+		if (e.keyCode == 13) cadetTotalCourse.searchCadet();
 	});
 	// 검색조건: 후보생 검색 버튼
-	$('#educationTotalCourse').find("#s_btnSearchCadet").on("click", function(e) {
+	$('#cadetTotalCourse').find("#s_btnSearchCadet").on("click", function(e) {
 		// 소속 검색 실행
-		educationTotalCourse.searchCadet("all");
+		cadetTotalCourse.searchCadet("all");
 	});
 
 	// 검색조건: 연도 변경
-	$('#educationTotalCourse').find('#s_year').on("change", function(e) {
+	$('#cadetTotalCourse').find('#s_year').on("change", function(e) {
     	// 훈련명 설정
-        $('#educationTotalCourse').find('#s_chasu').setCommonCodeList({
+        $('#cadetTotalCourse').find('#s_chasu').setCommonCodeList({
             url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
             ,valueField  : 'chasu'
             ,labelField  : 'hunryeonNm'
-            ,s_year		 : $('#educationTotalCourse').find("#s_year").val()
-            ,s_gwajeongGb: $('#educationTotalCourse').find("#s_gwajeongGb").val()
+            ,s_year		 : $('#cadetTotalCourse').find("#s_year").val()
+            ,s_gwajeongGb: $('#cadetTotalCourse').find("#s_gwajeongGb").val()
     	    ,callbackFunc : function() {
     	    	// 훈련기간인 경우
-    	    	if ("${trainingSchedule.curYn}" == "Y") $('#educationTotalCourse').find('#s_chasu').val("${trainingSchedule.curChasu}");
+    	    	if ("${trainingSchedule.curYn}" == "Y") $('#cadetTotalCourse').find('#s_chasu').val("${trainingSchedule.curChasu}");
     	    }
     	});
 	});
 	// 검색조건: 과정구분 변경
-	$('#educationTotalCourse').find('#s_gwajeongGb').on("change", function(e) {
+	$('#cadetTotalCourse').find('#s_gwajeongGb').on("change", function(e) {
     	// 훈련명 설정
-        $('#educationTotalCourse').find('#s_chasu').setCommonCodeList({
+        $('#cadetTotalCourse').find('#s_chasu').setCommonCodeList({
             url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
             ,valueField  : 'chasu'
             ,labelField  : 'hunryeonNm'
-            ,s_year		 : $('#educationTotalCourse').find("#s_year").val()
-            ,s_gwajeongGb: $('#educationTotalCourse').find("#s_gwajeongGb").val()
+            ,s_year		 : $('#cadetTotalCourse').find("#s_year").val()
+            ,s_gwajeongGb: $('#cadetTotalCourse').find("#s_gwajeongGb").val()
     	    ,callbackFunc : function() {
     	    	// 훈련기간인 경우
-    	    	if ("${trainingSchedule.curYn}" == "Y") $('#educationTotalCourse').find('#s_chasu').val("${trainingSchedule.curChasu}");
+    	    	if ("${trainingSchedule.curYn}" == "Y") $('#cadetTotalCourse').find('#s_chasu').val("${trainingSchedule.curChasu}");
     	    }
     	});
 		
 		// 학군사관(111) 여부에 따라 disabled 처리
-		if ($('#educationTotalCourse').find('#s_gwajeongGb').val() == "111") {
-			$('#educationTotalCourse').find('#s_gwonyeokGb').attr("disabled", false);
-			$('#educationTotalCourse').find('#s_hakgundanCd').attr("disabled", false);
+		if ($('#cadetTotalCourse').find('#s_gwajeongGb').val() == "111") {
+			$('#cadetTotalCourse').find('#s_gwonyeokGb').attr("disabled", false);
+			$('#cadetTotalCourse').find('#s_hakgundanCd').attr("disabled", false);
 		} else {
-			$('#educationTotalCourse').find('#s_gwonyeokGb').val("");
-			$('#educationTotalCourse').find('#s_hakgundanCd').val("");
-			$('#educationTotalCourse').find('#s_gwonyeokGb').attr("disabled", true);
-			$('#educationTotalCourse').find('#s_hakgundanCd').attr("disabled", true);
+			$('#cadetTotalCourse').find('#s_gwonyeokGb').val("");
+			$('#cadetTotalCourse').find('#s_hakgundanCd').val("");
+			$('#cadetTotalCourse').find('#s_gwonyeokGb').attr("disabled", true);
+			$('#cadetTotalCourse').find('#s_hakgundanCd').attr("disabled", true);
 		}
 	});
 	// 검색조건: 권역구분 변경
-	$('#educationTotalCourse').find('#s_gwonyeokGb').on("change", function(e) {
+	$('#cadetTotalCourse').find('#s_gwonyeokGb').on("change", function(e) {
 		// 학군단 select 설정
-	    $('#educationTotalCourse').find('#s_hakgundanCd').setCommonCodeList({
+	    $('#cadetTotalCourse').find('#s_hakgundanCd').setCommonCodeList({
 	        url  	     : contextRoot + "/common/selectRntcList.do"
 	        ,valueField  : 'hakgundanCd'
 	        ,labelField  : 'hakgundanNm'
-	        ,s_gwonyeokGb: $('#educationTotalCourse').find("#s_gwonyeokGb").val()
+	        ,s_gwonyeokGb: $('#cadetTotalCourse').find("#s_gwonyeokGb").val()
 		    ,optionLabel : "학군단 선택"
 		});
 	});
 	// 검색조건: 학군단 변경
-	$('#educationTotalCourse').find('#s_hakgundanCd').on("change", function(e) {
+	$('#cadetTotalCourse').find('#s_hakgundanCd').on("change", function(e) {
 		// 전체 그리드 초기화
-		educationTotalCourse.initGridAll();
+		cadetTotalCourse.initGridAll();
 	});
 
 	// 조회
-	$('#educationTotalCourse').find("#btnSelect01").on("click", function() {
-		educationTotalCourse.selectList01();
+	$('#cadetTotalCourse').find("#btnSelect01").on("click", function() {
+		cadetTotalCourse.selectList01();
 	});
 	// 양식다운로드
-	$('#educationTotalCourse').find("#btnDownloadForm").on("click", function() {
-		educationTotalCourse.downloadForm();
+	$('#cadetTotalCourse').find("#btnDownloadForm").on("click", function() {
+		cadetTotalCourse.downloadForm();
 	});
 	// 엑셀업로드
-	$('#educationTotalCourse').find("#btnUploadExcel").on("click", function() {
+	$('#cadetTotalCourse').find("#btnUploadExcel").on("click", function() {
 		// 입력기간 확인 및 함수실행
-		educationTotalCourse.allowInputYn(educationTotalCourse.uploadFile);
+		cadetTotalCourse.allowInputYn(cadetTotalCourse.uploadFile);
 	});
 	// 신규
-	$('#educationTotalCourse').find("#btnAdd01").on("click", function() {
+	$('#cadetTotalCourse').find("#btnAdd01").on("click", function() {
 		// 입력기간 확인 및 함수실행
-		educationTotalCourse.allowInputYn(educationTotalCourse.rowAdd01);
+		cadetTotalCourse.allowInputYn(cadetTotalCourse.rowAdd01);
 	});
 	// 저장
-	$('#educationTotalCourse').find("#btnSave01").on("click", function() {
+	$('#cadetTotalCourse').find("#btnSave01").on("click", function() {
 		// 입력기간 확인 및 함수실행
-		educationTotalCourse.allowInputYn(educationTotalCourse.dataSave01);
+		cadetTotalCourse.allowInputYn(cadetTotalCourse.dataSave01);
 	});
 	// 삭제
-	$('#educationTotalCourse').find("#btnDelete01").on("click", function() {
+	$('#cadetTotalCourse').find("#btnDelete01").on("click", function() {
 		// 입력기간 확인 및 함수실행
-		educationTotalCourse.allowInputYn(educationTotalCourse.rowDelete01);
+		cadetTotalCourse.allowInputYn(cadetTotalCourse.rowDelete01);
 	});
 	// 일괄생성
-	$('#educationTotalCourse').find("#btnBatch").on("click", function() {
+	$('#cadetTotalCourse').find("#btnBatch").on("click", function() {
 		// 입력기간 확인 및 함수실행
-		educationTotalCourse.allowInputYn(educationTotalCourse.batch);
+		cadetTotalCourse.allowInputYn(cadetTotalCourse.batch);
 	});
 
 	//---------------------------------------------------
 	// 화면 오픈시 조회
 	//---------------------------------------------------
-	//educationTotalCourse.selectList01();
+	//cadetTotalCourse.selectList01();
 });
 
 //==================================================
 //페이지 인스턴스 변수 설정
 //==================================================
-var educationTotalCourse = {
+var cadetTotalCourse = {
 	//---------------------------------------------------
 	// 페이지 변수
 	//---------------------------------------------------
@@ -347,15 +347,15 @@ var educationTotalCourse = {
 	// 헤더 Grouping 함수
 	//---------------------------------------------------
 	createHeaderRow01 : function() {
-		var header = educationTotalCourse.grid01.getHeader();
-	    var headerColumnWidthDiff = educationTotalCourse.grid01.getHeaderColumnWidthDiff();
-	    const columns = educationTotalCourse.grid01.getColumns();
+		var header = cadetTotalCourse.grid01.getHeader();
+	    var headerColumnWidthDiff = cadetTotalCourse.grid01.getHeaderColumnWidthDiff();
+	    const columns = cadetTotalCourse.grid01.getColumns();
 
-		var preHeaderPanelElm = educationTotalCourse.grid01.getPreHeaderPanel();
+		var preHeaderPanelElm = cadetTotalCourse.grid01.getPreHeaderPanel();
 	    preHeaderPanelElm.innerHTML = "";
 	    preHeaderPanelElm.className = "slick-header-columns";
 	    preHeaderPanelElm.style.left = "-1000px";
-	    preHeaderPanelElm.style.width = `\${educationTotalCourse.grid01.getHeadersWidth()}px`;
+	    preHeaderPanelElm.style.width = `\${cadetTotalCourse.grid01.getHeadersWidth()}px`;
 	    preHeaderPanelElm.parentElement.classList.add("slick-header");
 	    preHeaderPanelElm.parentElement.classList.add("slick-group-header");
 	    preHeaderPanelElm.parentElement.classList.remove("slick-preheader-panel");
@@ -365,8 +365,8 @@ var educationTotalCourse = {
 	    for (var i = 0; i < columns.length; i++) {
 	    	m = columns[i];
 	    	
-	    	if ($("#educationTotalCourse").find("#educationTotalCourse-myGrid01").find("#" + m.id + "_colspan")[0]) {
-	    		header.removeChild($("#educationTotalCourse").find("#educationTotalCourse-myGrid01").find("#" + m.id + "_colspan")[0]);
+	    	if ($("#cadetTotalCourse").find("#cadetTotalCourse-myGrid01").find("#" + m.id + "_colspan")[0]) {
+	    		header.removeChild($("#cadetTotalCourse").find("#cadetTotalCourse-myGrid01").find("#" + m.id + "_colspan")[0]);
 	    	}
 	    	
     		if (m) {
@@ -391,7 +391,7 @@ var educationTotalCourse = {
         		// 헤더 Merge 처리 시작
 		        if ( (i==0 && m.headerColspan) || (i>0 && m.headerColspan && lastColumnGroup != m.columnGroup)) {
 		        	// 병합 대상 첫번째 컬럼 정보
-		        	var info = {"id": m.id, "left": $("#"+ educationTotalCourse.grid01.getHeaderColumn(m.id).id).position().left};
+		        	var info = {"id": m.id, "left": $("#"+ cadetTotalCourse.grid01.getHeaderColumn(m.id).id).position().left};
 		        	mergeStartInfo.push(info);
 		        }
 		        
@@ -407,8 +407,8 @@ var educationTotalCourse = {
 		        
 		        if (m.headerColspan) {
 		        	// 헤더 Merge 대상 컬럼인 경우  height, top 조정
-		        	$("#"+ educationTotalCourse.grid01.getHeaderColumn(m.id).id)[0].style.height = headerHeight + "px";
-		        	$("#"+ educationTotalCourse.grid01.getHeaderColumn(m.id).id)[0].style.top = headerHeight + "px";
+		        	$("#"+ cadetTotalCourse.grid01.getHeaderColumn(m.id).id)[0].style.height = headerHeight + "px";
+		        	$("#"+ cadetTotalCourse.grid01.getHeaderColumn(m.id).id)[0].style.top = headerHeight + "px";
 		        }
 		        // 헤더 Merge 처리 끝
 
@@ -421,21 +421,21 @@ var educationTotalCourse = {
 	// 전체 그리드 초기화 
 	//---------------------------------------------------
 	initGridAll : function() {
-		educationTotalCourse.initGrid01();
+		cadetTotalCourse.initGrid01();
 	},
 
 	//---------------------------------------------------
 	// grid01, dataView01 초기화 
 	//---------------------------------------------------
 	initGrid01 : function() {
-		if (educationTotalCourse.dataView01) educationTotalCourse.dataView01.destroy();
-		if (educationTotalCourse.grid01) educationTotalCourse.grid01.destroy();
+		if (cadetTotalCourse.dataView01) cadetTotalCourse.dataView01.destroy();
+		if (cadetTotalCourse.grid01) cadetTotalCourse.grid01.destroy();
 
 		// checkboxSelector 생성
-		educationTotalCourse.checkboxSelector01 = new Slick.CheckboxSelectColumn({ cssClass: "text-center" });
+		cadetTotalCourse.checkboxSelector01 = new Slick.CheckboxSelectColumn({ cssClass: "text-center" });
 
-		educationTotalCourse.columns01 = [
-			educationTotalCourse.checkboxSelector01.getColumnDefinition(),
+		cadetTotalCourse.columns01 = [
+			cadetTotalCourse.checkboxSelector01.getColumnDefinition(),
 		  	{id: "no"				,name: "No."							,field: "no"			,maxWidth:  40	,cssClass: "text-center",resizable: false	,sortable: false},
 		  	{id: "hakgundanNm"		,name: "학군단"							,field: "hakgundanNm"	,minWidth: 120	,cssClass: ""			,resizable: true	,sortable: false},
 		  	{id: "gisu"				,name: "기수"								,field: "gisu"			,minWidth:  60	,cssClass: "text-center",resizable: true	,sortable: false},
@@ -446,22 +446,22 @@ var educationTotalCourse = {
 		  	{id: "haknyeon"			,name: "학년"								,field: "haknyeon"		,minWidth:  60	,cssClass: "text-center",resizable: true	,sortable: false},
 		  	{id: "birthDt"			,name: "생년월일"							,field: "birthDt"		,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false},
 		  	{id: "sexNm"			,name: "성별"								,field: "sexNm"			,minWidth:  60	,cssClass: "text-center",resizable: true	,sortable: false},
-		  	{id: "dsIpgyoYn"		,name: "*입교여부"							,field: "dsIpgyoYn"		,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false	,editor: SelectEditor		,formatter: SelectFormatter	,dataSource: educationTotalCourse.dsIpgyoYnList},
+		  	{id: "dsIpgyoYn"		,name: "*입교여부"							,field: "dsIpgyoYn"		,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false	,editor: SelectEditor		,formatter: SelectFormatter	,dataSource: cadetTotalCourse.dsIpgyoYnList},
 		  	{id: "dsSayu"			,name: "미입교사유"						,field: "dsSayu"		,minWidth: 200	,cssClass: ""			,resizable: true	,sortable: false	,editor: Slick.Editors.Text},
-		  	{id: "bigo"				,name: "비고"								,field: "bigo"			,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false	,editor: SelectEditor		,formatter: SelectFormatter	,dataSource: educationTotalCourse.bigoList},
+		  	{id: "bigo"				,name: "비고"								,field: "bigo"			,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false	,editor: SelectEditor		,formatter: SelectFormatter	,dataSource: cadetTotalCourse.bigoList},
 		  	{id: "witakYn"			,name: "<center>해외<br>교환학생</center>"	,field: "witakYn"		,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Checkbox	,formatter: Slick.Formatters.Checkbox},
 		  	{id: "gwamokIsuYn"		,name: "<center>과목<br>미이수자</center>"	,field: "gwamokIsuYn"	,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Checkbox	,formatter: Slick.Formatters.Checkbox},
 		  	{id: "ipgyoSangtaeNm"	,name: "입교상태"							,field: "ipgyoSangtaeNm",minWidth:  80	,cssClass: ""			,resizable: true	,sortable: false},
 		];
 
 		// instantiate SlickGrid and SlickDataView
-		educationTotalCourse.dataView01 = new Slick.Data.DataView({ inlineFilters: true });
-		educationTotalCourse.grid01 = new Slick.Grid("#educationTotalCourse-myGrid01", educationTotalCourse.dataView01, educationTotalCourse.columns01, educationTotalCourse.options01);
-		educationTotalCourse.grid01.setSelectionModel(new Slick.RowSelectionModel({ selectActiveRow: false }));
-		educationTotalCourse.grid01.registerPlugin(educationTotalCourse.checkboxSelector01);
+		cadetTotalCourse.dataView01 = new Slick.Data.DataView({ inlineFilters: true });
+		cadetTotalCourse.grid01 = new Slick.Grid("#cadetTotalCourse-myGrid01", cadetTotalCourse.dataView01, cadetTotalCourse.columns01, cadetTotalCourse.options01);
+		cadetTotalCourse.grid01.setSelectionModel(new Slick.RowSelectionModel({ selectActiveRow: false }));
+		cadetTotalCourse.grid01.registerPlugin(cadetTotalCourse.checkboxSelector01);
 
-		educationTotalCourse.resizer01 = new Slick.Plugins.Resizer({
-		 	container: '#educationTotalCourse-myContainer01', // DOM element selector, can be an ID or a class name
+		cadetTotalCourse.resizer01 = new Slick.Plugins.Resizer({
+		 	container: '#cadetTotalCourse-myContainer01', // DOM element selector, can be an ID or a class name
 		
 		     // optionally define some padding and dimensions
 		     rightPadding: 0,    // defaults to 0
@@ -478,108 +478,108 @@ var educationTotalCourse = {
 		 // for example if we pass only the height (as shown below), it will use a fixed height but will auto-resize only the width
 		 // { height: 300 }
 		);
-		educationTotalCourse.grid01.registerPlugin(educationTotalCourse.resizer01);
+		cadetTotalCourse.grid01.registerPlugin(cadetTotalCourse.resizer01);
 		
 	  	// 페이징 처리
-	    educationTotalCourse.pagination01 = new tui.Pagination('#educationTotalCourse-pagination01', {
+	    cadetTotalCourse.pagination01 = new tui.Pagination('#cadetTotalCourse-pagination01', {
 	        totalItems: 0,
 	        itemsPerPage: 20,
 	        visiblePages: 10,
 	    });
-	    educationTotalCourse.dataView01.setPagingOptions({ pageSize: 20 });
-	    educationTotalCourse.pagination01.on('beforeMove', function(eventData) {
+	    cadetTotalCourse.dataView01.setPagingOptions({ pageSize: 20 });
+	    cadetTotalCourse.pagination01.on('beforeMove', function(eventData) {
 			// 변경사항 반영
-			educationTotalCourse.grid01.getEditController().commitCurrentEdit();
-			educationTotalCourse.dataView01.setPagingOptions({ pageNum: eventData.page - 1 });
+			cadetTotalCourse.grid01.getEditController().commitCurrentEdit();
+			cadetTotalCourse.dataView01.setPagingOptions({ pageNum: eventData.page - 1 });
 
 			// 체크박스 행 선택기 사용하는 경우 전체 선택행 선택해제
-			educationTotalCourse.grid01.setSelectedRows([]);
+			cadetTotalCourse.grid01.setSelectedRows([]);
 	    });
 		
 		// 총 건수 초기화
-	    $('#educationTotalCourse').find('#rowCnt01').text("총 0 건");
+	    $('#cadetTotalCourse').find('#rowCnt01').text("총 0 건");
 	    
 	    // 헤더 grouping 함수 있는 경우 실행
-	    if (educationTotalCourse.createHeaderRow01) educationTotalCourse.createHeaderRow01();	    
+	    if (cadetTotalCourse.createHeaderRow01) cadetTotalCourse.createHeaderRow01();	    
 
 		//---------------------------------------------------
 		// 그리드 이벤트 처리
 		//---------------------------------------------------
-		educationTotalCourse.dataView01.onRowsOrCountChanged.subscribe(function (e, args) {
-			educationTotalCourse.grid01.updateRowCount();
-			educationTotalCourse.grid01.render();
+		cadetTotalCourse.dataView01.onRowsOrCountChanged.subscribe(function (e, args) {
+			cadetTotalCourse.grid01.updateRowCount();
+			cadetTotalCourse.grid01.render();
 			
 			// 총 건수 표시
-			$('#educationTotalCourse').find('#rowCnt01').text("총 " + args.itemCount + " 건");
-			educationTotalCourse.pagination01.reset(args.itemCount);
+			$('#cadetTotalCourse').find('#rowCnt01').text("총 " + args.itemCount + " 건");
+			cadetTotalCourse.pagination01.reset(args.itemCount);
 		});
 		
-		educationTotalCourse.dataView01.onRowsChanged.subscribe(function (e, args) {
-			educationTotalCourse.grid01.invalidateRows(args.rows);
-			educationTotalCourse.grid01.render();
+		cadetTotalCourse.dataView01.onRowsChanged.subscribe(function (e, args) {
+			cadetTotalCourse.grid01.invalidateRows(args.rows);
+			cadetTotalCourse.grid01.render();
 		});
 		
-		educationTotalCourse.grid01.onSort.subscribe(function (e, args) {
+		cadetTotalCourse.grid01.onSort.subscribe(function (e, args) {
 		    sortCol = args.sortCol.field;
 		    
 		 	// using native sort with comparer
-		    educationTotalCourse.dataView01.sort(comparer, args.sortAsc);
+		    cadetTotalCourse.dataView01.sort(comparer, args.sortAsc);
 		 	// 첫 페이지로 이동
-			educationTotalCourse.pagination01.movePageTo(1);
+			cadetTotalCourse.pagination01.movePageTo(1);
 		});
 
-		educationTotalCourse.grid01.onCellChange.subscribe(function (e, args) {
+		cadetTotalCourse.grid01.onCellChange.subscribe(function (e, args) {
 			// 해당 Row의 stat="R" 이면 "U"로 변경
-			var activePage = educationTotalCourse.pagination01.getCurrentPage();
-			var activeRow = educationTotalCourse.grid01.activeRow + (educationTotalCourse.pagination01._options.itemsPerPage * (educationTotalCourse.pagination01.getCurrentPage() - 1));
-			if (args.item.stat == "R") educationTotalCourse.dataView01.items[activeRow].stat = "U";
+			var activePage = cadetTotalCourse.pagination01.getCurrentPage();
+			var activeRow = cadetTotalCourse.grid01.activeRow + (cadetTotalCourse.pagination01._options.itemsPerPage * (cadetTotalCourse.pagination01.getCurrentPage() - 1));
+			if (args.item.stat == "R") cadetTotalCourse.dataView01.items[activeRow].stat = "U";
 			
 			// 입교여부 변경
 			if (args.column.id =="dsIpgyoYn") {
 				if (args.item.dsIpgyoYn == "Y") {
 					// 입교
-					educationTotalCourse.dataView01.items[activeRow].dsSayu = "";
+					cadetTotalCourse.dataView01.items[activeRow].dsSayu = "";
 				} else {
 					// 미입교
-					educationTotalCourse.dataView01.items[activeRow].dsSayu = "";
-					educationTotalCourse.dataView01.items[activeRow].gwamokIsuYn = "";
-					educationTotalCourse.dataView01.items[activeRow].bigo = "";
+					cadetTotalCourse.dataView01.items[activeRow].dsSayu = "";
+					cadetTotalCourse.dataView01.items[activeRow].gwamokIsuYn = "";
+					cadetTotalCourse.dataView01.items[activeRow].bigo = "";
 				}
 			}
 			// 비고 변경
 			if (args.column.id =="bigo") {
-				if (args.item.bigo != "") educationTotalCourse.dataView01.items[activeRow].gwamokIsuYn = "N";
+				if (args.item.bigo != "") cadetTotalCourse.dataView01.items[activeRow].gwamokIsuYn = "N";
 			}
 		});
 		
 		// 헤더 grouping 관련 다시 그리기
-		educationTotalCourse.grid01.onRendered.subscribe(function (e, args) {
-			educationTotalCourse.createHeaderRow01();
+		cadetTotalCourse.grid01.onRendered.subscribe(function (e, args) {
+			cadetTotalCourse.createHeaderRow01();
 		});
 
 		// KeyDown 이벤트 처리
-		educationTotalCourse.grid01.onKeyDown.subscribe(function (e, args) {
+		cadetTotalCourse.grid01.onKeyDown.subscribe(function (e, args) {
 			if (e.keyCode == 13) {
 				// 변경사항 반영
-				educationTotalCourse.grid01.getEditController().commitCurrentEdit();
-				var item = educationTotalCourse.dataView01.getItem(args.row);
+				cadetTotalCourse.grid01.getEditController().commitCurrentEdit();
+				var item = cadetTotalCourse.dataView01.getItem(args.row);
 				
 				// 후보생 검색 실행
-				if (args.cell == 4) educationTotalCourse.searchCadet01(item);
+				if (args.cell == 4) cadetTotalCourse.searchCadet01(item);
 			}
 		});
 		
 		// 클릭 이벤트 처리
-		educationTotalCourse.grid01.onClick.subscribe(function (e, args) {
+		cadetTotalCourse.grid01.onClick.subscribe(function (e, args) {
 			// 변경사항 반영
-			educationTotalCourse.grid01.getEditController().commitCurrentEdit();			
-			var item = educationTotalCourse.dataView01.getItem(args.row);
+			cadetTotalCourse.grid01.getEditController().commitCurrentEdit();			
+			var item = cadetTotalCourse.dataView01.getItem(args.row);
 
 			// 후보생 검색 버튼
 			if (args.cell == 5) {
 			  	if (e.getNativeEvent().target.classList.contains("btnSearch")) {
 			  		// 버튼 클릭인 경우는 전체 검색
-			  		educationTotalCourse.searchCadet01(item, "all");
+			  		cadetTotalCourse.searchCadet01(item, "all");
 			  	}
 			}
 			
@@ -590,17 +590,17 @@ var educationTotalCourse = {
 	// 리스트 조회
 	//---------------------------------------------------
 	selectList01 : function() {
-		var item = $('#educationTotalCourse').find('#searchForm').serializeFormData()
+		var item = $('#cadetTotalCourse').find('#searchForm').serializeFormData()
 
 		// disabled input 수동 설정
-		item.s_gwonyeokGb = $('#educationTotalCourse').find('#s_gwonyeokGb').val();
-		item.s_hakgundanCd = $('#educationTotalCourse').find('#s_hakgundanCd').val();
+		item.s_gwonyeokGb = $('#cadetTotalCourse').find('#s_gwonyeokGb').val();
+		item.s_hakgundanCd = $('#cadetTotalCourse').find('#s_hakgundanCd').val();
 
 		// 검색조건: 훈련명
 		if (item.s_chasu == "") {
 			warningModal.show("확인", "훈련명을 선택 하십시오.");
 			$("#warningModal").find(".confirm").off("click").on("click", function() {
-				$("#educationTotalCourse").find("#s_chasu").focus();
+				$("#cadetTotalCourse").find("#s_chasu").focus();
 			});
 			return;
 		}
@@ -608,47 +608,47 @@ var educationTotalCourse = {
 		var ajaxOption = {
 			url : contextRoot + "/cadet/education/training/totalCourse/selectPersonList.do",
 			data : item,
-			success : educationTotalCourse.selectListCallback01
+			success : cadetTotalCourse.selectListCallback01
 		};
 		ajaxRequest(ajaxOption);
 	},
 	selectListCallback01 : function(responseData, resultList) {
 		// 그리드 초기화
-		educationTotalCourse.initGrid01();
+		cadetTotalCourse.initGrid01();
 		
-		educationTotalCourse.data01 = resultList;
+		cadetTotalCourse.data01 = resultList;
 		
 		// stat, id, No. 설정
-		for (var i = 0; i < educationTotalCourse.data01.length; i++){
-			educationTotalCourse.data01[i].stat = "R";
-			educationTotalCourse.data01[i].id = "id_" + i;
-			educationTotalCourse.data01[i].no = i + 1;
-			educationTotalCourse.data01[i].sort = (educationTotalCourse.data01[i].sort) ? educationTotalCourse.data01[i].sort + "" : "";	// 숫자형 컬럼값 문자형으로 변환
-			educationTotalCourse.data01[i].btnSearch= "검색";		// 버튼의 텍스트로 사용할 문구 설정
+		for (var i = 0; i < cadetTotalCourse.data01.length; i++){
+			cadetTotalCourse.data01[i].stat = "R";
+			cadetTotalCourse.data01[i].id = "id_" + i;
+			cadetTotalCourse.data01[i].no = i + 1;
+			cadetTotalCourse.data01[i].sort = (cadetTotalCourse.data01[i].sort) ? cadetTotalCourse.data01[i].sort + "" : "";	// 숫자형 컬럼값 문자형으로 변환
+			cadetTotalCourse.data01[i].btnSearch= "검색";		// 버튼의 텍스트로 사용할 문구 설정
 		}
-		educationTotalCourse.dataView01.beginUpdate();
-		educationTotalCourse.dataView01.setItems(educationTotalCourse.data01);
-		educationTotalCourse.dataView01.endUpdate();
+		cadetTotalCourse.dataView01.beginUpdate();
+		cadetTotalCourse.dataView01.setItems(cadetTotalCourse.data01);
+		cadetTotalCourse.dataView01.endUpdate();
 		
-		educationTotalCourse.grid01.setFocus();
-		educationTotalCourse.grid01.invalidate();
+		cadetTotalCourse.grid01.setFocus();
+		cadetTotalCourse.grid01.invalidate();
 	},
 
 	//---------------------------------------------------
 	// Row 추가
 	//---------------------------------------------------
 	rowAdd01 : function() {
-		var item = $('#educationTotalCourse').find('#searchForm').serializeFormData()
+		var item = $('#cadetTotalCourse').find('#searchForm').serializeFormData()
 
 		// disabled input 수동 설정
-		item.s_gwonyeokGb = $('#educationTotalCourse').find('#s_gwonyeokGb').val();
-		item.s_hakgundanCd = $('#educationTotalCourse').find('#s_hakgundanCd').val();
+		item.s_gwonyeokGb = $('#cadetTotalCourse').find('#s_gwonyeokGb').val();
+		item.s_hakgundanCd = $('#cadetTotalCourse').find('#s_hakgundanCd').val();
 
 		// 검색조건: 훈련명
 		if (item.s_chasu == "") {
 			warningModal.show("확인", "훈련명을 선택 하십시오.");
 			$("#warningModal").find(".confirm").off("click").on("click", function() {
-				$("#educationTotalCourse").find("#s_chasu").focus();
+				$("#cadetTotalCourse").find("#s_chasu").focus();
 			});
 			return;
 		}
@@ -661,19 +661,19 @@ var educationTotalCourse = {
 				chasu		: item.s_chasu,
 				btnSearch	: "검색",		// 버튼의 텍스트로 사용할 문구 설정
 				};
-		educationTotalCourse.dataView01.beginUpdate();
-		educationTotalCourse.dataView01.addItem(item);
-		educationTotalCourse.dataView01.endUpdate();
+		cadetTotalCourse.dataView01.beginUpdate();
+		cadetTotalCourse.dataView01.addItem(item);
+		cadetTotalCourse.dataView01.endUpdate();
 
-		educationTotalCourse.grid01.setFocus();
-		educationTotalCourse.grid01.invalidate();
+		cadetTotalCourse.grid01.setFocus();
+		cadetTotalCourse.grid01.invalidate();
 		
 		// 마지막 페이지로 이동
-		educationTotalCourse.pagination01.reset(educationTotalCourse.dataView01.items.length);
-		educationTotalCourse.dataView01.setPagingOptions({ pageNum: educationTotalCourse.pagination01._getLastPage() - 1 });
-		educationTotalCourse.pagination01.movePageTo(educationTotalCourse.pagination01._getLastPage());
-		educationTotalCourse.grid01.scrollRowIntoView((educationTotalCourse.dataView01.items.length - (educationTotalCourse.pagination01._options.itemsPerPage * (educationTotalCourse.pagination01._getLastPage() - 1))) - 1);
-		educationTotalCourse.grid01.setActiveCell((educationTotalCourse.dataView01.items.length - (educationTotalCourse.pagination01._options.itemsPerPage * (educationTotalCourse.pagination01._getLastPage() - 1))) - 1, 4);
+		cadetTotalCourse.pagination01.reset(cadetTotalCourse.dataView01.items.length);
+		cadetTotalCourse.dataView01.setPagingOptions({ pageNum: cadetTotalCourse.pagination01._getLastPage() - 1 });
+		cadetTotalCourse.pagination01.movePageTo(cadetTotalCourse.pagination01._getLastPage());
+		cadetTotalCourse.grid01.scrollRowIntoView((cadetTotalCourse.dataView01.items.length - (cadetTotalCourse.pagination01._options.itemsPerPage * (cadetTotalCourse.pagination01._getLastPage() - 1))) - 1);
+		cadetTotalCourse.grid01.setActiveCell((cadetTotalCourse.dataView01.items.length - (cadetTotalCourse.pagination01._options.itemsPerPage * (cadetTotalCourse.pagination01._getLastPage() - 1))) - 1, 4);
 	},
 
 	//---------------------------------------------------
@@ -681,9 +681,9 @@ var educationTotalCourse = {
 	//---------------------------------------------------
 	rowDelete01 : function() {
 		var data = [];
-		var items = educationTotalCourse.grid01.data.rows;
+		var items = cadetTotalCourse.grid01.data.rows;
 		
-		var selctedIdx = educationTotalCourse.grid01.getSelectedRows();
+		var selctedIdx = cadetTotalCourse.grid01.getSelectedRows();
 		
 		// 선택한 데이터 담기
 		for (var i = 0; i < selctedIdx.length; i++) {
@@ -700,7 +700,7 @@ var educationTotalCourse = {
 			var ajaxOption = {
 				url : contextRoot + "/cadet/education/training/totalCourse/deletePerson.do",
 				data : {"dataList": JSON.stringify(data)},
-				success : educationTotalCourse.deleteCallback01
+				success : cadetTotalCourse.deleteCallback01
 			};
 			ajaxRequest(ajaxOption);
 		});
@@ -710,7 +710,7 @@ var educationTotalCourse = {
 			alertModal.show("확인", responseData.resultMsg);
 
 			// 삭제 성공이므로 재조회
-			educationTotalCourse.selectList01();
+			cadetTotalCourse.selectList01();
 		} else {
 			dangerModal.show("확인", responseData.resultMsg);
 		}
@@ -721,10 +721,10 @@ var educationTotalCourse = {
 	//---------------------------------------------------
 	dataSave01 : function() {
 		// 변경사항 반영
-		educationTotalCourse.grid01.getEditController().commitCurrentEdit();
+		cadetTotalCourse.grid01.getEditController().commitCurrentEdit();
 
 		var data = [];
-		if (!educationTotalCourse.checkValid01(data)) return;
+		if (!cadetTotalCourse.checkValid01(data)) return;
 		
 		if (data.length == 0) {
 			warningModal.show("확인", "저장할 데이터가 없습니다.");
@@ -736,7 +736,7 @@ var educationTotalCourse = {
 			var ajaxOption = {
 				url : contextRoot + "/cadet/education/training/totalCourse/savePerson.do",
 				data : {"dataList": JSON.stringify(data)},
-				success : educationTotalCourse.saveCallback01
+				success : cadetTotalCourse.saveCallback01
 			};
 			ajaxRequest(ajaxOption);
 		});
@@ -746,7 +746,7 @@ var educationTotalCourse = {
 			alertModal.show("확인", responseData.resultMsg);
 			
 			// 저장 성공이므로 재조회
-			educationTotalCourse.selectList01();
+			cadetTotalCourse.selectList01();
 		} else {
 			dangerModal.show("확인", responseData.resultMsg);
 		}
@@ -756,23 +756,23 @@ var educationTotalCourse = {
 	// 데이터 유효성 체크
 	//---------------------------------------------------
 	checkValid01 : function(data) {
-		var items = educationTotalCourse.grid01.data.items;
+		var items = cadetTotalCourse.grid01.data.items;
 		for (var i = 0; i < items.length; i++) {
-			educationTotalCourse.grid01.scrollRowIntoView((items.length - (educationTotalCourse.pagination01._options.itemsPerPage * (educationTotalCourse.pagination01._getLastPage() - 1))) - 1);
-			educationTotalCourse.grid01.setActiveCell((educationTotalCourse.dataView01.items.length - (educationTotalCourse.pagination01._options.itemsPerPage * (educationTotalCourse.pagination01._getLastPage() - 1))) - 1, 1);
+			cadetTotalCourse.grid01.scrollRowIntoView((items.length - (cadetTotalCourse.pagination01._options.itemsPerPage * (cadetTotalCourse.pagination01._getLastPage() - 1))) - 1);
+			cadetTotalCourse.grid01.setActiveCell((cadetTotalCourse.dataView01.items.length - (cadetTotalCourse.pagination01._options.itemsPerPage * (cadetTotalCourse.pagination01._getLastPage() - 1))) - 1, 1);
 
-			var activePage = parseInt(i / educationTotalCourse.pagination01._options.itemsPerPage) + 1;
-			var activeRow = i % educationTotalCourse.pagination01._options.itemsPerPage;
+			var activePage = parseInt(i / cadetTotalCourse.pagination01._options.itemsPerPage) + 1;
+			var activeRow = i % cadetTotalCourse.pagination01._options.itemsPerPage;
 
 			if (items[i].stat == "C" || items[i].stat == "U") {
-				educationTotalCourse.pagination01.movePageTo(activePage);
+				cadetTotalCourse.pagination01.movePageTo(activePage);
 
 				// 한글명
 				if (items[i].kname == null || items[i].kname.trim() === "") {
 					warningModal.show("확인", "후보생을 검색해 주십시오.");
 					$("#warningModal").find(".confirm").off("click").on("click", function() {
-						educationTotalCourse.grid01.scrollRowIntoView(activeRow);
-						educationTotalCourse.grid01.setActiveCell(activeRow, 4);	// 후보생번호
+						cadetTotalCourse.grid01.scrollRowIntoView(activeRow);
+						cadetTotalCourse.grid01.setActiveCell(activeRow, 4);	// 후보생번호
 					});
 					return false;
 				}
@@ -780,8 +780,8 @@ var educationTotalCourse = {
 				if (items[i].dsIpgyoYn == null || items[i].dsIpgyoYn.trim() === "") {
 					warningModal.show("확인", "입교여부를 선택 하십시오.");
 					$("#warningModal").find(".confirm").off("click").on("click", function() {
-						educationTotalCourse.grid01.scrollRowIntoView(activeRow);
-						educationTotalCourse.grid01.setActiveCell(activeRow, 11);
+						cadetTotalCourse.grid01.scrollRowIntoView(activeRow);
+						cadetTotalCourse.grid01.setActiveCell(activeRow, 11);
 					});
 					return false;
 				}
@@ -789,8 +789,8 @@ var educationTotalCourse = {
 				if (items[i].dsIpgyoYn == "N" && (items[i].dsSayu == null || items[i].dsSayu.trim() === "")) {
 					warningModal.show("확인", "미입교사유를 입력 하십시오.");
 					$("#warningModal").find(".confirm").off("click").on("click", function() {
-						educationTotalCourse.grid01.scrollRowIntoView(activeRow);
-						educationTotalCourse.grid01.setActiveCell(activeRow, 12);
+						cadetTotalCourse.grid01.scrollRowIntoView(activeRow);
+						cadetTotalCourse.grid01.setActiveCell(activeRow, 12);
 					});
 					return false;
 				}
@@ -798,15 +798,15 @@ var educationTotalCourse = {
 				if (!(items[i].bigo == null || items[i].bigo.trim() === "") && items[i].gwamokIsuYn == "Y") {
 					warningModal.show("확인", "기타사항이 등록되었을 경우 과목미이수자로 선택할 수 없습니다.");
 					$("#warningModal").find(".confirm").off("click").on("click", function() {
-						educationTotalCourse.grid01.scrollRowIntoView(activeRow);
-						educationTotalCourse.grid01.setActiveCell(activeRow, 12);
+						cadetTotalCourse.grid01.scrollRowIntoView(activeRow);
+						cadetTotalCourse.grid01.setActiveCell(activeRow, 12);
 					});
 					return false;
 				}
 				
 				// 학군단 코드/명 추가
-				items[i].s_hakgundanCd = $("#educationTotalCourse").find("#s_hakgundanCd").val();
-				items[i].s_hakgundanNm = $("#educationTotalCourse").find("#s_hakgundanCd :selected").text();
+				items[i].s_hakgundanCd = $("#cadetTotalCourse").find("#s_hakgundanCd").val();
+				items[i].s_hakgundanNm = $("#cadetTotalCourse").find("#s_hakgundanCd :selected").text();
 				
 				data.push(items[i]);
 			}
@@ -820,11 +820,11 @@ var educationTotalCourse = {
 	//---------------------------------------------------
 	batch : function() {
 		// 파라미터 설정
-		var item = $('#educationTotalCourse').find('#searchForm').serializeFormData();
+		var item = $('#cadetTotalCourse').find('#searchForm').serializeFormData();
 		
 		// disabled input 수동 설정
-		item.s_gwonyeokGb = $('#educationTotalCourse').find('#s_gwonyeokGb').val();
-		item.s_hakgundanCd = $('#educationTotalCourse').find('#s_hakgundanCd').val();
+		item.s_gwonyeokGb = $('#cadetTotalCourse').find('#s_gwonyeokGb').val();
+		item.s_hakgundanCd = $('#cadetTotalCourse').find('#s_hakgundanCd').val();
 		
 		batchTotalCourseModal.paramItem = item;
 		
@@ -837,8 +837,8 @@ var educationTotalCourse = {
 	//---------------------------------------------------
 	searchCadet : function(all) {
 		// 후보생번호 입력값 있으면 후보생 검색창 조회조건 설정
-		if ($('#educationTotalCourse').find('#s_sagwanNo').val().trim() != "" && all != "all") {
-			$("#searchCadetModal").find("#s_sagwanNo").val($('#educationTotalCourse').find('#s_sagwanNo').val().trim());
+		if ($('#cadetTotalCourse').find('#s_sagwanNo').val().trim() != "" && all != "all") {
+			$("#searchCadetModal").find("#s_sagwanNo").val($('#cadetTotalCourse').find('#s_sagwanNo').val().trim());
 		}
 
 		// 후보생 검색 모달 열기
@@ -847,8 +847,8 @@ var educationTotalCourse = {
 		$("#searchCadetModal").find(".confirm").off("click").on("click", function() {
 			if (!searchCadetModal.setReturnItem()) return;
 			
-			$('#educationTotalCourse').find('#s_sagwanNo').val(searchCadetModal.returnItem.sagwanNo);
-			$('#educationTotalCourse').find('#s_kname').val(searchCadetModal.returnItem.kname);
+			$('#cadetTotalCourse').find('#s_sagwanNo').val(searchCadetModal.returnItem.sagwanNo);
+			$('#cadetTotalCourse').find('#s_kname').val(searchCadetModal.returnItem.kname);
 			
 			closeModalPopup("searchCadetModal");
 		});
@@ -858,8 +858,8 @@ var educationTotalCourse = {
 	// 그리드01 : 후보생 검색
 	//---------------------------------------------------
 	searchCadet01 : function(item, all) {
-		item.gwonyeokGb = $("#educationTotalCourse").find("#s_gwonyeokGb").val()		// 권역 추가
-		item.hakgundanCd = $("#educationTotalCourse").find("#s_hakgundanCd").val()		// 학군단 추가
+		item.gwonyeokGb = $("#cadetTotalCourse").find("#s_gwonyeokGb").val()		// 권역 추가
+		item.hakgundanCd = $("#cadetTotalCourse").find("#s_hakgundanCd").val()		// 학군단 추가
 		
 		// 파라미터 설정
 		searchCadetModal.paramItem = item;
@@ -885,11 +885,11 @@ var educationTotalCourse = {
 			item.sexNm = searchCadetModal.returnItem.sexNm;
 			item.hakgundanNm = searchCadetModal.returnItem.hakgundanNm;
 			if (item.stat == "R") item.stat = "U";
-			educationTotalCourse.dataView01.updateItem(item.id, item);
+			cadetTotalCourse.dataView01.updateItem(item.id, item);
 			
-			var activeRow = educationTotalCourse.grid01.activeRow;
-			educationTotalCourse.grid01.scrollRowIntoView(activeRow);
-			educationTotalCourse.grid01.setActiveCell(activeRow, 10);	// 입교여부
+			var activeRow = cadetTotalCourse.grid01.activeRow;
+			cadetTotalCourse.grid01.scrollRowIntoView(activeRow);
+			cadetTotalCourse.grid01.setActiveCell(activeRow, 10);	// 입교여부
 			
 			closeModalPopup("searchCadetModal");
 		});
@@ -913,7 +913,7 @@ var educationTotalCourse = {
 		// 그리드 설정
 		downloadFormDataView = new Slick.Data.DataView({ inlineFilters: true });
 		downloadFormDataView.addItem(downloadFormData);
-		downloadFormGrid = new Slick.Grid("#educationTotalCourse-downloadFormGrid", downloadFormDataView, downloadFormColumns, downloadFormOptions);
+		downloadFormGrid = new Slick.Grid("#cadetTotalCourse-downloadFormGrid", downloadFormDataView, downloadFormColumns, downloadFormOptions);
 		
 		var responseData = {
 			resultCode: "0",
@@ -930,25 +930,25 @@ var educationTotalCourse = {
 	// 파일선택버튼 실행
 	//---------------------------------------------------
 	uploadFile : function() {
-		$("#educationTotalCourse").find("#uploadFile").trigger("click");
+		$("#cadetTotalCourse").find("#uploadFile").trigger("click");
 	},
 	
 	//---------------------------------------------------
 	// 엑셀업로드
 	//---------------------------------------------------
 	uploadExcel : function() {
-		var item = $('#educationTotalCourse').find('#searchForm').serializeFormData();
+		var item = $('#cadetTotalCourse').find('#searchForm').serializeFormData();
 		
 		// disabled input 수동 설정
-		item.s_gwonyeokGb = $('#educationTotalCourse').find('#s_gwonyeokGb').val();
-		item.s_hakgundanCd = $('#educationTotalCourse').find('#s_hakgundanCd').val();
+		item.s_gwonyeokGb = $('#cadetTotalCourse').find('#s_gwonyeokGb').val();
+		item.s_hakgundanCd = $('#cadetTotalCourse').find('#s_hakgundanCd').val();
 
 		var regexp = new RegExp("(.*?)\.(xls|xlsx$)");
 		var maxSize = 1048576*10; // 10MB
 		
 		var formData = new FormData();
 		var jsonData = item;
-		var inputFile = $("#educationTotalCourse").find("#uploadFile");
+		var inputFile = $("#cadetTotalCourse").find("#uploadFile");
 		var files = inputFile[0].files;
 		
 		if (files.length == 0) return;
@@ -988,13 +988,13 @@ var educationTotalCourse = {
 				if (responseData.resultCode == "0") {
 					alertModal.show("확인", responseData.resultMsg);
 					// 저장 성공이므로 대상자 재조회
-					educationTotalCourse.selectList01();
+					cadetTotalCourse.selectList01();
 				} else {
 					dangerModal.show("확인", responseData.resultMsg);
 				}
 				
 				// 파일 초기화
-				$("#educationTotalCourse").find("#uploadFile").val("");
+				$("#cadetTotalCourse").find("#uploadFile").val("");
 			}
 		});
 	},
@@ -1003,11 +1003,11 @@ var educationTotalCourse = {
 	// 입력기간 체크
 	//---------------------------------------------------
 	allowInputYn : async function(func, param) {
-		var item = $('#educationTotalCourse').find('#searchForm').serializeFormData();
+		var item = $('#cadetTotalCourse').find('#searchForm').serializeFormData();
 
 		// disabled input 수동 설정
-		item.s_gwonyeokGb = $('#educationTotalCourse').find('#s_gwonyeokGb').val();
-		item.s_hakgundanCd = $('#educationTotalCourse').find('#s_hakgundanCd').val();
+		item.s_gwonyeokGb = $('#cadetTotalCourse').find('#s_gwonyeokGb').val();
+		item.s_hakgundanCd = $('#cadetTotalCourse').find('#s_hakgundanCd').val();
 
 		// 훈련대상자 입력기간 여부 가져오기
 		var result = await $.ajax({
