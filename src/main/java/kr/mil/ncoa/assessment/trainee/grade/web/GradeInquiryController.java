@@ -50,6 +50,8 @@ public class GradeInquiryController {
 					model.addAttribute("jeongjeongMethodList", CommonUtil.convertListToJson( (List<Map<String, Object>>) jeongjeongMethodMap.get("resultList") ));
 				}
 				
+				System.out.println("jeongjeongMethodMap: " + jeongjeongMethodMap );
+				
 		return "assessment/trainee/grade/gradeInquiry";
 	}
 

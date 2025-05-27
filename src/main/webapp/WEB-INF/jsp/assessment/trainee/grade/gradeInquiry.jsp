@@ -188,6 +188,9 @@
 							<div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
 							<div class="ms-1">성적이의제기 처리결과</div>
 						</div>
+					    <div class="col-sm-6 text-end">
+					       <button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnSave02" style="white-space: nowrap;"><i class="bx bx-save"></i> 저장</button>		
+					    </div>
 					</div>
 					<div class="row" style="padding-right: 0px; padding-bottom: 0px;">
 							<form class="col-sm" name="detailForm" id="detailForm" style="padding-right: 0px;">
@@ -210,14 +213,14 @@
 									<tr>
 										<td class="table-primary">처리결과</td>
 										<td class="text-start">
-											<c:forEach var="item" items="${panjeongMethodList}">
-											<input type="radio" class="form-check-input" name="panjeongMethod" id="panjeongMethod${item.code}" value="${item.code}" />
-											<label class="form-check-label" for="panjeongMethod${item.code}">${item.name}&nbsp;&nbsp;</label>
+											<c:forEach var="item" items="${jeongjeongMethodList}">
+											<input type="radio" class="form-check-input" name="jeongjeongGbS" id="jeongjeongGbS${item.code}" value="${item.code}" />
+											<label class="form-check-label" for="jeongjeongGbS${item.code}">${item.name}&nbsp;&nbsp;</label>
 											</c:forEach>
 										</td>
 										<td class="table-primary">정정점수</td>
 										<td>
-											<input class="form-control form-control-sm" name="kname" id="kname" onChange="assessmentGradeInquiry.formDataToGrid();" />
+											<input class="form-control form-control-sm" name="aftJeomsu" id="aftJeomsu" onChange="assessmentGradeInquiry.formDataToGrid();" />
 										</td>
 									</tr>
 									<tr>
@@ -249,9 +252,9 @@ $(document).ready(function() {
 	//---------------------------------------------------
 	// Form select 설정
 	//---------------------------------------------------
-	//assessmentGradeInquiry.jeongjeongMethodList = ${jeongjeongMethodList};	// 평가방법
+	assessmentGradeInquiry.jeongjeongMethodList = ${jeongjeongMethodList};	// 평가방법
 	
-	//console.log("jeongjeongMethodList", jeongjeongMethodList)
+	console.log("jeongjeongMethodList", assessmentGradeInquiry.jeongjeongMethodList)
 	
 	//---------------------------------------------------
 	// 전체 그리드 초기화
@@ -270,7 +273,7 @@ $(document).ready(function() {
 	    ,callbackFunc : function() {
 	    	// 훈련명 조회
 		    $('#assessmentGradeInquiry').find('#s_hunryeonChasu').setCommonCodeList({
-		        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+		        url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
 		        ,valueField  : 'chasu'
 		        ,labelField  : 'hunryeonNm'
 		        ,s_year      : $('#assessmentGradeInquiry').find("#s_year").val()
@@ -283,7 +286,7 @@ $(document).ready(function() {
 	$('#assessmentGradeInquiry').find("#s_year").on("change", function(e) {
 		// 훈련명 select 설정
 	    $('#assessmentGradeInquiry').find('#s_hunryeonChasu').setCommonCodeList({
-	        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+	        url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
 	        ,valueField  : 'chasu'
 	        ,labelField  : 'hunryeonNm'
 	        ,s_year      : $('#assessmentGradeInquiry').find("#s_year").val()
@@ -294,7 +297,7 @@ $(document).ready(function() {
 	$('#assessmentGradeInquiry').find("#s_gwajeongGb").on("change", function(e) {
 		// 훈련명 select 설정
 	    $('#assessmentGradeInquiry').find('#s_hunryeonChasu').setCommonCodeList({
-	        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+	        url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
 	        ,valueField  : 'chasu'
 	        ,labelField  : 'hunryeonNm'
 	        ,s_year      : $('#assessmentGradeInquiry').find("#s_year").val()
@@ -312,6 +315,10 @@ $(document).ready(function() {
 	// 조회
 	$('#assessmentGradeInquiry').find("#btnSelect01").on("click", function() {
 		assessmentGradeInquiry.selectList01();
+	});
+	// 저장
+	$('#assessmentGradeInquiry').find("#btnSave02").on("click", function() {
+		assessmentGradeInquiry.dataSave02();
 	});
 
 	//---------------------------------------------------
@@ -465,6 +472,8 @@ var assessmentGradeInquiry = {
 		assessmentGradeInquiry.grid01.onSelectedRowsChanged.subscribe(function (e, args) {
 	    	var item = assessmentGradeInquiry.dataView01.getItem(args.rows[0]);
 	    	
+	    	assessmentGradeInquiry.selectedItem = item;
+	    	
 			// 현재 Row의 상세정보 표출
 			$('#assessmentGradeInquiry').find('#detailForm').setDataToForm(item);
 	    	
@@ -518,6 +527,36 @@ var assessmentGradeInquiry = {
 		// 첫번째 Row 선택
 		assessmentGradeInquiry.grid01.setActiveCell(0, 1);
 	},
+	
+	//---------------------------------------------------
+	// Data 저장
+	//---------------------------------------------------
+	dataSave02 : function() {
+		var item = assessmentGradeInquiry.selectedItem;
+		
+		console.log(item, "667788")
+	    if (!item) {
+	        alert("선택된 항목이 없습니다.");
+	        return;
+	    }
+	    
+		var ajaxOption = {
+				url : contextRoot + "/assessment/trainee/grade/updateGradeInquiry.do",
+				data : {
+					nyeondo : item.nyeondo,
+					gwajeongGb : item.gwajeongGb,
+					chasu : item.chasu,
+					gwamokCd : item.gwamokCd,
+					gwajeCd : item.gwajeCd,
+				},
+				success : assessmentGradeInquiry.selectListCallback01
+			};
+			ajaxRequest(ajaxOption);
+	},
+	saveCallback02 : function(responseData) {
+		var activeRow01 = assessmentGradeInquiry.grid01.activeRow;
+	},
+	
 	
 
 	
