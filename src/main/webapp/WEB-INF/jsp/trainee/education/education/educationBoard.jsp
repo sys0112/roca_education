@@ -43,14 +43,21 @@
 				<div class="col-sm-1">
 					<input type="number" size="4" maxlength="4" value="${SYSDATE.substring(0, 4)}" class="form-control form-control-sm text-center" name="s_year" id="s_year" title="연도 입력" />
 				</div>
-				<div class="col-sm-2">
+				<div class="col-sm-auto">
 					<select class="form-select form-select-sm" name="s_gwajeongGb" id="s_gwajeongGb" title="과정구분 선택" disabled></select>
 				</div>
-				<div class="col-sm-auto">
+				<div class="col-sm-3">
 					<div class="input-group input-group-sm d-flex">
 						<input type="text" class="form-control form-control-sm text-center" placeholder="작성자 입력..." name="s_userId" id="s_userId" title="작성자 입력" />
 						<button type="button" class="font-14 btn btn-sm btn-info btn-outline-primary" style="padding-top: 2px; padding-bottom: 2px;" name="s_btnSearchUser" id="s_btnSearchUser">검색</button>
 						<input type="text" class="form-control form-control-sm text-center" name="s_userNm" id="s_userNm" disabled />
+					</div>
+				</div>
+				<div class="col-sm-3">
+					<div class="input-group input-group-sm d-flex">
+						<input type="text" class="form-control form-control-sm text-center" placeholder="작성부서 입력..." name="s_buseoCd" id="s_buseoCd" title="작성부서 입력" />
+						<button type="button" class="font-14 btn btn-sm btn-info btn-outline-primary" style="padding-top: 2px; padding-bottom: 2px;" name="s_btnSearchBuseo" id="s_btnSearchBuseo">검색</button>
+						<input type="text" class="form-control form-control-sm text-center" name="s_buseoNm" id="s_buseoNm" disabled />
 					</div>
 				</div>
 				<div class="col-sm-2">
@@ -60,6 +67,7 @@
 					<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnSelect01"><i class="bx bx-search"></i>조회</button>
 				</div>
 			</div>
+			<!--  
 			<div class="row align-items-center">
 				<div class="col-sm-3">
 					<select class="form-select form-select-sm" name="s_hunryeonChasu" id="s_hunryeonChasu" title="훈련명 선택"></select>
@@ -72,6 +80,7 @@
 					</div>
 				</div>
 			</div>
+			-->
 		</div>
 	</div>
 	
@@ -130,14 +139,6 @@ $(document).ready(function() {
 	    ,sayongYn 	: "Y"
 	    ,defaultValue: "${boardInfo.boardGb}"
 	    ,callbackFunc : function() {
-	    	// 훈련명 조회
-		    //$('#educationBoard${boardInfo.boardGb}').find('#s_hunryeonChasu').setCommonCodeList({
-		    //    url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
-		    //    ,valueField  : 'chasu'
-		    //    ,labelField  : 'hunryeonNm'
-		    //    ,s_year      : $('#educationBoard${boardInfo.boardGb}').find("#s_year").val()
-		    //    ,s_gwajeongGb: $('#educationBoard${boardInfo.boardGb}').find("#s_gwajeongGb").val()
-			//});
 	    }
 	});
 
@@ -149,6 +150,7 @@ $(document).ready(function() {
 	//---------------------------------------------------
 	// 이벤트 핸들러
 	//---------------------------------------------------
+	/*
 	// 검색조건: 연도 변경
 	$('#educationBoard${boardInfo.boardGb}').find("#s_year").on("change", function(e) {
 		// 훈련명 select 설정
@@ -171,6 +173,7 @@ $(document).ready(function() {
 	        ,s_gwajeongGb: $('#educationBoard${boardInfo.boardGb}').find("#s_gwajeongGb").val()
 		});
 	});
+	*/
 
 	// 검색조건: 작성자 input 엔터키
 	$('#educationBoard${boardInfo.boardGb}').find("#s_userId").on("keydown", function(e) {
