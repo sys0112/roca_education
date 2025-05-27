@@ -126,9 +126,8 @@ $(document).ready(function() {
 	//---------------------------------------------------
 	// 과정구분
     $('#educationBoard${boardInfo.boardGb}').find('#s_gwajeongGb').setCommonCodeList({
-	     daeCd  	: 'DC010'
+	     daeCd  	: 'DC009'
 	    ,sayongYn 	: "Y"
-	    ,item02		: "Y"
 	    ,defaultValue: "${boardInfo.boardGb}"
 	    ,callbackFunc : function() {
 	    	// 훈련명 조회
