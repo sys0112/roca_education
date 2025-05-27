@@ -32,7 +32,7 @@ public class TraineeMngController {
 	
 	// 과목별 교육샹 관리
 	@SuppressWarnings("unchecked")
-	@RequestMapping(value ="/assessment/assessment/standard/traineeMng.do")
+	@RequestMapping(value ="/assessment/cadet/standard/traineeMng.do")
 	public String traineeMng(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
 		// 사용자권한 처리
 		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
@@ -54,11 +54,11 @@ public class TraineeMngController {
 	        model.addAttribute("ipgyoSangtaeList", CommonUtil.convertListToJson((List<Map<String, Object>>) ipgyoSangtaeMap.get("resultList")));
 	    }
         
-        return "assessment/assessment/standard/traineeMng";
+        return "assessment/cadet/standard/traineeMng";
     }
 	
 	// 학군단 리스트 가져오기
-	@RequestMapping(value ="/assessment/assessment/standard/traineeMng/selectHakgundanList.do")
+	@RequestMapping(value ="/assessment/cadet/standard/traineeMng/selectHakgundanList.do")
 	public @ResponseBody ReturnHashMap selectHakgundanList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -75,7 +75,7 @@ public class TraineeMngController {
 	}
 	
 	// 평가과목 리스트 가져오기
-	@RequestMapping(value ="/assessment/assessment/standard/traineeMng/selectSubjectList.do")
+	@RequestMapping(value ="/assessment/cadet/standard/traineeMng/selectSubjectList.do")
 	public @ResponseBody ReturnHashMap selectSubjectList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -93,7 +93,7 @@ public class TraineeMngController {
 	}
 	
 	// 과목별 교육생 리스트 가져오기 /assessment/assessment/standard/traineeMng/createSugang.do
-	@RequestMapping(value ="/assessment/assessment/standard/traineeMng/selectSugangList.do")
+	@RequestMapping(value ="/assessment/cadet/standard/traineeMng/selectSugangList.do")
 	public @ResponseBody ReturnHashMap selectSugangList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -111,7 +111,7 @@ public class TraineeMngController {
 	}
 	
 	// 과목별 교육생 리스트 가져오기 
-	@RequestMapping(value ="/assessment/assessment/standard/traineeMng/createSugang.do")
+	@RequestMapping(value ="/assessment/cadet/standard/traineeMng/createSugang.do")
 		public @ResponseBody ReturnHashMap createSugang(ParamMap paramMap) {
 			ReturnHashMap resultMap = new ReturnHashMap();
 	
