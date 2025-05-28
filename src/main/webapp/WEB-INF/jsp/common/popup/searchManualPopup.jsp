@@ -78,7 +78,7 @@ $(function() {
 		});
 		// 교범분류
 	    $('#searchManualModal').find('#s_gyobeomBunryuCd').setCommonCodeList({
-	        url  	     : contextRoot + "/education/support/manual/registManualClass/selectManualClassList.do"
+	        url  	     : contextRoot + "/support/support/manual/registManualClass/selectManualClassList.do"
 	        ,valueField  : 'gyobeomBunryuCd'
 	        ,labelField  : 'gyobeomBunryuNm'
 	        ,s_gyobeomGb : $('#searchManualModal').find("#s_gyobeomGb").val()
@@ -105,7 +105,7 @@ $(function() {
 	$('#searchManualModal').find('#s_gyobeomGb').on("click", function() {
 		// 교범분류 설정
 	    $('#searchManualModal').find('#s_gyobeomBunryuCd').setCommonCodeList({
-	        url  	     : contextRoot + "/education/support/manual/registManualClass/selectManualClassList.do"
+	        url  	     : contextRoot + "/support/support/manual/registManualClass/selectManualClassList.do"
 	        ,valueField  : 'gyobeomBunryuCd'
 	        ,labelField  : 'gyobeomBunryuNm'
 	        ,s_gyobeomGb : $('#searchManualModal').find("#s_gyobeomGb").val()

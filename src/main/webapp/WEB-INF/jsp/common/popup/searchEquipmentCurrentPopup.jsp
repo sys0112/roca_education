@@ -173,7 +173,7 @@ var searchEquipmentCurrentModal = {
 	//---------------------------------------------------
 	selectList : function() {
 		var ajaxOption = {
-				url : contextRoot + "/education/support/equipment/registEquipment/selectEquipmentList.do",
+				url : contextRoot + "/support/support/equipment/registEquipment/selectEquipmentList.do",
 				data : {
 					s_jangbiGb		: $("#searchEquipmentCurrentModal").find("#s_jangbiGb").val(),
 					s_name    		: $("#searchEquipmentCurrentModal").find("#s_name").val(),
