@@ -73,22 +73,23 @@
 	
 	<update id="updateGradeInquiry" parameterType="map">
 			update AA_JEONGJEONG_M
-			   set JEONGJEONG_GB = ::Form1.JEONGJEONG_GB_S
-			      ,JEONGJEONG_NAEYONG = ::Form1.JEONGJEONG_NAEYONG
-			      ,AFT_JEOMSU = case when ::Form1.JEONGJEONG_GB_S = '02' THEN ::Form1.AFT_JEOMSU else BEF_JEOMSU END
-			      ,HWAKIN_ID = :G_USER_ID
-			      ,GYOGWAN_ID = :G_USER_ID
-			      ,UPDATE_ID = :G_USER_ID
+			   set JEONGJEONG_GB = #{jeongjeongGbS}
+			      ,JEONGJEONG_NAEYONG = #{jeongjeongNaeyong}
+			      ,AFT_JEOMSU = case when #{jeongjeongGbS} = '02' THEN #{aftJeomsu1} else BEF_JEOMSU END
+			      ,HWAKIN_ID = #{inputId}
+			      ,GYOGWAN_ID = #{inputId}
+			      ,UPDATE_ID = #{inputId}
 			      ,UPDATE_DT = SYSTIMESTAMP
-			      ,UPDATE_PG = :Master_View.FILE_NAME
-			      ,UPDATE_IP = :G_USER_IP
-			 where NYEONDO = ::List1.NYEONDO
-			   and GWAJEONG_GB  = ::List1.GWAJEONG_GB
-			   and CHASU = ::List1.CHASU
-			   and GWAMOK_CD = ::List1.GWAMOK_CD
-			   and GWAJE_CD = ::List1.GWAJE_CD
-			   and SEBU_GWAJE_CD = ::List1.SEBU_GWAJE_CD
-			   and HAKBEON = ::List1.HAKBEON;
+			      ,UPDATE_PG = #{updatePg}
+			      ,UPDATE_IP = #{updateIp}
+			 where 
+			 	NYEONDO = #{nyeondo}
+			   and GWAJEONG_GB  = #{gwajeongGb}
+			   and CHASU = #{chasu}
+			   and GWAMOK_CD = #{gwamokCd}
+			   and GWAJE_CD = #{gwajeCd}
+			   and SEBU_GWAJE_CD = #{sebuGwajeCd}
+			   and HAKBEON = #{hakbeon};
 	</update>
 		
 	

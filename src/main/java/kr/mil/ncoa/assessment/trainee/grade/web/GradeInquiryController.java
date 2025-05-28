@@ -74,7 +74,7 @@ public class GradeInquiryController {
 	
 	
 	// 이의제기 제출
-	@RequestMapping(value ="/assessment/cadet/standard/updateSubmitObjection.do")
+	@RequestMapping(value ="/assessment/trainee/grade/updateGradeInquiry.do")
 	public @ResponseBody ReturnHashMap updateGradeInquiry(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -86,7 +86,7 @@ public class GradeInquiryController {
 				return resultMap;
 			}
 		
-			System.out.println("📦 updateGradeInquiry paramMap: " + paramMap);
+			System.out.println("📦 updateGradeInquiry111 paramMap: " + paramMap);
 			
 
 		    

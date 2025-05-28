@@ -168,7 +168,7 @@
 									<tr>
 										<td class="table-primary">취득점수</td>
 										<td colspan="5">
-											<input class="form-control form-control-sm" name="befJeomsu" id="befJeomsu" onChange="assessmentGradeInquiry.formDataToGrid();" />
+											<input class="form-control form-control-sm" name="aftJeomsu" id="aftJeomsu" onChange="assessmentGradeInquiry.formDataToGrid();" />
 										</td>
 									</tr>
 									<tr>
@@ -220,7 +220,7 @@
 										</td>
 										<td class="table-primary">정정점수</td>
 										<td>
-											<input class="form-control form-control-sm" name="aftJeomsu" id="aftJeomsu" onChange="assessmentGradeInquiry.formDataToGrid();" />
+											<input type="number" class="form-control form-control-sm" name="aftJeomsu1" id="aftJeomsu1" onChange="assessmentGradeInquiry.formDataToGrid();" value="0.00" />
 										</td>
 									</tr>
 									<tr>
@@ -401,7 +401,7 @@ var assessmentGradeInquiry = {
 	    	{ id: "daedaeNm", name: "교육대대", field: "daedaeNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
 	    	{ id: "gwamokNm", name: "과목명", field: "gwamokNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
 	    	{ id: "sebuGwajeNm", name: "훈련과제", field: "sebuGwajeNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
-	    	{ id: "befJeomsu", name: "취득점수", field: "befJeomsu", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
+	    	{ id: "aftJeomsu", name: "취득점수", field: "aftJeomsu", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
 	    	{ id: "userNm", name: "확인자", field: "userNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
 	    	{ id: "jeongjeongGbNm", name: "진행상태", field: "jeongjeongGbNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
 		];
@@ -532,29 +532,109 @@ var assessmentGradeInquiry = {
 	// Data 저장
 	//---------------------------------------------------
 	dataSave02 : function() {
-		var item = assessmentGradeInquiry.selectedItem;
+		
+	var item = assessmentGradeInquiry.selectedItem;
+		
+		item.jeongjeongGbS = $('input[name="jeongjeongGbS"]:checked').val(); // 처리결과
+		item.aftJeomsu1 = $('#aftJeomsu1').val();                             // 정정점수
+		item.jeongjeongNaeyong = $('#jeongjeongNaeyong').val();             // 처리내용
+		
 		
 		console.log(item, "667788")
 	    if (!item) {
-	        alert("선택된 항목이 없습니다.");
+	    	//warningModal.show("확인", "저장할 내역이 없습니다.");
 	        return;
 	    }
+		
+		// 변경사항 반영
+		assessmentGradeInquiry.grid01.getEditController().commitCurrentEdit();
+		var data = [], dataDetail01 = [], dataDetail02 = [];
+		if (!assessmentGradeInquiry.checkValid01(data)) return;
+
+		//if ((data.length + dataDetail01.length + dataDetail02.length) == 0) {
+		//	warningModal.show("확인", "저장할 데이터가 없습니다.");
+		//	return;
+		//}
+		
+		confirmModal.show("저장확인", "변경사항을 저장 하시겠습니까?");
+		
+		
+		
 	    
 		var ajaxOption = {
 				url : contextRoot + "/assessment/trainee/grade/updateGradeInquiry.do",
-				data : {
-					nyeondo : item.nyeondo,
-					gwajeongGb : item.gwajeongGb,
-					chasu : item.chasu,
-					gwamokCd : item.gwamokCd,
-					gwajeCd : item.gwajeCd,
-				},
-				success : assessmentGradeInquiry.selectListCallback01
+				data : item ,
+				success : assessmentGradeInquiry.saveCallback02
 			};
 			ajaxRequest(ajaxOption);
 	},
 	saveCallback02 : function(responseData) {
-		var activeRow01 = assessmentGradeInquiry.grid01.activeRow;
+		
+		if (responseData.resultCode == "0") {
+			alertModal.show("확인", responseData.resultMsg);
+		} else {
+			dangerModal.show("확인", responseData.resultMsg);
+		}
+		
+	},
+	
+	checkValid01 : function(data) {
+		
+		var item = assessmentGradeInquiry.selectedItem;
+		
+		const jeongjeongGbS = $('input[name="jeongjeongGbS"]:checked').val(); // 처리결과
+		const aftJeomsu1 = $('#aftJeomsu1').val();                             // 정정점수
+		const jeongjeongNaeyong = $('#jeongjeongNaeyong').val();             // 처리내용
+		
+		console.log(jeongjeongGbS, aftJeomsu1, jeongjeongNaeyong);
+		
+		// 처리결과
+		if (item == null || item === "") {
+				warningModal.show("확인", "저장할 내역이 없습니다.");
+			
+			return false;
+		}
+		
+		
+		// 처리결과
+		if (jeongjeongGbS == null || jeongjeongGbS === "") {
+				warningModal.show("확인", "처리결과를 선택하세요.");
+				$("#warningModal").find(".confirm").off("click").on("click", function() {
+					$('#assessmentGradeInquiry').find('#detailForm').find('#jeongjeongGbS').focus();
+				});
+			
+			return false;
+		}
+		
+		// 처리내용
+		if (jeongjeongNaeyong == null || jeongjeongNaeyong === "") {
+				warningModal.show("확인", "처리내용 입력하세요.");
+				$("#warningModal").find(".confirm").off("click").on("click", function() {
+					$('#assessmentGradeInquiry').find('#detailForm').find('#jeongjeongNaeyong').focus();
+				});
+			
+			return false;
+		}
+		
+		
+		if (jeongjeongGbS == "02" || jeongjeongGbS === "04") {
+			if (aftJeomsu1 == "" || aftJeomsu1 === 0) {
+				warningModal.show("확인", "(변경) 정정 점수를 입력하세요.");
+				$("#warningModal").find(".confirm").off("click").on("click", function() {
+					$('#assessmentGradeInquiry').find('#detailForm').find('#aftJeomsu1').focus();
+				});
+				return false;
+			}
+			
+
+		}
+
+		// 그리드01 현재 Row
+		//var activeRow01 = assessmentRegisterTaskInstructor.grid01.activeRow;
+		//var itemdata = assessmentRegisterTaskInstructor.grid01.data.items[activeRow01];
+		//var item = {...itemdata, panjeongMethod : panjeongMethod, gijunBiyul : gijunBiyulStr};
+		//data.push(item);
+		return true;
 	},
 	
 	
