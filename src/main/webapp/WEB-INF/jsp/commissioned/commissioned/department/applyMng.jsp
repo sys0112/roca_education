@@ -326,7 +326,7 @@ var commissionedApplyMng = {
 		 	// 첫 페이지로 이동
 			commissionedApplyMng.pagination01.movePageTo(1);
 		});
-
+		
 		commissionedApplyMng.grid01.onCellChange.subscribe(function (e, args) {
 			// 해당 Row의 stat="R" 이면 "U"로 변경
 			var activePage = commissionedApplyMng.pagination01.getCurrentPage();
@@ -335,6 +335,83 @@ var commissionedApplyMng = {
 			
 		});
 		
+		// KeyDown 이벤트 처리
+		commissionedApplyMng.grid01.onKeyDown.subscribe(function (e, args) {
+			if (e.keyCode == 13) {
+				// 변경사항 반영
+				commissionedApplyMng.grid01.getEditController().commitCurrentEdit();
+				var item = commissionedApplyMng.dataView01.getItem(args.row);
+				
+				// 과목 검색 실행
+				if (args.cell == 7) commissionedApplyMng.searchSubject01(item);
+			}
+		});
+		
+		// 클릭 이벤트 처리
+		commissionedApplyMng.grid01.onClick.subscribe(function (e, args) {
+			// 변경사항 반영
+			commissionedApplyMng.grid01.getEditController().commitCurrentEdit();
+
+			var item = commissionedApplyMng.dataView01.getItem(args.row);
+	    	    	
+			// 신규(C) 아니면 return
+			if (item.stat != "C") return;
+
+			// 과목검색 버튼
+	    	if (args.cell == 8) {
+			  	if (e.getNativeEvent().target.classList.contains("btnSearch")) {
+			  		// 버튼 클릭인 경우는 전체 검색
+			  		commissionedApplyMng.searchSubject01(item, "all");
+			  	}
+	    	}
+		});
+		
+		commissionedApplyMng.grid01.onSelectedRowsChanged.subscribe(function (e, args) {
+			var item = commissionedApplyMng.dataView01.getItem(args.rows[0]);
+		});
+		
+	},
+	
+	//---------------------------------------------------
+	// 리스트 조회
+	//---------------------------------------------------
+	selectList01 : function() {
+		var ajaxOption = {
+				url : contextRoot + "/commissioned/commissioned/department/applyMng/selectByeonggwaList.do",
+				data : {
+					s_year			: $('#commissionedResultMng').find("#s_year").val(),
+					s_gwajeongGb	: $('#commissionedResultMng').find("#s_gwajeongGb").val(),
+					s_hakgundanCd	: $('#commissionedResultMng').find("#s_hakgundanCd").val(),
+					s_jechulYn		: $('#commissionedResultMng').find("#s_jechulYn").val(),
+					adminYn			: "${LoginUserVO.assessmentAdminYn}",
+					userId			: "${LoginUserVO.userId}"
+				},
+				success : commissionedApplyMng.selectListCallback01
+			};
+			ajaxRequest(ajaxOption);
+	},
+	selectListCallback01 : function(responseData, resultList) {
+		// 그리드 초기화
+		commissionedApplyMng.initGrid01();
+		
+		commissionedApplyMng.data01 = resultList;
+		// stat, id, No. 설정
+		for (var i = 0; i < commissionedApplyMng.data01.length; i++){
+			commissionedApplyMng.data01[i].stat 	= "R";
+			commissionedApplyMng.data01[i].id 	= "id_" + i;
+			commissionedApplyMng.data01[i].no 	= i + 1;
+			commissionedApplyMng.data01[i].sort 	= (commissionedApplyMng.data01[i].sort) ? commissionedApplyMng.data01[i].sort + "" : "";	// 숫자형 컬럼값 문자형으로 변환
+			commissionedApplyMng.data01[i].btnInput="작성";
+		}
+		commissionedApplyMng.dataView01.beginUpdate();
+		commissionedApplyMng.dataView01.setItems(commissionedApplyMng.data01);
+		commissionedApplyMng.dataView01.endUpdate();
+		
+		commissionedApplyMng.grid01.setFocus();
+		commissionedApplyMng.grid01.invalidate();
+		
+		// 첫번째 Row 선택
+		commissionedApplyMng.grid01.setActiveCell(0, 0);
 	},
 	
 	//---------------------------------------------------

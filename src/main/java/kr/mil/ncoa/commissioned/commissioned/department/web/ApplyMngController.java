@@ -12,8 +12,10 @@ import javax.servlet.http.HttpSession;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.ModelMap;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseBody;
 
 import egovframework.com.cmm.util.EgovUserDetailsHelper;
+import kr.mil.ncoa.commissioned.commissioned.department.service.ApplyMngService;
 import kr.mil.ncoa.common.service.CommonService;
 import kr.mil.ncoa.common.util.CommonUtil;
 import kr.mil.ncoa.common.vo.ParamMap;
@@ -21,6 +23,9 @@ import kr.mil.ncoa.common.vo.ReturnHashMap;
 
 @Controller
 public class ApplyMngController {
+	
+	@Resource(name = "commissionedApplyMngService")
+	private ApplyMngService applyMngService;
 	
 	@Resource(name = "CommonService")
 	private CommonService commonService;
@@ -34,7 +39,7 @@ public class ApplyMngController {
 			return "login/sessionExpired";
 		}
 		
-		// 메뉴 접속로그 저장
+		// 메뉴 접속로그 저장 
 		commonService.insertLogMenu(paramMap);
 
 		// 메뉴정보
@@ -61,5 +66,23 @@ public class ApplyMngController {
 		
         return "commissioned/commissioned/department/applyMng";
     }
+	
+	// 병과병 인원 리스트 가져오기
+	@RequestMapping(value ="/commissioned/commissioned/department/applyMng/selectByeonggwaList.do")
+	public @ResponseBody ReturnHashMap selectByeonggwaList(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = applyMngService.selectByeonggwaList(paramMap);
+		
+		return resultMap;
+	}
 
 }

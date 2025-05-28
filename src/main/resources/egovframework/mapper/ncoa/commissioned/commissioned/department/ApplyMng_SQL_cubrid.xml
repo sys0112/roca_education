@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+<mapper namespace="commissioned.commissioned.department.applyMng">
+	<!-- 병과병 인원 리스트 가져오기 -->
+	<select id="selectByeonggwaList" parameterType="map" resultType="egovMap">
+		select A.NYEONDO
+			   ,A.GWAJEONG_GB
+			   ,A.HAKBEON
+			   ,C.SAGWAN_NO
+			   ,C.KNAME
+			   ,A.HAKGUNDAN_CD
+			   ,H.HAKGUNDAN_NM
+			   ,C.SEX_CD
+			   ,(select CODE_NM from CS_COMMON_C where DAE_CD = 'CS180' and SO_CD = C.SEX_CD) as SEX_NM
+			   ,C.BIRTH_DT
+			   ,C.HAKGWA_NM
+			   ,A.JECHUL_YN
+			   ,A.JIMANG_CD1
+			   ,A.JIMANG_CD2
+			   ,A.JIMANG_CD3
+			   ,A.JIMANG_CD4
+			   ,A.JIMANG_CD5
+			   ,A.JIMANG_CD6
+			   ,(select CODE_NM from CS_COMMON_C where DAE_CD = 'GC010' and SO_CD = A.JIMANG_CD1) as JIMANG_NM1
+			   ,(select CODE_NM from CS_COMMON_C where DAE_CD = 'GC010' and SO_CD = A.JIMANG_CD2) as JIMANG_NM2
+			   ,(select CODE_NM from CS_COMMON_C where DAE_CD = 'GC010' and SO_CD = A.JIMANG_CD3) as JIMANG_NM3
+			   ,(select CODE_NM from CS_COMMON_C where DAE_CD = 'GC010' and SO_CD = A.JIMANG_CD4) as JIMANG_NM4
+			   ,(select CODE_NM from CS_COMMON_C where DAE_CD = 'GC010' and SO_CD = A.JIMANG_CD5) as JIMANG_NM5
+			   ,(select CODE_NM from CS_COMMON_C where DAE_CD = 'GC010' and SO_CD = A.JIMANG_CD6) as JIMANG_NM6
+			   ,case when A.SINCHEONG_DT = '' then '+' else '*' end as INPUT_YN
+			   ,case when trim(A.JIMANG_CD1) = '' or
+			              trim(A.JIMANG_CD2) = '' or
+			              trim(A.JIMANG_CD3) = '' or
+			              trim(A.JIMANG_CD4) = '' or
+			              trim(A.JIMANG_CD5) = '' or
+			              trim(A.JIMANG_CD6) = '' then 'N' else 'Y'
+				end JIMANG_YN
+			   ,A.JECHUL_YN
+		  from GC_BYEONGGWASINCHEONG_M A left outer join RA_HAKGUNDAN_M H on A.HAKGUNDAN_CD = H.HAKGUNDAN_CD
+		  								 left outer join DC_HAKJEOK_M C on A.HAKBEON = C.HAKBEON
+		 where 1 = 1
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
+			and A.NYEONDO = #{s_year}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+			and A.GWAJEONG_GB = #{s_gwajeongGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hakgundanCd)">
+			and A.HAKGUNDAN_CD = #{s_hakgundanCd}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hakbeon)">
+			and A.HAKBEON = #{s_hakbeon}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jechulYn)">
+			and nvl(A.JECHUL_YN, 'N') = #{s_jechulYn}
+		</if>
+		order by KNAME, BIRTH_DT
+	</select>
+</mapper>

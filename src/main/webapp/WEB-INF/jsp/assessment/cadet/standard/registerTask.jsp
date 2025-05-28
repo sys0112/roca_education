@@ -41,7 +41,7 @@
 					<select class="form-select form-select-sm" name="s_gwajeongGb" id="s_gwajeongGb" title="과정구분 선택"></select>
 				</div>
 				<div class="col-sm-auto">
-					<select class="form-select form-select-sm" name="s_hunryeonChasu" id="s_hunryeonChasu" title="훈련명 선택"></select>
+					<input type="text" class="form-control form-control-sm" name="s_gisu" id="s_gisu" placeholder="기수 입력" title="기수">
 				</div>
 				<div class="col-sm-auto">
 					<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnSelect01"><i class="bx bx-search"></i>조회</button>
@@ -123,16 +123,6 @@ $(document).ready(function() {
 	     daeCd  	 : 'DC010'
 	    ,sayongYn 	 : "Y"
 	    ,item02		 : "Y"
-	    ,callbackFunc : function() {
-	    	// 훈련명 조회
-		    $('#assessmentRegisterTask').find('#s_hunryeonChasu').setCommonCodeList({
-		        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
-		        ,valueField  : 'chasu'
-		        ,labelField  : 'hunryeonNm'
-		        ,s_year      : $('#assessmentRegisterTask').find("#s_year").val()
-		        ,s_gwajeongGb: $('#assessmentRegisterTask').find("#s_gwajeongGb").val()
-			});
-   		}
 	});
 	
 	//---------------------------------------------------
@@ -148,28 +138,6 @@ $(document).ready(function() {
 	//---------------------------------------------------
 	// 이벤트 핸들러
 	//---------------------------------------------------
-	// 검색조건: 연도 변경
-	$('#assessmentRegisterTask').find("#s_year").on("change", function(e) {
-		// 훈련명 select 설정
-	    $('#assessmentRegisterTask').find('#s_hunryeonChasu').setCommonCodeList({
-	        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
-	        ,valueField  : 'chasu'
-	        ,labelField  : 'hunryeonNm'
-	        ,s_year      : $('#assessmentRegisterTask').find("#s_year").val()
-	        ,s_gwajeongGb: $('#assessmentRegisterTask').find("#s_gwajeongGb").val()
-		});
-	});
-	// 검색조건: 과정구분 변경
-	$('#assessmentRegisterTask').find("#s_gwajeongGb").on("change", function(e) {
-		// 훈련명 select 설정
-	    $('#assessmentRegisterTask').find('#s_hunryeonChasu').setCommonCodeList({
-	        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
-	        ,valueField  : 'chasu'
-	        ,labelField  : 'hunryeonNm'
-	        ,s_year      : $('#assessmentRegisterTask').find("#s_year").val()
-	        ,s_gwajeongGb: $('#assessmentRegisterTask').find("#s_gwajeongGb").val()
-		});
-	});
 	
 	// 조회
 	$('#assessmentRegisterTask').find("#btnSelect01").on("click", function() {
@@ -518,17 +486,17 @@ var assessmentRegisterTask = {
 		selectList01 : function() {
 			return new Promise((resolve, reject) => {
 				// 훈련차수
-				if ($('#assessmentRegisterTask').find('#s_hunryeonChasu').val() == null || $('#assessmentRegisterTask').find('#s_hunryeonChasu').val() == 0) {
-					warningModal.show("확인", "훈련차수를 선택하세요.");
-					return;
-				}
+				//if ($('#assessmentRegisterTask').find('#s_hunryeonChasu').val() == null || $('#assessmentRegisterTask').find('#s_hunryeonChasu').val() == 0) {
+				//	warningModal.show("확인", "훈련차수를 선택하세요.");
+				//	return;
+				//}
 			
 				var ajaxOption = {
 						url : contextRoot + "/assessment/cadet/standard/registerTask/selectSubjectList.do",
 						data : {
 							s_year			: $('#assessmentRegisterTask').find("#s_year").val(),
 							s_gwajeongGb	: $('#assessmentRegisterTask').find("#s_gwajeongGb").val(),
-							s_hunryeonChasu	: $('#assessmentRegisterTask').find("#s_hunryeonChasu").val(),
+							s_gisu			: $('#assessmentRegisterTask').find("#s_gisu").val(),
 							adminYn			: "${LoginUserVO.assessmentAdminYn}",
 							userId			: "${LoginUserVO.userId}",
 						},
@@ -616,7 +584,7 @@ var assessmentRegisterTask = {
 				btnSearchGwamok	: "검색",		// 버튼의 텍스트로 사용할 문구 설정
 				nyeondo		: $("#assessmentRegisterTask").find("#s_year").val(),
 				gwajeongGb	: $("#assessmentRegisterTask").find("#s_gwajeongGb").val(),
-				chasu	: $("#assessmentRegisterTask").find("#s_hunryeonChasu").val(),
+				s_gisu		: $("#assessmentRegisterTask").find("#s_gisu").val(),
 			};
 			assessmentRegisterTask.dataView01.beginUpdate();
 			assessmentRegisterTask.dataView01.addItem(item);
