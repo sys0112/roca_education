@@ -539,7 +539,7 @@ var assessmentRegisterTask = {
 						data : {
 							s_year			: $('#assessmentRegisterTask').find("#s_year").val(),
 							s_gwajeongGb	: $('#assessmentRegisterTask').find("#s_gwajeongGb").val(),
-							s_gisu			: $('#assessmentRegisterTask').find("#s_gisu").val(),
+							s_hunryeonChasu	: $('#assessmentRegisterTask').find("#s_hunryeonChasu").val(),
 							adminYn			: "${LoginUserVO.assessmentAdminYn}",
 							userId			: "${LoginUserVO.userId}",
 						},
@@ -627,7 +627,7 @@ var assessmentRegisterTask = {
 				btnSearchGwamok	: "검색",		// 버튼의 텍스트로 사용할 문구 설정
 				nyeondo		: $("#assessmentRegisterTask").find("#s_year").val(),
 				gwajeongGb	: $("#assessmentRegisterTask").find("#s_gwajeongGb").val(),
-				s_gisu		: $("#assessmentRegisterTask").find("#s_gisu").val(),
+				chasu		: $("#assessmentRegisterTask").find("#s_hunryeonChasu").val(),
 			};
 			assessmentRegisterTask.dataView01.beginUpdate();
 			assessmentRegisterTask.dataView01.addItem(item);

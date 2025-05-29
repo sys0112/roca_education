@@ -178,7 +178,7 @@
 					 and GWAJEONG_GB = #{item.gwajeongGb}
 					 and CHASU = #{item.chasu}
 					 and GWAMOK_CD = #{item.gwamokCd}
-					 and GWAJE_CD = #{item.gwajeCd}
+					 and GWAJE_CD = #{item.gwajeCd};
 			</if>
 		</foreach>
 	</update>
