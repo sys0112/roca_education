@@ -149,7 +149,7 @@ var searchSubjectModal = {
 	//---------------------------------------------------
 	selectList : function() {
 		var ajaxOption = {
-				url : contextRoot + "/education/education/basicinfo/codeMng/selectCodeList.do",
+				url : contextRoot + "/cadet/education/basicinfo/codeMng/selectCodeList.do",
 				data : {
 					s_name: $("#searchSubjectModal").find("#s_name").val(),
 				},
