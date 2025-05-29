@@ -266,9 +266,9 @@ var cadetCurriculumMng = {
 		cadetCurriculumMng.columns01 = [
 		  	{id: "no"				,name: "No."		,field: "no"				,maxWidth:  60	,cssClass: "text-center",resizable: false	,sortable: false},
 		  	{id: "gwajeongGb"		,name: "*과정구분"		,field: "gwajeongGb"		,minWidth: 100	,cssClass: ""			,resizable: true	,sortable: false	,editor: SelectEditor			,formatter: SelectFormatter	,dataSource: cadetCurriculumMng.gwajeongGbList	},
-		  	{id: "gisu"				,name: "기수"			,field: "gisu"				,minWidth:  80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Integer	},
-		  	{id: "hunryeonGwajeong"	,name: "*훈련과정"		,field: "hunryeonGwajeong"	,minWidth: 100	,cssClass: ""			,resizable: true	,sortable: false	,editor: SelectEditor			,formatter: SelectFormatter	,dataSource: cadetCurriculumMng.hunryeonGwajeongList	},
 		  	{id: "hunryeonGb"		,name: "*훈련구분"		,field: "hunryeonGb"		,minWidth: 100	,cssClass: ""			,resizable: true	,sortable: false	,editor: SelectEditor			,formatter: SelectFormatter	,dataSource: cadetCurriculumMng.hunryeonGbList	},
+		  	{id: "gisu"				,name: "*기수"		,field: "gisu"				,minWidth:  80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Text	},
+		  	//{id: "hunryeonGwajeong"	,name: "*훈련과정"		,field: "hunryeonGwajeong"	,minWidth: 100	,cssClass: ""			,resizable: true	,sortable: false	,editor: SelectEditor			,formatter: SelectFormatter	,dataSource: cadetCurriculumMng.hunryeonGwajeongList	},
 		  	{id: "gwamokCd"			,name: "과목코드"		,field: "gwamokCd"			,minWidth: 	80	,cssClass: "text-center",resizable: false	,sortable: false	,editor: Slick.Editors.Text														,columnGroup: "과목"	,columnGroupText: "*과목코드 / 과목명"	,headerColspan: true	},
 		  	{id: "btnSearchGwamok"	,name: "검색"			,field: "btnSearchGwamok"	,maxWidth: 	50	,cssClass: "text-center",resizable: false	,sortable: false									,formatter: Slick.Formatters.ButtonSearch		,columnGroup: "과목"	,columnGroupText: "*과목코드 / 과목명"	,headerColspan: true	},
 		  	{id: "gwamokNm"			,name: "과목명"		,field: "gwamokNm"			,minWidth: 200	,cssClass: ""			,resizable: false	,sortable: false																					,columnGroup: "과목"	,columnGroupText: "*과목코드 / 과목명"	,headerColspan: true	},
@@ -382,7 +382,7 @@ var cadetCurriculumMng = {
 			if (item.stat != "C") return;
 
 			// 과목검색 버튼
-	    	if (args.cell == 6) {
+	    	if (args.cell == 5) {
 			  	if (e.getNativeEvent().target.classList.contains("btnSearch")) {
 			  		// 버튼 클릭인 경우는 전체 검색
 			  		cadetCurriculumMng.searchSubject01(item, "all");
@@ -571,13 +571,21 @@ var cadetCurriculumMng = {
 					cadetCurriculumMng.grid01.setActiveCell(activeRow, 1);
 					return false;
 				}
-				// 기수
-				if (items[i].gisu == null || items[i].gisu == 0) {
-					warningModal.show("확인", "기수를 입력 하십시오.");
+				// 훈련구분
+				if (items[i].hunryeonGb == null || items[i].hunryeonGb === "") {
+					warningModal.show("확인", "훈련구분을 선택 하십시오.");
 					cadetCurriculumMng.grid01.scrollRowIntoView(activeRow);
 					cadetCurriculumMng.grid01.setActiveCell(activeRow, 2);
 					return false;
 				}
+				// 기수
+				if (items[i].gisu == null || items[i].gisu == 0) {
+					warningModal.show("확인", "기수를 입력 하십시오.");
+					cadetCurriculumMng.grid01.scrollRowIntoView(activeRow);
+					cadetCurriculumMng.grid01.setActiveCell(activeRow, 3);
+					return false;
+				}
+				/*
 				// 훈련과정
 				if (items[i].hunryeonGwajeong == null || items[i].hunryeonGwajeong === "") {
 					warningModal.show("확인", "훈련과정을 선택 하십시오.");
@@ -585,18 +593,12 @@ var cadetCurriculumMng = {
 					cadetCurriculumMng.grid01.setActiveCell(activeRow, 3);
 					return false;
 				}
-				// 훈련구분
-				if (items[i].hunryeonGb == null || items[i].hunryeonGb === "") {
-					warningModal.show("확인", "훈련구분을 선택 하십시오.");
-					cadetCurriculumMng.grid01.scrollRowIntoView(activeRow);
-					cadetCurriculumMng.grid01.setActiveCell(activeRow, 4);
-					return false;
-				}
+				*/
 				// 과목코드
 				if (items[i].gwamokCd == null || items[i].gwamokCd.trim() === "") {
 					warningModal.show("확인", "과목을 선택 하십시오.");
 					cadetCurriculumMng.grid01.scrollRowIntoView(activeRow);
-					cadetCurriculumMng.grid01.setActiveCell(activeRow, 5);
+					cadetCurriculumMng.grid01.setActiveCell(activeRow, 4);
 					return false;
 				}
 				// 입력한 과목코드가 리스트에 존재하는지 확인
@@ -612,7 +614,7 @@ var cadetCurriculumMng = {
 					warningModal.show("확인", "이미 입력된 교육과목입니다.");
 					$("#warningModal").find(".confirm").off("click").on("click", function() {
 						cadetCurriculumMng.grid01.scrollRowIntoView(i);
-						cadetCurriculumMng.grid01.setActiveCell(i, 5);
+						cadetCurriculumMng.grid01.setActiveCell(i, 4);
 					});
 					return false;
 				}
