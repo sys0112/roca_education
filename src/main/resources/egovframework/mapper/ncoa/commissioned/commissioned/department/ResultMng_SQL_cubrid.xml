@@ -146,6 +146,12 @@
 					    UPDATE_PG = #{item.updatePg},
 					    UPDATE_IP = #{item.updateIp},
 		                RST_BYEONGGWA_CD = #{item.rstByeonggwaCd}
+		                JIMANG_CD1 = #{item.jimangCd1}
+		                JIMANG_CD2 = #{item.jimangCd2}
+		                JIMANG_CD3 = #{item.jimangCd3}
+		                JIMANG_CD4 = #{item.jimangCd4}
+		                JIMANG_CD5 = #{item.jimangCd5}
+		                JIMANG_CD6 = #{item.jimangCd6}
 		            where
 		                NYEONDO = #{item.nyeondo}
 	                	and GWAJEONG_GB = #{item.gwajeongGb}

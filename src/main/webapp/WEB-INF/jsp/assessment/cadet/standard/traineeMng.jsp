@@ -38,11 +38,14 @@
 					<select class="form-select form-select-sm" name="s_gwajeongGb" id="s_gwajeongGb" title="과정구분 선택"></select>
 				</div>
 				<div class="col-sm-auto">
-					<select class="form-select form-select-sm" name="s_hunryeonChasu" id="s_hunryeonChasu" title="훈련명 선택"></select>
+					<select class="form-select form-select-sm" name="s_hunryeonGb" id="s_hunryeonGb" title="훈련구분 선택"></select>
 				</div>
 				<div class="col-sm-auto">
-					<select class="form-select form-select-sm" name="s_hakgundanCd" id="s_hakgundanCd" title="학군단 선택"></select>
+					<select class="form-select form-select-sm" name="s_hunryeonChasu" id="s_hunryeonChasu" title="기수 선택"></select>
 				</div>
+				<!--<div class="col-sm-auto">
+					<select class="form-select form-select-sm" name="s_hakgundanCd" id="s_hakgundanCd" title="학군단 선택"></select>
+				</div>  -->
 				<div class="col-sm-auto">
 					<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnSelect01"><i class="bx bx-search"></i>조회</button>								
 				</div>
@@ -109,21 +112,29 @@ $(document).ready(function() {
 	    ,callbackFunc : function() {
 	    	// 훈련명 조회
 		    $('#assessmentTraineeMng').find('#s_hunryeonChasu').setCommonCodeList({
-		        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+		        url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
 		        ,valueField  : 'chasu'
-		        ,labelField  : 'hunryeonNm'
+		        ,labelField  : 'gisu'
 		        ,s_year      : $('#assessmentTraineeMng').find("#s_year").val()
 		        ,s_gwajeongGb: $('#assessmentTraineeMng').find("#s_gwajeongGb").val()
+		        ,optionLabel : "기수 선택"
 			});
-    	}
+   		}
+	});
+	
+	// 훈련구분
+    $('#assessmentTraineeMng').find('#s_hunryeonGb').setCommonCodeList({
+	     daeCd       : 'EE020'
+	    ,sayongYn	 : 'Y'
+	    ,optionLabel : "훈련구분 선택"
 	});
 	// 학군단 셀렉트 박스 설정
-    $('#assessmentTraineeMng').find('#s_hakgundanCd').setCommonCodeList({
-        url  : contextRoot + "/assessment/cadet/standard/traineeMng/selectHakgundanList.do"
-       ,code : 'hakgundanCd'
-       ,name : 'hakgundanNm'
-   ,optionLabel : "전체"
-   });
+    //$('#assessmentTraineeMng').find('#s_hakgundanCd').setCommonCodeList({
+    //    url  : contextRoot + "/assessment/cadet/standard/traineeMng/selectHakgundanList.do"
+    //   ,code : 'hakgundanCd'
+    //   ,name : 'hakgundanNm'
+   //,optionLabel : "전체"
+   //});
     
 	//---------------------------------------------------
 	// Form select 설정
@@ -146,22 +157,24 @@ $(document).ready(function() {
 	$('#assessmentTraineeMng').find("#s_year").on("change", function(e) {
 		// 훈련명 select 설정
 	    $('#assessmentTraineeMng').find('#s_hunryeonChasu').setCommonCodeList({
-	        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+	        url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
 	        ,valueField  : 'chasu'
-	        ,labelField  : 'hunryeonNm'
+	        ,labelField  : 'gisu'
 	        ,s_year      : $('#assessmentTraineeMng').find("#s_year").val()
 	        ,s_gwajeongGb: $('#assessmentTraineeMng').find("#s_gwajeongGb").val()
+	        ,optionLabel : "기수 선택"
 		});
 	});
 	// 검색조건: 과정구분 변경
 	$('#assessmentTraineeMng').find("#s_gwajeongGb").on("change", function(e) {
 		// 훈련명 select 설정
 	    $('#assessmentTraineeMng').find('#s_hunryeonChasu').setCommonCodeList({
-	        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+	        url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
 	        ,valueField  : 'chasu'
-	        ,labelField  : 'hunryeonNm'
+	        ,labelField  : 'gisu'
 	        ,s_year      : $('#assessmentTraineeMng').find("#s_year").val()
 	        ,s_gwajeongGb: $('#assessmentTraineeMng').find("#s_gwajeongGb").val()
+	        ,optionLabel : "기수 선택"
 		});
 	});
 

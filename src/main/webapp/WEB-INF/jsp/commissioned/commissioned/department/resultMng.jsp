@@ -51,7 +51,7 @@
 	<div class="card mb-1">
 		<div class="card-body" style="padding: 8px;">
 			<div class="row">
-				<div class="col-sm-4">
+				<div class="col-sm-5">
 					<div class="row align-items-center mb-2">
 						<div class="col-sm-6 d-flex">
 							<div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
@@ -64,7 +64,7 @@
 						</div>
 					</div>
 				</div>
-				<div class="col-sm-8">
+				<div class="col-sm-7">
 					<div class="row align-items-center mb-2">
 						<div class="col-sm-6 d-flex">
 							<div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
@@ -306,10 +306,10 @@ var commissionedResultMng = {
 			if (commissionedResultMng.grid01) commissionedResultMng.grid01.destroy();
 
 			commissionedResultMng.columns01 = [
-			  	{id: "byeonggwaNm"		,name: "구분"	,field: "byeonggwaNm"		,maxWidth:  100	,cssClass: "text-center"			,resizable: false	,sortable: false},
-			  	{id: "baejeongInwon"	,name: "배정"		,field: "baejeongInwon"	,minWidth: 60	,cssClass: "text-center"						,resizable: true	,sortable: false, columnGroup: "인원", columnGroupText: "인원",headerColspan: true},
-			  	{id: "hopeInwon"	,name: "1희망"		,field: "hopeInwon"	,minWidth: 60	,cssClass: "text-center",resizable: true	,sortable: false, columnGroup: "인원", columnGroupText: "인원",headerColspan: true},
-			  	{id: "rstInwon"	,name: "선정"		,field: "rstInwon"	,minWidth:  60	,cssClass: "text-center",resizable: true	,sortable: false, columnGroup: "인원", columnGroupText: "인원",headerColspan: true},
+			  	{id: "byeonggwaNm"		,name: "구분"	,field: "byeonggwaNm"		,maxWidth:  160	,cssClass: "text-center"			,resizable: true	,sortable: false},
+			  	{id: "baejeongInwon"	,name: "배정"		,field: "baejeongInwon"	,minWidth: 40	,cssClass: "text-center"						,resizable: true	,sortable: false, columnGroup: "인원", columnGroupText: "인원",headerColspan: true},
+			  	{id: "hopeInwon"	,name: "1희망"		,field: "hopeInwon"	,minWidth: 40	,cssClass: "text-center",resizable: true	,sortable: false, columnGroup: "인원", columnGroupText: "인원",headerColspan: true},
+			  	{id: "rstInwon"	,name: "선정"		,field: "rstInwon"	,minWidth:  40	,cssClass: "text-center",resizable: true	,sortable: false, columnGroup: "인원", columnGroupText: "인원",headerColspan: true},
 			];
 
 			// instantiate SlickGrid and SlickDataView
@@ -410,14 +410,14 @@ var commissionedResultMng = {
 			  	{id: "hakgundanNm"	,name: "소속"			,field: "hakgundanNm"		,minWidth:  100	,cssClass: "text-center",resizable: true	,sortable: false},
 			  	{id: "juJeongongNm"	,name: "전공학과명"	,field: "juJeongongNm"		,minWidth:  100	,cssClass: ""			,resizable: true	,sortable: false},
 			  	commissionedResultMng.checkboxSelector01.getColumnDefinition(),
-			  	{id: "rstByeonggwaCd",name: "배정병과"		,field: "rstByeonggwaCd"	,minWidth:  100	,cssClass: ""			,resizable: true	,sortable: false	,formatter: SelectFormatter	,dataSource: commissionedResultMng.rstByeonggwaCdList},
-			  	{id: "jechulYn"		,name: "제출"			,field: "jechulYn"			,minWidth:  60	,cssClass: ""			,resizable: true	,sortable: false	,formatter: Slick.Formatters.Checkmark,		editor: Slick.Editors.Checkbox},
-			  	{id: "jimangNm1"	,name: "1희망"		,field: "jimangNm1"			,minWidth:  60	,cssClass: ""			,resizable: true	,sortable: false},
-			  	{id: "jimangNm2"	,name: "2희망"		,field: "jimangNm2"			,minWidth:  60	,cssClass: ""			,resizable: true	,sortable: false},
-			  	{id: "jimangNm3"	,name: "3희망"		,field: "jimangNm3"			,minWidth:  60	,cssClass: ""			,resizable: true	,sortable: false},
-			  	{id: "jimangNm4"	,name: "4희망"		,field: "jimangNm4"			,minWidth:  60	,cssClass: ""			,resizable: true	,sortable: false},
-			  	{id: "jimangNm5"	,name: "5희망"		,field: "jimangNm5"			,minWidth:  60	,cssClass: ""			,resizable: true	,sortable: false},
-			  	{id: "jimangNm6"	,name: "6희망"		,field: "jimangNm6"			,minWidth:  60	,cssClass: ""			,resizable: true	,sortable: false},
+			  	{id: "rstByeonggwaCd",name: "배정병과"		,field: "rstByeonggwaCd"	,minWidth:  100	,cssClass: ""			,resizable: true	,sortable: false	,editor: SelectEditor	,formatter: SelectFormatter	,dataSource: commissionedResultMng.rstByeonggwaCdList},
+			  	{id: "jechulYn"		,name: "제출"			,field: "jechulYn"			,minWidth:  40	,cssClass: ""			,resizable: true	,sortable: false	,formatter: Slick.Formatters.Checkmark,		editor: Slick.Editors.Checkbox},
+			  	{id: "jimangCd1"	,name: "1희망"		,field: "jimangCd1"			,minWidth:  140	,cssClass: ""			,resizable: true	,sortable: false	,editor: SelectEditor	,formatter: SelectFormatter	,dataSource: commissionedResultMng.rstByeonggwaCdList},
+			  	{id: "jimangCd2"	,name: "2희망"		,field: "jimangCd2"			,minWidth:  140	,cssClass: ""			,resizable: true	,sortable: false	,editor: SelectEditor	,formatter: SelectFormatter	,dataSource: commissionedResultMng.rstByeonggwaCdList},
+			  	{id: "jimangCd3"	,name: "3희망"		,field: "jimangCd3"			,minWidth:  140	,cssClass: ""			,resizable: true	,sortable: false	,editor: SelectEditor	,formatter: SelectFormatter	,dataSource: commissionedResultMng.rstByeonggwaCdList},
+			  	{id: "jimangCd4"	,name: "4희망"		,field: "jimangCd4"			,minWidth:  140	,cssClass: ""			,resizable: true	,sortable: false	,editor: SelectEditor	,formatter: SelectFormatter	,dataSource: commissionedResultMng.rstByeonggwaCdList},
+			  	{id: "jimangCd5"	,name: "5희망"		,field: "jimangCd5"			,minWidth:  140	,cssClass: ""			,resizable: true	,sortable: false	,editor: SelectEditor	,formatter: SelectFormatter	,dataSource: commissionedResultMng.rstByeonggwaCdList},
+			  	{id: "jimangCd6"	,name: "6희망"		,field: "jimangCd6"			,minWidth:  140	,cssClass: ""			,resizable: true	,sortable: false	,editor: SelectEditor	,formatter: SelectFormatter	,dataSource: commissionedResultMng.rstByeonggwaCdList},
 			];
 
 			// instantiate SlickGrid and SlickDataView
