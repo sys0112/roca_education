@@ -25,6 +25,7 @@
 		      ,HAKNYEON
 		      ,W_DAEDAE_YN
 		      ,NYEONDO || '|' || GWAJEONG_GB || '|' || CHASU as S_VALUE
+		      ,GISU
 		  from AA_HUNRYEON_ILJEONG_M
 		 where 1 = 1
 		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
@@ -95,7 +96,8 @@
 					CHONG_START_DT,
 					CHONG_END_DT,
 					HAKNYEON,
-					W_DAEDAE_YN
+					W_DAEDAE_YN,
+					GISU
 				)
 				values
 				(
@@ -122,7 +124,8 @@
 					replace(#{item.chongStartDt}, '-', ''),
 					replace(#{item.chongEndDt}, '-', ''),
 					#{item.haknyeon},
-					#{item.wDaedaeYn}
+					#{item.wDaedaeYn},
+					#{item.gisu}
 				);
 			</if>
 			<if test='item.stat == "U"'>
@@ -146,6 +149,7 @@
 					, CHONG_END_DT = replace(#{item.chongEndDt}, '-', '')
 					, HAKNYEON = #{item.haknyeon}
 					, W_DAEDAE_YN = #{item.wDaedaeYn}
+					, GISU = #{item.gisu}
 				 where NYEONDO = #{item.nyeondo}
 				 and GWAJEONG_GB = #{item.gwajeongGb}
 				 and CHASU = #{item.chasu};

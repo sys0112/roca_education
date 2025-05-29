@@ -165,7 +165,7 @@ var cadetCreateTrainingSchedule = {
 		enableAddRow: false,
 		enableCellNavigation: true,
 		enableColumnReorder: false,
-		//forceFitColumns: true,
+		forceFitColumns: true,
 		rowHeight: 30,
 		headerHeight: headerHeight * 2,		// 헤더 높이 (멀티라인 헤더인 경우 headerHeight*2)
 		createPreHeaderPanel: true,		// 헤더 grouping 사용하는 경우 사용되는 패널
@@ -267,19 +267,20 @@ var cadetCreateTrainingSchedule = {
 		cadetCreateTrainingSchedule.columns01 = [
 		  	{id: "no"				,name: "No."									,field: "no"				,maxWidth:  40	,cssClass: "text-center",resizable: false	,sortable: false},
 		  	{id: "hunryeonGb"		,name: "*훈련구분"									,field: "hunryeonGb"		,minWidth: 120	,cssClass: ""			,resizable: true	,sortable: false	,editor: SelectEditor			,formatter: SelectFormatter	,dataSource: cadetCreateTrainingSchedule.hunryeonGbList	},
-		  	{id: "joGb"				,name: "*조구분"									,field: "joGb"				,minWidth:  80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: SelectEditor			,formatter: SelectFormatter	,dataSource: cadetCreateTrainingSchedule.joGbList	},
+		  	{id: "gisu"				,name: "*기수"									,field: "gisu"				,minWidth: 120	,cssClass: ""			,resizable: true	,sortable: false	,editor: Slick.Editors.Text},
+		  	//{id: "joGb"				,name: "*조구분"									,field: "joGb"				,minWidth:  80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: SelectEditor			,formatter: SelectFormatter	,dataSource: cadetCreateTrainingSchedule.joGbList	},
 		  	{id: "haknyeon"			,name: "학년"										,field: "haknyeon"			,minWidth:  80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: SelectEditor			,formatter: SelectFormatter	,dataSource: cadetCreateTrainingSchedule.haknyeonList	},
-		  	{id: "hunryeonNm"		,name: "훈련일정명"								,field: "hunryeonNm"		,minWidth: 200	,cssClass: ""			,resizable: true	,sortable: false	,editor: Slick.Editors.Text},
+		  	//{id: "hunryeonNm"		,name: "훈련일정명"								,field: "hunryeonNm"		,minWidth: 200	,cssClass: ""			,resizable: true	,sortable: false	,editor: Slick.Editors.Text},
 		  	{id: "startDt"			,name: "*시작일자"									,field: "startDt"			,minWidth: 100	,cssClass: "text-center",resizable: false	,sortable: false	,editor: Slick.Editors.Flatpickr,columnGroup: "훈련기간"	,columnGroupText: "훈련기간"		,headerColspan: true},
 		  	{id: "endDt"			,name: "*종료일자"									,field: "endDt"				,minWidth: 100	,cssClass: "text-center",resizable: false	,sortable: false	,editor: Slick.Editors.Flatpickr,columnGroup: "훈련기간"	,columnGroupText: "훈련기간"		,headerColspan: true},
 		  	{id: "inputStartDt"		,name: "*시작일자"									,field: "inputStartDt"		,minWidth: 100	,cssClass: "text-center",resizable: false	,sortable: false	,editor: Slick.Editors.Flatpickr,columnGroup: "입력기간"	,columnGroupText: "대상자 입력기간"	,headerColspan: true},
 		  	{id: "inputEndDt"		,name: "*종료일자"									,field: "inputEndDt"		,minWidth: 100	,cssClass: "text-center",resizable: false	,sortable: false	,editor: Slick.Editors.Flatpickr,columnGroup: "입력기간"	,columnGroupText: "대상자 입력기간"	,headerColspan: true},
 		  	{id: "jusu"				,name: "<center>훈련기간<br>(주)</center>"			,field: "jusu"				,minWidth:  80	,cssClass: "text-center",resizable: true	,sortable: false},
-		  	{id: "hunryeonGwajeong"	,name: "*훈련과정"									,field: "hunryeonGwajeong"	,minWidth: 150	,cssClass: ""			,resizable: true	,sortable: false	,editor: SelectEditor			,formatter: SelectFormatter	,dataSource: cadetCreateTrainingSchedule.hunryeonGwajeongList	},
-		  	{id: "chongInputYn"		,name: "입력가능"									,field: "chongInputYn"		,minWidth:  80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Checkbox	,formatter: Slick.Formatters.Checkbox	,columnGroup: "총기번호"	,columnGroupText: "총기번호 입력설정 및 기간"		,headerColspan: true},
-		  	{id: "chongStartDt"		,name: "시작일자"									,field: "chongStartDt"		,minWidth: 100	,cssClass: "text-center",resizable: false	,sortable: false	,editor: Slick.Editors.Flatpickr										,columnGroup: "총기번호"	,columnGroupText: "총기번호 입력설정 및 기간"		,headerColspan: true},
-		  	{id: "chongEndDt"		,name: "종료일자"									,field: "chongEndDt"		,minWidth: 100	,cssClass: "text-center",resizable: false	,sortable: false	,editor: Slick.Editors.Flatpickr										,columnGroup: "총기번호"	,columnGroupText: "총기번호 입력설정 및 기간"		,headerColspan: true},
-		  	{id: "wDaedaeYn"		,name: "<center>여후보생<br>대대<br>편성여부</center>",field: "wDaedaeYn"			,minWidth:  80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Checkbox	,formatter: Slick.Formatters.Checkbox},
+		  	//{id: "hunryeonGwajeong"	,name: "*훈련과정"									,field: "hunryeonGwajeong"	,minWidth: 150	,cssClass: ""			,resizable: true	,sortable: false	,editor: SelectEditor			,formatter: SelectFormatter	,dataSource: cadetCreateTrainingSchedule.hunryeonGwajeongList	},
+		  	//{id: "chongInputYn"		,name: "입력가능"									,field: "chongInputYn"		,minWidth:  80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Checkbox	,formatter: Slick.Formatters.Checkbox	,columnGroup: "총기번호"	,columnGroupText: "총기번호 입력설정 및 기간"		,headerColspan: true},
+		  	//{id: "chongStartDt"		,name: "시작일자"									,field: "chongStartDt"		,minWidth: 100	,cssClass: "text-center",resizable: false	,sortable: false	,editor: Slick.Editors.Flatpickr										,columnGroup: "총기번호"	,columnGroupText: "총기번호 입력설정 및 기간"		,headerColspan: true},
+		  	//{id: "chongEndDt"		,name: "종료일자"									,field: "chongEndDt"		,minWidth: 100	,cssClass: "text-center",resizable: false	,sortable: false	,editor: Slick.Editors.Flatpickr										,columnGroup: "총기번호"	,columnGroupText: "총기번호 입력설정 및 기간"		,headerColspan: true},
+		  	//{id: "wDaedaeYn"		,name: "<center>여후보생<br>대대<br>편성여부</center>",field: "wDaedaeYn"			,minWidth:  80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Checkbox	,formatter: Slick.Formatters.Checkbox},
 		  	{id: "bigo"				,name: "비고"										,field: "bigo"				,minWidth: 200	,cssClass: ""			,resizable: true	,sortable: false	,editor: Slick.Editors.Text},
 		];
 
@@ -548,6 +549,7 @@ var cadetCreateTrainingSchedule = {
 					cadetCreateTrainingSchedule.grid01.setActiveCell(activeRow, 1);
 					return false;
 				}
+				/*
 				// 조구분
 				if (items[i].joGb == null || items[i].joGb === "") {
 					warningModal.show("확인", "조구분을 선택 하십시오.");
@@ -562,25 +564,33 @@ var cadetCreateTrainingSchedule = {
 					cadetCreateTrainingSchedule.grid01.setActiveCell(activeRow, 10);
 					return false;
 				}
+				*/
+				// 기수
+				if (items[i].gisu == null || items[i].gisu === "") {
+					warningModal.show("확인", "기수를 입력하십시오.");
+					cadetCreateTrainingSchedule.grid01.scrollRowIntoView(activeRow);
+					cadetCreateTrainingSchedule.grid01.setActiveCell(activeRow, 2);
+					return false;
+				}
 				// 시작일자
 				if (items[i].startDt == null || items[i].startDt.trim() === "") {
 					warningModal.show("확인", "시작일자를 입력 하십시오.");
 					cadetCreateTrainingSchedule.grid01.scrollRowIntoView(activeRow);
-					cadetCreateTrainingSchedule.grid01.setActiveCell(activeRow, 5);
+					cadetCreateTrainingSchedule.grid01.setActiveCell(activeRow, 4);
 					return false;
 				}
 				// 종료일자
 				if (items[i].endDt == null || items[i].endDt.trim() === "") {
 					warningModal.show("확인", "종료일자를 입력 하십시오.");
 					cadetCreateTrainingSchedule.grid01.scrollRowIntoView(activeRow);
-					cadetCreateTrainingSchedule.grid01.setActiveCell(activeRow, 6);
+					cadetCreateTrainingSchedule.grid01.setActiveCell(activeRow, 5);
 					return false;
 				}
 				// 시작일자 > 종료일자 체크
 				if (items[i].startDt.replace(/-/g, "") > items[i].endDt.replace(/-/g, "")) {
 					warningModal.show("확인", "시작일자가 종료일자보다 클 수 없습니다.");
 					cadetCreateTrainingSchedule.grid01.scrollRowIntoView(activeRow);
-					cadetCreateTrainingSchedule.grid01.setActiveCell(activeRow, 6);
+					cadetCreateTrainingSchedule.grid01.setActiveCell(activeRow, 5);
 					return false;
 				}
 				
@@ -588,24 +598,25 @@ var cadetCreateTrainingSchedule = {
 				if (items[i].inputStartDt == null || items[i].inputStartDt.trim() === "") {
 					warningModal.show("확인", "시작일자를 입력 하십시오.");
 					cadetCreateTrainingSchedule.grid01.scrollRowIntoView(activeRow);
-					cadetCreateTrainingSchedule.grid01.setActiveCell(activeRow, 7);
+					cadetCreateTrainingSchedule.grid01.setActiveCell(activeRow, 6);
 					return false;
 				}
 				// 훈련대상자 입력기간 종료일자
 				if (items[i].inputEndDt == null || items[i].inputEndDt.trim() === "") {
 					warningModal.show("확인", "종료일자를 입력 하십시오.");
 					cadetCreateTrainingSchedule.grid01.scrollRowIntoView(activeRow);
-					cadetCreateTrainingSchedule.grid01.setActiveCell(activeRow, 8);
+					cadetCreateTrainingSchedule.grid01.setActiveCell(activeRow, 7);
 					return false;
 				}
 				// 훈련대상자 입력기간 시작일자 > 종료일자 체크
 				if (items[i].inputStartDt.replace(/-/g, "") > items[i].inputEndDt.replace(/-/g, "")) {
 					warningModal.show("확인", "시작일자가 종료일자보다 클 수 없습니다.");
 					cadetCreateTrainingSchedule.grid01.scrollRowIntoView(activeRow);
-					cadetCreateTrainingSchedule.grid01.setActiveCell(activeRow, 8);
+					cadetCreateTrainingSchedule.grid01.setActiveCell(activeRow, 7);
 					return false;
 				}
 
+				/*
 				// 총기번호 입력가능 'Y'인 경우
 				if (items[i].chongInputYn == "Y") {
 					// 총번 입력 시작일자
@@ -630,6 +641,8 @@ var cadetCreateTrainingSchedule = {
 						return false;
 					}
 				}
+				*/
+				
 				data.push(items[i]);
 			}
 		}

@@ -27,8 +27,8 @@
 							</div>
 							<div class="row mb-1">
 								<div class="col-sm-12">
-									<label for="s_chasuNm" class="form-label">훈련명</label>
-									<input type="text" class="form-control form-control-sm text-center" name="hunryeonNm" id="hunryeonNm" readonly />
+									<label for="s_chasuNm" class="form-label">기수</label>
+									<input type="text" class="form-control form-control-sm text-center" name="gisu" id="gisu" readonly />
 								</div>
 							</div>
 						</div>
