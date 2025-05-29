@@ -44,7 +44,7 @@
 			        </select>
 			      </div>
 			
-			      <!-- 성명/번호 -->
+			      <!-- 성명/번호
 			      <div class="col-auto">
 			        <div class="input-group input-group-sm">
 			          <input type="text" class="form-control text-center" name="s_sagwanNo" id="s_sagwanNo" placeholder="성명/번호" />
@@ -53,14 +53,14 @@
 			          </button>
 			          <input type="text" class="form-control text-center" name="s_kname" id="s_kname" placeholder="이름" />
 			        </div>
-			      </div>
+			      </div> -->
 			
-			      <!-- 훈련명 -->
+			      <!-- 훈련명 
 			      <div class="col-auto">
 			        <select class="form-select form-select-sm" name="s_hunryeonChasu" id="s_hunryeonChasu" title="훈련명 선택">
 			          <option>훈련명</option>
 			        </select>
-			      </div>
+			      </div> -->
 			
 			      <!-- 처리상태 -->
 			      <div class="col-auto">
@@ -83,22 +83,23 @@
 	<!-- 리스트 영역 -->
 	<div class="card mb-1">
 		<div class="card-body" style="padding: 8px;">
+			<div class="row align-items-center mb-2">
+				<div class="col-sm-3 d-flex">
+					<div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
+					<div class="ms-1">성적이의제기 현황</div>
+				</div>
+				<div class="col-sm-2 text-end ms-auto" id="rowCnt01" style="margin-right: 25px;">총 0 건</div>
+			
+				<div class="row align-items-center mb-2">
+					<div class="col-sm d-flex" id="assessmentGradeInquiry-myContainer01">
+						<div id="assessmentGradeInquiry-myGrid01" class="slick-container alpine-theme" ></div>
+					</div>
+				</div>
+			</div>
+				<!-- 그리드와 동기화할 폼 영역 -->
 			<div class="row">
-				<div class="col-sm-5">
-					<div class="row align-items-center mb-2">
-						<div class="col-sm-3 d-flex">
-							<div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
-							<div class="ms-1">성적이의제기 현황</div>
-						</div>
-						<div class="col-sm-2 text-end" id="rowCnt01">총 0 건</div>
-					</div>
-					<div class="row align-items-center mb-2">
-						<div class="col-sm d-flex" id="assessmentGradeInquiry-myContainer01">
-							<div id="assessmentGradeInquiry-myGrid01" class="slick-container alpine-theme"></div>
-						</div>
-					</div>
-					<!-- 그리드와 동기화할 폼 영역 -->
-					<div class="row" id="detailArea">
+			  <div class="col-sm-6">
+				<div class="row" id="detailArea">
 						<div class="row align-items-center">
 							<div class="col-sm-auto d-flex mb-2">
 								<div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
@@ -182,18 +183,31 @@
 						</div>
 					</div>
 				</div>
-				<div class="col-sm-7">
+					
+					
+				<div class="col-sm-6">
 					<div class="row align-items-center mb-2">
 						<div class="col-sm-6 d-flex">
 							<div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
 							<div class="ms-1">성적이의제기 처리결과</div>
 						</div>
 					    <div class="col-sm-6 text-end">
-					       <button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnSave02" style="white-space: nowrap;"><i class="bx bx-save"></i> 저장</button>		
+					       <button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnSave02" style="white-space: nowrap; margin-right: 22px;"><i class="bx bx-save"></i> 저장</button>		
 					    </div>
 					</div>
+					
+					<div style="color: red; padding: 6px; margin-bottom: 8px; font-size: 14px; width: 100%; margin-right: 0px;">
+						  ※ 담당교관이 ‘정정필요’로 처리할 경우 반드시 정정점수가 입력되어야 하며,  
+						  평가실 최종 확인 후 ‘정정완료’ 또는 ‘정정없음’으로 처리됩니다.
+					</div>
+					
+					<!--<div style="border: 1px solid #ced4da; color: red; padding: 6px; margin-bottom: 8px; font-size: 14px; width: 100%; margin-right: 0px;">
+						  ※ 담당교관이 ‘정정필요’로 처리할 경우 반드시 정정점수가 입력되어야 하며,  
+						  평가실 최종 확인 후 ‘정정완료’ 또는 ‘정정없음’으로 처리됩니다.
+					</div> -->
+
 					<div class="row" style="padding-right: 0px; padding-bottom: 0px;">
-							<form class="col-sm" name="detailForm" id="detailForm" style="padding-right: 0px;">
+							<form class="col-12" name="detailForm" id="detailForm" style="padding-right: 0px; width: 755px;">
 								<input type="hidden" name="id" id="id" />
 								<input type="hidden" name="stat" id="stat" />
 								<!-- SQL 모든 컬럼 존재해야 함 -->
@@ -226,14 +240,14 @@
 									<tr>
 										<td class="table-primary">처리내용</td>
 										<td colspan="5">
-											<input class="form-control form-control-sm" name="jeongjeongNaeyong" id="jeongjeongNaeyong" onChange="assessmentGradeInquiry.formDataToGrid();" />
+											<textarea class="form-control form-control-sm" name="jeongjeongNaeyong" id="jeongjeongNaeyong" onChange="assessmentGradeInquiry.formDataToGrid();" style="height: 150px;"></textarea>
 										</td>
 									</tr>
 								</table>
 							</form>
 						</div>
-				</div>
-			</div>
+					</div>
+			   </div>
 		</div>
 	</div>		
 </div>
@@ -309,6 +323,19 @@ $(document).ready(function() {
 	$('#assessmentGradeInquiry').find('#s_jeongjeongGb').setCommonCodeList({
 	     daeCd  	 : 'AA150'
 	    ,sayongYn 	 : "Y"
+	});
+	
+	$('input[name="jeongjeongGbS"]').on('change', function () {
+	    const selectedValue = $('input[name="jeongjeongGbS"]:checked').val();
+	    
+
+	    if (selectedValue === "03") {
+	        $('#aftJeomsu1').prop('readonly', true);
+	        $('#jeongjeongNaeyong').prop('readonly', true);
+	    } else {
+	        $('#aftJeomsu1').prop('readonly', false);
+	        $('#jeongjeongNaeyong').prop('readonly', false);
+	    }
 	});
 
 	
@@ -498,7 +525,12 @@ var assessmentGradeInquiry = {
 		var ajaxOption = {
 				url : contextRoot + "/assessment/trainee/grade/selectGradeInquiryList.do",
 				data : {
-
+					s_year			: $('#assessmentGradeInquiry').find("#s_year").val(),
+					s_gwajeongGb	: $('#assessmentGradeInquiry').find("#s_gwajeongGb").val(),
+					s_hunryeonChasu	: $('#assessmentGradeInquiry').find("#s_hunryeonChasu").val(),
+					s_jeongjeongGb  : $('#assessmentGradeInquiry').find("#s_jeongjeongGb").val(),
+					adminYn			: "${LoginUserVO.assessmentAdminYn}",
+					userId			: "${LoginUserVO.userId}",
 				},
 				success : assessmentGradeInquiry.selectListCallback01
 			};
@@ -534,6 +566,13 @@ var assessmentGradeInquiry = {
 	dataSave02 : function() {
 		
 	var item = assessmentGradeInquiry.selectedItem;
+	
+	// 처리결과
+	if (item == null || item === "") {
+			warningModal.show("확인", "저장할 내역이 없습니다.");
+		
+		return false;
+	}
 		
 		item.jeongjeongGbS = $('input[name="jeongjeongGbS"]:checked').val(); // 처리결과
 		item.aftJeomsu1 = $('#aftJeomsu1').val();                             // 정정점수
@@ -556,10 +595,11 @@ var assessmentGradeInquiry = {
 		//	return;
 		//}
 		
+		
+		
+		
 		confirmModal.show("저장확인", "변경사항을 저장 하시겠습니까?");
-		
-		
-		
+		$("#confirmModal").find(".confirm").off("click").on("click", function() {
 	    
 		var ajaxOption = {
 				url : contextRoot + "/assessment/trainee/grade/updateGradeInquiry.do",
@@ -567,11 +607,21 @@ var assessmentGradeInquiry = {
 				success : assessmentGradeInquiry.saveCallback02
 			};
 			ajaxRequest(ajaxOption);
+		});
 	},
 	saveCallback02 : function(responseData) {
+		var activeRow01 = assessmentGradeInquiry.grid01.activeRow;
 		
 		if (responseData.resultCode == "0") {
 			alertModal.show("확인", responseData.resultMsg);
+			// 저장 성공이므로 재조회
+			setTimeout(function() {
+				assessmentGradeInquiry.selectList01(assessmentGradeInquiry.grid01.data.items[activeRow01]);
+			}, 200);
+			//setTimeout(function() {
+			//	assessmentRegisterTaskInstructor.selectList03(assessmentRegisterTaskInstructor.grid01.data.items[activeRow01]);
+			//}, 300);
+			
 		} else {
 			dangerModal.show("확인", responseData.resultMsg);
 		}
@@ -582,19 +632,14 @@ var assessmentGradeInquiry = {
 		
 		var item = assessmentGradeInquiry.selectedItem;
 		
+		
 		const jeongjeongGbS = $('input[name="jeongjeongGbS"]:checked').val(); // 처리결과
 		const aftJeomsu1 = $('#aftJeomsu1').val();                             // 정정점수
 		const jeongjeongNaeyong = $('#jeongjeongNaeyong').val();             // 처리내용
 		
 		console.log(jeongjeongGbS, aftJeomsu1, jeongjeongNaeyong);
 		
-		// 처리결과
-		if (item == null || item === "") {
-				warningModal.show("확인", "저장할 내역이 없습니다.");
-			
-			return false;
-		}
-		
+
 		
 		// 처리결과
 		if (jeongjeongGbS == null || jeongjeongGbS === "") {
@@ -606,20 +651,40 @@ var assessmentGradeInquiry = {
 			return false;
 		}
 		
-		// 처리내용
-		if (jeongjeongNaeyong == null || jeongjeongNaeyong === "") {
-				warningModal.show("확인", "처리내용 입력하세요.");
+		// 처리결과
+		if (jeongjeongGbS === "03" || jeongjeongGbS === "04") {
+				warningModal.show("확인", "수정 대상이 아닙니다.");
 				$("#warningModal").find(".confirm").off("click").on("click", function() {
-					$('#assessmentGradeInquiry').find('#detailForm').find('#jeongjeongNaeyong').focus();
+					$('#assessmentGradeInquiry').find('#detailForm').find('#jeongjeongGbS').focus();
 				});
 			
 			return false;
 		}
 		
-		
-		if (jeongjeongGbS == "02" || jeongjeongGbS === "04") {
+
+		// 처리내용
+		if (jeongjeongGbS == "02" || jeongjeongGbS == "01") {
+
+			if (jeongjeongNaeyong == null || jeongjeongNaeyong === "") {
+					warningModal.show("확인", "처리내용 입력하세요.");
+					$("#warningModal").find(".confirm").off("click").on("click", function() {
+						$('#assessmentGradeInquiry').find('#detailForm').find('#jeongjeongNaeyong').focus();
+					});
+				
+					return false;
+			}
+			
 			if (aftJeomsu1 == "" || aftJeomsu1 === 0) {
 				warningModal.show("확인", "(변경) 정정 점수를 입력하세요.");
+				$("#warningModal").find(".confirm").off("click").on("click", function() {
+					$('#assessmentGradeInquiry').find('#detailForm').find('#aftJeomsu1').focus();
+				});
+				return false;
+			}
+			
+			
+			if (item.orgBaejeom < aftJeomsu1) {
+				warningModal.show("해당 세부과제의 배점을 초과할 수 없습니다. 세부과제 배점:", item.orgBaejeom);
 				$("#warningModal").find(".confirm").off("click").on("click", function() {
 					$('#assessmentGradeInquiry').find('#detailForm').find('#aftJeomsu1').focus();
 				});

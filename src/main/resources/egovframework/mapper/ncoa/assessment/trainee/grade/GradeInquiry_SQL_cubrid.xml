@@ -57,18 +57,19 @@
 			   and JJ.GWAMOK_CD = SB.GWAMOK_CD
 			   and JJ.GWAJE_CD = SB.GWAJE_CD
 			   and JJ.SEBU_GWAJE_CD = SB.SEBU_GWAJE_CD
-			   and exists (select *
+			   and ((exists (select *
 			   				   from AA_GWAJE_GYOGWAN_M Z
 			   				  where 1 = 1
 			   				    and Z.NYEONDO = JJ.NYEONDO
 			   				    and Z.GWAJEONG_GB = JJ.GWAJEONG_GB
 			   				    and Z.CHASU = JJ.CHASU
 			   				    and Z.GWAMOK_CD = JJ.GWAMOK_CD
-							    and decode(Z.SODAE_CD, '00000000', HD.PS_DAEDAE, substr(Z.SODAE_CD, 1, 2) || '000000') = HD.PS_DAEDAE
-			                    and decode(Z.GWAJE_CD, '00', JJ.GWAJE_CD, Z.GWAJE_CD) = JJ.GWAJE_CD
-			                    and decode(Z.SEBU_GWAJE_CD, '00000', JJ.SEBU_GWAJE_CD, Z.SEBU_GWAJE_CD) = JJ.SEBU_GWAJE_CD
-			                    and JJ.NYEONDO = '2022')
-			order by SINCHEONG_DT, GYOBEON;
+			   				    and decode(Z.SODAE_CD, '00000000', HD.PS_DAEDAE, substr(Z.SODAE_CD, 1, 2) || '000000') = HD.PS_DAEDAE
+                    			and decode(Z.GWAJE_CD, '00', JJ.GWAJE_CD, Z.GWAJE_CD) = JJ.GWAJE_CD
+                    			and decode(Z.SEBU_GWAJE_CD, '00000', JJ.SEBU_GWAJE_CD, Z.SEBU_GWAJE_CD) = JJ.SEBU_GWAJE_CD
+			                    )))
+			         and JJ.JEONGJEONG_GB = #{s_jeongjeongGb}
+			         LIMIT 50;
 	</select>
 	
 	<update id="updateGradeInquiry" parameterType="map">
@@ -90,6 +91,19 @@
 			   and GWAJE_CD = #{gwajeCd}
 			   and SEBU_GWAJE_CD = #{sebuGwajeCd}
 			   and HAKBEON = #{hakbeon};
+	</update>
+		
+		
+	<update id="updateGradeInquiry22222" parameterType="map">
+			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+			and JJ.GWAJEONG_GB = #{s_gwajeongGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
+			and JJ.CHASU = #{s_hunryeonChasu}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jeongjeongGb)">
+			and JJ.JEONGJEONG_GB = #{s_jeongjeongGb}
+		</if>
 	</update>
 		
 	

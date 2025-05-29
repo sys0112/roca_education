@@ -36,4 +36,3 @@ ON AA_SEBUGWAJE_M (  NYEONDO,   GWAJEONG_GB,   CHASU,   GWAMOK_CD,   GWAJE_CD );
 
 CREATE INDEX idx_aa_jeongjeong_m_search
 ON aa_jeongjeong_m (  NYEONDO,   GWAJEONG_GB,   CHASU,   GWAMOK_CD,   GWAJE_CD );
-  
