@@ -38,7 +38,7 @@
 					<select class="form-select form-select-sm" name="s_gwajeongGb" id="s_gwajeongGb" title="과정구분 선택"></select> 
 				</div>
 				<div class="col-sm-auto">
-					<input type="text" class="form-control form-control-sm text-center only-num" placeholder="기수 입력..." name="s_gisu" id="s_gisu" title="기수 입력" />
+					<input type="text" class="form-control form-control-sm text-center" placeholder="기수 입력..." name="s_gisu" id="s_gisu" title="기수 입력" />
 				</div>
 				<div class="col-sm-auto">
 					<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnSelect01"><i class="bx bx-search"></i>조회</button>									
