@@ -39,7 +39,7 @@ public class StatusSubmitSubjectController {
 		// 메뉴정보
 		model.addAttribute("menuInfo", CommonUtil.convertMapToJson( paramMap.getMap() ));
 		
-		return "/assessment/assessment/grade/statusSubmitSubject";
+		return "/assessment/cadet/grade/statusSubmitSubject";
 	}
 	
 	

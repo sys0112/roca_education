@@ -37,10 +37,13 @@
 					<input type="number" size="4" maxlength="4" value="${SYSDATE.substring(0, 4)}" class="form-control form-control-sm text-center" name="s_year" id="s_year" title="연도 입력" />
 				</div>
 				<div class="col-sm-auto">
-					<select class="form-select form-select-sm" name="s_gwajeong_gb" id="s_gwajeong_gb" title="과정구분 선택"></select>
+					<select class="form-select form-select-sm" name="s_gwajeongGb" id="s_gwajeongGb" title="과정구분 선택"></select>
 				</div>
 				<div class="col-sm-auto">
-					<select class="form-select form-select-sm" name="s_hunryeon_chasu" id="s_hunryeon_chasu" title="훈련명 선택"></select>
+					<select class="form-select form-select-sm" name="s_hunryeonChasu" id="s_hunryeonChasu" title="훈련명 선택"></select>
+				</div>
+				<div class="col-sm-auto">
+					<select class="form-select form-select-sm" name="s_hunryeonGb" id="s_hunryeonGb" title="훈련구분 선택"></select>
 				</div>
 				<div class="col-sm-auto">
 					<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnSelect01"><i class="bx bx-search"></i>조회</button>							
@@ -150,43 +153,57 @@ $(document).ready(function() {
 	// 이벤트 핸들러
 	//---------------------------------------------------
 	
-	 $('#assessmentRegisterSubject').find("#s_year").on("change", function(e) {
-		// 훈련명 select 설정
-	    $('#assessmentRegisterSubject').find('#s_hunryeon_chasu').setCommonCodeList({
-	        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
-	        ,valueField  : 'chasu'
-	        ,labelField  : 'hunryeonNm'
-	        ,s_year      : $('#assessmentRegisterSubject').find("#s_year").val()
-	        ,s_gwajeongGb: $('#assessmentRegisterSubject').find("#s_gwajeong_gb").val()
-		});
-	});  
-	// 검색조건: 과정구분 변경
-	 $('#assessmentRegisterSubject').find("#s_gwajeong_gb").on("change", function(e) {
-		// 훈련명 select 설정
-	    $('#assessmentRegisterSubject').find('#s_hunryeon_chasu').setCommonCodeList({
-	        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
-	        ,valueField  : 'chasu'
-	        ,labelField  : 'hunryeonNm'
-	        ,s_year      : $('#assessmentRegisterSubject').find("#s_year").val()
-	        ,s_gwajeongGb: $('#assessmentRegisterSubject').find("#s_gwajeong_gb").val()
-		});
-	}); 
-	
-	$('#assessmentRegisterSubject').find('#s_gwajeong_gb').setCommonCodeList({
+	// 과정구분
+	$('#assessmentRegisterSubject').find('#s_gwajeongGb').setCommonCodeList({
 	     daeCd  	 : 'DC010'
 	    ,sayongYn 	 : "Y"
 	    ,item02		 : "Y"
-	     ,callbackFunc : function() {
+	    ,callbackFunc : function() {
 	    	// 훈련명 조회
-		    $('#assessmentRegisterSubject').find('#s_hunryeon_chasu').setCommonCodeList({
-		        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+		    $('#assessmentRegisterSubject').find('#s_hunryeonChasu').setCommonCodeList({
+		        url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
 		        ,valueField  : 'chasu'
-		        ,labelField  : 'hunryeonNm'
+		        ,labelField  : 'gisu'
 		        ,s_year      : $('#assessmentRegisterSubject').find("#s_year").val()
-		        ,s_gwajeongGb: $('#assessmentRegisterSubject').find("#s_gwajeong_gb").val()
+		        ,s_gwajeongGb: $('#assessmentRegisterSubject').find("#s_gwajeongGb").val()
+		        ,optionLabel : "기수 선택"
 			});
-   		} 
-	});  
+   		}
+	});
+	
+	// 훈련구분
+    $('#assessmentRegisterSubject').find('#s_hunryeonGb').setCommonCodeList({
+	     daeCd       : 'EE020'
+	    ,sayongYn	 : 'Y'
+	    ,optionLabel : "훈련구분 선택"
+	});
+	
+  //---------------------------------------------------
+	// 이벤트 핸들러
+	//---------------------------------------------------
+	$('#assessmentRegisterSubject').find("#s_year").on("change", function(e) {
+		// 훈련명 select 설정
+	    $('#assessmentRegisterSubject').find('#s_hunryeonChasu').setCommonCodeList({
+	        url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+	        ,valueField  : 'chasu'
+	        ,labelField  : 'gisu'
+	        ,s_year      : $('#assessmentRegisterSubject').find("#s_year").val()
+	        ,s_gwajeongGb: $('#assessmentRegisterSubject').find("#s_gwajeongGb").val()
+	        ,optionLabel : "기수 선택"
+		});
+	});
+	// 검색조건: 과정구분 변경
+	$('#assessmentRegisterSubject').find("#s_gwajeongGb").on("change", function(e) {
+		// 훈련명 select 설정
+	    $('#assessmentRegisterSubject').find('#s_hunryeonChasu').setCommonCodeList({
+	        url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+	        ,valueField  : 'chasu'
+	        ,labelField  : 'gisu'
+	        ,s_year      : $('#assessmentRegisterSubject').find("#s_year").val()
+	        ,s_gwajeongGb: $('#assessmentRegisterSubject').find("#s_gwajeongGb").val()
+	        ,optionLabel : "기수 선택"
+		});
+	});
 	
 	
 	// 조회
@@ -443,22 +460,22 @@ var assessmentRegisterSubject = {
 	selectList01 : function() {
 		
 		// ✅ 훈련명 유효성 검사 여기 추가!
-		var chasuVal = $('#assessmentRegisterSubject').find("select[name=s_hunryeon_chasu]").val();
+		var chasuVal = $('#assessmentRegisterSubject').find("select[name=s_hunryeonChasu]").val();
 		if (!chasuVal || chasuVal.trim() === "") {
 			warningModal.show("확인", "훈련 차수를 입력하세요.");
 			$("#warningModal").find(".confirm").off("click").on("click", function () {
-				$('#assessmentRegisterSubject').find("select[name=s_hunryeon_chasu]").focus();
+				$('#assessmentRegisterSubject').find("select[name=s_hunryeonChasu]").focus();
 			});
 			return;
 		}
 		
-		var chasu = $('#assessmentRegisterSubject').find("#s_hunryeon_chasu").val();
+		var chasu = $('#assessmentRegisterSubject').find("#s_hunryeonChasu").val();
 	    var ajaxOption = {
 	        url : contextRoot + "/assessment/cadet/standard/selectRegisterSubjectList.do",
 	        data : { 
 	        	chasu: chasu,
 	        	year: $('#assessmentRegisterSubject').find("#s_year").val(),
-	        	gwajeonggb: $('#assessmentRegisterSubject').find("#s_gwajeong_gb").val(),
+	        	gwajeonggb: $('#assessmentRegisterSubject').find("#s_gwajeongGb").val(),
 	        },
 	        success : function(responseData, resultList) {
 	            assessmentRegisterSubject.selectListCallback01(responseData, resultList);
@@ -474,7 +491,7 @@ var assessmentRegisterSubject = {
        
 	    assessmentRegisterSubject.data01 = resultList;
 	    
-	    const fixedGwajeongGb = $('#assessmentRegisterSubject').find('#s_gwajeong_gb').val();
+	    const fixedGwajeongGb = $('#assessmentRegisterSubject').find('#s_gwajeongGb').val();
 
 	    for (var i = 0; i < assessmentRegisterSubject.data01.length; i++) {
 
@@ -496,20 +513,20 @@ var assessmentRegisterSubject = {
 	},
 	
 	selectList02 : function() {
-		var chasuVal2 = $('#assessmentRegisterSubject').find("select[name=s_hunryeon_chasu]").val();
+		var chasuVal2 = $('#assessmentRegisterSubject').find("select[name=s_hunryeonChasu]").val();
 		if (!chasuVal2 || chasuVal2.trim() === "") {
 			warningModal.show("확인", "훈련 차수를 입력하세요.");
 			$("#warningModal").find(".confirm").off("click").on("click", function () {
-				$('#assessmentRegisterSubject').find("select[name=s_hunryeon_chasu]").focus();
+				$('#assessmentRegisterSubject').find("select[name=s_hunryeonChasu]").focus();
 			});
 			return;
 		}
 	    var ajaxOption2 = {
 	        url : contextRoot + "/assessment/cadet/standard/selectRegisterSubjectList2.do",
 	        data : { 
-	        	chasu: $('#assessmentRegisterSubject').find("#s_hunryeon_chasu").val(),
+	        	chasu: $('#assessmentRegisterSubject').find("#s_hunryeonChasu").val(),
 	        	year: $('#assessmentRegisterSubject').find("#s_year").val(),
-	        	gwajeonggb: $('#assessmentRegisterSubject').find("#s_gwajeong_gb").val(), 
+	        	gwajeonggb: $('#assessmentRegisterSubject').find("#s_gwajeongGb").val(), 
 	        	},
 	        success : assessmentRegisterSubject.selectListCallback02
 	    };
@@ -604,7 +621,7 @@ var assessmentRegisterSubject = {
 	//---------------------------------------------------
 	
 	sendList : function() {
-		const selectedChasu = $('#assessmentRegisterSubject').find("#s_hunryeon_chasu").val();
+		const selectedChasu = $('#assessmentRegisterSubject').find("#s_hunryeonChasu").val();
 
 	    // ✅ 조회 안 한 상태에서 전송 시도하면 경고
 	    if (assessmentRegisterSubject.lastSearchedChasu !== selectedChasu) {
@@ -644,11 +661,11 @@ var assessmentRegisterSubject = {
 			
 			
 			// ✅ 훈련명 유효성 검사 여기 추가!
-			var chasuVal = $('#assessmentRegisterSubject').find("select[name=s_hunryeon_chasu]").val();
+			var chasuVal = $('#assessmentRegisterSubject').find("select[name=s_hunryeonChasu]").val();
 			if (!chasuVal || chasuVal.trim() === "") {
 				warningModal.show("확인", "훈련 차수를 입력하세요.");
 				$("#warningModal").find(".confirm").off("click").on("click", function () {
-					$('#assessmentRegisterSubject').find("select[name=s_hunryeon_chasu]").focus();
+					$('#assessmentRegisterSubject').find("select[name=s_hunryeonChasu]").focus();
 				});
 				return;
 			}
@@ -676,8 +693,8 @@ var assessmentRegisterSubject = {
 					url : contextRoot + "/assessment/cadet/standard/sendRegisterSubjectList.do",
 					 data: {
 						    year: $('#assessmentRegisterSubject').find("#s_year").val(),
-						    gwajeonggb: $('#assessmentRegisterSubject').find("#s_gwajeong_gb").val(),
-						    chasu: $('#assessmentRegisterSubject').find("#s_hunryeon_chasu").val(),
+						    gwajeonggb: $('#assessmentRegisterSubject').find("#s_gwajeongGb").val(),
+						    chasu: $('#assessmentRegisterSubject').find("#s_hunryeonChasu").val(),
 					        row_GWAJEONG_GB: assessmentRegisterSubject.grid01.data.items[activeRow].gwajeongGb,
 					        row_CHASU: assessmentRegisterSubject.grid01.data.items[activeRow].chasu,
 					        row_GWAMOK_CD: assessmentRegisterSubject.grid01.data.items[activeRow].gwamokCd,
