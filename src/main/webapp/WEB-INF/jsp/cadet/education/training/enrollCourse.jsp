@@ -71,28 +71,38 @@
 				</div>
 			</div>
 			<div class="row align-items-center mb-1">
-				<div class="col-sm-6 justify-content-between d-flex">
+				<div class="col-sm-7 justify-content-between d-flex">
 					<div class="align-items-center d-flex">
 						<div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
 						<div class="ms-1">과정별 대상자 등록</div>
 					</div>
 					<div class="align-items-center text-end d-flex gap-2" id="searchSub">
 						<div>
+							<!--  
 							권역구분
+							-->
 						</div>
 						<div>
+							<!--  
 							<select class="form-select form-select-sm" name="s_gwonyeokGb" id="s_gwonyeokGb" title="권역구분 선택"></select>
+							-->
 						</div>
 						<div>
+							<!--  
 							학군단
+							-->
 						</div>
 						<div>
+							<!--  
 							<select class="form-select form-select-sm" name="s_hakgundanCd" id="s_hakgundanCd" title="학군단 선택"></select>
+							-->
 						</div>
 					</div>
 				</div>
 				<div class="col-sm-auto text-end">
+					<!--  
 					<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnBatch"><i class="bx bx-layer-plus"></i>일괄생성</button>
+					-->
 					<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnAdd02"><i class="bx bx-book-add"></i>신규</button>									
 					<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnDownloadForm"><i class="bx bx-download"></i>양식다운로드</button>
 					<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnUploadExcel"><i class="bx bx-upload"></i>엑셀업로드</button>
@@ -161,6 +171,7 @@ $(document).ready(function() {
 	    ,sayongYn	 : 'Y'
 	    ,optionLabel : "훈련구분 선택"
 	});
+	/*
 	// 권역구분
     $('#cadetEnrollCourse').find('#s_gwonyeokGb').setCommonCodeList({
 	     daeCd       : 'RA010'
@@ -188,6 +199,15 @@ $(document).ready(function() {
 	    	}
 	    }
 	});
+	*/
+
+	//---------------------------------------------------
+	// 그리드 SelectBox 목록 할당
+	//---------------------------------------------------
+	cadetEnrollCourse.sexCdList 			= ${sexCdList};				// 성별
+	cadetEnrollCourse.seonbalByeonggwaList 	= ${seonbalByeonggwaList};	// 선발병과
+	cadetEnrollCourse.hyeolaekTypeList 		= ${hyeolaekTypeList};		// 혈액형
+	cadetEnrollCourse.gunGbList 			= ${gunGbList};				// 군별
 
 	//---------------------------------------------------
 	// 전체 그리드 초기화
@@ -202,6 +222,7 @@ $(document).ready(function() {
 		// 전체 그리드 초기화
 		cadetEnrollCourse.initGridAll();
 		
+		/*
 		// 학군사관(111) 여부에 따라 서브 조회조건 Visible 처리
 		if ($('#cadetEnrollCourse').find('#s_gwajeongGb').val() == "111") {
 			$('#cadetEnrollCourse').find('#searchSub').removeClass("d-none");
@@ -209,7 +230,9 @@ $(document).ready(function() {
 			$('#cadetEnrollCourse').find('#searchSub').addClass("d-none");
 			$('#cadetEnrollCourse').find('#s_hakgundanCd').val("");
 		}
+		*/
 	});
+	/*
 	// 검색조건: 권역구분 변경
 	$('#cadetEnrollCourse').find('#s_gwonyeokGb').on("change", function(e) {
 		// 학군단 select 설정
@@ -226,6 +249,7 @@ $(document).ready(function() {
 		// 전체 그리드 초기화
 		cadetEnrollCourse.initGridAll();
 	});
+	*/
 
 	// 조회
 	$('#cadetEnrollCourse').find("#btnSelect01").on("click", function() {
@@ -255,11 +279,13 @@ $(document).ready(function() {
 		// 입력기간 확인 및 함수실행
 		cadetEnrollCourse.allowInputYn(cadetEnrollCourse.rowDelete02);
 	});
+	/*
 	// 일괄생성
 	$('#cadetEnrollCourse').find("#btnBatch").on("click", function() {
 		// 입력기간 확인 및 함수실행
 		cadetEnrollCourse.allowInputYn(cadetEnrollCourse.batch);
 	});
+	*/
 
 	//---------------------------------------------------
 	// 화면 오픈시 조회
@@ -300,24 +326,17 @@ var cadetEnrollCourse = {
 		enableAddRow: false,
 		enableCellNavigation: true,
 		enableColumnReorder: false,
-		forceFitColumns: true,
+		//forceFitColumns: true,
 		rowHeight: 30,
 		headerHeight: headerHeight,		// 헤더 높이 (멀티라인 헤더인 경우 headerHeight*2)
 		createPreHeaderPanel: true,		// 헤더 grouping 사용하는 경우 사용되는 패널
 	},
 	// 체크박스 행 선택기 할당 변수
 	checkboxSelector02 : null,
-	// 그리드 SelectBox 목록 저장할 변수
-	dsIpgyoYnList : [
-		{"code": "Y", "name": "입교"},
-		{"code": "N", "name": "미입교"},
-	],
-	bigoList : [
-		{"code": "", "name": ""},
-		{"code": "1", "name": "임관유예자"},
-		{"code": "2", "name": "유급자"},
-		{"code": "3", "name": "4-2휴학자"},
-	],
+	sexCdList : [],
+	seonbalByeonggwaList : [],
+	hyeolaekTypeList : [],
+	gunGbList : [],
 
 	//---------------------------------------------------
 	// 헤더 Grouping 함수
@@ -410,12 +429,12 @@ var cadetEnrollCourse = {
 
 		cadetEnrollCourse.columns01 = [
 		  	{id: "no"					,name: "No."		,field: "no"				,maxWidth:  40	,cssClass: "text-center",resizable: false	,sortable: false},
-		  	{id: "joGbNm"				,name: "조구분"		,field: "joGbNm"			,minWidth:  60	,cssClass: "text-center",resizable: true	,sortable: false},
-		  	{id: "hunryeonNm"			,name: "훈련명"		,field: "hunryeonNm"		,minWidth: 300	,cssClass: ""			,resizable: true	,sortable: false},
+		  	//{id: "joGbNm"				,name: "조구분"		,field: "joGbNm"			,minWidth:  60	,cssClass: "text-center",resizable: true	,sortable: false},
+		  	{id: "gisu"					,name: "기수"			,field: "gisu"				,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false},
 		  	{id: "startDt"				,name: "훈련시작일자"	,field: "startDt"			,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false},
 		  	{id: "endDt"				,name: "훈련종료일자"	,field: "endDt"				,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false},
 		  	{id: "jusu"					,name: "훈련기간(주)"	,field: "jusu"				,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false},
-		  	{id: "hunryeonGwajeongNm"	,name: "훈련과정"		,field: "hunryeonGwajeongNm",minWidth: 150	,cssClass: "text-center",resizable: true	,sortable: false},
+		  	//{id: "hunryeonGwajeongNm"	,name: "훈련과정"		,field: "hunryeonGwajeongNm",minWidth: 150	,cssClass: "text-center",resizable: true	,sortable: false},
 		  	{id: "bigo"					,name: "비고"			,field: "bigo"				,minWidth: 300	,cssClass: ""			,resizable: true	,sortable: false},
 		];
 
@@ -514,20 +533,53 @@ var cadetEnrollCourse = {
 
 		cadetEnrollCourse.columns02 = [
 			cadetEnrollCourse.checkboxSelector02.getColumnDefinition(),
-		  	{id: "no"			,name: "No."							,field: "no"			,maxWidth:  40	,cssClass: "text-center",resizable: false	,sortable: false},
-		  	{id: "gisu"			,name: "기수"								,field: "gisu"			,minWidth:  60	,cssClass: "text-center",resizable: true	,sortable: false},
-		  	{id: "sagwanNo"		,name: "후보생번호"						,field: "sagwanNo"		,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Text						,columnGroup: "*후보생번호"	,columnGroupText: "*후보생번호"	,headerColspan: true	},
-		  	{id: "btnSearch"	,name: "검색"								,field: "btnSearch"		,maxWidth: 	50	,cssClass: "text-center",resizable: false	,sortable: false	,formatter: Slick.Formatters.ButtonSearch		,columnGroup: "*후보생번호"	,columnGroupText: "*후보생번호"	,headerColspan: true	},
-		  	{id: "kname"		,name: "성명"								,field: "kname"			,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false},
-		  	{id: "hakgwaNm"		,name: "학과(전공)"						,field: "hakgwaNm"		,minWidth: 200	,cssClass: ""			,resizable: true	,sortable: false},
-		  	{id: "haknyeon"		,name: "학년"								,field: "haknyeon"		,minWidth:  60	,cssClass: "text-center",resizable: true	,sortable: false},
-		  	{id: "birthDt"		,name: "생년월일"							,field: "birthDt"		,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false},
-		  	{id: "sexNm"		,name: "성별"								,field: "sexNm"			,minWidth:  60	,cssClass: "text-center",resizable: true	,sortable: false},
-		  	{id: "dsIpgyoYn"	,name: "*입교여부"							,field: "dsIpgyoYn"		,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false	,editor: SelectEditor		,formatter: SelectFormatter	,dataSource: cadetEnrollCourse.dsIpgyoYnList},
-		  	{id: "dsSayu"		,name: "미입교사유"						,field: "dsSayu"		,minWidth: 200	,cssClass: ""			,resizable: true	,sortable: false	,editor: Slick.Editors.Text},
-		  	{id: "bigo"			,name: "비고"								,field: "bigo"			,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false	,editor: SelectEditor		,formatter: SelectFormatter	,dataSource: cadetEnrollCourse.bigoList},
-		  	{id: "witakYn"		,name: "<center>해외<br>교환학생</center>"	,field: "witakYn"		,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Checkbox	,formatter: Slick.Formatters.Checkbox},
-		  	{id: "gwamokIsuYn"	,name: "<center>과목<br>미이수자</center>"	,field: "gwamokIsuYn"	,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Checkbox	,formatter: Slick.Formatters.Checkbox},
+		  	{id: "yeonbeon"				,name: "연번"			,field: "yeonbeon"			,minWidth: 60	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Text},
+		  	{id: "buyeoGunbeon"			,name: "부여군번"		,field: "buyeoGunbeon"		,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Text},
+		  	{id: "imgwanGb"				,name: "임관구분"		,field: "imgwanGb"			,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Text},
+		  	{id: "seonbalGisu"			,name: "선발기수"		,field: "seonbalGisu"		,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Text},
+		  	{id: "suheomNo"				,name: "수험번호"		,field: "suheomNo"			,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Text},
+		  	{id: "gwonyeokNm"			,name: "권역"			,field: "gwonyeokNm"		,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Text},
+		  	{id: "mojipBudae"			,name: "모집부대"		,field: "mojipBudae"		,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Text},
+		  	{id: "kname"				,name: "성명"			,field: "kname"				,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Text},
+		  	{id: "sexCd"				,name: "성별"			,field: "sexCd"				,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: SelectEditor		,formatter: SelectFormatter	,dataSource: cadetEnrollCourse.sexCdList},
+		  	{id: "cname"				,name: "한자"			,field: "cname"				,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Text},
+		  	{id: "juminNo"				,name: "주민번호"		,field: "juminNo"			,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Text},
+		  	{id: "seonbalByeonggwa"		,name: "선발병과"		,field: "seonbalByeonggwa"	,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: SelectEditor		,formatter: SelectFormatter	,dataSource: cadetEnrollCourse.seonbalByeonggwaList},
+		  	{id: "sinjang"				,name: "신장"			,field: "sinjang"			,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Text},
+		  	{id: "chejung"				,name: "체중"			,field: "chejung"			,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Text},
+		  	{id: "hyeolaekType"			,name: "혈액형"		,field: "hyeolaekType"		,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: SelectEditor		,formatter: SelectFormatter	,dataSource: cadetEnrollCourse.hyeolaekTypeList},
+		  	{id: "gyoyukdae"			,name: "교육대"		,field: "gyoyukdae"			,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Text},
+		  	{id: "jungdae"				,name: "중대"			,field: "jungdae"			,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Text},
+		  	{id: "sodae"				,name: "소대"			,field: "sodae"				,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Text},
+		  	{id: "gyobeon"				,name: "교번"			,field: "gyobeon"			,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Text},
+		  	{id: "toegyoDt"				,name: "퇴교일자"		,field: "toegyoDt"			,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Text},
+		  	{id: "toegyoType"			,name: "퇴교항목"		,field: "toegyoType"		,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Text},
+		  	{id: "toegyoSayu"			,name: "퇴교사유"		,field: "toegyoSayu"		,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Text},
+		  	{id: "toegyoGeungeo"		,name: "퇴교근거"		,field: "toegyoGeungeo"		,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Text},
+		  	{id: "ipyeongDt"			,name: "입영일자"		,field: "ipyeongDt"			,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Text},
+		  	{id: "ipyeongBudae"			,name: "입영부대"		,field: "ipyeongBudae"		,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Text},
+		  	{id: "yebiyeokYn"			,name: "예비역여부"	,field: "yebiyeokYn"		,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Checkbox	,formatter: Slick.Formatters.Checkbox},
+		  	{id: "gunGb"				,name: "군별"			,field: "gunGb"				,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: SelectEditor		,formatter: SelectFormatter	,dataSource: cadetEnrollCourse.gunGbList},
+		  	{id: "gyegeupNm"			,name: "계급"			,field: "gyegeupNm"			,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Text},
+		  	{id: "gunbeon"				,name: "군번"			,field: "gunbeon"			,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Text},
+		  	{id: "byeonggwaNm"			,name: "병과"			,field: "byeonggwaNm"		,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Text},
+		  	{id: "ipdaeDt"				,name: "입대일(임관일)"	,field: "ipdaeDt"			,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Text},
+		  	{id: "jeonyeokDt"			,name: "전역일"		,field: "jeonyeokDt"		,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Text},
+		  	{id: "gogyoNm"				,name: "고등학교"		,field: "gogyoNm"			,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Text},
+		  	{id: "gogyoHakgwaNm"		,name: "고교학과"		,field: "gogyoHakgwaNm"		,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Text},
+		  	{id: "daehakNm"				,name: "대학교"		,field: "daehakNm"			,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Text},
+		  	{id: "daehakHakgwaNm"		,name: "학과"			,field: "daehakHakgwaNm"	,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Text},
+		  	{id: "lastHakryeok"			,name: "최종학력"		,field: "lastHakryeok"		,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Text},
+		  	{id: "jagyeokNm"			,name: "자격증"		,field: "jagyeokNm"			,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Text},
+		  	{id: "bankNm"				,name: "은행명"		,field: "bankNm"			,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Text},
+		  	{id: "gyejwaNo"				,name: "계좌번호"		,field: "gyejwaNo"			,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Text},
+		  	{id: "jibeonJuso"			,name: "지번주소"		,field: "jibeonJuso"		,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Text},
+		  	{id: "postNo"				,name: "우편번호"		,field: "postNo"			,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Text},
+		  	{id: "juso1"				,name: "도로명기본주소"	,field: "juso1"				,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Text},
+		  	{id: "juso2"				,name: "도로명상세주소"	,field: "juso2"				,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Text},
+		  	{id: "bisangTel"			,name: "비상연락처"	,field: "bisangTel"			,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Text},
+		  	{id: "tel"					,name: "본인연락처"	,field: "tel"				,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Text},
+		  	{id: "gunGasanSuhyeGigan"	,name: "군가산수혜기간"	,field: "gunGasanSuhyeGigan",minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Text},
 		];
 
 		// instantiate SlickGrid and SlickDataView
@@ -734,15 +786,12 @@ var cadetEnrollCourse = {
 			return;
 		};
 
-		var item = {
-				stat		: "C",
-				id			: "id_" + (new Date()).getTime(),
-				nyeondo		: item01.nyeondo,
-				gwajeongGb	: item01.gwajeongGb,
-				chasu		: item01.chasu,
-				dsIpgyoYn	: "Y",
-				btnSearch	: "검색",		// 버튼의 텍스트로 사용할 문구 설정
-				};
+		var item = getCreateRowItem(cadetEnrollCourse.grid02);
+		item.nyeondo = item01.nyeondo;
+		item.gwajeongGb = item01.gwajeongGb;
+		item.chasu = item01.chasu;
+		item.seonbalGisu = item01.gisu;
+
 		cadetEnrollCourse.dataView02.beginUpdate();
 		cadetEnrollCourse.dataView02.addItem(item);
 		cadetEnrollCourse.dataView02.endUpdate();
@@ -752,7 +801,7 @@ var cadetEnrollCourse = {
 		
 		// 마지막 Row로 이동
 		cadetEnrollCourse.grid02.scrollRowIntoView(cadetEnrollCourse.dataView02.items.length - 1);
-		cadetEnrollCourse.grid02.setActiveCell(cadetEnrollCourse.dataView02.items.length - 1, 3);	// 후보생번호
+		cadetEnrollCourse.grid02.setActiveCell(cadetEnrollCourse.dataView02.items.length - 1, 1);	// 연번
 	},
 
 	//---------------------------------------------------
@@ -812,7 +861,7 @@ var cadetEnrollCourse = {
 			return;
 		}
 
-		confirmModal.show("저장확인", "입영훈련대상자를 저장하시겠습니까?");
+		confirmModal.show("저장확인", "훈련 대상자를 저장하시겠습니까?");
 		$("#confirmModal").find(".confirm").off("click").on("click", function() {
 			var ajaxOption = {
 				url : contextRoot + "/cadet/education/training/enrollCourse/savePerson.do",
@@ -845,46 +894,33 @@ var cadetEnrollCourse = {
 			cadetEnrollCourse.grid02.setActiveCell(items.length - 1, 0);
 
 			if (items[i].stat == "C" || items[i].stat == "U") {
-				// 한글명
+				// 연번
+				if (items[i].yeonbeon == null || items[i].yeonbeon.trim() === "") {
+					warningModal.show("확인", "연번을 입력해 주십시오.");
+					$("#warningModal").find(".confirm").off("click").on("click", function() {
+						cadetEnrollCourse.grid02.scrollRowIntoView(i);
+						cadetEnrollCourse.grid02.setActiveCell(i, 1);
+					});
+					return false;
+				}
+				// 선발기수
+				if (items[i].seonbalGisu == null || items[i].seonbalGisu.trim() === "") {
+					warningModal.show("확인", "선발기수를 입력해 주십시오.");
+					$("#warningModal").find(".confirm").off("click").on("click", function() {
+						cadetEnrollCourse.grid02.scrollRowIntoView(i);
+						cadetEnrollCourse.grid02.setActiveCell(i, 4);
+					});
+					return false;
+				}
+				// 성명
 				if (items[i].kname == null || items[i].kname.trim() === "") {
-					warningModal.show("확인", "후보생을 검색해 주십시오.");
+					warningModal.show("확인", "성명을 입력해 주십시오.");
 					$("#warningModal").find(".confirm").off("click").on("click", function() {
 						cadetEnrollCourse.grid02.scrollRowIntoView(i);
-						cadetEnrollCourse.grid02.setActiveCell(i, 3);	// 후보생번호
+						cadetEnrollCourse.grid02.setActiveCell(i, 8);
 					});
 					return false;
 				}
-				// 입교여부
-				if (items[i].dsIpgyoYn == null || items[i].dsIpgyoYn.trim() === "") {
-					warningModal.show("확인", "입교여부를 선택 하십시오.");
-					$("#warningModal").find(".confirm").off("click").on("click", function() {
-						cadetEnrollCourse.grid02.scrollRowIntoView(i);
-						cadetEnrollCourse.grid02.setActiveCell(i, 10);
-					});
-					return false;
-				}
-				// 미입교인 경우 미입교사유 확인
-				if (items[i].dsIpgyoYn == "N" && (items[i].dsSayu == null || items[i].dsSayu.trim() === "")) {
-					warningModal.show("확인", "미입교사유를 입력 하십시오.");
-					$("#warningModal").find(".confirm").off("click").on("click", function() {
-						cadetEnrollCourse.grid02.scrollRowIntoView(i);
-						cadetEnrollCourse.grid02.setActiveCell(i, 11);
-					});
-					return false;
-				}
-				// 기타사항 등록시 과목이수자여부 확인
-				if (!(items[i].bigo == null || items[i].bigo.trim() === "") && items[i].gwamokIsuYn == "Y") {
-					warningModal.show("확인", "기타사항이 등록되었을 경우 과목미이수자로 선택할 수 없습니다.");
-					$("#warningModal").find(".confirm").off("click").on("click", function() {
-						cadetEnrollCourse.grid02.scrollRowIntoView(i);
-						cadetEnrollCourse.grid02.setActiveCell(i, 11);
-					});
-					return false;
-				}
-				
-				// 학군단 코드/명 추가
-				items[i].s_hakgundanCd = $("#cadetEnrollCourse").find("#s_hakgundanCd").val();
-				items[i].s_hakgundanNm = $("#cadetEnrollCourse").find("#s_hakgundanCd :selected").text();
 				
 				data.push(items[i]);
 			}
@@ -970,11 +1006,55 @@ var cadetEnrollCourse = {
 		var downloadFormGrid = null;
 		var downloadFormDataView = null;
 		var downloadFormOptions = [];
-		var downloadFormData = {id: "1", col01: "", col02: "", col03: ""};	// 빈 데이터 한 건 추가
+		var downloadFormData = {id: "1"};	// 빈 데이터 한 건 추가
 		var downloadFormColumns = [
-		  	{id: "col01"	,name: "후보생번호"				,field: "col01"},
-		  	{id: "col02"	,name: "입교여부(입교:Y/미입교:N)"	,field: "col02"},
-		  	{id: "col03"	,name: "미입교사유"				,field: "col03"},
+			{id: "yeonbeon"				,name: "연번"			,field: "yeonbeon"			},
+		  	{id: "buyeoGunbeon"			,name: "부여군번"		,field: "buyeoGunbeon"		},
+		  	{id: "imgwanGb"				,name: "임관구분"		,field: "imgwanGb"			},
+		  	{id: "seonbalGisu"			,name: "선발기수"		,field: "seonbalGisu"		},
+		  	{id: "suheomNo"				,name: "수험번호"		,field: "suheomNo"			},
+		  	{id: "gwonyeokNm"			,name: "권역"			,field: "gwonyeokNm"		},
+		  	{id: "mojipBudae"			,name: "모집부대"		,field: "mojipBudae"		},
+		  	{id: "kname"				,name: "성명"			,field: "kname"				},
+		  	{id: "sexCd"				,name: "성별(남:1/여:2)"			,field: "sexCd"				},
+		  	{id: "cname"				,name: "한자"			,field: "cname"				},
+		  	{id: "juminNo"				,name: "주민번호"		,field: "juminNo"			},
+		  	{id: "seonbalByeonggwa"		,name: "선발병과(병과특기부호)"		,field: "seonbalByeonggwa"	},
+		  	{id: "sinjang"				,name: "신장"			,field: "sinjang"			},
+		  	{id: "chejung"				,name: "체중"			,field: "chejung"			},
+		  	{id: "hyeolaekType"			,name: "혈액형(A/AB/B/O)"		,field: "hyeolaekType"		},
+		  	{id: "gyoyukdae"			,name: "교육대"		,field: "gyoyukdae"			},
+		  	{id: "jungdae"				,name: "중대"			,field: "jungdae"			},
+		  	{id: "sodae"				,name: "소대"			,field: "sodae"				},
+		  	{id: "gyobeon"				,name: "교번"			,field: "gyobeon"			},
+		  	{id: "toegyoDt"				,name: "퇴교일자"		,field: "toegyoDt"			},
+		  	{id: "toegyoType"			,name: "퇴교항목"		,field: "toegyoType"		},
+		  	{id: "toegyoSayu"			,name: "퇴교사유"		,field: "toegyoSayu"		},
+		  	{id: "toegyoGeungeo"		,name: "퇴교근거"		,field: "toegyoGeungeo"		},
+		  	{id: "ipyeongDt"			,name: "입영일자"		,field: "ipyeongDt"			},
+		  	{id: "ipyeongBudae"			,name: "입영부대"		,field: "ipyeongBudae"		},
+		  	{id: "yebiyeokYn"			,name: "예비역여부"	,field: "yebiyeokYn"		},
+		  	{id: "gunGb"				,name: "군별(육군:1/해군:2/공군:3/해병대:4)"			,field: "gunGb"				},
+		  	{id: "gyegeupNm"			,name: "계급"			,field: "gyegeupNm"			},
+		  	{id: "gunbeon"				,name: "군번"			,field: "gunbeon"			},
+		  	{id: "byeonggwaNm"			,name: "병과"			,field: "byeonggwaNm"		},
+		  	{id: "ipdaeDt"				,name: "입대일(임관일)"	,field: "ipdaeDt"			},
+		  	{id: "jeonyeokDt"			,name: "전역일"		,field: "jeonyeokDt"		},
+		  	{id: "gogyoNm"				,name: "고등학교"		,field: "gogyoNm"			},
+		  	{id: "gogyoHakgwaNm"		,name: "고교학과"		,field: "gogyoHakgwaNm"		},
+		  	{id: "daehakNm"				,name: "대학교"		,field: "daehakNm"			},
+		  	{id: "daehakHakgwaNm"		,name: "학과"			,field: "daehakHakgwaNm"	},
+		  	{id: "lastHakryeok"			,name: "최종학력"		,field: "lastHakryeok"		},
+		  	{id: "jagyeokNm"			,name: "자격증"		,field: "jagyeokNm"			},
+		  	{id: "bankNm"				,name: "은행명"		,field: "bankNm"			},
+		  	{id: "gyejwaNo"				,name: "계좌번호"		,field: "gyejwaNo"			},
+		  	{id: "jibeonJuso"			,name: "지번주소"		,field: "jibeonJuso"		},
+		  	{id: "postNo"				,name: "우편번호"		,field: "postNo"			},
+		  	{id: "juso1"				,name: "도로명기본주소"	,field: "juso1"				},
+		  	{id: "juso2"				,name: "도로명상세주소"	,field: "juso2"				},
+		  	{id: "bisangTel"			,name: "비상연락처"	,field: "bisangTel"			},
+		  	{id: "tel"					,name: "본인연락처"	,field: "tel"				},
+		  	{id: "gunGasanSuhyeGigan"	,name: "군가산수혜기간"	,field: "gunGasanSuhyeGigan"},
 		];
 		
 		// 그리드 설정
@@ -997,6 +1077,14 @@ var cadetEnrollCourse = {
 	// 파일선택버튼 실행
 	//---------------------------------------------------
 	uploadFile : function() {
+		var activeRow = cadetEnrollCourse.grid01.activeRow;		// 그리드01 현재 Row
+		var item = cadetEnrollCourse.grid01.data.items[activeRow];
+		
+		if(!item) {
+			warningModal.show("확인", "훈련일정을 선택해 주십시오.");
+			return;
+		};
+
 		$("#cadetEnrollCourse").find("#uploadFile").trigger("click");
 	},
 	
@@ -1007,6 +1095,11 @@ var cadetEnrollCourse = {
 		var activeRow = cadetEnrollCourse.grid01.activeRow;		// 그리드01 현재 Row
 		var item = cadetEnrollCourse.grid01.data.items[activeRow];
 		
+		if(!item) {
+			warningModal.show("확인", "훈련일정을 선택해 주십시오.");
+			return;
+		};
+
 		var regexp = new RegExp("(.*?)\.(xls|xlsx$)");
 		var maxSize = 1048576*10; // 10MB
 		

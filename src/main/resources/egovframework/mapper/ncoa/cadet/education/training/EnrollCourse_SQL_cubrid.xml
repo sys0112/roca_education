@@ -18,7 +18,8 @@
 			to_char(to_date(decode(START_DT, '00000000', null, '', null, START_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as START_DT,
 			to_char(to_date(decode(END_DT, '00000000', null, '', null, END_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as END_DT,
 			JUSU,
-			BIGO
+			BIGO,
+			GISU
 		from
 			AA_HUNRYEON_ILJEONG_M
 		where 1=1
@@ -36,41 +37,66 @@
 
 	<!-- 훈련대상자 리스트 가져오기 -->
 	<select id="selectPersonList" parameterType="map" resultType="egovMap">
-		select 	  HD.NYEONDO
-				, HD.GWAJEONG_GB
-				, HD.CHASU
-				, HD.HAKBEON
-				, HD.DS_IPGYO_YN
-				, HD.DS_SAYU
-				, HD.IPGYO_YN
-				, to_char(to_date(decode(HD.IPGYO_DT, '00000000', null, '', null, HD.IPGYO_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as IPGYO_DT
-				, HJ.HAKGWA_NM
-				, HJ.SAGWAN_NO
-				, HJ.KNAME
-				, HJ.GISU
-				, HD.HAKNYEON
-				, substring(HJ.BIRTH_DT, 1, 4)||'-'||substring(HJ.BIRTH_DT, 5, 2)||'-'||substring(HJ.BIRTH_DT, 7) as BIRTH_DT
-				, HD.GWAMOK_ISU_YN
-				, HD.BIGO
-				, HD.WITAK_YN
-				, (select CODE_NM
-				    from CS_COMMON_C
-				    where DAE_CD = 'CS180'
-				    and SO_CD = HJ.SEX_CD ) as SEX_NM
-		from AA_HUNRYEON_DAESANG_M HD, DC_HAKJEOK_M HJ
+		select    A.NYEONDO
+				, A.GWAJEONG_GB
+				, A.CHASU
+				, A.YEONBEON
+				, A.BUYEO_GUNBEON
+				, A.IMGWAN_GB
+				, A.SEONBAL_GISU
+				, A.SUHEOM_NO
+				, A.GWONYEOK_NM
+				, A.MOJIP_BUDAE
+				, A.KNAME
+				, A.SEX_CD
+				, A.CNAME
+				, CRYPTO_DEC('pattern7',A.JUMIN_NO, '', 0) as JUMIN_NO
+				, A.SEONBAL_BYEONGGWA
+				, A.SINJANG
+				, A.CHEJUNG
+				, A.HYEOLAEK_TYPE
+				, A.GYOYUKDAE
+				, A.JUNGDAE
+				, A.SODAE
+				, A.GYOBEON
+				, to_char(to_date(decode(A.TOEGYO_DT, '00000000', null, '', null, A.TOEGYO_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as TOEGYO_DT
+				, A.TOEGYO_TYPE
+				, A.TOEGYO_SAYU
+				, A.TOEGYO_GEUNGEO
+				, to_char(to_date(decode(A.IPYEONG_DT, '00000000', null, '', null, A.IPYEONG_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as IPYEONG_DT
+				, A.IPYEONG_BUDAE
+				, A.YEBIYEOK_YN
+				, A.GUN_GB
+				, A.GYEGEUP_NM
+				, A.GUNBEON
+				, A.BYEONGGWA_NM
+				, to_char(to_date(decode(A.IPDAE_DT, '00000000', null, '', null, A.IPDAE_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as IPDAE_DT
+				, to_char(to_date(decode(A.JEONYEOK_DT, '00000000', null, '', null, A.JEONYEOK_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as JEONYEOK_DT
+				, A.GOGYO_NM
+				, A.GOGYO_HAKGWA_NM
+				, A.DAEHAK_NM
+				, A.DAEHAK_HAKGWA_NM
+				, A.LAST_HAKRYEOK
+				, A.JAGYEOK_NM
+				, A.BANK_NM
+				, A.GYEJWA_NO
+				, A.JIBEON_JUSO
+				, A.POST_NO
+				, A.JUSO1
+				, A.JUSO2
+				, A.BISANG_TEL
+				, A.TEL
+				, A.GUN_GASAN_SUHYE_GIGAN
+		from AA_HUNRYEON_DAESANGJA_M A
 		where 1=1
-		and HD.HAKBEON = HJ.HAKBEON
 		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(nyeondo)">
-		and HD.NYEONDO = #{nyeondo}
+		and A.NYEONDO = #{nyeondo}
 		</if>
 		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(gwajeongGb)">
-		and HD.GWAJEONG_GB = #{gwajeongGb}
+		and A.GWAJEONG_GB = #{gwajeongGb}
 		</if>
 		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(chasu)">
-		and HD.CHASU = #{chasu}
-		</if>
-		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hakgundanCd)">
-		and HD.HAKGUNDAN_CD = #{s_hakgundanCd}
+		and A.CHASU = #{chasu}
 		</if>
 	</select>
 	
@@ -85,25 +111,24 @@
 		and TO_CHAR(SYSDATE, 'YYYYMMDD') between INPUT_START_DT and INPUT_END_DT
 	</select>
 	
-	<!-- 입교 처리된 대상자인지 체크 -->
+	<!-- 이미 등록된 후보생인지 체크 -->
 	<select id="checkCount" parameterType="map" resultType="int">
 		select count(*)
-		  from AA_HUNRYEON_DAESANG_M
+		  from AA_HUNRYEON_DAESANGJA_M
 		 where NYEONDO = #{nyeondo}
 		   and GWAJEONG_GB = #{gwajeongGb}
 		   and CHASU = #{chasu}
-		   and HAKBEON = #{hakbeon}
-		   and IPGYO_YN = 'Y'
+		   and YEONBEON = #{yeonbeon}
 	</select>
 
-	<!-- 등록된 대상자인지 체크 -->
+	<!-- 등록된 후보생인지 체크 -->
 	<select id="checkCount2" parameterType="map" resultType="int">
 		select count(*)
-		  from AA_HUNRYEON_DAESANG_M
+		  from AA_HUNRYEON_DAESANGJA_M
 		 where NYEONDO = #{nyeondo}
 		   and GWAJEONG_GB = #{gwajeongGb}
 		   and CHASU = #{chasu}
-		   and HAKBEON = #{hakbeon}
+		   and YEONBEON = #{yeonbeon}
 	</select>
 
 	<!-- 학군단 체크 -->
@@ -142,17 +167,11 @@
 	<!-- 대상자 삭제 -->
 	<delete id="deletePerson" parameterType="map">
 		<foreach collection="dataList" item="item" separator=" ">
-			delete from AA_HUNRYEON_DAESANG_M
+			delete from AA_HUNRYEON_DAESANGJA_M
 			 where NYEONDO = #{item.nyeondo}
 			 and GWAJEONG_GB = #{item.gwajeongGb}
 			 and CHASU = #{item.chasu}
-			 and HAKBEON = #{item.hakbeon};
-
-			delete from AA_GWAMOK_ISU_M
-			 where NYEONDO = #{item.nyeondo}
-			 and GWAJEONG_GB = #{item.gwajeongGb}
-			 and CHASU = #{item.chasu}
-			 and HAKBEON = #{item.hakbeon};
+			 and YEONBEON = #{item.yeonbeon};
 		</foreach>
 	</delete>	
 
@@ -160,51 +179,103 @@
 	<update id="savePerson" parameterType="map">
 		<foreach collection="dataList" item="item" separator=" ">
 			<if test='item.stat == "C"'>
-			insert into AA_HUNRYEON_DAESANG_M
-			(
-			    NYEONDO , GWAJEONG_GB , CHASU, HAKBEON ,
-			    UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
-			    INPUT_ID, INPUT_DT,
-			    DS_IPGYO_YN, DS_SAYU, HAKNYEON,
-			    HAKGUNDAN_CD, HAKGUNDAN_CD_SUB,
-			    IPGYO_SANGTAE, GWAMOK_ISU_YN, BIGO, WITAK_YN
-			)
-			values
-			(
-			    #{item.nyeondo}, #{item.gwajeongGb}, #{item.chasu}, #{item.hakbeon},
-			    #{item.updateId}, SYSTIMESTAMP, #{item.updatePg}, #{item.updateIp},
-			    #{item.inputId}, SYSTIMESTAMP,
-			    #{item.dsIpgyoYn}, #{item.dsSayu}, #{item.haknyeon},
-			    #{item.s_hakgundanCd},
-			    (select HAKGUNDAN_CD_SUB from DC_HAKJEOK_M where HAKBEON = #{item.hakbeon}),
-			    decode(#{item.dsIpgyoYn}, 'Y', '01', 'N', '02', ''), #{item.gwamokIsuYn}, #{item.bigo},
-			    #{item.witakYn}
-			);
+				insert into AA_HUNRYEON_DAESANGJA_M
+				(
+				    NYEONDO , GWAJEONG_GB , CHASU, YEONBEON ,
+				    UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
+				    INPUT_ID, INPUT_DT,
+				    BUYEO_GUNBEON, IMGWAN_GB, SEONBAL_GISU, SUHEOM_NO, GWONYEOK_NM,
+				    MOJIP_BUDAE, KNAME, SEX_CD, CNAME,
+				    JUMIN_NO,
+				    SEONBAL_BYEONGGWA, SINJANG, CHEJUNG, HYEOLAEK_TYPE,
+				    GYOYUKDAE, JUNGDAE, SODAE, GYOBEON,
+				    TOEGYO_DT,
+				    TOEGYO_TYPE, TOEGYO_SAYU, TOEGYO_GEUNGEO,
+				    IPYEONG_DT,
+				    IPYEONG_BUDAE, YEBIYEOK_YN, GUN_GB, GYEGEUP_NM, GUNBEON, BYEONGGWA_NM,
+				    IPDAE_DT,
+				    JEONYEOK_DT,
+				    GOGYO_NM, GOGYO_HAKGWA_NM, DAEHAK_NM, DAEHAK_HAKGWA_NM, LAST_HAKRYEOK,
+				    JAGYEOK_NM, BANK_NM, GYEJWA_NO, JIBEON_JUSO, POST_NO,
+				    JUSO1, JUSO2, BISANG_TEL, TEL, GUN_GASAN_SUHYE_GIGAN
+				)
+				values
+				(
+				    #{item.nyeondo}, #{item.gwajeongGb}, #{item.chasu}, #{item.yeonbeon},
+				    #{item.updateId}, SYSTIMESTAMP, #{item.updatePg}, #{item.updateIp},
+				    #{item.inputId}, SYSTIMESTAMP,
+				    #{item.buyeoGunbeon}, #{item.imgwanGb}, #{item.seonbalGisu}, #{item.suheomNo}, #{item.gwonyeokNm},
+				    #{item.mojipBudae}, #{item.kname}, #{item.sexCd}, #{item.cname}, 
+				    CRYPTO_ENC('pattern7', Replace(#{item.juminNo},'-'), ''),
+				    #{item.seonbalByeonggwa}, #{item.sinjang}, #{item.chejung}, #{item.hyeolaekType}, 
+				    #{item.gyoyukdae}, #{item.jungdae}, #{item.sodae}, #{item.gyobeon}, 
+				    replace(#{item.toegyoDt}, '-', ''), 
+				    #{item.toegyoType}, #{item.toegyoSayu}, #{item.toegyoGeungeo}, 
+				    replace(#{item.ipyeongDt}, '-', ''), 
+				    #{item.ipyeongBudae}, #{item.yebiyeokYn}, #{item.gunGb}, #{item.gyegeupNm}, #{item.gunbeon}, #{item.byeonggwaNm}, 
+				    replace(#{item.ipdaeDt}, '-', ''),  
+				    replace(#{item.jeonyeokDt}, '-', ''), 
+				    #{item.gogyoNm}, #{item.gogyoHakgwaNm}, #{item.daehakNm}, #{item.daehakHakgwaNm}, #{item.lastHakryeok}, 
+				    #{item.jagyeokNm}, #{item.bankNm}, replace(#{item.gyejwaNo}, '-', ''), #{item.jibeonJuso}, replace(#{item.postNo}, '-', ''), 
+				    #{item.juso1}, #{item.juso2}, replace(#{item.bisangTel}, '-', ''), replace(#{item.tel}, '-', ''), #{item.gunGasanSuhyeGigan}
+				);
 			</if>
 			<if test='item.stat == "U"'>
-				update AA_HUNRYEON_DAESANG_M
-				   set DS_IPGYO_YN = #{item.dsIpgyoYn}
-				      ,DS_SAYU = #{item.dsSayu}
-				      ,UPDATE_ID = #{item.updateId}
+				update AA_HUNRYEON_DAESANGJA_M
+				   set UPDATE_ID = #{item.updateId}
 				      ,UPDATE_DT = SYSTIMESTAMP
 				      ,UPDATE_PG = #{item.updatePg}
 				      ,UPDATE_IP = #{item.updateIp}
-				      ,GWAMOK_ISU_YN = #{item.gwamokIsuYn}
-				      ,BIGO = #{item.bigo}
-				      ,WITAK_YN = #{item.witakYn}
-				      ,IPGYO_SANGTAE = decode(#{item.dsIpgyoYn}, 'Y', '01', 'N', '02', '')
+				      ,BUYEO_GUNBEON = #{item.buyeoGunbeon}
+				      ,IMGWAN_GB = #{item.imgwanGb}
+				      ,SEONBAL_GISU = #{item.seonbalGisu}
+				      ,SUHEOM_NO = #{item.suheomNo}
+				      ,GWONYEOK_NM = #{item.gwonyeokNm}
+				      ,MOJIP_BUDAE = #{item.mojipBudae}
+				      ,KNAME = #{item.kname}
+				      ,SEX_CD = #{item.sexCd}
+				      ,CNAME = #{item.cname}
+				      ,JUMIN_NO = CRYPTO_ENC('pattern7', Replace(#{item.juminNo},'-'), '')
+				      ,SEONBAL_BYEONGGWA = #{item.seonbalByeonggwa}
+				      ,SINJANG = #{item.sinjang}
+				      ,CHEJUNG = #{item.chejung}
+				      ,HYEOLAEK_TYPE = #{item.hyeolaekType}
+				      ,GYOYUKDAE = #{item.gyoyukdae}
+				      ,JUNGDAE = #{item.jungdae}
+				      ,SODAE = #{item.sodae}
+				      ,GYOBEON = #{item.gyobeon}
+				      ,TOEGYO_DT = replace(#{item.toegyoDt}, '-', '')
+				      ,TOEGYO_TYPE = #{item.toegyoType}
+				      ,TOEGYO_SAYU = #{item.toegyoSayu}
+				      ,TOEGYO_GEUNGEO = #{item.toegyoGeungeo}
+				      ,IPYEONG_DT = replace(#{item.ipyeongDt}, '-', '')
+				      ,IPYEONG_BUDAE = #{item.ipyeongBudae}
+				      ,YEBIYEOK_YN = #{item.yebiyeokYn}
+				      ,GUN_GB = #{item.gunGb}
+				      ,GYEGEUP_NM = #{item.gyegeupNm}
+				      ,GUNBEON = #{item.gunbeon}
+				      ,BYEONGGWA_NM = #{item.byeonggwaNm}
+				      ,IPDAE_DT = replace(#{item.ipdaeDt}, '-', '')
+				      ,JEONYEOK_DT = replace(#{item.jeonyeokDt}, '-', '')
+				      ,GOGYO_NM = #{item.gogyoNm}
+				      ,GOGYO_HAKGWA_NM = #{item.gogyoHakgwaNm}
+				      ,DAEHAK_NM = #{item.daehakNm}
+				      ,DAEHAK_HAKGWA_NM = #{item.daehakHakgwaNm}
+				      ,LAST_HAKRYEOK = #{item.lastHakryeok}
+				      ,JAGYEOK_NM = #{item.jagyeokNm}
+				      ,BANK_NM = #{item.bankNm}
+				      ,GYEJWA_NO = replace(#{item.gyejwaNo}, '-', '')
+				      ,JIBEON_JUSO = #{item.jibeonJuso}
+				      ,POST_NO = replace(#{item.postNo}, '-', '')
+				      ,JUSO1 = #{item.juso1}
+				      ,JUSO2 = #{item.juso2}
+				      ,BISANG_TEL = replace(#{item.bisangTel}, '-', '')
+				      ,TEL = replace(#{item.tel}, '-', '')
+				      ,GUN_GASAN_SUHYE_GIGAN = #{item.gunGasanSuhyeGigan}
 				 where NYEONDO = #{item.nyeondo}
 				 and GWAJEONG_GB = #{item.gwajeongGb}
 				 and CHASU = #{item.chasu}
-				 and HAKBEON = #{item.hakbeon};
-			
-				<if test='item.gwamokIsuYn == "N"'>
-					delete from AA_GWAMOK_ISU_M
-					 where NYEONDO = #{item.nyeondo}
-					 and GWAJEONG_GB = #{item.gwajeongGb}
-					 and CHASU = #{item.chasu}
-					 and HAKBEON = #{item.hakbeon};
-				</if>
+				 and YEONBEON = #{item.yeonbeon};
 			</if>
 		</foreach>
 	</update>	
@@ -212,20 +283,46 @@
 	<!-- 엑셀 업로드 -->
 	<update id="uploadExcel" parameterType="map">
 		<foreach collection="dataList" item="item" separator=" ">
-			insert into AA_HUNRYEON_DAESANG_M
+			insert into AA_HUNRYEON_DAESANGJA_M
 			(
-			    NYEONDO , GWAJEONG_GB , CHASU, HAKBEON ,
+			    NYEONDO , GWAJEONG_GB , CHASU, YEONBEON ,
 			    UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
 			    INPUT_ID, INPUT_DT,
-			    DS_IPGYO_YN, DS_SAYU, HAKNYEON, IPGYO_SANGTAE
+			    BUYEO_GUNBEON, IMGWAN_GB, SEONBAL_GISU, SUHEOM_NO, GWONYEOK_NM,
+			    MOJIP_BUDAE, KNAME, SEX_CD, CNAME,
+			    JUMIN_NO,
+			    SEONBAL_BYEONGGWA, SINJANG, CHEJUNG, HYEOLAEK_TYPE,
+			    GYOYUKDAE, JUNGDAE, SODAE, GYOBEON,
+			    TOEGYO_DT,
+			    TOEGYO_TYPE, TOEGYO_SAYU, TOEGYO_GEUNGEO,
+			    IPYEONG_DT,
+			    IPYEONG_BUDAE, YEBIYEOK_YN, GUN_GB, GYEGEUP_NM, GUNBEON, BYEONGGWA_NM,
+			    IPDAE_DT,
+			    JEONYEOK_DT,
+			    GOGYO_NM, GOGYO_HAKGWA_NM, DAEHAK_NM, DAEHAK_HAKGWA_NM, LAST_HAKRYEOK,
+			    JAGYEOK_NM, BANK_NM, GYEJWA_NO, JIBEON_JUSO, POST_NO,
+			    JUSO1, JUSO2, BISANG_TEL, TEL, GUN_GASAN_SUHYE_GIGAN
 			)
-			select  #{nyeondo}, #{gwajeongGb}, #{chasu}, #{item.hakbeon},
-				    #{updateId}, SYSTIMESTAMP, #{updatePg}, #{updateIp},
-				    #{inputId}, SYSTIMESTAMP,
-				    UPPER(nvl(#{item.dsIpgyoYn},'N')), #{item.dsSayu}, HAKNYEON,
-				    decode(UPPER(nvl(#{item.dsIpgyoYn},'N')), 'Y', '01', 'N', '02', '')
-			from  DC_HAKJEOK_M
-			where HAKBEON = #{item.hakbeon};
+			values
+			(
+			    #{nyeondo}, #{gwajeongGb}, #{chasu}, #{item.yeonbeon},
+			    #{item.updateId}, SYSTIMESTAMP, #{item.updatePg}, #{item.updateIp},
+			    #{item.inputId}, SYSTIMESTAMP,
+			    #{item.buyeoGunbeon}, #{item.imgwanGb}, #{item.seonbalGisu}, #{item.suheomNo}, #{item.gwonyeokNm},
+			    #{item.mojipBudae}, #{item.kname}, #{item.sexCd}, #{item.cname}, 
+			    CRYPTO_ENC('pattern7', Replace(#{item.juminNo},'-'), ''),
+			    #{item.seonbalByeonggwa}, #{item.sinjang}, #{item.chejung}, #{item.hyeolaekType}, 
+			    #{item.gyoyukdae}, #{item.jungdae}, #{item.sodae}, #{item.gyobeon}, 
+			    replace(#{item.toegyoDt}, '-', ''), 
+			    #{item.toegyoType}, #{item.toegyoSayu}, #{item.toegyoGeungeo}, 
+			    replace(#{item.ipyeongDt}, '-', ''), 
+			    #{item.ipyeongBudae}, #{item.yebiyeokYn}, #{item.gunGb}, #{item.gyegeupNm}, #{item.gunbeon}, #{item.byeonggwaNm}, 
+			    replace(#{item.ipdaeDt}, '-', ''),  
+			    replace(#{item.jeonyeokDt}, '-', ''), 
+			    #{item.gogyoNm}, #{item.gogyoHakgwaNm}, #{item.daehakNm}, #{item.daehakHakgwaNm}, #{item.lastHakryeok}, 
+			    #{item.jagyeokNm}, #{item.bankNm}, replace(#{item.gyejwaNo}, '-', ''), #{item.jibeonJuso}, replace(#{item.postNo}, '-', ''), 
+			    #{item.juso1}, #{item.juso2}, replace(#{item.bisangTel}, '-', ''), replace(#{item.tel}, '-', ''), #{item.gunGasanSuhyeGigan}
+			);
 		</foreach>
 	</update>
 
