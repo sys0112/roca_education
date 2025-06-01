@@ -29,7 +29,7 @@ public class RegisterTrainingController {
 	@Resource(name = "CommonService")
 	private CommonService commonService;
 	
-	@RequestMapping(value ="/assessment/assessment/grade/registerTraining.do")
+	@RequestMapping(value ="/assessment/cadet/grade/registerTraining.do")
 	public String businessNoticeMng(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
 		// 사용자권한 처리
 		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
@@ -44,11 +44,11 @@ public class RegisterTrainingController {
 		// 메뉴정보
 		model.addAttribute("menuInfo", CommonUtil.convertMapToJson( paramMap.getMap() ));
         
-        return "assessment/assessment/grade/registerTraining";
+        return "assessment/cadet/grade/registerTraining";
     }
 
 	
-	@RequestMapping(value ="/assessment/assessment/grade/registerTraining/selectTrainingSubjectList.do")
+	@RequestMapping(value ="/assessment/cadet/grade/registerTraining/selectTrainingSubjectList.do")
 	public @ResponseBody ReturnHashMap selectTrainingSubjectList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -57,7 +57,7 @@ public class RegisterTrainingController {
 		return resultMap;
 	}
 	
-	@RequestMapping(value ="/assessment/assessment/grade/registerTraining/selectSubjectList.do")
+	@RequestMapping(value ="/assessment/cadet/grade/registerTraining/selectSubjectList.do")
 	public @ResponseBody ReturnHashMap selectSubjectList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -66,7 +66,7 @@ public class RegisterTrainingController {
 		return resultMap;
 	}
 
-	@RequestMapping(value ="/assessment/assessment/grade/registerTraining/selectRankList.do")
+	@RequestMapping(value ="/assessment/cadet/grade/registerTraining/selectRankList.do")
 	public @ResponseBody ReturnHashMap selectRankList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -75,7 +75,7 @@ public class RegisterTrainingController {
 		return resultMap;
 	}
 
-	@RequestMapping(value ="/assessment/assessment/grade/registerTraining/selectFormData.do")
+	@RequestMapping(value ="/assessment/cadet/grade/registerTraining/selectFormData.do")
 	public @ResponseBody ReturnHashMap selectFormData(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -84,7 +84,7 @@ public class RegisterTrainingController {
 		return resultMap;
 	}
 
-	@RequestMapping(value ="/assessment/assessment/grade/registerTraining/selectBajeomList.do")
+	@RequestMapping(value ="/assessment/cadet/grade/registerTraining/selectBajeomList.do")
 	public @ResponseBody ReturnHashMap selectBajeomList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -93,7 +93,7 @@ public class RegisterTrainingController {
 		return resultMap;
 	}
 
-	@RequestMapping(value ="/assessment/assessment/grade/registerTraining/selectGradeList.do")
+	@RequestMapping(value ="/assessment/cadet/grade/registerTraining/selectGradeList.do")
 	public @ResponseBody ReturnHashMap selectGradeList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -102,7 +102,7 @@ public class RegisterTrainingController {
 		return resultMap;
 	}
 
-	@RequestMapping(value ="/assessment/assessment/grade/registerTraining/selectStandardList.do")
+	@RequestMapping(value ="/assessment/cadet/grade/registerTraining/selectStandardList.do")
 	public @ResponseBody ReturnHashMap selectStandardList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
