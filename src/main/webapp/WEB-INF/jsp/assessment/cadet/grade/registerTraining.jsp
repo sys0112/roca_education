@@ -40,32 +40,38 @@
 	
 	      <div class="row">
 	        <!-- 1칸: 훈련년도, 훈련과정 (수평) / 훈련명 -->
-	        <div class="col-md-2"> <!-- 1칸 너비를 col-md-3에서 col-md-6로 늘림 -->
+	        <div class="col-md-3"> <!-- 1칸 너비를 col-md-3 -->
 	         	<!-- 첫 줄: 훈련년도, 훈련과정 -->
 				<div class="d-flex align-items-center mb-2">
 					<!-- 훈련년도 -->
 					<div class="d-flex align-items-center me-2">
 						<label class="form-label mb-0 me-2" style="width: 60px;">훈련년도</label>
-						<input type="number" name="s_year" id="s_year" class="form-control form-control-sm text-center" style="width: 80px;" value="${SYSDATE.substring(0, 4)}" />
+						<input type="number" name="s_year" id="s_year" class="form-control form-control-sm text-center" style="width: 120px;" value="${SYSDATE.substring(0, 4)}" />
 					</div>
-					<!-- 훈련과정 -->
+					<!-- 훈련구분 -->
 					<div class="d-flex align-items-center">
-						<label class="form-label mb-0 me-2" style="width: 60px;">훈련과정</label>
-						<select name="hunryeonGwajeong" id="hunryeonGwajeong" class="form-select form-select-sm" style="width: 120px;"></select>
+						<label class="form-label mb-0 me-2" style="width: 60px;">훈련구분</label>
+						<select name="hunryeonGubun" id="hunryeonGubun" class="form-select form-select-sm" style="width: 120px;"></select>
 					</div>
 				</div>
 				<!-- 둘째 줄: 훈련기수 훈련명 -->
 			    <div class="d-flex align-items-center mb-2">
-					<!-- 훈련기수 -->
+					<!-- 훈련과정 -->
 					<div class="d-flex align-items-center me-2">
-						<label class="form-label mb-0 me-2" style="width: 60px;">훈련기수</label>
-						<input type="number" name="s_hunryeonChasu" id="s_hunryeonChasu" class="form-control form-control-sm text-center" style="width: 80px;" value="${SYSDATE.substring(0, 4)}" />
+						<label class="form-label mb-0 me-2" style="width: 60px;">훈련과정</label>
+						<input type="text" name="hunryeonGwajeong" id="hunryeonGwajeong" class="form-control form-control-sm text-center" style="width: 120px;" readonly/>
 					</div>
-					<!-- 훈련명 -->
+					<!-- 훈련기수 -->
 					<div class="d-flex align-items-center">
+						<label class="form-label mb-0 me-2" style="width: 60px;">훈련기수</label>
+						<select name="s_hunryeonChasu" id="s_hunryeonChasu" class="form-select form-select-sm" style="width: 120px;"></select>
+					</div>
+
+					<!-- 훈련명 -->
+					<!-- <div class="d-flex align-items-center">
 						<label class="form-label mb-0 me-2" style="width: 60px;">훈련명</label>
 						<select name="s_hunryeonGwajeong" id="s_hunryeonGwajeong" class="form-select form-select-sm" style="width: 120px;"></select>
-					</div>
+					</div> -->
 				</div>
 	        </div>
 	
@@ -1067,22 +1073,55 @@
 
 	//진입점
 	$(document).ready(function() {
-		subScribeEvent('#assessmentRegisterTraining','110') // 이벤트 감지 등록
-		setOnchangeListner('#assessmentRegisterTraining','110')
-		
-		assessmentRegisterTrainingFunction.setClickBtnEnent(assessmentRegisterTraining) // 버튼 클릭 이벤트 등록
-		hideInputForm('#assessmentRegisterTraining')
+		//---------------------------------------------------
+		// 메뉴정보 설정
+		//---------------------------------------------------
+		assessmentRegisterTraining.menuInfo = ${menuInfo};
 
-		$('#assessmentRegisterTraining').find("#s_jechulYn").empty(); // 기존 옵션 제거
-		$('#assessmentRegisterTraining').find("#s_jechulYn").append(new Option("제출", "Y"));
-		$('#assessmentRegisterTraining').find("#s_jechulYn").append(new Option("미제출", "N"));
+		//---------------------------------------------------
+		// 검색조건 SelectBox 설정
+		//---------------------------------------------------
+		// 검색조건: 연도 변경
+		$('#assessmentRegisterTraining').find("#s_year").on("change", function(e) {
+			// 훈련명 select 설정
+			// $('#assessmentRegisterTraining').find('#s_hunryeonChasu').setCommonCodeList({
+			// 	url  	     : contextRoot + "/assessment/assessment/grade/registerTraining/selectHunryeonList.do"
+			// 	,valueField  : 'chasu'
+			// 	,labelField  : 'hunryeonNm'
+			// 	,s_year      : $('#assessmentRegisterTraining').find("#s_year").val()
+			// });
+		});
 		
+		// 검색조건: 훈련구분변경
+		$('#assessmentRegisterTraining').find("#s_year").on("change", function(e) {
+
+		});
+
+		// 검색조건: 훈련과정변경
+		$('#assessmentRegisterTraining').find("#s_year").on("change", function(e) {
+			
+		});
+
+		// 검색조건: 훈련기수변경
+		$('#assessmentRegisterTraining').find("#s_year").on("change", function(e) {
+			
+		});
+
+		// subScribeEvent('#assessmentRegisterTraining','110') // 이벤트 감지 등록
+		// setOnchangeListner('#assessmentRegisterTraining','110')
 		
-	    $('#assessmentRegisterTraining').find('#s_gwmokNm').setCommonCodeList({
-		     sayongYn 	 : "Y"
-		    ,item03 	 : "Y"
-		    ,callbackFunc : function() {
-	  		}
-		});	
+		// assessmentRegisterTrainingFunction.setClickBtnEnent(assessmentRegisterTraining) // 버튼 클릭 이벤트 등록
+		// hideInputForm('#assessmentRegisterTraining')
+
+		// $('#assessmentRegisterTraining').find("#s_jechulYn").empty(); // 기존 옵션 제거
+		// $('#assessmentRegisterTraining').find("#s_jechulYn").append(new Option("제출", "Y"));
+		// $('#assessmentRegisterTraining').find("#s_jechulYn").append(new Option("미제출", "N"));
+		
+	    // $('#assessmentRegisterTraining').find('#s_gwmokNm').setCommonCodeList({
+		//      sayongYn 	 : "Y"
+		//     ,item03 	 : "Y"
+		//     ,callbackFunc : function() {
+	  	// 	}
+		// });	
 	})
 </script>
