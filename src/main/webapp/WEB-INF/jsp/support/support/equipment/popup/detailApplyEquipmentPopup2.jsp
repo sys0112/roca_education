@@ -67,6 +67,7 @@
 										<input type="text" class="form-control form-control-sm" name="yongdo" id="yongdo" />
 									</td>
 								</tr>
+								<!--  
 								<tr>
 									<td class="table-primary">훈련과정</td>
 									<td colspan="2">
@@ -83,6 +84,7 @@
 										</div>
 									</td>
 								</tr>
+								-->
 								<tr>
 									<td class="table-primary">비고</td>
 									<td colspan="6">
@@ -953,7 +955,7 @@ var detailApplyEquipmentModal2 = {
 			// 삭제 성공이므로 재조회
 			detailApplyEquipmentModal2.selectList01();
 			// 리스트 재조회
-			educationApplyEquipment.selectList01();
+			supportApplyEquipment.selectList01();
 		} else {
 			dangerModal.show("확인", responseData.resultMsg);
 		}
@@ -1038,7 +1040,7 @@ var detailApplyEquipmentModal2 = {
 		if (responseData.resultCode == "0") {
 			alertModal.show("확인", responseData.resultMsg);
 			// 리스트 재조회
-			educationApplyEquipment.selectList01();
+			supportApplyEquipment.selectList01();
 		} else {
 			dangerModal.show("확인", responseData.resultMsg);
 		}

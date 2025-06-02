@@ -67,6 +67,7 @@
 										<input type="text" class="form-control form-control-sm" name="yongdo" id="yongdo" />
 									</td>
 								</tr>
+								<!--  
 								<tr>
 									<td class="table-primary">훈련과정</td>
 									<td colspan="2">
@@ -83,6 +84,7 @@
 										</div>
 									</td>
 								</tr>
+								-->
 								<tr>
 									<td class="table-primary">비고</td>
 									<td colspan="6">
@@ -136,6 +138,7 @@
 
 <script>
 $(function() {
+	/*
 	// 훈련과정 selectBox 설정
     $('#detailApplyEquipmentModal').find('#hunryeonGwajeong').setCommonCodeList({
 	     daeCd       : 'DC010'
@@ -143,6 +146,7 @@ $(function() {
 	    ,item02	 	 : 'Y'
       	,optionLabel : '선택'
 	});
+	*/
 
 	//---------------------------------------------------
 	// 이벤트 핸들러
@@ -165,8 +169,7 @@ $(function() {
     	// 행삭제함수 호출
     	detailApplyEquipmentModal.rowDelete01();    	
     });
-	
-	
+		
 	// 교범검색 input 엔터키
 	$('#detailApplyEquipmentModal').find("#s_gyobeomNm").on("keydown", function(e) {
 		// 교범 검색 실행
@@ -953,7 +956,7 @@ var detailApplyEquipmentModal = {
 			// 삭제 성공이므로 재조회
 			detailApplyEquipmentModal.selectList01();
 			// 리스트 재조회
-			educationApplyEquipment.selectList01();
+			supportApplyEquipment.selectList01();
 		} else {
 			dangerModal.show("확인", responseData.resultMsg);
 		}
@@ -1038,7 +1041,7 @@ var detailApplyEquipmentModal = {
 		if (responseData.resultCode == "0") {
 			alertModal.show("확인", responseData.resultMsg);
 			// 리스트 재조회
-			educationApplyEquipment.selectList01();
+			supportApplyEquipment.selectList01();
 		} else {
 			dangerModal.show("확인", responseData.resultMsg);
 		}
