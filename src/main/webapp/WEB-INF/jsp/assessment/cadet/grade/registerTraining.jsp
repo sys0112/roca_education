@@ -48,23 +48,23 @@
 						<label class="form-label mb-0 me-2" style="width: 60px;">훈련년도</label>
 						<input type="number" name="s_year" id="s_year" class="form-control form-control-sm text-center" style="width: 120px;" value="${SYSDATE.substring(0, 4)}" />
 					</div>
-					<!-- 훈련구분 -->
+					<!-- 과정구분 -->
 					<div class="d-flex align-items-center">
-						<label class="form-label mb-0 me-2" style="width: 60px;">훈련구분</label>
-						<select name="hunryeonGubun" id="hunryeonGubun" class="form-select form-select-sm" style="width: 120px;"></select>
+						<label class="form-label mb-0 me-2" style="width: 60px;">과정구분</label>
+						<select name="s_gwajeongGb" id="s_gwajeongGb" class="form-select form-select-sm" style="width: 120px;"></select>
 					</div>
 				</div>
 				<!-- 둘째 줄: 훈련기수 훈련명 -->
 			    <div class="d-flex align-items-center mb-2">
-					<!-- 훈련과정 -->
-					<div class="d-flex align-items-center me-2">
-						<label class="form-label mb-0 me-2" style="width: 60px;">훈련과정</label>
-						<input type="text" name="hunryeonGwajeong" id="hunryeonGwajeong" class="form-control form-control-sm text-center" style="width: 120px;" readonly/>
-					</div>
 					<!-- 훈련기수 -->
-					<div class="d-flex align-items-center">
+					<div class="d-flex align-items-center me-2">
 						<label class="form-label mb-0 me-2" style="width: 60px;">훈련기수</label>
 						<select name="s_hunryeonChasu" id="s_hunryeonChasu" class="form-select form-select-sm" style="width: 120px;"></select>
+					</div>
+					<!-- 훈련과정 -->
+					<div class="d-flex align-items-center">
+						<label class="form-label mb-0 me-2" style="width: 60px;">훈련구분</label>
+						<select name="s_hunryeonGb" id="s_hunryeonGb" class="form-select form-select-sm" style="width: 120px;"></select>
 					</div>
 
 					<!-- 훈련명 -->
@@ -1078,33 +1078,55 @@
 		//---------------------------------------------------
 		assessmentRegisterTraining.menuInfo = ${menuInfo};
 
-		//---------------------------------------------------
-		// 검색조건 SelectBox 설정
-		//---------------------------------------------------
-		// 검색조건: 연도 변경
-		$('#assessmentRegisterTraining').find("#s_year").on("change", function(e) {
-			// 훈련명 select 설정
-			// $('#assessmentRegisterTraining').find('#s_hunryeonChasu').setCommonCodeList({
-			// 	url  	     : contextRoot + "/assessment/assessment/grade/registerTraining/selectHunryeonList.do"
-			// 	,valueField  : 'chasu'
-			// 	,labelField  : 'hunryeonNm'
-			// 	,s_year      : $('#assessmentRegisterTraining').find("#s_year").val()
-			// });
+		// 과정구분
+		$('#assessmentRegisterTraining').find('#s_gwajeongGb').setCommonCodeList({
+			daeCd  	 : 'DC010'
+			,sayongYn 	 : "Y"
+			,item02		 : "Y"
+			// ,defaultValue : "006"
+			,callbackFunc : function() {
+				// 훈련명 조회
+				$('#assessmentRegisterTraining').find('#s_hunryeonChasu').setCommonCodeList({
+					url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+					,valueField  : 'chasu'
+					,labelField  : 'gisu'
+					,s_year      : $('#assessmentRegisterTraining').find("#s_year").val()
+					,s_gwajeongGb: $('#assessmentRegisterTraining').find("#s_gwajeongGb").val()
+					,optionLabel : "기수 선택"
+				});
+			}
+		});
+
+		// 훈련구분
+		$('#assessmentRegisterTraining').find('#s_hunryeonGb').setCommonCodeList({
+			daeCd       : 'EE020'
+			,sayongYn	 : 'Y'
+			,optionLabel : "훈련구분 선택"
 		});
 		
-		// 검색조건: 훈련구분변경
+		//이벤트 리스너
 		$('#assessmentRegisterTraining').find("#s_year").on("change", function(e) {
-
+			// 훈련명 select 설정
+			$('#assessmentRegisterTraining').find('#s_hunryeonChasu').setCommonCodeList({
+				url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+				,valueField  : 'chasu'
+				,labelField  : 'gisu'
+				,s_year      : $('#assessmentRegisterTraining').find("#s_year").val()
+				,s_gwajeongGb: $('#assessmentRegisterTraining').find("#s_gwajeongGb").val()
+				,optionLabel : "기수 선택"
+			});
 		});
-
-		// 검색조건: 훈련과정변경
-		$('#assessmentRegisterTraining').find("#s_year").on("change", function(e) {
-			
-		});
-
-		// 검색조건: 훈련기수변경
-		$('#assessmentRegisterTraining').find("#s_year").on("change", function(e) {
-			
+		// 검색조건: 과정구분 변경
+		$('#assessmentRegisterTraining').find("#s_gwajeongGb").on("change", function(e) {
+			// 훈련명 select 설정
+			$('#assessmentRegisterTraining').find('#s_hunryeonChasu').setCommonCodeList({
+				url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+				,valueField  : 'chasu'
+				,labelField  : 'gisu'
+				,s_year      : $('#assessmentRegisterTraining').find("#s_year").val()
+				,s_gwajeongGb: $('#assessmentRegisterTraining').find("#s_gwajeongGb").val()
+				,optionLabel : "기수 선택"
+			});
 		});
 
 		// subScribeEvent('#assessmentRegisterTraining','110') // 이벤트 감지 등록
