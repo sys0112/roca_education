@@ -275,7 +275,7 @@ public class RegisterTaskInstructorService {
 				resultMap.put("resultMsg" , "저장에 실패하였습니다.");
 			}
 		} catch (Exception e) {
-			log.info("saveRegisterTaskInstructor error!");
+			log.info("copyRegisterTaskInstructor error!");
 		}
 
 		return resultMap;

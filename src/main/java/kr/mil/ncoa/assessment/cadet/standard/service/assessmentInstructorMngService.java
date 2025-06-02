@@ -87,7 +87,7 @@ public class assessmentInstructorMngService {
 				resultMap.put("resultMsg" , "저장에 실패하였습니다.");
 			}
 		} catch (Exception e) {
-			log.info("saveRegisterTask error!");
+			log.info("saveInstructorMng error!");
 		}
 
 		return resultMap;
@@ -118,7 +118,7 @@ public class assessmentInstructorMngService {
 				resultMap.put("resultMsg" , "삭제에 실패하였습니다.");
 			}
 		} catch (Exception e) {
-			log.info("deleteTrainingSchedule error!");
+			log.info("deleteInstructorMng error!");
 		}
 
 		return resultMap;
@@ -149,7 +149,6 @@ public class assessmentInstructorMngService {
 			
 			// 복사 과정, 과제 확인
 			resultCount = commonDao.selectOne(SQLNAMESPACE, "checkCopyGwajeCount", paramMap);
-			System.out.println("리절트 : " + resultCount);
 			if (resultCount > 0) {
 				resultMap.put("resultCode", "1");
 				resultMap.put("resultMsg" , paramMap.get("c_gwajeongGbNm") + ", " + paramMap.get("c_chasu") + " 의 등록된 평가 담당교관이 있습니다. \n 기존 자료를 삭제 후 생성하시겠습니까?");
@@ -160,7 +159,7 @@ public class assessmentInstructorMngService {
 			}
 			
 		} catch (Exception e) {
-			log.info("deleteTrainingSchedule error!");
+			log.info("checkCopyRegisterTask error!");
 		}
 
 		return resultMap;
@@ -194,7 +193,7 @@ public class assessmentInstructorMngService {
 				resultMap.put("resultMsg" , "복사에 실패하였습니다.");
 			}
 		} catch (Exception e) {
-			log.info("deleteTrainingSchedule error!");
+			log.info("copyRegisterTask error!");
 		}
 
 		return resultMap;

@@ -90,7 +90,7 @@ public class PeopleMngService {
 			}
 			
 		} catch (Exception e) {
-			log.info("createPeopleMng error!");
+			log.info("checkSuryo error!");
 		}
 
 		return resultMap;
@@ -126,7 +126,7 @@ public class PeopleMngService {
 				resultMap.put("resultMsg" , "대상자 생성에 실패하였습니다.");
 			}
 		} catch (Exception e) {
-			log.info("deleteTrainingSchedule error!");
+			log.info("createSuryo error!");
 		}
 
 		return resultMap;
@@ -161,7 +161,7 @@ public class PeopleMngService {
 				resultMap.put("resultMsg" , "성적집계에 실패하였습니다.");
 			}
 		} catch (Exception e) {
-			log.info("deleteTrainingSchedule error!");
+			log.info("totSeongjeok error!");
 		}
 
 		return resultMap;
@@ -196,7 +196,7 @@ public class PeopleMngService {
 				resultMap.put("resultMsg" , "저장에 실패하였습니다.");
 			}
 		} catch (Exception e) {
-			log.info("saveRegisterTask error!");
+			log.info("savePeopleMng error!");
 		}
 
 		return resultMap;

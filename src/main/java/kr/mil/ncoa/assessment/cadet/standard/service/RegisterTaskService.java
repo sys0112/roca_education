@@ -110,7 +110,7 @@ public class RegisterTaskService {
 				resultMap.put("resultMsg" , "저장에 실패하였습니다.");
 			}
 		} catch (Exception e) {
-			log.info("saveRegisterTask error!");
+			log.info("saveGwaje error!");
 		}
 
 		return resultMap;
@@ -157,7 +157,7 @@ public class RegisterTaskService {
 				resultMap.put("resultMsg" , "삭제에 실패하였습니다.");
 			}
 		} catch (Exception e) {
-			log.info("deleteTrainingSchedule error!");
+			log.info("deleteRegisterTask error!");
 		}
 
 		return resultMap;
@@ -196,7 +196,7 @@ public class RegisterTaskService {
 				resultMap.put("resultMsg" , "삭제에 실패하였습니다.");
 			}
 		} catch (Exception e) {
-			log.info("deleteTrainingSchedule error!");
+			log.info("deleteGwaje error!");
 		}
 
 		return resultMap;
@@ -237,7 +237,7 @@ public class RegisterTaskService {
 			}
 			
 		} catch (Exception e) {
-			log.info("deleteTrainingSchedule error!");
+			log.info("checkCopyRegisterTask error!");
 		}
 
 		return resultMap;
@@ -271,7 +271,7 @@ public class RegisterTaskService {
 				resultMap.put("resultMsg" , "복사에 실패하였습니다.");
 			}
 		} catch (Exception e) {
-			log.info("deleteTrainingSchedule error!");
+			log.info("copyRegisterTask error!");
 			resultMap.put("resultCode", "-1");
 			resultMap.put("resultMsg" , "복사에 실패하였습니다.");
 		}

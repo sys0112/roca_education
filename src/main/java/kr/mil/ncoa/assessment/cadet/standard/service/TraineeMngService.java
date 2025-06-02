@@ -85,7 +85,7 @@ public class TraineeMngService {
 			}
 			resultCount = commonDao.delete(SQLNAMESPACE, "deleteSugang", paramMap);
 		} catch (Exception e) {
-			log.info("sendSugang error!");
+			log.info("createSugang error!");
 		}
 
 		return resultMap;
