@@ -197,6 +197,22 @@ public class ApplyEquipmentService {
 				paramMapList.get(i).put("updateId", SessionUtil.getUserId());
 				// 수정 URI
 				paramMapList.get(i).put("updatePg", EgovHttpRequestHelper.getRequestURI());
+				
+				paramMapList.get(i).put("stat", paramMap.get("stat"));
+				paramMapList.get(i).put("sincheongNo", paramMap.get("sincheongNo"));
+				paramMapList.get(i).put("jakseongId", paramMap.get("jakseongId"));
+				paramMapList.get(i).put("sayongStartDt", paramMap.get("sayongStartDt"));
+				paramMapList.get(i).put("sayongStartTime", paramMap.get("sayongStartTime"));
+				paramMapList.get(i).put("sayongEndDt", paramMap.get("sayongEndDt"));
+				paramMapList.get(i).put("sayongEndTime", paramMap.get("sayongEndTime"));
+				
+				// 교육장비/교보재 중복신청 체크
+				resultCount = commonDao.selectOne(SQLNAMESPACE, "checkCount", paramMapList.get(i));
+				if (resultCount > 0) {
+					resultMap.put("resultCode", "-1");
+					resultMap.put("resultMsg" , "이미 신청한 교육장비/교보재가 포함되어 있습니다. 기존 신청내역을 확인하십시오.");
+					return resultMap;
+				}
 			}
 			
 			// 저장 처리

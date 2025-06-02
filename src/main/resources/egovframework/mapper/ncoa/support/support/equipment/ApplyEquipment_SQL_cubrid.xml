@@ -262,6 +262,33 @@
 		   and SUNBEON = #{sunbeon};
 	</delete>	
 
+	<!-- 교육장비/교보재 중복신청 체크 -->
+	<select id="checkCount" parameterType="map" resultType="int">
+		<if test='stat == "C"'>
+			select count(*)
+			  from ES_JANGBI_DAEYEO_MST_M A
+			      ,ES_JANGBI_DAEYEO_SUB_M B
+			 where A.SINCHEONG_NO = B.SINCHEONG_NO
+			   and A.JINHAENG_SANGTAE in ('01','02','04')
+	  		   and A.JAKSEONG_ID = #{jakseongId}
+	  		   and B.DEUNGROK_NO = replace(#{deungrokNo}, '-', '')
+	  		   and (  A.SAYONG_START_DT||A.SAYONG_START_TIME between replace(#{sayongStartDt}, '-', '')||replace(#{sayongStartTime}, ':', '') and replace(#{sayongEndDt}, '-', '')||replace(#{sayongEndTime}, ':', '')
+	  		       or A.SAYONG_END_DT||A.SAYONG_END_TIME between replace(#{sayongStartDt}, '-', '')||replace(#{sayongStartTime}, ':', '') and replace(#{sayongEndDt}, '-', '')||replace(#{sayongEndTime}, ':', '') )
+		</if>
+		<if test='stat == "U"'>
+			select count(*)
+			  from ES_JANGBI_DAEYEO_MST_M A
+			      ,ES_JANGBI_DAEYEO_SUB_M B
+			 where A.SINCHEONG_NO = B.SINCHEONG_NO
+			   and A.JINHAENG_SANGTAE in ('01','02','04')
+			   and A.SINCHEONG_NO != #{sincheongNo}
+	  		   and A.JAKSEONG_ID = #{jakseongId}
+	  		   and B.DEUNGROK_NO = replace(#{deungrokNo}, '-', '')
+	  		   and (  A.SAYONG_START_DT||A.SAYONG_START_TIME between replace(#{sayongStartDt}, '-', '')||replace(#{sayongStartTime}, ':', '') and replace(#{sayongEndDt}, '-', '')||replace(#{sayongEndTime}, ':', '')
+	  		       or A.SAYONG_END_DT||A.SAYONG_END_TIME between replace(#{sayongStartDt}, '-', '')||replace(#{sayongStartTime}, ':', '') and replace(#{sayongEndDt}, '-', '')||replace(#{sayongEndTime}, ':', '') )
+		</if>
+	</select>
+
 	<!-- 교육장비/교보재 신청서 저장 -->
 	<update id="saveApplyEquipment" parameterType="map">
 		<selectKey keyColumn="NEW_SINCHEONG_NO,MAX_SNO" keyProperty="newSincheongNo,maxSno" resultType="hashmap" order="BEFORE">

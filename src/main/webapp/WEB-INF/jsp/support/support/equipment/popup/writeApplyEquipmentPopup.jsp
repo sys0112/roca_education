@@ -67,6 +67,7 @@
 										<input type="text" class="form-control form-control-sm" name="yongdo" id="yongdo" />
 									</td>
 								</tr>
+								<!--  
 								<tr>
 									<td class="table-primary">훈련과정</td>
 									<td colspan="2">
@@ -83,6 +84,7 @@
 										</div>
 									</td>
 								</tr>
+								-->
 								<tr>
 									<td class="table-primary">비고</td>
 									<td colspan="6">
@@ -136,6 +138,7 @@
 
 <script>
 $(function() {
+	/*
 	// 훈련과정 selectBox 설정
     $('#writeApplyEquipmentModal').find('#hunryeonGwajeong').setCommonCodeList({
 	     daeCd       : 'DC010'
@@ -143,6 +146,7 @@ $(function() {
 	    ,item02	 	 : 'Y'
       	,optionLabel : '선택'
 	});
+	*/
 
 	//---------------------------------------------------
 	// 이벤트 핸들러
@@ -958,7 +962,7 @@ var writeApplyEquipmentModal = {
 			// 삭제 성공이므로 재조회
 			writeApplyEquipmentModal.selectList01();
 			// 리스트 재조회
-			educationApplyEquipment.selectList01();
+			supportApplyEquipment.selectList01();
 		} else {
 			dangerModal.show("확인", responseData.resultMsg);
 		}
@@ -1052,7 +1056,7 @@ var writeApplyEquipmentModal = {
 		if (responseData.resultCode == "0") {
 			alertModal.show("확인", responseData.resultMsg);
 			// 리스트 재조회
-			educationApplyEquipment.selectList01();
+			supportApplyEquipment.selectList01();
 		} else {
 			dangerModal.show("확인", responseData.resultMsg);
 		}
@@ -1068,8 +1072,6 @@ var writeApplyEquipmentModal = {
 		// 상태
 		item.stat = writeApplyEquipmentModal.paramItem.stat;	// 화면 오픈시 파라미터로 받은 값
 		
-		console.log(item);
-		
 		// 사용기간 시작일자
 		if (item.sayongStartDt.trim() === "") {
 			warningModal.show("확인", "시작일자를 올바르게 입력 하십시오.");
@@ -1079,7 +1081,7 @@ var writeApplyEquipmentModal = {
 			return false;
 		}
 		// 사용기간 시작시간
-		if (item.sayongStartTime.trim() === "") {
+		if (item.sayongStartTime.trim() === "" || item.sayongStartTime.trim().length != 5) {
 			warningModal.show("확인", "시작시간을 올바르게 입력 하십시오.");
 			$("#warningModal").find(".confirm").off("click").on("click", function() {
 				$('#writeApplyEquipmentModal').find('#sayongStartTime').focus();
@@ -1095,7 +1097,7 @@ var writeApplyEquipmentModal = {
 			return false;
 		}
 		// 사용기간 종료시간
-		if (item.sayongEndTime.trim() === "") {
+		if (item.sayongEndTime.trim() === "" || item.sayongEndTime.trim().length != 5) {
 			warningModal.show("확인", "종료시간을 올바르게 입력 하십시오.");
 			$("#warningModal").find(".confirm").off("click").on("click", function() {
 				$('#writeApplyEquipmentModal').find('#sayongEndTime').focus();
