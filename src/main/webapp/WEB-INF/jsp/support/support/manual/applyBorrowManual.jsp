@@ -199,20 +199,20 @@ var supportApplyBorrowManual = {
 		if (supportApplyBorrowManual.grid01) supportApplyBorrowManual.grid01.destroy();
 
 		supportApplyBorrowManual.columns01 = [
-		  	{id: "no"					,name: "No."	,field: "no"				,maxWidth:  60	,cssClass: "text-center",resizable: false	,sortable: false},
-		  	{id: "sincheongDt"			,name: "신청일자"	,field: "sincheongDt"		,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false},
-		  	{id: "sincheongNm"			,name: "신청자"	,field: "sincheongNm"		,minWidth:  80	,cssClass: "text-center",resizable: true	,sortable: false},
-		  	{id: "suryeongGyegeupNm"	,name: "계급"		,field: "suryeongGyegeupNm"	,minWidth:  80	,cssClass: "text-center",resizable: true	,sortable: false},
-		  	{id: "suryeongSosokNm"		,name: "소속"		,field: "suryeongSosokNm"	,minWidth: 200	,cssClass: "text-center",resizable: true	,sortable: false},
-		  	{id: "hunryeonGwajeongNm"	,name: "과정구분"	,field: "hunryeonGwajeongNm",minWidth: 150	,cssClass: "text-center",resizable: true	,sortable: false},
-		  	{id: "gyobeomNm"			,name: "교범명"	,field: "gyobeomNm"			,minWidth: 250	,cssClass: ""			,resizable: true	,sortable: false	,formatter: supportApplyBorrowManual.TaskNameFormatter01},
-		  	{id: "deungrokNo"			,name: "등록번호"	,field: "deungrokNo"		,minWidth: 150	,cssClass: "text-center",resizable: true	,sortable: false},
-		  	{id: "suryang"				,name: "수량"		,field: "suryang"			,minWidth:  60	,cssClass: "text-end"	,resizable: true	,sortable: false},
-		  	{id: "daeyeoDt"				,name: "대여일자"	,field: "daeyeoDt"			,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false},
-		  	{id: "yejeongDt"			,name: "반납예정일",field: "yejeongDt"			,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false},
-		  	{id: "yeoncheIlsu"			,name: "연체일수"	,field: "yeoncheIlsu"		,minWidth:  60	,cssClass: "text-center",resizable: true	,sortable: false},
-		  	{id: "daeyeoSangtaeNm"		,name: "상태"		,field: "daeyeoSangtaeNm"	,minWidth:  60	,cssClass: "text-center",resizable: true	,sortable: false},
-		  	{id: "sayu"					,name: "반려사유"	,field: "sayu"				,minWidth: 250	,cssClass: ""			,resizable: true	,sortable: false},
+		  	{id: "no"					,name: "No."		,field: "no"				,maxWidth:  60	,cssClass: "text-center",resizable: false	,sortable: false},
+		  	{id: "sincheongDt"			,name: "신청일자"		,field: "sincheongDt"		,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false},
+		  	{id: "sincheongNm"			,name: "신청자"		,field: "sincheongNm"		,minWidth:  80	,cssClass: "text-center",resizable: true	,sortable: false},
+		  	{id: "suryeongGyegeupNm"	,name: "계급"			,field: "suryeongGyegeupNm"	,minWidth:  80	,cssClass: "text-center",resizable: true	,sortable: false},
+		  	{id: "suryeongSosokNm"		,name: "소속"			,field: "suryeongSosokNm"	,minWidth: 200	,cssClass: "text-center",resizable: true	,sortable: false},
+		  	{id: "hunryeonGwajeongNm"	,name: "과정구분"		,field: "hunryeonGwajeongNm",minWidth: 150	,cssClass: "text-center",resizable: true	,sortable: false},
+		  	{id: "gyobeomNm"			,name: "교범명"		,field: "gyobeomNm"			,minWidth: 250	,cssClass: ""			,resizable: true	,sortable: false	,formatter: supportApplyBorrowManual.TaskNameFormatter01},
+		  	{id: "deungrokNo"			,name: "등록번호"		,field: "deungrokNo"		,minWidth: 150	,cssClass: "text-center",resizable: true	,sortable: false},
+		  	{id: "suryang"				,name: "수량"			,field: "suryang"			,minWidth:  60	,cssClass: "text-end"	,resizable: true	,sortable: false},
+		  	{id: "daeyeoF"				,name: "대여일시"		,field: "daeyeoF"			,minWidth: 130	,cssClass: "text-center",resizable: true	,sortable: false},
+		  	{id: "yejeongF"				,name: "반납예정일시"	,field: "yejeongF"			,minWidth: 130	,cssClass: "text-center",resizable: true	,sortable: false},
+		  	{id: "yeoncheIlsu"			,name: "연체일수"		,field: "yeoncheIlsu"		,minWidth:  60	,cssClass: "text-center",resizable: true	,sortable: false},
+		  	{id: "daeyeoSangtaeNm"		,name: "상태"			,field: "daeyeoSangtaeNm"	,minWidth:  60	,cssClass: "text-center",resizable: true	,sortable: false},
+		  	{id: "sayu"					,name: "반려사유"		,field: "sayu"				,minWidth: 250	,cssClass: ""			,resizable: true	,sortable: false},
 		];
 
 		// instantiate SlickGrid and SlickDataView

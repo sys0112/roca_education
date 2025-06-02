@@ -55,6 +55,10 @@
 		      			 end
 		      		else A.YEONCHE_YN
 		       end as YEONCHE_YN
+		      ,to_char(to_date(decode(A.DAEYEO_DT, '00000000', null, '', null, A.DAEYEO_DT), 'YYYYMMDD'), 'YYYY-MM-DD') || ' '
+		    	|| left(A.DAEYEO_TIME,2)||':'||right(A.DAEYEO_TIME,2) as DAEYEO_F
+		      ,to_char(to_date(decode(A.YEJEONG_DT, '00000000', null, '', null, A.YEJEONG_DT), 'YYYYMMDD'), 'YYYY-MM-DD') || ' '
+		    	|| left(A.YEJEONG_TIME,2)||':'||right(A.YEJEONG_TIME,2) as YEJEONG_F
 		  from ES_GYOBEOM_DAEYEO_M A left outer join ES_GYOBEOM_GWANRI_M B on A.DEUNGROK_NO = B.DEUNGROK_NO
 		 where 1 = 1
 		   and A.SINCHEONG_DT between replace(#{s_sdate}, '-', '') and replace(#{s_edate}, '-', '')
@@ -117,6 +121,8 @@
 					(select USER_NM from cs_users_v3 where USER_ID = A.SINCHEONG_ID),
 					(select USER_NM from cs_users_v4 where USER_ID = A.SINCHEONG_ID)
 				) as SINCHEONG_NM
+			  ,left(DAEYEO_TIME,2)||':'||right(DAEYEO_TIME,2) as DAEYEO_TIME
+			  ,left(YEJEONG_TIME,2)||':'||right(YEJEONG_TIME,2) as YEJEONG_TIME
 		  from ES_GYOBEOM_DAEYEO_M A left outer join ES_GYOBEOM_GWANRI_M B on A.DEUNGROK_NO = B.DEUNGROK_NO
 		 where 1 = 1
 		   and SINCHEONG_DT = replace(#{s_sincheongDt}, '-', '')
@@ -205,6 +211,29 @@
 		   and YEJEONG_DT <![CDATA[ < ]]> TO_CHAR(SYSTIMESTAMP, 'YYYYMMDD')
 	</select>
 	
+	<!-- 교범 중복신청 체크 -->
+	<select id="checkCount" parameterType="map" resultType="int">
+		<if test='stat == "C"'>
+			select count(*)
+			  from ES_GYOBEOM_DAEYEO_M
+			 where DAEYEO_SANGTAE in ('01','02','20','21','22')
+	  		   and SINCHEONG_ID = #{sincheongId}
+	  		   and DEUNGROK_NO = replace(#{deungrokNo}, '-', '')
+	  		   and (  DAEYEO_DT||DAEYEO_TIME between replace(#{daeyeoDt}, '-', '')||replace(#{daeyeoTime}, ':', '') and replace(#{yejeongDt}, '-', '')||replace(#{yejeongTime}, ':', '')
+	  		       or YEJEONG_DT||YEJEONG_TIME between replace(#{daeyeoDt}, '-', '')||replace(#{daeyeoTime}, ':', '') and replace(#{yejeongDt}, '-', '')||replace(#{yejeongTime}, ':', '') )
+		</if>
+		<if test='stat == "U"'>
+			select count(*)
+			  from ES_GYOBEOM_DAEYEO_M
+			 where DAEYEO_SANGTAE in ('01','02','20','21','22')
+			   and (SINCHEONG_DT != replace(#{sincheongDt}, '-', '') and SUNBEON != #{sunbeon})
+	  		   and SINCHEONG_ID = #{sincheongId}
+	  		   and DEUNGROK_NO = replace(#{deungrokNo}, '-', '')
+	  		   and (  DAEYEO_DT||DAEYEO_TIME between replace(#{daeyeoDt}, '-', '')||replace(#{daeyeoTime}, ':', '') and replace(#{yejeongDt}, '-', '')||replace(#{yejeongTime}, ':', '')
+	  		       or YEJEONG_DT||YEJEONG_TIME between replace(#{daeyeoDt}, '-', '')||replace(#{daeyeoTime}, ':', '') and replace(#{yejeongDt}, '-', '')||replace(#{yejeongTime}, ':', '') )
+		</if>
+	</select>
+
 	<!-- 교범 대여 신청서 저장 -->
 	<update id="saveBorrow" parameterType="map">
 		<foreach collection="dataList" item="item" separator=" ">
@@ -219,7 +248,8 @@
 				    SINCHEONG_ID, SURYEONG_SOSOK_CD, SURYEONG_GYEGEUP,
 				    SURYEONG_TEL, DAEYEO_DT, DAEYEO_SANGTAE,
 				    HUNRYEON_NYEONDO, HUNRYEON_GWAJEONG,
-				    HUNRYEON_CHASU, GWAMOK_CD, YEJEONG_DT
+				    HUNRYEON_CHASU, GWAMOK_CD, YEJEONG_DT,
+				    DAEYEO_TIME, YEJEONG_TIME
 				)
 				values
 				(
@@ -233,7 +263,8 @@
 				    #{item.sincheongId}, #{item.suryeongSosokCd}, #{item.suryeongGyegeup},
 				    #{item.suryeongTel}, replace(#{item.daeyeoDt}, '-', ''), #{item.daeyeoSangtae},
 				    #{item.hunryeonNyeondo}, #{item.hunryeonGwajeong},
-				    #{item.hunryeonChasu}, #{item.gwamokCd}, replace(#{item.yejeongDt}, '-', '')
+				    #{item.hunryeonChasu}, #{item.gwamokCd}, replace(#{item.yejeongDt}, '-', ''),
+				    replace(#{item.daeyeoTime}, ':', ''), replace(#{item.yejeongTime}, ':', '')
 				);
 			</if>
 			<if test='item.stat == "U"'>
@@ -251,6 +282,9 @@
 				      ,HUNRYEON_GWAJEONG = #{item.hunryeonGwajeong}
 				      ,HUNRYEON_CHASU = #{item.hunryeonChasu}
 				      ,GWAMOK_CD = #{item.gwamokCd}
+				      ,YEJEONG_DT = replace(#{item.yejeongDt}, '-', '')
+				      ,DAEYEO_TIME = replace(#{item.daeyeoTime}, ':', '')
+				      ,YEJEONG_TIME = replace(#{item.yejeongTime}, ':', '')
 				 where SINCHEONG_DT = replace(#{item.sincheongDt}, '-', '')
 				   and SUNBEON = #{item.sunbeon};
 			</if>

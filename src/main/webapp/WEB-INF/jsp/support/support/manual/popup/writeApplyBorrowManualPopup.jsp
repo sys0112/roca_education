@@ -48,9 +48,11 @@
 									<td class="table-primary" rowspan="4" style="width: 40px;">신청자</td>
 									<td class="table-primary" style="width: 80px;">*성명</td>
 									<td class="text-start input-group input-group-sm">
-										<input type="text" class="form-control form-control-sm w-25" name="sincheongId" id="sincheongId" readonly />
+										<input type="text" class="form-control form-control-sm" style="width: 100px;" name="sincheongId" id="sincheongId" readonly />
+										<!--  
 										<button type="button" class="font-14 btn btn-outline-info px-1" style="padding-top: 4px; padding-bottom: 4px;" name="btnSearchOrganization" id="btnSearchOrganization" disabled>검색</button>
-										<input type="text" class="form-control form-control-sm w-auto" name="sincheongNm" id="sincheongNm" disabled />
+										-->
+										<input type="text" class="form-control form-control-sm" style="width: 100px;" name="sincheongNm" id="sincheongNm" disabled />
 									</td>
 									<td class="table-primary">대여상태</td>
 									<td>
@@ -62,9 +64,10 @@
 									<td>
 										<span id="suryeongGyegeupNm"></span>
 									</td>
-									<td class="table-primary">*대여일자</td>
-									<td>
-										<input type="text" class="form-control form-control-sm flatpickr date-num text-center" name="daeyeoDt" id="daeyeoDt" />
+									<td class="table-primary">*대여일시</td>
+									<td class="text-start input-group input-group-sm">
+										<input type="text" class="form-control form-control-sm flatpickr date-num text-center" style="width: 100px;" name="daeyeoDt" id="daeyeoDt" />
+										<input type="text" class="form-control form-control-sm time-num text-center" placeholder="00:00" style="width: 55px;" name="daeyeoTime" id="daeyeoTime" />
 									</td>
 								</tr>
 								<tr>
@@ -72,13 +75,14 @@
 									<td>
 										<span id="suryeongSosokNm"></span>
 									</td>
-									<td class="table-primary">*반납예정일</td>
-									<td>
-										<input type="text" class="form-control form-control-sm flatpickr date-num text-center" name="yejeongDt" id="yejeongDt" />
+									<td class="table-primary">*반납예정일시</td>
+									<td class="text-start input-group input-group-sm">
+										<input type="text" class="form-control form-control-sm flatpickr date-num text-center" style="width: 100px;" name="yejeongDt" id="yejeongDt" />
+										<input type="text" class="form-control form-control-sm time-num text-center" placeholder="00:00" style="width: 55px;" name="yejeongTime" id="yejeongTime" />
 									</td>
 								</tr>
 								<tr>
-									<td class="table-primary">연락처</td>
+									<td class="table-primary">*연락처</td>
 									<td>
 										<input type="text" class="form-control form-control-sm" name="suryeongTel" id="suryeongTel" />
 									</td>
@@ -93,6 +97,7 @@
 										<input type="text" class="form-control form-control-sm" name="daeyeoSayu" id="daeyeoSayu" />
 									</td>
 								</tr>
+								<!--  
 								<tr>
 									<td class="table-primary" colspan="2">훈련차수</td>
 									<td>
@@ -104,6 +109,7 @@
 										<button type="button" class="font-14 btn btn-outline-info px-1" style="padding-top: 4px; padding-bottom: 4px;" name="btnSearchTrainingSubject" id="btnSearchTrainingSubject">검색</button>
 									</td>
 								</tr>
+								-->
 							</table>
 						</form>
 						
@@ -570,6 +576,14 @@ var writeApplyBorrowManualModal = {
 			});
 			return;
 		}
+		// 대여시간
+		if (items.daeyeoTime.trim() === "" || items.daeyeoTime.trim().length != 5) {
+			warningModal.show("확인", "대여시간을 올바르게 입력 하십시오.");
+			$("#warningModal").find(".confirm").off("click").on("click", function() {
+				$('#writeApplyBorrowManualModal').find('#daeyeoTime').focus();
+			});
+			return false;
+		}
 		// 반납예정일자
 		if (items.yejeongDt.trim() === "") {
 			warningModal.show("확인", "반납예정일를 올바르게 입력 하십시오.");
@@ -578,9 +592,17 @@ var writeApplyBorrowManualModal = {
 			});
 			return;
 		}
-		// 반납예정일자 < 대여일자 체크
-		if (items.yejeongDt.replace(/-/g, "") < items.daeyeoDt.replace(/-/g, "")) {
-			warningModal.show("확인", "대여일자, 반납예정일자를 확인 하십시오.");
+		// 반납예정시간
+		if (items.yejeongTime.trim() === "" || items.yejeongTime.trim().length != 5) {
+			warningModal.show("확인", "반납예정시간을 올바르게 입력 하십시오.");
+			$("#warningModal").find(".confirm").off("click").on("click", function() {
+				$('#writeApplyBorrowManualModal').find('#yejeongTime').focus();
+			});
+			return false;
+		}
+		// 반납예정일시 < 대여일시 체크
+		if (items.yejeongDt.replace(/-/g, "")+items.yejeongTime.replace(/:/g, "") < items.daeyeoDt.replace(/-/g, "")+items.daeyeoTime.replace(/:/g, "")) {
+			warningModal.show("확인", "대여일시, 반납예정일시를 확인 하십시오.");
 			$("#warningModal").find(".confirm").off("click").on("click", function() {
 				$('#writeApplyBorrowManualModal').find('#yejeongDt').focus();
 			});
@@ -636,7 +658,7 @@ var writeApplyBorrowManualModal = {
 		if (responseData.resultCode == "0") {
 			alertModal.show("확인", responseData.resultMsg);
 			// 리스트 재조회
-			educationApplyBorrowManual.selectList01();
+			supportApplyBorrowManual.selectList01();
 		} else {
 			dangerModal.show("확인", responseData.resultMsg);
 		}

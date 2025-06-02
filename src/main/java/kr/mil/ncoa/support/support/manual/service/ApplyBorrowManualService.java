@@ -159,6 +159,14 @@ public class ApplyBorrowManualService {
 				paramMapList.get(i).put("updateId", SessionUtil.getUserId());
 				// 수정 URI
 				paramMapList.get(i).put("updatePg", EgovHttpRequestHelper.getRequestURI());
+				
+				// 교범 중복신청 체크
+				resultCount = commonDao.selectOne(SQLNAMESPACE, "checkCount", paramMapList.get(i));
+				if (resultCount > 0) {
+					resultMap.put("resultCode", "-1");
+					resultMap.put("resultMsg" , "이미 신청한 교범입니다. 기존 신청내역을 확인하십시오.");
+					return resultMap;
+				}
 			}
 			
 			// 저장 처리

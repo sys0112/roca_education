@@ -49,6 +49,10 @@
 		      			 end
 		      		else A.YEONCHE_YN
 		       end as YEONCHE_YN
+		      ,to_char(to_date(decode(A.DAEYEO_DT, '00000000', null, '', null, A.DAEYEO_DT), 'YYYYMMDD'), 'YYYY-MM-DD') || ' '
+		    	|| left(A.DAEYEO_TIME,2)||':'||right(A.DAEYEO_TIME,2) as DAEYEO_F
+		      ,to_char(to_date(decode(A.YEJEONG_DT, '00000000', null, '', null, A.YEJEONG_DT), 'YYYYMMDD'), 'YYYY-MM-DD') || ' '
+		    	|| left(A.YEJEONG_TIME,2)||':'||right(A.YEJEONG_TIME,2) as YEJEONG_F
 		  from ES_GYOBEOM_DAEYEO_M A left outer join ES_GYOBEOM_GWANRI_M B on A.DEUNGROK_NO = B.DEUNGROK_NO
 		  							 left outer join ES_GYOBEOM_BUNRYU_C C on B.GYOBEOM_BUNRYU_CD = C.GYOBEOM_BUNRYU_CD
 		  							 left outer join CS_USERLIST_V U on U.USER_ID = A.SINCHEONG_ID
