@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+<mapper namespace="support.support.ground.repairGround">
+
+	<!-- 훈련장보수건의 리스트 가져오기 -->
+	<select id="selectRepairGroundList" parameterType="map" resultType="egovMap">
+		select  CS.BOARD_GB,
+				CS.BOARD_NO,
+				CS.BOARD_LEVEL,
+				CS.ORG_BOARD_NO,
+				to_char(to_date(decode(CS.JAKSEONG_DT, '00000000', null, '', null, CS.JAKSEONG_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as JAKSEONG_DT,
+				CS.JAKSEONG_ID,
+				coalesce (
+					(select USER_NM from cs_users_v1 where USER_ID = JAKSEONG_ID),
+					(select USER_NM from cs_users_v2 where USER_ID = JAKSEONG_ID),
+					(select USER_NM from cs_users_v3 where USER_ID = JAKSEONG_ID),
+					(select USER_NM from cs_users_v4 where USER_ID = JAKSEONG_ID)
+				) as JAKSEONG_NM,
+				CS.JAKSEONG_BUSEO_CD,
+				(select BUSEO_NM from CS_BUSEO_M where BUSEO_CD = CS.JAKSEONG_BUSEO_CD ) as JAKSEONG_BUSEO_NM,
+				CS.JEMOK,
+				CS.VIEW_CNT,
+				(select count(1) from COMTNFILEDETAIL where ATCH_FILE_ID = CS.FILE_ID) as FILE_CNT,
+				CS.GONGJI_YN,
+				nvl(CS.FILE_ID, '') as FILE_ID
+		 from CS_BOARD_M CS
+		 where 1=1
+		 and CS.BOARD_GB = #{s_boardGb}
+		 and CS.JEMOK like '%' || #{s_jemok} || '%'
+		 order by CS.GONGJI_YN desc, BOARD_NO desc
+	</select>
+
+	<!-- 훈련장보수건의 상세내용 가져오기 -->
+	<select id="selectRepairGroundDetail" parameterType="map" resultType="egovMap">
+		select  BOARD_GB,
+				BOARD_NO,
+				JAKSEONG_ID,
+				U.USER_NM as JAKSEONG_NM,
+				U.HTEL as JAKSEONG_TEL,
+				JAKSEONG_BUSEO_CD,
+				(select BUSEO_NM from CS_BUSEO_M where BUSEO_CD = JAKSEONG_BUSEO_CD ) as JAKSEONG_BUSEO_NM,
+				to_char(to_date(decode(JAKSEONG_DT, '00000000', null, '', null, JAKSEONG_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as JAKSEONG_DT,
+				JEMOK,
+				nvl(NAEYONG, '') as REPAIR_GROUND_NAEYONG,
+				nvl(FILE_ID, '') as FILE_ID,
+				GONGJI_YN,
+				GONGJI_START_DT,
+				GONGJI_END_DT
+		from CS_BOARD_M B inner join CS_USERS_V U on B.JAKSEONG_ID = U.USER_ID
+		where BOARD_GB = #{boardGb}
+		and BOARD_NO = #{boardNo};
+		
+		/* 조회수 증가 */
+		update CS_BOARD_M
+		set VIEW_CNT = VIEW_CNT + 1
+		where BOARD_GB = #{boardGb}
+		and BOARD_NO = #{boardNo};
+	</select>
+		
+	<!-- 훈련장보수건의 삭제권한 확인 -->
+	<select id="checkDeleteAuth" parameterType="map" resultType="int">
+		select count(*)
+		  from CS_COMMON_C
+		 where DAE_CD = 'CS997'
+		   and CODE_NM in (select ROLE_CD from CS_USERROLE_M where USER_ID = #{userId})
+	</select>
+	
+	<!-- 훈련장보수건의 데이터 삭제 -->
+	<delete id="deleteRepairGround" parameterType="map">
+		delete from CS_BOARD_M
+		where BOARD_GB = #{boardGb} and BOARD_NO = #{boardNo};
+
+		/* 첨부파일 삭제할지 고민중.... */
+	</delete>	
+
+	<!-- 훈련장보수건의 게시글 저장 -->
+	<update id="saveRepairGround" parameterType="map">
+		<foreach collection="dataList" item="item" separator=" ">
+			<if test='item.stat == "C"'>
+				insert into CS_BOARD_M
+							(
+								BOARD_GB,
+								BOARD_NO,
+								BOARD_LEVEL,
+								ORG_BOARD_NO,
+								JAKSEONG_DT,
+								JAKSEONG_ID,
+								JAKSEONG_BUSEO_CD,
+								JAKSEONG_EMAIL,
+								JAKSEONG_TEL,
+								GONGGAE_YN,
+								BIMIL_NO,
+								JEMOK,
+								NAEYONG,
+								CHEORI_GB,
+								HWAKIN_ID,
+								HWAKIN_DT,
+								VIEW_CNT,
+								FILE_ID,
+								UPDATE_ID,
+								UPDATE_DT,
+								UPDATE_PG,
+								UPDATE_IP,
+								INPUT_ID,
+								INPUT_DT
+							)
+					values (
+								'7',
+								(select nvl(max(BOARD_NO), 0) + 1 from CS_BOARD_M where BOARD_GB = '7'),
+								'1',
+								'',		/* 원글 게시글번호 */
+								replace(#{item.jakseongDt}, '-', ''),
+								#{item.jakseongId},
+								#{item.jakseongBuseoCd},
+								'',		/* 이메일 */
+								replace(#{itemjakseongTel}, '-', ''),
+								'Y',
+								'',		/* 비밀번호 */
+								#{item.jemok},
+								#{item.repairGroundNaeyong},
+								'',		/* 처리구분 */
+								'',		/* 확인자 */
+								'',		/* 확인일자 */
+								0,
+								#{item.fileId},
+								#{item.updateId},
+								SYSTIMESTAMP,
+								#{item.updatePg},
+								#{item.updateIp},
+								#{item.inputId},
+								SYSTIMESTAMP
+							);
+							
+				<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(item.fileId)">
+					/* 파일ID 있으면 임시 폴더 정보 수정 */
+					update COMTNFILEDETAIL
+					   set FILE_STRE_COURS = replace(FILE_STRE_COURS, '/temp/', '/')
+					 where ATCH_FILE_ID = #{item.fileId};					
+				</if>		
+			</if>
+			<if test='item.stat == "U"'>
+				update CS_BOARD_M
+				   set  JAKSEONG_DT = replace(#{item.jakseongDt}, '-', ''),
+						JAKSEONG_ID = #{item.jakseongId},
+						JAKSEONG_BUSEO_CD = #{item.jakseongBuseoCd},
+						/*JAKSEONG_EMAIL = '',*/
+						JAKSEONG_TEL = replace(#{itemjakseongTel}, '-', ''),
+						GONGGAE_YN = 'Y',
+						/*BIMIL_NO = '',*/
+						JEMOK = #{item.jemok},
+						NAEYONG = #{item.repairGroundNaeyong},
+						FILE_ID = #{item.fileId},
+						/*CHEORI_GB = '',*/
+						/*HWAKIN_ID = '',*/
+						/*HWAKIN_DT = '',*/
+						UPDATE_ID = #{item.updateId},
+						UPDATE_DT = SYSTIMESTAMP,
+						UPDATE_PG = #{item.updatePg},
+						UPDATE_IP = #{item.updateIp}
+				where BOARD_GB = '7' and BOARD_NO = #{item.boardNo};
+				
+				<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(item.fileId)">
+					/* 파일ID 있으면 임시 폴더 정보 수정 */
+					update COMTNFILEDETAIL
+					   set FILE_STRE_COURS = replace(FILE_STRE_COURS, '/temp/', '/')
+					 where ATCH_FILE_ID = #{item.fileId};					
+				</if>		
+			</if>
+		</foreach>
+	</update>	
+
+</mapper>
