@@ -31,7 +31,6 @@
 	<!--end breadcrumb-->
 
 	<!-- 검색 영역 -->
-	<!-- 검색 영역 -->
 	<div class="card mb-1">
 	  <div class="card-body" style="padding: 12px;">
 	    <form name="searchForm" id="searchForm">
@@ -40,27 +39,34 @@
 	      <!-- input type="hidden" id="s_psJungdae" name="s_psJungdae" value="" -->
 	
 	      <div class="row">
-	        <!-- 1칸: 훈련년도, 과정구분 (수평) / 훈련명 -->
-	        <div class="col-md-4"> <!-- 1칸 너비를 col-md-3에서 col-md-4로 늘림 -->
-	          <!-- 첫 줄: 훈련년도, 과정구분 -->
-	          <div class="d-flex align-items-center mb-2">
-	            <!-- 훈련년도 -->
-	            <div class="d-flex align-items-center me-2">
-	              <label class="form-label mb-0 me-2" style="width: 60px;">훈련년도</label>
-	              <input type="number" name="s_year" id="s_year" class="form-control form-control-sm text-center" style="width: 80px;" value="${SYSDATE.substring(0, 4)}" />
-	            </div>
-	            <!-- 과정구분 -->
-	            <div class="d-flex align-items-center">
-	              <label class="form-label mb-0 me-2" style="width: 60px;">과정구분</label>
-	              <select name="s_gwajeongGb" id="s_gwajeongGb" class="form-select form-select-sm" style="width: 120px;"></select>
-	            </div>
-	          </div>
-	
-	          <!-- 둘째 줄: 훈련명 -->
-	          <div class="d-flex align-items-center">
-	            <label class="form-label mb-0 me-2" style="width: 60px;">훈련명</label>
-	            <select name="s_hunryeonChasu" id="s_hunryeonChasu" class="form-select form-select-sm" style="width: 120px;"></select>
-	          </div>
+	        <!-- 1칸: 훈련년도, 훈련과정 (수평) / 훈련명 -->
+	        <div class="col-md-4"> <!-- 1칸 너비를 col-md-3에서 col-md-6로 늘림 -->
+	         	<!-- 첫 줄: 훈련년도, 훈련과정 -->
+				<div class="d-flex align-items-center mb-2">
+					<!-- 훈련년도 -->
+					<div class="d-flex align-items-center me-2">
+						<label class="form-label mb-0 me-2" style="width: 60px;">훈련년도</label>
+						<input type="number" name="s_year" id="s_year" class="form-control form-control-sm text-center" style="width: 80px;" value="${SYSDATE.substring(0, 4)}" />
+					</div>
+					<!-- 훈련과정 -->
+					<div class="d-flex align-items-center">
+						<label class="form-label mb-0 me-2" style="width: 60px;">훈련과정</label>
+						<select name="hunryeonGwajeong" id="hunryeonGwajeong" class="form-select form-select-sm" style="width: 120px;"></select>
+					</div>
+				</div>
+				<!-- 둘째 줄: 훈련기수 훈련명 -->
+			    <div class="d-flex align-items-center mb-2">
+					<!-- 훈련기수 -->
+					<div class="d-flex align-items-center me-2">
+						<label class="form-label mb-0 me-2" style="width: 60px;">훈련기수</label>
+						<input type="number" name="s_hunryeonChasu" id="s_hunryeonChasu" class="form-control form-control-sm text-center" style="width: 80px;" value="${SYSDATE.substring(0, 4)}" />
+					</div>
+					<!-- 훈련명 -->
+					<div class="d-flex align-items-center">
+						<label class="form-label mb-0 me-2" style="width: 60px;">훈련명</label>
+						<select name="s_hunryeonGwajeong" id="s_hunryeonGwajeong" class="form-select form-select-sm" style="width: 120px;"></select>
+					</div>
+				</div>
 	        </div>
 	
 	        <!-- 2칸: 권역구분 / 학군단 -->
@@ -68,7 +74,7 @@
 	        <!-- 3칸: 성명 / 처리상태 -->
 	        <div class="col-md-3"> <!-- 3칸 너비 유지 -->
 	          <!-- 첫 줄: 성명 -->
-	          <div class="d-flex align-items-center mb-2">
+	          <!-- <div class="d-flex align-items-center mb-2">
 	            <label class="form-label mb-0 me-2" style="width: 60px;">사용자</label>
 	            <div class="input-group input-group-sm" style="width: 200px;">
 					<input type="text" class="form-control form-control-sm" placeholder="사용자명 입력..." name="s_userNm" id="s_userNm" title="사용자명 입력" />
@@ -76,12 +82,13 @@
 	              <input type="text" class="form-control text-center" name="s_kname" id="s_kname" disabled />
 	            </div>
 	          </div>
+			   -->
 	
 	          <!-- 둘째 줄: 처리상태 -->
-	          <div class="d-flex align-items-center">
+	          <!-- <div class="d-flex align-items-center">
 	            <label class="form-label mb-0 me-2" style="width: 60px;">과목코드</label>
 	            <select name="s_gwmokNm" id="s_gwmokNm" class="form-select form-select-sm" style="width: 120px;"></select>
-	          </div>
+	          </div> -->
 	        </div>
 	
 	        <!-- 4칸: 조회 버튼 -->
