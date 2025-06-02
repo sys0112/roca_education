@@ -333,6 +333,7 @@ $(document).ready(function() {
 	
 	// 조회
 	$('#assessmentGradeInquiry').find("#btnSelect01").on("click", function() {
+		$('#detailForm')[0].reset();
 		assessmentGradeInquiry.selectList01();
 	});
 	// 저장
@@ -343,7 +344,7 @@ $(document).ready(function() {
 	//---------------------------------------------------
 	// 화면 오픈시 조회
 	//---------------------------------------------------
-	//supervisorCommonCodeMng.selectList01();
+	assessmentGradeInquiry.selectList01();
 });
 
 //==================================================
@@ -521,9 +522,11 @@ var assessmentGradeInquiry = {
 		
 		var s_year = $('#assessmentGradeInquiry').find("#s_year").val();
 		var s_gwajeongGb = $('#assessmentGradeInquiry').find("#s_gwajeongGb").val();
+		var s_jeongjeongGb = $('#assessmentGradeInquiry').find("#s_jeongjeongGb").val();
 
 		console.log("yy", s_year);
 		console.log("gg", s_gwajeongGb);
+		console.log("jj", s_jeongjeongGb);
 
 		
 		var ajaxOption = {
