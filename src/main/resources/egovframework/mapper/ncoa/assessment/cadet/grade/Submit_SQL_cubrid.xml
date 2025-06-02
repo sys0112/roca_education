@@ -5,40 +5,7 @@
 
 	<!-- 공지리스트 가져오기 -->
 	<select id="selectSubmitList" parameterType="map" resultType="egovMap">
-		select GG.NYEONDO
-		      ,GG.GWAJEONG_GB
-		      ,GG.CHASU
-		      ,GG.GWAMOK_CD
-		      ,GM.GWAMOK_NM
-		      ,GM.GWAMOK_GB
-		      ,GG.PANJEONG_METHOD
-		      ,(select count(*) as CNT
-		          from AA_HUNRYEON_DAESANG_M HR
-		              ,AA_SEONGJEOK_M SJ
-		         where 1 = 1
-		           and SJ.NYEONDO = HR.NYEONDO
-		           and SJ.GWAJEONG_GB = HR.GWAJEONG_GB
-		           and SJ.CHASU = HR.CHASU
-		           and SJ.HAKBEON = HR.HAKBEON
-		           and HR.IPGYO_YN = 'Y'
-		           and SJ.NYEONDO = GG.NYEONDO
-		           and SJ.GWAJEONG_GB = GG.GWAJEONG_GB
-		           and SJ.CHASU = GG.CHASU
-		           and SJ.GWAMOK_CD = GG.GWAMOK_CD
-		           and decode(::SEL_CHK, 'H', HR.HAKGUNDAN_CD_SUB, HR.PS_DAEDAE) = #{s_psDaedae}) as JIPGYE_CNT
-		      ,(select CODE_NM
-		          from CS_COMMON_C
-		         where DAE_CD = 'AA010'
-		           and SO_CD = GM.GWAMOK_GB) as GWAMOK_GB_NM
-		  from AA_GAESEOLGWAMOK_M GG
-		      ,AA_GWAMOK_C GM
-		 where 1 = 1
-		   and GG.GWAMOK_CD = GM.GWAMOK_CD
-		   and GG.NYEONDO = ::option.S_YEAR
-		   and GG.GWAJEONG_GB = ::option.S_GWAJEONG_GB
-		   and GG.CHASU = ::option.S_HUNRYEON_CHASU
-		   and nvl(GM.JEOMGEOM_YN, 'Y') = 'Y'
-		order by GG.GWAMOK_CD;
+
 
 	</select>
 	

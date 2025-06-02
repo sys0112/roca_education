@@ -69,7 +69,74 @@
                     			and decode(Z.SEBU_GWAJE_CD, '00000', JJ.SEBU_GWAJE_CD, Z.SEBU_GWAJE_CD) = JJ.SEBU_GWAJE_CD
 			                    )))
 			         and JJ.JEONGJEONG_GB = #{s_jeongjeongGb}
+			         and JJ.NYEONDO = #{s_year}
+				     and JJ.GWAJEONG_GB = #{s_gwajeongGb}
 			         LIMIT 50;
+	</select>
+	
+	
+	<select id="selectGradeInquiryList2" parameterType="map" resultType="egovMap">
+			select SJ.NYEONDO
+			      ,SJ.GWAJEONG_GB
+			      ,SJ.CHASU
+			      ,SJ.GWAMOK_CD
+			      ,SJ.GWAJE_CD
+			      ,SJ.SEBU_GWAJE_CD
+			      ,SJ.HAKBEON
+			      ,SJ.SINCHEONG_DT
+			      ,SJ.SINCHEONG_SAYU
+			      ,SJ.JEONGJEONG_GB
+			      ,SJ.BEF_JEOMSU
+			      ,(select CODE_NM from CS_COMMON_C where DAE_CD = 'AA150' and SO_CD = SJ.JEONGJEONG_GB) as JEONGJEONG_GB_NM
+			      ,HJ.SAGWAN_NO
+			      ,HJ.KNAME
+			      ,HJ.BIRTH_DT
+			      ,HD.GYOBEON
+			      ,(select HAKGUNDAN_NM
+			          from RA_HAKGUNDAN_M Z
+			         where Z.HAKGUNDAN_CD = HJ.HAKGUNDAN_CD) as HAKGUNDAN_NM
+			      ,(select HTEL
+			          from DC_SINSANG_M Z
+			         where Z.HAKBEON = HD.HAKBEON) as HTEL
+			      ,(select distinct DAEDAE_NM
+			                   from AA_DAEDAE_M
+			                  where 1 = 1
+			                    and NYEONDO = HD.NYEONDO
+			                    and GWAJEONG_GB = HD.GWAJEONG_GB
+			                    and CHASU = HD.CHASU
+			                    and DAEDAE_CD = HD.PS_JUNGDAE) as DAEDAE_NM
+			      ,(select USER_NM
+			          from AA_DAEDAE_M Z
+			              ,CS_USER_M Z2
+			         where Z.NYEONDO = HD.NYEONDO
+			           and Z.GWAJEONG_GB = HD.GWAJEONG_GB
+			           and Z.CHASU = HD.CHASU
+			           and Z.DAEDAE_CD = HD.PS_DAEDAE
+			           and Z.DAEDAEJANG_ID = Z2.USER_ID) as DAEDAEJANG_NM
+			      ,(select USER_NM
+			          from AA_DAEDAE_M Z
+			              ,CS_USER_M Z2
+			         where Z.NYEONDO = HD.NYEONDO
+			           and Z.GWAJEONG_GB = HD.GWAJEONG_GB
+			           and Z.CHASU = HD.CHASU
+			           and Z.DAEDAE_CD = HD.PS_JUNGDAE
+			           and Z.DAEDAEJANG_ID = Z2.USER_ID) as JUNGDAEJANG_NM
+			  from AA_JEONGJEONG_M SJ
+			      ,AA_HUNRYEON_DAESANG_M HD
+			      ,DC_HAKJEOK_M HJ
+			 where 1 = 1
+			   and SJ.NYEONDO = HD.NYEONDO
+			   and SJ.GWAJEONG_GB = HD.GWAJEONG_GB
+			   and SJ.CHASU = HD.CHASU
+			   and SJ.HAKBEON = HD.HAKBEON
+			   and SJ.HAKBEON = HJ.HAKBEON
+			   and SJ.NYEONDO = #{nyeondo}
+			   and SJ.GWAJEONG_GB = #{gwajeongGb}
+			   and SJ.CHASU = #{chasu}
+			   and SJ.GWAMOK_CD = #{gwamokCd}
+			   and SJ.GWAJE_CD = #{gwajeCd}
+			   and SJ.SEBU_GWAJE_CD = #{sebuGwajeCd}
+			   and SJ.HAKBEON = #{hakbeon};
 	</select>
 	
 	<update id="updateGradeInquiry" parameterType="map">

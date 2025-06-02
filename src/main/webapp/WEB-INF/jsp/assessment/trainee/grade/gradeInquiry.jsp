@@ -113,69 +113,61 @@
 								<!-- SQL 모든 컬럼 존재해야 함 -->
 								<input type="hidden" name="daeCd" id="daeCd" />
 								<input type="hidden" name="soCd" id="soCd" />
-								<input type="hidden" name="codeNm" id="codeNm" />
-								<input type="hidden" name="codeEnm" id="codeEnm" />
-								<input type="hidden" name="codeYakeoNm" id="codeYakeoNm" />
-								<input type="hidden" name="codeYakeoEnm" id="codeYakeoEnm" />
-								<input type="hidden" name="codeNaeyeok" id="codeNaeyeok" />
-								<input type="hidden" name="sayongYn" id="sayongYn" />
-								<input type="hidden" name="sayongjaSayongYn" id="sayongjaSayongYn" />
-								<input type="hidden" name="sort" id="sort" />
-								<input type="hidden" name="codeLvl" id="codeLvl" />
+								
 								<!-- 그리드 수정 가능하여 양방향 동기화되어야 하는 경우 table onClick 이벤트에 그리드 변경사항 반영하는 스크립트 추가해야 함 -->
 								<table class="table table-bordered border-secondary-subtle text-center align-middle" onClick="assessmentGradeInquiry.grid01.getEditController().commitCurrentEdit();">
 									<tr>
 										<td class="table-primary">후보생번호</td>
 										<td>
-											<input class="form-control form-control-sm" name="sagwanNo" id="sagwanNo" onChange="assessmentGradeInquiry.formDataToGrid();" />
+											<input class="form-control form-control-sm" name="sagwanNo" id="sagwanNo" readonly onChange="assessmentGradeInquiry.formDataToGrid();" />
 										</td>
 										<td class="table-primary">성명</td>
 										<td>
-											<input class="form-control form-control-sm" name="kname" id="kname" onChange="assessmentGradeInquiry.formDataToGrid();" />
+											<input class="form-control form-control-sm" name="kname" id="kname" readonly onChange="assessmentGradeInquiry.formDataToGrid();" />
 										</td>
 										<td class="table-primary">생년월일</td>
 										<td>
-											<input class="form-control form-control-sm" name="birthDt" id="birthDt" onChange="assessmentGradeInquiry.formDataToGrid();" />
+											<input class="form-control form-control-sm" name="birthDt" id="birthDt" readonly onChange="assessmentGradeInquiry.formDataToGrid();" />
 										</td>
 									</tr>
 									<tr>
 										<td class="table-primary">학군단</td>
 										<td>
-											<input class="form-control form-control-sm" name="hakgundanNm" id="hakgundanNm" onChange="assessmentGradeInquiry.formDataToGrid();" />
+											<input class="form-control form-control-sm" name="hakgundanNm" id="hakgundanNm" readonly onChange="assessmentGradeInquiry.formDataToGrid();" />
 										</td>
 										<td class="table-primary">연락처</td>
 										<td>
-											<input class="form-control form-control-sm" name="htel" id="htel" onChange="assessmentGradeInquiry.formDataToGrid();" />
+											<input class="form-control form-control-sm" name="htel" id="htel" readonly onChange="assessmentGradeInquiry.formDataToGrid();" />
 										</td>
 										<td class="table-primary">교번</td>
 										<td>
-											<input class="form-control form-control-sm" name="gyobeon" id="gyobeon" onChange="assessmentGradeInquiry.formDataToGrid();" />
+											<input class="form-control form-control-sm" name="gyobeon" id="gyobeon" readonly onChange="assessmentGradeInquiry.formDataToGrid();" />
 										</td>
 									</tr>
 									<tr>
 										<td class="table-primary">교육대대</td>
 										<td>
-											<input class="form-control form-control-sm" name="daedaeNm" id="daedaeNm" onChange="assessmentGradeInquiry.formDataToGrid();" />
+											<input class="form-control form-control-sm" name="daedaeNm" id="daedaeNm" readonly onChange="assessmentGradeInquiry.formDataToGrid();" />
 										</td>
 										<td class="table-primary">대대장</td>
 										<td>
-											<input class="form-control form-control-sm" name="daedaejangNm" id="daedaejangNm" onChange="assessmentGradeInquiry.formDataToGrid();" />
+											<input class="form-control form-control-sm" name="daedaejangNm" id="daedaejangNm" readonly onChange="assessmentGradeInquiry.formDataToGrid();" />
 										</td>
 										<td class="table-primary">중대장</td>
 										<td>
-											<input class="form-control form-control-sm" name="jungdaejangNm" id="jungdaejangNm" onChange="assessmentGradeInquiry.formDataToGrid();" />
+											<input class="form-control form-control-sm" name="jungdaejangNm" id="jungdaejangNm" readonly onChange="assessmentGradeInquiry.formDataToGrid();" />
 										</td>
 									</tr>
 									<tr>
 										<td class="table-primary">취득점수</td>
 										<td colspan="5">
-											<input class="form-control form-control-sm" name="aftJeomsu" id="aftJeomsu" onChange="assessmentGradeInquiry.formDataToGrid();" />
+											<input class="form-control form-control-sm" name="aftJeomsu" id="aftJeomsu" readonly onChange="assessmentGradeInquiry.formDataToGrid();" />
 										</td>
 									</tr>
 									<tr>
 										<td class="table-primary">이의제기 사유</td>
 										<td colspan="5">
-											<input class="form-control form-control-sm" name="sincheongSayu" id="sincheongSayu" onChange="assessmentGradeInquiry.formDataToGrid();" />
+											<input class="form-control form-control-sm" name="sincheongSayu" id="sincheongSayu" readonly onChange="assessmentGradeInquiry.formDataToGrid();" />
 										</td>
 									</tr>
 								</table>
@@ -498,7 +490,11 @@ var assessmentGradeInquiry = {
 		
 		assessmentGradeInquiry.grid01.onSelectedRowsChanged.subscribe(function (e, args) {
 	    	var item = assessmentGradeInquiry.dataView01.getItem(args.rows[0]);
-	    	
+	
+			// 부서 하위리스트 조회
+			setTimeout(function() {
+						assessmentGradeInquiry.selectList02(item);
+						}, 100);
 	    	assessmentGradeInquiry.selectedItem = item;
 	    	
 			// 현재 Row의 상세정보 표출
@@ -522,6 +518,14 @@ var assessmentGradeInquiry = {
 	// 리스트 조회
 	//---------------------------------------------------
 	selectList01 : function() {
+		
+		var s_year = $('#assessmentGradeInquiry').find("#s_year").val();
+		var s_gwajeongGb = $('#assessmentGradeInquiry').find("#s_gwajeongGb").val();
+
+		console.log("yy", s_year);
+		console.log("gg", s_gwajeongGb);
+
+		
 		var ajaxOption = {
 				url : contextRoot + "/assessment/trainee/grade/selectGradeInquiryList.do",
 				data : {
@@ -558,6 +562,36 @@ var assessmentGradeInquiry = {
 		
 		// 첫번째 Row 선택
 		assessmentGradeInquiry.grid01.setActiveCell(0, 1);
+	},
+	
+	
+	selectList02 : function(item) {
+		console.log(item, "item ///")
+		var ajaxOption = {
+				url : contextRoot + "/assessment/trainee/grade/selectGradeInquiryList2.do",
+				data : item,
+				success : assessmentGradeInquiry.selectListCallback02
+			};
+			ajaxRequest(ajaxOption);
+	},
+	selectListCallback02 : function(responseData, resultList) {
+		 console.log("####11", resultList);
+			
+		 if (!resultList || resultList.length === 0) return;
+
+		    const data = resultList[0]; // 결과 1건 가정
+
+		    // resultList에 들어온 값을 detailForm에 자동 매핑
+		    const form = document.getElementById("detailForm");
+		    if (!form) return;
+
+		    // form 안의 모든 input 요소 반복
+		    Array.from(form.elements).forEach(input => {
+		        const name = input.name;
+		        if (name && data.hasOwnProperty(name)) {
+		            input.value = data[name] ?? ""; // null/undefined 방지
+		        }
+		    });
 	},
 	
 	//---------------------------------------------------
