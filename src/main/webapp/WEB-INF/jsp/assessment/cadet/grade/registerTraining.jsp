@@ -40,7 +40,7 @@
 	
 	      <div class="row">
 	        <!-- 1칸: 훈련년도, 훈련과정 (수평) / 훈련명 -->
-	        <div class="col-md-4"> <!-- 1칸 너비를 col-md-3에서 col-md-6로 늘림 -->
+	        <div class="col-md-2"> <!-- 1칸 너비를 col-md-3에서 col-md-6로 늘림 -->
 	         	<!-- 첫 줄: 훈련년도, 훈련과정 -->
 				<div class="d-flex align-items-center mb-2">
 					<!-- 훈련년도 -->
@@ -72,7 +72,8 @@
 	        <!-- 2칸: 권역구분 / 학군단 -->
 	
 	        <!-- 3칸: 성명 / 처리상태 -->
-	        <div class="col-md-3"> <!-- 3칸 너비 유지 -->
+	        <!-- <div class="col-md-3"> -->
+				 <!-- 3칸 너비 유지 -->
 	          <!-- 첫 줄: 성명 -->
 	          <!-- <div class="d-flex align-items-center mb-2">
 	            <label class="form-label mb-0 me-2" style="width: 60px;">사용자</label>
@@ -89,7 +90,7 @@
 	            <label class="form-label mb-0 me-2" style="width: 60px;">과목코드</label>
 	            <select name="s_gwmokNm" id="s_gwmokNm" class="form-select form-select-sm" style="width: 120px;"></select>
 	          </div> -->
-	        </div>
+	        <!-- </div> -->
 	
 	        <!-- 4칸: 조회 버튼 -->
 	        <div class="col-md-2 d-flex align-items-center justify-content-end"> <!-- 4칸 너비를 col-md-3에서 col-md-2로 줄임 -->
