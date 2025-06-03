@@ -112,8 +112,7 @@
 	<!-- 리스트 영역 -->
 	<div class="card mb-1" style="height: 300px;">
 		<div class="card-body d-flex flex-row gap-2" style="padding: 8px;">
-			<div class="card col-sm-6 overflow-scroll gap-2"
-				style="height: 200px; padding: 8px; margin-bottom: 0">
+			<div class="card col-sm-6 overflow-scroll gap-2" style="height: 280px; padding: 8px; margin-bottom: 0">
 				<div class="d-flex flex-row align-item-center">
 					<div class="d-flex flex-row w-60">
 						<div class="font-14 text-primary">
@@ -131,8 +130,7 @@
 				</div>
 			</div>
 
-			<div class="card col-sm-6 overflow-scroll gap-2"
-				style="height: 200px; padding: 8px; margin-bottom: 0">
+			<div class="card col-sm-6 overflow-scroll gap-2" style="height: 280px; padding: 8px; margin-bottom: 0">
 				<div class="d-flex flex-row align-items-center">
 					<div class="col-sm-6 d-flex">
 						<div class="font-14 text-primary">
@@ -140,6 +138,7 @@
 						</div>
 						<div class="ms-1">평가과목별 과제목록</div>
 					</div>
+					<div class="col-sm text-end w-10" id="rowCnt02">총 0 건</div>
 				</div>
 				<div class="row align-items-center">
 					<div class="col-sm-12"
@@ -151,12 +150,10 @@
 			</div>
 		</div>
 	</div>
-	<!-- 평가상세 -->
-	<div class="card mb-1 w-100" style="height: 120px;">
-		<div
-			class="card-body d-flex align-items-center justify-content-center"
-			style="padding: 0;">
-			<div class="row g-0 w-100 h-100">
+	<!-- 평가상세  height : 120px-->
+	<div class="card mb-1 w-100" style="height: 0px;">
+		<div class="card-body d-flex align-items-center justify-content-center" style="padding: 0;">
+			<div class="row g-0 w-100 h-100">		
 				<!-- 왼쪽 열 -->
 				<div class="col-4 pe-2 d-flex flex-column gap-1">
 					<!-- 평가세부 라벨 -->
@@ -294,6 +291,27 @@
 						-->
 					</div>
 				</div>
+				</div>
+			</div>
+	    </div>
+	</div>
+	<div class="card mb-1 w-100" style="height: 280px;">
+		<div class="card row-sm-6 overflow-scroll gap-2" style="height: 280px; padding: 8px; margin-bottom: 0">
+			<div class="d-flex flex-row align-items-center">
+				<div class="col-sm-6 d-flex">
+					<div class="font-14 text-primary">
+						<i class="bx bx-right-arrow"></i>
+					</div>
+					<div class="ms-1">후보생 목록</div>
+				</div>
+				<div class="col-sm text-end w-10" id="rowCnt02">총 0 명</div>
+			</div>
+			<div class="row align-items-center">
+				<div class="col-sm-12"
+					id="assessmentRegisterTraining-myContainer02">
+					<div id="assessmentRegisterTraining-myGrid02"
+						class="slick-container alpine-theme"></div>
+				</div>
 			</div>
 		</div>
 	</div>
@@ -429,7 +447,7 @@
 		// 메뉴정보 설정
 		//---------------------------------------------------
 		assessmentRegisterTraining.menuInfo = ${menuInfo};
-
+		//RNTC 기초자료 대조 및 기준 조회 필요
 		// 과정구분
 		$('#assessmentRegisterTraining').find('#s_gwajeongGb').setCommonCodeList({
 			daeCd  	 : 'DC010'
@@ -798,6 +816,7 @@
 				//}
 			
 				var ajaxOption = {
+						//표출 항목이 세부과제가 맞는지 확인 후 컨트롤러 및 파라미터 수정 필요
 						url : contextRoot + "/assessment/cadet/standard/registerTask/selectSubjectList.do",
 						data : {
 							s_year			: $('#assessmentRegisterTraining').find("#s_year").val(),
@@ -867,6 +886,42 @@
 			
 			// 첫번째 Row 선택
 			assessmentRegisterTraining.grid02.setActiveCell(0, 0);
+		},
+		selectList03 : function() {
+			return new Promise((resolve, reject) => {
+				// 훈련차수
+				//if ($('#assessmentRegisterTraining').find('#s_hunryeonChasu').val() == null || $('#assessmentRegisterTraining').find('#s_hunryeonChasu').val() == 0) {
+				//	warningModal.show("확인", "훈련차수를 선택하세요.");
+				//	return;
+				//}
+			
+				var ajaxOption = {
+					url : contextRoot + "/cadet/education/training/registerCadet/selectCadetList.do",
+					data : item,
+					success : assessmentRegisterTraining.selectListCallback03
+				};
+				ajaxRequest(ajaxOption);
+			});
+		},
+		selectListCallback03 : function(responseData, resultList) {
+			// 그리드 초기화
+			assessmentRegisterTraining.initGrid03();
+			
+			assessmentRegisterTraining.data03 = resultList;
+			
+			// stat, id, No. 설정
+			for (var i = 0; i < assessmentRegisterTraining.data03.length; i++){
+				assessmentRegisterTraining.data03[i].stat = "R";
+				assessmentRegisterTraining.data03[i].id = "id_" + i;
+				assessmentRegisterTraining.data03[i].no = i + 1;
+				assessmentRegisterTraining.data03[i].sort = (assessmentRegisterTraining.data03[i].sort) ? assessmentRegisterTraining.data03[i].sort + "" : "";	// 숫자형 컬럼값 문자형으로 변환
+			}
+			assessmentRegisterTraining.dataView03.beginUpdate();
+			assessmentRegisterTraining.dataView03.setItems(assessmentRegisterTraining.data03);
+			assessmentRegisterTraining.dataView03.endUpdate();
+			
+			assessmentRegisterTraining.grid03.setFocus();
+			assessmentRegisterTraining.grid03.invalidate();
 		},
 	};
 </script>
