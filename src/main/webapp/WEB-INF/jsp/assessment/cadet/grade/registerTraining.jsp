@@ -143,8 +143,7 @@
 				<div class="row align-items-center">
 					<div class="col-sm-12"
 						id="assessmentRegisterTraining-myContainer02">
-						<div id="assessmentRegisterTraining-myGrid02"
-							class="slick-container alpine-theme"></div>
+						<div id="assessmentRegisterTraining-myGrid02" class="slick-container alpine-theme"></div>
 					</div>
 				</div>
 			</div>
@@ -304,139 +303,16 @@
 					</div>
 					<div class="ms-1">후보생 목록</div>
 				</div>
-				<div class="col-sm text-end w-10" id="rowCnt02">총 0 명</div>
+				<div class="col-sm text-end w-10" id="rowCnt03">총 0 명</div>
 			</div>
 			<div class="row align-items-center">
-				<div class="col-sm-12"
-					id="assessmentRegisterTraining-myContainer02">
-					<div id="assessmentRegisterTraining-myGrid02"
-						class="slick-container alpine-theme"></div>
-				</div>
-			</div>
-		</div>
-	</div>
-	<!-- todo id name s_gwajeongGb
-	<div
-		class="card card-body d-flex flex-row align-items-center justify-content-center gap-4 mb-2 w-100"
-		style="overflow: visible !important; position: relative !important; z-index: 10;" >
-		
-		<div class="col-auto d-flex align-items-center gap-2">
-			<label class="form-label text-nowrap mb-0">교육대대</label>
-			<select class="form-select form-select-sm" name="s_psDaedae" id="s_psDaedae" title="교육대대" style="width: 100px;"></select>
-		</div>
-		
-		<div class="col-auto d-flex align-items-center gap-2">
-			<label class="form-label text-nowrap mb-0">중대</label>
-			<select class="form-select form-select-sm" name="s_psJungdae" id="s_psJungdae" title="중대" style="width: 100px;"></select>
-		</div>
-		
-		<div class="col-auto d-flex align-items-center gap-2">
-			<label class="form-label text-nowrap mb-0">소대</label>
-			<select class="form-select form-select-sm" name="s_psSodae" id="s_psSodae" title="소대" style="width: 100px;"></select>
-		</div>
-		
-		<div class="col-auto d-flex align-items-center gap-2">
-			<label class="form-label text-nowrap mb-0">분대</label>
-			<select class="form-select form-select-sm" name="s_psBundae" id="s_psBundae" title="분대" style="width: 100px;"></select>
-		</div>
-		
-		<div class="col-auto d-flex align-items-center gap-2">
-			<label class="form-label text-nowrap mb-0">제출여부</label>
-			<select class="form-select form-select-sm" name="s_jechulYn" id="s_jechulYn" title="제출여부" style="width: 100px;"></select>
-		</div>
-		
-		<div class="col-auto d-flex align-items-center gap-2">
-			<input type="checkbox" class="form-check-input" id="yeoloeYn" name="yeoloeYn">
-			<label class="form-label text-nowrap mb-0">열외자만 보기</label>
-		</div>
-	</div>-->
-
-
-<!-- 	
-	<div class="card mb-1 flex-fill">
-		<div class="card-body" style="padding: 8px;">
-			<div class="row align-items-center mb-2">
-				<div class="col-sm-1 d-flex">
-					<div class="font-14 text-primary">
-						<i class="bx bx-right-arrow"></i>
-					</div>
-					<div class="ms-1">후보생별 성적입력</div>
-				</div>
-				<div class="col-sm-6 d-flex">
-					<div class="d-flex align-items-center gap-4">
-						<div class=" col-sm-auto d-flex align-items-center gap-2 font-14 text-primary" id="scoreForm">
-							<div class="font-14 text-warning">
-								<i class="bx bx-radio-circle"></i>
-							</div>
-							<div>
-								<label class="form-label" style="width: 150px; margin-bottom: 0; text-align: center; color: black;">점수입력</label>
-								<input type="text" class="form-control form-control-sm" placeholder="" name="scoreInput" id="scoreInput" title="점수 입력" />
-							</div>
-						</div>
-						
-						<div class=" col-sm-auto d-flex align-items-center gap-2 font-14 text-primary" id="gradeForm">
-							<div class="font-14 text-warning">
-								<i class="bx bx-radio-circle"></i>
-							</div>
-							<label class="form-label" style="width: 80px; margin-bottom: 0; text-align: center; color: black;">등급입력</label>
-							<select class="form-select form-select-sm" style="width:250px;" name="gradeInput" id="gradeInput"></select>
-						</div>
-						<div class=" col-sm-auto d-flex align-items-center gap-2 font-14 text-primary" id="standardForm">
-							<div class="font-14 text-warning">
-								<i class="bx bx-radio-circle"></i>
-							</div>
-							<label class="form-label" style="width: 250px; margin-bottom: 0; text-align: center; color: black;">기준 입력</label> 
-							<input type="text" class="form-control form-control-sm" placeholder="" name="standartInput" id="standartInput" title="기준 입력" />
-						</div>
-						<div class=" col-sm-auto d-flex align-items-center gap-4 font-14 text-primary" id="commonForm">
-							<div class="col-sm-auto text-end">
-								<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="">
-									<i class="bx bx-layer-plus"></i>일괄적용
-								</button>
-							</div>
-							<div class="font-14 text-warning">
-								<i class="bx bx-radio-circle"></i>
-							</div>
-							<label class="form-label" style="width: 80px; margin-bottom: 0; text-align: center; color: black;">가감점</label>
-							<select class="form-control form-control-sm" style="width: 200px;" name="" id=""></select>
-							<div class="col-sm-auto text-end">
-								<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="">
-									<i class="bx bx-layer-plus"></i>일괄적용
-								</button>
-							</div>
-							<button type="button" class="font-14 btn btn-sm btn-outline-primary" style="width:120px;" id="allCalculate"> <i class="bx bx-layer-plus"></i>점수재계산
-							</button>
-						</div>
-					</div>
-				</div>
-				<div class="col-sm-5 text-end">
-					<button type="button"
-						class="font-14 btn btn-sm btn-outline-primary" id="btnSave01">
-						<i class="bx bx-save"></i>저장
-					</button>
-					<button type="button"
-						class="font-14 btn btn-sm btn-outline-primary" id="btnDelete01">
-						<i class="bx bx-eraser"></i>삭제
-					</button>
-					<button type="button"
-						class="font-14 btn btn-sm btn-outline-primary" id="btnPubilc01">
-						<i class="bx bx-book-add"></i>공개
-					</button>
-					<label class="col-sm text-end" id="rowCnt01"
-						style="margin-left: 20px">총 0 건</label>
-				</div>
-			</div>
-
-			<div class="row align-items-center">
-				<div class="col-sm d-flex" id="assessmentRegisterTraining-myContainer03">
+				<div class="col-sm-12" id="assessmentRegisterTraining-myContainer03">
 					<div id="assessmentRegisterTraining-myGrid03" class="slick-container alpine-theme"></div>
 				</div>
-				<div id="assessmentRegisterTraining-pagination01" class="tui-pagination"></div>
+				<div id="assessmentRegisterTraining-pagination03" class="tui-pagination"></div>
 			</div>
 		</div>
 	</div>
--->	
-	
 </div>
 
 
@@ -515,14 +391,19 @@
 		menuInfo : null,
 		resizer01 : null,
 		resizer02 : null,
+		resizer03 : null,
 		grid01 : null,
 		grid02 : null,
+		grid03 : null,
 		dataView01 : null,
 		dataView02 : null,
+		dataView03 : null,
 		data01 : {},
 		data02 : {},
+		data03 : {},
 		columns01 : [],
 		columns02 : [],
+		columns03 : [],
 		options01 : {
 			editable: true,
 			enableAddRow: false,
@@ -540,6 +421,16 @@
 			forceFitColumns: true,
 			rowHeight: 30,
 			headerHeight: headerHeight,		// 헤더 높이 (멀티라인 헤더인 경우 headerHeight*2)
+		},
+		options03 : {
+			editable: true,
+			enableAddRow: false,
+			enableCellNavigation: true,
+			enableColumnReorder: false,
+			forceFitColumns: true,
+			rowHeight: 30,
+			headerHeight: headerHeight,		// 헤더 높이 (멀티라인 헤더인 경우 headerHeight*2)
+			createPreHeaderPanel: true,		// 헤더 grouping 사용하는 경우 사용되는 패널
 		},
 		// 그리드 SelectBox 목록 저장할 변수
 		panjeongMethodList : [],
@@ -698,32 +589,32 @@
 			});
 		},
 		
-		searchSubject01 : function(item, all) {
-			// 과목 입력값 있으면 과목검색창 조회조건 설정
-			if (item.gwamokCd && all != "all") {
-				$("#searchSubjectModal").find("#s_name").val(item.gwamokCd);
-			}
+		// searchSubject01 : function(item, all) {
+		// 	// 과목 입력값 있으면 과목검색창 조회조건 설정
+		// 	if (item.gwamokCd && all != "all") {
+		// 		$("#searchSubjectModal").find("#s_name").val(item.gwamokCd);
+		// 	}
 
-			// 과목검색 모달 열기
-			openModalPopup("searchSubjectModal");
+		// 	// 과목검색 모달 열기
+		// 	openModalPopup("searchSubjectModal");
 			
-			$("#searchSubjectModal").find(".confirm").off("click").on("click", function() {
-				if (!searchSubjectModal.setReturnItem()) return;
+		// 	$("#searchSubjectModal").find(".confirm").off("click").on("click", function() {
+		// 		if (!searchSubjectModal.setReturnItem()) return;
 				
-				// 현재 페이지 변수
-				var activePage = assessmentRegisterTraining.pagination01._currentPage;
-				item.gwamokGbNm = searchSubjectModal.returnItem.gwamokGbNm;
-				item.gwamokCd = searchSubjectModal.returnItem.gwamokCd;
-				item.gwamokNm = searchSubjectModal.returnItem.gwamokNm;
-				if (item.stat == "R") item.stat = "U";
-				assessmentRegisterTraining.dataView01.updateItem(item.id, item);
+		// 		// 현재 페이지 변수
+		// 		var activePage = assessmentRegisterTraining.pagination01._currentPage;
+		// 		item.gwamokGbNm = searchSubjectModal.returnItem.gwamokGbNm;
+		// 		item.gwamokCd = searchSubjectModal.returnItem.gwamokCd;
+		// 		item.gwamokNm = searchSubjectModal.returnItem.gwamokNm;
+		// 		if (item.stat == "R") item.stat = "U";
+		// 		assessmentRegisterTraining.dataView01.updateItem(item.id, item);
 				
-				// 현재 페이지로 이동
-				assessmentRegisterTraining.pagination01.movePageTo(activePage);
+		// 		// 현재 페이지로 이동
+		// 		assessmentRegisterTraining.pagination01.movePageTo(activePage);
 				
-				closeModalPopup("searchSubjectModal");
-			});
-		},
+		// 		closeModalPopup("searchSubjectModal");
+		// 	});
+		// },
 		
 		initGrid02 : function() {
 			if (assessmentRegisterTraining.dataView02) assessmentRegisterTraining.dataView02.destroy();
@@ -794,16 +685,142 @@
 			    assessmentRegisterTraining.dataView02.sort(comparer, args.sortAsc);
 			});
 
-			assessmentRegisterTraining.grid02.onCellChange.subscribe(function (e, args) {
-				// 해당 Row의 stat="R" 이면 "U"로 변경
-				if (args.item.stat == "R") assessmentRegisterTraining.dataView02.items[args.row].stat = "U";
+			// 클릭 이벤트 처리
+			assessmentRegisterTraining.grid02.onClick.subscribe(function (e, args) {
+				// 변경사항 반영
+				assessmentRegisterTraining.grid02.getEditController().commitCurrentEdit();
+				var item = assessmentRegisterTraining.dataView02.getItem(args.row);
+				assessmentRegisterTraining.selectList03();
+			});
+
+			// 편집 비활성화
+			assessmentRegisterTraining.grid02.onBeforeEditCell.subscribe(function (e, args) {
+				return false; // 모든 셀 편집 비활성화
 			});
 			
 			assessmentRegisterTraining.grid02.onSelectedRowsChanged.subscribe(function (e, args) {
-				var item = assessmentRegisterTraining.dataView02.getItem(args.rows[0]);
+				// var item = assessmentRegisterTraining.dataView02.getItem(args.rows[0]);
+				assessmentRegisterTraining.selectList03();
 			});
 		},
-		
+		initGrid03 : function() {
+			if (assessmentRegisterTraining.dataView03) assessmentRegisterTraining.dataView03.destroy();
+			if (assessmentRegisterTraining.grid03) assessmentRegisterTraining.grid03.destroy();
+
+			// checkboxSelector 생성
+			assessmentRegisterTraining.checkboxSelector03 = new Slick.CheckboxSelectColumn({ cssClass: "text-center" });
+
+			assessmentRegisterTraining.columns03 = [
+				assessmentRegisterTraining.checkboxSelector03.getColumnDefinition(),
+				{id: "no"				,name: "No."		,field: "no"			,maxWidth:  40	,cssClass: "text-center",resizable: false	,sortable: false},
+				{id: "gisu"				,name: "기수"			,field: "gisu"			,minWidth:  60	,cssClass: "text-center",resizable: true	,sortable: false},
+				{id: "sagwanNo"			,name: "후보생번호"	,field: "sagwanNo"		,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false},
+				{id: "kname"			,name: "성명"			,field: "kname"			,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false},
+				{id: "hakgwaNm"			,name: "학과(전공)"	,field: "hakgwaNm"		,minWidth: 200	,cssClass: ""			,resizable: true	,sortable: false},
+				{id: "haknyeon"			,name: "학년"			,field: "haknyeon"		,minWidth:  60	,cssClass: "text-center",resizable: true	,sortable: false},
+				{id: "birthDt"			,name: "생년월일"		,field: "birthDt"		,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false},
+				{id: "sexNm"			,name: "성별"			,field: "sexNm"			,minWidth:  60	,cssClass: "text-center",resizable: true	,sortable: false},
+				{id: "ipgyoSangtaeNm"	,name: "입교상태"		,field: "ipgyoSangtaeNm",minWidth:  80	,cssClass: "text-center",resizable: true	,sortable: false},
+				{id: "hakgundanNm"		,name: "학군단"		,field: "hakgundanNm"	,minWidth: 120	,cssClass: ""			,resizable: true	,sortable: false},
+				{id: "hakgundanCdSub"	,name: "분리학군단"	,field: "hakgundanCdSub",minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false	,editor: SelectEditor		,formatter: SelectFormatter	,dataSource: assessmentRegisterTraining.hakgundanCdSubList},
+			];
+
+			// instantiate SlickGrid and SlickDataView
+			assessmentRegisterTraining.dataView03 = new Slick.Data.DataView({ inlineFilters: true });
+			assessmentRegisterTraining.grid03 = new Slick.Grid("#assessmentRegisterTraining-myGrid03", assessmentRegisterTraining.dataView03, assessmentRegisterTraining.columns03, assessmentRegisterTraining.options03);
+			assessmentRegisterTraining.grid03.setSelectionModel(new Slick.RowSelectionModel({ selectActiveRow: false }));
+			assessmentRegisterTraining.grid03.registerPlugin(assessmentRegisterTraining.checkboxSelector03);
+
+			assessmentRegisterTraining.resizer03 = new Slick.Plugins.Resizer({
+				container: '#assessmentRegisterTraining-myContainer03', // DOM element selector, can be an ID or a class name
+			
+				// optionally define some padding and dimensions
+				rightPadding: 0,    // defaults to 0
+				bottomPadding: 90,  // defaults to 20
+				minHeight: 180,     // defaults to 180
+				minWidth: 300,      // defaults to 300
+			
+				// you can also add some max values (none by default)
+				// maxHeight: 1000
+				// maxWidth: 2000
+			}
+			// the 2nd argument is an object and is optional
+			// you could pass fixed dimensions, you can pass both height/width or a single dimension (passing both would obviously disable the auto-resize completely)
+			// for example if we pass only the height (as shown below), it will use a fixed height but will auto-resize only the width
+			// { height: 300 }
+			);
+			assessmentRegisterTraining.grid03.registerPlugin(assessmentRegisterTraining.resizer03);
+			
+			// 페이징 처리
+			assessmentRegisterTraining.pagination03 = new tui.Pagination('#assessmentRegisterTraining-pagination01', {
+				totalItems: 0,
+				itemsPerPage: 20,
+				visiblePages: 10,
+			});
+			assessmentRegisterTraining.dataView03.setPagingOptions({ pageSize: 20 });
+			assessmentRegisterTraining.pagination03.on('beforeMove', function(eventData) {
+				// 변경사항 반영
+				assessmentRegisterTraining.grid03.getEditController().commitCurrentEdit();
+				assessmentRegisterTraining.dataView03.setPagingOptions({ pageNum: eventData.page - 1 });
+
+				// 체크박스 행 선택기 사용하는 경우 전체 선택행 선택해제
+				assessmentRegisterTraining.grid03.setSelectedRows([]);
+			});
+			
+			// 총 건수 초기화
+			$('#assessmentRegisterTraining').find('#rowCnt03').text("총 0 건");
+			
+			// 헤더 grouping 함수 있는 경우 실행
+			if (assessmentRegisterTraining.createHeaderRow03) assessmentRegisterTraining.createHeaderRow03();	    
+
+			//---------------------------------------------------
+			// 그리드 이벤트 처리
+			//---------------------------------------------------
+			assessmentRegisterTraining.dataView03.onRowsOrCountChanged.subscribe(function (e, args) {
+				assessmentRegisterTraining.grid03.updateRowCount();
+				assessmentRegisterTraining.grid03.render();
+				
+				// 총 건수 표시
+				$('#assessmentRegisterTraining').find('#rowCnt03').text("총 " + args.itemCount + " 건");
+				assessmentRegisterTraining.pagination03.reset(args.itemCount);
+			});
+			
+			assessmentRegisterTraining.dataView03.onRowsChanged.subscribe(function (e, args) {
+				assessmentRegisterTraining.grid03.invalidateRows(args.rows);
+				assessmentRegisterTraining.grid03.render();
+			});
+			
+			assessmentRegisterTraining.grid03.onSort.subscribe(function (e, args) {
+				sortCol = args.sortCol.field;
+				
+				// using native sort with comparer
+				assessmentRegisterTraining.dataView03.sort(comparer, args.sortAsc);
+				// 첫 페이지로 이동
+				assessmentRegisterTraining.pagination03.movePageTo(1);
+			});
+
+			assessmentRegisterTraining.grid03.onCellChange.subscribe(function (e, args) {
+				// 해당 Row의 stat="R" 이면 "U"로 변경
+				var activePage = assessmentRegisterTraining.pagination03.getCurrentPage();
+				var activeRow = assessmentRegisterTraining.grid03.activeRow + (assessmentRegisterTraining.pagination01._options.itemsPerPage * (assessmentRegisterTraining.pagination01.getCurrentPage() - 1));
+				if (args.item.stat == "R") assessmentRegisterTraining.dataView03.items[activeRow].stat = "U";
+			});
+			
+			// 헤더 grouping 관련 다시 그리기
+			assessmentRegisterTraining.grid03.onRendered.subscribe(function (e, args) {
+			});
+
+			// KeyDown 이벤트 처리
+			assessmentRegisterTraining.grid03.onKeyDown.subscribe(function (e, args) {
+			});
+			
+			// 클릭 이벤트 처리
+			assessmentRegisterTraining.grid03.onClick.subscribe(function (e, args) {
+				// 변경사항 반영
+				assessmentRegisterTraining.grid03.getEditController().commitCurrentEdit();			
+				var item = assessmentRegisterTraining.dataView03.getItem(args.row);
+			});
+		},
 		//---------------------------------------------------
 		// 리스트 조회
 		//---------------------------------------------------
@@ -897,7 +914,13 @@
 			
 				var ajaxOption = {
 					url : contextRoot + "/cadet/education/training/registerCadet/selectCadetList.do",
-					data : item,
+					data : {
+						s_year			: $('#assessmentRegisterTraining').find("#s_year").val(),
+						s_gwajeongGb	: $('#assessmentRegisterTraining').find("#s_gwajeongGb").val(),
+						s_hunryeonChasu	: $('#assessmentRegisterTraining').find("#s_hunryeonChasu").val(),
+						adminYn			: "${LoginUserVO.assessmentAdminYn}",
+						userId			: "${LoginUserVO.userId}",
+					},
 					success : assessmentRegisterTraining.selectListCallback03
 				};
 				ajaxRequest(ajaxOption);
