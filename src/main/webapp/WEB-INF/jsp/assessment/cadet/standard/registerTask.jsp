@@ -1005,4 +1005,5 @@ var assessmentRegisterTask = {
 			}
 		},
 };
+
 </script>
