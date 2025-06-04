@@ -30,7 +30,7 @@ public class InqueryChecklistController {
 
 	// 코드관리 화면
 	@SuppressWarnings("unchecked")
-	@RequestMapping(value = {"/assessment/assessment/standard/inqueryChecklist.do"})
+	@RequestMapping(value = {"/assessment/cadet/standard/inqueryChecklist.do"})
 	public String inqueryChecklist(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
 
 		// 사용자권한 처리
@@ -62,11 +62,11 @@ public class InqueryChecklistController {
 			model.addAttribute("pyeonggaMethodList", CommonUtil.convertListToJson( (List<Map<String, Object>>) pyeonggaMethodMap.get("resultList") ));
 		}
 
-		return "/assessment/assessment/standard/inqueryChecklist";
+		return "/assessment/cadet/standard/inqueryChecklist";
 	}
 	
 	// 과정별 평가과목 리스트 가져오기
-	@RequestMapping(value ="/assessment/assessment/standard/inqueryChecklist/selectSubjectList.do")
+	@RequestMapping(value ="/assessment/cadet/standard/inqueryChecklist/selectSubjectList.do")
 	public @ResponseBody ReturnHashMap selectSubjectList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -84,7 +84,7 @@ public class InqueryChecklistController {
 	}
 
 	// 세부과제 리스트 가져오기
-	@RequestMapping(value ="/assessment/assessment/standard/inqueryChecklist/selectSubjectDetailList.do")
+	@RequestMapping(value ="/assessment/cadet/standard/inqueryChecklist/selectSubjectDetailList.do")
 	public @ResponseBody ReturnHashMap selectSubjectDetailList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 

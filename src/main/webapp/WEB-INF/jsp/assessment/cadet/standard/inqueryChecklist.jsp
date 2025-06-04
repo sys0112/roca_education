@@ -177,9 +177,9 @@ $(document).ready(function() {
 	    ,callbackFunc : function() {
 	    	// 훈련명 조회
 		    $('#assessmentInqueryChecklist').find('#s_hunryeonChasu').setCommonCodeList({
-		        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+		        url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
 		        ,valueField  : 'chasu'
-		        ,labelField  : 'hunryeonNm'
+		        ,labelField  : 'gisu'
 		        ,s_year      : $('#assessmentInqueryChecklist').find("#s_year").val()
 		        ,s_gwajeongGb: $('#assessmentInqueryChecklist').find("#s_gwajeongGb").val()
 			});
@@ -230,9 +230,9 @@ $(document).ready(function() {
 	$('#assessmentInqueryChecklist').find("#s_year").on("change", function(e) {
 		// 훈련명 select 설정
 	    $('#assessmentInqueryChecklist').find('#s_hunryeonChasu').setCommonCodeList({
-	        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+	        url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
 	        ,valueField  : 'chasu'
-	        ,labelField  : 'hunryeonNm'
+	        ,labelField  : 'gisu'
 	        ,s_year      : $('#assessmentInqueryChecklist').find("#s_year").val()
 	        ,s_gwajeongGb: $('#assessmentInqueryChecklist').find("#s_gwajeongGb").val()
 		});
@@ -241,9 +241,9 @@ $(document).ready(function() {
 	$('#assessmentInqueryChecklist').find("#s_gwajeongGb").on("change", function(e) {
 		// 훈련명 select 설정
 	    $('#assessmentInqueryChecklist').find('#s_hunryeonChasu').setCommonCodeList({
-	        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+	        url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
 	        ,valueField  : 'chasu'
-	        ,labelField  : 'hunryeonNm'
+	        ,labelField  : 'gisu'
 	        ,s_year      : $('#assessmentInqueryChecklist').find("#s_year").val()
 	        ,s_gwajeongGb: $('#assessmentInqueryChecklist').find("#s_gwajeongGb").val()
 		});
@@ -524,7 +524,7 @@ var assessmentInqueryChecklist = {
 	//---------------------------------------------------
 	selectList01 : function() {
 		var ajaxOption = {
-				url : contextRoot + "/assessment/assessment/standard/inqueryChecklist/selectSubjectList.do",
+				url : contextRoot + "/assessment/cadet/standard/inqueryChecklist/selectSubjectList.do",
 				data : {
 					s_year			: $('#assessmentInqueryChecklist').find("#s_year").val(),
 					s_gwajeongGb	: $('#assessmentInqueryChecklist').find("#s_gwajeongGb").val(),
@@ -560,7 +560,7 @@ var assessmentInqueryChecklist = {
 
 	selectList02 : function(item) {
 		var ajaxOption = {
-				url : contextRoot + "/assessment/assessment/standard/inqueryChecklist/selectSubjectDetailList.do",
+				url : contextRoot + "/assessment/cadet/standard/inqueryChecklist/selectSubjectDetailList.do",
 				data : item,
 				success : assessmentInqueryChecklist.selectListCallback02
 			};

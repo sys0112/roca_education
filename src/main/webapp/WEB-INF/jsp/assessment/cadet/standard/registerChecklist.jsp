@@ -248,9 +248,9 @@ $(document).ready(function() {
 	    ,callbackFunc : function() {
 	    	// 훈련명 조회
 		    $('#assessmentRegisterChecklist').find('#s_hunryeonChasu').setCommonCodeList({
-		        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+		        url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
 		        ,valueField  : 'chasu'
-		        ,labelField  : 'hunryeonNm'
+		        ,labelField  : 'gisu'
 		        ,s_year      : $('#assessmentRegisterChecklist').find("#s_year").val()
 		        ,s_gwajeongGb: $('#assessmentRegisterChecklist').find("#s_gwajeongGb").val()
 			});
@@ -288,9 +288,9 @@ $(document).ready(function() {
 	$('#assessmentRegisterChecklist').find("#s_year").on("change", function(e) {
 		// 훈련명 select 설정
 	    $('#assessmentRegisterChecklist').find('#s_hunryeonChasu').setCommonCodeList({
-	        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+	        url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
 	        ,valueField  : 'chasu'
-	        ,labelField  : 'hunryeonNm'
+	        ,labelField  : 'gisu'
 	        ,s_year      : $('#assessmentRegisterChecklist').find("#s_year").val()
 	        ,s_gwajeongGb: $('#assessmentRegisterChecklist').find("#s_gwajeongGb").val()
 		});
@@ -299,9 +299,9 @@ $(document).ready(function() {
 	$('#assessmentRegisterChecklist').find("#s_gwajeongGb").on("change", function(e) {
 		// 훈련명 select 설정
 	    $('#assessmentRegisterChecklist').find('#s_hunryeonChasu').setCommonCodeList({
-	        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+	        url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
 	        ,valueField  : 'chasu'
-	        ,labelField  : 'hunryeonNm'
+	        ,labelField  : 'gisu'
 	        ,s_year      : $('#assessmentRegisterChecklist').find("#s_year").val()
 	        ,s_gwajeongGb: $('#assessmentRegisterChecklist').find("#s_gwajeongGb").val()
 		});
@@ -811,7 +811,7 @@ var assessmentRegisterChecklist = {
 	//---------------------------------------------------
 	selectList01 : function() {
 		var ajaxOption = {
-				url : contextRoot + "/assessment/assessment/standard/registerChecklist/selectSubjectList.do",
+				url : contextRoot + "/assessment/cadet/standard/registerChecklist/selectSubjectList.do",
 				data : {
 					s_year			: $('#assessmentRegisterChecklist').find("#s_year").val(),
 					s_gwajeongGb	: $('#assessmentRegisterChecklist').find("#s_gwajeongGb").val(),
@@ -849,7 +849,7 @@ var assessmentRegisterChecklist = {
 
 	selectList02 : function(item) {
 		var ajaxOption = {
-				url : contextRoot + "/assessment/assessment/standard/registerChecklist/selectSubjectDetailList.do",
+				url : contextRoot + "/assessment/cadet/standard/registerChecklist/selectSubjectDetailList.do",
 				data : item,
 				success : assessmentRegisterChecklist.selectListCallback02
 			};
@@ -881,7 +881,7 @@ var assessmentRegisterChecklist = {
 
 	selectList03 : function(item) {
 		var ajaxOption = {
-				url : contextRoot + "/assessment/assessment/standard/registerChecklist/selectRankList.do",
+				url : contextRoot + "/assessment/cadet/standard/registerChecklist/selectRankList.do",
 				data : item,
 				success : assessmentRegisterChecklist.selectListCallback03
 			};
@@ -919,7 +919,7 @@ var assessmentRegisterChecklist = {
 	rowAdd02 : function() {
 		// 훈련명
 		if ($('#assessmentRegisterChecklist').find('#s_hunryeonChasu').val() == null || $('#assessmentRegisterChecklist').find('#s_hunryeonChasu').val() === "") {
-			warningModal.show("확인", "훈련명을 선택 하십시오.");
+			warningModal.show("확인", "기수를 선택 하십시오.");
 			$("#warningModal").find(".confirm").off("click").on("click", function() {
 				$('#assessmentRegisterChecklist').find('#s_hunryeonChasu').focus();
 			});
@@ -1042,7 +1042,7 @@ var assessmentRegisterChecklist = {
 			confirmModal.show("삭제확인", "[" + assessmentRegisterChecklist.grid02.data.items[activeRow].sebuGwajeNm + "] 삭제 하시겠습니까?");
 			$("#confirmModal").find(".confirm").off("click").on("click", function() {
 				var ajaxOption = {
-					url : contextRoot + "/assessment/assessment/standard/registerChecklist/deleteSubjectDetail.do",
+					url : contextRoot + "/assessment/cadet/standard/registerChecklist/deleteSubjectDetail.do",
 					data : assessmentRegisterChecklist.grid02.data.items[activeRow],
 					success : assessmentRegisterChecklist.deleteCallback02
 				};
@@ -1087,7 +1087,7 @@ var assessmentRegisterChecklist = {
 			confirmModal.show("삭제확인", "[" + assessmentRegisterChecklist.grid03.data.items[activeRow].rankNm + "] 삭제 하시겠습니까?");
 			$("#confirmModal").find(".confirm").off("click").on("click", function() {
 				var ajaxOption = {
-					url : contextRoot + "/assessment/assessment/standard/registerChecklist/deleteRank.do",
+					url : contextRoot + "/assessment/cadet/standard/registerChecklist/deleteRank.do",
 					data : assessmentRegisterChecklist.grid03.data.items[activeRow],
 					success : assessmentRegisterChecklist.deleteCallback03
 				};
@@ -1131,7 +1131,7 @@ var assessmentRegisterChecklist = {
 			var param = data[0];							// 마스터 데이터
 			param.dataList = JSON.stringify(dataDetail);	// 디테일 데이터
 			var ajaxOption = {
-				url : contextRoot + "/assessment/assessment/standard/registerChecklist/saveSubjectDetail.do",
+				url : contextRoot + "/assessment/cadet/standard/registerChecklist/saveSubjectDetail.do",
 				data : param,
 				success : assessmentRegisterChecklist.saveCallback02
 			};

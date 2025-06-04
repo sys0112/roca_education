@@ -30,7 +30,7 @@ public class RegisterChecklistController {
 
 	// 코드관리 화면
 	@SuppressWarnings("unchecked")
-	@RequestMapping(value = {"/assessment/assessment/standard/registerChecklist.do"})
+	@RequestMapping(value = {"/assessment/cadet/standard/registerChecklist.do"})
 	public String registerChecklist(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
 
 		// 사용자권한 처리
@@ -70,11 +70,11 @@ public class RegisterChecklistController {
 			model.addAttribute("gamjeomTypeList", CommonUtil.convertListToJson( (List<Map<String, Object>>) gamjeomTypeMap.get("resultList") ));
 		}
 
-		return "/assessment/assessment/standard/registerChecklist";
+		return "/assessment/cadet/standard/registerChecklist";
 	}
 	
 	// 과정별 평가과목 리스트 가져오기
-	@RequestMapping(value ="/assessment/assessment/standard/registerChecklist/selectSubjectList.do")
+	@RequestMapping(value ="/assessment/cadet/standard/registerChecklist/selectSubjectList.do")
 	public @ResponseBody ReturnHashMap selectSubjectList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -92,7 +92,7 @@ public class RegisterChecklistController {
 	}
 
 	// 세부과제 리스트 가져오기
-	@RequestMapping(value ="/assessment/assessment/standard/registerChecklist/selectSubjectDetailList.do")
+	@RequestMapping(value ="/assessment/cadet/standard/registerChecklist/selectSubjectDetailList.do")
 	public @ResponseBody ReturnHashMap selectSubjectDetailList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -110,7 +110,7 @@ public class RegisterChecklistController {
 	}
 
 	// 평가등급 및 기준범위 리스트 가져오기
-	@RequestMapping(value ="/assessment/assessment/standard/registerChecklist/selectRankList.do")
+	@RequestMapping(value ="/assessment/cadet/standard/registerChecklist/selectRankList.do")
 	public @ResponseBody ReturnHashMap selectRankList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -128,7 +128,7 @@ public class RegisterChecklistController {
 	}
 
 	// 상세내역 저장
-	@RequestMapping(value ="/assessment/assessment/standard/registerChecklist/saveSubjectDetail.do")
+	@RequestMapping(value ="/assessment/cadet/standard/registerChecklist/saveSubjectDetail.do")
 	public @ResponseBody ReturnHashMap saveSubjectDetail(ParamMap paramMap, List<Map<String, Object>> paramMapList) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -146,7 +146,7 @@ public class RegisterChecklistController {
 	}
 	
 	// 세부과제 삭제
-	@RequestMapping(value ="/assessment/assessment/standard/registerChecklist/deleteSubjectDetail.do")
+	@RequestMapping(value ="/assessment/cadet/standard/registerChecklist/deleteSubjectDetail.do")
 	public @ResponseBody ReturnHashMap deleteGroundCode(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -164,7 +164,7 @@ public class RegisterChecklistController {
 	}
 
 	// 등급 삭제
-	@RequestMapping(value ="/assessment/assessment/standard/registerChecklist/deleteRank.do")
+	@RequestMapping(value ="/assessment/cadet/standard/registerChecklist/deleteRank.do")
 	public @ResponseBody ReturnHashMap deleteRank(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 

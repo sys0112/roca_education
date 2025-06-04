@@ -16,7 +16,7 @@ public class InqueryChecklistService {
 	@Autowired
 	private CommonDao commonDao;
 
-	private final String SQLNAMESPACE = "assessment.assessment.standard.inqueryChecklist.";
+	private final String SQLNAMESPACE = "assessment.cadet.standard.inqueryChecklist.";
 
 	// 과정별 평가과목 리스트 가져오기
 	public ReturnHashMap selectSubjectList(ParamMap paramMap) {

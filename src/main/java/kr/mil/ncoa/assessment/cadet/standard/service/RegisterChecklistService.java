@@ -21,7 +21,7 @@ public class RegisterChecklistService {
 	@Autowired
 	private CommonDao commonDao;
 
-	private final String SQLNAMESPACE = "assessment.assessment.standard.registerChecklist.";
+	private final String SQLNAMESPACE = "assessment.cadet.standard.registerChecklist.";
 
 	// 과정별 평가과목 리스트 가져오기
 	public ReturnHashMap selectSubjectList(ParamMap paramMap) {
