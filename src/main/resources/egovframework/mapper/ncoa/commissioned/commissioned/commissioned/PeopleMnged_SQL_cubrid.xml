@@ -210,10 +210,7 @@
 		    BYEONGGWA_CD, GUNBEON, GYEOLGWA_GB,
 		    MARINE_YN, IMGWAN_GYEGEUP, BIGO, LAST_CHEORI_YN
 		)
-		select <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
-					#{s_year},
-				</if> 
-				A.GWAJEONG_GB, A.HAKBEON,
+		select #{s_year}, A.GWAJEONG_GB, A.HAKBEON,
 			   #{updateId}, SYSTIMESTAMP, #{updatePg}, #{updateIp},
 			   #{inputId}, SYSTIMESTAMP,
 		       A.GISU, H.GWONYEOK_GB, A.HAKGUNDAN_CD,
@@ -226,15 +223,15 @@
 		       '', '', '', 'N'
 		  from DC_HAKJEOK_M A left outer join RA_HAKGUNDAN_M H on A.HAKGUNDAN_CD = H.HAKGUNDAN_CD
 		 where 1 = 1
-		   and GWAJEONG_GB = <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
-								#{s_gwajeongGb}
+		   <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+								and GWAJEONG_GB = #{s_gwajeongGb}
 							</if>
 		   and A.HAKJEOKSANGTAE in(select SO_CD
 		                           from CS_COMMON_C
 		                          where DAE_CD = 'DC060'
 		                            and nvl(ITEM01, 'N') = 'Y')
-		   and GISU = <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gisu)">
-						#{s_gisu}
+		    <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gisu)">
+						and GISU = #{s_gisu}
 					</if>
 	</insert>
 	
