@@ -540,6 +540,7 @@ var assessmentRegisterTask = {
 							s_year			: $('#assessmentRegisterTask').find("#s_year").val(),
 							s_gwajeongGb	: $('#assessmentRegisterTask').find("#s_gwajeongGb").val(),
 							s_hunryeonChasu	: $('#assessmentRegisterTask').find("#s_hunryeonChasu").val(),
+							s_hunryeonGb	: $('#assessmentRegisterTask').find("#s_hunryeonGb").val(),
 							adminYn			: "${LoginUserVO.assessmentAdminYn}",
 							userId			: "${LoginUserVO.userId}",
 						},
@@ -625,9 +626,10 @@ var assessmentRegisterTask = {
 				id				: "id_" + (new Date()).getTime(),
 				sayongYn		: "Y",
 				btnSearchGwamok	: "검색",		// 버튼의 텍스트로 사용할 문구 설정
-				nyeondo		: $("#assessmentRegisterTask").find("#s_year").val(),
-				gwajeongGb	: $("#assessmentRegisterTask").find("#s_gwajeongGb").val(),
-				chasu		: $("#assessmentRegisterTask").find("#s_hunryeonChasu").val(),
+				nyeondo			: $("#assessmentRegisterTask").find("#s_year").val(),
+				gwajeongGb		: $("#assessmentRegisterTask").find("#s_gwajeongGb").val(),
+				chasu			: $("#assessmentRegisterTask").find("#s_hunryeonChasu").val(),
+				s_hunryeonGb	: $('#assessmentRegisterTask').find("#s_hunryeonGb").val(),
 			};
 			assessmentRegisterTask.dataView01.beginUpdate();
 			assessmentRegisterTask.dataView01.addItem(item);
