@@ -88,6 +88,17 @@
 		   and A.SINCHEONG_NO = #{s_sincheongNo}
 	</select>
 
+	<!-- 훈련장 사용불가기간 체크 -->
+	<select id="checkGround" parameterType="map" resultType="egovMap">
+		select to_char(to_date(decode(BULGA_START_DT, '00000000', null, '', null, BULGA_START_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as BULGA_START_DT
+		      ,to_char(to_date(decode(BULGA_END_DT, '00000000', null, '', null, BULGA_END_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as BULGA_END_DT
+		      ,BULGA_SAYU
+		from ES_GEONMUL_C
+		where geonmul_cd = #{geonmulCd}
+		  and (  BULGA_START_DT between replace(#{sayongStartDt}, '-', '') and replace(#{sayongEndDt}, '-', '')
+		      or BULGA_END_DT between replace(#{sayongStartDt}, '-', '') and replace(#{sayongEndDt}, '-', '') )
+	</select>
+	
 	<!-- 훈련장 사용 신청서 저장 -->
 	<update id="saveApplyGround" parameterType="map">
 		<foreach collection="dataList" item="item" separator=" ">

@@ -233,7 +233,7 @@ var writeApplyGroundModal = {
 	//---------------------------------------------------
 	// 저장 버튼
 	//---------------------------------------------------
-	save : function() {
+	save : async function() {
 		var items = $('#writeApplyGroundModal').find('#form1').serializeFormData();
 		// 상태
 		items.stat = writeApplyGroundModal.paramItem.stat;	// 화면 오픈시 파라미터로 받은 값
@@ -300,6 +300,22 @@ var writeApplyGroundModal = {
 			$("#warningModal").find(".confirm").off("click").on("click", function() {
 				$('#writeApplyGroundModal').find('#yongdo').focus();
 			});
+			return;
+		}
+		
+		// 해당 훈련장 사용불가기간 확인
+		var result = await $.ajax({
+			url : contextRoot + "/support/support/ground/applyGround/checkGround.do",
+			data : items,
+			type : "post",
+			dataType : "json"
+		});
+
+		console.log(result);
+		
+		if (result.resultDetail != null) {
+			// 훈련장 사용불가기간에 해당하는 경우임
+			dangerModal.show("확인", "사용불가기간 : " + result.resultDetail.bulgaStartDt + " ~ " + result.resultDetail.bulgaEndDt + "\r\r" + result.resultDetail.bulgaSayu);
 			return;
 		}
 		

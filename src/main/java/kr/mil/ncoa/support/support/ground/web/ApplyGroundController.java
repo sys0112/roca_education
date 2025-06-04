@@ -138,4 +138,13 @@ public class ApplyGroundController {
 		return resultMap;
 	}
 
+	// 훈련장 사용불가기간 체크
+	@RequestMapping(value ="/support/support/ground/applyGround/checkGround.do")
+	public @ResponseBody ReturnHashMap checkGround(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		
+		resultMap = applyGroundService.checkGround(paramMap);
+		
+		return resultMap;
+	}
 }

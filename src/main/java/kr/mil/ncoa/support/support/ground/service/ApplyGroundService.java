@@ -58,6 +58,17 @@ public class ApplyGroundService {
 		return resultMap;
 	}
 	
+	// 훈련장 사용불가기간 체크
+	public ReturnHashMap checkGround(ParamMap paramMap) {
+
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		EgovMap result = commonDao.selectOne(SQLNAMESPACE, "checkGround", paramMap);
+
+		resultMap.put("resultDetail", result);
+
+		return resultMap;
+	}
 
 	// 훈련장 사용 신청서 삭제
 	public ReturnHashMap deleteApplyGround(ParamMap paramMap) {
