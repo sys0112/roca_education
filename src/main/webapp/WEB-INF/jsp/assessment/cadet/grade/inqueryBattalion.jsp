@@ -197,123 +197,55 @@ $(document).ready(function() {
 	// 이벤트 핸들러
 	//---------------------------------------------------
 	
-	// 검색조건: 연도 변경
-	 $('#assessmentInqueryBattalion').find("#s_year").on("change", function(e) {
-		// 훈련명 select 설정
-	    $('#assessmentInqueryBattalion').find('#s_hunryeonChasu').setCommonCodeList({
-	        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
-	        ,valueField  : 'chasu'
-	        ,labelField  : 'hunryeonNm'
-	        ,s_year      : $('#assessmentInqueryBattalion').find("#s_year").val()
-	        ,s_gwajeongGb: $('#assessmentInqueryBattalion').find("#s_gwajeongGb").val()
-		});
-	});  
-	
-	 $('#assessmentInqueryBattalion').find("#s_year").on("change", function(e) {
-			// 훈련명 select 설정
-			 $('#assessmentInqueryBattalion').find('#s_psDaedae').setNdaeCodeList({
-				 daedae_gb     : '01'
-			    ,s_year 	   : $('#assessmentInqueryBattalion').find("#s_year").val()
-			    ,s_gwajeongGb  : $('#assessmentInqueryBattalion').find("#s_gwajeongGb").val()
-			    ,s_chasu       : $('#assessmentInqueryBattalion').find("#s_hunryeonChasu").val()
-			    ,optionLabel   : "전체"	
-			});  
-	 });  
-	 
-	 $('#assessmentInqueryBattalion').find("#s_year").on("change", function(e) {
-			// 훈련명 select 설정
-			 $('#assessmentInqueryBattalion').find('#s_psJungdae').setNdaeCodeList({
-				 daedae_gb     : '02'
-			    ,s_year 	   : $('#assessmentInqueryBattalion').find("#s_year").val()
-			    ,s_gwajeongGb  : $('#assessmentInqueryBattalion').find("#s_gwajeongGb").val()
-			    ,s_chasu       : $('#assessmentInqueryBattalion').find("#s_hunryeonChasu").val()
-			    ,s_psDaedae    : $('#assessmentInqueryBattalion').find("#s_psDaedae").val() 	
-			    ,optionLabel   : "전체"
-			}); 
-	 });  
-	 
-	 $('#assessmentInqueryBattalion').find("#s_year").on("change", function(e) {
-			// 훈련명 select 설정
-			 $('#assessmentInqueryBattalion').find('#s_psSodae').setNdaeCodeList({
-				 daedae_gb     : '03'
-			    ,s_year 	   : $('#assessmentInqueryBattalion').find("#s_year").val()
-			    ,s_gwajeongGb  : $('#assessmentInqueryBattalion').find("#s_gwajeongGb").val()
-			    ,s_chasu       : $('#assessmentInqueryBattalion').find("#s_hunryeonChasu").val()
-			    ,s_psJungdae   : $('#assessmentInqueryBattalion').find("#s_psJungdae").val() 	
-			    ,optionLabel   : "전체"
-			}); 
-	 });  
-	 
-	// 검색조건: 과정구분 변경
-	 $('#assessmentInqueryBattalion').find("#s_gwajeongGb").on("change", function(e) {
-		// 훈련명 select 설정
-	    $('#assessmentInqueryBattalion').find('#s_hunryeonChasu').setCommonCodeList({
-	        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
-	        ,valueField  : 'chasu'
-	        ,labelField  : 'hunryeonNm'
-	        ,s_year      : $('#assessmentInqueryBattalion').find("#s_year").val()
-	        ,s_gwajeongGb: $('#assessmentInqueryBattalion').find("#s_gwajeongGb").val()
-		});
-	}); 
-	
+	// 과정구분
 	$('#assessmentInqueryBattalion').find('#s_gwajeongGb').setCommonCodeList({
 	     daeCd  	 : 'DC010'
 	    ,sayongYn 	 : "Y"
 	    ,item02		 : "Y"
-	     ,callbackFunc : function() {
+	    ,callbackFunc : function() {
 	    	// 훈련명 조회
 		    $('#assessmentInqueryBattalion').find('#s_hunryeonChasu').setCommonCodeList({
-		        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+		        url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
 		        ,valueField  : 'chasu'
-		        ,labelField  : 'hunryeonNm'
+		        ,labelField  : 'gisu'
 		        ,s_year      : $('#assessmentInqueryBattalion').find("#s_year").val()
 		        ,s_gwajeongGb: $('#assessmentInqueryBattalion').find("#s_gwajeongGb").val()
+		        ,optionLabel : "기수 선택"
 			});
-   		} 
-	});  
+   		}
+	});
 	
+	// 훈련구분
+    $('#assessmentInqueryBattalion').find('#s_hunryeonGb').setCommonCodeList({
+	     daeCd       : 'EE020'
+	    ,sayongYn	 : 'Y'
+	    ,optionLabel : "훈련구분 선택"
+	});
+	
+
+	$('#assessmentInqueryBattalion').find("#s_year").on("change", function(e) {
+		// 훈련명 select 설정
+	    $('#assessmentInqueryBattalion').find('#s_hunryeonChasu').setCommonCodeList({
+	        url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+	        ,valueField  : 'chasu'
+	        ,labelField  : 'gisu'
+	        ,s_year      : $('#assessmentInqueryBattalion').find("#s_year").val()
+	        ,s_gwajeongGb: $('#assessmentInqueryBattalion').find("#s_gwajeongGb").val()
+	        ,optionLabel : "기수 선택"
+		});
+	});
+	// 검색조건: 과정구분 변경
 	$('#assessmentInqueryBattalion').find("#s_gwajeongGb").on("change", function(e) {
-		$('#assessmentInqueryBattalion').find('#s_psDaedae').setNdaeCodeList({
-			 daedae_gb     : '01'
-		    ,s_year 	   : $('#assessmentInqueryBattalion').find("#s_year").val()
-		    ,s_gwajeongGb  : $('#assessmentInqueryBattalion').find("#s_gwajeongGb").val()
-		    ,s_chasu       : $('#assessmentInqueryBattalion').find("#s_hunryeonChasu").val()
-		   
-		});  
-	});	
-	
-	$('#assessmentInqueryBattalion').find("#s_hunryeonChasu").on("change", function(e) {
-		$('#assessmentInqueryBattalion').find('#s_psDaedae').setNdaeCodeList({
-			 daedae_gb     : '01'
-		    ,s_year 	   : $('#assessmentInqueryBattalion').find("#s_year").val()
-		    ,s_gwajeongGb  : $('#assessmentInqueryBattalion').find("#s_gwajeongGb").val()
-		    ,s_chasu       : $('#assessmentInqueryBattalion').find("#s_hunryeonChasu").val()
-		    ,optionLabel   : "전체"	
-		   
-		});  
-	});	
-	
-	$('#assessmentInqueryBattalion').find("#s_psDaedae").on("change", function(e) {
-		$('#assessmentInqueryBattalion').find('#s_psJungdae').setNdaeCodeList({
-			 daedae_gb     : '02'
-		    ,s_year 	   : $('#assessmentInqueryBattalion').find("#s_year").val()
-		    ,s_gwajeongGb  : $('#assessmentInqueryBattalion').find("#s_gwajeongGb").val()
-		    ,s_chasu       : $('#assessmentInqueryBattalion').find("#s_hunryeonChasu").val()
-		    ,s_psDaedae    : $('#assessmentInqueryBattalion').find("#s_psDaedae").val() 	
-		    ,optionLabel   : "전체"
-		}); 
-	});	
-	
-	$('#assessmentInqueryBattalion').find("#s_psJungdae").on("change", function(e) {
-		$('#assessmentInqueryBattalion').find('#s_psSodae').setNdaeCodeList({
-			 daedae_gb     : '03'
-		    ,s_year 	   : $('#assessmentInqueryBattalion').find("#s_year").val()
-		    ,s_gwajeongGb  : $('#assessmentInqueryBattalion').find("#s_gwajeongGb").val()
-		    ,s_chasu       : $('#assessmentInqueryBattalion').find("#s_hunryeonChasu").val()
-		    ,s_psJungdae    : $('#assessmentInqueryBattalion').find("#s_psJungdae").val() 	
-		    ,optionLabel   : "전체"
-		}); 
-	});	
+		// 훈련명 select 설정
+	    $('#assessmentInqueryBattalion').find('#s_hunryeonChasu').setCommonCodeList({
+	        url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+	        ,valueField  : 'chasu'
+	        ,labelField  : 'gisu'
+	        ,s_year      : $('#assessmentInqueryBattalion').find("#s_year").val()
+	        ,s_gwajeongGb: $('#assessmentInqueryBattalion').find("#s_gwajeongGb").val()
+	        ,optionLabel : "기수 선택"
+		});
+	});
 	
 	
 	$(document).ready(function() {

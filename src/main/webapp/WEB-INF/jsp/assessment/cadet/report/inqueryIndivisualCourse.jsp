@@ -38,13 +38,11 @@
     <div class="row mb-2 g-2">
       <!-- 훈련년도 -->
       <div class="col-md-auto">
-        <label for="s_year" class="form-label mb-1">훈련년도</label>
         <input type="number" class="form-control form-control-sm text-center" id="s_year" name="s_year" value="${SYSDATE.substring(0, 4)}" />
       </div>
 
       <!-- 과정구분 -->
       <div class="col-md-auto">
-        <label for="s_gwajeongGb" class="form-label mb-1">과정구분</label>
         <select class="form-select form-select-sm" name="s_gwajeongGb" id="s_gwajeongGb">
           <option value="" disabled selected hidden>선택</option>
         </select>
@@ -52,27 +50,11 @@
       
       <!-- 훈련명 -->
       <div class="col-md-auto">
-        <label for="s_hunryeonChasu" class="form-label mb-1">훈련명</label>
         <select class="form-select form-select-sm" name="s_hunryeonChasu" id="s_hunryeonChasu">
           <option value="" disabled selected hidden>선택</option>
         </select>
       </div>
       
-      <!-- 권역구분 -->
-      <div class="col-md-auto">
-        <label for="s_hunryeonChasu" class="form-label mb-1">권역구분</label>
-        <select class="form-select form-select-sm" name="s_gwonyeokGb" id="s_gwonyeokGb">
-          <option value="" disabled selected hidden>선택</option>
-        </select>
-      </div>
-      
-      <!-- 학군단 -->
-      <div class="col-md-auto">
-        <label for="s_hunryeonChasu" class="form-label mb-1">학군단</label>
-        <select class="form-select form-select-sm" name="s_hakgundanCd" id="s_hakgundanCd">
-          <option value="" disabled selected hidden>선택</option>
-        </select>
-      </div>
 
       
 
@@ -140,60 +122,53 @@ $(document).ready(function() {
 	// 이벤트 핸들러
 	//---------------------------------------------------
 	
-	// 검색조건: 연도 변경
-	 $('#assessmentInqueryIndivisualCourse').find("#s_year").on("change", function(e) {
-		// 훈련명 select 설정
-	    $('#assessmentInqueryIndivisualCourse').find('#s_hunryeonChasu').setCommonCodeList({
-	        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
-	        ,valueField  : 'chasu'
-	        ,labelField  : 'hunryeonNm'
-	        ,s_year      : $('#assessmentInqueryIndivisualCourse').find("#s_year").val()
-	        ,s_gwajeongGb: $('#assessmentInqueryIndivisualCourse').find("#s_gwajeongGb").val()
-		});
-	});  
-	// 검색조건: 과정구분 변경
-	 $('#assessmentInqueryIndivisualCourse').find("#s_gwajeongGb").on("change", function(e) {
-		// 훈련명 select 설정
-	    $('#assessmentInqueryIndivisualCourse').find('#s_hunryeonChasu').setCommonCodeList({
-	        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
-	        ,valueField  : 'chasu'
-	        ,labelField  : 'hunryeonNm'
-	        ,s_year      : $('#assessmentInqueryIndivisualCourse').find("#s_year").val()
-	        ,s_gwajeongGb: $('#assessmentInqueryIndivisualCourse').find("#s_gwajeongGb").val()
-		});
-	}); 
-	
+	// 과정구분
 	$('#assessmentInqueryIndivisualCourse').find('#s_gwajeongGb').setCommonCodeList({
 	     daeCd  	 : 'DC010'
 	    ,sayongYn 	 : "Y"
 	    ,item02		 : "Y"
-	     ,callbackFunc : function() {
+	    ,callbackFunc : function() {
 	    	// 훈련명 조회
 		    $('#assessmentInqueryIndivisualCourse').find('#s_hunryeonChasu').setCommonCodeList({
-		        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+		        url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
 		        ,valueField  : 'chasu'
-		        ,labelField  : 'hunryeonNm'
+		        ,labelField  : 'gisu'
 		        ,s_year      : $('#assessmentInqueryIndivisualCourse').find("#s_year").val()
 		        ,s_gwajeongGb: $('#assessmentInqueryIndivisualCourse').find("#s_gwajeongGb").val()
+		        ,optionLabel : "기수 선택"
 			});
-   		} 
-	});  
-	
-	// 권역구분
-    $('#assessmentInqueryIndivisualCourse').find('#s_gwonyeokGb').setCommonCodeList({
-	     daeCd       : 'RA010'
-	    ,optionLabel : "전체"
+   		}
 	});
 	
-	 // 검색조건: 권역구분 변경
-	$('#assessmentInqueryIndivisualCourse').find('#s_gwonyeokGb').on("change", function(e) {
-		// 학군단 select 설정
-	    $('#assessmentInqueryIndivisualCourse').find('#s_hakgundanCd').setCommonCodeList({
-	        url  	     : contextRoot + "/rntc/rntc/mng/rntcMng/selectRntcList.do"
-	        ,valueField  : 'hakgundanCd'
-	        ,labelField  : 'hakgundanNm'
-	        ,s_gwonyeokGb: $('#assessmentInqueryIndivisualCourse').find("#s_gwonyeokGb").val()
-		    ,optionLabel : "전체"
+	// 훈련구분
+    $('#assessmentInqueryIndivisualCourse').find('#s_hunryeonGb').setCommonCodeList({
+	     daeCd       : 'EE020'
+	    ,sayongYn	 : 'Y'
+	    ,optionLabel : "훈련구분 선택"
+	});
+	
+
+	$('#assessmentInqueryIndivisualCourse').find("#s_year").on("change", function(e) {
+		// 훈련명 select 설정
+	    $('#assessmentInqueryIndivisualCourse').find('#s_hunryeonChasu').setCommonCodeList({
+	        url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+	        ,valueField  : 'chasu'
+	        ,labelField  : 'gisu'
+	        ,s_year      : $('#assessmentInqueryIndivisualCourse').find("#s_year").val()
+	        ,s_gwajeongGb: $('#assessmentInqueryIndivisualCourse').find("#s_gwajeongGb").val()
+	        ,optionLabel : "기수 선택"
+		});
+	});
+	// 검색조건: 과정구분 변경
+	$('#assessmentInqueryIndivisualCourse').find("#s_gwajeongGb").on("change", function(e) {
+		// 훈련명 select 설정
+	    $('#assessmentInqueryIndivisualCourse').find('#s_hunryeonChasu').setCommonCodeList({
+	        url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+	        ,valueField  : 'chasu'
+	        ,labelField  : 'gisu'
+	        ,s_year      : $('#assessmentInqueryIndivisualCourse').find("#s_year").val()
+	        ,s_gwajeongGb: $('#assessmentInqueryIndivisualCourse').find("#s_gwajeongGb").val()
+	        ,optionLabel : "기수 선택"
 		});
 	});
 	

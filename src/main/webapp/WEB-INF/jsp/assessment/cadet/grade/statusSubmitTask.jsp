@@ -153,57 +153,55 @@ $(document).ready(function() {
 	// 이벤트 핸들러
 	//---------------------------------------------------
 	
-	// 검색조건: 연도 변경
-	 $('#assessmentStatusSubmitTask').find("#s_year").on("change", function(e) {
-		// 훈련명 select 설정
-	    $('#assessmentStatusSubmitTask').find('#s_hunryeonChasu').setCommonCodeList({
-	        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
-	        ,valueField  : 'chasu'
-	        ,labelField  : 'hunryeonNm'
-	        ,s_year      : $('#assessmentStatusSubmitTask').find("#s_year").val()
-	        ,s_gwajeongGb: $('#assessmentStatusSubmitTask').find("#s_gwajeongGb").val()
-		});
-	 });  
-	 // 검색조건: 과정구분 변경
-	 $('#assessmentStatusSubmitTask').find("#s_gwajeongGb").on("change", function(e) {
-		// 훈련명 select 설정
-	    $('#assessmentStatusSubmitTask').find('#s_hunryeonChasu').setCommonCodeList({
-	        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
-	        ,valueField  : 'chasu'
-	        ,labelField  : 'hunryeonNm'
-	        ,s_year      : $('#assessmentStatusSubmitTask').find("#s_year").val()
-	        ,s_gwajeongGb: $('#assessmentStatusSubmitTask').find("#s_gwajeongGb").val()
-		});
-	 }); 
-	 // 검색조건
-	 $('#assessmentStatusSubmitTask').find("#s_year").on("change", function(e) {
-		 $('#assessmentStatusSubmitTask').find("#s_gwajeongGb").on("change", function(e) {
-			// 훈련명 select 설정
-			    $('#assessmentStatusSubmitTask').find('#s_hunryeonChasu').setCommonCodeList({
-			        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
-			        ,valueField  : 'chasu'
-			        ,labelField  : 'hunryeonNm'
-			        ,s_year      : $('#assessmentStatusSubmitTask').find("#s_year").val()
-			        ,s_gwajeongGb: $('#assessmentStatusSubmitTask').find("#s_gwajeongGb").val()
-				});
-		 });
-	 });
-	
+	// 과정구분
 	$('#assessmentStatusSubmitTask').find('#s_gwajeongGb').setCommonCodeList({
 	     daeCd  	 : 'DC010'
 	    ,sayongYn 	 : "Y"
 	    ,item02		 : "Y"
-	     ,callbackFunc : function() {
+	    ,callbackFunc : function() {
 	    	// 훈련명 조회
 		    $('#assessmentStatusSubmitTask').find('#s_hunryeonChasu').setCommonCodeList({
-		        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+		        url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
 		        ,valueField  : 'chasu'
-		        ,labelField  : 'hunryeonNm'
+		        ,labelField  : 'gisu'
 		        ,s_year      : $('#assessmentStatusSubmitTask').find("#s_year").val()
 		        ,s_gwajeongGb: $('#assessmentStatusSubmitTask').find("#s_gwajeongGb").val()
+		        ,optionLabel : "기수 선택"
 			});
-   		} 
-	});  
+   		}
+	});
+	
+	// 훈련구분
+    $('#assessmentStatusSubmitTask').find('#s_hunryeonGb').setCommonCodeList({
+	     daeCd       : 'EE020'
+	    ,sayongYn	 : 'Y'
+	    ,optionLabel : "훈련구분 선택"
+	});
+	
+
+	$('#assessmentStatusSubmitTask').find("#s_year").on("change", function(e) {
+		// 훈련명 select 설정
+	    $('#assessmentStatusSubmitTask').find('#s_hunryeonChasu').setCommonCodeList({
+	        url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+	        ,valueField  : 'chasu'
+	        ,labelField  : 'gisu'
+	        ,s_year      : $('#assessmentStatusSubmitTask').find("#s_year").val()
+	        ,s_gwajeongGb: $('#assessmentStatusSubmitTask').find("#s_gwajeongGb").val()
+	        ,optionLabel : "기수 선택"
+		});
+	});
+	// 검색조건: 과정구분 변경
+	$('#assessmentStatusSubmitTask').find("#s_gwajeongGb").on("change", function(e) {
+		// 훈련명 select 설정
+	    $('#assessmentStatusSubmitTask').find('#s_hunryeonChasu').setCommonCodeList({
+	        url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+	        ,valueField  : 'chasu'
+	        ,labelField  : 'gisu'
+	        ,s_year      : $('#assessmentStatusSubmitTask').find("#s_year").val()
+	        ,s_gwajeongGb: $('#assessmentStatusSubmitTask').find("#s_gwajeongGb").val()
+	        ,optionLabel : "기수 선택"
+		});
+	});
 	
 	
 	

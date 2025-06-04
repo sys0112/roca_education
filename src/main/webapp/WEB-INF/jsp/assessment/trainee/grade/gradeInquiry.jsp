@@ -43,6 +43,12 @@
 			          <option>과정구분</option>
 			        </select>
 			      </div>
+			      <div class="col-sm-auto">
+					<select class="form-select form-select-sm" name="s_hunryeonChasu" id="s_hunryeonChasu" title="훈련명 선택"></select>
+				  </div>
+			      <div class="col-sm-auto">
+					<select class="form-select form-select-sm" name="s_hunryeonGb" id="s_hunryeonGb" title="훈련구분 선택"></select>
+				  </div>
 			
 			      <!-- 성명/번호
 			      <div class="col-auto">
@@ -117,7 +123,7 @@
 								<!-- 그리드 수정 가능하여 양방향 동기화되어야 하는 경우 table onClick 이벤트에 그리드 변경사항 반영하는 스크립트 추가해야 함 -->
 								<table class="table table-bordered border-secondary-subtle text-center align-middle" onClick="assessmentGradeInquiry.grid01.getEditController().commitCurrentEdit();">
 									<tr>
-										<td class="table-primary">후보생번호</td>
+										<td class="table-primary" colspan="2">후보생번호</td>
 										<td>
 											<input class="form-control form-control-sm" name="sagwanNo" id="sagwanNo" readonly onChange="assessmentGradeInquiry.formDataToGrid();" />
 										</td>
@@ -131,7 +137,7 @@
 										</td>
 									</tr>
 									<tr>
-										<td class="table-primary">학군단</td>
+										<td class="table-primary" colspan="2">학군단</td>
 										<td>
 											<input class="form-control form-control-sm" name="hakgundanNm" id="hakgundanNm" readonly onChange="assessmentGradeInquiry.formDataToGrid();" />
 										</td>
@@ -145,7 +151,7 @@
 										</td>
 									</tr>
 									<tr>
-										<td class="table-primary">교육대대</td>
+										<td class="table-primary" colspan="2">교육대대</td>
 										<td>
 											<input class="form-control form-control-sm" name="daedaeNm" id="daedaeNm" readonly onChange="assessmentGradeInquiry.formDataToGrid();" />
 										</td>
@@ -159,9 +165,18 @@
 										</td>
 									</tr>
 									<tr>
+										<td class="table-primary" rowspan="2">이의제기</td>
+										<td class="table-primary">일자</td>
+										<td>
+											<input class="form-control form-control-sm" name="sincheongDt" id="sincheongDt" readonly onChange="assessmentGradeInquiry.formDataToGrid();" />
+										</td>
 										<td class="table-primary">취득점수</td>
-										<td colspan="5">
-											<input class="form-control form-control-sm" name="aftJeomsu" id="aftJeomsu" readonly onChange="assessmentGradeInquiry.formDataToGrid();" />
+										<td>
+											<input class="form-control form-control-sm" name="befJeomsu" id="befJeomsu" readonly onChange="assessmentGradeInquiry.formDataToGrid();" />
+										</td>
+										<td class="table-primary">상태</td>
+										<td>
+											<input class="form-control form-control-sm" name="jeongjeongGbNm" id="jeongjeongGbNm" readonly onChange="assessmentGradeInquiry.formDataToGrid();" />
 										</td>
 									</tr>
 									<tr>
@@ -220,7 +235,7 @@
 										<td class="table-primary">처리결과</td>
 										<td class="text-start">
 											<c:forEach var="item" items="${jeongjeongMethodList}">
-											<input type="radio" class="form-check-input" name="jeongjeongGbS" id="jeongjeongGbS${item.code}" value="${item.code}" />
+											<input type="radio" class="form-check-input" name="jeongjeongGbS" id="jeongjeongGbS${item.code}" value="${item.code}" disabled />
 											<label class="form-check-label" for="jeongjeongGbS${item.code}">${item.name}&nbsp;&nbsp;</label>
 											</c:forEach>
 										</td>
@@ -271,6 +286,7 @@ $(document).ready(function() {
 	// 이벤트 핸들러
 	//---------------------------------------------------
 	
+	
 	// 과정구분
 	$('#assessmentGradeInquiry').find('#s_gwajeongGb').setCommonCodeList({
 	     daeCd  	 : 'DC010'
@@ -281,33 +297,43 @@ $(document).ready(function() {
 		    $('#assessmentGradeInquiry').find('#s_hunryeonChasu').setCommonCodeList({
 		        url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
 		        ,valueField  : 'chasu'
-		        ,labelField  : 'hunryeonNm'
+		        ,labelField  : 'gisu'
 		        ,s_year      : $('#assessmentGradeInquiry').find("#s_year").val()
 		        ,s_gwajeongGb: $('#assessmentGradeInquiry').find("#s_gwajeongGb").val()
+		        ,optionLabel : "기수 선택"
 			});
    		}
 	});
 	
-	// 검색조건: 연도 변경
+	// 훈련구분
+    $('#assessmentGradeInquiry').find('#s_hunryeonGb').setCommonCodeList({
+	     daeCd       : 'EE020'
+	    ,sayongYn	 : 'Y'
+	    ,optionLabel : "훈련구분 선택"
+	});
+	
+
 	$('#assessmentGradeInquiry').find("#s_year").on("change", function(e) {
 		// 훈련명 select 설정
 	    $('#assessmentGradeInquiry').find('#s_hunryeonChasu').setCommonCodeList({
 	        url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
 	        ,valueField  : 'chasu'
-	        ,labelField  : 'hunryeonNm'
+	        ,labelField  : 'gisu'
 	        ,s_year      : $('#assessmentGradeInquiry').find("#s_year").val()
 	        ,s_gwajeongGb: $('#assessmentGradeInquiry').find("#s_gwajeongGb").val()
+	        ,optionLabel : "기수 선택"
 		});
 	});
 	// 검색조건: 과정구분 변경
 	$('#assessmentGradeInquiry').find("#s_gwajeongGb").on("change", function(e) {
 		// 훈련명 select 설정
-	    $('#assessmentGradeInquiry').find('#s_hunryeonChasu').setCommonCodeList({
+	    $('#assessmentRegisterSubject').find('#s_hunryeonChasu').setCommonCodeList({
 	        url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
 	        ,valueField  : 'chasu'
-	        ,labelField  : 'hunryeonNm'
+	        ,labelField  : 'gisu'
 	        ,s_year      : $('#assessmentGradeInquiry').find("#s_year").val()
 	        ,s_gwajeongGb: $('#assessmentGradeInquiry').find("#s_gwajeongGb").val()
+	        ,optionLabel : "기수 선택"
 		});
 	});
 	
@@ -335,6 +361,8 @@ $(document).ready(function() {
 	$('#assessmentGradeInquiry').find("#btnSelect01").on("click", function() {
 		$('#detailForm')[0].reset();
 		assessmentGradeInquiry.selectList01();
+		// 라디오 버튼 값 초기화 (선택 해제)
+		$("input[name='jeongjeongGbS']").prop("checked", false);
 	});
 	// 저장
 	$('#assessmentGradeInquiry').find("#btnSave02").on("click", function() {
@@ -421,7 +449,7 @@ var assessmentGradeInquiry = {
 	    	{ id: "daedaeNm", name: "교육대대", field: "daedaeNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
 	    	{ id: "gwamokNm", name: "과목명", field: "gwamokNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
 	    	{ id: "sebuGwajeNm", name: "훈련과제", field: "sebuGwajeNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
-	    	{ id: "aftJeomsu", name: "취득점수", field: "aftJeomsu", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
+	    	{ id: "befJeomsu", name: "취득점수", field: "befJeomsu", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
 	    	{ id: "userNm", name: "확인자", field: "userNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
 	    	{ id: "jeongjeongGbNm", name: "진행상태", field: "jeongjeongGbNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
 		];
@@ -500,6 +528,15 @@ var assessmentGradeInquiry = {
 	    	
 			// 현재 Row의 상세정보 표출
 			$('#assessmentGradeInquiry').find('#detailForm').setDataToForm(item);
+			
+			// jeongjeongGb 값에 해당하는 라디오 버튼 선택
+		    if (item.jeongjeongGb) {
+		        const selector = '#jeongjeongGbS' + item.jeongjeongGb;
+		        const $radio = $('#assessmentGradeInquiry').find(selector);
+		        if ($radio.length) {
+		            $radio.prop('checked', true);
+		        }
+		    }
 	    	
 		});
 
@@ -690,7 +727,7 @@ var assessmentGradeInquiry = {
 		
 		// 처리결과
 		if (jeongjeongGbS === "03" || jeongjeongGbS === "04") {
-				warningModal.show("확인", "수정 대상이 아닙니다.");
+				warningModal.show("확인", "수정할 수 없습니다.");
 				$("#warningModal").find(".confirm").off("click").on("click", function() {
 					$('#assessmentGradeInquiry').find('#detailForm').find('#jeongjeongGbS').focus();
 				});

@@ -102,7 +102,7 @@
 					<div class="row align-items-center mb-2">
 						<div class="col-sm-6 d-flex">
 							<div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
-							<div class="ms-1">편성대대 성적집게현황</div>
+							<div class="ms-1">편성대대 성적집계현황</div>
 						</div>
 						<div class="col-sm-5 text-end">
 							<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnAdd02"><i class="bx bx-book-add"></i>평가집계</button>									
@@ -191,7 +191,7 @@ $(document).ready(function() {
 		        ,s_gwajeongGb: $('#assessmentSubmit').find("#s_gwajeongGb").val()
 		        ,optionLabel : "기수 선택"
 			});
-   		}
+   		},
 	});
 	
 	// 훈련구분
@@ -244,6 +244,7 @@ $(document).ready(function() {
 	//---------------------------------------------------
 	// 조회
 	$('#assessmentSubmit').find("#btnSelect01").on("click", function() {
+		
 		assessmentSubmit.selectList01();
 	});
 	// 엑셀
@@ -262,7 +263,10 @@ $(document).ready(function() {
 	$('#assessmentSubmit').find("#btnGwamokSelect").on("click", function() {
 		assessmentSubmit.selectList03();
 	});
-
+	// vChk
+	$('#assessmentSubmit').find('#s_hunryeonChasu').off("change").on("change", function () {
+		assessmentSubmit.vChkFunction();
+	});
 
 	//---------------------------------------------------
 	// 화면 오픈시 조회
@@ -510,6 +514,12 @@ var assessmentSubmit = {
 	// 리스트 조회
 	//---------------------------------------------------
 	selectList01 : function() {
+		var s_year = $('#assessmentSubmit').find("#s_year").val(),
+	 	 s_gwajeongGb = $('#assessmentSubmit').find("#s_gwajeongGb").val(),
+		 s_hunryeonChasu = $('#assessmentSubmit').find("#s_hunryeonChasu").val();
+		
+		console.log("/.//./", s_year, s_gwajeongGb, s_hunryeonChasu);
+		
 		var ajaxOption = {
 				url : contextRoot + "/assessment/cadet/grade/submit/selectSubmitList.do",
 				data : {
@@ -580,6 +590,54 @@ var assessmentSubmit = {
 		assessmentSubmit.grid02.setActiveCell(0, 0);
 	},
 	
+	vChkFunction : function() {
+		
+		console.log("vChkFunction ///");
+		
+		var s_year = $('#assessmentSubmit').find("#s_year").val(),
+	 	 	s_gwajeongGb = $('#assessmentSubmit').find("#s_gwajeongGb").val(),
+			s_hunryeonChasu = $('#assessmentSubmit').find("#s_hunryeonChasu").val();
+		
+		console.log("vChkFunction ///", s_year, s_gwajeongGb, s_hunryeonChasu);
+		
+		var ajaxOption = {
+				url : contextRoot + "/assessment/cadet/grade/submit/selectVChk.do",
+				data : {
+					s_year: $('#assessmentSubmit').find("#s_year").val(),
+					s_gwajeongGb: $('#assessmentSubmit').find("#s_gwajeongGb").val(),
+					s_hunryeonChasu: $('#assessmentSubmit').find("#s_hunryeonChasu").val(),
+				},
+				success : assessmentSubmit.vChkCallback
+			};
+			ajaxRequest(ajaxOption);
+	},
+	
+	vChkCallback : function(responseData, resultList) {
+		// 그리드 초기화
+		assessmentSubmit.initGrid02();
+		
+		assessmentSubmit.data02 = resultList;
+		
+		// stat, id, No. 설정
+		for (var i = 0; i < assessmentSubmit.data02.length; i++){
+			assessmentSubmit.data02[i].stat 	= "R";
+			assessmentSubmit.data02[i].id 		= "id_" + i;
+			assessmentSubmit.data02[i].no 		= i + 1;
+			assessmentSubmit.data02[i].sort 	= (assessmentSubmit.data02[i].sort) ? assessmentSubmit.data02[i].sort + "" : "";	// 숫자형 컬럼값 문자형으로 변환
+		}
+		assessmentSubmit.dataView02.beginUpdate();
+		assessmentSubmit.dataView02.setItems(assessmentSubmit.data02);
+		// 필터 설정된 dataView는 addItem 등 오류 발생함 (조회 그리드에만 사용해야 함)
+		//supervisorOrganizationMng.dataView02.setFilter(supervisorOrganizationMng.myFilter02);
+		assessmentSubmit.dataView02.endUpdate();
+		
+		assessmentSubmit.grid02.setFocus();
+		assessmentSubmit.grid02.invalidate();
+		
+		// 첫번째 Row 선택
+		assessmentSubmit.grid02.setActiveCell(0, 0);
+	},
+	
 		
 	
 	
@@ -597,7 +655,7 @@ var assessmentSubmit = {
 	//---------------------------------------------------
 	// 과목명
 	//---------------------------------------------------
-	selectList02 : function() {
+	selectList03 : function() {
 		openModalPopup('searchSubjectModal');
 		$("#searchSubjectModal").find(".confirm").on("click", function(e) {
 			if (searchSubjectModal.setReturnItem()) {

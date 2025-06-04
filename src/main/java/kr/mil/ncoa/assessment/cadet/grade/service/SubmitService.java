@@ -26,6 +26,32 @@ public class SubmitService {
 	
 	private final String SQLNAMESPACE = "assessment.cadet.grade.submit.";
 	
+	// selectVChk 가져오기
+			public ReturnHashMap selectVChk(ParamMap paramMap) {
+				ReturnHashMap resultMap = new ReturnHashMap();
+				
+				try {
+					// 사용자 IP
+					paramMap.put("updateIp", EgovHttpRequestHelper.getRequestIp());
+					// 사용자 ID
+					paramMap.put("inputId", SessionUtil.getUserId());
+					paramMap.put("updateId", SessionUtil.getUserId());
+					// 수정 URI
+					paramMap.put("updatePg", EgovHttpRequestHelper.getRequestURI());
+
+					
+					
+				} catch (Exception e) {
+					log.info("deleteAnnouncement error!");
+				}
+				
+				List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectVChk", paramMap);
+
+				resultMap.put("resultList", resultList);
+
+				return resultMap;
+			}
+	
 	// LIST1 가져오기
 		public ReturnHashMap selectSubmitList(ParamMap paramMap) {
 			ReturnHashMap resultMap = new ReturnHashMap();
