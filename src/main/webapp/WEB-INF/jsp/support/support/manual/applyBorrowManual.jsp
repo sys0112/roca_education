@@ -130,7 +130,7 @@ $(document).ready(function() {
 	});
 	// 엑셀
 	$('#supportApplyBorrowManual').find("#btnExcel01").on("click", function() {
-		assessmentInqueryChecklist.excel01();
+		supportApplyBorrowManual.excel01();
 	});
 	// 대여신청
 	$("#supportApplyBorrowManual").find("#btnAdd01").on("click", function() {
