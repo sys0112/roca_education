@@ -138,4 +138,9 @@
 		</foreach>
 	</update>	
 
+	<!-- 훈련장 사용신청서 삭제 -->
+	<delete id="deleteApplyGround" parameterType="map">
+		delete from ES_HUNRYEONJANG_SC_M
+		 where SINCHEONG_NO = #{sincheongNo}
+	</delete>	
 </mapper>
