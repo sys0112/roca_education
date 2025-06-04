@@ -614,30 +614,56 @@ var assessmentSubmit = {
 	
 	vChkCallback : function(responseData, resultList) {
 		// 그리드 초기화
-		assessmentSubmit.initGrid02();
+		console.log(" resultList vChkFunction ///" , resultList);
 		
-		assessmentSubmit.data02 = resultList;
-		
-		// stat, id, No. 설정
-		for (var i = 0; i < assessmentSubmit.data02.length; i++){
-			assessmentSubmit.data02[i].stat 	= "R";
-			assessmentSubmit.data02[i].id 		= "id_" + i;
-			assessmentSubmit.data02[i].no 		= i + 1;
-			assessmentSubmit.data02[i].sort 	= (assessmentSubmit.data02[i].sort) ? assessmentSubmit.data02[i].sort + "" : "";	// 숫자형 컬럼값 문자형으로 변환
+		let V_CHK = "";
+		let SEL_CHK = "";
+
+		// resultList가 배열이고, 0번째 요소가 있고, 거기에 someField가 있을 때만 처리
+		if (Array.isArray(resultList) && resultList.length > 0) {
+			V_CHK = resultList[0];
+			console.log(V_CHK , "ddssdd")
+			
+
+			if (String(V_CHK.hunryeonGwajeong).substring(0, 1) === '2') {
+				SEL_CHK = 'H';
+			} else {
+				SEL_CHK = 'D';
+			}
+			//assessmentSubmit.myFollowUpFunction(SEL_CHK);
+		} else {
+			console.warn("resultList가 비어있거나 someField가 없습니다.");
 		}
-		assessmentSubmit.dataView02.beginUpdate();
-		assessmentSubmit.dataView02.setItems(assessmentSubmit.data02);
-		// 필터 설정된 dataView는 addItem 등 오류 발생함 (조회 그리드에만 사용해야 함)
-		//supervisorOrganizationMng.dataView02.setFilter(supervisorOrganizationMng.myFilter02);
-		assessmentSubmit.dataView02.endUpdate();
-		
-		assessmentSubmit.grid02.setFocus();
-		assessmentSubmit.grid02.invalidate();
-		
-		// 첫번째 Row 선택
-		assessmentSubmit.grid02.setActiveCell(0, 0);
+
+		console.log("▶ V_CHK:", V_CHK);
+		console.log("▶ SEL_CHK:", SEL_CHK);
+
 	},
 	
+	myFollowUpFunction : function(selValue) {
+		console.log("SEL_CHK 받아옴:", selValue);
+		var ajaxOption = {
+				url : contextRoot + "/assessment/cadet/grade/submit/procD.do",
+				data : {
+					selValue,
+					s_year: $('#assessmentSubmit').find("#s_year").val(),
+					s_gwajeongGb: $('#assessmentSubmit').find("#s_gwajeongGb").val(),
+					s_hunryeonChasu: $('#assessmentSubmit').find("#s_hunryeonChasu").val(),
+				},
+				//success : assessmentSubmit.procDCallback
+			};
+			ajaxRequest(ajaxOption);
+		
+	},
+	
+	
+	procDCallback : function(responseData, resultList) {
+		// 그리드 초기화
+		console.log(" resultList procDCallback ///" , resultList);
+		
+		
+
+	},
 		
 	
 	

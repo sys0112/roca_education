@@ -14,11 +14,27 @@
 			   ;
 	</select>
 
-	<!-- 공지리스트 가져오기 -->
-	<select id="selectSubmitList" parameterType="map" resultType="egovMap">
-			
+	<!-- 공지리스트 가져오기
+	<select id="procD" parameterType="map" resultType="egovMap">
+			select '' as DAEDAE_CD, '전 체' as DAEDAE_NM, '00000000' as SORT
+				union all
+				select DAEDAE_CD, DAEDAE_NM, LPAD(ROW_NUMBER() OVER(order by DAEDAE_CD), 8, '0') as SORT
+				  from AA_DAEDAE_M A
+				 where 1 = 1
+				   and DAEDAE_GB = '01'
+				   and A.NYEONDO = #{s_year}
+				   and A.GWAJEONG_GB = #{s_gwajeongGb}
+				   and A.CHASU = #{s_hunryeonChasu}
+				   and #{selValue} = 'D'
+				union all
+				select HAKGUNDAN_CD_SUB, HAKGUNDAN_NM_SUB, LPAD(SORT_NUM, 8, '0') as SORT
+				  from RA_HAKGUNDAN_V A
+				 where 1 = 1
+				   and #{selValue} = 'H'
+				   and HAKGUNDAN_CD <> '9999'
+				DBID = 1;
 
-	</select>
+	</select> -->
 	
 	
 	

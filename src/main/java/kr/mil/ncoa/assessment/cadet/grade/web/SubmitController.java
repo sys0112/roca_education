@@ -61,6 +61,25 @@ public class SubmitController {
 		return resultMap;
 	}
 	
+	@RequestMapping(value ="/assessment/cadet/grade/submit/procD.do")
+	public @ResponseBody ReturnHashMap procD(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		System.out.println("📦  paramMap: procD///???" + paramMap);
+		
+		resultMap = SubmitService.procD(paramMap);
+		
+		return resultMap;
+	}
+	
 	@RequestMapping(value ="/assessment/cadet/grade/submit/selectSubmitList.do")
 	public @ResponseBody ReturnHashMap selectSubmitList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
