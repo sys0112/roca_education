@@ -256,13 +256,16 @@ var supportGroundCodeMng = {
 
 		supportGroundCodeMng.columns01 = [
 		  	{id: "no"				,name: "No."		,field: "no"				,maxWidth:  60	,cssClass: "text-center",resizable: false	,sortable: false},
-		  	{id: "geonmulDetlGb"	,name: "*훈련장구분"	,field: "geonmulDetlGb"		,minWidth: 180	,cssClass: ""			,resizable: true	,sortable: false	,editor: SelectEditor			,formatter: SelectFormatter	,dataSource: supportGroundCodeMng.geonmulDetlGbList	},
+		  	{id: "geonmulDetlGb"	,name: "*훈련장구분"	,field: "geonmulDetlGb"		,minWidth: 100	,cssClass: ""			,resizable: true	,sortable: false	,editor: SelectEditor			,formatter: SelectFormatter	,dataSource: supportGroundCodeMng.geonmulDetlGbList	},
 		  	{id: "geonmulCd"		,name: "코드"			,field: "geonmulCd"			,minWidth:  80	,cssClass: "text-center",resizable: true	,sortable: false},
 		  	{id: "geonmulNm"		,name: "*훈련장명"		,field: "geonmulNm"			,minWidth: 200	,cssClass: ""			,resizable: true	,sortable: false	,editor: Slick.Editors.Text},
 		  	{id: "geonmulYakNm"		,name: "표준명칭"		,field: "geonmulYakNm"		,minWidth: 200	,cssClass: ""			,resizable: true	,sortable: false	,editor: Slick.Editors.Text},
 		  	{id: "haengjeongGuyeok"	,name: "행정구역"		,field: "haengjeongGuyeok"	,minWidth: 250	,cssClass: ""			,resizable: true	,sortable: false	,editor: Slick.Editors.Text},
 		  	{id: "sincheongYn"		,name: "사용신청여부"	,field: "sincheongYn"		,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Checkbox	,formatter: Slick.Formatters.Checkbox},
 		  	{id: "sayongYn"			,name: "사용여부"		,field: "sayongYn"			,minWidth:  80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Checkbox	,formatter: Slick.Formatters.Checkbox},
+		  	{id: "bulgaStartDt"		,name: "사용불가시작일"	,field: "bulgaStartDt"		,minWidth: 100	,cssClass: "text-center",resizable: false	,sortable: false	,editor: Slick.Editors.Flatpickr},
+		  	{id: "bulgaEndDt"		,name: "사용불가종료일"	,field: "bulgaEndDt"		,minWidth: 100	,cssClass: "text-center",resizable: false	,sortable: false	,editor: Slick.Editors.Flatpickr},
+		  	{id: "bulgaSayu"		,name: "사용불가사유"	,field: "bulgaSayu"			,minWidth: 200	,cssClass: ""			,resizable: true	,sortable: false	,editor: Slick.Editors.Text},
 		  	{id: "tongjeBuseoCd"	,name: "부서코드"		,field: "tongjeBuseoCd"		,minWidth: 	80	,cssClass: "text-center",resizable: false	,sortable: false	,editor: Slick.Editors.Text														,columnGroup: "통제부대"	,columnGroupText: "통제부대"	,headerColspan: true	},
 		  	{id: "btnSearchTongje"	,name: "검색"			,field: "btnSearchTongje"	,maxWidth: 	50	,cssClass: "text-center",resizable: false	,sortable: false									,formatter: Slick.Formatters.ButtonSearch		,columnGroup: "통제부대"	,columnGroupText: "통제부대"	,headerColspan: true	},
 		  	{id: "tongjeBuseoNm"	,name: "부서명"		,field: "tongjeBuseoNm"		,minWidth: 150	,cssClass: ""			,resizable: false	,sortable: false																					,columnGroup: "통제부대"	,columnGroupText: "통제부대"	,headerColspan: true	},

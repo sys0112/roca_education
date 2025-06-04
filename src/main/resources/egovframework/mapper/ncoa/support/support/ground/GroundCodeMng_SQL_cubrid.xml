@@ -19,6 +19,9 @@
 		      ,(select BUSEO_NM from CS_BUSEO_M Z where Z.BUSEO_CD = A.TONGJE_BUSEO_CD) as TONGJE_BUSEO_NM
 		      ,A.GWANRI_BUSEO_CD
 		      ,(select BUSEO_NM from CS_BUSEO_M Z where Z.BUSEO_CD = A.GWANRI_BUSEO_CD) as GWANRI_BUSEO_NM
+		      ,to_char(to_date(decode(A.BULGA_START_DT, '00000000', null, '', null, A.BULGA_START_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as BULGA_START_DT
+		      ,to_char(to_date(decode(A.BULGA_END_DT, '00000000', null, '', null, A.BULGA_END_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as BULGA_END_DT
+		      ,A.BULGA_SAYU
 		  from ES_GEONMUL_C A
 		 where 1 = 1
 		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_geonmulGb)">
@@ -76,6 +79,9 @@
 	  				,HAENGJEONG_GUYEOK
 	  				,TONGJE_BUSEO_CD
 	  				,GWANRI_BUSEO_CD
+	  				,BULGA_START_DT
+	  				,BULGA_END_DT
+	  				,BULGA_SAYU
 	            )
 				values
 				(
@@ -95,7 +101,10 @@
 				    #{item.geonmulDetlGb},
 	  				#{item.haengjeongGuyeok},
 	  				#{item.tongjeBuseoCd},
-	  				#{item.gwanriBuseoCd}
+	  				#{item.gwanriBuseoCd},
+	  				replace(#{item.bulgaStartDt}, '-', ''),
+	  				replace(#{item.bulgaEndDt}, '-', ''),
+	  				#{item.bulgaSayu}
 				);
 			</if>
 			<if test='item.stat == "U"'>
@@ -113,6 +122,9 @@
 				    , UPDATE_DT = SYSTIMESTAMP
 				    , UPDATE_PG = #{item.updatePg}
 				    , UPDATE_IP = #{item.updateIp}
+				    , BULGA_START_DT = replace(#{item.bulgaStartDt}, '-', '')
+				    , BULGA_END_DT = replace(#{item.bulgaEndDt}, '-', '')
+				    , BULGA_SAYU = #{item.bulgaSayu}
 			    where GEONMUL_CD = #{item.geonmulCd};
 			</if>
 		</foreach>
