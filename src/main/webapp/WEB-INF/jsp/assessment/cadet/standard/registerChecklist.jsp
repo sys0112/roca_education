@@ -38,7 +38,7 @@
 					<select class="form-select form-select-sm" name="s_gwajeongGb" id="s_gwajeongGb" title="과정구분 선택"></select>
 				</div>
 				<div class="col-sm-auto">
-					<select class="form-select form-select-sm" name="s_hunryeonChasu" id="s_hunryeonChasu" title="훈련명 선택"></select>
+					<select class="form-select form-select-sm" name="s_hunryeonChasu" id="s_hunryeonChasu" title="기수 선택"></select>
 				</div>
 				<div class="col-sm-auto">
 					<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnSelect01"><i class="bx bx-search"></i>조회</button>									
@@ -339,7 +339,7 @@ $(document).ready(function() {
 	//---------------------------------------------------
 	// 화면 오픈시 조회
 	//---------------------------------------------------
-	assessmentRegisterChecklist.selectList01();
+	//assessmentRegisterChecklist.selectList01();
 });
 
 //==================================================

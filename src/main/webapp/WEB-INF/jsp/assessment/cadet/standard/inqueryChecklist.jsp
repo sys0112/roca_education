@@ -38,7 +38,7 @@
 					<select class="form-select form-select-sm" name="s_gwajeongGb" id="s_gwajeongGb" title="과정구분 선택"></select>
 				</div>
 				<div class="col-sm-auto">
-					<select class="form-select form-select-sm" name="s_hunryeonChasu" id="s_hunryeonChasu" title="훈련명 선택"></select>
+					<select class="form-select form-select-sm" name="s_hunryeonChasu" id="s_hunryeonChasu" title="기수 선택"></select>
 				</div>
 				<div class="col-sm-auto">
 					<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnSelect01"><i class="bx bx-search"></i>조회</button>									
@@ -356,8 +356,8 @@ var assessmentInqueryChecklist = {
 
 		assessmentInqueryChecklist.columns01 = [
 		  	{id: "no"		,name: "No."	,field: "no"		,maxWidth:  40	,cssClass: "text-center",resizable: false	,sortable: false},
-		  	{id: "gwamokCd"	,name: "배점"		,field: "gwamokCd"	,minWidth:  60	,cssClass: "text-center",resizable: true	,sortable: false},
-		  	{id: "gwamokNm"	,name: "과목"		,field: "gwamokNm"	,minWidth: 100	,cssClass: ""			,resizable: true	,sortable: false},
+		  	{id: "gwamokCd"	,name: "과목코드"	,field: "gwamokCd"	,minWidth:  60	,cssClass: "text-center",resizable: true	,sortable: false},
+		  	{id: "gwamokNm"	,name: "과목명"	,field: "gwamokNm"	,minWidth: 100	,cssClass: ""			,resizable: true	,sortable: false},
 		];
 
 		// instantiate SlickGrid and SlickDataView
