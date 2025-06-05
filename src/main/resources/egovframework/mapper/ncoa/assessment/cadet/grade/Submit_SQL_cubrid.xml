@@ -14,7 +14,7 @@
 			   ;
 	</select>
 
-	<!-- 공지리스트 가져오기
+	<!-- 공지리스트 가져오기  -->
 	<select id="procD" parameterType="map" resultType="egovMap">
 			select '' as DAEDAE_CD, '전 체' as DAEDAE_NM, '00000000' as SORT
 				union all
@@ -31,18 +31,183 @@
 				  from RA_HAKGUNDAN_V A
 				 where 1 = 1
 				   and #{selValue} = 'H'
-				   and HAKGUNDAN_CD <> '9999'
-				DBID = 1;
+				   and HAKGUNDAN_CD &lt;&gt; '9999'
+				;
 
-	</select> -->
+	</select>
 	
-	
+
+	<!-- 공지리스트 가져오기 -->
+	<select id="selectSubmitList" parameterType="map" resultType="egovMap">
+			select GG.NYEONDO
+			      ,GG.GWAJEONG_GB
+			      ,GG.CHASU
+			      ,GG.GWAMOK_CD
+			      ,GM.GWAMOK_NM
+			      ,GM.GWAMOK_GB
+			      ,GG.PANJEONG_METHOD
+			      ,(select count(*) as CNT
+			          from AA_HUNRYEON_DAESANG_M HR
+			              ,AA_SEONGJEOK_M SJ
+			         where 1 = 1
+			           and SJ.NYEONDO = HR.NYEONDO
+			           and SJ.GWAJEONG_GB = HR.GWAJEONG_GB
+			           and SJ.CHASU = HR.CHASU
+			           and SJ.HAKBEON = HR.HAKBEON
+			           and HR.IPGYO_YN = 'Y'
+			           and SJ.NYEONDO = GG.NYEONDO
+			           and SJ.GWAJEONG_GB = GG.GWAJEONG_GB
+			           and SJ.CHASU = GG.CHASU
+			           and SJ.GWAMOK_CD = GG.GWAMOK_CD
+			           and decode(#{SEL_CHK}, 'H', HR.HAKGUNDAN_CD_SUB, HR.PS_DAEDAE) = #{s_psDaedae}) as JIPGYE_CNT
+			      ,(select CODE_NM
+			          from CS_COMMON_C
+			         where DAE_CD = 'AA010'
+			           and SO_CD = GM.GWAMOK_GB) as GWAMOK_GB_NM
+			  from AA_GAESEOLGWAMOK_M GG
+			      ,AA_GWAMOK_C GM
+			 where 1 = 1
+			   and GG.GWAMOK_CD = GM.GWAMOK_CD
+			   and GG.NYEONDO = #{s_year}
+			   and GG.GWAJEONG_GB = #{s_gwajeongGb}
+			   and GG.CHASU = #{s_hunryeonChasu}
+			   and nvl(GM.JEOMGEOM_YN, 'Y') = 'Y'
+			order by GG.GWAMOK_CD;
+
+	</select>
 	
 	<!-- 공지리스트 가져오기 -->
 	<select id="selectSubmitList2" parameterType="map" resultType="egovMap">
-			
+	select decode(#{SEL_CHK}, 'H', HR.HAKGUNDAN_CD_SUB, HR.PS_DAEDAE) as DAEAE_CD
+		  ,decode(#{SEL_CHK}, 'H', H.HAKGUNDAN_NM_SUB, DD.DAEDAE_NM) as DAEDAE_NM
+	      ,count(*) as ALL_CNT
+	      ,sum(case when HR.IPGYO_SANGTAE not in ('01', '02', '91') then 1 else 0 end) as INWON_CNT_OLD
+	      ,sum(case when SJ.JEOMSU &gt; 0 then 1 else 0 end) as INWON_CNT
+	      ,max(case when SJ.JEOMSU &lt;= 0 then 0 else JEOMSU end) as MAX_JEOMSU
+	      ,min(case when SJ.JEOMSU &lt;= 0 then 9999 else JEOMSU end) as MIN_JEOMSU
+	      ,round(avg(case when SJ.JEOMSU &lt;= 0 then null else JEOMSU end), 2) as AVG_JEOMSU
+	      ,case when sum(case when HR.IPGYO_SANGTAE in ('91') then 1 else 0 end) &gt; 0 then
+	                 '중도퇴소자 : ' || sum(case when HR.IPGYO_SANGTAE in ('91') then 1 else 0 end) || '명'
+	            else ''
+	       end as BIGO
+	      ,(select sum(nvl(BAEJEOM, 0)) as BAEJEOM
+		      from AA_GWAJE_M
+		     where 1 = 1
+		       and NYEONDO = #{nyeondo}
+		       and GWAJEONG_GB = #{gwajeongGb}
+		       and CHASU = #{chasu}
+		       and GWAMOK_CD = #{gwamokCd}) as BAEJEOM
+	  from AA_HUNRYEON_DAESANG_M HR
+	      ,AA_SEONGJEOK_M SJ
+	      ,AA_DAEDAE_M DD
+	      ,RA_HAKGUNDAN_V H
+	 where 1 = 1
+	   and HR.NYEONDO = DD.NYEONDO(+)
+	   and HR.GWAJEONG_GB = DD.GWAJEONG_GB(+)
+	   and HR.CHASU = DD.CHASU(+)
+	   and HR.PS_DAEDAE = DD.DAEDAE_CD(+)
+	   and HR.HAKGUNDAN_CD_SUB = H.HAKGUNDAN_CD_SUB(+)
+	   and SJ.NYEONDO = HR.NYEONDO
+	   and SJ.GWAJEONG_GB = HR.GWAJEONG_GB
+	   and SJ.CHASU = HR.CHASU
+	   and SJ.HAKBEON = HR.HAKBEON
+	   and HR.IPGYO_YN = 'Y'
+	   and SJ.NYEONDO = #{nyeondo}
+	   and SJ.GWAJEONG_GB = #{gwajeongGb}
+	   and SJ.CHASU = #{chasu}
+	   and SJ.GWAMOK_CD = #{gwamokCd}
+	   and decode(#{SEL_CHK}, 'H', HR.HAKGUNDAN_CD_SUB, HR.PS_DAEDAE) = #{s_psDaedae}
+	group by decode(#{SEL_CHK}, 'H', HR.HAKGUNDAN_CD_SUB, HR.PS_DAEDAE);
+	</select>  
 
+	
+	<select id="selectSubmitList3" parameterType="map" resultType="egovMap">
+			select HR.HAKBEON
+			      ,HR.GYOBEON
+			      ,LPAD(HR.GYOBEON, 6, '0') as GYOBEON_SORT
+			      ,HJ.HAKGUNDAN_CD
+			      ,HJ.SAGWAN_NO
+			      ,HJ.KNAME
+			      ,(select HAKGUNDAN_NM
+			          from RA_HAKGUNDAN_M Z
+			         where Z.HAKGUNDAN_CD = HJ.HAKGUNDAN_CD) as HAKGUNDAN_NM
+			      ,SJ.JEOMSU
+			      ,case when HR.IPGYO_SANGTAE = '91' then '중도퇴소 (' || (select CODE_NM from CS_COMMON_C where DAE_CD = 'EE080' and SO_CD = HR.TOESO_SAYU) || ')'
+			      		else SJ.BIGO
+			       end as BIGO
+			      ,SS.GWAMOK_CD
+			      ,SS.GWAMOK_NM
+			      ,SS.GWAJE_CD
+			      ,SS.GWAJE_NO
+			      ,SS.SEBU_GWAJE_CD
+			      ,SS.SEBU_GWAJE_NO
+			      ,SS.HWANSAN_JEOMSU
+			      ,SJ.PANJEONG_GB
+			      ,SJ.PANJEONG_NM
+			  from AA_HUNRYEON_DAESANG_M HR
+			      ,AA_SEONGJEOK_M SJ
+			      ,DC_HAKJEOK_M HJ
+			      ,(select SS.NYEONDO
+			              ,SS.GWAJEONG_GB
+			              ,SS.CHASU
+			              ,SS.HAKBEON
+			              ,SS.GWAMOK_CD
+			              ,SS.GWAMOK_CD || SS.GWAJE_CD as GWAJE_CD
+			              ,GM.GWAMOK_NM
+			              ,SS.GWAMOK_CD || SS.GWAJE_CD || SS.SEBU_GWAJE_CD as SEBU_GWAJE_CD
+			              ,SS.HWAKJEONG_YN
+			              ,SS.HWANSAN_JEOMSU
+			              ,'#' || GJ.GWAJE_NO || '.' || GJ.GWAJE_NM as GWAJE_NO
+			              ,'#' || SJ.SEBU_GWAJE_NO || chr(13) || '(' || SJ.BAEJEOM || '점)' as SEBU_GWAJE_NO
+			              ,SJ.BAEJEOM
+			          from AA_SUGANG_M SS
+			              ,AA_GWAMOK_C GM
+			              ,AA_GWAJE_M GJ
+			              ,AA_SEBUGWAJE_M SJ
+			              ,AA_HUNRYEON_DAESANG_M HD
+			         where 1 = 1
+			           and SS.GWAMOK_CD = GM.GWAMOK_CD
+			           and SS.NYEONDO = GJ.NYEONDO
+			           and SS.GWAJEONG_GB = GJ.GWAJEONG_GB
+			           and SS.CHASU = GJ.CHASU
+			           and SS.GWAMOK_CD = GJ.GWAMOK_CD
+			           and SS.GWAJE_CD = GJ.GWAJE_CD
+			           and SS.NYEONDO = SJ.NYEONDO
+			           and SS.GWAJEONG_GB = SJ.GWAJEONG_GB
+			           and SS.CHASU = SJ.CHASU
+			           and SS.GWAMOK_CD = SJ.GWAMOK_CD
+			           and SS.GWAJE_CD = SJ.GWAJE_CD
+			           and SS.SEBU_GWAJE_CD = SJ.SEBU_GWAJE_CD
+			           and SS.NYEONDO = HD.NYEONDO
+			           and SS.GWAJEONG_GB = HD.GWAJEONG_GB
+			           and SS.CHASU = HD.CHASU
+			           and SS.HAKBEON = HD.HAKBEON
+			           and SS.NYEONDO = #{nyeondo}
+			           and SS.GWAJEONG_GB = #{gwajeongGb}
+			           and SS.CHASU = #{chasu}
+			           and SS.GWAMOK_CD = #{gwamokCd}
+			           and decode(#{SEL_CHK}, 'H', HD.HAKGUNDAN_CD_SUB, HD.PS_DAEDAE) = #{s_psDaedae}
+			           and HD.IPGYO_YN = 'Y'
+			           and HD.IPGYO_SANGTAE not in('01', '02')) SS
+			 where 1 = 1
+			   and SJ.NYEONDO = HR.NYEONDO
+			   and SJ.GWAJEONG_GB = HR.GWAJEONG_GB
+			   and SJ.CHASU = HR.CHASU
+			   and SJ.HAKBEON = HR.HAKBEON
+			   and SJ.HAKBEON = HR.HAKBEON
+			   and SJ.HAKBEON = HJ.HAKBEON
+			   and SJ.NYEONDO = SS.NYEONDO(+)
+			   and SJ.GWAJEONG_GB = SS.GWAJEONG_GB(+)
+			   and SJ.CHASU = SS.CHASU(+)
+			   and SJ.HAKBEON = SS.HAKBEON(+)
+			   and HR.IPGYO_YN = 'Y'
+			   and SJ.NYEONDO = #{nyeondo}
+			   and SJ.GWAJEONG_GB = #{gwajeongGb}
+			   and SJ.CHASU = #{chasu}
+			   and SJ.GWAMOK_CD = #{gwamokCd}
+			   and decode(#{SEL_CHK}, 'H', HR.HAKGUNDAN_CD_SUB, HR.PS_DAEDAE) = #{s_psDaedae}
+			   ;
+	
 	</select>
-
 	
 </mapper>

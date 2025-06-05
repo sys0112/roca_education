@@ -73,7 +73,6 @@ public class SubmitController {
 			return resultMap;
 		}
 		
-		System.out.println("📦  paramMap: procD///???" + paramMap);
 		
 		resultMap = SubmitService.procD(paramMap);
 		
@@ -92,7 +91,7 @@ public class SubmitController {
 			return resultMap;
 		}
 		
-		System.out.println("📦  paramMap: ///???" + paramMap);
+		System.out.println("selectSubmitList???" + paramMap);
 		
 		resultMap = SubmitService.selectSubmitList(paramMap);
 		
@@ -112,6 +111,23 @@ public class SubmitController {
 		}
 		
 		resultMap = SubmitService.selectSubmitList2(paramMap);
+		
+		return resultMap;
+	}
+	
+	@RequestMapping(value ="/assessment/cadet/grade/submit/selectSubmitList3.do")
+	public @ResponseBody ReturnHashMap selectSubmitList3(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = SubmitService.selectSubmitList3(paramMap);
 		
 		return resultMap;
 	}
