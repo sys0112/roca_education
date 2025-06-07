@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+<mapper namespace="support.support.ground.statusGround">
+
+	<!-- 훈련장사용신청 리스트 가져오기 -->
+	<select id="selectApplyGroundList" parameterType="map" resultType="egovMap">
+		select A.SINCHEONG_NO
+		      ,A.GEONMUL_CD
+		      ,B.GEONMUL_NM
+		      ,A.SINCHEONG_ID
+			  ,	coalesce (
+					(select USER_NM from cs_users_v1 where USER_ID = A.SINCHEONG_ID),
+					(select USER_NM from cs_users_v2 where USER_ID = A.SINCHEONG_ID),
+					(select USER_NM from cs_users_v3 where USER_ID = A.SINCHEONG_ID),
+					(select USER_NM from cs_users_v4 where USER_ID = A.SINCHEONG_ID)
+				) as SINCHEONG_NM
+		      ,A.SINCHEONG_BUSEO
+		      ,(select BUSEO_NM from CS_BUSEO_M where BUSEO_CD = A.SINCHEONG_BUSEO) as SINCHEONG_BUSEO_NM
+		      ,A.SINCHEONG_GYEGEUP
+		      ,(select CODE_NM from CS_COMMON_C Z where Z.DAE_CD = 'CS020' and Z.SO_CD = A.SINCHEONG_GYEGEUP) as SINCHEONG_GYEGEUP_NM
+		      ,A.SINCHEONG_NAME
+		      ,to_char(to_date(decode(A.SAYONG_START_DT, '00000000', null, '', null, A.SAYONG_START_DT), 'YYYYMMDD'), 'YYYY-MM-DD') || ' '
+		       || left(A.SAYONG_START_TIME,2)||':'||right(A.SAYONG_START_TIME,2) as SAYONG_START_F
+		      ,to_char(to_date(decode(A.SAYONG_END_DT, '00000000', null, '', null, A.SAYONG_END_DT), 'YYYYMMDD'), 'YYYY-MM-DD') || ' '
+		       || left(A.SAYONG_START_TIME,2)||':'||right(A.SAYONG_START_TIME,2) as SAYONG_END_F
+		      ,to_char(to_date(decode(A.SAYONG_START_DT, '00000000', null, '', null, A.SAYONG_START_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as SAYONG_START_DT
+		      ,left(A.SAYONG_START_TIME,2)||':'||right(A.SAYONG_START_TIME,2) as SAYONG_START_TIME
+		      ,to_char(to_date(decode(A.SAYONG_END_DT, '00000000', null, '', null, A.SAYONG_END_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as SAYONG_END_DT
+		      ,left(A.SAYONG_END_TIME,2)||':'||right(A.SAYONG_END_TIME,2) as SAYONG_END_TIME
+		      ,A.YONGDO
+		      ,A.JINHAENG_SANGTAE
+		      ,(select CODE_NM from CS_COMMON_C where DAE_CD = 'ES120' and SAYONG_YN = 'Y' and SO_CD = A.JINHAENG_SANGTAE) as JINHAENG_SANGTAE_NM
+		      ,A.HUNRYEON_GWAJEONG
+		      ,A.BANRYEO_SAYU
+		      ,A.TEL
+		  from ES_HUNRYEONJANG_SC_M A
+		      ,ES_GEONMUL_C B
+		 where 1 = 1
+		   and A.GEONMUL_CD = B.GEONMUL_CD
+		   and A.SAYONG_START_DT like replace(#{s_yyyymm}, '-', '')||'%'
+		   and A.GEONMUL_CD = #{s_geonmulCd}
+		order by SAYONG_START_DT
+	</select>
+	
+	<!-- 훈련장 코드 리스트 가져오기 -->
+	<select id="selectGroundCodeList" parameterType="map" resultType="egovMap">
+		select GEONMUL_CD
+		      ,GEONMUL_NM
+		  from ES_GEONMUL_C 
+		 where 1 = 1
+		   and GEONMUL_GB = '1'
+		   and SINCHEONG_YN = 'Y'
+		   and SAYONG_YN = 'Y'
+		order by GEONMUL_NM
+	</select>
+	
+	<!-- 훈련장 사용신청정보 가져오기 -->
+	<select id="selectApplyGround" parameterType="map" resultType="egovMap">
+		select A.SINCHEONG_NO
+		      ,to_char(to_date(decode(A.SINCHEONG_DT, '00000000', null, '', null, A.SINCHEONG_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as SINCHEONG_DT
+		      ,A.SINCHEONG_ID
+			  ,	coalesce (
+					(select USER_NM from cs_users_v1 where USER_ID = A.SINCHEONG_ID),
+					(select USER_NM from cs_users_v2 where USER_ID = A.SINCHEONG_ID),
+					(select USER_NM from cs_users_v3 where USER_ID = A.SINCHEONG_ID),
+					(select USER_NM from cs_users_v4 where USER_ID = A.SINCHEONG_ID)
+				) as SINCHEONG_NM
+		      ,A.SINCHEONG_BUSEO
+		      ,(select BUSEO_NM from CS_BUSEO_M where BUSEO_CD = A.SINCHEONG_BUSEO) as SINCHEONG_BUSEO_NM
+		      ,A.SINCHEONG_GYEGEUP
+		      ,(select CODE_NM from CS_COMMON_C where DAE_CD = 'CS020' and SO_CD = A.SINCHEONG_GYEGEUP) as SINCHEONG_GYEGEUP_NM
+		      ,A.GEONMUL_CD
+		      ,to_char(to_date(decode(A.SAYONG_START_DT, '00000000', null, '', null, A.SAYONG_START_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as SAYONG_START_DT
+		      ,left(A.SAYONG_START_TIME,2)||':'||right(A.SAYONG_START_TIME,2) as SAYONG_START_TIME
+		      ,to_char(to_date(decode(A.SAYONG_END_DT, '00000000', null, '', null, A.SAYONG_END_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as SAYONG_END_DT
+		      ,left(A.SAYONG_END_TIME,2)||':'||right(A.SAYONG_END_TIME,2) as SAYONG_END_TIME
+		      ,A.TEL
+		      ,A.YONGDO
+		      ,A.BIGO
+		      ,A.JINHAENG_SANGTAE
+		      ,(select CODE_NM from CS_COMMON_C where DAE_CD = 'ES120' and so_cd = A.JINHAENG_SANGTAE) as JINHAENG_SANGTAE_NM
+		  from ES_HUNRYEONJANG_SC_M A
+		 where 1 = 1
+		   and A.SINCHEONG_NO = #{s_sincheongNo}
+	</select>
+
+	<!-- 훈련장 사용불가기간 체크 -->
+	<select id="checkGround" parameterType="map" resultType="egovMap">
+		select to_char(to_date(decode(BULGA_START_DT, '00000000', null, '', null, BULGA_START_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as BULGA_START_DT
+		      ,to_char(to_date(decode(BULGA_END_DT, '00000000', null, '', null, BULGA_END_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as BULGA_END_DT
+		      ,BULGA_SAYU
+		from ES_GEONMUL_C
+		where geonmul_cd = #{geonmulCd}
+		  and (  BULGA_START_DT between replace(#{sayongStartDt}, '-', '') and replace(#{sayongEndDt}, '-', '')
+		      or BULGA_END_DT between replace(#{sayongStartDt}, '-', '') and replace(#{sayongEndDt}, '-', '') )
+	</select>
+
+	<!-- 훈련장 사용 신청서 저장 -->
+	<update id="saveApplyGround" parameterType="map">
+		<foreach collection="dataList" item="item" separator=" ">
+			<if test='item.stat == "C"'>
+				insert into ES_HUNRYEONJANG_SC_M
+				(
+				    SINCHEONG_NO,
+				    UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
+				    INPUT_ID, INPUT_DT,
+				    SINCHEONG_DT, GEONMUL_CD,
+				    SINCHEONG_ID, SINCHEONG_BUSEO, SINCHEONG_GYEGEUP,
+				    SINCHEONG_NAME, TEL,
+				    SAYONG_START_DT, SAYONG_START_TIME,
+				    SAYONG_END_DT, SAYONG_END_TIME,
+				    YONGDO, JINHAENG_SANGTAE
+				)
+				values
+				(
+				    (
+				    select TO_CHAR(SYSTIMESTAMP, 'YYMMDD') || LPAD(nvl(max(substr(SINCHEONG_NO, 7, 4)), 0) + 1, 4, '0')
+				      from ES_HUNRYEONJANG_SC_M
+				     where substr(SINCHEONG_NO, 1, 6) = TO_CHAR(SYSTIMESTAMP, 'YYMMDD')
+				    ),
+				    #{item.updateId}, SYSTIMESTAMP, #{item.updatePg}, #{item.updateIp},
+				    #{item.inputId}, SYSTIMESTAMP,
+				    TO_CHAR(SYSTIMESTAMP, 'YYYYMMDD'), #{item.geonmulCd},
+				    #{item.sincheongId}, #{item.sincheongBuseo}, #{item.sincheongGyegeup},
+				    #{item.sincheongNm}, #{item.tel},
+				    replace(#{item.sayongStartDt}, '-', ''), replace(#{item.sayongStartTime}, ':', ''),
+				    replace(#{item.sayongEndDt}, '-', ''), replace(#{item.sayongEndTime}, ':', ''),
+				    #{item.yongdo}, '01'
+				);
+			</if>
+			<if test='item.stat == "U"'>
+				update ES_HUNRYEONJANG_SC_M
+				   set UPDATE_ID = #{item.updateId}
+				      ,UPDATE_DT = SYSTIMESTAMP
+				      ,UPDATE_PG = #{item.updatePg}
+				      ,UPDATE_IP = #{item.updateIp}
+				      ,SAYONG_START_DT = replace(#{item.sayongStartDt}, '-', '')
+				      ,SAYONG_START_TIME = replace(#{item.sayongStartTime}, ':', '')
+				      ,SAYONG_END_DT = replace(#{item.sayongEndDt}, '-', '')
+				      ,SAYONG_END_TIME = replace(#{item.sayongEndTime}, ':', '')
+				      ,YONGDO = #{item.yongdo}
+				      ,GEONMUL_CD = #{item.geonmulCd}
+				 where SINCHEONG_NO = #{item.sincheongNo};
+			</if>
+		</foreach>
+	</update>	
+
+	<!-- 훈련장 사용신청서 삭제 -->
+	<delete id="deleteApplyGround" parameterType="map">
+		delete from ES_HUNRYEONJANG_SC_M
+		 where SINCHEONG_NO = #{sincheongNo}
+	</delete>
+
+</mapper>
