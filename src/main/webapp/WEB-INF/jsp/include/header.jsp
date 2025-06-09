@@ -37,11 +37,11 @@
 					</ul>
 				</div> -->
 			<div class="header-top-btn">
-				<button onClick="callPageForQuickMenu({'menuNm1':'시스템', 'menuNm2':'공통', 'menuNm3':'공통', 'title':'공지사항', 'menuCd':'1021005', 'do&privacyYn':'N', 'menuPath':'/supervisor/common/common/announcement.do'});">공지사항</button>
-				<button onClick="callPageForQuickMenu({'menuNm1':'시스템', 'menuNm2':'공통', 'menuNm3':'공통', 'title':'자료실', 'menuCd':'1021055', 'do&privacyYn':'N', 'menuPath':'/supervisor/common/common/dataroom.do'});">자료실</button>
-				<button onClick="callPageForQuickMenu({'menuNm1':'교육지원', 'menuNm2':'교육지원', 'menuNm3':'교범대여', 'title':'교범신청', 'menuCd':'5012020', 'do&privacyYn':'N', 'menuPath':'/support/support/manual/applyBorrowManual.do'});">교범신청</button>
-				<button onClick="callPageForQuickMenu({'menuNm1':'교육지원', 'menuNm2':'교육지원', 'menuNm3':'교육장비/교보재', 'title':'교육장비/교보재 신청', 'menuCd':'5013025', 'do&privacyYn':'N', 'menuPath':'/support/support/equipment/applyEquipment.do'});">교육장비/교보재신청</button>
-				<button onClick="callPageForQuickMenu({'menuNm1':'교육지원', 'menuNm2':'교육지원', 'menuNm3':'훈련장', 'title':'훈련장사용신청', 'menuCd':'5015010', 'do&privacyYn':'N', 'menuPath':'/support/support/ground/applyGround.do'});">훈련장사용신청</button>
+				<button onClick="callPageForQuickMenu({'menuNm1':'시스템', 'menuNm2':'공통', 'menuNm3':'공통', 'title':'공지사항', 'menuCd':'1021005', 'do&privacyYn':'N', 'menuPath':'${contextRoot}/supervisor/common/common/announcement.do'});">공지사항</button>
+				<button onClick="callPageForQuickMenu({'menuNm1':'시스템', 'menuNm2':'공통', 'menuNm3':'공통', 'title':'자료실', 'menuCd':'1021055', 'do&privacyYn':'N', 'menuPath':'${contextRoot}/supervisor/common/common/dataroom.do'});">자료실</button>
+				<button onClick="callPageForQuickMenu({'menuNm1':'교육지원', 'menuNm2':'교육지원', 'menuNm3':'교범대여', 'title':'교범신청', 'menuCd':'5012020', 'do&privacyYn':'N', 'menuPath':'${contextRoot}/support/support/manual/applyBorrowManual.do'});">교범신청</button>
+				<button onClick="callPageForQuickMenu({'menuNm1':'교육지원', 'menuNm2':'교육지원', 'menuNm3':'교육장비/교보재', 'title':'교육장비/교보재 신청', 'menuCd':'5013025', 'do&privacyYn':'N', 'menuPath':'${contextRoot}/support/support/equipment/applyEquipment.do'});">교육장비/교보재신청</button>
+				<button onClick="callPageForQuickMenu({'menuNm1':'교육지원', 'menuNm2':'교육지원', 'menuNm3':'훈련장', 'title':'훈련장사용신청', 'menuCd':'5015010', 'do&privacyYn':'N', 'menuPath':'${contextRoot}/support/support/ground/applyGround.do'});">훈련장사용신청</button>
 			</div>
 			<div class="offcanvas-body-top-menu" style="background-image: url('${contextRoot}/resources/ncoa/images/headerBackImg3.png');
 			">
