@@ -25,70 +25,12 @@ public class RegisterTrainingService {
 
     private final String SQLNAMESPACE = "assessment.assessment.grade.registerTraining.";
 
-    public ReturnHashMap selectTrainingSubjectList(ParamMap paramMap) {
-        ReturnHashMap resultMap = new ReturnHashMap();
-
-        List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectTrainingSubjectList", paramMap);
-
-        resultMap.put("resultList", resultList);
-
-        return resultMap;
-    }
-
     public ReturnHashMap selectSubjectList(ParamMap paramMap) {
         ReturnHashMap resultMap = new ReturnHashMap();
+        
+        paramMap.put("v_adminYn", "Y");
 
         List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectSubjectList", paramMap);
-
-        resultMap.put("resultList", resultList);
-
-        return resultMap;
-    }
-
-    public ReturnHashMap selectRankList(ParamMap paramMap) {
-        ReturnHashMap resultMap = new ReturnHashMap();
-        
-        List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectRankList", paramMap);
-
-        resultMap.put("resultList", resultList);
-
-        return resultMap;
-	}
-
-    public ReturnHashMap selectFormData(ParamMap paramMap) {
-        ReturnHashMap resultMap = new ReturnHashMap();
-
-        List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectFormData", paramMap);
-
-        resultMap.put("resultList", resultList);
-
-        return resultMap;
-    }
-
-    public ReturnHashMap selectBajeomList(ParamMap paramMap) {
-        ReturnHashMap resultMap = new ReturnHashMap();
-
-        List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectBajeomList", paramMap);
-
-        resultMap.put("resultList", resultList);
-
-        return resultMap;
-    }
-
-    public ReturnHashMap selectGradeList(ParamMap paramMap) {
-        ReturnHashMap resultMap = new ReturnHashMap();
-
-        List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectGradeList", paramMap);
-
-        resultMap.put("resultList", resultList);
-
-        return resultMap;
-    }
-
-    public ReturnHashMap selectStandardList(ParamMap paramMap) {
-        ReturnHashMap resultMap = new ReturnHashMap();
-
-        List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectStandardList", paramMap);
 
         resultMap.put("resultList", resultList);
 

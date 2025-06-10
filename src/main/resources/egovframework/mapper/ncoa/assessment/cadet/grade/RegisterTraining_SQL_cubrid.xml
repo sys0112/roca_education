@@ -12,85 +12,98 @@
 		order by START_DT, HUNRYEON_GB, HUNRYEON_GWAJEONG, CHASU
 	</select>
 	
+	<!-- 이관된 자료가 있는지 체크 -->
+	<select id="selectAdmin" parameterType="map" resultType="int">
+		select count(*)
+		  from CS_USERROLE_M
+		 where 1 = 1
+		   and USER_ID = #{inputId}
+		   and ROLE_CD in (select SO_CD from CS_COMMON_C where DAE_CD = 'AA999')
+	</select>
 	
-	
-	<!-- 세부과제 리스트 가져오기 -->
+	<!-- 세부과제 리스트 가져오기  -->
 	<select id="selectSubjectList" parameterType="map" resultType="egovMap">
-		SELECT SG.NYEONDO,
-				SG.GWAJEONG_GB,
-				SG.CHASU,
-				SG.GWAMOK_CD,
-				GC.GWAMOK_NM,
-				SG.GWAJE_CD,
-				GJ.GWAJE_NM,
-				SG.SEBU_GWAJE_CD,
-				SG.SEBU_GWAJE_NO,
-				SG.SEBU_GWAJE_NM,
-				'#' || SG.SEBU_GWAJE_NO || ' ' || SG.SEBU_GWAJE_NM AS SEBU_GWAJE_NM_F,
-				SG.PYEONGGA_GB,
-				(SELECT CODE_NM FROM CS_COMMON_C WHERE DAE_CD = 'AA050' AND SO_CD = SG.PYEONGGA_GB) AS PYEONGGA_GB_NM,
-				SG.GWAJE_TEUKSEONG,
-				SG.BAEJEOM,
-				SG.PYEONGGA_METHOD,
-				(SELECT CODE_NM FROM CS_COMMON_C WHERE DAE_CD = 'AA020' AND SO_CD = SG.PYEONGGA_METHOD) AS PYEONGGA_METHOD_NM,
-				SG.INPUT_METHOD,
-				SG.GAMJEOM_YN,
-				SG.GAMJEOM_TYPE,
-				CASE 
-					WHEN SG.GAMJEOM_TYPE = '01' THEN SG.BAEJEOM * (SG.GAMJEOM_JEOMSU / 100)
-					WHEN SG.GAMJEOM_TYPE = '02' THEN SG.GAMJEOM_JEOMSU
-					ELSE 0
-				END AS GAMJEOM_JEOMSU,
-				(SELECT CODE_NM FROM CS_COMMON_C WHERE DAE_CD = 'AA030' AND SO_CD = SG.INPUT_METHOD) AS INPUT_METHOD_NM
-		FROM AA_SEBUGWAJE_M SG
-				JOIN AA_GWAJE_M GJ 
-				ON SG.NYEONDO = GJ.NYEONDO 
-				AND SG.GWAJEONG_GB = GJ.GWAJEONG_GB 
-				AND SG.CHASU = GJ.CHASU 
-				AND SG.GWAMOK_CD = GJ.GWAMOK_CD 
-				AND SG.GWAJE_CD = GJ.GWAJE_CD
-				JOIN AA_GAESEOLGWAMOK_M GG 
-				ON SG.NYEONDO = GG.NYEONDO 
-				AND SG.GWAJEONG_GB = GG.GWAJEONG_GB 
-				AND SG.CHASU = GG.CHASU 
-				AND SG.GWAMOK_CD = GG.GWAMOK_CD
-				JOIN AA_GWAMOK_C GC 
-				ON SG.GWAMOK_CD = GC.GWAMOK_CD
-		WHERE SG.NYEONDO = #{sYear}
-			AND SG.GWAJEONG_GB = #{sGwajeongGb}
-			AND SG.CHASU = #{sHunryeonChasu}
-
-			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(sGwamokCd)">
-			AND SG.GWAMOK_CD = #{sGwamokCd}
-			</if>
-
-			<choose>
-			<when test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(sUserId)">
-				AND EXISTS (
-				SELECT 1 FROM AA_GWAJE_GYOGWAN_M Z
-				WHERE Z.NYEONDO = SG.NYEONDO
-					AND Z.GWAJEONG_GB = SG.GWAJEONG_GB
-					AND Z.CHASU = SG.CHASU
-					AND Z.GWAMOK_CD = SG.GWAMOK_CD
-					AND DECODE(Z.GWAJE_CD, '00', SG.GWAJE_CD, Z.GWAJE_CD) = SG.GWAJE_CD
-					AND DECODE(Z.SEBU_GWAJE_CD, '00000', SG.SEBU_GWAJE_CD, Z.SEBU_GWAJE_CD) = SG.SEBU_GWAJE_CD
-					AND Z.USER_ID = #{sUserId}
-				)
-			</when>
-			<when test='"${vAdminYn}" == "Y" and (sUserId == null or sUserId == "")'>
-				AND EXISTS (
-				SELECT 1 FROM AA_GAESEOLGWAMOK_M Z
-				WHERE Z.NYEONDO = SG.NYEONDO
-					AND Z.GWAJEONG_GB = SG.GWAJEONG_GB
-					AND Z.CHASU = SG.CHASU
-					AND Z.GWAMOK_CD = SG.GWAMOK_CD
-					AND SG.GWAJE_CD = SG.GWAJE_CD
-					AND SG.SEBU_GWAJE_CD = SG.SEBU_GWAJE_CD
-				)
-			</when>
-			</choose>
-
-		ORDER BY SG.GWAMOK_CD, SG.GWAJE_CD, SG.SEBU_GWAJE_CD
+		select SG.NYEONDO
+		      ,SG.GWAJEONG_GB
+		      ,SG.CHASU
+		      ,SG.GWAMOK_CD
+		      ,GC.GWAMOK_NM
+		      ,SG.GWAJE_CD
+		      ,GJ.GWAJE_NM
+		      ,SG.SEBU_GWAJE_CD
+		      ,SG.SEBU_GWAJE_NO
+		      ,SG.SEBU_GWAJE_NM
+		      ,'#' || SG.SEBU_GWAJE_NO || ' ' || SG.SEBU_GWAJE_NM as SEBU_GWAJE_NM_F
+		      ,SG.PYEONGGA_GB
+		      ,(select CODE_NM
+		          from CS_COMMON_C
+		         where DAE_CD = 'AA050'
+		           and SO_CD = SG.PYEONGGA_GB) as PYEONGGA_GB_NM
+		      ,SG.GWAJE_TEUKSEONG
+		      ,SG.BAEJEOM
+		      ,SG.PYEONGGA_METHOD
+		      ,(select CODE_NM
+		          from CS_COMMON_C
+		         where DAE_CD = 'AA020'
+		           and SO_CD = SG.PYEONGGA_METHOD) as PYEONGGA_METHOD_NM
+		      ,SG.INPUT_METHOD
+		      ,SG.GAMJEOM_YN
+		      ,SG.GAMJEOM_TYPE
+		      ,case when SG.GAMJEOM_TYPE = '01' then SG.BAEJEOM * (SG.GAMJEOM_JEOMSU / 100)
+		      		when SG.GAMJEOM_TYPE = '02' then SG.GAMJEOM_JEOMSU
+		      		else 0
+		       end as GAMJEOM_JEOMSU
+		      ,(select CODE_NM
+		          from CS_COMMON_C
+		         where DAE_CD = 'AA030'
+		           and SO_CD = SG.INPUT_METHOD) as INPUT_METHOD_NM
+		  from AA_SEBUGWAJE_M SG
+		      ,AA_GWAJE_M GJ
+		      ,AA_GAESEOLGWAMOK_M GG
+		      ,AA_GWAMOK_C GC
+		 where 1 = 1
+		   and SG.NYEONDO = GJ.NYEONDO
+		   and SG.GWAJEONG_GB = GJ.GWAJEONG_GB
+		   and SG.CHASU = GJ.CHASU
+		   and SG.GWAMOK_CD = GJ.GWAMOK_CD
+		   and SG.GWAJE_CD = GJ.GWAJE_CD
+		   and SG.NYEONDO = GG.NYEONDO
+		   and SG.GWAJEONG_GB = GG.GWAJEONG_GB
+		   and SG.CHASU = GG.CHASU
+		   and SG.GWAMOK_CD = GG.GWAMOK_CD
+		   and SG.GWAMOK_CD = GC.GWAMOK_CD
+	     <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
+			and SG.NYEONDO = #{s_year}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+			and SG.GWAJEONG_GB = #{s_gwajeongGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
+			and SG.CHASU = #{s_hunryeonChasu}
+		</if>
+	   <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwamokCd)">
+			and SG.GWAMOK_CD = #{s_gwamokCd}
+		</if>
+		   and (((#{adminYn} = 'N' or #{s_userId} <![CDATA[ <> ]]> '') and exists (select *
+						   				  from AA_GWAJE_GYOGWAN_M Z
+						   				 where 1 = 1
+										   and Z.NYEONDO = SG.NYEONDO
+										   and Z.GWAJEONG_GB = SG.GWAJEONG_GB
+										   and Z.CHASU = SG.CHASU
+										   and Z.GWAMOK_CD = SG.GWAMOK_CD
+										   and decode(Z.GWAJE_CD, '00', SG.GWAJE_CD, Z.GWAJE_CD) = SG.GWAJE_CD
+										   and decode(Z.SEBU_GWAJE_CD, '00000', SG.SEBU_GWAJE_CD, Z.SEBU_GWAJE_CD) = SG.SEBU_GWAJE_CD
+										   and Z.USER_ID = #{s_userId}))
+			 or  (#{adminYn} = 'Y' and #{s_userId} = '' and exists (select *
+						   				  from AA_GAESEOLGWAMOK_M Z
+						   				 where 1 = 1
+										   and Z.NYEONDO = SG.NYEONDO
+										   and Z.GWAJEONG_GB = SG.GWAJEONG_GB
+										   and Z.CHASU = SG.CHASU
+										   and Z.GWAMOK_CD = SG.GWAMOK_CD
+										   and SG.GWAJE_CD = SG.GWAJE_CD
+										   and SG.SEBU_GWAJE_CD = SG.SEBU_GWAJE_CD)))
+		order by SG.GWAMOK_CD, SG.GWAJE_CD, SG.SEBU_GWAJE_CD
 	</select>
 
 	<!-- 평가등급 및 기준범위 리스트 가져오기 -->

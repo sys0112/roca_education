@@ -1,5 +1,7 @@
 package kr.mil.ncoa.assessment.cadet.grade.web;
 
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -29,6 +31,7 @@ public class RegisterTrainingController {
 	@Resource(name = "CommonService")
 	private CommonService commonService;
 	
+	@SuppressWarnings("unchecked")
 	@RequestMapping(value ="/assessment/cadet/grade/registerTraining.do")
 	public String businessNoticeMng(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
 		// 사용자권한 처리
@@ -43,71 +46,47 @@ public class RegisterTrainingController {
 
 		// 메뉴정보
 		model.addAttribute("menuInfo", CommonUtil.convertMapToJson( paramMap.getMap() ));
+		
+		// 과제특성 리스트 가져오기(AA040)
+		paramMap.put("daeCd", "AA040");
+		paramMap.put("sayongYn", "Y");
+		ReturnHashMap gwajeTeukseongMap = commonService.selectCommonCodeList(paramMap);
+		if (gwajeTeukseongMap != null && gwajeTeukseongMap.containsKey("resultList")) {
+			model.addAttribute("gwajeTeukseongList", CommonUtil.convertListToJson( (List<Map<String, Object>>) gwajeTeukseongMap.get("resultList") ));
+		}
         
+		// 확정여부  리스트 가져오기
+		List<Map<String, Object>> resultList = new ArrayList<>();
+    	// 확정여부 항목 추가
+		Map<String, Object> item1 = new HashMap<>();
+		item1.put("code", "Y");
+		item1.put("name", "사용");
+		resultList.add(item1);
+
+		Map<String, Object> item2 = new HashMap<>();
+		item2.put("code", "N");
+		item2.put("name", "미사용");
+		resultList.add(item2);
+		model.addAttribute("gamjeomYnList", CommonUtil.convertListToJson(resultList));
+		
         return "assessment/cadet/grade/registerTraining";
     }
-
-	
-	@RequestMapping(value ="/assessment/cadet/grade/registerTraining/selectTrainingSubjectList.do")
-	public @ResponseBody ReturnHashMap selectTrainingSubjectList(ParamMap paramMap) {
-		ReturnHashMap resultMap = new ReturnHashMap();
-
-		resultMap = registerTrainingService.selectTrainingSubjectList(paramMap);
-
-		return resultMap;
-	}
 	
 	@RequestMapping(value ="/assessment/cadet/grade/registerTraining/selectSubjectList.do")
 	public @ResponseBody ReturnHashMap selectSubjectList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
-
+		
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
 		resultMap = registerTrainingService.selectSubjectList(paramMap);
 
 		return resultMap;
 	}
 
-	@RequestMapping(value ="/assessment/cadet/grade/registerTraining/selectRankList.do")
-	public @ResponseBody ReturnHashMap selectRankList(ParamMap paramMap) {
-		ReturnHashMap resultMap = new ReturnHashMap();
-
-		resultMap = registerTrainingService.selectRankList(paramMap);
-
-		return resultMap;
-	}
-
-	@RequestMapping(value ="/assessment/cadet/grade/registerTraining/selectFormData.do")
-	public @ResponseBody ReturnHashMap selectFormData(ParamMap paramMap) {
-		ReturnHashMap resultMap = new ReturnHashMap();
-
-		resultMap = registerTrainingService.selectFormData(paramMap);
-
-		return resultMap;
-	}
-
-	@RequestMapping(value ="/assessment/cadet/grade/registerTraining/selectBajeomList.do")
-	public @ResponseBody ReturnHashMap selectBajeomList(ParamMap paramMap) {
-		ReturnHashMap resultMap = new ReturnHashMap();
-
-		resultMap = registerTrainingService.selectBajeomList(paramMap);
-
-		return resultMap;
-	}
-
-	@RequestMapping(value ="/assessment/cadet/grade/registerTraining/selectGradeList.do")
-	public @ResponseBody ReturnHashMap selectGradeList(ParamMap paramMap) {
-		ReturnHashMap resultMap = new ReturnHashMap();
-
-		resultMap = registerTrainingService.selectGradeList(paramMap);
-
-		return resultMap;
-	}
-
-	@RequestMapping(value ="/assessment/cadet/grade/registerTraining/selectStandardList.do")
-	public @ResponseBody ReturnHashMap selectStandardList(ParamMap paramMap) {
-		ReturnHashMap resultMap = new ReturnHashMap();
-
-		resultMap = registerTrainingService.selectStandardList(paramMap);
-
-		return resultMap;
-	}
 }
