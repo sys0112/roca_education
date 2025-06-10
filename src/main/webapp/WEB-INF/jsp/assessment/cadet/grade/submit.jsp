@@ -244,7 +244,7 @@ $(document).ready(function() {
 	});
 	// 평가집계
 	$('#assessmentSubmit').find("#btnAdd02").on("click", function() {
-		assessmentSubmit.rowAdd02();
+		assessmentSubmit.fnJipgye();
 	});
 	// 최종제출
 	$('#assessmentSubmit').find("#btnSave02").on("click", function() {
@@ -508,6 +508,8 @@ var assessmentSubmit = {
 				assessmentSubmit.selectList02(item);
 				assessmentSubmit.selectList03(item);
 			}, 100);
+	    	
+			assessmentSubmit.selectedItem = item;
 		});
 	},
 
@@ -725,7 +727,7 @@ var assessmentSubmit = {
 
 	selectList02 : function(item) {
 		
-		console.log("//item2//", item);
+		//console.log("//item2//", item);
 		var ajaxOption = {
 				url : contextRoot + "/assessment/cadet/grade/submit/selectSubmitList2.do",
 				data : {
@@ -765,7 +767,7 @@ var assessmentSubmit = {
 	
 	selectList03 : function(item) {
 		
-		console.log("//item3//", item);
+		//console.log("//item3//", item);
 		var ajaxOption = {
 				url : contextRoot + "/assessment/cadet/grade/submit/selectSubmitList3.do",
 				data : {
@@ -888,16 +890,76 @@ var assessmentSubmit = {
 	    });
 	    
 	},
+	
+	//성적집계
+	fnJipgye : function() {
+		var item = assessmentSubmit.selectedItem;
 		
-	rowAdd02 : function() {
-		console.log(V_CHK , "평가집계");
 		
-
-		if (String(V_CHK.hunryeonGwajeong).substring(0, 1) === '2') {
-			SEL_CHK = 'H';
-		} else {
-			SEL_CHK = 'D';
+		
+		// 처리결과
+		if (item == null || item === "") {
+				warningModal.show("확인", "저장할 내역이 없습니다.");
+			
+			return false;
 		}
+		
+		if (String(V_CHK.hunryeonGwajeong).substring(0, 1) === '2') {
+			//SEL_CHK = 'H'
+			var ajaxOption = {
+				url : contextRoot + "/assessment/cadet/grade/submit/fnJipgye.do",
+				data : {
+					item,
+					s_psDaedae: $('#assessmentSubmit').find("#s_psDaedae").val(),
+				},
+				success : assessmentSubmit.fnJipgyeCallback
+			};
+			ajaxRequest(ajaxOption);
+			
+		} else {
+			//SEL_CHK = 'D'
+			
+			
+		}
+	},
+	
+	
+	fnJipgyeCallback : function(responseData, resultList) {
+		
+		
+		try {
+	        if (responseData.resultCode == "0") {
+	            alertModal.show("확인", responseData.resultMsg);
+	        } else {
+	            dangerModal.show("확인", responseData.resultMsg);
+	        }
+	    } catch (error) {
+	    	console.error("저장 실패:", error);
+            dangerModal.show("오류", "저장 중 오류가 발생했습니다.");
+	    }
+		
+		// 변경사항 반영
+		var data = [];
+		//if (!assessmentSubmit.checkValid01(data)) return;
+	},
+	
+	
+	checkValid01 : function(data) {
+
+
+		
+		// 처리결과
+		if (jeongjeongGbS == null || jeongjeongGbS === "") {
+				warningModal.show("확인", "처리결과를 선택하세요.");
+				$("#warningModal").find(".confirm").off("click").on("click", function() {
+					$('#assessmentGradeInquiry').find('#detailForm').find('#jeongjeongGbS').focus();
+				});
+			
+			return false;
+		}
+		
+		
+		return true;
 	},
 	
 	

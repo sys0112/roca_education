@@ -210,4 +210,99 @@
 	
 	</select>
 	
+	
+	<insert id="fnJipgye" parameterType="map">
+			insert into AA_SEONGJEOK_M
+			(
+			    NYEONDO, GWAJEONG_GB, CHASU, GWAMOK_CD, HAKBEON,
+			    UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
+			    INPUT_ID, INPUT_DT,
+			    JEOMSU, HAPBUL_YN, RANK,
+			    HWAKJEONG_YN, INJEONG_YN, BIGO,
+			    PANJEONG_GB, PANJEONG_NM,
+			    ORG_JEOMSU
+			)
+			select A.NYEONDO, A.GWAJEONG_GB, A.CHASU, A.GWAMOK_CD, A.HAKBEON,
+			       #{inputId}, SYSTIMESTAMP, #{updatePg}, #{updateIp},
+			       #{inputId}, SYSTIMESTAMP,
+			       <![CDATA[
+			       case when B.PANJEONG_METHOD = '03' then case when nvl(A.JEOMSU, 0) <= 0 then 0
+			       												else C.BAEJEOM * (GB.BAEJEOM_BIYUL / 100)
+			       										   end
+			            else nvl(A.JEOMSU, 0)
+			       end, 'N', '',
+			       'N', 'Y', '',
+			       case B.PANJEONG_METHOD when '01' then case when A.JEOMSU >= C.BAEJEOM * (B.GIJUN_BIYUL / 100) then 'P' else 'F' end
+			                              when '02' then case when SU_YN >= 1 then 'U' else 'S' end
+			                              when '03' then case when nvl(A.JEOMSU, 0) <= 0 then '' else GB.RANK_CD end
+			                              else ''
+			       end as PANJEONG_GB,
+			       case B.PANJEONG_METHOD when '01' then (select CODE_NM from CS_COMMON_C where DAE_CD = 'AA200' and SO_CD = case when A.JEOMSU >= C.BAEJEOM *(B.GIJUN_BIYUL / 100) then 'P' else 'F' end)
+			                              when '02' then (select CODE_NM from CS_COMMON_C where DAE_CD = 'AA200' and SO_CD = case when SU_YN >= 1 then 'U' else 'S' end)
+			                              when '03' then case when nvl(A.JEOMSU, 0) <= 0 then '' else GB.RANK_NM end
+			                              else ''
+			       end as PANJEONG_NM
+			      ,nvl(A.JEOMSU, 0)
+			      ]]>
+			  from (select SS.NYEONDO
+			              ,SS.GWAJEONG_GB
+			              ,SS.CHASU
+			              ,SS.GWAMOK_CD
+			              ,SS.HAKBEON
+			              ,nvl(sum(HWANSAN_JEOMSU), 0) as JEOMSU
+			              ,max(decode(RANK_CD, 'S', 0, 1)) as SU_YN
+			          from AA_SUGANG_M SS
+			              ,AA_HUNRYEON_DAESANG_M HR
+			         where 1 = 1
+			           and SS.NYEONDO = HR.NYEONDO
+			           and SS.GWAJEONG_GB = HR.GWAJEONG_GB
+			           and SS.CHASU = HR.CHASU
+			           and SS.HAKBEON = HR.HAKBEON
+			           and SS.NYEONDO = #{nyeondo}
+			   		   and SS.GWAJEONG_GB = #{gwajeongGb}
+			   		   and SS.CHASU = #{chasu}
+			  		   and SS.GWAMOK_CD = #{gwamokCd}
+			           and HR.HAKGUNDAN_CD_SUB = #{s_psDaedae}
+			      group by SS.NYEONDO
+			              ,SS.GWAJEONG_GB
+			              ,SS.CHASU
+			              ,SS.GWAMOK_CD
+			              ,SS.HAKBEON) A
+			       left outer join
+			       (select NYEONDO
+			              ,GWAJEONG_GB
+			              ,CHASU
+			              ,GWAMOK_CD
+			              <![CDATA[
+			              ,sum(nvl(BAEJEOM, 0)) as BAEJEOM
+			              ]]>
+			          from AA_GWAJE_M
+			         where 1 = 1
+			           and NYEONDO = #{nyeondo}
+			           and GWAJEONG_GB = #{gwajeongGb}
+			   		   and CHASU = #{chasu}
+			  		   and GWAMOK_CD = #{gwamokCd}
+			        group by NYEONDO
+			                ,GWAJEONG_GB
+			                ,CHASU
+			                ,GWAMOK_CD) C on A.NYEONDO = C.NYEONDO
+			                             and A.GWAJEONG_GB = C.GWAJEONG_GB
+			                             and A.CHASU = C.CHASU
+			                             and A.GWAMOK_CD = C.GWAMOK_CD
+			       left outer join
+			       AA_GWAMOK_RANK_M GB on A.NYEONDO = GB.NYEONDO
+			                          and A.GWAJEONG_GB = GB.GWAJEONG_GB
+			                          and A.CHASU = GB.CHASU
+			                          and A.GWAMOK_CD = GB.GWAMOK_CD
+			                          <![CDATA[
+			                          and round(nvl(A.JEOMSU, 0) / C.BAEJEOM * 100, 0) between nvl(GB.GIJUN_UP, 0) and nvl(GB.GIJUN_DOWN, 900)
+			      ,AA_GAESEOLGWAMOK_M B
+			      ]]>
+			 where 1 = 1
+			   and A.NYEONDO = B.NYEONDO
+			   and A.GWAJEONG_GB = B.GWAJEONG_GB
+			   and A.CHASU = B.CHASU
+			   and A.GWAMOK_CD = B.GWAMOK_CD;
+	</insert>
+	
 </mapper>
