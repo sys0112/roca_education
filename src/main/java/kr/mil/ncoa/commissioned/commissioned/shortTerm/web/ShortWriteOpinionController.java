@@ -1,4 +1,4 @@
-package kr.mil.ncoa.commissioned.commissioned.school.web;
+package kr.mil.ncoa.commissioned.commissioned.shortTerm.web;
 
 import java.util.List;
 import java.util.Map;
@@ -19,16 +19,16 @@ import kr.mil.ncoa.common.vo.ParamMap;
 import kr.mil.ncoa.common.vo.ReturnHashMap;
 
 @Controller
-public class ShoolInqueryResultController{
+public class ShortWriteOpinionController {
 //	@Resource(name = "commissionedPeopleService")
 //	private PeopleMngedService peopleService;
 	
 	@Resource(name = "CommonService")
 	private CommonService commonService;
 	
-	// 학군사관 적부심의 
-	@RequestMapping(value ="/commissioned/commissioned/school/inqueryResult.do")
-	public String ShoolInqueryResultController(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
+	// 학사/단기 적부심의 임관심의 대상자 
+	@RequestMapping(value ="/commissioned/commissioned/shortTerm/writeOpinion.do")
+	public String ShortTermWriteOpinionController(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
 		// 사용자권한 처리
 		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
 		if (!isAuthenticated) {
@@ -42,6 +42,6 @@ public class ShoolInqueryResultController{
 		// 메뉴정보
 		model.addAttribute("menuInfo", CommonUtil.convertMapToJson( paramMap.getMap() ));
 		
-        return "commissioned/commissioned/school/inqueryResult";
+        return "commissioned/commissioned/shortTerm/writeOpinion";
     }
 }

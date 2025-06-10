@@ -1,4 +1,4 @@
-package kr.mil.ncoa.commissioned.commissioned.shortTerm.web;
+package kr.mil.ncoa.commissioned.commissioned.school.web;
 
 import java.util.List;
 import java.util.Map;
@@ -19,16 +19,16 @@ import kr.mil.ncoa.common.vo.ParamMap;
 import kr.mil.ncoa.common.vo.ReturnHashMap;
 
 @Controller
-public class AttendenceController {
+public class SchoolInqueryResultController{
 //	@Resource(name = "commissionedPeopleService")
 //	private PeopleMngedService peopleService;
 	
 	@Resource(name = "CommonService")
 	private CommonService commonService;
 	
-	// 학사/단기 적부심의 임관심의 대상자 
-	@RequestMapping(value ="/commissioned/commissioned/short/attendence.do")
-	public String AttendenceController(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
+	// 학군사관 적부심의 
+	@RequestMapping(value ="/commissioned/commissioned/school/inqueryResult.do")
+	public String SchoolInqueryResultController(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
 		// 사용자권한 처리
 		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
 		if (!isAuthenticated) {
@@ -42,6 +42,6 @@ public class AttendenceController {
 		// 메뉴정보
 		model.addAttribute("menuInfo", CommonUtil.convertMapToJson( paramMap.getMap() ));
 		
-        return "commissioned/commissioned/short/attendence";
+        return "commissioned/commissioned/school/inqueryResult";
     }
 }

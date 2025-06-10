@@ -19,7 +19,7 @@ import kr.mil.ncoa.common.vo.ParamMap;
 import kr.mil.ncoa.common.vo.ReturnHashMap;
 
 @Controller
-public class SchoolWriteOptionController{
+public class SchoolWriteOpinionController{
 //	@Resource(name = "commissionedPeopleService")
 //	private PeopleMngedService peopleService;
 	
@@ -27,8 +27,8 @@ public class SchoolWriteOptionController{
 	private CommonService commonService;
 	
 	// 학군사관 적부심의 
-	@RequestMapping(value ="/commissioned/commissioned/school/writeOption.do")
-	public String SchoolWriteOptionController(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
+	@RequestMapping(value ="/commissioned/commissioned/school/writeOpinion.do")
+	public String SchoolWriteOpinionController(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
 		// 사용자권한 처리
 		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
 		if (!isAuthenticated) {
@@ -42,6 +42,6 @@ public class SchoolWriteOptionController{
 		// 메뉴정보
 		model.addAttribute("menuInfo", CommonUtil.convertMapToJson( paramMap.getMap() ));
 		
-        return "commissioned/commissioned/school/writeOption";
+        return "commissioned/commissioned/school/writeOpinion";
     }
 }
