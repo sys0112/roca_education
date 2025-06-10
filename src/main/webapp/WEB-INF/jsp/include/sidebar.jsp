@@ -76,7 +76,6 @@
 		// Left Menu 가져오기 Callback
 		function selectMenuLeftCallback(responseData, resultList) {
 			data = resultList;
-			
 			for (var i = 0; i < data.length; i++){
 				data[i].menuNm1 = gMenuNm1;		// 메뉴1
 				data[i].menuNm2 = gMenuNm2;		// 메뉴2

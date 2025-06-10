@@ -42,7 +42,7 @@
 							</select>
 						</div>
 						<div class="d-flex align-items-center gap-2 flex-fill">
-							<select class="form-select form-select-sm" name="s_hakgundanCd" id="s_hakgundanCd" title="학군단 선택"></select>
+							<select class="form-select form-select-sm" name="s_hakgundanCd" id="s_hakgundanCd" placeholder="학군단"  title="학군단 선택"></select>
 						</div>
 					</div>
 				</div>
@@ -98,69 +98,69 @@
 </div>
 
 <script>
-$(document).ready(function() {
-	//--------------------------------------------------- 
-	// 메뉴정보 설정
-	//---------------------------------------------------
-	commissionedResultMng.menuInfo = ${menuInfo};
+// $(document).ready(function() {
+// 	//--------------------------------------------------- 
+// 	// 메뉴정보 설정
+// 	//---------------------------------------------------
+// 	commissionedResultMng.menuInfo = ${menuInfo};
 
-	//---------------------------------------------------
-	// 검색조건 SelectBox 설정
-	//---------------------------------------------------
-	// 과정구분
-    $('#commissionedPeople').find('#s_gwajeongGb').setCommonCodeList({
-	     daeCd  	 : 'DC010'
-	    ,sayongYn 	 : "Y"
-	    ,item02		 : "Y"
-    	,item07		 : "Y"
-    	,like		 : "1%"
-	});
-	// 학군단 셀렉트 박스 설정
-    $('#commissionedPeople').find('#s_hakgundanCd').setCommonCodeList({
-        url  : contextRoot + "/assessment/assessment/standard/traineeMng/selectHakgundanList.do"
-       ,code : 'hakgundanCd'
-       ,name : 'hakgundanNm'
-    ,optionLabel : "전체"
-    });
+// 	//---------------------------------------------------
+// 	// 검색조건 SelectBox 설정
+// 	//---------------------------------------------------
+// 	// 과정구분
+//     $('#commissionedPeople').find('#s_gwajeongGb').setCommonCodeList({
+// 	     daeCd  	 : 'DC010'
+// 	    ,sayongYn 	 : "Y"
+// 	    ,item02		 : "Y"
+//     	,item07		 : "Y"
+//     	,like		 : "1%"
+// 	});
+// 	// 학군단 셀렉트 박스 설정
+//     $('#commissionedPeople').find('#s_hakgundanCd').setCommonCodeList({
+//         url  : contextRoot + "/assessment/assessment/standard/traineeMng/selectHakgundanList.do"
+//        ,code : 'hakgundanCd'
+//        ,name : 'hakgundanNm'
+//     ,optionLabel : "전체"
+//     });
 
-	//---------------------------------------------------
-	// Form select 설정
-	//---------------------------------------------------
-	// 입력방법
+// 	//---------------------------------------------------
+// 	// Form select 설정
+// 	//---------------------------------------------------
+// 	// 입력방법
 	
-	//---------------------------------------------------
-	// 그리드 SelectBox 목록 할당
-	//---------------------------------------------------
+// 	//---------------------------------------------------
+// 	// 그리드 SelectBox 목록 할당
+// 	//---------------------------------------------------
 	
-	//---------------------------------------------------
-	// 전체 그리드 초기화
-	//---------------------------------------------------
-	//commissionedPeople.initGridAll();
+// 	//---------------------------------------------------
+// 	// 전체 그리드 초기화
+// 	//---------------------------------------------------
+// 	//commissionedPeople.initGridAll();
 
-	//---------------------------------------------------
-	// 이벤트 핸들러
-	//---------------------------------------------------
-	// 검색조건: 후보생 input 엔터키
-	$('#commissionedPeople').find("#s_sagwanNo").on("keydown", function(e) {
-		// 소속 검색 실행
-		if (e.keyCode == 13) commissionedPeople.searchCadet();
-	});
-	// 검색조건: 후보생 검색 버튼
-	$('#commissionedPeople').find("#s_btnSearchCadet").on("click", function(e) {
-		// 소속 검색 실행
-		commissionedPeople.searchCadet("all");
-	});
-	// 조회
-	$('#commissionedPeople').find("#btnSelect01").on("click", function() {
-		commissionedPeople.selectList01();
-	});
-	// 기간설정
-	$('#commissionedPeople').find("#btnGigan02").on("click", function() {
-		commissionedPeople.rowGigan02();
-	});
-	//---------------------------------------------------
-	// 화면 오픈시 조회
-	//---------------------------------------------------
-	//assessmentRegisterChecklist.selectList01();
-});
-</script>
+// 	//---------------------------------------------------
+// 	// 이벤트 핸들러
+// 	//---------------------------------------------------
+// 	// 검색조건: 후보생 input 엔터키
+// 	$('#commissionedPeople').find("#s_sagwanNo").on("keydown", function(e) {
+// 		// 소속 검색 실행
+// 		if (e.keyCode == 13) commissionedPeople.searchCadet();
+// 	});
+// 	// 검색조건: 후보생 검색 버튼
+// 	$('#commissionedPeople').find("#s_btnSearchCadet").on("click", function(e) {
+// 		// 소속 검색 실행
+// 		commissionedPeople.searchCadet("all");
+// 	});
+// 	// 조회
+// 	$('#commissionedPeople').find("#btnSelect01").on("click", function() {
+// 		commissionedPeople.selectList01();
+// 	});
+// 	// 기간설정
+// 	$('#commissionedPeople').find("#btnGigan02").on("click", function() {
+// 		commissionedPeople.rowGigan02();
+// 	});
+// 	//---------------------------------------------------
+// 	// 화면 오픈시 조회
+// 	//---------------------------------------------------
+// 	//assessmentRegisterChecklist.selectList01();
+// });
+// </script>
