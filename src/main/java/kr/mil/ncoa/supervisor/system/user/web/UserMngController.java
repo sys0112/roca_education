@@ -244,4 +244,41 @@ public class UserMngController {
 		
 		return resultMap;
 	}
+	
+	// 사용자 정보 가져오기
+	@RequestMapping(value ="/supervisor/system/user/userMng/selectUserInfo.do")
+	public @ResponseBody ReturnHashMap selectUserInfo(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = userMngService.selectUserInfo(paramMap);
+		
+		return resultMap;
+	}
+	
+	// 사용자 정보 저장
+	@RequestMapping(value ="/supervisor/system/user/userMng/saveUserInfo.do")
+	public @ResponseBody ReturnHashMap saveUserInfo(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = userMngService.saveUserInfo(paramMap);
+		
+		return resultMap;
+	}
+	
 }

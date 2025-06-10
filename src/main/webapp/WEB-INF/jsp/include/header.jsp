@@ -176,7 +176,7 @@
 				<img src="${contextRoot}/resources/ncoa/images/user.svg" alt="">
 				<p class="">${LoginUserVO.userNm}님</p>
 			</div>
-			<a class="" href="">
+			<a class="" href="javascript:openModalPopup('userInfoModal');">
 				<img src="${contextRoot}/resources/ncoa/images/mypageIcon.svg" alt="">
 			</a>
 			<a class="" href="${contextRoot}/logout.do">
@@ -221,7 +221,7 @@
 						html += `		<p class="menuText">` + resultList[i].menuNm + `</p>\r`;
 						html += `	</a>\r`;
 						html += `
-						`
+						`;
 					} else {
 						html += `	</ul>\r`;
 						html += `</li>\r`;

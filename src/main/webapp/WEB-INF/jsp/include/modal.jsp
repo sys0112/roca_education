@@ -21,6 +21,12 @@
 		};
 	</script>
 
+	<!-- 사용자 정보 모달 -->
+	<jsp:include page="../common/popup/userInfoPopup.jsp" />
+
+	<!-- 비밀번호 변경 모달(사용자 정보 팝업용) -->
+	<jsp:include page="../common/popup/changeUserPasswordPopup.jsp" />
+
 	<!-- 엑셀 내려받기 용도 저장 모달 -->
 	<jsp:include page="../common/popup/excelPurposePopup.jsp" />
 
