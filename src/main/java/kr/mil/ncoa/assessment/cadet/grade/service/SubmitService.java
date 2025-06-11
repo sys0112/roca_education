@@ -123,6 +123,13 @@ public class SubmitService {
 			} catch (Exception e) {
 				log.info("deleteAnnouncement error!");
 			}
+			paramMap.put("nyeondo", paramMap.get("item[nyeondo]"));
+			paramMap.put("chasu", paramMap.get("item[chasu]"));
+			paramMap.put("gwajeongGb", paramMap.get("item[gwajeongGb]"));
+			paramMap.put("gwamokCd", paramMap.get("item[gwamokCd]"));
+			//paramMap.put("nyeondo", paramMap.get("item[nyeondo]"));
+			
+			System.out.println("selectSubmitList2service???" + paramMap);
 			
 			List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectSubmitList2", paramMap);
 
@@ -189,6 +196,11 @@ public class SubmitService {
 			} catch (Exception e) {
 				log.info("deleteAnnouncement error!");
 			}
+			
+			paramMap.put("nyeondo", paramMap.get("item[nyeondo]"));
+			paramMap.put("chasu", paramMap.get("item[chasu]"));
+			paramMap.put("gwajeongGb", paramMap.get("item[gwajeongGb]"));
+			paramMap.put("gwamokCd", paramMap.get("item[gwamokCd]"));
 			
 			List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectSubmitList3", paramMap);
 

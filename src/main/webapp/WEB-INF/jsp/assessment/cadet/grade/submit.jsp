@@ -10,6 +10,8 @@
 	<fmt:formatDate value="${now}" pattern="yyyy-MM-dd"/>
 </c:set>
 
+
+
 <div class="page-content" id="assessmentSubmit" style="padding: 0.25rem 3px 3px 3px">
 	<!--breadcrumb-->
 	<div class="page-breadcrumb d-none d-sm-flex align-items-center mb-1">
@@ -114,21 +116,21 @@
 	        </div>
 	
 	        <!-- Grid02 -->
-	        <div id="assessmentSubmit-myContainer02" class="mb-2">
+	        <div id="assessmentSubmit-myContainer02" class="mb-2" style="min-height: 100px;">
 	          <div id="assessmentSubmit-myGrid02" class="slick-container alpine-theme"></div>
 	        </div>
 	
 	        <!-- Grid03 헤더 -->
-	        <div class="d-flex justify-content-between align-items-center mb-2">
-	          <div class="d-flex">
-	            <div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
-	            <div class="ms-1">편성대대 성적집계현황</div>
-	          </div>
-	          <div class="font-14" id="rowCnt02">총 0 건</div>
-	        </div>
+	        <div class="d-flex justify-content-between align-items-center mb-0 mt-0">
+			  <div class="d-flex align-items-center">
+			    <div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
+			    <div class="ms-1">편성대대 성적집계현황</div>
+			  </div>
+			  <div class="font-14 text-end" id="rowCnt02">총 0 건</div>
+			</div>
 	
 	        <!-- Grid03 -->
-	        <div id="assessmentSubmit-myContainer03">
+	        <div id="assessmentSubmit-myContainer03" style="margin-top: 0;">
 	          <div id="assessmentSubmit-myGrid03" class="slick-container alpine-theme"></div>
 	        </div>
 	      </div>
@@ -148,6 +150,7 @@
 </style>
 
 <script>
+
 /* jshint esversion : 6 */
 //==================================================
 // DOMContentLoaded
@@ -608,12 +611,12 @@ var assessmentSubmit = {
 		if (assessmentSubmit.grid03) assessmentSubmit.grid03.destroy();
 
 		assessmentSubmit.columns03 = [
-		  	{id: "gyobeon"			,name: "교번"			,field: "gyobeon"			,minWidth: 250	,cssClass: ""			,resizable: true	,sortable: false	,editor: Slick.Editors.Text	},
-		  	{id: "kname"			,name: "성명"			,field: "kname"				,minWidth: 120	,cssClass: ""			,resizable: true	,sortable: false	,editor: Slick.Editors.Text	},
-		  	{id: "sagwanNo"			,name: "후보생번호"	,field: "sagwanNo"			,minWidth: 120	,cssClass: ""			,resizable: true	,sortable: false	,editor: Slick.Editors.Text	},
-		  	{id: "panjeongNm"     	,name: "판정구분" 		,field: "panjeongNm"		,minWidth: 120	,cssClass: ""			,resizable: true	,sortable: false	,editor: Slick.Editors.Text	},
-		  	{id: "jeomsu"			,name: "총점"			,field: "jeomsu"			,minWidth:  80	,cssClass: "text-center",resizable: false	,sortable: false	,editor: Slick.Editors.Text	},
-	  		{id: "bigo"				,name: "비고"			,field: "bigo"				,minWidth:  80	,cssClass: "text-center",resizable: false	,sortable: false	,editor: Slick.Editors.Text	},
+		  	{id: "gyobeon"			,name: "교번"			,field: "gyobeon"			,minWidth: 250	,cssClass: ""			,resizable: true	,sortable: false	,editor: null   },
+		  	{id: "kname"			,name: "성명"			,field: "kname"				,minWidth: 120	,cssClass: ""			,resizable: true	,sortable: false	,editor: null	},
+		  	{id: "sagwanNo"			,name: "후보생번호"	,field: "sagwanNo"			,minWidth: 120	,cssClass: ""			,resizable: true	,sortable: false	,editor: null	},
+		  	{id: "panjeongNm"     	,name: "판정구분" 		,field: "panjeongNm"		,minWidth: 120	,cssClass: ""			,resizable: true	,sortable: false	,editor: null	},
+		  	{id: "jeomsu"			,name: "총점"			,field: "jeomsu"			,minWidth:  80	,cssClass: "text-center",resizable: false	,sortable: false	,editor: null	},
+	  		{id: "bigo"				,name: "비고"			,field: "bigo"				,minWidth:  80	,cssClass: "text-center",resizable: false	,sortable: false	,editor: null	},
 	  	];
 		// instantiate SlickGrid and SlickDataView
 		assessmentSubmit.dataView03 = new Slick.Data.DataView({ inlineFilters: true });
@@ -733,7 +736,7 @@ var assessmentSubmit = {
 				data : {
 					s_psDaedae: $('#assessmentSubmit').find("#s_psDaedae").val(),
 					SEL_CHK: SEL_CHK,
-					item: item
+					item
 				},
 				success : assessmentSubmit.selectListCallback02
 			};
@@ -773,7 +776,7 @@ var assessmentSubmit = {
 				data : {
 					s_psDaedae: $('#assessmentSubmit').find("#s_psDaedae").val(),
 					SEL_CHK: SEL_CHK,
-					item: item
+					item
 				},
 				success : assessmentSubmit.selectListCallback03
 			};
@@ -894,7 +897,9 @@ var assessmentSubmit = {
 	//성적집계
 	fnJipgye : function() {
 		var item = assessmentSubmit.selectedItem;
-		
+		console.log("fnJipgye", item);
+		console.log("fnJipgye", $('#assessmentSubmit').find("#s_psDaedae").val());
+		//$('#assessmentSubmit').find("#s_psDaedae").val()
 		
 		
 		// 처리결과

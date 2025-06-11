@@ -78,46 +78,46 @@
 	
 	<!-- 공지리스트 가져오기 -->
 	<select id="selectSubmitList2" parameterType="map" resultType="egovMap">
-	select decode(#{SEL_CHK}, 'H', HR.HAKGUNDAN_CD_SUB, HR.PS_DAEDAE) as DAEAE_CD
-		  ,decode(#{SEL_CHK}, 'H', H.HAKGUNDAN_NM_SUB, DD.DAEDAE_NM) as DAEDAE_NM
-	      ,count(*) as ALL_CNT
-	      ,sum(case when HR.IPGYO_SANGTAE not in ('01', '02', '91') then 1 else 0 end) as INWON_CNT_OLD
-	      ,sum(case when SJ.JEOMSU &gt; 0 then 1 else 0 end) as INWON_CNT
-	      ,max(case when SJ.JEOMSU &lt;= 0 then 0 else JEOMSU end) as MAX_JEOMSU
-	      ,min(case when SJ.JEOMSU &lt;= 0 then 9999 else JEOMSU end) as MIN_JEOMSU
-	      ,round(avg(case when SJ.JEOMSU &lt;= 0 then null else JEOMSU end), 2) as AVG_JEOMSU
-	      ,case when sum(case when HR.IPGYO_SANGTAE in ('91') then 1 else 0 end) &gt; 0 then
-	                 '중도퇴소자 : ' || sum(case when HR.IPGYO_SANGTAE in ('91') then 1 else 0 end) || '명'
-	            else ''
-	       end as BIGO
-	      ,(select sum(nvl(BAEJEOM, 0)) as BAEJEOM
-		      from AA_GWAJE_M
-		     where 1 = 1
-		       and NYEONDO = #{nyeondo}
-		       and GWAJEONG_GB = #{gwajeongGb}
-		       and CHASU = #{chasu}
-		       and GWAMOK_CD = #{gwamokCd}) as BAEJEOM
-	  from AA_HUNRYEON_DAESANG_M HR
-	      ,AA_SEONGJEOK_M SJ
-	      ,AA_DAEDAE_M DD
-	      ,RA_HAKGUNDAN_V H
-	 where 1 = 1
-	   and HR.NYEONDO = DD.NYEONDO(+)
-	   and HR.GWAJEONG_GB = DD.GWAJEONG_GB(+)
-	   and HR.CHASU = DD.CHASU(+)
-	   and HR.PS_DAEDAE = DD.DAEDAE_CD(+)
-	   and HR.HAKGUNDAN_CD_SUB = H.HAKGUNDAN_CD_SUB(+)
-	   and SJ.NYEONDO = HR.NYEONDO
-	   and SJ.GWAJEONG_GB = HR.GWAJEONG_GB
-	   and SJ.CHASU = HR.CHASU
-	   and SJ.HAKBEON = HR.HAKBEON
-	   and HR.IPGYO_YN = 'Y'
-	   and SJ.NYEONDO = #{nyeondo}
-	   and SJ.GWAJEONG_GB = #{gwajeongGb}
-	   and SJ.CHASU = #{chasu}
-	   and SJ.GWAMOK_CD = #{gwamokCd}
-	   and decode(#{SEL_CHK}, 'H', HR.HAKGUNDAN_CD_SUB, HR.PS_DAEDAE) = #{s_psDaedae}
-	group by decode(#{SEL_CHK}, 'H', HR.HAKGUNDAN_CD_SUB, HR.PS_DAEDAE);
+		select decode(#{SEL_CHK}, 'H', HR.HAKGUNDAN_CD_SUB, HR.PS_DAEDAE) as DAEAE_CD
+			  ,decode(#{SEL_CHK}, 'H', H.HAKGUNDAN_NM_SUB, DD.DAEDAE_NM) as DAEDAE_NM
+		      ,count(*) as ALL_CNT
+		      ,sum(case when HR.IPGYO_SANGTAE not in ('01', '02', '91') then 1 else 0 end) as INWON_CNT_OLD
+		      ,sum(case when SJ.JEOMSU &gt; 0 then 1 else 0 end) as INWON_CNT
+		      ,max(case when SJ.JEOMSU &lt;= 0 then 0 else JEOMSU end) as MAX_JEOMSU
+		      ,min(case when SJ.JEOMSU &lt;= 0 then 9999 else JEOMSU end) as MIN_JEOMSU
+		      ,round(avg(case when SJ.JEOMSU &lt;= 0 then null else JEOMSU end), 2) as AVG_JEOMSU
+		      ,case when sum(case when HR.IPGYO_SANGTAE in ('91') then 1 else 0 end) &gt; 0 then
+		                 '중도퇴소자 : ' || sum(case when HR.IPGYO_SANGTAE in ('91') then 1 else 0 end) || '명'
+		            else ''
+		       end as BIGO
+		      ,(select sum(nvl(BAEJEOM, 0)) as BAEJEOM
+			      from AA_GWAJE_M
+			     where 1 = 1
+			       and NYEONDO = #{nyeondo}
+			       and GWAJEONG_GB = #{gwajeongGb}
+			       and CHASU = #{chasu}
+			       and GWAMOK_CD = #{gwamokCd}) as BAEJEOM
+		  from AA_HUNRYEON_DAESANG_M HR
+		      ,AA_SEONGJEOK_M SJ
+		      ,AA_DAEDAE_M DD
+		      ,RA_HAKGUNDAN_V H
+		 where 1 = 1
+		   and HR.NYEONDO = DD.NYEONDO(+)
+		   and HR.GWAJEONG_GB = DD.GWAJEONG_GB(+)
+		   and HR.CHASU = DD.CHASU(+)
+		   and HR.PS_DAEDAE = DD.DAEDAE_CD(+)
+		   and HR.HAKGUNDAN_CD_SUB = H.HAKGUNDAN_CD_SUB(+)
+		   and SJ.NYEONDO = HR.NYEONDO
+		   and SJ.GWAJEONG_GB = HR.GWAJEONG_GB
+		   and SJ.CHASU = HR.CHASU
+		   and SJ.HAKBEON = HR.HAKBEON
+		   and HR.IPGYO_YN = 'Y'
+		   and SJ.NYEONDO = #{nyeondo}
+		   and SJ.GWAJEONG_GB = #{gwajeongGb}
+		   and SJ.CHASU = #{chasu}
+		   and SJ.GWAMOK_CD = #{gwamokCd}
+		   and decode(#{SEL_CHK}, 'H', HR.HAKGUNDAN_CD_SUB, HR.PS_DAEDAE) = #{s_psDaedae}
+		group by decode(#{SEL_CHK}, 'H', HR.HAKGUNDAN_CD_SUB, HR.PS_DAEDAE);
 	</select>  
 
 	
@@ -209,6 +209,9 @@
 			   ;
 	
 	</select>
+	
+	
+	
 	
 	
 	<insert id="fnJipgye" parameterType="map">

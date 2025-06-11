@@ -110,6 +110,8 @@ public class SubmitController {
 			return resultMap;
 		}
 		
+		System.out.println("selectSubmitList2???" + paramMap);
+		
 		resultMap = SubmitService.selectSubmitList2(paramMap);
 		
 		return resultMap;
