@@ -121,6 +121,10 @@
 							<input type="hidden" name="nyeondo" id="nyeondo" />
 							<input type="hidden" name="gwajeongGb" id="gwajeongGb" />
 							<input type="hidden" name="chasu" id="chasu" />
+							<input type="hidden" name="gwamokCd" id="gwamokCd" />
+							<input type="hidden" name="gwajeCd" id="gwajeCd" />
+							<input type="hidden" name="sebugwajeCd" id="sebugwajeCd" />
+							<input type="hidden" name="" id="" />
 							<table class="table table-bordered border-secondary-subtle text-center align-middle">
 								  <tr>
 								    <!-- 평가내용 (좌측 세 줄 전체 차지) -->
@@ -240,7 +244,7 @@
 							<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnDelete02"><i class="bx bx-eraser"></i>삭제</button>		
 							<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnPublic02"><i class="bx bx-check-square"></i>공개</button>							
 						</div>
-						<div class="col-sm text-end" id="rowCnt02">총 0 건</div>
+						<div class="col-sm text-end" id="rowCnt03">총 0 건</div>
 					</div>
 					<div class="row align-items-center mb-2">
 						<div class="col-sm-12" id="assessmentRegisterTraining-myContainer03">
@@ -408,13 +412,91 @@ var assessmentRegisterTraining = {
 			rowHeight: 30,
 			headerHeight: headerHeight,		// 헤더 높이 (멀티라인 헤더인 경우 headerHeight*2)
 		},
+		
 		// 그리드 SelectBox 목록 저장할 변수
-		//panjeongMethodList : [],
+		orgYeoloeYnList : [],
+		yeoloeYnList : [],
+		// 체크박스 행 선택기 할당 변수
+		checkboxSelector01 : null,
+		
+		//---------------------------------------------------
+		// 헤더 Grouping 함수
+		//---------------------------------------------------
+		createHeaderRow01 : function() {
+			var header = assessmentRegisterTraining.grid03.getHeader();
+		    var headerColumnWidthDiff = assessmentRegisterTraining.grid03.getHeaderColumnWidthDiff();
+		    const columns = assessmentRegisterTraining.grid03.getColumns();
+
+			var preHeaderPanelElm = assessmentRegisterTraining.grid03.getPreHeaderPanel();
+		    preHeaderPanelElm.innerHTML = "";
+		    preHeaderPanelElm.className = "slick-header-columns";
+		    preHeaderPanelElm.style.left = "-1000px";
+		    preHeaderPanelElm.style.width = `\${assessmentRegisterTraining.grid03.getHeadersWidth()}px`;
+		    preHeaderPanelElm.parentElement.classList.add("slick-header");
+		    preHeaderPanelElm.parentElement.classList.add("slick-group-header");
+		    preHeaderPanelElm.parentElement.classList.remove("slick-preheader-panel");
+		    
+		    var m, headerElm, lastColumnGroup = '', widthTotal = 0, mergeStartInfo = [];
+
+		    for (var i = 0; i < columns.length; i++) {
+		    	m = columns[i];
+		    	
+		    	if ($("#commissionedGradeMng").find("#" + m.id + "_colspan")[0]) {
+		    		header.removeChild($("#commissionedGradeMng").find("#" + m.id + "_colspan")[0]);
+		    	}
+		    	
+	    		if (m) {
+	        		if (lastColumnGroup === m.columnGroup && i>0) {
+	          			widthTotal += m.width;
+	          			headerElm.style.width = `\${widthTotal - headerColumnWidthDiff}px`;
+	        		} else {
+	            		widthTotal = m.width;
+			            headerElm = document.createElement("div");
+			            headerElm.className = "slick-group-header-span slick-group-header-cell slick-header-column";
+			            headerElm.style.width = `\${m.width - headerColumnWidthDiff}px`;
+			            headerElm.dataset.group = m.columnGroup || "";
+		
+			            const spanElm = document.createElement("span");
+			            spanElm.className = "slick-column-name";
+			            spanElm.textContent = m.columnGroupText || "";
+			            headerElm.appendChild(spanElm);
+			            if (spanElm.textContent == "") headerElm.classList.remove("slick-group-header-span");
+			            preHeaderPanelElm.appendChild(headerElm);
+			        }
+			        
+	        		// 헤더 Merge 처리 시작
+			        if (i>0 && m.headerColspan && lastColumnGroup != m.columnGroup) {
+			        	// 병합 대상 첫번째 컬럼 정보
+			        	var info = {"id": m.id, "left": $("#"+ assessmentRegisterTraining.grid03.getHeaderColumn(m.id).id).position().left};
+			        	mergeStartInfo.push(info);
+			        }
+			        
+			        if (m.headerColspan && (i == (columns.length-1) || m.columnGroup != columns[i+1].columnGroup)) {
+			        	var mergeCol = headerElm.cloneNode(true);
+			        	mergeCol.id = m.id + "_colspan";
+			        	//mergeCol.classList.remove("slick-group-header-span");
+			        	mergeCol.style.position = "absolute";
+			        	//mergeCol.style.backgroundColor = "var(--alpine-header-bg-color,#f8f8f8)";
+			        	mergeCol.style.left = mergeStartInfo.pop().left + "px";
+			        	header.appendChild(mergeCol);
+			        }
+			        
+			        if (m.headerColspan) {
+			        	// 헤더 Merge 대상 컬럼인 경우  height, top 조정
+			        	$("#"+ assessmentRegisterTraining.grid03.getHeaderColumn(m.id).id)[0].style.height = headerHeight + "px";
+			        	$("#"+ assessmentRegisterTraining.grid03.getHeaderColumn(m.id).id)[0].style.top = headerHeight + "px";
+			        }
+			        // 헤더 Merge 처리 끝		        
+
+			        lastColumnGroup = m.columnGroup;
+	    		}
+	    	}
+		},
 		
 		initGridAll : function() {
 			assessmentRegisterTraining.initGrid01();
 			assessmentRegisterTraining.initGrid02();
-			//assessmentRegisterTraining.initGrid03();
+			assessmentRegisterTraining.initGrid03();
 		},
 		
 		//---------------------------------------------------
@@ -494,7 +576,10 @@ var assessmentRegisterTraining = {
 			
 			assessmentRegisterTraining.grid01.onSelectedRowsChanged.subscribe(function (e, args) {
 				var item = assessmentRegisterTraining.dataView01.getItem(args.rows[0]);
-	
+				assessmentRegisterTraining.selectFormList(item);
+				setTimeout(function() {
+					assessmentRegisterTraining.selectList02(item);
+				}, 100);
 			});
 		},
 		
@@ -535,7 +620,7 @@ var assessmentRegisterTraining = {
 			assessmentRegisterTraining.grid02.registerPlugin(assessmentRegisterTraining.resizer02);
 			
 			// 총 건수 초기화
-		    $('#assessmentRegisterTraining').find('#rowCnt02').text("총 0 건");	    
+		    //$('#assessmentRegisterTraining').find('#rowCnt02').text("총 0 건");	    
 
 			//---------------------------------------------------
 			// 그리드 이벤트 처리
@@ -545,7 +630,7 @@ var assessmentRegisterTraining = {
 				assessmentRegisterTraining.grid02.render();
 				
 				// 총 건수 표시
-				$('#assessmentRegisterTraining').find('#rowCnt02').text("총 " + args.itemCount + " 건");
+				//$('#assessmentRegisterTraining').find('#rowCnt02').text("총 " + args.itemCount + " 건");
 			});
 			
 			assessmentRegisterTraining.dataView02.onRowsChanged.subscribe(function (e, args) {
@@ -571,7 +656,107 @@ var assessmentRegisterTraining = {
 		},
 		
 		//---------------------------------------------------
-		// 리스트 조회
+		// grid03, dataView03 초기화 
+		//---------------------------------------------------
+		initGrid03 : function() {
+			if (assessmentRegisterTraining.dataView03) assessmentRegisterTraining.dataView03.destroy();
+			if (assessmentRegisterTraining.grid03) assessmentRegisterTraining.grid03.destroy();
+			
+			// checkboxSelector 생성
+			assessmentRegisterTraining.checkboxSelector01 = new Slick.CheckboxSelectColumn({ cssClass: "text-center" });
+			
+			assessmentRegisterTraining.columns03 = [
+				assessmentRegisterTraining.checkboxSelector01.getColumnDefinition(),
+			  	{id: "no"			,name: "No."	,field: "no"			,maxWidth:  40	,cssClass: "text-center",resizable: false	,sortable: false},
+			  	{id: "joGb"			,name: "조구분"	,field: "joGb"			,minWidth:  80	,cssClass: "text-center",resizable: true	,sortable: false},
+			  	{id: "daedaeNm"		,name: "소속"		,field: "daedaeNm"		,minWidth: 100	,cssClass: ""			,resizable: true	,sortable: false},
+			  	{id: "gyobeon"		,name: "교번"		,field: "gyobeon"		,minWidth:  60	,cssClass: "text-center",resizable: true	,sortable: false},
+			  	{id: "sagwanNo"		,name: "후보생번호"	,field: "sagwanNo"		,minWidth:  60	,cssClass: "text-center",resizable: true	,sortable: false},
+			  	{id: "kname"		,name: "성명"		,field: "kname"			,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false},
+			  	{id: "yeoloeYn"		,name: "대상 제회"	,field: "yeoloeYn"		,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false	,formatter: SelectFormatter	,dataSource: assessmentRegisterTraining.yeoloeYnList},
+			  	{id: "orgYeoloeYn"	,name: "열외 여부"	,field: "orgYeoloeYn"	,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false	,formatter: SelectFormatter	,dataSource: assessmentRegisterTraining.orgYeoloeYnList},
+			  	{id: "rankCd"		,name: "점수"		,field: "rankCd"		,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false	,columnGroup: "평가"	,columnGroupText: "평가"	,headerColspan: true},
+			  	{id: "rankJeomsu"	,name: "환산점수"	,field: "rankJeomsu"	,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false	,columnGroup: "평가"	,columnGroupText: "평가"	,headerColspan: true},
+			  	{id: "rankHwanSan"	,name: "환산등급"	,field: "rankHwanSan"	,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false	,columnGroup: "평가"	,columnGroupText: "평가"	,headerColspan: true},
+			  	{id: "gajeomCd"		,name: "구분"		,field: "gajeomCd"		,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false	,columnGroup: "가감점"	,columnGroupText: "가감점"	,headerColspan: true},
+			  	{id: "gajeomJeomsu"	,name: "환산점수"	,field: "gajeomJeomsu"	,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false	,columnGroup: "가감점"	,columnGroupText: "가감점"	,headerColspan: true},
+			  	{id: "hwansanJeomsu",name: "최종 점수"	,field: "hwansanJeomsu"	,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false},
+			  	{id: "bigo"			,name: "비고"		,field: "bigo"			,minWidth: 100	,cssClass: ""			,resizable: true	,sortable: false},
+			  	{id: "hwakjeongYnNm",name: "최종 제출"	,field: "hwakjeongYnNm"	,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false}
+			];
+
+			// instantiate SlickGrid and SlickDataView
+			assessmentRegisterTraining.dataView03 = new Slick.Data.DataView({ inlineFilters: true });
+			assessmentRegisterTraining.grid03 = new Slick.Grid("#assessmentRegisterTraining-myGrid03", assessmentRegisterTraining.dataView03, assessmentRegisterTraining.columns03, assessmentRegisterTraining.options03);
+			assessmentRegisterTraining.grid03.setSelectionModel(new Slick.RowSelectionModel());
+			assessmentRegisterTraining.grid01.registerPlugin(assessmentRegisterTraining.checkboxSelector01);
+			
+			assessmentRegisterTraining.resizer03 = new Slick.Plugins.Resizer({
+			 	container: '#assessmentRegisterTraining-myContainer03', // DOM element selector, can be an ID or a class name
+			
+			     // optionally define some padding and dimensions
+			     rightPadding: 0,    // defaults to 0
+			     bottomPadding: 30,  // defaults to 20
+			     minHeight: 180,     // defaults to 180
+			     minWidth: 300,      // defaults to 300
+			
+			     // you can also add some max values (none by default)
+			     // maxHeight: 1000
+			     // maxWidth: 2000
+			 }
+			 // the 2nd argument is an object and is optional
+			 // you could pass fixed dimensions, you can pass both height/width or a single dimension (passing both would obviously disable the auto-resize completely)
+			 // for example if we pass only the height (as shown below), it will use a fixed height but will auto-resize only the width
+			 // { height: 300 }
+			);
+			assessmentRegisterTraining.grid03.registerPlugin(assessmentRegisterTraining.resizer03);
+			
+			// 총 건수 초기화
+		    $('#assessmentRegisterTraining').find('#rowCnt03').text("총 0 건");
+		    
+		    // 헤더 grouping 함수 있는 경우 실행
+		    if (assessmentRegisterTraining.createHeaderRow01) assessmentRegisterTraining.createHeaderRow01();	    
+
+			//---------------------------------------------------
+			// 그리드 이벤트 처리
+			//---------------------------------------------------
+			assessmentRegisterTraining.dataView03.onRowsOrCountChanged.subscribe(function (e, args) {
+				assessmentRegisterTraining.grid03.updateRowCount();
+				assessmentRegisterTraining.grid03.render();
+				
+				// 총 건수 표시
+				$('#assessmentRegisterTraining').find('#rowCnt03').text("총 " + args.itemCount + " 건");
+			});
+			
+			assessmentRegisterTraining.dataView03.onRowsChanged.subscribe(function (e, args) {
+				assessmentRegisterTraining.grid03.invalidateRows(args.rows);
+				assessmentRegisterTraining.grid03.render();
+			});
+			
+			assessmentRegisterTraining.grid03.onSort.subscribe(function (e, args) {
+			    sortCol = args.sortCol.field;
+			    
+			 	// using native sort with comparer
+			    assessmentRegisterTraining.dataView03.sort(comparer, args.sortAsc);
+			});
+
+			assessmentRegisterTraining.grid03.onCellChange.subscribe(function (e, args) {
+				// 해당 Row의 stat="R" 이면 "U"로 변경
+				if (args.item.stat == "R") assessmentRegisterTraining.dataView03.items[args.row].stat = "U";
+			});
+			
+			assessmentRegisterTraining.grid03.onSelectedRowsChanged.subscribe(function (e, args) {
+				var item = assessmentRegisterTraining.dataView03.getItem(args.rows[0]);
+			});
+			
+			// 헤더 grouping 관련 다시 그리기
+			assessmentRegisterTraining.grid03.onRendered.subscribe(function (e, args) {
+				assessmentRegisterTraining.createHeaderRow01();
+			});
+		},
+		
+		//---------------------------------------------------
+		// 리스트 조회 
 		//---------------------------------------------------
 		selectList01 : function() {
 			return new Promise((resolve, reject) => {
@@ -620,9 +805,80 @@ var assessmentRegisterTraining = {
 			// 첫번째 Row 선택
 			assessmentRegisterTraining.grid01.setActiveCell(0, 0);
 		},
-		
+		selectList02 : function(item) {
+			var ajaxOption = {
+					url : contextRoot + "/assessment/cadet/grade/registerTraining/selectRankList.do",
+					data : item,
+					success : assessmentRegisterTraining.selectListCallback02
+				};
+				ajaxRequest(ajaxOption);
+		},
+		selectListCallback02 : function(responseData, resultList) {
+			// 그리드 초기화
+			assessmentRegisterTraining.initGrid02();
+			
+			assessmentRegisterTraining.data02 = resultList;
+
+			// stat, id, No. 설정
+			for (var i = 0; i < assessmentRegisterTraining.data02.length; i++){
+				assessmentRegisterTraining.data02[i].stat 	= "R";
+				assessmentRegisterTraining.data02[i].id 		= "id_" + i;
+				assessmentRegisterTraining.data02[i].no 		= i + 1;
+				assessmentRegisterTraining.data02[i].sort 	= (assessmentRegisterTraining.data02[i].sort) ? assessmentRegisterTraining.data02[i].sort + "" : "";	// 숫자형 컬럼값 문자형으로 변환
+			}
+			assessmentRegisterTraining.dataView02.beginUpdate();
+			assessmentRegisterTraining.dataView02.setItems(assessmentRegisterTraining.data02);
+			assessmentRegisterTraining.dataView02.endUpdate();
+			
+			assessmentRegisterTraining.grid02.setFocus();
+			assessmentRegisterTraining.grid02.invalidate();
+			
+			// 첫번째 Row 선택
+			//assessmentInstructorMng.grid02.setActiveCell(0, 0);
+		},
+		selectFormList : function(item) {
+			var ajaxOption = {
+					url : contextRoot + "/assessment/cadet/grade/registerTraining/selectFormData.do",
+					data : item,
+					success : assessmentRegisterTraining.selectFormListCallback
+				};
+				ajaxRequest(ajaxOption);
+		},
+		selectFormListCallback : function(responseData, resultList) {
+			console.log("resultList : ",resultList[0]);
+			const form = $('#assessmentRegisterTraining').find('#detailForm');
+			const item = resultList[0];
+
+			// input/textarea 값 세팅
+			form.find('#nyeondo').val(item.nyeondo);
+			form.find('#gwajeongGb').val(item.gwajeongGb);
+			form.find('#chasu').val(item.chasu);
+			form.find('#gwamokCd').val(item.gwamokCd);
+			form.find('#gwajeCd').val(item.gwajeCd);
+			form.find('#sebugwajeCd').val(item.sebuGwajeCd);
+			form.find('#pyeonggaNaeyong').val(item.pyeonggaNaeyong || '');
+			form.find('#baejeom').val(item.baejeom || '');
+			form.find('#gamjeomTypeNm').val(item.gamjeomTypeNm || '');
+
+			// select box 설정
+			form.find('#pyeonggaGb').val(item.pyeonggaGb);
+			form.find('#inputMethod').val(item.inputMethod);
+			form.find('#pyeonggaMethod').val(item.pyeonggaMethod);
+
+			// 체크박스 세팅 - 과제특성
+			form.find("input[name='gwajeTeukseong']").each(function() {
+				$(this).prop('checked', $(this).val() === item.gwajeTeukseong);
+			});
+
+			// 체크박스 세팅 - 가감점사용
+			form.find("input[name='gamjeomYn']").each(function() {
+				$(this).prop('checked', $(this).val() === item.gamjeomYn);
+			});
+			//$("#assessmentRegisterTaskInstructor").find("input[name='panjeongMethod'][value='" + resultList[0].panjeongMethod + "']").prop("checked", true);
+			//$("#assessmentRegisterTaskInstructor").find("#gijunBiyul").val(resultList[0].gijunBiyul);
+		},
 		//---------------------------------------------------
-		// 사용자 검색
+		// 사용자 검색 
 		//---------------------------------------------------
 		searchUser : function() {
 			// 사용자 입력값 있으면 사용자검색창 조회조건 설정
