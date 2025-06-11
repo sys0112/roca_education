@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+<mapper namespace="cadet.education.training.remainLeaving">
+
+	<!-- 훈련일정 리스트 가져오기 -->
+	<select id="selectTrainingList" parameterType="map" resultType="egovMap">
+		select
+			NYEONDO,
+			GWAJEONG_GB,
+			CHASU,
+			JO_GB,
+			(select CODE_NM from CS_COMMON_C where DAE_CD = 'EE040' and so_cd = JO_GB) as JO_GB_NM,
+			HUNRYEON_GWAJEONG,
+			(select CODE_NM from CS_COMMON_C where DAE_CD = 'EE010' and ITEM02 = 'Y' and so_cd = HUNRYEON_GWAJEONG) as HUNRYEON_GWAJEONG_NM,
+			HUNRYEON_GB,
+			HUNRYEON_NM,
+			to_char(to_date(decode(START_DT, '00000000', null, '', null, START_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as START_DT,
+			to_char(to_date(decode(END_DT, '00000000', null, '', null, END_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as END_DT,
+			JUSU,
+			BIGO,
+			GISU
+		from
+			AA_HUNRYEON_ILJEONG_M
+		where 1=1
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
+		and NYEONDO = #{s_year}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+		and GWAJEONG_GB = #{s_gwajeongGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonGb)">
+		and HUNRYEON_GB = #{s_hunryeonGb}
+		</if>
+		order by START_DT, HUNRYEON_GB, HUNRYEON_GWAJEONG, CHASU
+	</select>
+
+	<!-- 훈련대상자 리스트 가져오기 -->
+	<select id="selectPersonList" parameterType="map" resultType="egovMap">
+		select    A.NYEONDO
+				, A.GWAJEONG_GB
+				, A.CHASU
+				, A.YEONBEON
+				, A.BUYEO_GUNBEON
+				, A.IMGWAN_GB
+				, A.SEONBAL_GISU
+				, A.SUHEOM_NO
+				, A.GWONYEOK_NM
+				, A.MOJIP_BUDAE
+				, A.KNAME
+				, A.SEX_CD
+				, A.CNAME
+				, CRYPTO_DEC('pattern7',A.JUMIN_NO, '', 0) as JUMIN_NO
+				, A.SEONBAL_BYEONGGWA
+				, A.SINJANG
+				, A.CHEJUNG
+				, A.HYEOLAEK_TYPE
+				, A.GYOYUKDAE
+				, A.JUNGDAE
+				, A.SODAE
+				, A.GYOBEON
+				, to_char(to_date(decode(A.TOEGYO_DT, '00000000', null, '', null, A.TOEGYO_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as TOEGYO_DT
+				, A.TOEGYO_TYPE
+				, A.TOEGYO_SAYU
+				, A.TOEGYO_GEUNGEO
+				, to_char(to_date(decode(A.IPYEONG_DT, '00000000', null, '', null, A.IPYEONG_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as IPYEONG_DT
+				, A.IPYEONG_BUDAE
+				, A.YEBIYEOK_YN
+				, A.GUN_GB
+				, A.GYEGEUP_NM
+				, A.GUNBEON
+				, A.BYEONGGWA_NM
+				, to_char(to_date(decode(A.IPDAE_DT, '00000000', null, '', null, A.IPDAE_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as IPDAE_DT
+				, to_char(to_date(decode(A.JEONYEOK_DT, '00000000', null, '', null, A.JEONYEOK_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as JEONYEOK_DT
+				, A.GOGYO_NM
+				, A.GOGYO_HAKGWA_NM
+				, A.DAEHAK_NM
+				, A.DAEHAK_HAKGWA_NM
+				, A.LAST_HAKRYEOK
+				, A.JAGYEOK_NM
+				, A.BANK_NM
+				, A.GYEJWA_NO
+				, A.JIBEON_JUSO
+				, A.POST_NO
+				, A.JUSO1
+				, A.JUSO2
+				, A.BISANG_TEL
+				, A.TEL
+				, A.GUN_GASAN_SUHYE_GIGAN
+				, nvl(A.YUGEUP_TOEGYO_GB, '99') as YUGEUP_TOEGYO_GB
+				, A.YUGEUP_TYPE
+				, A.YUGEUP_DT
+				, A.YUGEUP_SAYU
+				, A.YUGEUP_GEUNGEO
+		from AA_HUNRYEON_DAESANGJA_M A
+		where 1=1
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(nyeondo)">
+		and A.NYEONDO = #{nyeondo}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(gwajeongGb)">
+		and A.GWAJEONG_GB = #{gwajeongGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(chasu)">
+		and A.CHASU = #{chasu}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_yugeupToegyoGb)">
+		and A.YUGEUP_TOEGYO_GB = #{s_yugeupToegyoGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_type)">
+			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isEquals(s_type,'10')">
+			and A.YUGEUP_TYPE = #{s_type}
+			</if>
+			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isEquals(s_type,'20')">
+			and A.TOEGYO_TYPE = #{s_type}
+			</if>
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_userNm)">
+		and A.KNAME like '%'||#{s_userNm}||'%'
+		</if>
+	</select>
+	
+	<!-- 대상자 저장 -->
+	<update id="savePerson" parameterType="map">
+		<foreach collection="dataList" item="item" separator=" ">
+			<if test='item.stat == "U"'>
+				update AA_HUNRYEON_DAESANGJA_M
+				   set UPDATE_ID = #{item.updateId}
+				      ,UPDATE_DT = SYSTIMESTAMP
+				      ,UPDATE_PG = #{item.updatePg}
+				      ,UPDATE_IP = #{item.updateIp}
+				      ,YUGEUP_TOEGYO_GB = #{item.yugeupToegyoGb}
+				      ,TOEGYO_DT = replace(#{item.toegyoDt}, '-', '')
+				      ,TOEGYO_TYPE = #{item.toegyoType}
+				      ,TOEGYO_SAYU = #{item.toegyoSayu}
+				      ,TOEGYO_GEUNGEO = #{item.toegyoGeungeo}
+				      ,YUGEUP_DT = replace(#{item.yugeupDt}, '-', '')
+				      ,YUGEUP_TYPE = #{item.yugeupType}
+				      ,YUGEUP_SAYU = #{item.yugeupSayu}
+				      ,YUGEUP_GEUNGEO = #{item.yugeupGeungeo}
+				 where NYEONDO = #{item.nyeondo}
+				 and GWAJEONG_GB = #{item.gwajeongGb}
+				 and CHASU = #{item.chasu}
+				 and YEONBEON = #{item.yeonbeon};
+			</if>
+		</foreach>
+	</update>	
+
+</mapper>
