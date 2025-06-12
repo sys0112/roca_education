@@ -104,7 +104,7 @@
 		and A.CHASU = #{chasu}
 		</if>
 		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_yugeupToegyoGb)">
-		and A.YUGEUP_TOEGYO_GB = #{s_yugeupToegyoGb}
+		and nvl(A.YUGEUP_TOEGYO_GB, '99') = #{s_yugeupToegyoGb}
 		</if>
 		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_type)">
 			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isEquals(s_type,'10')">
