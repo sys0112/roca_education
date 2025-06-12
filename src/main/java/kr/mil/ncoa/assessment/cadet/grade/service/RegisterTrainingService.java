@@ -64,4 +64,14 @@ public class RegisterTrainingService {
 
         return resultMap;
     }
+    
+    public ReturnHashMap selectRankValueList(ParamMap paramMap) {
+        ReturnHashMap resultMap = new ReturnHashMap();
+        
+        List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectRankValueList", paramMap);
+
+        resultMap.put("resultList", resultList);
+
+        return resultMap;
+    }
 }

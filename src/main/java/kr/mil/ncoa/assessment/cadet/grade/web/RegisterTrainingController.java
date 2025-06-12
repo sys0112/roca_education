@@ -69,6 +69,14 @@ public class RegisterTrainingController {
 		resultList.add(item2);
 		model.addAttribute("gamjeomYnList", CommonUtil.convertListToJson(resultList));
 		
+		// 과제특성 리스트 가져오기(AA040)
+		paramMap.put("daeCd", "AA140");
+		paramMap.put("sayongYn", "Y");
+		ReturnHashMap gajeomCdMap = commonService.selectCommonCodeList(paramMap);
+		if (gajeomCdMap != null && gajeomCdMap.containsKey("resultList")) {
+			model.addAttribute("gajeomCdList", CommonUtil.convertListToJson( (List<Map<String, Object>>) gajeomCdMap.get("resultList") ));
+		}
+		
         return "assessment/cadet/grade/registerTraining";
     }
 	
@@ -122,7 +130,7 @@ public class RegisterTrainingController {
 
 		return resultMap;
 	}
-	
+	// 
 	@RequestMapping(value ="/assessment/cadet/grade/registerTraining/selectJeomsuList.do")
 	public @ResponseBody ReturnHashMap selectJeomsuList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
@@ -136,6 +144,23 @@ public class RegisterTrainingController {
 		}
 		
 		resultMap = registerTrainingService.selectJeomsuList(paramMap);
+
+		return resultMap;
+	}
+	
+	@RequestMapping(value ="/assessment/cadet/grade/registerTraining/selectRankValueList.do")
+	public @ResponseBody ReturnHashMap selectRankValueList(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = registerTrainingService.selectRankValueList(paramMap);
 
 		return resultMap;
 	}
