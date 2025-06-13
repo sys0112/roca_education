@@ -266,6 +266,11 @@ $(document).ready(function() {
 	//---------------------------------------------------
 	assessmentRegisterTraining.menuInfo = ${menuInfo};
 	
+	//---------------------------------------------------
+	// input 포맷 설정
+	//---------------------------------------------------
+	setInputFormat();
+	
 	
 	//---------------------------------------------------
 	// 검색조건 SelectBox 설정
@@ -288,7 +293,10 @@ $(document).ready(function() {
 			});
    		}
 	});
-	
+	$('#assessmentRegisterTraining').find('#s_balue02').setCommonCodeList({
+	     daeCd  	 : 'AA140'
+	    ,sayongYn 	 : "Y"
+	});
 	//---------------------------------------------------
 	// Form select 설정 
 	//---------------------------------------------------
@@ -311,6 +319,7 @@ $(document).ready(function() {
 	// 그리드 SelectBox 목록 할당
 	//---------------------------------------------------
 	assessmentRegisterTraining.gajeomCdList = ${gajeomCdList};
+	//assessmentRegisterTraining.rankHwanSanList = ${rankHwanSanList};
 	//---------------------------------------------------
 	// 전체 그리드 초기화
 	//---------------------------------------------------
@@ -419,6 +428,7 @@ var assessmentRegisterTraining = {
 		
 		// 그리드 SelectBox 목록 저장할 변수
 		gajeomCdList : [],
+		rankHwanSanList : [],
 		// 체크박스 행 선택기 할당 변수
 		checkboxSelector01 : null,
 		
@@ -681,15 +691,26 @@ var assessmentRegisterTraining = {
 			  	{id: "yeoloeYn"		,name: "대상 제회"	,field: "yeoloeYn"		,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false	,editor: Slick.Editors.Checkbox	,formatter: Slick.Formatters.Checkbox},
 			  	{id: "orgYeoloeYn"	,name: "열외 여부"	,field: "orgYeoloeYn"	,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false	,editor: Slick.Editors.Checkbox	,formatter: Slick.Formatters.Checkbox},
 			  	{id: "rankCd"		,name: "점수"		,field: "rankCd"		,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false	,columnGroup: "평가"	,columnGroupText: "평가"	,headerColspan: true},
-			  	{id: "rankJeomsu"	,name: "환산점수"	,field: "rankJeomsu"	,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false	,columnGroup: "평가"	,columnGroupText: "평가"	,headerColspan: true},
-			  	{id: "rankHwanSan"	,name: "환산등급"	,field: "rankHwanSan"	,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false	,columnGroup: "평가"	,columnGroupText: "평가"	,headerColspan: true},
-			  	{id: "gajeomCd"		,name: "구분"		,field: "gajeomCd"		,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false	,columnGroup: "가감점"	,columnGroupText: "가감점"	,headerColspan: true	,formatter: SelectFormatter	,dataSource: assessmentRegisterTraining.gajeomCdList},
-			  	{id: "gajeomJeomsu"	,name: "환산점수"	,field: "gajeomJeomsu"	,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false	,columnGroup: "가감점"	,columnGroupText: "가감점"	,headerColspan: true},
+			  	{id: "rankJeomsu"	,name: "환산점수"	,field: "rankJeomsu"	,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false	,columnGroup: "평가"	,columnGroupText: "평가"	,headerColspan: true	,editor: Slick.Editors.Float	,inputFormat: "num-dot"
+			  		,formatter: function(row, cell, value, columnDef, dataContext) {
+				  	    if (value == null || value === "") return "";
+				  	    return parseFloat(value).toFixed(2);  // 소수점 둘째 자리까지 고정
+				  	  }},
+			  	{id: "rankHwanSan"	,name: "환산등급"	,field: "rankHwanSan"	,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false	,columnGroup: "평가"	,columnGroupText: "평가"	,headerColspan: true	,editor: SelectEditor	,formatter: SelectFormatter	,dataSource: assessmentRegisterTraining.rankHwanSanList},
+			  	{id: "gajeomCd"		,name: "구분"		,field: "gajeomCd"		,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false	,columnGroup: "가감점"	,columnGroupText: "가감점"	,headerColspan: true	,editor: SelectEditor	,formatter: SelectFormatter	,dataSource: assessmentRegisterTraining.gajeomCdList},
+			  	{id: "gajeomJeomsu"	,name: "환산점수"	,field: "gajeomJeomsu"	,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false	,columnGroup: "가감점"	,columnGroupText: "가감점"	,headerColspan: true	,editor: Slick.Editors.Float	,inputFormat: "num-dot"
+			  		,formatter: function(row, cell, value, columnDef, dataContext) {
+				  	    if (value == null || value === "") return "";
+				  	    return parseFloat(value).toFixed(2);  // 소수점 둘째 자리까지 고정
+				  	  }},
 			  	{id: "hwansanJeomsu",name: "최종 점수"	,field: "hwansanJeomsu"	,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false},
 			  	{id: "bigo"			,name: "비고"		,field: "bigo"			,minWidth: 100	,cssClass: ""			,resizable: true	,sortable: false},
 			  	{id: "hwakjeongYnNm",name: "최종 제출"	,field: "hwakjeongYnNm"	,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false}
 			];
-
+			//formatter: function(row, cell, value, columnDef, dataContext) {
+		  	  //  if (value == null || value === "") return "";
+		  	    //return parseFloat(value).toFixed(2);  // 소수점 둘째 자리까지 고정
+		  	  //}
 			// instantiate SlickGrid and SlickDataView
 			assessmentRegisterTraining.dataView03 = new Slick.Data.DataView({ inlineFilters: true });
 			assessmentRegisterTraining.grid03 = new Slick.Grid("#assessmentRegisterTraining-myGrid03", assessmentRegisterTraining.dataView03, assessmentRegisterTraining.columns03, assessmentRegisterTraining.options03);
@@ -940,6 +961,7 @@ var assessmentRegisterTraining = {
 			$select.empty();
 			resultList.forEach(opt => {
 				  $select.append(new Option(opt.rankNm, opt.rankCd));
+				  rankHwanSanList.append(new Option2(opt.rankNm, opt.rankCd));
 				});
 		},
 		//---------------------------------------------------
