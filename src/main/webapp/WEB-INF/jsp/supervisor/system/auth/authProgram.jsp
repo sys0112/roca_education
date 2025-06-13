@@ -94,7 +94,7 @@ $(document).ready(function() {
     	 url		 : contextRoot + "/supervisor/system/auth/authMng/selectAuthList.do"
         ,valueField  : 'roleCd'
         ,labelField  : 'roleNm'
-      	,optionLabel : '권한명 선택''
+      	,optionLabel : '권한명 선택'
 	});
 	// 업무구분
     $('#supervisorAuthProgram').find('#s_eopmuGb').setCommonCodeList({
