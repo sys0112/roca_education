@@ -1166,8 +1166,8 @@
               rows: 5,
               style: {
                 background: "white",
-                width: "250px",
-                height: "80px",
+                width: "600px",
+                height: "200px",
                 border: "0",
                 outline: "0",
               },
@@ -1175,8 +1175,9 @@
             this.wrapper
           )),
           compositeEditorOptions)
-        )
+        ) {
           this.input.addEventListener("change", this.onChange.bind(this));
+        }
         else {
           let btnContainer = Utils.createDomElement(
             "div",
@@ -1188,7 +1189,7 @@
             {
               id: "save",
               className: "slick-btn slick-btn-primary",
-              textContent: "Save",
+              textContent: "완료",
             },
             btnContainer
           ),
@@ -1197,7 +1198,7 @@
               {
                 id: "cancel",
                 className: "slick-btn slick-btn-default",
-                textContent: "Cancel",
+                textContent: "취소",
               },
               btnContainer
             ),
@@ -1213,7 +1214,8 @@
             ),
             this.position(this.args.position);
         }
-        this.input.focus(), this.input.select();
+        this.input.focus();
+		this.input.select();
       }
       onChange() {
         var _a, _b;
@@ -1265,6 +1267,7 @@
         (this.args.grid.getOptions() || {}).autoCommitEdit
           ? this.args.grid.getEditorLock().commitCurrentEdit()
           : this.args.commitChanges();
+		 this.args.cancelChanges();
       }
       cancel() {
         var _a;
@@ -1300,8 +1303,8 @@
         this.input.focus();
       }
       loadValue(item) {
-        (this.input.value = this.defaultValue = item[this.args.column.field]),
-          this.input.select();
+        (this.input.value = this.defaultValue = item[this.args.column.field]);
+        //this.input.select();
       }
       serializeValue() {
         return this.input.value;
