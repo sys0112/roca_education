@@ -46,8 +46,19 @@ public class InterviewMngService {
 		return resultMap;
 	}
 
-	// 대상자 저장
-	public ReturnHashMap savePerson(List<Map<String, Object>> paramMapList) {
+	// 면담 리스트 가져오기
+	public ReturnHashMap selectInterviewList(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		
+		List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectInterviewList", paramMap);
+
+		resultMap.put("resultList", resultList);
+
+		return resultMap;
+	}
+
+	// 면담내용 저장
+	public ReturnHashMap saveInterview(List<Map<String, Object>> paramMapList) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 		
 		int resultCount = 0;
@@ -66,7 +77,7 @@ public class InterviewMngService {
 			// 저장 처리
 			Map<String, Object> paramMap = new HashMap<String, Object>();
 			paramMap.put("dataList", paramMapList);
-			resultCount = commonDao.update(SQLNAMESPACE, "savePerson", paramMap);
+			resultCount = commonDao.update(SQLNAMESPACE, "saveInterview", paramMap);
 			if (resultCount > 0) {
 				resultMap.put("resultCode", "0");
 				resultMap.put("resultMsg" , "저장 되었습니다.");
@@ -75,10 +86,41 @@ public class InterviewMngService {
 				resultMap.put("resultMsg" , "저장에 실패하였습니다.");
 			}
 		} catch (Exception e) {
-			log.info("savePerson error!");
+			System.err.println(e.getMessage());
+			log.info("saveInterview error!");
 		}
 
 		return resultMap;
 	}
 	
+	// 면담내용 삭제
+	public ReturnHashMap deleteInterview(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		
+		int resultCount = 0;
+
+		try {
+			// 사용자 IP
+			paramMap.put("updateIp", EgovHttpRequestHelper.getRequestIp());
+			// 사용자 ID
+			paramMap.put("inputId", SessionUtil.getUserId());
+			paramMap.put("updateId", SessionUtil.getUserId());
+			// 수정 URI
+			paramMap.put("updatePg", EgovHttpRequestHelper.getRequestURI());
+			
+			// 삭제 처리
+			resultCount = commonDao.update(SQLNAMESPACE, "deleteInterview", paramMap);
+			if (resultCount > -1) {
+				resultMap.put("resultCode", "0");
+				resultMap.put("resultMsg" , "삭제 되었습니다.");
+			} else {
+				resultMap.put("resultCode", "-1");
+				resultMap.put("resultMsg" , "삭제에 실패하였습니다.");
+			}
+		} catch (Exception e) {
+			log.info("deleteInterview error!");
+		}
+
+		return resultMap;
+	}
 }

@@ -72,32 +72,42 @@
 					<div id="cadetInterviewMng-myGrid01" class="slick-container alpine-theme"></div>
 				</div>
 			</div>
-			<div class="row align-items-center mb-1">
-				<div class="col-sm-7 justify-content-between d-flex">
-					<div class="align-items-center d-flex">
-						<div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
-						<div class="ms-1">후보생 리스트</div>
+			<div class="row align-items-start mb-1">
+				<div class="col-sm-3">
+					<div class="row align-items-center mb-1" style="height: 29px;">
+						<div class="col-sm-auto d-flex">
+							<div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
+							<div class="ms-1">후보생 리스트</div>
+						</div>
+						<div class="col-sm text-end" id="rowCnt02">총 0 건</div>
 					</div>
-					<div class="align-items-center text-end d-flex gap-2" id="searchSub">
+					<div class="row align-items-center">
+						<div class="col-sm-12 d-flex" id="cadetInterviewMng-myContainer02">
+							<div id="cadetInterviewMng-myGrid02" class="slick-container alpine-theme"></div>
+						</div>
 					</div>
 				</div>
-				<div class="col-sm-4 text-end">
-					<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnSave02"><i class="bx bx-save"></i>저장</button>									
-				</div>
-				<div class="col-sm text-end" id="rowCnt02">총 0 건</div>
-			</div>
-			<div class="row align-items-center">
-				<div class="col-sm d-flex" id="cadetInterviewMng-myContainer02">
-					<div id="cadetInterviewMng-myGrid02" class="slick-container alpine-theme"></div>
+				<div class="col-sm-9">
+					<div class="row align-items-center mb-1">
+						<div class="col-sm text-end">
+							<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnAdd03"><i class="bx bx-book-add"></i>신규</button>									
+							<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnSave03"><i class="bx bx-save"></i>저장</button>									
+							<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnDelete03"><i class="bx bx-eraser"></i>삭제</button>									
+							<!--  
+							<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnExcel03"><i class="bx bx-spreadsheet"></i>엑셀</button>									
+							-->
+							<span class="ms-3" id="rowCnt03">총 0 건</span>
+						</div>
+					</div>
+					<div class="row align-items-center">
+						<div class="col-sm-12 d-flex" id="cadetInterviewMng-myContainer03">
+							<div id="cadetInterviewMng-myGrid03" class="slick-container alpine-theme"></div>
+						</div>
+					</div>
 				</div>
 			</div>
 		</div>
 	</div>	
-	
-	<!-- 양식다운로드용 그리드 -->
-	<div id="cadetInterviewMng-downloadFormGrid" class="d-none"></div>
-	<!-- 파일 선택 실행용-->
-	<input type="file" name="uploadFile" id="uploadFile" class="d-none" accept=".xls,.xlsx," onchange="cadetInterviewMng.uploadExcel();" />		
 </div>
 
 
@@ -143,9 +153,7 @@ $(document).ready(function() {
 	//---------------------------------------------------
 	// 그리드 SelectBox 목록 할당
 	//---------------------------------------------------
-	//cadetInterviewMng.yugeupToegyoGbList 	= ${yugeupToegyoGbList};	// 유급/퇴교 구분
-	//cadetInterviewMng.yugeupTypeList 		= ${yugeupTypeList};		// 유급항목
-	//cadetInterviewMng.toegyoTypeList 		= ${toegyoTypeList};		// 퇴교항목
+	cadetInterviewMng.myeondamGbList 	= ${myeondamGbList};	// 후보생지도구분
 
 	//---------------------------------------------------
 	// 전체 그리드 초기화
@@ -170,9 +178,21 @@ $(document).ready(function() {
 	$('#cadetInterviewMng').find("#btnSelect01").on("click", function() {
 		cadetInterviewMng.selectList01();
 	});
+	// 신규
+	$('#cadetInterviewMng').find("#btnAdd03").on("click", function() {
+		cadetInterviewMng.rowAdd03();
+	});
 	// 저장
-	$('#cadetInterviewMng').find("#btnSave02").on("click", function() {
-		cadetInterviewMng.dataSave02();
+	$('#cadetInterviewMng').find("#btnSave03").on("click", function() {
+		cadetInterviewMng.dataSave03();
+	});
+	// 삭제
+	$('#cadetInterviewMng').find("#btnDelete03").on("click", function() {
+		cadetInterviewMng.rowDelete03();
+	});
+	// 엑셀
+	$("#cadetInterviewMng").find("#btnExcel03").on("click", function() {
+		cadetInterviewMng.excel03();
 	});
 
 	//---------------------------------------------------
@@ -191,14 +211,19 @@ var cadetInterviewMng = {
 	menuInfo : null,
 	resizer01 : null,
 	resizer02 : null,
+	resizer03 : null,
 	grid01 : null,
 	grid02 : null,
+	grid03 : null,
 	dataView01 : null,
 	dataView02 : null,
+	dataView03 : null,
 	data01 : {},
 	data02 : {},
+	data03 : {},
 	columns01 : [],
 	columns02 : [],
+	columns03 : [],
 	options01 : {
 		editable: false,
 		enableAddRow: false,
@@ -210,20 +235,26 @@ var cadetInterviewMng = {
 		createPreHeaderPanel: true,		// 헤더 grouping 사용하는 경우 사용되는 패널
 	},
 	options02 : {
-		editable: true,
+		editable: false,
 		enableAddRow: false,
 		enableCellNavigation: true,
 		enableColumnReorder: false,
-		//forceFitColumns: true,
+		forceFitColumns: true,
 		rowHeight: 30,
 		headerHeight: headerHeight,		// 헤더 높이 (멀티라인 헤더인 경우 headerHeight*2)
 		createPreHeaderPanel: true,		// 헤더 grouping 사용하는 경우 사용되는 패널
 	},
-	// 체크박스 행 선택기 할당 변수
-	checkboxSelector02 : null,
-	yugeupToegyoGbList : [],
-	yugeupTypeList : [],
-	toegyoTypeList : [],
+	options03 : {
+		editable: true,
+		enableAddRow: false,
+		enableCellNavigation: true,
+		enableColumnReorder: false,
+		forceFitColumns: true,
+		rowHeight: 30,
+		headerHeight: headerHeight,		// 헤더 높이 (멀티라인 헤더인 경우 headerHeight*2)
+		createPreHeaderPanel: true,		// 헤더 grouping 사용하는 경우 사용되는 패널
+	},
+	myeondamGbList : [],
 
 	//---------------------------------------------------
 	// 전체 그리드 초기화 
@@ -231,6 +262,7 @@ var cadetInterviewMng = {
 	initGridAll : function() {
 		cadetInterviewMng.initGrid01();
 		cadetInterviewMng.initGrid02();
+		cadetInterviewMng.initGrid03();
 	},
 
 	//---------------------------------------------------
@@ -311,8 +343,6 @@ var cadetInterviewMng = {
 		cadetInterviewMng.grid01.onSelectedRowsChanged.subscribe(function (e, args) {
 			var item = cadetInterviewMng.dataView01.getItem(args.rows[0]);
 			
-			// 학군단코드 추가
-			item.s_hakgundanCd = $("#cadetInterviewMng").find("#s_hakgundanCd").val();
 			// 과정별 대상자 조회
 			setTimeout(function() {
 				cadetInterviewMng.selectList02(item);
@@ -339,11 +369,7 @@ var cadetInterviewMng = {
 		if (cadetInterviewMng.dataView02) cadetInterviewMng.dataView02.destroy();
 		if (cadetInterviewMng.grid02) cadetInterviewMng.grid02.destroy();
 
-		// checkboxSelector 생성
-		cadetInterviewMng.checkboxSelector02 = new Slick.CheckboxSelectColumn({ cssClass: "text-center" });
-
 		cadetInterviewMng.columns02 = [
-			//cadetInterviewMng.checkboxSelector02.getColumnDefinition(),
 		  	{id: "yeonbeon"				,name: "연번"			,field: "yeonbeon"			,minWidth: 60	,cssClass: "text-center",resizable: true	,sortable: false},
 		  	{id: "seonbalGisu"			,name: "선발기수"		,field: "seonbalGisu"		,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false},
 		  	{id: "kname"				,name: "성명"			,field: "kname"				,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false},
@@ -352,8 +378,7 @@ var cadetInterviewMng = {
 		// instantiate SlickGrid and SlickDataView
 		cadetInterviewMng.dataView02 = new Slick.Data.DataView({ inlineFilters: true });
 		cadetInterviewMng.grid02 = new Slick.Grid("#cadetInterviewMng-myGrid02", cadetInterviewMng.dataView02, cadetInterviewMng.columns02, cadetInterviewMng.options02);
-		cadetInterviewMng.grid02.setSelectionModel(new Slick.RowSelectionModel({ selectActiveRow: false }));
-		cadetInterviewMng.grid02.registerPlugin(cadetInterviewMng.checkboxSelector02);
+		cadetInterviewMng.grid02.setSelectionModel(new Slick.RowSelectionModel());
 
 		cadetInterviewMng.resizer02 = new Slick.Plugins.Resizer({
 		 	container: '#cadetInterviewMng-myContainer02', // DOM element selector, can be an ID or a class name
@@ -362,7 +387,7 @@ var cadetInterviewMng = {
 		     rightPadding: 0,    // defaults to 0
 		     bottomPadding: 30,  // defaults to 20
 		     minHeight: 180,     // defaults to 180
-		     minWidth: 300,      // defaults to 300
+		     minWidth: 100,      // defaults to 300
 		
 		     // you can also add some max values (none by default)
 		     // maxHeight: 1000
@@ -410,9 +435,13 @@ var cadetInterviewMng = {
 			
 		});
 		
-		// 헤더 grouping 관련 다시 그리기
-		cadetInterviewMng.grid02.onRendered.subscribe(function (e, args) {
-			if (cadetInterviewMng.createHeaderRow02) cadetInterviewMng.createHeaderRow02();
+		cadetInterviewMng.grid02.onSelectedRowsChanged.subscribe(function (e, args) {
+			var item = cadetInterviewMng.dataView02.getItem(args.rows[0]);
+			
+			// 면담리스트 조회
+			setTimeout(function() {
+				cadetInterviewMng.selectList03();
+			}, 100);
 		});
 
 		// KeyDown 이벤트 처리
@@ -424,6 +453,97 @@ var cadetInterviewMng = {
 		});
 	},
 	
+	//---------------------------------------------------
+	// grid03, dataView03 초기화 
+	//---------------------------------------------------
+	initGrid03 : function() {
+		if (cadetInterviewMng.dataView03) cadetInterviewMng.dataView03.destroy();
+		if (cadetInterviewMng.grid03) cadetInterviewMng.grid03.destroy();
+
+		cadetInterviewMng.columns03 = [
+		  	{id: "no"				,name: "No."				,field: "no"				,maxWidth:  40	,cssClass: "text-center",resizable: false	,sortable: false},
+		  	{id: "myeondamGb"		,name: "구분"					,field: "myeondamGb"		,maxWidth:  80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: SelectEditor		,formatter: SelectFormatter	,dataSource: cadetInterviewMng.myeondamGbList},
+		  	{id: "myeondamDt"		,name: "면담일자"				,field: "myeondamDt"		,maxWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Flatpickr},
+		  	{id: "myeondamja"		,name: "면담자"				,field: "myeondamja"		,maxWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Text},
+		  	{id: "myeondamNaeyong"	,name: "면담내용(클릭하여 확인)"	,field: "myeondamNaeyong"	,minWidth: 300	,cssClass: ""			,resizable: true	,sortable: false	,editor: Slick.Editors.LongText},
+		];
+
+		// instantiate SlickGrid and SlickDataView
+		cadetInterviewMng.dataView03 = new Slick.Data.DataView({ inlineFilters: true });
+		cadetInterviewMng.grid03 = new Slick.Grid("#cadetInterviewMng-myGrid03", cadetInterviewMng.dataView03, cadetInterviewMng.columns03, cadetInterviewMng.options03);
+		cadetInterviewMng.grid03.setSelectionModel(new Slick.RowSelectionModel());
+
+		cadetInterviewMng.resizer03 = new Slick.Plugins.Resizer({
+	    	container: '#cadetInterviewMng-myContainer03', // DOM element selector, can be an ID or a class name
+
+	        // optionally define some padding and dimensions
+	        rightPadding: 0,    // defaults to 0
+	        bottomPadding: 30,  // defaults to 20
+	        minHeight: 100,     // defaults to 180
+	        minWidth: 100,      // defaults to 300
+
+	        // you can also add some max values (none by default)
+	        //maxHeight: 124,
+	        // maxWidth: 2000
+	    }
+	    // the 2nd argument is an object and is optional
+	    // you could pass fixed dimensions, you can pass both height/width or a single dimension (passing both would obviously disable the auto-resize completely)
+	    // for example if we pass only the height (as shown below), it will use a fixed height but will auto-resize only the width
+	    // { height: 300 }
+	  	);
+		cadetInterviewMng.grid03.registerPlugin(cadetInterviewMng.resizer03);
+	  	
+		// 총 건수 초기화
+	    $('#cadetInterviewMng').find('#rowCnt03').text("총 0 건");
+	    
+	    // 헤더 grouping 함수 있는 경우 실행
+	    if (cadetInterviewMng.createHeaderRow03) cadetInterviewMng.createHeaderRow03();	    
+
+		//---------------------------------------------------
+		// 그리드 이벤트 처리
+		//---------------------------------------------------
+		cadetInterviewMng.dataView03.onRowsOrCountChanged.subscribe(function (e, args) {
+			cadetInterviewMng.grid03.updateRowCount();
+			cadetInterviewMng.grid03.render();
+			
+			// 총 건수 표시
+			$('#cadetInterviewMng').find('#rowCnt03').text("총 " + args.itemCount + " 건");
+		});
+		
+		cadetInterviewMng.dataView03.onRowsChanged.subscribe(function (e, args) {
+			cadetInterviewMng.grid03.invalidateRows(args.rows);
+			cadetInterviewMng.grid03.render();
+		});
+		
+		cadetInterviewMng.grid03.onSort.subscribe(function (e, args) {
+		    sortCol = args.sortCol.field;
+		    
+		 	// using native sort with comparer
+		    cadetInterviewMng.dataView03.sort(comparer, args.sortAsc);
+		});
+
+		cadetInterviewMng.grid03.onCellChange.subscribe(function (e, args) {
+			// 해당 Row의 stat="R" 이면 "U"로 변경
+			if (args.item.stat == "R") cadetInterviewMng.dataView03.items[args.row].stat = "U";
+		});
+
+		cadetInterviewMng.grid03.onSelectedRowsChanged.subscribe(function (e, args) {
+			var item = cadetInterviewMng.dataView03.getItem(args.rows[0]);
+		});
+
+		// 더블클릭 이벤트 처리
+		cadetInterviewMng.grid03.onDblClick.subscribe(function (e, args) {
+			var item = cadetInterviewMng.dataView03.getItem(args.row);
+		});
+
+		// 클릭 이벤트 처리
+		cadetInterviewMng.grid03.onClick.subscribe(function (e, args) {
+			// 변경사항 반영
+			cadetInterviewMng.grid03.getEditController().commitCurrentEdit();
+			var item = cadetInterviewMng.dataView03.getItem(args.row);
+		});
+	},
+
 	//---------------------------------------------------
 	// 리스트 조회
 	//---------------------------------------------------
@@ -489,7 +609,6 @@ var cadetInterviewMng = {
 			cadetInterviewMng.data02[i].id = "id_" + i;
 			cadetInterviewMng.data02[i].no = i + 1;
 			cadetInterviewMng.data02[i].sort = (cadetInterviewMng.data02[i].sort) ? cadetInterviewMng.data02[i].sort + "" : "";	// 숫자형 컬럼값 문자형으로 변환
-			cadetInterviewMng.data02[i].btnSearch= "검색";		// 버튼의 텍스트로 사용할 문구 설정
 		}
 		cadetInterviewMng.dataView02.beginUpdate();
 		cadetInterviewMng.dataView02.setItems(cadetInterviewMng.data02);
@@ -497,17 +616,125 @@ var cadetInterviewMng = {
 		
 		cadetInterviewMng.grid02.setFocus();
 		cadetInterviewMng.grid02.invalidate();
+		
+		// 첫번째 Row 선택
+		cadetInterviewMng.grid02.setActiveCell(0, 0);
+	},
+
+	selectList03 : function() {
+		var activeRow = cadetInterviewMng.grid02.activeRow;		// 그리드02 현재 Row
+		var item02 = cadetInterviewMng.grid02.data.items[activeRow];
+		
+		var ajaxOption = {
+				url : contextRoot + "/cadet/education/training/interviewMng/selectInterviewList.do",
+				data : item02,
+				success : cadetInterviewMng.selectListCallback03
+			};
+			ajaxRequest(ajaxOption);
+	},
+	selectListCallback03 : function(responseData, resultList) {
+		// 그리드 초기화
+		cadetInterviewMng.initGrid03();
+		
+		cadetInterviewMng.data03 = resultList;
+		
+		// stat, id, No. 설정
+		for (var i = 0; i < cadetInterviewMng.data03.length; i++){
+			cadetInterviewMng.data03[i].stat = "R";
+			cadetInterviewMng.data03[i].id = "id_" + i;
+			cadetInterviewMng.data03[i].no = i + 1;
+			cadetInterviewMng.data03[i].sort = (cadetInterviewMng.data03[i].sort) ? cadetInterviewMng.data03[i].sort + "" : "";	// 숫자형 컬럼값 문자형으로 변환
+		}
+		cadetInterviewMng.dataView03.beginUpdate();
+		cadetInterviewMng.dataView03.setItems(cadetInterviewMng.data03);
+		cadetInterviewMng.dataView03.endUpdate();
+		
+		cadetInterviewMng.grid03.setFocus();
+		cadetInterviewMng.grid03.invalidate();
 	},
 
 	//---------------------------------------------------
+	// Row 추가
+	//---------------------------------------------------
+	rowAdd03 : function() {
+		var activeRow = cadetInterviewMng.grid02.activeRow;		// 그리드02 현재 Row
+		var item02 = cadetInterviewMng.grid02.data.items[activeRow];
+		
+		if(!item02) {
+			warningModal.show("확인", "후보생을 선택해 주십시오.");
+			return;
+		};
+
+		var item = getCreateRowItem(cadetInterviewMng.grid03);
+		item.nyeondo = item02.nyeondo;
+		item.gwajeongGb = item02.gwajeongGb;
+		item.chasu = item02.chasu;
+		item.yeonbeon = item02.yeonbeon;
+		item.myeondamGb = "11";
+
+		cadetInterviewMng.dataView03.beginUpdate();
+		cadetInterviewMng.dataView03.addItem(item);
+		cadetInterviewMng.dataView03.endUpdate();
+
+		cadetInterviewMng.grid03.setFocus();
+		cadetInterviewMng.grid03.invalidate();
+		
+		// 마지막 Row로 이동
+		cadetInterviewMng.grid03.scrollRowIntoView(cadetInterviewMng.dataView03.items.length - 1);
+		cadetInterviewMng.grid03.setActiveCell(cadetInterviewMng.dataView03.items.length - 1, 1);	// 연번
+	},
+
+	//---------------------------------------------------
+	// Row 삭제
+	//---------------------------------------------------
+	rowDelete03 : function() {
+		if (cadetInterviewMng.grid03.data.items.length == 0) {
+			warningModal.show("확인", "삭제할 데이터가 없습니다.");
+		} else if (cadetInterviewMng.grid03.activeRow === undefined || cadetInterviewMng.grid03.activeRow === null) {
+			warningModal.show("확인", "삭제할 데이터를 선택하십시오.");
+		} else {
+			// 변경사항 반영
+			cadetInterviewMng.grid03.getEditController().commitCurrentEdit();
+			
+			var activeRow = cadetInterviewMng.grid03.activeRow;
+			
+			// 신규  Row이면 바로 삭제
+			if (cadetInterviewMng.grid03.data.items[activeRow].stat == "C") {
+				cadetInterviewMng.dataView03.deleteItem(cadetInterviewMng.grid03.data.items[activeRow].id);
+				cadetInterviewMng.grid03.invalidate();
+				return;
+			}
+			
+			confirmModal.show("삭제확인", "[" + cadetInterviewMng.grid03.data.items[activeRow].myeondamDt + "]의 면담내용을 삭제 하시겠습니까?");
+			$("#confirmModal").find(".confirm").off("click").on("click", function() {
+				var ajaxOption = {
+					url : contextRoot + "/cadet/education/training/interviewMng/deleteInterview.do",
+					data : cadetInterviewMng.grid03.data.items[activeRow],
+					success : cadetInterviewMng.deleteCallback03
+				};
+				ajaxRequest(ajaxOption);
+			});
+		}
+	},
+	deleteCallback03 : function(responseData) {
+		if (responseData.resultCode == "0") {
+			alertModal.show("확인", responseData.resultMsg);
+			// 삭제 성공이므로 재조회
+			cadetInterviewMng.selectList03();
+		} else {
+			dangerModal.show("확인", responseData.resultMsg);
+		}
+	},
+		
+	//---------------------------------------------------
 	// Data 저장
 	//---------------------------------------------------
-	dataSave02 : function() {
+	dataSave03 : function() {
 		// 변경사항 반영
-		cadetInterviewMng.grid02.getEditController().commitCurrentEdit();
+		cadetInterviewMng.grid03.getEditController().commitCurrentEdit();
 
 		var data = [];
-		if (!cadetInterviewMng.checkValid02(data)) return;
+		if (!cadetInterviewMng.checkValid03(data)) return;
 		
 		if (data.length == 0) {
 			warningModal.show("확인", "저장할 데이터가 없습니다.");
@@ -517,155 +744,62 @@ var cadetInterviewMng = {
 		confirmModal.show("저장확인", "변경사항을 저장하시겠습니까?");
 		$("#confirmModal").find(".confirm").off("click").on("click", function() {
 			var ajaxOption = {
-				url : contextRoot + "/cadet/education/training/interviewMng/savePerson.do",
+				url : contextRoot + "/cadet/education/training/interviewMng/saveInterview.do",
 				data : {"dataList": JSON.stringify(data)},
-				success : cadetInterviewMng.saveCallback02
+				success : cadetInterviewMng.saveCallback03
 			};
 			ajaxRequest(ajaxOption);
 		});
 	},
-	saveCallback02 : function(responseData) {
+	saveCallback03 : function(responseData) {
 		if (responseData.resultCode == "0") {
 			alertModal.show("확인", responseData.resultMsg);
 			
 			// 저장 성공이므로 재조회
-			var activeRow = cadetInterviewMng.grid01.activeRow;		// 그리드01 현재 Row
-			var item = cadetInterviewMng.grid01.data.items[activeRow];
-			cadetInterviewMng.selectList02(item);
+			cadetInterviewMng.selectList03();
 		} else {
 			dangerModal.show("확인", responseData.resultMsg);
 		}
 	},
-	
+
 	//---------------------------------------------------
 	// 데이터 유효성 체크
 	//---------------------------------------------------
-	checkValid02 : function(data) {
-		var items = cadetInterviewMng.grid02.data.items;
+	checkValid03 : function(data) {
+		var items = cadetInterviewMng.grid03.data.items;
 		for (var i = 0; i < items.length; i++) {
-			cadetInterviewMng.grid02.scrollRowIntoView(items.length - 1);
-			cadetInterviewMng.grid02.setActiveCell(items.length - 1, 0);
+			cadetInterviewMng.grid03.scrollRowIntoView(items.length - 1);
+			cadetInterviewMng.grid03.setActiveCell(items.length - 1, 0);
 
 			if (items[i].stat == "C" || items[i].stat == "U") {
-				// 유급/퇴교 구분 확인
-				if (items[i].yugeupToegyoGb == null || items[i].yugeupToegyoGb.trim() === "") {
-					warningModal.show("확인", "유급/퇴교 구분을 입력해 주십시오.");
+				// 면담일자
+				if (items[i].myeondamDt == null || items[i].myeondamDt.trim() === "") {
+					warningModal.show("확인", "면담일자를 입력해 주십시오.");
 					$("#warningModal").find(".confirm").off("click").on("click", function() {
-						cadetInterviewMng.grid02.scrollRowIntoView(i);
-						cadetInterviewMng.grid02.setActiveCell(i, 7);
+						cadetInterviewMng.grid03.scrollRowIntoView(i);
+						cadetInterviewMng.grid03.setActiveCell(i, 2);
 					});
 					return false;
 				}
-				
-				// 유급인 경우
-				if (items[i].yugeupToegyoGb == "10") {
-					// 유급일자
-					if (items[i].yugeupDt == null || items[i].yugeupDt.trim() === "") {
-						warningModal.show("확인", "유급일자를 입력해 주십시오.");
-						$("#warningModal").find(".confirm").off("click").on("click", function() {
-							cadetInterviewMng.grid02.scrollRowIntoView(i);
-							cadetInterviewMng.grid02.setActiveCell(i, 12);
-						});
-						return false;
-					}
-					// 유급항목
-					if (items[i].yugeupType == null || items[i].yugeupType.trim() === "") {
-						warningModal.show("확인", "유급항목을 선택해 주십시오.");
-						$("#warningModal").find(".confirm").off("click").on("click", function() {
-							cadetInterviewMng.grid02.scrollRowIntoView(i);
-							cadetInterviewMng.grid02.setActiveCell(i, 13);
-						});
-						return false;
-					}
-					// 유급사유
-					if (items[i].yugeupSayu == null || items[i].yugeupSayu.trim() === "") {
-						warningModal.show("확인", "유급사유를 입력해 주십시오.");
-						$("#warningModal").find(".confirm").off("click").on("click", function() {
-							cadetInterviewMng.grid02.scrollRowIntoView(i);
-							cadetInterviewMng.grid02.setActiveCell(i, 14);
-						});
-						return false;
-					}
-					// 유급근거
-					if (items[i].yugeupGeungeo == null || items[i].yugeupGeungeo.trim() === "") {
-						warningModal.show("확인", "유급근거를 입력해 주십시오.");
-						$("#warningModal").find(".confirm").off("click").on("click", function() {
-							cadetInterviewMng.grid02.scrollRowIntoView(i);
-							cadetInterviewMng.grid02.setActiveCell(i, 15);
-						});
-						return false;
-					}
+				// 면담자
+				if (items[i].myeondamja == null || items[i].myeondamja.trim() === "") {
+					warningModal.show("확인", "면담자를 입력해 주십시오.");
+					$("#warningModal").find(".confirm").off("click").on("click", function() {
+						cadetInterviewMng.grid03.scrollRowIntoView(i);
+						cadetInterviewMng.grid03.setActiveCell(i, 3);
+					});
+					return false;
+				}
+				// 면담내용
+				if (items[i].myeondamNaeyong == null || items[i].myeondamNaeyong.trim() === "") {
+					warningModal.show("확인", "면담내용을 입력해 주십시오.");
+					$("#warningModal").find(".confirm").off("click").on("click", function() {
+						cadetInterviewMng.grid03.scrollRowIntoView(i);
+						cadetInterviewMng.grid03.setActiveCell(i, 4);
+					});
+					return false;
 				}
 
-				// 퇴교인 경우
-				if (items[i].yugeupToegyoGb == "20") {
-					// 퇴교일자
-					if (items[i].toegyoDt == null || items[i].toegyoDt.trim() === "") {
-						warningModal.show("확인", "퇴교일자를 입력해 주십시오.");
-						$("#warningModal").find(".confirm").off("click").on("click", function() {
-							cadetInterviewMng.grid02.scrollRowIntoView(i);
-							cadetInterviewMng.grid02.setActiveCell(i, 8);
-						});
-						return false;
-					}
-					// 퇴교항목
-					if (items[i].toegyoType == null || items[i].toegyoType.trim() === "") {
-						warningModal.show("확인", "퇴교항목을 선택해 주십시오.");
-						$("#warningModal").find(".confirm").off("click").on("click", function() {
-							cadetInterviewMng.grid02.scrollRowIntoView(i);
-							cadetInterviewMng.grid02.setActiveCell(i, 9);
-						});
-						return false;
-					}
-					// 퇴교사유
-					if (items[i].toegyoSayu == null || items[i].toegyoSayu.trim() === "") {
-						warningModal.show("확인", "퇴교사유를 입력해 주십시오.");
-						$("#warningModal").find(".confirm").off("click").on("click", function() {
-							cadetInterviewMng.grid02.scrollRowIntoView(i);
-							cadetInterviewMng.grid02.setActiveCell(i, 10);
-						});
-						return false;
-					}
-					// 퇴교근거
-					if (items[i].toegyoGeungeo == null || items[i].toegyoGeungeo.trim() === "") {
-						warningModal.show("확인", "퇴교근거를 입력해 주십시오.");
-						$("#warningModal").find(".confirm").off("click").on("click", function() {
-							cadetInterviewMng.grid02.scrollRowIntoView(i);
-							cadetInterviewMng.grid02.setActiveCell(i, 11);
-						});
-						return false;
-					}
-				}
-
-				
-				// 연번
-				if (items[i].yeonbeon == null || items[i].yeonbeon.trim() === "") {
-					warningModal.show("확인", "연번을 입력해 주십시오.");
-					$("#warningModal").find(".confirm").off("click").on("click", function() {
-						cadetInterviewMng.grid02.scrollRowIntoView(i);
-						cadetInterviewMng.grid02.setActiveCell(i, 1);
-					});
-					return false;
-				}
-				// 선발기수
-				if (items[i].seonbalGisu == null || items[i].seonbalGisu.trim() === "") {
-					warningModal.show("확인", "선발기수를 입력해 주십시오.");
-					$("#warningModal").find(".confirm").off("click").on("click", function() {
-						cadetInterviewMng.grid02.scrollRowIntoView(i);
-						cadetInterviewMng.grid02.setActiveCell(i, 4);
-					});
-					return false;
-				}
-				// 성명
-				if (items[i].kname == null || items[i].kname.trim() === "") {
-					warningModal.show("확인", "성명을 입력해 주십시오.");
-					$("#warningModal").find(".confirm").off("click").on("click", function() {
-						cadetInterviewMng.grid02.scrollRowIntoView(i);
-						cadetInterviewMng.grid02.setActiveCell(i, 8);
-					});
-					return false;
-				}
-				
 				data.push(items[i]);
 			}
 		}
@@ -673,5 +807,15 @@ var cadetInterviewMng = {
 		return true;
 	},
 	
+	//---------------------------------------------------
+	// Excel 저장
+	//---------------------------------------------------
+	excel03 : function() {
+		if (cadetInterviewMng.grid03.data.items.length == 0) {
+			warningModal.show("확인", "저장할 데이터가 없습니다.");
+		} else {
+			exportExcelForGrid("면담리스트", cadetInterviewMng.grid03.getColumns(), cadetInterviewMng.dataView03.getItems(), cadetInterviewMng.menuInfo);
+		}
+	},
 };
 </script>

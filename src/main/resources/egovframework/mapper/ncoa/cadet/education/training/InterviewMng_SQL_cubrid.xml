@@ -107,31 +107,107 @@
 		and A.KNAME like '%'||#{s_userNm}||'%'
 		</if>
 	</select>
+
+	<!-- 면담 리스트 가져오기 -->
+	<select id="selectInterviewList" parameterType="map" resultType="egovMap">
+		select  NYEONDO,
+				GWAJEONG_GB,
+				CHASU,
+				YEONBEON,
+				SUNBEON,
+		        to_char(to_date(decode(MYEONDAM_DT, '00000000', null, '', null, MYEONDAM_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as MYEONDAM_DT,
+		        MYEONDAMJA,
+		        MYEONDAM_NAEYONG,
+		        MYEONDAM_GB,
+		        delete_chk
+		  from  AA_HUNRYEON_MYEONDAM_M
+		 where  1=1
+		   and nvl(delete_chk,'N')='N'
+		   and  MYEONDAM_GB = '11'
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(nyeondo)">
+		   and NYEONDO = #{nyeondo}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(gwajeongGb)">
+		   and GWAJEONG_GB = #{gwajeongGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(chasu)">
+		   and CHASU = #{chasu}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(chasu)">
+		   and YEONBEON = #{yeonbeon}
+		</if>
+		   order by MYEONDAM_DT desc
+	</select>
 	
-	<!-- 대상자 저장 -->
-	<update id="savePerson" parameterType="map">
+	<!-- 면담내용 저장 -->
+	<update id="saveInterview" parameterType="map">
 		<foreach collection="dataList" item="item" separator=" ">
+			<if test='item.stat == "C"'>
+				insert into AA_HUNRYEON_MYEONDAM_M (
+								NYEONDO
+							,	GWAJEONG_GB
+							,	CHASU
+							, 	YEONBEON
+							, 	SUNBEON
+							, 	UPDATE_ID
+							, 	UPDATE_DT
+							, 	UPDATE_PG
+							, 	UPDATE_IP
+							, 	INPUT_ID
+							, 	INPUT_DT
+							, 	INPUT_IP
+							, 	MYEONDAMJA
+							, 	MYEONDAM_DT
+							, 	MYEONDAM_NAEYONG
+							, 	MYEONDAM_GB
+							)
+						values
+							(
+								#{item.nyeondo}
+							,	#{item.gwajeongGb}
+							,	#{item.chasu}
+							,	#{item.yeonbeon}
+							, 	( select nvl(max(SUNBEON) ,0) +1 from AA_HUNRYEON_MYEONDAM_M where NYEONDO = #{item.nyeondo} and GWAJEONG_GB = #{item.gwajeongGb} and CHASU = #{item.chasu} and YEONBEON = #{item.yeonbeon} )
+							, 	#{item.updateId}
+							, 	SYSTIMESTAMP
+							, 	#{item.updatePg}
+							, 	#{item.updateIp}
+							, 	#{item.inputId}
+							, 	SYSTIMESTAMP
+							, 	#{item.updateIp}
+							, 	#{item.myeondamja}
+							, 	replace(#{item.myeondamDt}, '-', '')
+							, 	#{item.myeondamNaeyong}
+							, 	#{item.myeondamGb}
+							);
+			</if>
 			<if test='item.stat == "U"'>
-				update AA_HUNRYEON_DAESANGJA_M
-				   set UPDATE_ID = #{item.updateId}
-				      ,UPDATE_DT = SYSTIMESTAMP
-				      ,UPDATE_PG = #{item.updatePg}
-				      ,UPDATE_IP = #{item.updateIp}
-				      ,YUGEUP_TOEGYO_GB = #{item.yugeupToegyoGb}
-				      ,TOEGYO_DT = replace(#{item.toegyoDt}, '-', '')
-				      ,TOEGYO_TYPE = #{item.toegyoType}
-				      ,TOEGYO_SAYU = #{item.toegyoSayu}
-				      ,TOEGYO_GEUNGEO = #{item.toegyoGeungeo}
-				      ,YUGEUP_DT = replace(#{item.yugeupDt}, '-', '')
-				      ,YUGEUP_TYPE = #{item.yugeupType}
-				      ,YUGEUP_SAYU = #{item.yugeupSayu}
-				      ,YUGEUP_GEUNGEO = #{item.yugeupGeungeo}
+				update AA_HUNRYEON_MYEONDAM_M
+				   set UPDATE_ID 		= #{item.updateId}
+				      ,UPDATE_DT 		= SYSTIMESTAMP
+				      ,UPDATE_PG 		= #{item.updatePg}
+				      ,UPDATE_IP 		= #{item.updateIp}
+				      ,MYEONDAMJA		= #{item.myeondamja}
+					  ,MYEONDAM_DT		= replace(#{item.myeondamDt}, '-', '')
+					  ,MYEONDAM_NAEYONG = #{item.myeondamNaeyong}
+					  ,MYEONDAM_GB		= #{item.myeondamGb}
 				 where NYEONDO = #{item.nyeondo}
 				 and GWAJEONG_GB = #{item.gwajeongGb}
 				 and CHASU = #{item.chasu}
-				 and YEONBEON = #{item.yeonbeon};
+				 and YEONBEON = #{item.yeonbeon}
+				 and SUNBEON = #{item.sunbeon};
 			</if>
 		</foreach>
 	</update>	
+
+	<!-- 면담내용 삭제 -->
+	<delete id="deleteInterview" parameterType="map">
+		delete from AA_HUNRYEON_MYEONDAM_M
+		 where NYEONDO = #{nyeondo}
+		 and GWAJEONG_GB = #{gwajeongGb}
+		 and CHASU = #{chasu}
+		 and YEONBEON = #{yeonbeon}
+		 and SUNBEON = #{sunbeon};
+	</delete>	
 
 </mapper>

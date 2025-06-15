@@ -49,25 +49,12 @@ public class InterviewMngController {
 		// 현재 훈련정보
 		model.addAttribute("TrainingSchedule", CommonUtil.convertMapToJson( commonService.selectTrainingSchedule(paramMap) ).get("result"));
 		
-		// 유급/퇴교 구분 리스트 가져오기(EE130)
-		paramMap.put("daeCd", "EE130");
-		ReturnHashMap yugeupToegyoGbMap = commonService.selectCommonCodeList(paramMap);
-		if (yugeupToegyoGbMap != null && yugeupToegyoGbMap.containsKey("resultList")) {
-			model.addAttribute("yugeupToegyoGbList", CommonUtil.convertListToJson( (List<Map<String, Object>>) yugeupToegyoGbMap.get("resultList") ));
-		}
-
-		// 유급항목 리스트 가져오기(EE140)
-		paramMap.put("daeCd", "EE140");
-		ReturnHashMap yugeupTypeMap = commonService.selectCommonCodeList(paramMap);
-		if (yugeupTypeMap != null && yugeupTypeMap.containsKey("resultList")) {
-			model.addAttribute("yugeupTypeList", CommonUtil.convertListToJson( (List<Map<String, Object>>) yugeupTypeMap.get("resultList") ));
-		}
-
-		// 퇴교항목 리스트 가져오기(EE150)
-		paramMap.put("daeCd", "EE150");
-		ReturnHashMap toegyoTypeMap = commonService.selectCommonCodeList(paramMap);
-		if (toegyoTypeMap != null && toegyoTypeMap.containsKey("resultList")) {
-			model.addAttribute("toegyoTypeList", CommonUtil.convertListToJson( (List<Map<String, Object>>) toegyoTypeMap.get("resultList") ));
+		// 후보생지도구분 중 면담(11) 가져오기(DC120)
+		paramMap.put("daeCd", "DC120");
+		paramMap.put("soCd", "11");
+		ReturnHashMap myeondamGbMap = commonService.selectCommonCodeList(paramMap);
+		if (myeondamGbMap != null && myeondamGbMap.containsKey("resultList")) {
+			model.addAttribute("myeondamGbList", CommonUtil.convertListToJson( (List<Map<String, Object>>) myeondamGbMap.get("resultList") ));
 		}
 
 		return "/cadet/education/training/interviewMng";
@@ -109,9 +96,9 @@ public class InterviewMngController {
 		return resultMap;
 	}
 
-	// 대상자 저장
-	@RequestMapping(value ="/cadet/education/training/interviewMng/savePerson.do")
-	public @ResponseBody ReturnHashMap saveManual(List<Map<String, Object>> paramMapList) {
+	// 면담 리스트 가져오기
+	@RequestMapping(value ="/cadet/education/training/interviewMng/selectInterviewList.do")
+	public @ResponseBody ReturnHashMap selectInterviewList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
 		// 사용자권한 처리
@@ -122,9 +109,45 @@ public class InterviewMngController {
 			return resultMap;
 		}
 		
-		resultMap = interviewMngService.savePerson(paramMapList);
+		resultMap = interviewMngService.selectInterviewList(paramMap);
+		
+		return resultMap;
+	}
+
+	// 면담내용 저장
+	@RequestMapping(value ="/cadet/education/training/interviewMng/saveInterview.do")
+	public @ResponseBody ReturnHashMap saveInterview(List<Map<String, Object>> paramMapList) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = interviewMngService.saveInterview(paramMapList);
 
 		return resultMap;
 	}
 	
+	// 면담내용 삭제
+	@RequestMapping(value ="/cadet/education/training/interviewMng/deleteInterview.do")
+	public @ResponseBody ReturnHashMap deleteInterview(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = interviewMngService.deleteInterview(paramMap);
+		
+		return resultMap;
+	}
+
 }
