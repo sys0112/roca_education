@@ -27,8 +27,8 @@ public class ShortWriteOpinionController {
 	private CommonService commonService;
 	
 	// 학사/단기 적부심의 임관심의 대상자 
-	@RequestMapping(value ="/commissioned/commissioned/shortTerm/writeOpinion.do")
-	public String ShortTermWriteOpinionController(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
+	@RequestMapping(value ="/commissioned/commissioned/shortterm/shorttermWriteOpinion.do")
+	public String ShorttermWriteOpinion(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
 		// 사용자권한 처리
 		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
 		if (!isAuthenticated) {
@@ -42,6 +42,6 @@ public class ShortWriteOpinionController {
 		// 메뉴정보
 		model.addAttribute("menuInfo", CommonUtil.convertMapToJson( paramMap.getMap() ));
 		
-        return "commissioned/commissioned/shortTerm/writeOpinion";
+        return "commissioned/commissioned/shortterm/shorttermWriteOpinion";
     }
 }

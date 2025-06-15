@@ -19,7 +19,7 @@ import kr.mil.ncoa.common.vo.ParamMap;
 import kr.mil.ncoa.common.vo.ReturnHashMap;
 
 @Controller
-public class ShortTermPeopleController {
+public class ShorttermPeopleController {
 //	@Resource(name = "commissionedPeopleService")
 //	private PeopleMngedService peopleService;
 	
@@ -27,8 +27,8 @@ public class ShortTermPeopleController {
 	private CommonService commonService;
 	
 	// 학사/단기 적부심의 임관심의 대상자 
-	@RequestMapping(value ="/commissioned/commissioned/shortTerm/people.do")
-	public String ShortTermPeopleController(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
+	@RequestMapping(value ="/commissioned/commissioned/shortterm/shorttermPeople.do")
+	public String shorttermPeople(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
 		// 사용자권한 처리
 		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
 		if (!isAuthenticated) {
@@ -42,6 +42,6 @@ public class ShortTermPeopleController {
 		// 메뉴정보
 		model.addAttribute("menuInfo", CommonUtil.convertMapToJson( paramMap.getMap() ));
 		
-        return "commissioned/commissioned/shortTerm/people";
+        return "commissioned/commissioned/shortterm/shorttermPeople";
     }
 }

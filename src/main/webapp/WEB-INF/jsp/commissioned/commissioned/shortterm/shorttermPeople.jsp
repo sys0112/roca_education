@@ -10,7 +10,7 @@
 	<fmt:formatDate value="${now}" pattern="yyyy-MM-dd"/>
 </c:set>
 
-<div class="page-content" id="shortTermAttendnece" style="padding: 0.25rem 3px 3px 3px">
+<div class="page-content" id="shorttermPeople" style="padding: 0.25rem 3px 3px 3px">
 	<!--breadcrumb-->
 	<div class="page-breadcrumb d-none d-sm-flex align-items-center mb-1">
 		<div class="">
@@ -41,23 +41,13 @@
 							<select class="form-select form-select-sm" name="s_gwajeongGb" id="s_gwajeongGb" title="과정구분 선택">
 							</select>
 						</div>
-						<div class="d-flex align-items-center gap-2 flex-fill">
-							<select class="form-select form-select-sm" name="s_hakgundanCd" id="s_hakgundanCd" placeholder="학군단"  title="학군단 선택"></select>
-						</div>
-					</div>
-				</div>
-				<!-- 아랫줄 -->
-				<div
-					class="d-flex flex-row align-items-center flex-wrap gap-2 w-100">
-					<div class="col-4 d-flex gap-2">
-						
-					</div>
-					<div class="d-flex flex-row col-4 flex-fill gap-2">
-						<input type="text" class="form-control form-control-sm" name="s_sagwanNo" id="s_sagwanNo" placeholder="후보생 번호" title="후보생 번호">
-						<button type="button" class="btn btn-sm btn-outline-primary" id="s_btnSearchCadet">
-							<i class="bx bx-search"></i>
-						</button>
-						<input type="text" class="form-control form-control-sm" name="s_kname" id="s_kname" placeholder="후보생 이름" title="후보생 이름" readonly disabled tabindex="-1">
+						<div class="d-flex flex-row col-4 flex-fill gap-2">
+							<input type="text" class="form-control form-control-sm" name="s_sagwanNo" id="s_sagwanNo" placeholder="후보생 번호" title="후보생 번호">
+							<button type="button" class="btn btn-sm btn-outline-primary" id="s_btnSearchCadet">
+								<i class="bx bx-search"></i>
+							</button>
+							<input type="text" class="form-control form-control-sm" name="s_kname" id="s_kname" placeholder="후보생 이름" title="후보생 이름" readonly disabled tabindex="-1">
+						</div>	
 					</div>
 				</div>
 			</div>
@@ -78,7 +68,7 @@
 					<div class="row align-items-center mb-2">
 						<div class="col-sm-6 d-flex">
 							<div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
-							<div class="ms-1">학군사관 임관 적부 심의 대상자</div>
+							<div class="ms-1">학사사관 / 단기간부사관 임관 적부 심의 대상자</div>
 						</div>
 						<div class="col-sm-auto">
 							<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnGigan02"><i class="bx bx-check-square"></i>기간설정</button>
@@ -86,10 +76,10 @@
 						<div class="col-sm text-end" id="rowCnt01">총 0 건</div>
 					</div>
 					<div class="row align-items-center mb-2">
-						<div class="col-sm-12 d-flex" id="shortTermAttendnece-myContainer01">
-							<div id="shortTermAttendnece-myGrid01" class="slick-container alpine-theme"></div>
+						<div class="col-sm-12 d-flex" id="shorttermPeople-myContainer01">
+							<div id="shorttermPeople-myGrid01" class="slick-container alpine-theme"></div>
 						</div>
-						<div id="shortTermAttendnece-pagination01" class="tui-pagination"></div>
+						<div id="shorttermPeople-pagination01" class="tui-pagination"></div>
 					</div>
 				</div>
 			</div>
@@ -108,7 +98,7 @@
 // 	// 검색조건 SelectBox 설정
 // 	//---------------------------------------------------
 // 	// 과정구분
-//     $('#shortTermAttendnece').find('#s_gwajeongGb').setCommonCodeList({
+//     $('#shorttermPeople').find('#s_gwajeongGb').setCommonCodeList({
 // 	     daeCd  	 : 'DC010'
 // 	    ,sayongYn 	 : "Y"
 // 	    ,item02		 : "Y"
@@ -116,7 +106,7 @@
 //     	,like		 : "1%"
 // 	});
 // 	// 학군단 셀렉트 박스 설정
-//     $('#shortTermAttendnece').find('#s_hakgundanCd').setCommonCodeList({
+//     $('#shorttermPeople').find('#s_hakgundanCd').setCommonCodeList({
 //         url  : contextRoot + "/assessment/assessment/standard/traineeMng/selectHakgundanList.do"
 //        ,code : 'hakgundanCd'
 //        ,name : 'hakgundanNm'
@@ -135,28 +125,28 @@
 // 	//---------------------------------------------------
 // 	// 전체 그리드 초기화
 // 	//---------------------------------------------------
-// 	//shortTermAttendnece.initGridAll();
+// 	//shorttermPeople.initGridAll();
 
 // 	//---------------------------------------------------
 // 	// 이벤트 핸들러
 // 	//---------------------------------------------------
 // 	// 검색조건: 후보생 input 엔터키
-// 	$('#shortTermAttendnece').find("#s_sagwanNo").on("keydown", function(e) {
+// 	$('#shorttermPeople').find("#s_sagwanNo").on("keydown", function(e) {
 // 		// 소속 검색 실행
-// 		if (e.keyCode == 13) shortTermAttendnece.searchCadet();
+// 		if (e.keyCode == 13) shorttermPeople.searchCadet();
 // 	});
 // 	// 검색조건: 후보생 검색 버튼
-// 	$('#shortTermAttendnece').find("#s_btnSearchCadet").on("click", function(e) {
+// 	$('#shorttermPeople').find("#s_btnSearchCadet").on("click", function(e) {
 // 		// 소속 검색 실행
-// 		shortTermAttendnece.searchCadet("all");
+// 		shorttermPeople.searchCadet("all");
 // 	});
 // 	// 조회
-// 	$('#shortTermAttendnece').find("#btnSelect01").on("click", function() {
-// 		shortTermAttendnece.selectList01();
+// 	$('#shorttermPeople').find("#btnSelect01").on("click", function() {
+// 		shorttermPeople.selectList01();
 // 	});
 // 	// 기간설정
-// 	$('#shortTermAttendnece').find("#btnGigan02").on("click", function() {
-// 		shortTermAttendnece.rowGigan02();
+// 	$('#shorttermPeople').find("#btnGigan02").on("click", function() {
+// 		shorttermPeople.rowGigan02();
 // 	});
 // 	//---------------------------------------------------
 // 	// 화면 오픈시 조회
