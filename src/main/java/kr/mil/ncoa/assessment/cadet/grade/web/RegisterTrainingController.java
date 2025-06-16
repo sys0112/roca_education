@@ -164,4 +164,45 @@ public class RegisterTrainingController {
 
 		return resultMap;
 	}
+	
+	// 
+	@RequestMapping(value ="/assessment/cadet/grade/registerTraining/saveJeomsu.do")
+	public @ResponseBody ReturnHashMap saveJeomsu(List<Map<String, Object>> paramMapList) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		for(Map<String, Object> paramMap : paramMapList) {
+		    System.out.println("paramMap : " + paramMap);
+		}
+
+		resultMap = registerTrainingService.saveJeomsu(paramMapList);
+
+		return resultMap;
+	}
+	
+	@RequestMapping(value ="/assessment/cadet/grade/registerTraining/deleteJeomsu.do")
+	public @ResponseBody ReturnHashMap deleteJeomsu(List<Map<String, Object>> paramMapList) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		for(Map<String, Object> paramMap : paramMapList) {
+		    System.out.println("paramMap : " + paramMap);
+		}
+
+		resultMap = registerTrainingService.deleteJeomsu(paramMapList);
+
+		return resultMap;
+	}
 }

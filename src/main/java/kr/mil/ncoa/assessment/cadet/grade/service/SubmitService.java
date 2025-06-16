@@ -138,45 +138,7 @@ public class SubmitService {
 			return resultMap;
 		}
 		
-		// fnJipgye 가져오기
-		public ReturnHashMap fnJipgye(ParamMap paramMap) {
-			ReturnHashMap resultMap = new ReturnHashMap();
-			
-			int resultCount = 0;
-			
-			try {
-				// 사용자 IP
-				String updateIp = EgovHttpRequestHelper.getRequestIp();
-		        // 사용자 ID
-		        String inputId = SessionUtil.getUserId();
-		        String updateId = SessionUtil.getUserId();
-		        // 수정 URI
-		        String updatePg = EgovHttpRequestHelper.getRequestURI();
-
-		        
-				//System.out.println("📦 sendRegisterSubject paramMap2: " + paramMap);
-
-		        // ParamMap에 값 추가
-		        paramMap.put("updateIp", updateIp);
-		        paramMap.put("inputId", inputId);
-		        paramMap.put("updateId", updateId);
-		        paramMap.put("updatePg", updatePg);
-				
-				// 전송 처리
-				resultCount = commonDao.insert(SQLNAMESPACE, "fnJipgye", paramMap);
-				if (resultCount > -1) {
-					resultMap.put("resultCode", "0");
-					resultMap.put("resultMsg" , "제출 되었습니다.");
-				} else {
-					resultMap.put("resultCode", "-1");
-					resultMap.put("resultMsg" , "제출에 실패하였습니다.");
-				}
-			} catch (Exception e) {
-				log.info("insertAnnouncement error!");
-			}
-
-			return resultMap;
-		}
+		
 		
 		// LIST3 가져오기
 		public ReturnHashMap selectSubmitList3(ParamMap paramMap) {
@@ -209,4 +171,154 @@ public class SubmitService {
 			return resultMap;
 		}
 
+		// fnJipgye 가져오기
+		public ReturnHashMap fnJipgye(ParamMap paramMap) {
+			ReturnHashMap resultMap = new ReturnHashMap();
+			
+			int resultCount = 0;
+			
+			try {
+				// 사용자 IP
+				String updateIp = EgovHttpRequestHelper.getRequestIp();
+		        // 사용자 ID
+		        String inputId = SessionUtil.getUserId();
+		        String updateId = SessionUtil.getUserId();
+		        // 수정 URI
+		        String updatePg = EgovHttpRequestHelper.getRequestURI();
+
+		        
+				//System.out.println("📦 sendRegisterSubject paramMap2: " + paramMap);
+
+		        // ParamMap에 값 추가
+		        paramMap.put("updateIp", updateIp);
+		        paramMap.put("inputId", inputId);
+		        paramMap.put("updateId", updateId);
+		        paramMap.put("updatePg", updatePg);
+		        
+		        paramMap.put("nyeondo", paramMap.get("item[nyeondo]"));
+				paramMap.put("chasu", paramMap.get("item[chasu]"));
+				paramMap.put("gwajeongGb", paramMap.get("item[gwajeongGb]"));
+				paramMap.put("gwamokCd", paramMap.get("item[gwamokCd]"));
+				
+				// ---------------------- 조건 1: 최종제출 여부 확인 ----------------------
+				int cnt = (int) commonDao.selectOne(SQLNAMESPACE, "selectAlreadySubmittedCount", paramMap);
+				if (cnt <= 0) {
+					resultMap.put("resultCode", "-1");
+					resultMap.put("resultMsg", "이미 최종제출된 내역이 있습니다.");
+					return resultMap;
+				}
+
+				// ---------------------- 조건 2: 수강내역 확인 ----------------------
+				cnt = (int) commonDao.selectOne(SQLNAMESPACE, "selectSugangMn", paramMap);
+				if (cnt > 0) {
+					resultMap.put("resultCode", "-1");
+					resultMap.put("resultMsg", "수강중인 후보생이 없습니다.");
+					return resultMap;
+				}
+				
+				// ---------------------- 조건 3: 정정내역 확인 ----------------------
+				cnt = (int) commonDao.selectOne(SQLNAMESPACE, "selectJeongJeong1", paramMap);
+				if (cnt > 0) {
+					resultMap.put("resultCode", "-1");
+					resultMap.put("resultMsg", "성적이 제출되지 않은 과제가 있습니다.");
+					return resultMap;
+				}
+				
+				// ---------------------- 조건 4: 정정내역 확인 ----------------------
+				cnt = (int) commonDao.selectOne(SQLNAMESPACE, "selectJeongJeong2", paramMap);
+				if (cnt > 0) {
+					resultMap.put("resultCode", "-1");
+					resultMap.put("resultMsg", "성적 미확인 사관후보생이 존재합니다.");
+					return resultMap;
+				}
+				
+				// ---------------------- 조건 5: 정정내역 확인 ----------------------
+				cnt = (int) commonDao.selectOne(SQLNAMESPACE, "selectJeongJeong3", paramMap);
+				if (cnt > 0) {
+					resultMap.put("resultCode", "-1");
+					resultMap.put("resultMsg", "성적 이의제기가 처리되지 않은 내역이 있습니다.");
+					return resultMap;
+				}
+				
+				
+				commonDao.delete(SQLNAMESPACE, "deleteJipgye", paramMap);
+				
+				// 전송 처리
+				resultCount = commonDao.insert(SQLNAMESPACE, "fnJipgye", paramMap);
+				if (resultCount > -1) {
+					resultMap.put("resultCode", "0");
+					resultMap.put("resultMsg" , "과목성적 집계가 완료되었습니다.");
+				} else {
+					resultMap.put("resultCode", "-1");
+					resultMap.put("resultMsg" , "제출에 실패하였습니다.");
+				}
+			} catch (Exception e) {
+				log.info("insertAnnouncement error!");
+			}
+
+			return resultMap;
+		}
+		
+		
+		// 최종제출
+		public ReturnHashMap fnJaechul(ParamMap paramMap) {
+			ReturnHashMap resultMap = new ReturnHashMap();
+			
+			int resultCount = 0;
+			
+			try {
+				// 사용자 IP
+				String updateIp = EgovHttpRequestHelper.getRequestIp();
+		        // 사용자 ID
+		        String inputId = SessionUtil.getUserId();
+		        String updateId = SessionUtil.getUserId();
+		        // 수정 URI
+		        String updatePg = EgovHttpRequestHelper.getRequestURI();
+
+		        
+				System.out.println("fnJaechul: " + paramMap);
+
+		        // ParamMap에 값 추가
+		        paramMap.put("updateIp", updateIp);
+		        paramMap.put("inputId", inputId);
+		        paramMap.put("updateId", updateId);
+		        paramMap.put("updatePg", updatePg);
+		        
+		        paramMap.put("nyeondo", paramMap.get("item1[nyeondo]"));
+				paramMap.put("chasu", paramMap.get("item1[chasu]"));
+				paramMap.put("gwajeongGb", paramMap.get("item1[gwajeongGb]"));
+				paramMap.put("gwamokCd", paramMap.get("item1[gwamokCd]"));
+				
+				// ---------------------- 조건 1: 성적 집계 내역 존재 확인 ----------------------
+				int cnt = (int) commonDao.selectOne(SQLNAMESPACE, "selectJipgyeTarget", paramMap);
+				if (cnt <= 0) {
+					resultMap.put("resultCode", "-1");
+					resultMap.put("resultMsg", "성적집계 내역이 없습니다.\n집계 후 처리하세요.");
+					return resultMap;
+				}
+
+				// ---------------------- 조건 2: 최종제출 여부 확인 ----------------------
+				cnt = (int) commonDao.selectOne(SQLNAMESPACE, "selectAlreadySubmittedCount", paramMap);
+				if (cnt > 0) {
+					resultMap.put("resultCode", "-1");
+					resultMap.put("resultMsg", "이미 최종제출된 내역이 있습니다.");
+					return resultMap;
+				}
+				
+				// 전송 처리
+				resultCount = commonDao.update(SQLNAMESPACE, "fnJaechul", paramMap);
+				if (resultCount > -1) {
+					resultMap.put("resultCode", "0");
+					resultMap.put("resultMsg" , "최종제출이 처리되었습니다");
+				} else {
+					resultMap.put("resultCode", "-1");
+					resultMap.put("resultMsg" , "제출에 실패하였습니다.");
+				}
+			} catch (Exception e) {
+				log.info("insertAnnouncement error!");
+			}
+
+			return resultMap;
+		}
+				
 }

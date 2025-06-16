@@ -251,7 +251,7 @@ $(document).ready(function() {
 	});
 	// 최종제출
 	$('#assessmentSubmit').find("#btnSave02").on("click", function() {
-		assessmentSubmit.dataSave02();
+		assessmentSubmit.fnJaechul();
 	});
 	// 과목명
 	$('#assessmentSubmit').find("#btnGwamokSelect").on("click", function() {
@@ -270,6 +270,7 @@ $(document).ready(function() {
 
 let SEL_CHK = "";
 let V_CHK = "";
+let V_CNT = 0;
 
 //==================================================
 // 페이지 인스턴스 변수 설정
@@ -321,11 +322,11 @@ var assessmentSubmit = {
 		enableColumnReorder: false,
 		forceFitColumns: true,
 		rowHeight: 30,
-		createPreHeaderPanel: true,	// 헤더 grouping 사용하는 경우 true (default: false)
-	    showPreHeaderPanel: true,		// 단일행 헤더 grouping 사용인 경우 false, 2개행 헤더인 경우 true (default: false)
-	    preHeaderPanelHeight: 30,		// 2개행 헤더 사용하는 경우 상단 행 높이
-		headerHeight: headerHeight*2,		// 헤더 높이 (멀티라인 헤더인 경우 headerHeight*2)
-		createPreHeaderPanel: true,	
+		//createPreHeaderPanel: true,	// 헤더 grouping 사용하는 경우 true (default: false)
+	    //showPreHeaderPanel: true,		// 단일행 헤더 grouping 사용인 경우 false, 2개행 헤더인 경우 true (default: false)
+	    //preHeaderPanelHeight: 30,		// 2개행 헤더 사용하는 경우 상단 행 높이
+		//headerHeight: headerHeight*2,		// 헤더 높이 (멀티라인 헤더인 경우 headerHeight*2)
+		//createPreHeaderPanel: true,	
 	},
 
 	
@@ -683,6 +684,8 @@ var assessmentSubmit = {
 		assessmentSubmit.grid03.onSelectedRowsChanged.subscribe(function (e, args) {
 			var item = assessmentSubmit.dataView03.getItem(args.rows[0]);
 			
+			assessmentSubmit.jaechul = item;
+			
 		});
 	},
 	
@@ -911,25 +914,28 @@ var assessmentSubmit = {
 		
 		if (String(V_CHK.hunryeonGwajeong).substring(0, 1) === '2') {
 			//SEL_CHK = 'H'
-			var ajaxOption = {
-				url : contextRoot + "/assessment/cadet/grade/submit/fnJipgye.do",
-				data : {
-					item,
-					s_psDaedae: $('#assessmentSubmit').find("#s_psDaedae").val(),
-				},
-				success : assessmentSubmit.fnJipgyeCallback
-			};
-			ajaxRequest(ajaxOption);
 			
 		} else {
 			//SEL_CHK = 'D'
-			
+			var ajaxOption = {
+					url : contextRoot + "/assessment/cadet/grade/submit/fnJipgye.do",
+					data : {
+						item,
+						s_psDaedae: $('#assessmentSubmit').find("#s_psDaedae").val(),
+					},
+					success : assessmentSubmit.fnJipgyeCallback
+				};
+				ajaxRequest(ajaxOption);
+				
 			
 		}
 	},
 	
 	
 	fnJipgyeCallback : function(responseData, resultList) {
+		
+		console.log("1212123");
+		
 		
 		
 		try {
@@ -947,6 +953,66 @@ var assessmentSubmit = {
 		var data = [];
 		//if (!assessmentSubmit.checkValid01(data)) return;
 	},
+	
+	
+	//최종제출
+	fnJaechul : function() {
+		var item = assessmentSubmit.jaechul;
+		var item1 = assessmentSubmit.selectedItem;
+		
+		// 처리결과
+		if (item == null || item === "") {
+				warningModal.show("확인", "확정 할 내역이 없습니다.");
+			
+			return false;
+		}
+		
+		console.log(item, "tete");
+		if (String(V_CHK.hunryeonGwajeong).substring(0, 1) === '2') {
+			//SEL_CHK = 'H'
+			
+		} else {
+			//SEL_CHK = 'D'
+			var ajaxOption = {
+					url : contextRoot + "/assessment/cadet/grade/submit/fnJaechul.do",
+					data : {
+						item1,
+						s_psDaedae: $('#assessmentSubmit').find("#s_psDaedae").val(),
+					},
+					success : assessmentSubmit.fnJaechulCallback
+				};
+				ajaxRequest(ajaxOption);
+				
+			
+		}
+		
+	},
+	
+	
+	fnJaechulCallback : function(responseData, resultList) {
+		
+		console.log("fnJaechulCallback");
+		
+		
+		
+		try {
+	        if (responseData.resultCode == "0") {
+	            alertModal.show("확인", responseData.resultMsg);
+	        } else {
+	            dangerModal.show("확인", responseData.resultMsg);
+	        }
+	    } catch (error) {
+	    	console.error("저장 실패:", error);
+            dangerModal.show("오류", "저장 중 오류가 발생했습니다.");
+	    }
+		
+		// 변경사항 반영
+		var data = [];
+		//if (!assessmentSubmit.checkValid01(data)) return;
+	},
+	
+	
+	
 	
 	
 	checkValid01 : function(data) {

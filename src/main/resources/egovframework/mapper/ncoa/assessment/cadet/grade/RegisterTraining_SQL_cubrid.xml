@@ -444,4 +444,65 @@
 		   and substr(DAEDAE_CD, 1, 6) = substr(#{s_s}, 1, 6)
 		order by DAEDAE_CD
 	</select>
+	
+	<!-- 평가과목별 과제 저장 -->
+	<update id="saveJeomsu" parameterType="map">
+		<foreach collection="dataList" item="item" separator=" ">
+			<if test='item.stat == "U"'>
+				update AA_SUGANG_M
+				   set RANK_CD = #{item.rankCd}
+				    , RANK_JEOMSU = #{item.rankJeomsu}
+				   	, RANK_HWANSAN = #{item.rankHwanSan}
+				   	, GAJEOM_CD = #{item.gajeomCd}
+				   	, GAJEOM_JEOMSU = #{item.gajeomJeomsu}
+				   	, HWANSAN_JEOMSU = #{item.hwansanJeomsu}
+				   	, HWAKJEONG_YN = 'N'
+				   	, BIGO = #{item.bigo}
+				   	, JO_GB = #{item.joGb}
+				   	, ORG_YEOLOE_YN = #{item.orgYeoloeYn}
+				   	, YEOLOE_YN = #{item.yeoloeYn}
+				    , UPDATE_ID = #{item.updateId}
+				    , UPDATE_DT = SYSTIMESTAMP
+				    , UPDATE_PG = #{item.updatePg}
+				    , UPDATE_IP = #{item.updateIp}
+				 where 1=1
+				 and NYEONDO = #{item.nyeondo}
+				 and GWAJEONG_GB = #{item.gwajeongGb}
+				 and CHASU = #{item.chasu}
+				 and GWAMOK_CD = #{item.gwamokCd}
+				 and GWAJE_CD = #{item.gwajeCd}
+				 and SEBU_GWAJE_CD = #{item.sebuGwajeCd}
+				 and HAKBEON = #{item.hakbeon};
+			</if>
+		</foreach>
+	</update>
+	
+	<update id="deleteJeomsu" parameterType="map">
+		<foreach collection="dataList" item="item" separator=" ">
+			update AA_SUGANG_M
+			   set HWAKJEONG_ID = ''
+			   	 , HWAKJEONG_DT = null
+			   	 , HWAKJEONG_YN = 'N'
+			   	 , RANK_CD = ''
+			     , RANK_JEOMSU = ''
+			   	 , RANK_HWANSAN = ''
+			   	 , GAJEOM_CD = 'x'
+			   	 , GAJEOM_JEOMSU = ''
+			   	 , HWANSAN_JEOMSU = ''
+			   	 , YEOLOE_YN = ''
+			     , UPDATE_ID = #{item.updateId}
+				 , UPDATE_DT = SYSTIMESTAMP
+				 , UPDATE_PG = #{item.updatePg}
+				 , UPDATE_IP = #{item.updateIp}
+			 where 1=1
+			     and NYEONDO = #{item.nyeondo}
+				 and GWAJEONG_GB = #{item.gwajeongGb}
+				 and CHASU = #{item.chasu}
+				 and GWAMOK_CD = #{item.gwamokCd}
+				 and GWAJE_CD = #{item.gwajeCd}
+				 and SEBU_GWAJE_CD = #{item.sebuGwajeCd}
+				 and HAKBEON = #{item.hakbeon};
+		</foreach>
+	</update>
+	
 </mapper>

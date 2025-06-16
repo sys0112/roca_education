@@ -211,8 +211,151 @@
 	</select>
 	
 	
+	<select id="selectJipgyeTarget" parameterType="map" resultType="int">
+			select count(*)
+			  from AA_SEONGJEOK_M SS,
+			  	   AA_HUNRYEON_DAESANG_M HR
+			 where 1 = 1
+			   and SS.NYEONDO = HR.NYEONDO
+			   and SS.GWAJEONG_GB = HR.GWAJEONG_GB
+			   and SS.CHASU = HR.CHASU
+			   and SS.HAKBEON = HR.HAKBEON
+			   and SS.NYEONDO = #{nyeondo}
+			   and SS.GWAJEONG_GB = #{gwajeongGb}
+			   and SS.CHASU = #{chasu}
+			   and SS.GWAMOK_CD = #{gwamokCd}
+			   and HR.HAKGUNDAN_CD_SUB = #{s_psDaedae};
+	
+	</select>
+	
+	<select id="selectAlreadySubmittedCount" parameterType="map" resultType="int">
+			select count(*)
+			  from AA_SEONGJEOK_M SS,
+			  	   AA_HUNRYEON_DAESANG_M HR
+			 where 1 = 1
+			   and SS.NYEONDO = HR.NYEONDO
+			   and SS.GWAJEONG_GB = HR.GWAJEONG_GB
+			   and SS.CHASU = HR.CHASU
+			   and SS.HAKBEON = HR.HAKBEON
+			   and SS.NYEONDO = #{nyeondo}
+			   and SS.GWAJEONG_GB = #{gwajeongGb}
+			   and SS.CHASU = #{chasu}
+			   and SS.GWAMOK_CD = #{gwamokCd}
+			   and HR.PS_DAEDAE = #{s_psDaedae}
+			   and nvl(SS.HWAKJEONG_YN, 'N') = 'Y';
+	
+	</select>
+	
+	<select id="selectSugangMn" parameterType="map" resultType="int">
+			select count(*)
+			  from AA_SUGANG_M SS
+			 where 1 = 1
+			   and SS.NYEONDO = #{nyeondo}
+			   and SS.GWAJEONG_GB = #{gwajeongGb}
+			   and SS.CHASU = #{chasu}
+			   and SS.GWAMOK_CD = #{gwamokCd}
+			   ;
+	</select>
+	
+	<select id="selectJeongJeong1" parameterType="map" resultType="int">
+			select count(*)
+			  from AA_SUGANG_M SS,
+			  	   AA_HUNRYEON_DAESANG_M HR,
+			  	   AA_SEBUGWAJE_M SG
+			 where 1 = 1
+			   and SS.NYEONDO = SG.NYEONDO
+			   and SS.GWAJEONG_GB = SG.GWAJEONG_GB
+			   and SS.CHASU = SG.CHASU
+			   and SS.GWAMOK_CD = SG.GWAMOK_CD
+			   and SS.GWAJE_CD = SG.GWAJE_CD
+			   and SS.SEBU_GWAJE_CD = SG.SEBU_GWAJE_CD
+			   and SS.NYEONDO = HR.NYEONDO
+			   and SS.GWAJEONG_GB = HR.GWAJEONG_GB
+			   and SS.CHASU = HR.CHASU
+			   and SS.HAKBEON = HR.HAKBEON
+			   and SS.NYEONDO = #{nyeondo}
+			   and SS.GWAJEONG_GB = #{gwajeongGb}
+			   and SS.CHASU =  #{chasu}
+			   and SS.GWAMOK_CD = #{gwamokCd}
+			   and HR.PS_DAEDAE = #{s_psDaedae}
+			   and HR.IPGYO_SANGTAE not in ('01', '02', '91')
+			   and nvl(SS.HWAKJEONG_YN, 'N') = 'N'
+			   ;
+	</select>
 	
 	
+	<select id="selectJeongJeong2" parameterType="map" resultType="int">
+			select count(*)
+			  from AA_SUGANG_M SS,
+			  	   AA_HUNRYEON_DAESANG_M HR,
+			  	   AA_SEBUGWAJE_M SG
+			 where 1 = 1
+			   and SS.NYEONDO = SG.NYEONDO
+			   and SS.GWAJEONG_GB = SG.GWAJEONG_GB
+			   and SS.CHASU = SG.CHASU
+			   and SS.GWAMOK_CD = SG.GWAMOK_CD
+			   and SS.GWAJE_CD = SG.GWAJE_CD
+			   and SS.SEBU_GWAJE_CD = SG.SEBU_GWAJE_CD
+			   and SS.NYEONDO = HR.NYEONDO
+			   and SS.GWAJEONG_GB = HR.GWAJEONG_GB
+			   and SS.CHASU = HR.CHASU
+			   and SS.HAKBEON = HR.HAKBEON
+			   and SS.NYEONDO = #{nyeondo}
+			   and SS.GWAJEONG_GB = #{gwajeongGb}
+			   and SS.CHASU = #{chasu}
+			   and SS.GWAMOK_CD = #{gwamokCd}
+			   and HR.PS_DAEDAE = #{s_psDaedae}
+			   and HR.IPGYO_SANGTAE not in ('01', '02', '91')
+			   and nvl(SS.HWAKJEONG_YN, 'N') = 'N'
+			   and nvl(SS.HWAKIN_YN, 'N') = 'N'
+			   ;
+	</select>
+	
+	<select id="selectJeongJeong3" parameterType="map" resultType="int">
+			select count(*)
+			  from AA_SUGANG_M SS,
+			  	   AA_HUNRYEON_DAESANG_M HR,
+			  	   AA_JEONGJEONG_M JJ
+			 where 1 = 1
+			   and SS.NYEONDO = HR.NYEONDO
+			   and SS.GWAJEONG_GB = HR.GWAJEONG_GB
+			   and SS.CHASU = HR.CHASU
+			   and SS.HAKBEON = HR.HAKBEON
+			   and SS.NYEONDO = JJ.NYEONDO
+			   and SS.GWAJEONG_GB = JJ.GWAJEONG_GB
+			   and SS.CHASU = JJ.CHASU
+			   and SS.GWAMOK_CD = JJ.GWAMOK_CD
+			   and SS.GWAJE_CD = JJ.GWAJE_CD
+			   and SS.SEBU_GWAJE_CD = JJ.SEBU_GWAJE_CD
+			   and SS.HAKBEON = JJ.HAKBEON
+			   and SS.NYEONDO = #{nyeondo}
+			   and SS.GWAJEONG_GB = #{gwajeongGb}
+			   and SS.CHASU = #{chasu}
+			   and SS.GWAMOK_CD = #{gwamokCd}
+			   and HR.PS_DAEDAE = #{s_psDaedae}
+			   and HR.IPGYO_SANGTAE not in ('01', '02', '91')
+			   and JJ.JEONGJEONG_GB in ('01', '02')
+			   ;
+	</select>
+	
+	
+	
+	<delete id="deleteJipgye" parameterType="map">
+			delete from AA_SEONGJEOK_M SS
+			 where 1 = 1
+			   and exists(
+			         select *
+			           from AA_HUNRYEON_DAESANG_M HR
+			          where SS.NYEONDO = HR.NYEONDO
+			            and SS.GWAJEONG_GB = HR.GWAJEONG_GB
+			            and SS.CHASU = HR.CHASU
+			            and SS.HAKBEON = HR.HAKBEON
+			            and HR.HAKGUNDAN_CD_SUB = #{s_psDaedae})
+			   and SS.NYEONDO = #{nyeondo}
+			   and SS.GWAJEONG_GB = #{gwajeongGb}
+			   and SS.CHASU = #{chasu}
+			   and SS.GWAMOK_CD = #{gwamokCd};
+	</delete>
 	
 	<insert id="fnJipgye" parameterType="map">
 			insert into AA_SEONGJEOK_M
@@ -308,4 +451,24 @@
 			   and A.GWAMOK_CD = B.GWAMOK_CD;
 	</insert>
 	
+	<update id="fnJaechul" parameterType="map">
+			update AA_SEONGJEOK_M SS
+			   set HWAKJEONG_ID = #{inputId},
+			   	   HWAKJEONG_DT = SYSTIMESTAMP,
+			   	   HWAKJEONG_YN = 'Y'
+			 where 1 = 1
+			   and exists(
+			         select *
+			           from AA_HUNRYEON_DAESANG_M HR
+			          where SS.NYEONDO = HR.NYEONDO
+			            and SS.GWAJEONG_GB = HR.GWAJEONG_GB
+			            and SS.CHASU = HR.CHASU
+			            and SS.HAKBEON = HR.HAKBEON
+			            and HR.PS_DAEDAE = #{s_psDaedae})
+			   and SS.NYEONDO = #{nyeondo}
+			   and SS.GWAJEONG_GB = #{gwajeongGb}
+			   and SS.CHASU = #{chasu}
+			   and SS.GWAMOK_CD = #{gwamokCd}
+			   ;
+	</update>
 </mapper>
