@@ -27,7 +27,7 @@ public class SchoolInqueryResultController{
 	private CommonService commonService;
 	
 	// 학군사관 적부심의 
-	@RequestMapping(value ="/commissioned/commissioned/school/inqueryResult.do")
+	@RequestMapping(value ="/commissioned/commissioned/school/schoolInqueryResult.do")
 	public String SchoolInqueryResultController(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
 		// 사용자권한 처리
 		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
@@ -42,6 +42,6 @@ public class SchoolInqueryResultController{
 		// 메뉴정보
 		model.addAttribute("menuInfo", CommonUtil.convertMapToJson( paramMap.getMap() ));
 		
-        return "commissioned/commissioned/school/inqueryResult";
+        return "commissioned/commissioned/school/schoolInqueryResult";
     }
 }

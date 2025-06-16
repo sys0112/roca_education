@@ -27,7 +27,7 @@ public class SchoolPeopleController {
 	private CommonService commonService;
 	
 	// 학군사관 적부심의 
-	@RequestMapping(value ="/commissioned/commissioned/school/people.do")
+	@RequestMapping(value ="/commissioned/commissioned/school/schoolPeople.do")
 	public String SchoolPeopleController(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
 		// 사용자권한 처리
 		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
@@ -42,6 +42,6 @@ public class SchoolPeopleController {
 		// 메뉴정보
 		model.addAttribute("menuInfo", CommonUtil.convertMapToJson( paramMap.getMap() ));
 		
-        return "commissioned/commissioned/school/people";
+        return "commissioned/commissioned/school/schoolPeople";
     }
 }

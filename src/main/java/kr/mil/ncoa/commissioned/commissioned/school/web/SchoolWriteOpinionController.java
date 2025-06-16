@@ -27,7 +27,7 @@ public class SchoolWriteOpinionController{
 	private CommonService commonService;
 	
 	// 학군사관 적부심의 
-	@RequestMapping(value ="/commissioned/commissioned/school/writeOpinion.do")
+	@RequestMapping(value ="/commissioned/commissioned/school/schoolWriteOpinion.do")
 	public String SchoolWriteOpinionController(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
 		// 사용자권한 처리
 		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
@@ -42,6 +42,6 @@ public class SchoolWriteOpinionController{
 		// 메뉴정보
 		model.addAttribute("menuInfo", CommonUtil.convertMapToJson( paramMap.getMap() ));
 		
-        return "commissioned/commissioned/school/writeOpinion";
+        return "commissioned/commissioned/school/schoolWriteOpinion";
     }
 }
