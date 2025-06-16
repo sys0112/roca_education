@@ -138,45 +138,7 @@ public class SubmitService {
 			return resultMap;
 		}
 		
-		// fnJipgye 가져오기
-		public ReturnHashMap fnJipgye(ParamMap paramMap) {
-			ReturnHashMap resultMap = new ReturnHashMap();
-			
-			int resultCount = 0;
-			
-			try {
-				// 사용자 IP
-				String updateIp = EgovHttpRequestHelper.getRequestIp();
-		        // 사용자 ID
-		        String inputId = SessionUtil.getUserId();
-		        String updateId = SessionUtil.getUserId();
-		        // 수정 URI
-		        String updatePg = EgovHttpRequestHelper.getRequestURI();
-
-		        
-				//System.out.println("📦 sendRegisterSubject paramMap2: " + paramMap);
-
-		        // ParamMap에 값 추가
-		        paramMap.put("updateIp", updateIp);
-		        paramMap.put("inputId", inputId);
-		        paramMap.put("updateId", updateId);
-		        paramMap.put("updatePg", updatePg);
-				
-				// 전송 처리
-				resultCount = commonDao.insert(SQLNAMESPACE, "fnJipgye", paramMap);
-				if (resultCount > -1) {
-					resultMap.put("resultCode", "0");
-					resultMap.put("resultMsg" , "제출 되었습니다.");
-				} else {
-					resultMap.put("resultCode", "-1");
-					resultMap.put("resultMsg" , "제출에 실패하였습니다.");
-				}
-			} catch (Exception e) {
-				log.info("insertAnnouncement error!");
-			}
-
-			return resultMap;
-		}
+		
 		
 		// LIST3 가져오기
 		public ReturnHashMap selectSubmitList3(ParamMap paramMap) {
@@ -209,4 +171,51 @@ public class SubmitService {
 			return resultMap;
 		}
 
+		// fnJipgye 가져오기
+		public ReturnHashMap fnJipgye(ParamMap paramMap) {
+			ReturnHashMap resultMap = new ReturnHashMap();
+			
+			int resultCount = 0;
+			
+			try {
+				// 사용자 IP
+				String updateIp = EgovHttpRequestHelper.getRequestIp();
+		        // 사용자 ID
+		        String inputId = SessionUtil.getUserId();
+		        String updateId = SessionUtil.getUserId();
+		        // 수정 URI
+		        String updatePg = EgovHttpRequestHelper.getRequestURI();
+
+		        
+				//System.out.println("📦 sendRegisterSubject paramMap2: " + paramMap);
+
+		        // ParamMap에 값 추가
+		        paramMap.put("updateIp", updateIp);
+		        paramMap.put("inputId", inputId);
+		        paramMap.put("updateId", updateId);
+		        paramMap.put("updatePg", updatePg);
+		        
+		        paramMap.put("nyeondo", paramMap.get("item[nyeondo]"));
+				paramMap.put("chasu", paramMap.get("item[chasu]"));
+				paramMap.put("gwajeongGb", paramMap.get("item[gwajeongGb]"));
+				paramMap.put("gwamokCd", paramMap.get("item[gwamokCd]"));
+				
+				commonDao.delete(SQLNAMESPACE, "deleteJipgye", paramMap);
+				
+				// 전송 처리
+				resultCount = commonDao.insert(SQLNAMESPACE, "fnJipgye", paramMap);
+				if (resultCount > -1) {
+					resultMap.put("resultCode", "0");
+					resultMap.put("resultMsg" , "과목성적 집계가 완료되었습니다.");
+				} else {
+					resultMap.put("resultCode", "-1");
+					resultMap.put("resultMsg" , "제출에 실패하였습니다.");
+				}
+			} catch (Exception e) {
+				log.info("insertAnnouncement error!");
+			}
+
+			return resultMap;
+		}
+				
 }

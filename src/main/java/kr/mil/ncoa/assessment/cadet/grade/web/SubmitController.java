@@ -135,6 +135,8 @@ public class SubmitController {
 	}
 	
 	
+	
+	
 	@RequestMapping(value ="/assessment/cadet/grade/submit/fnJipgye.do")
 	public @ResponseBody ReturnHashMap fnJipgye(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();

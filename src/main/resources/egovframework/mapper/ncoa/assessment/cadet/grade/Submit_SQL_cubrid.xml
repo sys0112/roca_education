@@ -211,8 +211,39 @@
 	</select>
 	
 	
+	<select id="selectJipgyeTarget" parameterType="map" resultType="egovMap">
+			select count(*)
+			  from AA_SEONGJEOK_M SS,
+			  	   AA_HUNRYEON_DAESANG_M HR
+			 where 1 = 1
+			   and SS.NYEONDO = HR.NYEONDO
+			   and SS.GWAJEONG_GB = HR.GWAJEONG_GB
+			   and SS.CHASU = HR.CHASU
+			   and SS.HAKBEON = HR.HAKBEON
+			   and SS.NYEONDO = #{nyeondo}
+			   and SS.GWAJEONG_GB = #{gwajeongGb}
+			   and SS.CHASU = #{chasu}
+			   and SS.GWAMOK_CD = #{gwamokCd}
+			   and HR.HAKGUNDAN_CD_SUB = #{s_psDaedae};
 	
+	</select>
 	
+	<delete id="deleteJipgye" parameterType="map">
+			delete from AA_SEONGJEOK_M SS
+			 where 1 = 1
+			   and exists(
+			         select *
+			           from AA_HUNRYEON_DAESANG_M HR
+			          where SS.NYEONDO = HR.NYEONDO
+			            and SS.GWAJEONG_GB = HR.GWAJEONG_GB
+			            and SS.CHASU = HR.CHASU
+			            and SS.HAKBEON = HR.HAKBEON
+			            and HR.HAKGUNDAN_CD_SUB = #{s_psDaedae})
+			   and SS.NYEONDO = #{nyeondo}
+			   and SS.GWAJEONG_GB = #{gwajeongGb}
+			   and SS.CHASU = #{chasu}
+			   and SS.GWAMOK_CD = #{gwamokCd};
+	</delete>
 	
 	<insert id="fnJipgye" parameterType="map">
 			insert into AA_SEONGJEOK_M
