@@ -251,7 +251,7 @@ $(document).ready(function() {
 	});
 	// 최종제출
 	$('#assessmentSubmit').find("#btnSave02").on("click", function() {
-		assessmentSubmit.dataSave02();
+		assessmentSubmit.fnJaechul();
 	});
 	// 과목명
 	$('#assessmentSubmit').find("#btnGwamokSelect").on("click", function() {
@@ -684,6 +684,8 @@ var assessmentSubmit = {
 		assessmentSubmit.grid03.onSelectedRowsChanged.subscribe(function (e, args) {
 			var item = assessmentSubmit.dataView03.getItem(args.rows[0]);
 			
+			assessmentSubmit.jaechul = item;
+			
 		});
 	},
 	
@@ -954,9 +956,61 @@ var assessmentSubmit = {
 	
 	
 	//최종제출
-	fnJipgye : function() {
-
+	fnJaechul : function() {
+		var item = assessmentSubmit.jaechul;
+		var item1 = assessmentSubmit.selectedItem;
+		
+		// 처리결과
+		if (item == null || item === "") {
+				warningModal.show("확인", "확정 할 내역이 없습니다.");
+			
+			return false;
+		}
+		
+		console.log(item, "tete");
+		if (String(V_CHK.hunryeonGwajeong).substring(0, 1) === '2') {
+			//SEL_CHK = 'H'
+			
+		} else {
+			//SEL_CHK = 'D'
+			var ajaxOption = {
+					url : contextRoot + "/assessment/cadet/grade/submit/fnJaechul.do",
+					data : {
+						item1,
+						s_psDaedae: $('#assessmentSubmit').find("#s_psDaedae").val(),
+					},
+					success : assessmentSubmit.fnJaechulCallback
+				};
+				ajaxRequest(ajaxOption);
+				
+			
+		}
+		
 	},
+	
+	
+	fnJaechulCallback : function(responseData, resultList) {
+		
+		console.log("fnJaechulCallback");
+		
+		
+		
+		try {
+	        if (responseData.resultCode == "0") {
+	            alertModal.show("확인", responseData.resultMsg);
+	        } else {
+	            dangerModal.show("확인", responseData.resultMsg);
+	        }
+	    } catch (error) {
+	    	console.error("저장 실패:", error);
+            dangerModal.show("오류", "저장 중 오류가 발생했습니다.");
+	    }
+		
+		// 변경사항 반영
+		var data = [];
+		//if (!assessmentSubmit.checkValid01(data)) return;
+	},
+	
 	
 	
 	
