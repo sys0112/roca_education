@@ -268,9 +268,9 @@ $(document).ready(function() {
 	assessmentSubmit.selectList01();
 });
 
-let SEL_CHK = "";
-let V_CHK = "";
-let V_CNT = 0;
+//let SEL_CHK = "";
+//let V_CHK = "";
+//let V_CNT = 0;
 
 //==================================================
 // 페이지 인스턴스 변수 설정
