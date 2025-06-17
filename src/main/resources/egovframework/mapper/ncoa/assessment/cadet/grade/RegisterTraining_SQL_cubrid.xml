@@ -505,4 +505,160 @@
 		</foreach>
 	</update>
 	
+	<select id="selectCtn" parameterType="map" resultType="int">
+		select count(*)
+			  from AA_SUGANG_M SS, AA_HUNRYEON_DAESANG_M HR, DC_HAKJEOK_M HJ
+			 where 1 = 1
+			   and SS.HAKBEON = HJ.HAKBEON
+			 <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(g_nyeondo)">
+				and SS.NYEONDO = #{g_nyeondo}
+			</if>
+			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(g_gwajeongGb)">
+				and SS.GWAJEONG_GB = #{g_gwajeongGb}
+			</if>
+			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(g_chasu)">
+				and SS.CHASU = #{g_chasu}
+			</if>
+			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(g_gwamokCd)">
+				and SS.GWAMOK_CD = #{g_gwamokCd}
+			</if>
+			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(g_gwajeCd)">
+				and SS.GWAJE_CD = #{g_gwajeCd}
+			</if>
+			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(g_sebuGwajeCd)">
+				and SS.SEBU_GWAJE_CD = #{g_sebuGwajeCd}
+			</if>
+			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(g_dae)">
+				and HR.PS_DAEDAE = #{g_dae}
+			</if>
+			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(g_jung)">
+				and HR.PS_JUNGDAE like #{g_jung}
+			</if>
+			   and ((exists (select *
+							  from AA_GWAJE_GYOGWAN_M Z
+							 where 1 = 1
+							   and Z.NYEONDO = SS.NYEONDO
+							   and Z.GWAJEONG_GB = SS.GWAJEONG_GB
+							   and Z.CHASU = SS.CHASU
+							   and Z.GWAMOK_CD = SS.GWAMOK_CD
+							   and case when substr(Z.SODAE_CD, 3, 6) = '000000' then substr(HR.PS_JUNGDAE, 1, 4) else substr(SODAE_CD, 1, 4) end || '0000' = HR.PS_JUNGDAE
+							   and decode(Z.GWAJE_CD, '00', #{g_gwajeCd}, Z.GWAJE_CD) = #{g_gwajeCd}
+							   and decode(Z.SEBU_GWAJE_CD, '00000', #{g_sebuGwajeCd}, Z.SEBU_GWAJE_CD) = #{g_sebuGwajeCd}
+							   and Z.USER_ID = #{g_gyogwan}) and #{g_gyogwan} <![CDATA[ <> ]]> '') or 1 = 1)
+			 <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(g_sodae)">
+				and HR.PS_SODAE like #{g_sodae}
+			</if>
+				and ((exists (select *
+							  from AA_GWAJE_GYOGWAN_M Z
+							 where 1 = 1
+							   and Z.NYEONDO = SS.NYEONDO
+							   and Z.GWAJEONG_GB = SS.GWAJEONG_GB
+							   and Z.CHASU = SS.CHASU
+							   and Z.GWAMOK_CD = SS.GWAMOK_CD
+							   and case when substr(Z.SODAE_CD, 5, 4) = '0000' then substr(HR.PS_SODAE, 1, 6) else substr(SODAE_CD, 1, 6) end || '00' = HR.PS_SODAE
+							   and decode(Z.GWAJE_CD, '00', #{g_gwajeCd}, Z.GWAJE_CD) = #{g_gwajeCd}
+							   and decode(Z.SEBU_GWAJE_CD, '00000', #{g_sebuGwajeCd}, Z.SEBU_GWAJE_CD) = #{g_sebuGwajeCd}
+							   and Z.USER_ID = #{g_gyogwan}) and #{g_gyogwan} <![CDATA[ <> ]]> '') or 1 = 1)
+			   and SS.NYEONDO = HR.NYEONDO
+			   and SS.GWAJEONG_GB = HR.GWAJEONG_GB
+			   and SS.CHASU = HR.CHASU
+			   and SS.HAKBEON = HR.HAKBEON
+			   and HR.IPGYO_YN = 'Y'
+			   and HR.IPGYO_SANGTAE in ('10', '99')
+			   and (nvl(SS.HWANSAN_JEOMSU, 0) <![CDATA[ <= ]]> 0 and nvl(SS.RANK_CD, '') = '')
+			   and nvl(SS.YEOLOE_YN, 'N') <![CDATA[ <> ]]> 'Y';
+	</select>
+	
+	<update id="JeomsuJechul" parameterType="map">
+		update AA_SUGANG_M A
+		   set HWAKJEONG_ID = #{updateId},
+		   	   HWAKJEONG_DT = SYSTIMESTAMP,
+		   	   HWAKJEONG_YN = 'Y',
+		   	   GS_START_DT = #{s_sdate},
+		   	   GS_END_DT = #{s_edate},
+	   	       UPDATE_ID = #{updateId},
+			   UPDATE_DT = SYSTIMESTAMP,
+			   UPDATE_PG = #{updatePg},
+			   UPDATE_IP = #{updateIp}
+	 where
+	 	    <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(g_nyeondo)">
+				A.NYEONDO = #{g_nyeondo}
+			</if>
+			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(g_gwajeongGb)">
+				and A.GWAJEONG_GB = #{g_gwajeongGb}
+			</if>
+			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(g_chasu)">
+				and A.CHASU = #{g_chasu}
+			</if>
+			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(g_gwamokCd)">
+				and A.GWAMOK_CD = #{g_gwamokCd}
+			</if>
+			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(g_gwajeCd)">
+				and A.GWAJE_CD = #{g_gwajeCd}
+			</if>
+			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(g_sebuGwajeCd)">
+				and A.SEBU_GWAJE_CD = #{g_sebuGwajeCd}
+			</if>
+		   and A.HAKBEON in (SELECT HAKBEON
+		   					   FROM AA_HUNRYEON_DAESANG_M HR
+		   					   where
+		   					    <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(g_nyeondo)">
+									HR.NYEONDO = #{g_nyeondo}
+								</if>
+								<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(g_gwajeongGb)">
+									and HR.GWAJEONG_GB = #{g_gwajeongGb}
+								</if>
+								<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(g_chasu)">
+									and HR.CHASU = #{g_chasu}
+								</if>
+		   					    and HR.IPGYO_YN = 'Y'
+		   					    and HR.IPGYO_SANGTAE in ('10', '99')
+		   					    <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(g_dae)">
+									and HR.PS_DAEDAE = #{g_dae}
+								</if>
+								<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(g_jung)">
+									and HR.PS_JUNGDAE like #{g_jung}
+								</if>
+							    and ((exists (select *
+											  from AA_GWAJE_GYOGWAN_M Z
+											 where 1 = 1
+											<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(g_nyeondo)">
+												and Z.NYEONDO = #{g_nyeondo}
+											</if>
+											<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(g_gwajeongGb)">
+												and Z.GWAJEONG_GB = #{g_gwajeongGb}
+											</if>
+											<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(g_chasu)">
+												and Z.CHASU = #{g_chasu}
+											</if>
+											<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(g_gwamokCd)">
+												and Z.GWAMOK_CD = #{g_gwamokCd}
+											</if>
+											   and case when substr(Z.SODAE_CD, 3, 6) = '000000' then substr(HR.PS_JUNGDAE, 1, 4) else substr(SODAE_CD, 1, 4) end || '0000' = HR.PS_JUNGDAE
+											   and decode(Z.GWAJE_CD, '00', #{g_gwajeCd}, Z.GWAJE_CD) = #{g_gwajeCd}
+											   and decode(Z.SEBU_GWAJE_CD, '00000', #{g_sebuGwajeCd}, Z.SEBU_GWAJE_CD) = #{g_sebuGwajeCd}
+											   and Z.USER_ID = #{g_gyogwan}) and #{g_gyogwan} <![CDATA[ <> ]]> '') or 1 = 1)
+							 <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(g_sodae)">
+								and HR.PS_SODAE like #{g_sodae}
+							</if>
+								 and ((exists (select *
+											  from AA_GWAJE_GYOGWAN_M Z
+											 where 1 = 1
+											   <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(g_nyeondo)">
+												and Z.NYEONDO = #{g_nyeondo}
+											</if>
+											<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(g_gwajeongGb)">
+												and Z.GWAJEONG_GB = #{g_gwajeongGb}
+											</if>
+											<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(g_chasu)">
+												and Z.CHASU = #{g_chasu}
+											</if>
+											<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(g_gwamokCd)">
+												and Z.GWAMOK_CD = #{g_gwamokCd}
+											</if>
+											   and case when substr(Z.SODAE_CD, 5, 4) = '0000' then substr(HR.PS_SODAE, 1, 6) else substr(SODAE_CD, 1, 6) end || '00' = HR.PS_SODAE
+											   and decode(Z.GWAJE_CD, '00', #{g_gwajeCd}, Z.GWAJE_CD) = #{g_gwajeCd}
+											   and decode(Z.SEBU_GWAJE_CD, '00000', #{g_sebuGwajeCd}, Z.SEBU_GWAJE_CD) = #{g_sebuGwajeCd}
+											   and Z.USER_ID = #{g_gyogwan}) and #{g_gyogwan} <![CDATA[ <> ]]> '') or 1 = 1));
+	</update>
 </mapper>

@@ -11,6 +11,9 @@
 	<fmt:formatDate value="${now}" pattern="yyyy-MM-dd" />
 </c:set>
 
+<!-- 평가 과목, 과제, 세부과제 복사 모달 -->
+<jsp:include page="./popup/submitRegisterTraining.jsp" />
+
 <div class="page-content gap-2" id="assessmentRegisterTraining"
 	style="padding: 0.25rem 3px 3px 3px">
 	<!--breadcrumb-->
@@ -368,7 +371,7 @@ $(document).ready(function() {
 		});
 	});
 	
-	// 조회
+	// 조회 
 	$('#assessmentRegisterTraining').find("#btnSelect01").on("click", function() {
 		assessmentRegisterTraining.selectList01();
 	});
@@ -381,7 +384,9 @@ $(document).ready(function() {
 	$('#assessmentRegisterTraining').find("#btnDelete02").on("click", function() {
 		assessmentRegisterTraining.dataDelete02();
 	});
-	
+	$('#assessmentRegisterTraining').find("#btnPublic02").on("click", function() {
+		assessmentRegisterTraining.public02();
+	});
 });
 //==================================================
 //페이지 인스턴스 변수 설정
@@ -846,7 +851,7 @@ var assessmentRegisterTraining = {
 			assessmentRegisterTraining.initGrid01();
 			
 			assessmentRegisterTraining.data01 = resultList;
-			
+			console.log("resultList2 : ",resultList);
 			// stat, id, No. 설정
 			for (var i = 0; i < assessmentRegisterTraining.data01.length; i++){
 				assessmentRegisterTraining.data01[i].stat 	= "R";
@@ -958,7 +963,7 @@ var assessmentRegisterTraining = {
 		},
 		selectListCallback03 : function(responseData, resultList) {
 			
-var activeRow01 = assessmentRegisterTraining.grid01.activeRow;
+			var activeRow01 = assessmentRegisterTraining.grid01.activeRow;
 			
 			const item = assessmentRegisterTraining.grid01.data.items[activeRow01]
 			
@@ -1210,6 +1215,42 @@ var activeRow01 = assessmentRegisterTraining.grid01.activeRow;
 				
 				closeModalPopup("searchSubjectModal");
 			});
+		},
+		
+		//---------------------------------------------------
+		// 공개
+		//---------------------------------------------------
+		public02: async function () {
+			// 변경사항 반영
+			assessmentRegisterTraining.grid01.getEditController().commitCurrentEdit();
+			// 그리드01 현재 Row
+			var activeRow01 = assessmentRegisterTraining.grid01.activeRow;
+			var item = assessmentRegisterTraining.grid01.data.items[activeRow01];
+			console.log("item",item);
+			if (item == null || item === undefined) {
+				warningModal.show("확인", "평가과목 목록이 없습니다.");
+				return;
+			}
+		    // 모달 열면서 값 세팅
+		    submitRegisterTrainingModal.setParamItem({ 
+		        g_year			: item.nyeondo,
+		        g_gwajeongGb	: item.gwajeongGb,
+		        g_chasu			: item.chasu,
+		        g_gwamokCd		: item.gwamokCd,
+		        g_gwamokNm		: item.gwamokNm,
+		        g_gwajeCd		: item.gwajeCd,
+		        g_gwajeNm		: item.gwajeNm,
+		        g_sebuGwajeCd	: item.sebuGwajeCd,
+		        g_sebuGwajeNm	: item.sebuGwajeNm,
+		        g_gyogwan		: item.s_userId,
+		        g_adminYn		: "${LoginUserVO.assessmentAdminYn}"
+		    });
+		
+		    await openModalPopup("submitRegisterTrainingModal");
+		    
+		    setTimeout(() => {
+		        $('#submitRegisterTrainingModal').modal('show'); // 강제 show
+		    }, 100);
 		},
 }
 </script>

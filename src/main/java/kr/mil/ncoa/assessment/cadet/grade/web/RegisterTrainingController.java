@@ -205,4 +205,36 @@ public class RegisterTrainingController {
 
 		return resultMap;
 	}
+	//  
+	@RequestMapping(value ="/assessment/cadet/grade/registerTraining/checkCnt.do")
+	public @ResponseBody ReturnHashMap checkCnt(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = registerTrainingService.checkCnt(paramMap);
+		
+		return resultMap;
+	}
+	
+	@RequestMapping(value ="/assessment/cadet/grade/registerTraining/JeomsuJechul.do")
+	public @ResponseBody ReturnHashMap JeomsuJechul(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = registerTrainingService.JeomsuJechul(paramMap);
+		
+		return resultMap;
+	}
 }
