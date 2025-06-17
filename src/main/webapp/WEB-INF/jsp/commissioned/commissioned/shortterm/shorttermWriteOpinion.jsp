@@ -94,9 +94,11 @@
 							<div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
 							<div class="ms-1">임관적부심의 대상자</div>
 						</div>
+						<!-- 
 						<div class="col-sm-auto">
 							<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnGigan02"><i class="bx bx-check-square"></i>기간설정</button>
-						</div>
+						</div> 
+						-->
 						<div class="col-sm text-end" id="rowCnt01">총 0 건</div>
 					</div>
 					<div class="row align-items-center mb-2">

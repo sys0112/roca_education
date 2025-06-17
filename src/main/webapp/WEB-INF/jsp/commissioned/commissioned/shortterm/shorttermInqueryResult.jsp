@@ -49,28 +49,6 @@
 						</div>
 					</div>
 				</div>
-				<!-- 아랫줄 -->
-				<div class="d-flex flex-row align-items-center flex-wrap gap-5 w-100">
-					<div class="col-4 d-flex gap-2">
-					 	<div class="col-md-auto">
-					 		<div class="d-flex align-items-center gap-2 flex-fill">
-						        <label class="form-label mb-1">제출여부</label><br />
-						        <div class="form-check form-check-inline">
-						          <input class="form-check-input" type="radio" name="s_jechulYn" id="s_jechulYn_ALL"  value="" checked />
-						          <label class="form-check-label" for="s_jechulYn_ALL">전체</label>
-						        </div>
-						        <div class="form-check form-check-inline">
-						          <input class="form-check-input" type="radio" name="s_jechulYn" id="s_jechulYn_Y" value="Y" />
-						          <label class="form-check-label" for="s_jechulYn_Y">제출</label>
-						        </div>
-						        <div class="form-check form-check-inline">
-						          <input class="form-check-input" type="radio" name="s_jechulYn" id="s_jechulYn_N" value="N" />
-						          <label class="form-check-label" for="s_jechulYn_N">미제출</label>
-						        </div>
-						    </div>
-				      	</div>
-					</div>
-				</div>
 			</div>
 			<!-- 조회 버튼 영역 -->
 			<div class="d-flex align-items-start">
@@ -91,9 +69,11 @@
 							<div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
 							<div class="ms-1">학군사관 임관 적부 심의 대상자</div>
 						</div>
+						<!-- 
 						<div class="col-sm-auto">
 							<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnGigan02"><i class="bx bx-check-square"></i>기간설정</button>
-						</div>
+						</div> 
+						-->
 						<div class="col-sm text-end" id="rowCnt01">총 0 건</div>
 					</div>
 					<div class="row align-items-center mb-2">
