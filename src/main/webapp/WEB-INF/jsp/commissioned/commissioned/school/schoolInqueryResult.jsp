@@ -55,7 +55,7 @@
 						<input type="text" class="form-control form-control-sm" name="s_kname" id="s_kname" placeholder="후보생 이름" title="후보생 이름" readonly disabled tabindex="-1">
 					</div>
 					
-					<select class="form-select form-select-sm col-3" name="s_gwonyeok_gb" id="s_gwonyeok_gb" placeholder="학군단 구분"  title="학군단 구분"></select>
+					<select class="form-select form-select-sm" name="s_gwonyeok_gb" id="s_gwonyeok_gb" placeholder="학군단 구분"  title="학군단 구분"></select>
 				</div>
 			</div>
 			<!-- 조회 버튼 영역 -->

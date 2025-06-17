@@ -34,30 +34,41 @@
 			<div class="d-flex flex-column align-items-left gap-2">
 				<!-- 윗줄 -->
 				<div class="d-flex flex-column gap-2 w-80">
-					<div
-						class="d-flex flex-row align-items-center flex-wrap gap-2 w-100">
+					<div class="d-flex flex-row align-items-center flex-wrap gap-5 w-100">
 						<div class="col-4 d-flex gap-2">
 							<input type="number" size="4" maxlength="4" value="${SYSDATE.substring(0, 4)}" class="form-control form-control-sm text-center" name="s_year" id="s_year" title="연도 입력" />
 							<select class="form-select form-select-sm" name="s_gwajeongGb" id="s_gwajeongGb" title="과정구분 선택">
 							</select>
 						</div>
-						<div class="d-flex align-items-center gap-2 flex-fill">
-							<select class="form-select form-select-sm" name="s_hakgundanCd" id="s_hakgundanCd" placeholder="학군단"  title="학군단 선택"></select>
+						<div class="d-flex flex-row col-4 flex-fill gap-2">
+							<input type="text" class="form-control form-control-sm" name="s_sagwanNo" id="s_sagwanNo" placeholder="후보생 번호" title="후보생 번호">
+							<button type="button" class="btn btn-sm btn-outline-primary" id="s_btnSearchCadet">
+								<i class="bx bx-search"></i>
+							</button>
+							<input type="text" class="form-control form-control-sm" name="s_kname" id="s_kname" placeholder="후보생 이름" title="후보생 이름" readonly disabled tabindex="-1">
 						</div>
 					</div>
 				</div>
 				<!-- 아랫줄 -->
-				<div
-					class="d-flex flex-row align-items-center flex-wrap gap-2 w-100">
+				<div class="d-flex flex-row align-items-center flex-wrap gap-5 w-100">
 					<div class="col-4 d-flex gap-2">
-						
-					</div>
-					<div class="d-flex flex-row col-4 flex-fill gap-2">
-						<input type="text" class="form-control form-control-sm" name="s_sagwanNo" id="s_sagwanNo" placeholder="후보생 번호" title="후보생 번호">
-						<button type="button" class="btn btn-sm btn-outline-primary" id="s_btnSearchCadet">
-							<i class="bx bx-search"></i>
-						</button>
-						<input type="text" class="form-control form-control-sm" name="s_kname" id="s_kname" placeholder="후보생 이름" title="후보생 이름" readonly disabled tabindex="-1">
+					 	<div class="col-md-auto">
+					 		<div class="d-flex align-items-center gap-2 flex-fill">
+						        <label class="form-label mb-1">제출여부</label><br />
+						        <div class="form-check form-check-inline">
+						          <input class="form-check-input" type="radio" name="s_jechulYn" id="s_jechulYn_ALL"  value="" checked />
+						          <label class="form-check-label" for="s_jechulYn_ALL">전체</label>
+						        </div>
+						        <div class="form-check form-check-inline">
+						          <input class="form-check-input" type="radio" name="s_jechulYn" id="s_jechulYn_Y" value="Y" />
+						          <label class="form-check-label" for="s_jechulYn_Y">제출</label>
+						        </div>
+						        <div class="form-check form-check-inline">
+						          <input class="form-check-input" type="radio" name="s_jechulYn" id="s_jechulYn_N" value="N" />
+						          <label class="form-check-label" for="s_jechulYn_N">미제출</label>
+						        </div>
+						    </div>
+				      	</div>
 					</div>
 				</div>
 			</div>

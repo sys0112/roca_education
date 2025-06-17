@@ -29,32 +29,20 @@
 
 	<!-- 검색 영역 -->
 	<div class="card mb-1">
-		<div class="card-body d-flex flex-row gap-4" style="padding: 8px;">
+		<div class="card-body d-flex flex-row gap-5" style="padding: 8px;">
 			<!-- 좌측 -->
-			<div class="d-flex flex-column align-items-left gap-2">
-				<!-- 윗줄 -->
+			<div class="d-flex flex-column align-items-left gap-5">
 				<div class="d-flex flex-row align-items-center flex-wrap gap-2 w-100">
-					<div class="col-2 d-flex gap-2">
+					<div class="col-3 d-flex gap-2">
 						<input type="number" size="4" maxlength="4" value="${SYSDATE.substring(0, 4)}" class="form-control form-control-sm text-center" name="s_year" id="s_year" title="연도 입력" />
 					</div>
-					<div class="col-2 d-flex gap-2">
+					<div class="col-3 d-flex gap-2">
 						<select class="form-select form-select-sm" name="s_gwajeongGb" id="s_gwajeongGb" title="과정구분 선택">
 						</select>
 					</div>
-					<div class="col-2 d-flex gap-2">
-						<select class="form-select form-select-sm" name="s_hakgundanCd" id="s_hakgundanCd" placeholder="학군단"  title="학군단 선택"></select>
+					<div class="d-flex flex-row col-3 gap-2">
+						<input type="text" class="form-control form-control-sm" name="s_kname" id="s_kname" placeholder="성명" title="성명">
 					</div>
-					<div class="d-flex flex-row col-4 flex-fill gap-2">
-						<input type="text" class="form-control form-control-sm" name="s_sagwanNo" id="s_sagwanNo" placeholder="후보생 번호" title="후보생 번호">
-						<button type="button" class="btn btn-sm btn-outline-primary" id="s_btnSearchCadet">
-							<i class="bx bx-search"></i>
-						</button>
-						<input type="text" class="form-control form-control-sm" name="s_kname" id="s_kname" placeholder="후보생 이름" title="후보생 이름" readonly disabled tabindex="-1">
-					</div>
-				</div>
-				<!-- 아랫줄 -->
-				<div class="d-flex flex-row align-items-center flex-wrap gap-2 w-100">
-				
 				</div>
 			</div>
 			<!-- 조회 버튼 영역 -->
