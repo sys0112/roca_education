@@ -637,7 +637,13 @@
 											   and case when substr(Z.SODAE_CD, 3, 6) = '000000' then substr(HR.PS_JUNGDAE, 1, 4) else substr(SODAE_CD, 1, 4) end || '0000' = HR.PS_JUNGDAE
 											   and decode(Z.GWAJE_CD, '00', #{g_gwajeCd}, Z.GWAJE_CD) = #{g_gwajeCd}
 											   and decode(Z.SEBU_GWAJE_CD, '00000', #{g_sebuGwajeCd}, Z.SEBU_GWAJE_CD) = #{g_sebuGwajeCd}
-											   and Z.USER_ID = #{g_gyogwan}) and #{g_gyogwan} <![CDATA[ <> ]]> '') or 1 = 1)
+									   		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(g_gyogwan)">
+											   and Z.USER_ID = #{g_gyogwan}
+											</if>)
+											<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(g_gyogwan)">
+											   and #{g_gyogwan} <![CDATA[ <> ]]> ''
+											</if>
+											 ) or 1 = 1)
 							 <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(g_sodae)">
 								and HR.PS_SODAE like #{g_sodae}
 							</if>
@@ -659,6 +665,25 @@
 											   and case when substr(Z.SODAE_CD, 5, 4) = '0000' then substr(HR.PS_SODAE, 1, 6) else substr(SODAE_CD, 1, 6) end || '00' = HR.PS_SODAE
 											   and decode(Z.GWAJE_CD, '00', #{g_gwajeCd}, Z.GWAJE_CD) = #{g_gwajeCd}
 											   and decode(Z.SEBU_GWAJE_CD, '00000', #{g_sebuGwajeCd}, Z.SEBU_GWAJE_CD) = #{g_sebuGwajeCd}
-											   and Z.USER_ID = #{g_gyogwan}) and #{g_gyogwan} <![CDATA[ <> ]]> '') or 1 = 1));
+										   <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(g_gyogwan)">
+											   and Z.USER_ID = #{g_gyogwan}
+										   </if>)
+										    <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(g_gyogwan)">
+											   and #{g_gyogwan} <![CDATA[ <> ]]> ''
+										   </if>
+										    ) or 1 = 1))
 	</update>
+	<select id="selectBaejeomBiyulList" parameterType="map" resultType="egovMap">
+		select BAEJEOM_BIYUL from AA_SEBUGWAJE_RANK_M
+			where 1=1
+			and NYEONDO = #{nyeondo}
+			and GWAJEONG_GB = #{gwajeongGb}
+			and CHASU = #{chasu}
+			and GWAMOK_CD = #{gwamokCd}
+			and GWAJE_CD = #{gwajeCd}
+			and SEBU_GWAJE_CD = #{sebuGwajeCd}
+			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_balue01)">
+				and RANK_CD = #{s_balue01}
+			</if>
+	</select>
 </mapper>

@@ -190,8 +190,10 @@ public class RegisterTrainingService {
 			// 수정 URI
 			paramMap.put("updatePg", EgovHttpRequestHelper.getRequestURI());
 			
-			
-
+			String s_sdate = paramMap.getAsString("s_sdate").replaceAll("-", "");
+			paramMap.put("s_sdate", s_sdate);
+			String s_edate = paramMap.getAsString("s_edate").replaceAll("-", "");
+			paramMap.put("s_edate", s_edate);
 			// 복사 처리
 			resultCount = commonDao.update(SQLNAMESPACE, "JeomsuJechul", paramMap);
 			if (resultCount > -1) {
@@ -209,4 +211,14 @@ public class RegisterTrainingService {
 
 		return resultMap;
 	}
+    //
+    public ReturnHashMap selectBaejeomBiyulList(ParamMap paramMap) {
+        ReturnHashMap resultMap = new ReturnHashMap();
+        
+        List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectBaejeomBiyulList", paramMap);
+
+        resultMap.put("resultList", resultList);
+
+        return resultMap;
+    }
 }
