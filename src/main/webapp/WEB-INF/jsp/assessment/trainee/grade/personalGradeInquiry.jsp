@@ -490,6 +490,19 @@ var assessmentPersonalGradeInquiry = {
 		    console.log("이상없음 버튼 클릭됨");
 		  } else if (action === "APPEAL") {
 		    console.log("이의제기 버튼 클릭됨");
+		    var item = assessmentPersonalGradeInquiry.selectedItem;
+		    console.log(item, "아이템 클릭12");
+		    openModalPopup('searchCadetModal');
+			$("#searchCadetModal").find(".confirm").on("click", function(e) {
+				if (searchCadetModal.setReturnItem()) {
+					var returnItem = searchCadetModal.returnItem;
+					
+					// 과목 코드와 과목명 설정
+					$('#assessmentPersonalGradeInquiry').find("#s_sagwanNo").val(returnItem.sagwanNo);
+					$('#assessmentPersonalGradeInquiry').find("#s_kname").val(returnItem.kname);
+					closeModalPopup('searchCadetModal');
+				}
+			});
 		  } else if (action === "CANCEL") {
 		    console.log("성적확인취소 버튼 클릭됨");
 		  }
