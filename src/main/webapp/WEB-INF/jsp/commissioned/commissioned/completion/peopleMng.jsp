@@ -104,11 +104,12 @@ $(document).ready(function() {
 	    ,callbackFunc : function() {
 	    	// 훈련명 조회
 		    $('#commissionedPeopleMng').find('#s_hunryeonChasu').setCommonCodeList({
-		        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+		        url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
 		        ,valueField  : 'chasu'
-		        ,labelField  : 'hunryeonNm'
+		        ,labelField  : 'gisu'
 		        ,s_year      : $('#commissionedPeopleMng').find("#s_year").val()
 		        ,s_gwajeongGb: $('#commissionedPeopleMng').find("#s_gwajeongGb").val()
+		        ,optionLabel : "기수 선택"
 			});
     	}
 	});
@@ -142,22 +143,24 @@ $(document).ready(function() {
 	$('#commissionedPeopleMng').find("#s_year").on("change", function(e) {
 		// 훈련명 select 설정
 	    $('#commissionedPeopleMng').find('#s_hunryeonChasu').setCommonCodeList({
-	        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+	        url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
 	        ,valueField  : 'chasu'
-	        ,labelField  : 'hunryeonNm'
+	        ,labelField  : 'gisu'
 	        ,s_year      : $('#commissionedPeopleMng').find("#s_year").val()
 	        ,s_gwajeongGb: $('#commissionedPeopleMng').find("#s_gwajeongGb").val()
+	        ,optionLabel : "기수 선택"
 		});
 	});
 	// 검색조건: 과정구분 변경
 	$('#commissionedPeopleMng').find("#s_gwajeongGb").on("change", function(e) {
 		// 훈련명 select 설정
 	    $('#commissionedPeopleMng').find('#s_hunryeonChasu').setCommonCodeList({
-	        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+	        url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
 	        ,valueField  : 'chasu'
-	        ,labelField  : 'hunryeonNm'
+	        ,labelField  : 'gisu'
 	        ,s_year      : $('#commissionedPeopleMng').find("#s_year").val()
 	        ,s_gwajeongGb: $('#commissionedPeopleMng').find("#s_gwajeongGb").val()
+	        ,optionLabel : "기수 선택"
 		});
 	});
 
