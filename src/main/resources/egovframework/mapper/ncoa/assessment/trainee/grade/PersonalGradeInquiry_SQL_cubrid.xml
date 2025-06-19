@@ -255,11 +255,83 @@
 			   and SG.GWAMOK_CD = JJ.GWAMOK_CD(+)
 			   and SG.HAKBEON = JJ.HAKBEON(+)
 			   and nvl(GG.GONGGAE_YN, 'N') = 'Y'
-			   and SG.GS_START_DT <= TO_CHAR(SYSTIMESTAMP, 'YYYYMMDD');
+			   and SG.GS_START_DT <= TO_CHAR(SYSTIMESTAMP, 'YYYYMMDD')
+			   LIMIT 50;
 			]]>
 						
 	</select>
 	
+	
+	<insert id="manageSincheong" parameterType="map">
+			insert into AA_JEONGJEONG_M
+			(
+				NYEONDO, GWAJEONG_GB, CHASU,
+				GWAMOK_CD, GWAJE_CD, SEBU_GWAJE_CD, HAKBEON,
+				UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
+				INPUT_ID, INPUT_DT,
+				SINCHEONG_DT, SINCHEONG_SAYU,
+				JEONGJEONG_GB, JEONGJEONG_NAEYONG,
+				HWAKIN_ID, BEF_JEOMSU, AFT_JEOMSU,
+				BEF_NAEYONG
+			)
+			values
+			(
+				#{nyeondo}, #{gwajeongGb}, #{chasu},
+				#{gwamokCd}, #{gwajeCd}, #{sebuGwajeCd}, #{hakbeon},
+				#{inputId}, SYSTIMESTAMP, #{updatePg}, #{updateIp},
+			    #{inputId}, SYSTIMESTAMP,
+				TO_CHAR(SYSDATE, 'YYYYMMDD'), #{sayu},
+				'01', '',
+				'', case when #{gubun} = 'SB' then 0 else #{hwansanJeomsu} end, 0,
+				case when #{gubun} in ('SB', 'CR', 'HG') then #{rankHwansan} else '' end
+			);
+	</insert>
+	
+	<update id="updateSincheongStatusA" parameterType="map">
+			update AA_SUGANG_M
+				   set HWAKIN_YN = 'Y'
+				 where NYEONDO = #{nyeondo}
+				   and GWAJEONG_GB = #{gwajeongGb}
+				   and CHASU = #{chasu}
+				   and GWAMOK_CD = #{gwamokCd}
+				   and GWAJE_CD = #{gwajeCd}
+				   and SEBU_GWAJE_CD = #{sebuGwajeCd}
+				   and HAKBEON = #{hakbeon}
+				   ;
+	</update>	
+	
+	<update id="updateSincheongStatusB" parameterType="map">
+			update AA_SANGBEOL_GONGGAE_M
+			   set HWAKIN_YN = 'Y',
+			   	   HWAKIN_DT = SYSTIMESTAMP
+			 where NYEONDO = #{nyeondo}
+			   and GWAJEONG_GB = #{gwajeongGb}
+			   and CHASU = #{chasu}
+			   and HAKBEON = #{hakbeon}
+			   ;
+	</update>
+	
+	<update id="updateSincheongStatusC" parameterType="map">
+			update AA_HAENGGUN_M
+			   set HWAKIN_YN = 'Y',
+			   	   HWAKIN_DT = SYSTIMESTAMP
+			 where NYEONDO = #{nyeondo}
+			   and GWAJEONG_GB = #{gwajeongGb}
+			   and CHASU = #{chasu}
+			   and HAKBEON = #{hakbeon}
+			   ;
+	</update>
+	
+	<update id="updateSincheongStatusD" parameterType="map">
+			update AA_CHERYEOK_JIPGYE_M
+			   set HWAKIN_YN = 'Y',
+			   	   HWAKIN_DT = SYSTIMESTAMP
+			 where NYEONDO = #{nyeondo}
+			   and GWAJEONG_GB = #{gwajeongGb}
+			   and CHASU = #{chasu}
+			   and HAKBEON = #{hakbeon}
+			   ;
+	</update>
 
 	
 </mapper>

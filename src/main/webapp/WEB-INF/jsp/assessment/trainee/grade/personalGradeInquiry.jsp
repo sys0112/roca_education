@@ -10,6 +10,9 @@
 	<fmt:formatDate value="${now}" pattern="yyyy-MM-dd"/>
 </c:set>
 
+<!-- 평가 과목, 과제, 세부과제 복사 모달 -->
+<jsp:include page="./popup/objectionTaskManage.jsp" />
+
 <div class="page-content" id="assessmentPersonalGradeInquiry" style="padding: 0.25rem 3px 3px 3px">
 	<!--breadcrumb-->
 	<div class="page-breadcrumb d-none d-sm-flex align-items-center mb-1">
@@ -492,15 +495,19 @@ var assessmentPersonalGradeInquiry = {
 		    console.log("이의제기 버튼 클릭됨");
 		    var item = assessmentPersonalGradeInquiry.selectedItem;
 		    console.log(item, "아이템 클릭12");
-		    openModalPopup('searchCadetModal');
-			$("#searchCadetModal").find(".confirm").on("click", function(e) {
-				if (searchCadetModal.setReturnItem()) {
-					var returnItem = searchCadetModal.returnItem;
+
+		    openModalPopup("objectionTaskManageModal");
+		    
+		    objectionTaskManageModal.setParamItem(item);
+
+			$("#objectionTaskManageModal").find(".confirm").on("click", function(e) {
+				if (objectionTaskManageModal.setReturnItem()) {
+					var returnItem = objectionTaskManageModal.returnItem;
 					
 					// 과목 코드와 과목명 설정
 					$('#assessmentPersonalGradeInquiry').find("#s_sagwanNo").val(returnItem.sagwanNo);
 					$('#assessmentPersonalGradeInquiry').find("#s_kname").val(returnItem.kname);
-					closeModalPopup('searchCadetModal');
+					closeModalPopup('objectionTaskManageModal');
 				}
 			});
 		  } else if (action === "CANCEL") {
