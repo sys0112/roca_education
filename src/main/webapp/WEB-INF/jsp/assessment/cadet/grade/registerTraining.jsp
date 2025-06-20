@@ -352,22 +352,24 @@ $(document).ready(function() {
 	$('#assessmentRegisterTraining').find("#s_year").on("change", function(e) {
 		// 훈련명 select 설정
 	    $('#assessmentRegisterTraining').find('#s_hunryeonChasu').setCommonCodeList({
-	        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+	    	url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
 	        ,valueField  : 'chasu'
-	        ,labelField  : 'hunryeonNm'
+	        ,labelField  : 'gisu'
 	        ,s_year      : $('#assessmentRegisterTraining').find("#s_year").val()
 	        ,s_gwajeongGb: $('#assessmentRegisterTraining').find("#s_gwajeongGb").val()
+	        ,optionLabel : "기수 선택"
 		});
 	});
 	// 검색조건: 과정구분 변경
 	$('#assessmentRegisterTraining').find("#s_gwajeongGb").on("change", function(e) {
 		// 훈련명 select 설정
 	    $('#assessmentRegisterTraining').find('#s_hunryeonChasu').setCommonCodeList({
-	        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+	    	url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
 	        ,valueField  : 'chasu'
-	        ,labelField  : 'hunryeonNm'
+	        ,labelField  : 'gisu'
 	        ,s_year      : $('#assessmentRegisterTraining').find("#s_year").val()
 	        ,s_gwajeongGb: $('#assessmentRegisterTraining').find("#s_gwajeongGb").val()
+	        ,optionLabel : "기수 선택"
 		});
 	});
 	
@@ -1031,10 +1033,13 @@ var assessmentRegisterTraining = {
 			});
 		},
 		saveCallback01 : async function(responseData) {
+			var activeRow01 = assessmentRegisterTraining.grid01.activeRow;
+			
+			const item = assessmentRegisterTraining.grid01.data.items[activeRow01]
 			try {
 		        if (responseData.resultCode == "0") {
 		            await alertModal.show("확인", responseData.resultMsg);
-		            	await assessmentRegisterTraining.selectList03();
+		            	await assessmentRegisterTraining.selectList03(item);
 		        } else {
 		            await dangerModal.show("확인", responseData.resultMsg);
 		        }
@@ -1093,10 +1098,13 @@ var assessmentRegisterTraining = {
 			}
 		},
 		dataDeleteCallback01 : async function(responseData) {
+			var activeRow01 = assessmentRegisterTraining.grid01.activeRow;
+			
+			const item = assessmentRegisterTraining.grid01.data.items[activeRow01]
 			try {
 		        if (responseData.resultCode == "0") {
 		            await alertModal.show("확인", responseData.resultMsg);
-		            	await assessmentRegisterTraining.selectList03();
+		            	await assessmentRegisterTraining.selectList03(item);
 		        } else {
 		            await dangerModal.show("확인", responseData.resultMsg);
 		        }
