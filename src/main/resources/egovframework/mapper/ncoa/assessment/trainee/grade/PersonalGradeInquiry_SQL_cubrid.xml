@@ -70,12 +70,14 @@
 			         where 1 = 1
 			           and NYEONDO = #{s_year}
 			           and GWAJEONG_GB = #{s_gwajeongGb}
-			           and CHASU = #{s_hunryeonChasu}) JJ
+			           and CHASU = #{s_hunryeonChasu}
+			           and HAKBEON = #{s_sagwanNo}) JJ
 			      ,AA_GWAMOK_C GM
 			 where 1 = 1
 			   and SG.NYEONDO = #{s_year}
 			   and SG.GWAJEONG_GB = #{s_gwajeongGb}
 			   and SG.CHASU = #{s_hunryeonChasu}
+			   and SG.HAKBEON = #{s_sagwanNo}
 			   and SG.GWAMOK_CD = GM.GWAMOK_CD
 			   and SG.NYEONDO = GJ.NYEONDO
 			   and SG.GWAJEONG_GB = GJ.GWAJEONG_GB
@@ -160,11 +162,14 @@
 					           and SA.SANGBEOL_CD = SC.SANGBEOL_CD
 					           and SA.NYEONDO = #{s_year}
 					           and SA.GWAJEONG_GB = #{s_gwajeongGb}
-					           and SA.CHASU = #{s_hunryeonChasu}) SB
+					           and SA.CHASU = #{s_hunryeonChasu}
+					           and SA.HAKBEON = #{s_sagwanNo}
+					           ) SB
 			         where 1 = 1
 			           and SG.NYEONDO = #{s_year}
 			           and SG.GWAJEONG_GB = #{s_gwajeongGb}
 			           and SG.CHASU = #{s_hunryeonChasu}
+			           and SG.HAKBEON = #{s_sagwanNo}
 			        union all
 			        select SG.NYEONDO
 			              ,SG.GWAJEONG_GB
@@ -187,6 +192,7 @@
 			           and SG.NYEONDO = #{s_year}
 			           and SG.GWAJEONG_GB = #{s_gwajeongGb}
 			           and SG.CHASU = #{s_hunryeonChasu}
+			           and SG.HAKBEON = #{s_sagwanNo}
 			        union all
 			        select SG.NYEONDO
 			              ,SG.GWAJEONG_GB
@@ -213,7 +219,8 @@
 			         where 1 = 1
 			           and SG.NYEONDO = #{s_year}
 			           and SG.GWAJEONG_GB = #{s_gwajeongGb}
-			           and SG.CHASU = #{s_hunryeonChasu} ) SG
+			           and SG.CHASU = #{s_hunryeonChasu}
+			           and SG.HAKBEON = #{s_sagwanNo} ) SG
 			      ,AA_GWAMOK_C GM
 			      ,(select NYEONDO
 			              ,GWAJEONG_GB
@@ -230,7 +237,8 @@
 			         where 1 = 1
 			           and NYEONDO = #{s_year}
 			           and GWAJEONG_GB = #{s_gwajeongGb}
-			           and CHASU = #{s_hunryeonChasu}) JJ
+			           and CHASU = #{s_hunryeonChasu}
+			           and HAKBEON = #{s_sagwanNo}) JJ
 			           ,AA_GAESEOLGWAMOK_M SB
 			           ,AA_SEONGJEOK_GONGGAE_M GG
 			           ,AA_HUNRYEON_DAESANG_M HD

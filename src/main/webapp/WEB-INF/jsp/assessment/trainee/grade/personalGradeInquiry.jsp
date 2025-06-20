@@ -71,7 +71,7 @@
 	        <input type="text" class="form-control form-control-sm text-center" name="s_kname" id="s_kname" placeholder="이름" />
 	      </div>
 	
-	      <div class="col-md-auto">
+	      <div class="col-md-auto" hidden>
 	        <div class="form-check ms-2">
 	          <input class="form-check-input" type="checkbox" value="Y" id="s_no_chk" name="s_no_chk" checked>
 	          <label class="form-check-label" for="s_no_chk">성적 미확인 과목만 조회</label>
@@ -290,7 +290,7 @@ $(document).ready(function() {
 	//---------------------------------------------------
 	// 화면 오픈시 조회
 	//---------------------------------------------------
-	assessmentPersonalGradeInquiry.selectList01();
+	//assessmentPersonalGradeInquiry.selectList01();
 	
 	
 });
@@ -382,7 +382,8 @@ var assessmentPersonalGradeInquiry = {
 	    		  formatter: function (row, cell, value, columnDef, dataContext) {
 	    		    return `
 			        <button type="button"
-			                class="btn btn-sm btn-primary me-1 action-btn"
+			                //class="btn btn-sm btn-primary me-1 action-btn"
+			                class="btn btn-sm btn-outline-primary ms-2 action-btn"
 			                data-action="APPEAL">이의제기</button>
 	    		    `;
 	    		  }
@@ -495,21 +496,20 @@ var assessmentPersonalGradeInquiry = {
 		    console.log("이의제기 버튼 클릭됨");
 		    var item = assessmentPersonalGradeInquiry.selectedItem;
 		    console.log(item, "아이템 클릭12");
-
+		 // jQuery 사용 시
+		 	console.log(objectionTaskManageModal, "이의제기 모달모"); // 전체 객체 확인
+		    console.log($('#objectionTaskManageModal').length > 0 ? '✅ 모달 있음' : '❌ 모달 없음');
+		 
+		    // 모달 열기
 		    openModalPopup("objectionTaskManageModal");
 		    
 		    objectionTaskManageModal.setParamItem(item);
 
-			$("#objectionTaskManageModal").find(".confirm").on("click", function(e) {
-				if (objectionTaskManageModal.setReturnItem()) {
-					var returnItem = objectionTaskManageModal.returnItem;
-					
-					// 과목 코드와 과목명 설정
-					$('#assessmentPersonalGradeInquiry').find("#s_sagwanNo").val(returnItem.sagwanNo);
-					$('#assessmentPersonalGradeInquiry').find("#s_kname").val(returnItem.kname);
-					closeModalPopup('objectionTaskManageModal');
-				}
-			});
+		    setTimeout(() => {
+		        $('#objectionTaskManageModal').modal('show'); // 강제 show
+		    }, 100);
+		    
+
 		  } else if (action === "CANCEL") {
 		    console.log("성적확인취소 버튼 클릭됨");
 		  }
@@ -629,6 +629,12 @@ var assessmentPersonalGradeInquiry = {
 	// 리스트 조회
 	//---------------------------------------------------
 	selectList01 : function() {
+		
+		// 훈련차수
+		if ($('#assessmentPersonalGradeInquiry').find('#s_sagwanNo').val() == null || $('#assessmentPersonalGradeInquiry').find('#s_sagwanNo').val() == 0) {
+			dangerModal.show("확인", "후보생을 반드시 선택하세요.");
+			return;
+		}
 	
 		var s_year			= $('#assessmentPersonalGradeInquiry').find("#s_year").val();
 		var s_gwajeongGb	= $('#assessmentPersonalGradeInquiry').find("#s_gwajeongGb").val();
@@ -642,6 +648,7 @@ var assessmentPersonalGradeInquiry = {
 					s_year			: $('#assessmentPersonalGradeInquiry').find("#s_year").val(),
 					s_gwajeongGb	: $('#assessmentPersonalGradeInquiry').find("#s_gwajeongGb").val(),
 					s_hunryeonChasu	: $('#assessmentPersonalGradeInquiry').find("#s_hunryeonChasu").val(),
+					s_sagwanNo		: $('#assessmentPersonalGradeInquiry').find("#s_sagwanNo").val(),
 					adminYn			: "${LoginUserVO.assessmentAdminYn}",
 					userId			: "${LoginUserVO.userId}",
 				},
@@ -855,7 +862,7 @@ var assessmentPersonalGradeInquiry = {
 				var returnItem = searchCadetModal.returnItem;
 				
 				// 과목 코드와 과목명 설정
-				$('#assessmentPersonalGradeInquiry').find("#s_sagwanNo").val(returnItem.sagwanNo);
+				$('#assessmentPersonalGradeInquiry').find("#s_sagwanNo").val(returnItem.hakbeon);
 				$('#assessmentPersonalGradeInquiry').find("#s_kname").val(returnItem.kname);
 				closeModalPopup('searchCadetModal');
 			}

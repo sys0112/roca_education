@@ -39,9 +39,6 @@
 					        <button type="button" class="btn btn-light border me-2" id="btnSubmitObjection">
 					         		 처리
 					        </button>
-					        <button type="button" class="btn btn-light border" id="btnCancleObjection">
-					          		취소
-					        </button>
 					      </div>
 					    </form>
 					  </div>
@@ -67,6 +64,7 @@ $(function() {
 	
 	// 모달 팝업 열림 이벤트
 	$("#objectionTaskManageModal").on('shown.bs.modal', function() {
+	
 		
 		const param = objectionTaskManageModal.paramItem;
 		setInputFormat();
@@ -75,9 +73,6 @@ $(function() {
 		// 그리드 초기화
 		//objectionTaskManageModal.initGrid();
 
-		// 조회
-		//objectionTaskManageModal.selectList();
-		$("#objectionTaskManageModal").find("input[name=s_gwamokNm]").focus();
 	});	
 	
 	// 모달 닫힘 이벤트 (modal('hide') 발생시 즉시 실행)
@@ -160,17 +155,20 @@ var objectionTaskManageModal = {
 				};
 				ajaxRequest(ajaxOption);
 			});
-		}else{
-			confirmModal.show("저장확인", param.sebuGwajeNm, "의 이의신청을 하시겠습니까?");
 		}
-
+		
 	},
 	
-	submitCallback01 : function(responseData, resultList) {
-	    console.log("응답 데이터000:", responseData);  // 응답 데이터 확인
-	    console.log("결과 리스트000:", resultList);    // 결과 리스트 확인
-		
-	}, 
+	saveCallback01 : function(responseData) {
+		if (responseData.resultCode == "0") {
+			alertModal.show("확인", responseData.resultMsg);
+			// 저장 성공이므로 재조회
+			//objectionTaskManageModal.selectList01();
+		} else {
+			dangerModal.show("확인", responseData.resultMsg);
+		}
+	},
+
 	
 	//---------------------------------------------------
 	// 리턴값 설정
@@ -194,31 +192,23 @@ var objectionTaskManageModal = {
 		return true;
 	},
 	
-	
 	//---------------------------------------------------
 	// 파라미터 변수 설정
 	//---------------------------------------------------
 	setParamItem : function(item) {
 		objectionTaskManageModal.paramItem = item;
 
-		console.log(objectionTaskManageModal.paramItem, "이의제기 파람");
+		//console.log(objectionTaskManageModal.paramItem, "이의제기 파람");
 	},
+	
 	
 	//---------------------------------------------------
 	// 리셋
 	//---------------------------------------------------
 	reset : function() {
-		// 그리드 초기화
-		//objectionTaskManageModal.initGrid();
 
-		$("#objectionTaskManageModal").find("input[name=s_name]").val('');
+		objectionTaskManageModal.paramItem = null;
 		objectionTaskManageModal.returnItem = null;
-
-		
-		$("#objectionFormSection").hide();
-		
-	    // ✅ 총 건수 리셋
-	    $('#objectionTaskManageModal').find('#rowCnt').html('<span class="me-2">총 0 건</span><button type="button" class="font-14 btn btn-sm btn-info btn-outline-primary" style="padding-top: 2px; padding-bottom: 2px;" name="btnSubmit" id="btnSubmit">추가</button>');
 	}
 };
 	

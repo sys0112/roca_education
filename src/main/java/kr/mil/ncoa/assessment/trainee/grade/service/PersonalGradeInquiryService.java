@@ -137,6 +137,10 @@ public class PersonalGradeInquiryService {
 			}
 		} catch (Exception e) {
 			log.info("insertAnnouncement error!");
+			
+			// CUBRID Unique 제약 위반 또는 기타 오류를 잡아줌
+		    resultMap.put("resultCode", "-9");
+		    resultMap.put("resultMsg", "이의제기를 할 수 없습니다. 이미 신청된 항목일 수 있습니다.");
 		}
 
 		return resultMap;
