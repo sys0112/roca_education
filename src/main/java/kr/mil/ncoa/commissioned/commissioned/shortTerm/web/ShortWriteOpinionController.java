@@ -1,4 +1,4 @@
-package kr.mil.ncoa.commissioned.commissioned.shortTerm.web;
+package kr.mil.ncoa.commissioned.commissioned.shortterm.web;
 
 import java.util.List;
 import java.util.Map;
