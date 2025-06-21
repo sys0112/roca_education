@@ -96,11 +96,12 @@ $(document).ready(function() {
 	    ,callbackFunc : function() {
 	    	// 훈련명 조회
 		    $('#commissionedSubjectMng').find('#s_chasu').setCommonCodeList({
-		        url  	     : contextRoot + "/commissioned/commissioned/comprehensive/subjectMng/selectIpChasuList.do"
+		    	url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
 		        ,valueField  : 'chasu'
-		        ,labelField  : 'pyeonggaNm'
+		        ,labelField  : 'gisu'
 		        ,s_year      : $('#commissionedSubjectMng').find("#s_year").val()
 		        ,s_gwajeongGb: $('#commissionedSubjectMng').find("#s_gwajeongGb").val()
+		        ,optionLabel : "기수 선택"
 			});
     	}
 	});
@@ -127,22 +128,24 @@ $(document).ready(function() {
 	$('#commissionedSubjectMng').find("#s_year").on("change", function(e) {
 		// 훈련명 select 설정
 	    $('#commissionedSubjectMng').find('#s_chasu').setCommonCodeList({
-	        url  	     : contextRoot + "/commissioned/commissioned/comprehensive/subjectMng/selectIpChasuList.do"
+	    	url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
 	        ,valueField  : 'chasu'
-	        ,labelField  : 'pyeonggaNm'
+	        ,labelField  : 'gisu'
 	        ,s_year      : $('#commissionedSubjectMng').find("#s_year").val()
 	        ,s_gwajeongGb: $('#commissionedSubjectMng').find("#s_gwajeongGb").val()
+	        ,optionLabel : "기수 선택"
 		});
 	});
 	// 검색조건: 과정구분 변경
 	$('#commissionedSubjectMng').find("#s_gwajeongGb").on("change", function(e) {
 		// 훈련명 select 설정
 	    $('#commissionedSubjectMng').find('#s_chasu').setCommonCodeList({
-	        url  	     : contextRoot + "/commissioned/commissioned/comprehensive/subjectMng/selectIpChasuList.do"
+	    	url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
 	        ,valueField  : 'chasu'
-	        ,labelField  : 'pyeonggaNm'
+	        ,labelField  : 'gisu'
 	        ,s_year      : $('#commissionedSubjectMng').find("#s_year").val()
 	        ,s_gwajeongGb: $('#commissionedSubjectMng').find("#s_gwajeongGb").val()
+	        ,optionLabel : "기수 선택"
 		});
 	});
 

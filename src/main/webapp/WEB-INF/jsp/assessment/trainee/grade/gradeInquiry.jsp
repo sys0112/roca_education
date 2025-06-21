@@ -776,6 +776,20 @@ var assessmentGradeInquiry = {
 		return true;
 	},
 	
+	selectList04 : function() {
+		openModalPopup('searchCadetModal');
+		$("#searchCadetModal").find(".confirm").on("click", function(e) {
+			if (searchCadetModal.setReturnItem()) {
+				var returnItem = searchCadetModal.returnItem;
+				
+				// 과목 코드와 과목명 설정
+				$('#assessmentInqueryBattalion').find("#s_sagwanNo").val(returnItem.sagwanNo);
+				$('#assessmentInqueryBattalion').find("#s_kname").val(returnItem.kname);
+				closeModalPopup('searchCadetModal');
+			}
+		});
+	},
+	
 	
 
 	

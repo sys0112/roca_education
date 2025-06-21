@@ -101,11 +101,12 @@ $(function() {
 	    ,callbackFunc : function() {
 	    	// 훈련명 조회
 		    $('#copyRegisterTaskModal').find('#s_hunryeonChasu').setCommonCodeList({
-		        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+		        url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
 		        ,valueField  : 'chasu'
-		        ,labelField  : 'hunryeonNm'
-	        	,s_year      : $('#copyRegisterTaskModal').find("#s_year").val()
-		        ,s_gwajeongGb: $('#copyRegisterTaskModal').find("#s_gwajeongGb").val()
+	        	,labelField  : 'gisu'
+		        ,s_year      : $('#assessmentRegisterTask').find("#s_year").val()
+		        ,s_gwajeongGb: $('#assessmentRegisterTask').find("#s_gwajeongGb").val()
+		        ,optionLabel : "기수 선택"
 			});
    		}
 	});
@@ -113,22 +114,24 @@ $(function() {
 	$('#copyRegisterTaskModal').find("#s_year").on("change", function(e) {
 		// 훈련명 select 설정
 	    $('#copyRegisterTaskModal').find('#s_hunryeonChasu').setCommonCodeList({
-	        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+	        url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
 	        ,valueField  : 'chasu'
-	        ,labelField  : 'hunryeonNm'
-        	,s_year      : $('#copyRegisterTaskModal').find("#s_year").val()
-	        ,s_gwajeongGb: $('#copyRegisterTaskModal').find("#s_gwajeongGb").val()
+        	,labelField  : 'gisu'
+   	        ,s_year      : $('#assessmentRegisterTask').find("#s_year").val()
+   	        ,s_gwajeongGb: $('#assessmentRegisterTask').find("#s_gwajeongGb").val()
+   	        ,optionLabel : "기수 선택"
 		});
 	});
 	// 검색조건: 기준 과정구분 변경
 	$('#copyRegisterTaskModal').find("#s_gwajeongGb").on("change", function(e) {
 		// 훈련명 select 설정
 	    $('#copyRegisterTaskModal').find('#s_hunryeonChasu').setCommonCodeList({
-	        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+	        url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
 	        ,valueField  : 'chasu'
-	        ,labelField  : 'hunryeonNm'
-        	,s_year      : $('#copyRegisterTaskModal').find("#s_year").val()
-	        ,s_gwajeongGb: $('#copyRegisterTaskModal').find("#s_gwajeongGb").val()
+        	,labelField  : 'gisu'
+   	        ,s_year      : $('#assessmentRegisterTask').find("#s_year").val()
+   	        ,s_gwajeongGb: $('#assessmentRegisterTask').find("#s_gwajeongGb").val()
+   	        ,optionLabel : "기수 선택"
 		});
 	});
 	// 복사과정구분
@@ -139,11 +142,12 @@ $(function() {
 	    ,callbackFunc : function() {
 	    	// 훈련명 조회
 		    $('#copyRegisterTaskModal').find('#c_hunryeonChasu').setCommonCodeList({
-		        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+		        url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
 		        ,valueField  : 'chasu'
-		        ,labelField  : 'hunryeonNm'
+		        ,labelField  : 'gisu'
 	        	,s_year      : $('#copyRegisterTaskModal').find("#c_year").val()
 		        ,s_gwajeongGb: $('#copyRegisterTaskModal').find("#c_gwajeongGb").val()
+		        ,optionLabel : "기수 선택"
 			});
    		}
 	});
@@ -151,22 +155,24 @@ $(function() {
 	$('#copyRegisterTaskModal').find("#c_year").on("change", function(e) {
 		// 훈련명 select 설정
 	    $('#copyRegisterTaskModal').find('#c_hunryeonChasu').setCommonCodeList({
-	        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+	        url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
 	        ,valueField  : 'chasu'
-	        ,labelField  : 'hunryeonNm'
+	        ,labelField  : 'gisu'
         	,s_year      : $('#copyRegisterTaskModal').find("#c_year").val()
 	        ,s_gwajeongGb: $('#copyRegisterTaskModal').find("#c_gwajeongGb").val()
+	        ,optionLabel : "기수 선택"
 		});
 	});
 	// 검색조건: 복사 과정구분 변경
 	$('#copyRegisterTaskModal').find("#c_gwajeongGb").on("change", function(e) {
 		// 훈련명 select 설정
 	    $('#copyRegisterTaskModal').find('#c_hunryeonChasu').setCommonCodeList({
-	        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+	        url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
 	        ,valueField  : 'chasu'
-	        ,labelField  : 'hunryeonNm'
+	        ,labelField  : 'gisu'
         	,s_year      : $('#copyRegisterTaskModal').find("#c_year").val()
 	        ,s_gwajeongGb: $('#copyRegisterTaskModal').find("#c_gwajeongGb").val()
+	        ,optionLabel : "기수 선택"
 		});
 	});
 	// 모달 닫힘 이벤트 (modal('hide') 발생시 즉시 실행)

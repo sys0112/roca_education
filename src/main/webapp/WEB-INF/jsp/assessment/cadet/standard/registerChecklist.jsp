@@ -131,7 +131,7 @@
 									</td>
 									<td class="table-primary">*평가배점</td>
 									<td>
-										<input type="text" class="form-control form-control-sm only-num text-end" name="baejeom" id="baejeom" onChange="assessmentRegisterChecklist.detailFormChange(this);" />
+										<input type="text" class="form-control form-control-sm num-dot text-end" name="baejeom" id="baejeom" onChange="assessmentRegisterChecklist.detailFormChange(this);" />
 									</td>
 								</tr>
 								<tr>

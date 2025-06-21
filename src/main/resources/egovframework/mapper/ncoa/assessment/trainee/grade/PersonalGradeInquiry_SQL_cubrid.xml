@@ -1,0 +1,345 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+<mapper namespace="assessment.trainee.grade.personalGradeInquiry">
+
+	<!-- 공지리스트 가져오기 -->
+	<select id="selectPersonalGradeInquiryList" parameterType="map" resultType="egovMap">
+			select SG.NYEONDO
+			      ,SG.GWAJEONG_GB
+			      ,SG.CHASU
+			      ,SG.GWAMOK_CD
+			      ,SG.GWAJE_CD
+			      ,SG.SEBU_GWAJE_CD
+			      ,SG.HAKBEON
+			      ,SG.HWANSAN_JEOMSU as HWANSAN_JEOMSU
+			      ,SG.HWAKJEONG_YN
+			      ,GM.GWAMOK_NM
+			      <![CDATA[
+			      ,'#' || GJ.GWAJE_NO || ' ' || GJ.GWAJE_NM as GWAJE_NO_NM
+			      ,'#' || SEBU_GWAJE_NO || ' ' || SB.SEBU_GWAJE_NM as SEBU_GWAJE_NM
+			      ,SB.BAEJEOM
+			      ,nvl(JJ.JEONGJEONG_GB, 'X') as JEONGJEONG_GB
+			      ,JJ.JEONGJEONG_NAEYONG
+			      ,SG.LAST_HWAKJEONG_YN
+			      ,case when SB.INPUT_METHOD = '01' then SG.HWANSAN_JEOMSU || ''
+			            else (select RANK_NM
+			                    from AA_SEBUGWAJE_RANK_M A
+			                   where 1 = 1
+			                     and NYEONDO = SG.NYEONDO
+			                     and GWAJEONG_GB = SG.GWAJEONG_GB
+			                     and CHASU = SG.CHASU
+			                     and GWAMOK_CD = SG.GWAMOK_CD
+			                     and GWAJE_CD = SG.GWAJE_CD
+			                     and SEBU_GWAJE_CD = SG.SEBU_GWAJE_CD
+			                     and RANK_CD = SG.RANK_HWANSAN)
+			       end as RANK_HWANSAN
+			      ,SG.GS_START_DT
+			      ,SG.GS_END_DT
+			      ,case when TO_CHAR(SYSTIMESTAMP, 'YYYYMMDD') between SG.GS_START_DT and SG.GS_END_DT then 'Y'
+			            else 'N'
+			       end as JEONGJEONG_CHK
+			      ,case when nvl(SG.HWAKIN_YN, 'N') = 'Y' then 'Y'
+			            else 'N'
+			       end as HWAKIN_YN
+			      ,case when nvl(SG.HWAKIN_YN, 'N') = 'Y' then '확인'
+			            else '미확인'
+			       end as HWAKIN_YN_NM
+			       ]]>
+			      ,(select CODE_NM
+			          from CS_COMMON_C
+			         where DAE_CD = 'AA150'
+			           and SO_CD = JJ.JEONGJEONG_GB) as JEONGJEONG_GB_NM
+			      ,'NO' as GUBUN
+			      ,JJ.SINCHEONG_SAYU
+			  from AA_SUGANG_M SG
+			      ,AA_GWAJE_M GJ
+			      ,AA_SEBUGWAJE_M SB
+			      ,(select NYEONDO
+			              ,GWAJEONG_GB
+			              ,CHASU
+			              ,GWAMOK_CD
+			              ,GWAJE_CD
+			              ,SEBU_GWAJE_CD
+			              ,HAKBEON
+			              ,JEONGJEONG_GB
+			              ,JEONGJEONG_NAEYONG
+			              ,AFT_JEOMSU
+			              ,SINCHEONG_SAYU
+			          from AA_JEONGJEONG_M
+			         where 1 = 1
+			           and NYEONDO = #{s_year}
+			           and GWAJEONG_GB = #{s_gwajeongGb}
+			           and CHASU = #{s_hunryeonChasu}
+			           and HAKBEON = #{s_sagwanNo}) JJ
+			      ,AA_GWAMOK_C GM
+			 where 1 = 1
+			   and SG.NYEONDO = #{s_year}
+			   and SG.GWAJEONG_GB = #{s_gwajeongGb}
+			   and SG.CHASU = #{s_hunryeonChasu}
+			   and SG.HAKBEON = #{s_sagwanNo}
+			   and SG.GWAMOK_CD = GM.GWAMOK_CD
+			   and SG.NYEONDO = GJ.NYEONDO
+			   and SG.GWAJEONG_GB = GJ.GWAJEONG_GB
+			   and SG.CHASU = GJ.CHASU
+			   and SG.GWAMOK_CD = GJ.GWAMOK_CD
+			   and SG.GWAJE_CD = GJ.GWAJE_CD
+			   and SG.NYEONDO = SB.NYEONDO
+			   and SG.GWAJEONG_GB = SB.GWAJEONG_GB
+			   and SG.CHASU = SB.CHASU
+			   and SG.GWAMOK_CD = SB.GWAMOK_CD
+			   and SG.SEBU_GWAJE_CD = SB.SEBU_GWAJE_CD
+			   and SG.GWAJE_CD = GJ.GWAJE_CD
+			   and SG.NYEONDO = JJ.NYEONDO(+)
+			   and SG.GWAJEONG_GB = JJ.GWAJEONG_GB(+)
+			   and SG.CHASU = JJ.CHASU(+)
+			   and SG.GWAMOK_CD = JJ.GWAMOK_CD(+)
+			   and SG.GWAJE_CD = JJ.GWAJE_CD(+)
+			   and SG.SEBU_GWAJE_CD = JJ.SEBU_GWAJE_CD(+)
+			   <![CDATA[
+			   and nvl(SG.HWAKJEONG_YN, 'N') = 'Y'
+			   and SG.GS_START_DT <= TO_CHAR(SYSTIMESTAMP, 'YYYYMMDD')
+			   ]]>
+			union all
+			select SG.NYEONDO
+			      ,SG.GWAJEONG_GB
+			      ,SG.CHASU
+			      ,SG.GWAMOK_CD
+			      ,'X' as GWAJE_CD
+			      ,'X' as SEBU_GWAJE_CD
+			      ,SG.HAKBEON
+			      ,SG.HWANSAN_JEOMSU as HWANSAN_JEOMSU
+			      ,GG.GONGGAE_YN as HWAKJEONG_YN
+			      ,GM.GWAMOK_NM
+			      ,GM.GWAMOK_NM as GWAJE_NO_NM
+			      ,GM.GWAMOK_NM as SEBU_GWAJE_NM
+			      ,SB.BAEJEOM
+			      <![CDATA[
+			      ,nvl(JJ.JEONGJEONG_GB, 'X') as JEONGJEONG_GB
+			      ]]>
+			      ,JJ.JEONGJEONG_NAEYONG
+			      ,GG.HWAKJEONG_YN as LAST_HWAKJEONG_YN
+			      ,SG.RANK_HWANSAN
+			      ,SG.GS_START_DT
+			      ,SG.GS_END_DT
+			      <![CDATA[
+			      ,case when TO_CHAR(SYSTIMESTAMP, 'YYYYMMDD') between SG.GS_START_DT and SG.GS_END_DT then 'Y'
+			            else 'N'
+			       end as JEONGJEONG_CHK
+			      ,case when nvl(SG.HWAKIN_YN, 'N') = 'Y' then 'Y'
+			            else 'N'
+			       end as HWAKIN_YN
+			      ,case when nvl(SG.HWAKIN_YN, 'N') = 'Y' then '확인'
+			            else '미확인'
+			       end as HWAKIN_YN_NM
+			       ]]>
+			      ,(select CODE_NM
+			          from CS_COMMON_C
+			         where DAE_CD = 'AA150'
+			           and SO_CD = JJ.JEONGJEONG_GB) as JEONGJEONG_GB_NM
+			      ,SG.GUBUN
+			      ,JJ.SINCHEONG_SAYU
+			  from (select SG.NYEONDO
+			              ,SG.GWAJEONG_GB
+			              ,SG.CHASU
+			              ,'00033' as GWAMOK_CD
+			              ,'X' as GWAJE_CD
+			              ,'X' as SEBU_GWAJE_CD
+			              ,SG.HAKBEON
+			              ,0 as HWANSAN_JEOMSU
+			              <![CDATA[
+			              ,'상 ' || nvl(SB.S_JEOMSU, 0) || ' / 벌 ' || nvl(SB.B_JEOMSU, 0) as RANK_HWANSAN
+			              ,SG.GS_START_DT
+			              ,SG.GS_END_DT
+			              ,SG.HWAKIN_YN
+			              ,'SB' as GUBUN
+			          from AA_SANGBEOL_GONGGAE_M SG
+			          	  ,(select sum(decode(SC.SANGBEOL_GB, '1', SA.SANGBEOL_JEOMSU, 0)) as S_JEOMSU
+			          	  		  ,sum(decode(SC.SANGBEOL_GB, '1', 0, SA.SANGBEOL_JEOMSU * -1)) as B_JEOMSU
+			          	      from DC_SANGBEOL_M SA
+			          	      	  ,DC_SANGBEOL_C SC
+					         where 1 = 1
+					           and SA.SANGBEOL_CD = SC.SANGBEOL_CD
+					           and SA.NYEONDO = #{s_year}
+					           and SA.GWAJEONG_GB = #{s_gwajeongGb}
+					           and SA.CHASU = #{s_hunryeonChasu}
+					           and SA.HAKBEON = #{s_sagwanNo}
+					           ) SB
+			         where 1 = 1
+			           and SG.NYEONDO = #{s_year}
+			           and SG.GWAJEONG_GB = #{s_gwajeongGb}
+			           and SG.CHASU = #{s_hunryeonChasu}
+			           and SG.HAKBEON = #{s_sagwanNo}
+			        union all
+			        select SG.NYEONDO
+			              ,SG.GWAJEONG_GB
+			              ,SG.CHASU
+			              ,'00036' as GWAMOK_CD
+			              ,'X' as GWAJE_CD
+			              ,'X' as SEBU_GWAJE_CD
+			              ,SG.HAKBEON
+			              ,SG.JEOMSU as HWANSAN_JEOMSU
+			              ,(select CODE_NM
+			                  from CS_COMMON_C
+			                 where DAE_CD = 'AA997'
+			                    and SO_CD = RANK_CD) as RANK_HWANSAN
+			              ,SG.GS_START_DT
+			              ,SG.GS_END_DT
+			              ,SG.HWAKIN_YN
+			              ,'HG' as GUBUN
+			          from AA_HAENGGUN_M SG
+			         where 1 = 1
+			           and SG.NYEONDO = #{s_year}
+			           and SG.GWAJEONG_GB = #{s_gwajeongGb}
+			           and SG.CHASU = #{s_hunryeonChasu}
+			           and SG.HAKBEON = #{s_sagwanNo}
+			        union all
+			        select SG.NYEONDO
+			              ,SG.GWAJEONG_GB
+			              ,SG.CHASU
+			              ,(select gwamok_cd
+			                    from AA_GAESEOLGWAMOK_M z
+			                    where z.nyeondo = SG.nyeondo
+			                    and z.gwajeong_gb = SG.gwajeong_gb
+			                    and z.chasu = SG.chasu
+			                    and z.gwamok_cd in ('00039', '00056')) as gwamok_cd
+			              ,'X' as GWAJE_CD
+			              ,'X' as SEBU_GWAJE_CD
+			              ,SG.HAKBEON
+			              ,SG.HWANSAN_JEOMSU as HWANSAN_JEOMSU
+			              ,(select CODE_NM
+			                  from CS_COMMON_C
+			                 where DAE_CD = 'DC096'
+			                    and SO_CD = HWANSAN_RANK) as RANK_HWANSAN
+			              ,SG.GS_START_DT
+			              ,SG.GS_END_DT
+			              ,SG.HWAKIN_YN
+			              ,'CR' as GUBUN
+			          from AA_CHERYEOK_JIPGYE_M SG
+			         where 1 = 1
+			           and SG.NYEONDO = #{s_year}
+			           and SG.GWAJEONG_GB = #{s_gwajeongGb}
+			           and SG.CHASU = #{s_hunryeonChasu}
+			           and SG.HAKBEON = #{s_sagwanNo} ) SG
+			      ,AA_GWAMOK_C GM
+			      ,(select NYEONDO
+			              ,GWAJEONG_GB
+			              ,CHASU
+			              ,GWAMOK_CD
+			              ,GWAJE_CD
+			              ,SEBU_GWAJE_CD
+			              ,HAKBEON
+			              ,JEONGJEONG_GB
+			              ,JEONGJEONG_NAEYONG
+			              ,AFT_JEOMSU
+			              ,SINCHEONG_SAYU
+			          from AA_JEONGJEONG_M
+			         where 1 = 1
+			           and NYEONDO = #{s_year}
+			           and GWAJEONG_GB = #{s_gwajeongGb}
+			           and CHASU = #{s_hunryeonChasu}
+			           and HAKBEON = #{s_sagwanNo}) JJ
+			           ,AA_GAESEOLGWAMOK_M SB
+			           ,AA_SEONGJEOK_GONGGAE_M GG
+			           ,AA_HUNRYEON_DAESANG_M HD
+			 where 1 = 1
+			   and SG.NYEONDO = HD.NYEONDO
+			   and SG.GWAJEONG_GB = HD.GWAJEONG_GB
+			   and SG.CHASU = HD.CHASU
+			   and SG.HAKBEON = HD.HAKBEON
+			   and SG.GWAMOK_CD = GM.GWAMOK_CD
+			   and SG.NYEONDO = SB.NYEONDO
+			   and SG.GWAJEONG_GB = SB.GWAJEONG_GB
+			   and SG.CHASU = SB.CHASU
+			   and SG.GWAMOK_CD = SB.GWAMOK_CD
+			   and SG.NYEONDO = GG.NYEONDO
+			   and SG.GWAJEONG_GB = GG.GWAJEONG_GB
+			   and SG.CHASU = GG.CHASU
+			   and SG.GWAMOK_CD = GG.GWAMOK_CD
+			   and HD.PS_DAEDAE = GG.PS_DAEDAE
+			   and SG.NYEONDO = JJ.NYEONDO(+)
+			   and SG.GWAJEONG_GB = JJ.GWAJEONG_GB(+)
+			   and SG.CHASU = JJ.CHASU(+)
+			   and SG.GWAMOK_CD = JJ.GWAMOK_CD(+)
+			   and SG.HAKBEON = JJ.HAKBEON(+)
+			   and nvl(GG.GONGGAE_YN, 'N') = 'Y'
+			   and SG.GS_START_DT <= TO_CHAR(SYSTIMESTAMP, 'YYYYMMDD')
+			   LIMIT 50;
+			]]>
+						
+	</select>
+	
+	
+	<insert id="manageSincheong" parameterType="map">
+			insert into AA_JEONGJEONG_M
+			(
+				NYEONDO, GWAJEONG_GB, CHASU,
+				GWAMOK_CD, GWAJE_CD, SEBU_GWAJE_CD, HAKBEON,
+				UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
+				INPUT_ID, INPUT_DT,
+				SINCHEONG_DT, SINCHEONG_SAYU,
+				JEONGJEONG_GB, JEONGJEONG_NAEYONG,
+				HWAKIN_ID, BEF_JEOMSU, AFT_JEOMSU,
+				BEF_NAEYONG
+			)
+			values
+			(
+				#{nyeondo}, #{gwajeongGb}, #{chasu},
+				#{gwamokCd}, #{gwajeCd}, #{sebuGwajeCd}, #{hakbeon},
+				#{inputId}, SYSTIMESTAMP, #{updatePg}, #{updateIp},
+			    #{inputId}, SYSTIMESTAMP,
+				TO_CHAR(SYSDATE, 'YYYYMMDD'), #{sayu},
+				'01', '',
+				'', case when #{gubun} = 'SB' then 0 else #{hwansanJeomsu} end, 0,
+				case when #{gubun} in ('SB', 'CR', 'HG') then #{rankHwansan} else '' end
+			);
+	</insert>
+	
+	<update id="updateSincheongStatusA" parameterType="map">
+			update AA_SUGANG_M
+				   set HWAKIN_YN = 'Y'
+				 where NYEONDO = #{nyeondo}
+				   and GWAJEONG_GB = #{gwajeongGb}
+				   and CHASU = #{chasu}
+				   and GWAMOK_CD = #{gwamokCd}
+				   and GWAJE_CD = #{gwajeCd}
+				   and SEBU_GWAJE_CD = #{sebuGwajeCd}
+				   and HAKBEON = #{hakbeon}
+				   ;
+	</update>	
+	
+	<update id="updateSincheongStatusB" parameterType="map">
+			update AA_SANGBEOL_GONGGAE_M
+			   set HWAKIN_YN = 'Y',
+			   	   HWAKIN_DT = SYSTIMESTAMP
+			 where NYEONDO = #{nyeondo}
+			   and GWAJEONG_GB = #{gwajeongGb}
+			   and CHASU = #{chasu}
+			   and HAKBEON = #{hakbeon}
+			   ;
+	</update>
+	
+	<update id="updateSincheongStatusC" parameterType="map">
+			update AA_HAENGGUN_M
+			   set HWAKIN_YN = 'Y',
+			   	   HWAKIN_DT = SYSTIMESTAMP
+			 where NYEONDO = #{nyeondo}
+			   and GWAJEONG_GB = #{gwajeongGb}
+			   and CHASU = #{chasu}
+			   and HAKBEON = #{hakbeon}
+			   ;
+	</update>
+	
+	<update id="updateSincheongStatusD" parameterType="map">
+			update AA_CHERYEOK_JIPGYE_M
+			   set HWAKIN_YN = 'Y',
+			   	   HWAKIN_DT = SYSTIMESTAMP
+			 where NYEONDO = #{nyeondo}
+			   and GWAJEONG_GB = #{gwajeongGb}
+			   and CHASU = #{chasu}
+			   and HAKBEON = #{hakbeon}
+			   ;
+	</update>
+
+	
+</mapper>
