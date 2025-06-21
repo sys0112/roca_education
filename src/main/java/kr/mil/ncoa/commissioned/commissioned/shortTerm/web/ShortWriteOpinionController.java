@@ -12,19 +12,21 @@ import org.springframework.ui.ModelMap;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 import egovframework.com.cmm.util.EgovUserDetailsHelper;
-import kr.mil.ncoa.commissioned.commissioned.commissioned.service.PeopleMngedService;
+
 import kr.mil.ncoa.common.service.CommonService;
 import kr.mil.ncoa.common.util.CommonUtil;
 import kr.mil.ncoa.common.vo.ParamMap;
 import kr.mil.ncoa.common.vo.ReturnHashMap;
 
+import kr.mil.ncoa.commissioned.commissioned.shortterm.service.ShorttermWriteOpinionService;
+
 @Controller
 public class ShortWriteOpinionController {
-//	@Resource(name = "commissionedPeopleService")
-//	private PeopleMngedService peopleService;
-	
 	@Resource(name = "CommonService")
 	private CommonService commonService;
+	
+	@Resource(name = "commissionedShorttermWriteOpinionService")
+	private ShorttermWriteOpinionService shorttermWriteOpinionService;
 	
 	// 학사/단기 적부심의 임관심의 대상자 
 	@RequestMapping(value ="/commissioned/commissioned/shortterm/shorttermWriteOpinion.do")

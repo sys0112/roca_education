@@ -17,18 +17,19 @@ import kr.mil.ncoa.common.service.CommonService;
 import kr.mil.ncoa.common.util.CommonUtil;
 import kr.mil.ncoa.common.vo.ParamMap;
 import kr.mil.ncoa.common.vo.ReturnHashMap;
+import kr.mil.ncoa.commissioned.commissioned.school.service.SchoolWriteOpinionService;
 
 @Controller
 public class SchoolWriteOpinionController{
-//	@Resource(name = "commissionedPeopleService")
-//	private PeopleMngedService peopleService;
-	
 	@Resource(name = "CommonService")
 	private CommonService commonService;
 	
+	@Resource(name = "commissionedSchoolInqueryResultService")
+	private SchoolWriteOpinionService schoolWriteOpinionService;
+	
 	// 학군사관 적부심의 
 	@RequestMapping(value ="/commissioned/commissioned/school/schoolWriteOpinion.do")
-	public String SchoolWriteOpinionController(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
+	public String schoolWriteOpinion(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
 		// 사용자권한 처리
 		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
 		if (!isAuthenticated) {

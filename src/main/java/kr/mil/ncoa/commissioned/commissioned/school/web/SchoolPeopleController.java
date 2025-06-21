@@ -13,22 +13,25 @@ import org.springframework.web.bind.annotation.RequestMapping;
 
 import egovframework.com.cmm.util.EgovUserDetailsHelper;
 import kr.mil.ncoa.commissioned.commissioned.commissioned.service.PeopleMngedService;
+import kr.mil.ncoa.commissioned.commissioned.school.service.SchoolInqueryResultService;
 import kr.mil.ncoa.common.service.CommonService;
 import kr.mil.ncoa.common.util.CommonUtil;
 import kr.mil.ncoa.common.vo.ParamMap;
 import kr.mil.ncoa.common.vo.ReturnHashMap;
 
+import kr.mil.ncoa.commissioned.commissioned.school.service.SchoolPeopleService;
+
 @Controller
 public class SchoolPeopleController {
-//	@Resource(name = "commissionedPeopleService")
-//	private PeopleMngedService peopleService;
-	
 	@Resource(name = "CommonService")
 	private CommonService commonService;
 	
+	@Resource(name = "commissionedSchoolPeopleService")
+	private SchoolPeopleService schoolPeopleService;
+	
 	// 학군사관 적부심의 
 	@RequestMapping(value ="/commissioned/commissioned/school/schoolPeople.do")
-	public String SchoolPeopleController(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
+	public String schoolPeople(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
 		// 사용자권한 처리
 		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
 		if (!isAuthenticated) {
