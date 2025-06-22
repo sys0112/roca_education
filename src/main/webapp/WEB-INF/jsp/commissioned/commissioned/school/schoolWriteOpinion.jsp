@@ -53,11 +53,9 @@
 				<div class="d-flex flex-row align-items-center flex-wrap gap-5 w-100">
 				    <!--여백용 -->
 					<div class="col-4 d-flex gap-2">
-					<!-- 
 						<div class="d-flex align-items-center gap-2 flex-fill">
 							<select class="form-select form-select-sm" name="s_hakgundanCd" id="s_hakgundanCd" placeholder="학군단"  title="학군단 선택"></select>
 						</div> 
-					-->
 					</div>
 					<div class="col-4 d-flex gap-2">
 					 	<div class="col-md-auto">
@@ -132,6 +130,13 @@ $(document).ready(function() {
     	,like		 : "1%"
 	});
 
+	// 학군단 셀렉트 박스 설정
+	$('#commissionedSchoolWriteOpinion').find('#s_hakgundanCd').setCommonCodeList({
+        url  : contextRoot + "/assessment/assessment/standard/traineeMng/selectHakgundanList.do"
+       ,code : 'hakgundanCd'
+       ,name : 'hakgundanNm'
+  	   ,optionLabel : "전체"
+    });
 	//---------------------------------------------------
 	// 이벤트 핸들러
 	//---------------------------------------------------
