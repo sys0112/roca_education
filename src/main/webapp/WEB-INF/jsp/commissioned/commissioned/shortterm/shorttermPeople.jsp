@@ -10,7 +10,7 @@
 	<fmt:formatDate value="${now}" pattern="yyyy-MM-dd"/>
 </c:set>
 
-<div class="page-content" id="shorttermPeople" style="padding: 0.25rem 3px 3px 3px">
+<div class="page-content" id="commissionedShorttermPeople" style="padding: 0.25rem 3px 3px 3px">
 	<!--breadcrumb-->
 	<div class="page-breadcrumb d-none d-sm-flex align-items-center mb-1">
 		<div class="">
@@ -76,10 +76,10 @@
 						<div class="col-sm text-end" id="rowCnt01">총 0 건</div>
 					</div>
 					<div class="row align-items-center mb-2">
-						<div class="col-sm-12 d-flex" id="shorttermPeople-myContainer01">
-							<div id="shorttermPeople-myGrid01" class="slick-container alpine-theme"></div>
+						<div class="col-sm-12 d-flex" id="commissionedShorttermPeople-myContainer01">
+							<div id="commissionedShorttermPeople-myGrid01" class="slick-container alpine-theme"></div>
 						</div>
-						<div id="shorttermPeople-pagination01" class="tui-pagination"></div>
+						<div id="commissionedShorttermPeople-pagination01" class="tui-pagination"></div>
 					</div>
 				</div>
 			</div>
@@ -88,30 +88,86 @@
 </div>
 
 <script>
-// $(document).ready(function() {
+$(document).ready(function() {
+	//--------------------------------------------------- 
+	// 메뉴정보 설정
+	//---------------------------------------------------
+	// commissionedShorttermPeople.menuInfo = ${menuInfo};
+
+	//---------------------------------------------------
+	// 검색조건 SelectBox 설정
+	//---------------------------------------------------
+	// 과정구분
+	$('#commissionedShorttermPeople').find('#s_gwajeongGb').setCommonCodeList({
+	     daeCd  	 : 'DC010'
+	    ,sayongYn 	 : "Y"
+	    ,item02		 : "Y"
+    	,item07		 : "Y"
+    	,like		 : "1%"
+	});
+	// 학군단 셀렉트 박스 설정
+    $('#commissionedShorttermPeople').find('#s_hakgundanCd').setCommonCodeList({
+        url  : contextRoot + "/assessment/assessment/standard/traineeMng/selectHakgundanList.do"
+       ,code : 'hakgundanCd'
+       ,name : 'hakgundanNm'
+    ,optionLabel : "전체"
+    });
+
+	//---------------------------------------------------
+	// 이벤트 핸들러
+	//---------------------------------------------------
+	// 검색조건: 후보생 input 엔터키
+	$('#commissionedShorttermPeople').find("#s_sagwanNo").on("keydown", function(e) {
+		// 소속 검색 실행
+		if (e.keyCode == 13) commissionedShorttermPeople.searchCadet();
+	});
+
+	// 검색조건: 후보생 검색 버튼
+	$('#commissionedShorttermPeople').find("#s_btnSearchCadet").on("click", function(e) {
+		// 소속 검색 실행
+		commissionedShorttermPeople.searchCadet("all");
+	});
+
+	// 검색조건: 연도 변경
+	$('#commissionedShorttermPeople').find("#s_year").on("change", function(e) {
+		// 훈련명 select 설정
+		$('#commissionedShorttermPeople').find('#s_hunryeonChasu').setCommonCodeList({
+			url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+			,valueField  : 'chasu'
+			,labelField  : 'hunryeonNm'
+			,s_year      : $('#commissionedShorttermPeople').find("#s_year").val()
+			,s_gwajeongGb: $('#commissionedShorttermPeople').find("#s_gwajeongGb").val()
+		});
+	});
+
+	var commissionedShorttermPeople = {
+		//---------------------------------------------------
+		// 검색조건 : 후보생 검색
+		//---------------------------------------------------
+		searchCadet : function(all) {
+			// 후보생번호 입력값 있으면 후보생 검색창 조회조건 설정
+			if ($('#commissionedShorttermPeople').find('#s_sagwanNo').val().trim() != "" && all != "all") {
+				$("#searchCadetModal").find("#s_sagwanNo").val($('#commissionedShorttermPeople').find('#s_sagwanNo').val().trim());
+			}
+
+			// 후보생 검색 모달 열기
+			openModalPopup("searchCadetModal");
+			
+			$("#searchCadetModal").find(".confirm").off("click").on("click", function() {
+				if (!searchCadetModal.setReturnItem()) return;
+				
+				$('#commissionedShorttermPeople').find('#s_sagwanNo').val(searchCadetModal.returnItem.sagwanNo);
+				$('#commissionedShorttermPeople').find('#s_kname').val(searchCadetModal.returnItem.kname);
+				
+				closeModalPopup("searchCadetModal");
+			});
+		}
+	}
+});
 // 	//--------------------------------------------------- 
 // 	// 메뉴정보 설정
 // 	//---------------------------------------------------
 // 	commissionedResultMng.menuInfo = ${menuInfo};
-
-// 	//---------------------------------------------------
-// 	// 검색조건 SelectBox 설정
-// 	//---------------------------------------------------
-// 	// 과정구분
-//     $('#shorttermPeople').find('#s_gwajeongGb').setCommonCodeList({
-// 	     daeCd  	 : 'DC010'
-// 	    ,sayongYn 	 : "Y"
-// 	    ,item02		 : "Y"
-//     	,item07		 : "Y"
-//     	,like		 : "1%"
-// 	});
-// 	// 학군단 셀렉트 박스 설정
-//     $('#shorttermPeople').find('#s_hakgundanCd').setCommonCodeList({
-//         url  : contextRoot + "/assessment/assessment/standard/traineeMng/selectHakgundanList.do"
-//        ,code : 'hakgundanCd'
-//        ,name : 'hakgundanNm'
-//     ,optionLabel : "전체"
-//     });
 
 // 	//---------------------------------------------------
 // 	// Form select 설정
@@ -125,28 +181,28 @@
 // 	//---------------------------------------------------
 // 	// 전체 그리드 초기화
 // 	//---------------------------------------------------
-// 	//shorttermPeople.initGridAll();
+// 	//commissionedShorttermPeople.initGridAll();
 
 // 	//---------------------------------------------------
 // 	// 이벤트 핸들러
 // 	//---------------------------------------------------
 // 	// 검색조건: 후보생 input 엔터키
-// 	$('#shorttermPeople').find("#s_sagwanNo").on("keydown", function(e) {
+// 	$('#commissionedShorttermPeople').find("#s_sagwanNo").on("keydown", function(e) {
 // 		// 소속 검색 실행
-// 		if (e.keyCode == 13) shorttermPeople.searchCadet();
+// 		if (e.keyCode == 13) commissionedShorttermPeople.searchCadet();
 // 	});
 // 	// 검색조건: 후보생 검색 버튼
-// 	$('#shorttermPeople').find("#s_btnSearchCadet").on("click", function(e) {
+// 	$('#commissionedShorttermPeople').find("#s_btnSearchCadet").on("click", function(e) {
 // 		// 소속 검색 실행
-// 		shorttermPeople.searchCadet("all");
+// 		commissionedShorttermPeople.searchCadet("all");
 // 	});
 // 	// 조회
-// 	$('#shorttermPeople').find("#btnSelect01").on("click", function() {
-// 		shorttermPeople.selectList01();
+// 	$('#commissionedShorttermPeople').find("#btnSelect01").on("click", function() {
+// 		commissionedShorttermPeople.selectList01();
 // 	});
 // 	// 기간설정
-// 	$('#shorttermPeople').find("#btnGigan02").on("click", function() {
-// 		shorttermPeople.rowGigan02();
+// 	$('#commissionedShorttermPeople').find("#btnGigan02").on("click", function() {
+// 		commissionedShorttermPeople.rowGigan02();
 // 	});
 // 	//---------------------------------------------------
 // 	// 화면 오픈시 조회
