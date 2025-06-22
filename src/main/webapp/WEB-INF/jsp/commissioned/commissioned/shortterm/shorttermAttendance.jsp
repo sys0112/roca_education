@@ -17,7 +17,7 @@
 			<nav aria-label="breadcrumb">
 				<ol class="breadcrumb mb-0 p-0">
 					<li class="breadcrumb-item" style="font-size: 14px;"><i class="bx bx-home-alt"></i></li>
-					<li class="breadcrumb-item" style="font-size: 14px;">${menuInfo.menuNm1}</li>
+					<li class="breadcrumb-item" style="font-size: 14px;">${menuInfo.menuNm1}</li>G
 					<li class="breadcrumb-item" style="font-size: 14px;">${menuInfo.menuNm2}</li>
 					<li class="breadcrumb-item" style="font-size: 14px;">${menuInfo.menuNm3}</li>
 					<li class="breadcrumb-item" style="font-size: 14px;">${menuInfo.menuNm}</li>

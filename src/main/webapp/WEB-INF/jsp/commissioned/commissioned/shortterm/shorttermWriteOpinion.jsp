@@ -10,7 +10,7 @@
 	<fmt:formatDate value="${now}" pattern="yyyy-MM-dd"/>
 </c:set>
 
-<div class="page-content" id="shorttermWriteOpinion" style="padding: 0.25rem 3px 3px 3px">
+<div class="page-content" id="commissionedShorttermWriteOpinion" style="padding: 0.25rem 3px 3px 3px">
 	<!--breadcrumb-->
 	<div class="page-breadcrumb d-none d-sm-flex align-items-center mb-1">
 		<div class="">
@@ -102,10 +102,10 @@
 						<div class="col-sm text-end" id="rowCnt01">총 0 건</div>
 					</div>
 					<div class="row align-items-center mb-2">
-						<div class="col-sm-12 d-flex" id="shorttermWriteOpinion-myContainer01">
-							<div id="shorttermWriteOpinion-myGrid01" class="slick-container alpine-theme"></div>
+						<div class="col-sm-12 d-flex" id="commissionedShorttermWriteOpinion-myContainer01">
+							<div id="commissionedShorttermWriteOpinion-myGrid01" class="slick-container alpine-theme"></div>
 						</div>
-						<div id="shorttermWriteOpinion-pagination01" class="tui-pagination"></div>
+						<div id="commissionedShorttermWriteOpinion-pagination01" class="tui-pagination"></div>
 					</div>
 				</div>
 			</div>
@@ -114,25 +114,74 @@
 </div>
 
 <script>
-// $(document).ready(function() {
-// 	//--------------------------------------------------- 
-// 	// 메뉴정보 설정
-// 	//---------------------------------------------------
-// 	commissionedResultMng.menuInfo = ${menuInfo};
+$(document).ready(function() {
+	// 	//--------------------------------------------------- 
+	// 	// 메뉴정보 설정
+	// 	//---------------------------------------------------
+	// 	commissionedResultMng.menuInfo = ${menuInfo};
+	// 	//---------------------------------------------------
+	// 	// 검색조건 SelectBox 설정
+	// 	//---------------------------------------------------
+	// 과정구분
+	$('#commissionedShorttermWriteOpinion').find('#s_gwajeongGb').setCommonCodeList({
+		daeCd  	 : 'DC010'
+		,sayongYn 	 : "Y"
+		,item02		 : "Y"
+		,item07		 : "Y"
+		,like		 : "1%"
+	});
 
-// 	//---------------------------------------------------
-// 	// 검색조건 SelectBox 설정
-// 	//---------------------------------------------------
-// 	// 과정구분
-//     $('#shorttermWriteOpinion').find('#s_gwajeongGb').setCommonCodeList({
-// 	     daeCd  	 : 'DC010'
-// 	    ,sayongYn 	 : "Y"
-// 	    ,item02		 : "Y"
-//     	,item07		 : "Y"
-//     	,like		 : "1%"
-// 	});
+	//---------------------------------------------------
+	// 이벤트 핸들러
+	//---------------------------------------------------
+	// 검색조건: 후보생 input 엔터키
+	$('#commissionedShorttermWriteOpinion').find("#s_sagwanNo").on("keydown", function(e) {
+		// 소속 검색 실행
+		if (e.keyCode == 13) commissionedShorttermWriteOpinion.searchCadet();
+	});
+	// 검색조건: 후보생 검색 버튼
+	$('#commissionedShorttermWriteOpinion').find("#s_btnSearchCadet").on("click", function(e) {
+		// 소속 검색 실행
+		commissionedShorttermWriteOpinion.searchCadet("all");
+	});
+
+	// 검색조건: 연도 변경
+	$('#commissionedShorttermWriteOpinion').find("#s_year").on("change", function(e) {
+		// 훈련명 select 설정
+	    $('#commissionedShorttermWriteOpinion').find('#s_hunryeonChasu').setCommonCodeList({
+	        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+	        ,valueField  : 'chasu'
+	        ,labelField  : 'hunryeonNm'
+	        ,s_year      : $('#commissionedShorttermWriteOpinion').find("#s_year").val()
+	        ,s_gwajeongGb: $('#commissionedShorttermWriteOpinion').find("#s_gwajeongGb").val()
+		});
+	});
+
+	var commissionedShorttermWriteOpinion = {
+		searchCadet : function(all) {
+			// 후보생번호 입력값 있으면 후보생 검색창 조회조건 설정
+			if ($('#commissionedShorttermWriteOpinion').find('#s_sagwanNo').val().trim() != "" && all != "all") {
+				$("#searchCadetModal").find("#s_sagwanNo").val($('#commissionedShorttermWriteOpinion').find('#s_sagwanNo').val().trim());
+			}
+
+			// 후보생 검색 모달 열기
+			openModalPopup("searchCadetModal");
+			
+			$("#searchCadetModal").find(".confirm").off("click").on("click", function() {
+				if (!searchCadetModal.setReturnItem()) return;
+				
+				$('#commissionedShorttermWriteOpinion').find('#s_sagwanNo').val(searchCadetModal.returnItem.sagwanNo);
+				$('#commissionedShorttermWriteOpinion').find('#s_kname').val(searchCadetModal.returnItem.kname);
+				
+				closeModalPopup("searchCadetModal");
+			});
+		}
+	};
+});
+
+
 // 	// 학군단 셀렉트 박스 설정
-//     $('#shorttermWriteOpinion').find('#s_hakgundanCd').setCommonCodeList({
+//     $('#commissionedShorttermWriteOpinion').find('#s_hakgundanCd').setCommonCodeList({
 //         url  : contextRoot + "/assessment/assessment/standard/traineeMng/selectHakgundanList.do"
 //        ,code : 'hakgundanCd'
 //        ,name : 'hakgundanNm'
@@ -151,32 +200,32 @@
 // 	//---------------------------------------------------
 // 	// 전체 그리드 초기화
 // 	//---------------------------------------------------
-// 	//shorttermWriteOpinion.initGridAll();
+// 	//commissionedShorttermWriteOpinion.initGridAll();
 
 // 	//---------------------------------------------------
 // 	// 이벤트 핸들러
 // 	//---------------------------------------------------
 // 	// 검색조건: 후보생 input 엔터키
-// 	$('#shorttermWriteOpinion').find("#s_sagwanNo").on("keydown", function(e) {
+// 	$('#commissionedShorttermWriteOpinion').find("#s_sagwanNo").on("keydown", function(e) {
 // 		// 소속 검색 실행
-// 		if (e.keyCode == 13) shorttermWriteOpinion.searchCadet();
+// 		if (e.keyCode == 13) commissionedShorttermWriteOpinion.searchCadet();
 // 	});
 // 	// 검색조건: 후보생 검색 버튼
-// 	$('#shorttermWriteOpinion').find("#s_btnSearchCadet").on("click", function(e) {
+// 	$('#commissionedShorttermWriteOpinion').find("#s_btnSearchCadet").on("click", function(e) {
 // 		// 소속 검색 실행
-// 		shorttermWriteOpinion.searchCadet("all");
+// 		commissionedShorttermWriteOpinion.searchCadet("all");
 // 	});
 // 	// 조회
-// 	$('#shorttermWriteOpinion').find("#btnSelect01").on("click", function() {
-// 		shorttermWriteOpinion.selectList01();
+// 	$('#commissionedShorttermWriteOpinion').find("#btnSelect01").on("click", function() {
+// 		commissionedShorttermWriteOpinion.selectList01();
 // 	});
 // 	// 기간설정
-// 	$('#shorttermWriteOpinion').find("#btnGigan02").on("click", function() {
-// 		shorttermWriteOpinion.rowGigan02();
+// 	$('#commissionedShorttermWriteOpinion').find("#btnGigan02").on("click", function() {
+// 		commissionedShorttermWriteOpinion.rowGigan02();
 // 	});
 // 	//---------------------------------------------------
 // 	// 화면 오픈시 조회
 // 	//---------------------------------------------------
 // 	//assessmentRegisterChecklist.selectList01();
 // });
-// </script>
+</script>
