@@ -34,8 +34,7 @@
 			<div class="d-flex flex-column align-items-left gap-2">
 				<!-- 윗줄 -->
 				<div class="d-flex flex-column gap-2 w-80">
-					<div
-						class="d-flex flex-row align-items-center flex-wrap gap-2 w-100">
+					<div class="d-flex flex-row align-items-center flex-wrap gap-2 w-100">
 						<div class="col-4 d-flex gap-2">
 							<input type="number" size="4" maxlength="4" value="${SYSDATE.substring(0, 4)}" class="form-control form-control-sm text-center" name="s_year" id="s_year" title="연도 입력" />
 							<select class="form-select form-select-sm" name="s_gwajeongGb" id="s_gwajeongGb" title="과정구분 선택">
@@ -98,36 +97,82 @@
 </div>
 
 <script>
-// $(document).ready(function() {
-// 	//--------------------------------------------------- 
-// 	// 메뉴정보 설정
-// 	//---------------------------------------------------
-// 	commissionedResultMng.menuInfo = ${menuInfo};
+$(document).ready(function() {
+	//--------------------------------------------------- 
+	// 메뉴정보 설정
+	//---------------------------------------------------
+	schoolPeople.menuInfo = ${menuInfo};
 
-// 	//---------------------------------------------------
-// 	// 검색조건 SelectBox 설정
-// 	//---------------------------------------------------
-// 	// 과정구분
-//     $('#schoolPeople').find('#s_gwajeongGb').setCommonCodeList({
-// 	     daeCd  	 : 'DC010'
-// 	    ,sayongYn 	 : "Y"
-// 	    ,item02		 : "Y"
-//     	,item07		 : "Y"
-//     	,like		 : "1%"
-// 	});
-// 	// 학군단 셀렉트 박스 설정
-//     $('#schoolPeople').find('#s_hakgundanCd').setCommonCodeList({
-//         url  : contextRoot + "/assessment/assessment/standard/traineeMng/selectHakgundanList.do"
-//        ,code : 'hakgundanCd'
-//        ,name : 'hakgundanNm'
-//     ,optionLabel : "전체"
-//     });
+	//---------------------------------------------------
+	// 검색조건 SelectBox 설정
+	//---------------------------------------------------
+	// 과정구분
+    $('#schoolPeople').find('#s_gwajeongGb').setCommonCodeList({
+	     daeCd  	 : 'DC010'
+	    ,sayongYn 	 : "Y"
+	    ,item02		 : "Y"
+    	,item07		 : "Y"
+    	,like		 : "1%"
+	});
+	// 학군단 셀렉트 박스 설정
+    $('#schoolPeople').find('#s_hakgundanCd').setCommonCodeList({
+        url  : contextRoot + "/assessment/assessment/standard/traineeMng/selectHakgundanList.do"
+       ,code : 'hakgundanCd'
+       ,name : 'hakgundanNm'
+    ,optionLabel : "전체"
+    });
 
-// 	//---------------------------------------------------
-// 	// Form select 설정
-// 	//---------------------------------------------------
-// 	// 입력방법
-	
+	//---------------------------------------------------
+	// 이벤트 핸들러
+	//---------------------------------------------------
+	// 검색조건: 후보생 input 엔터키
+	$('#schoolPeople').find("#s_sagwanNo").on("keydown", function(e) {
+		// 소속 검색 실행
+		if (e.keyCode == 13) commissionedSchoolPeople.searchCadet();
+	});
+	// 검색조건: 후보생 검색 버튼
+	$('#schoolPeople').find("#s_btnSearchCadet").on("click", function(e) {
+		// 소속 검색 실행
+		commissionedSchoolPeople.searchCadet("all");
+	});
+
+	// 검색조건: 연도 변경
+	$('#schoolPeople').find("#s_year").on("change", function(e) {
+		// 훈련명 select 설정
+	    $('#schoolPeople').find('#s_hunryeonChasu').setCommonCodeList({
+	        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+	        ,valueField  : 'chasu'
+	        ,labelField  : 'hunryeonNm'
+	        ,s_year      : $('#schoolPeople').find("#s_year").val()
+	        ,s_gwajeongGb: $('#schoolPeople').find("#s_gwajeongGb").val()
+		});
+	});
+
+	var commissionedSchoolPeople = {
+		//---------------------------------------------------
+		// 검색조건 : 후보생 검색
+		//---------------------------------------------------
+		searchCadet : function(all) {
+			// 후보생번호 입력값 있으면 후보생 검색창 조회조건 설정
+			if ($('#schoolPeople').find('#s_sagwanNo').val().trim() != "" && all != "all") {
+				$("#searchCadetModal").find("#s_sagwanNo").val($('#schoolPeople').find('#s_sagwanNo').val().trim());
+			}
+
+			// 후보생 검색 모달 열기
+			openModalPopup("searchCadetModal");
+			
+			$("#searchCadetModal").find(".confirm").off("click").on("click", function() {
+				if (!searchCadetModal.setReturnItem()) return;
+				
+				$('#schoolPeople').find('#s_sagwanNo').val(searchCadetModal.returnItem.sagwanNo);
+				$('#schoolPeople').find('#s_kname').val(searchCadetModal.returnItem.kname);
+				
+				closeModalPopup("searchCadetModal");
+			});
+		}
+	}
+});
+
 // 	//---------------------------------------------------
 // 	// 그리드 SelectBox 목록 할당
 // 	//---------------------------------------------------
@@ -137,19 +182,6 @@
 // 	//---------------------------------------------------
 // 	//schoolPeople.initGridAll();
 
-// 	//---------------------------------------------------
-// 	// 이벤트 핸들러
-// 	//---------------------------------------------------
-// 	// 검색조건: 후보생 input 엔터키
-// 	$('#schoolPeople').find("#s_sagwanNo").on("keydown", function(e) {
-// 		// 소속 검색 실행
-// 		if (e.keyCode == 13) schoolPeople.searchCadet();
-// 	});
-// 	// 검색조건: 후보생 검색 버튼
-// 	$('#schoolPeople').find("#s_btnSearchCadet").on("click", function(e) {
-// 		// 소속 검색 실행
-// 		schoolPeople.searchCadet("all");
-// 	});
 // 	// 조회
 // 	$('#schoolPeople').find("#btnSelect01").on("click", function() {
 // 		schoolPeople.selectList01();
