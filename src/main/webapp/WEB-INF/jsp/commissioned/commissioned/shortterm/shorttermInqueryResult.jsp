@@ -10,7 +10,7 @@
 	<fmt:formatDate value="${now}" pattern="yyyy-MM-dd"/>
 </c:set>
 
-<div class="page-content" id="shorttermInqueryResult" style="padding: 0.25rem 3px 3px 3px">
+<div class="page-content" id="commissionedShorttermInqueryResult" style="padding: 0.25rem 3px 3px 3px">
 	<!--breadcrumb-->
 	<div class="page-breadcrumb d-none d-sm-flex align-items-center mb-1">
 		<div class="">
@@ -77,10 +77,10 @@
 						<div class="col-sm text-end" id="rowCnt01">총 0 건</div>
 					</div>
 					<div class="row align-items-center mb-2">
-						<div class="col-sm-12 d-flex" id="shorttermInqueryResult-myContainer01">
-							<div id="shorttermInqueryResult-myGrid01" class="slick-container alpine-theme"></div>
+						<div class="col-sm-12 d-flex" id="commissionedShorttermInqueryResult-myContainer01">
+							<div id="commissionedShorttermInqueryResult-myGrid01" class="slick-container alpine-theme"></div>
 						</div>
-						<div id="shorttermInqueryResult-pagination01" class="tui-pagination"></div>
+						<div id="commissionedShorttermInqueryResult-pagination01" class="tui-pagination"></div>
 					</div>
 				</div>
 			</div>
@@ -89,30 +89,71 @@
 </div>
 
 <script>
-// $(document).ready(function() {
-// 	//--------------------------------------------------- 
-// 	// 메뉴정보 설정
-// 	//---------------------------------------------------
-// 	commissionedResultMng.menuInfo = ${menuInfo};
+$(document).ready(function() {
+	//--------------------------------------------------- 
+	// 메뉴정보 설정
+	//---------------------------------------------------
+	// commissionedResultMng.menuInfo = ${menuInfo};
 
-// 	//---------------------------------------------------
-// 	// 검색조건 SelectBox 설정
-// 	//---------------------------------------------------
-// 	// 과정구분
-//     $('#shorttermInqueryResult').find('#s_gwajeongGb').setCommonCodeList({
-// 	     daeCd  	 : 'DC010'
-// 	    ,sayongYn 	 : "Y"
-// 	    ,item02		 : "Y"
-//     	,item07		 : "Y"
-//     	,like		 : "1%"
-// 	});
-// 	// 학군단 셀렉트 박스 설정
-//     $('#shorttermInqueryResult').find('#s_hakgundanCd').setCommonCodeList({
-//         url  : contextRoot + "/assessment/assessment/standard/traineeMng/selectHakgundanList.do"
-//        ,code : 'hakgundanCd'
-//        ,name : 'hakgundanNm'
-//     ,optionLabel : "전체"
-//     });
+	//---------------------------------------------------
+	// 검색조건 SelectBox 설정
+	//---------------------------------------------------
+	// 과정구분
+    $('#commissionedShorttermInqueryResult').find('#s_gwajeongGb').setCommonCodeList({
+	     daeCd  	 : 'DC010'
+	    ,sayongYn 	 : "Y"
+	    ,item02		 : "Y"
+    	,item07		 : "Y"
+    	,like		 : "1%"
+	});		
+
+	//---------------------------------------------------
+	// 이벤트 핸들러
+	//---------------------------------------------------
+	// 검색조건: 후보생 input 엔터키
+	$('#commissionedShorttermInqueryResult').find("#s_sagwanNo").on("keydown", function(e) {
+		// 소속 검색 실행
+		if (e.keyCode == 13) commissionedShorttermInqueryResult.searchCadet();
+	});
+	// 검색조건: 후보생 검색 버튼
+	$('#commissionedShorttermInqueryResult').find("#s_btnSearchCadet").on("click", function(e) {
+		// 소속 검색 실행
+		commissionedShorttermInqueryResult.searchCadet("all");
+	});
+
+	// 검색조건: 연도 변경
+	$('#commissionedShorttermInqueryResult').find("#s_year").on("change", function(e) {
+		// 훈련명 select 설정
+		$('#commissionedShorttermInqueryResult').find('#s_hunryeonChasu').setCommonCodeList({
+			url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+			,valueField  : 'chasu'
+			,labelField  : 'hunryeonNm'
+			,s_year      : $('#commissionedShorttermInqueryResult').find("#s_year").val()
+			,s_gwajeongGb: $('#commissionedShorttermInqueryResult').find("#s_gwajeongGb").val()
+		});
+	});
+
+	var commissionedShorttermInqueryResult = {
+		searchCadet : function(all) {
+			// 후보생번호 입력값 있으면 후보생 검색창 조회조건 설정
+			if ($('#commissionedShorttermInqueryResult').find('#s_sagwanNo').val().trim() != "" && all != "all") {
+				$("#searchCadetModal").find("#s_sagwanNo").val($('#commissionedShorttermInqueryResult').find('#s_sagwanNo').val().trim());
+			}
+
+			// 후보생 검색 모달 열기
+			openModalPopup("searchCadetModal");
+			
+			$("#searchCadetModal").find(".confirm").off("click").on("click", function() {
+				if (!searchCadetModal.setReturnItem()) return;
+				
+				$('#commissionedShorttermInqueryResult').find('#s_sagwanNo').val(searchCadetModal.returnItem.sagwanNo);
+				$('#commissionedShorttermInqueryResult').find('#s_kname').val(searchCadetModal.returnItem.kname);
+				
+				closeModalPopup("searchCadetModal");
+			});
+		}
+	};
+});
 
 // 	//---------------------------------------------------
 // 	// Form select 설정
@@ -126,28 +167,15 @@
 // 	//---------------------------------------------------
 // 	// 전체 그리드 초기화
 // 	//---------------------------------------------------
-// 	//shorttermInqueryResult.initGridAll();
+// 	//commissionedShorttermInqueryResult.initGridAll();
 
-// 	//---------------------------------------------------
-// 	// 이벤트 핸들러
-// 	//---------------------------------------------------
-// 	// 검색조건: 후보생 input 엔터키
-// 	$('#shorttermInqueryResult').find("#s_sagwanNo").on("keydown", function(e) {
-// 		// 소속 검색 실행
-// 		if (e.keyCode == 13) shorttermInqueryResult.searchCadet();
-// 	});
-// 	// 검색조건: 후보생 검색 버튼
-// 	$('#shorttermInqueryResult').find("#s_btnSearchCadet").on("click", function(e) {
-// 		// 소속 검색 실행
-// 		shorttermInqueryResult.searchCadet("all");
-// 	});
 // 	// 조회
-// 	$('#shorttermInqueryResult').find("#btnSelect01").on("click", function() {
-// 		shorttermInqueryResult.selectList01();
+// 	$('#commissionedShorttermInqueryResult').find("#btnSelect01").on("click", function() {
+// 		commissionedShorttermInqueryResult.selectList01();
 // 	});
 // 	// 기간설정
-// 	$('#shorttermInqueryResult').find("#btnGigan02").on("click", function() {
-// 		shorttermInqueryResult.rowGigan02();
+// 	$('#commissionedShorttermInqueryResult').find("#btnGigan02").on("click", function() {
+// 		commissionedShorttermInqueryResult.rowGigan02();
 // 	});
 // 	//---------------------------------------------------
 // 	// 화면 오픈시 조회
