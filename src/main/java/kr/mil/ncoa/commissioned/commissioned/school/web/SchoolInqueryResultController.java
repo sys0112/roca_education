@@ -12,8 +12,6 @@ import org.springframework.ui.ModelMap;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 import egovframework.com.cmm.util.EgovUserDetailsHelper;
-import kr.mil.ncoa.commissioned.commissioned.commissioned.service.PeopleMngedService;
-import kr.mil.ncoa.commissioned.commissioned.comprehensive.service.SubjectMngService;
 import kr.mil.ncoa.common.service.CommonService;
 import kr.mil.ncoa.common.util.CommonUtil;
 import kr.mil.ncoa.common.vo.ParamMap;
