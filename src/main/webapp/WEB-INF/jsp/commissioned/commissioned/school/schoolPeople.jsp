@@ -79,9 +79,11 @@
 							<div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
 							<div class="ms-1">학군사관 임관 적부 심의 대상자</div>
 						</div>
+						<!-- 
 						<div class="col-sm-auto">
 							<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnGigan02"><i class="bx bx-check-square"></i>기간설정</button>
-						</div>
+						</div> 
+						-->
 						<div class="col-sm text-end" id="rowCnt01">총 0 건</div>
 					</div>
 					<div class="row align-items-center mb-2">
@@ -122,6 +124,172 @@ $(document).ready(function() {
     ,optionLabel : "전체"
     });
 
+	var commissionedSchoolPeople = {
+		//---------------------------------------------------
+		// 페이지 변수
+		//---------------------------------------------------
+		menuInfo : null,
+		resizer01 : null,
+		pagination01 : null,
+		grid01 : null,
+		dataView01 : null,
+		data01 : {},
+		columns01 : [],
+		options01 : {
+			editable: true,
+			enableAddRow: false,
+			enableCellNavigation: true,
+			enableColumnReorder: false,
+			forceFitColumns: true,
+			rowHeight: 30,
+			headerHeight: headerHeight,		// 헤더 높이 (멀티라인 헤더인 경우 headerHeight*2)
+			createPreHeaderPanel: true,		// 헤더 grouping 사용하는 경우 사용되는 패널
+		},
+		
+		//---------------------------------------------------
+		// 전체 그리드 초기화 
+		//---------------------------------------------------
+		initGridAll : function() {
+			commissionedSchoolPeople.initGrid01();
+		},
+		
+		//---------------------------------------------------
+		// grid01, dataView01 초기화 
+		//---------------------------------------------------
+		initGrid01 : function() {
+			if (commissionedSchoolPeople.dataView01) commissionedSchoolPeople.dataView01.destroy();
+			if (commissionedSchoolPeople.grid01) commissionedSchoolPeople.grid01.destroy();
+
+
+			commissionedSchoolPeople.columns01 = [
+			  	{id: "no"		,name: "No."				,field: "no"			,maxWidth:  40	,cssClass: "text-center",resizable: false	,sortable: false},
+				{id: "sagwanNo", name: "후보생번호"			,field: "sagwanNo", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
+			  	{id: "kname"			,name: "성명"			,field: "kname"			,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false},
+				{id: "daedaeNm", name: "소속", field: "daedaeNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
+				{id: "sexNm", name: "성별", field: "sexNm", minWidth: 80, cssClass: "text-center", resizable: true, sortable: false },
+				{id: "birthDt", name: "생년월일", field: "birthDt", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false },
+				{id: "inputYn"		,name: "작성"			,field: "inputYn"			,minWidth:  60	,cssClass: ""			,resizable: true	,sortable: false	,formatter: Slick.Formatters.Checkmark,		editor: Slick.Editors.Checkbox},
+		  		{id: "jechulYn"		,name: "제출"			,field: "jechulYn"			,minWidth:  60	,cssClass: ""			,resizable: true	,sortable: false	,formatter: Slick.Formatters.Checkmark,		editor: Slick.Editors.Checkbox},
+			  	{id: "impyeonggwamok"	,name: "불합격과목"	,field: "impyeonggwamok",minWidth: 200	,cssClass: ""			,resizable: true	,sortable: false},
+				{id: "suggestion"	,name: "임관건의"	,field: "suggestion",minWidth: 100	,cssClass: ""			,resizable: true	,sortable: false},
+			];
+
+			// instantiate SlickGrid and SlickDataView
+			commissionedSchoolPeople.dataView01 = new Slick.Data.DataView({ inlineFilters: true });
+			commissionedSchoolPeople.grid01 = new Slick.Grid("#commissionedSchoolPeople-myGrid01", commissionedSchoolPeople.dataView01, commissionedSchoolPeople.columns01, commissionedSchoolPeople.options01);
+			commissionedSchoolPeople.grid01.setSelectionModel(new Slick.RowSelectionModel({ selectActiveRow: false }));
+
+			commissionedSchoolPeople.resizer01 = new Slick.Plugins.Resizer({
+			 	container: '#commissionedSchoolPeople-myContainer01', // DOM element selector, can be an ID or a class name
+			
+			     // optionally define some padding and dimensions
+			     rightPadding: 0,    // defaults to 0
+			     bottomPadding: 90,  // defaults to 20
+			     minHeight: 180,     // defaults to 180
+			     minWidth: 300,      // defaults to 300
+			
+			     // you can also add some max values (none by default)
+			     // maxHeight: 1000
+			     // maxWidth: 2000
+			 }
+			 // the 2nd argument is an object and is optional
+			 // you could pass fixed dimensions, you can pass both height/width or a single dimension (passing both would obviously disable the auto-resize completely)
+			 // for example if we pass only the height (as shown below), it will use a fixed height but will auto-resize only the width
+			 // { height: 300 }
+			);
+			commissionedSchoolPeople.grid01.registerPlugin(commissionedSchoolPeople.resizer01);
+			
+		  	// 페이징 처리
+		    commissionedSchoolPeople.pagination01 = new tui.Pagination('#commissionedSchoolPeople-pagination01', {
+		        totalItems: 0,
+		        itemsPerPage: 20,
+		        visiblePages: 10,
+		    });
+		    commissionedSchoolPeople.dataView01.setPagingOptions({ pageSize: 20 });
+		    commissionedSchoolPeople.pagination01.on('beforeMove', function(eventData) {
+				// 변경사항 반영
+				commissionedSchoolPeople.grid01.getEditController().commitCurrentEdit();
+				commissionedSchoolPeople.dataView01.setPagingOptions({ pageNum: eventData.page - 1 });
+
+				// 체크박스 행 선택기 사용하는 경우 전체 선택행 선택해제
+				commissionedSchoolPeople.grid01.setSelectedRows([]);
+		    });
+			
+			// 총 건수 초기화
+		    $('#commissionedSchoolPeople').find('#rowCnt01').text("총 0 건");
+		    
+		    // 헤더 grouping 함수 있는 경우 실행
+		    if (commissionedSchoolPeople.createHeaderRow01) commissionedSchoolPeople.createHeaderRow01();	    
+
+			//---------------------------------------------------
+			// 그리드 이벤트 처리
+			//---------------------------------------------------
+			commissionedSchoolPeople.dataView01.onRowsOrCountChanged.subscribe(function (e, args) {
+				commissionedSchoolPeople.grid01.updateRowCount();
+				commissionedSchoolPeople.grid01.render();
+				
+				// 총 건수 표시
+				$('#commissionedSchoolPeople').find('#rowCnt01').text("총 " + args.itemCount + " 건");
+				commissionedSchoolPeople.pagination01.reset(args.itemCount);
+			});
+			
+			commissionedSchoolPeople.dataView01.onRowsChanged.subscribe(function (e, args) {
+				commissionedSchoolPeople.grid01.invalidateRows(args.rows);
+				commissionedSchoolPeople.grid01.render();
+			});
+			
+			commissionedSchoolPeople.grid01.onSort.subscribe(function (e, args) {
+			    sortCol = args.sortCol.field;
+			    
+			 	// using native sort with comparer
+			    commissionedSchoolPeople.dataView01.sort(comparer, args.sortAsc);
+			 	// 첫 페이지로 이동
+				commissionedSchoolPeople.pagination01.movePageTo(1);
+			});
+
+			commissionedSchoolPeople.grid01.onCellChange.subscribe(function (e, args) {
+				// 해당 Row의 stat="R" 이면 "U"로 변경
+				var activePage = commissionedSchoolPeople.pagination01.getCurrentPage();
+				var activeRow = commissionedSchoolPeople.grid01.activeRow + (commissionedSchoolPeople.pagination01._options.itemsPerPage * (commissionedSchoolPeople.pagination01.getCurrentPage() - 1));
+				if (args.item.stat == "R") commissionedSchoolPeople.dataView01.items[activeRow].stat = "U";
+				
+			});
+			
+			// 헤더 grouping 관련 다시 그리기
+			commissionedSchoolPeople.grid01.onRendered.subscribe(function (e, args) {
+				commissionedSchoolPeople.createHeaderRow01();
+			});
+
+		},
+		
+		//---------------------------------------------------
+		// 검색조건 : 후보생 검색
+		//---------------------------------------------------
+		searchCadet : function(all) {
+			// 후보생번호 입력값 있으면 후보생 검색창 조회조건 설정
+			if ($('#commissionedSchoolPeople').find('#s_sagwanNo').val().trim() != "" && all != "all") {
+				$("#searchCadetModal").find("#s_sagwanNo").val($('#commissionedSchoolPeople').find('#s_sagwanNo').val().trim());
+			}
+
+			// 후보생 검색 모달 열기
+			openModalPopup("searchCadetModal");
+			
+			$("#searchCadetModal").find(".confirm").off("click").on("click", function() {
+				if (!searchCadetModal.setReturnItem()) return;
+				
+				$('#commissionedSchoolPeople').find('#s_sagwanNo').val(searchCadetModal.returnItem.sagwanNo);
+				$('#commissionedSchoolPeople').find('#s_kname').val(searchCadetModal.returnItem.kname);
+				
+				closeModalPopup("searchCadetModal");
+			});
+		}
+	};
+	
+	//---------------------------------------------------
+	// 전체 그리드 초기화
+	//---------------------------------------------------
+	commissionedSchoolPeople.initGridAll();
+	
 	//---------------------------------------------------
 	// 이벤트 핸들러
 	//---------------------------------------------------
@@ -147,52 +315,5 @@ $(document).ready(function() {
 	        ,s_gwajeongGb: $('#commissionedSchoolPeople').find("#s_gwajeongGb").val()
 		});
 	});
-
-	var commissionedSchoolPeople = {
-		//---------------------------------------------------
-		// 검색조건 : 후보생 검색
-		//---------------------------------------------------
-		searchCadet : function(all) {
-			// 후보생번호 입력값 있으면 후보생 검색창 조회조건 설정
-			if ($('#commissionedSchoolPeople').find('#s_sagwanNo').val().trim() != "" && all != "all") {
-				$("#searchCadetModal").find("#s_sagwanNo").val($('#commissionedSchoolPeople').find('#s_sagwanNo').val().trim());
-			}
-
-			// 후보생 검색 모달 열기
-			openModalPopup("searchCadetModal");
-			
-			$("#searchCadetModal").find(".confirm").off("click").on("click", function() {
-				if (!searchCadetModal.setReturnItem()) return;
-				
-				$('#commissionedSchoolPeople').find('#s_sagwanNo').val(searchCadetModal.returnItem.sagwanNo);
-				$('#commissionedSchoolPeople').find('#s_kname').val(searchCadetModal.returnItem.kname);
-				
-				closeModalPopup("searchCadetModal");
-			});
-		}
-	}
 });
-
-// 	//---------------------------------------------------
-// 	// 그리드 SelectBox 목록 할당
-// 	//---------------------------------------------------
-	
-// 	//---------------------------------------------------
-// 	// 전체 그리드 초기화
-// 	//---------------------------------------------------
-// 	//commissionedSchoolPeople.initGridAll();
-
-// 	// 조회
-// 	$('#commissionedSchoolPeople').find("#btnSelect01").on("click", function() {
-// 		commissionedSchoolPeople.selectList01();
-// 	});
-// 	// 기간설정
-// 	$('#commissionedSchoolPeople').find("#btnGigan02").on("click", function() {
-// 		commissionedSchoolPeople.rowGigan02();
-// 	});
-// 	//---------------------------------------------------
-// 	// 화면 오픈시 조회
-// 	//---------------------------------------------------
-// 	//assessmentRegisterChecklist.selectList01();
-// });
-// </script>
+</script>

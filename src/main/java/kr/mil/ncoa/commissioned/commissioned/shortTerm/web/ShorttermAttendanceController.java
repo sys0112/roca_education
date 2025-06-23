@@ -25,9 +25,9 @@ public class ShorttermAttendanceController {
 	
 	@Resource(name = "CommonService")
 	private CommonService commonService;
-	
+		
 	@Resource(name = "commissionedShorttermAttendanceService")
-	private ShorttermAttendanceController shottermInqueryResultService;
+	private ShorttermAttendanceService shottermInqueryResultService;
 	
 	// 학사/단기 적부심의 임관심의 대상자 
 	@RequestMapping(value ="/commissioned/commissioned/shortterm/shorttermAttendance.do")
