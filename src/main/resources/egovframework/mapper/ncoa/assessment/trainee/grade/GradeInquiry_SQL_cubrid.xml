@@ -67,7 +67,8 @@
 			   				    and decode(Z.SODAE_CD, '00000000', HD.PS_DAEDAE, substr(Z.SODAE_CD, 1, 2) || '000000') = HD.PS_DAEDAE
                     			and decode(Z.GWAJE_CD, '00', JJ.GWAJE_CD, Z.GWAJE_CD) = JJ.GWAJE_CD
                     			and decode(Z.SEBU_GWAJE_CD, '00000', JJ.SEBU_GWAJE_CD, Z.SEBU_GWAJE_CD) = JJ.SEBU_GWAJE_CD
-			                    )))
+			                    and Z.USER_ID = #{inputId})
+			                    and #{adminYn} = 'N') or (#{adminYn} = 'Y'))
 			         and JJ.JEONGJEONG_GB = #{s_jeongjeongGb}
 			         and JJ.NYEONDO = #{s_year}
 				     and JJ.GWAJEONG_GB = #{s_gwajeongGb}
