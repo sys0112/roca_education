@@ -1,4 +1,4 @@
-package kr.mil.ncoa.commissioned.commissioned.shortTerm.web;
+package kr.mil.ncoa.commissioned.commissioned.shortterm.web;
 
 import java.util.List;
 import java.util.Map;
@@ -18,7 +18,7 @@ import kr.mil.ncoa.common.util.CommonUtil;
 import kr.mil.ncoa.common.vo.ParamMap;
 import kr.mil.ncoa.common.vo.ReturnHashMap;
 
-import kr.mil.ncoa.commissioned.commissioned.shortTerm.service.ShorttermAttendanceService;
+import kr.mil.ncoa.commissioned.commissioned.shortterm.service.ShorttermAttendanceService;
 
 @Controller
 public class ShorttermAttendanceController {
@@ -27,7 +27,7 @@ public class ShorttermAttendanceController {
 	private CommonService commonService;
 	
 	@Resource(name = "commissionedShorttermAttendanceService")
-	private ShorttermAttendanceService shottermInqueryResultService;
+	private ShorttermAttendanceController shottermInqueryResultService;
 	
 	// 학사/단기 적부심의 임관심의 대상자 
 	@RequestMapping(value ="/commissioned/commissioned/shortterm/shorttermAttendance.do")

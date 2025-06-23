@@ -1,4 +1,4 @@
-package kr.mil.ncoa.commissioned.commissioned.shortTerm.service;
+package kr.mil.ncoa.commissioned.commissioned.shortterm.service;
 
 import java.util.HashMap;
 import java.util.List;

@@ -1,4 +1,4 @@
-package kr.mil.ncoa.commissioned.commissioned.shortTerm.web;
+package kr.mil.ncoa.commissioned.commissioned.shortterm.web;
 
 import java.util.List;
 import java.util.Map;
@@ -17,7 +17,7 @@ import kr.mil.ncoa.common.util.CommonUtil;
 import kr.mil.ncoa.common.vo.ParamMap;
 import kr.mil.ncoa.common.vo.ReturnHashMap;
 
-import kr.mil.ncoa.commissioned.commissioned.shortTerm.service.ShorttermInqueryResultService;
+import kr.mil.ncoa.commissioned.commissioned.shortterm.service.ShorttermInqueryResultService;
 
 @Controller
 public class ShorttermInqueryResultController {
