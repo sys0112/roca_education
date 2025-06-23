@@ -12,7 +12,7 @@
 
 <!-- 과정별 시간 편성 및 배점 복사 모달 -->
 <div class="modal fade" id="copyRegisterTaskModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
-	<div class="modal-dialog modal-dialog-centered modal">
+	<div class="modal-dialog modal-dialog-centered" style="max-width: 800px;">
 		<div class="modal-content">
 			<div class="modal-header">
 				<h5 class="modal-title">평가 과목, 과제, 세부과제 복사</h5>
@@ -26,35 +26,51 @@
 							<input type="hidden" name="c_gwajeongGbNm" id="c_gwajeongGbNm" />
 							<input type="hidden" name="s_chasu" id="s_chasu" />
 							<input type="hidden" name="c_chasu" id="c_chasu" />
-							<div class="row mb-3">
-								<div class="col-sm-4">
+							<div class="row mb-12">
+								<div class="col-sm-3">
 									<label for="s_year" class="form-label">기준 훈련년도</label>
 									<input type="number" size="4" maxlength="4" class="form-control form-control-sm text-center" name="s_year" id="s_year" title="기준 훈련년도 선택" />
 								</div>
-								<div class="col-sm-4">
+								<div class="col-sm-auto">
 									<label for="s_gwajeongGb" class="form-label">과정구분</label>
 									<select class="form-select form-select-sm" name="s_gwajeongGb" id="s_gwajeongGb" title="기준 과정구분 선택"></select>
 								</div>
-								<div class="col-sm-4">
-									<label for="s_hunryeonChasu" class="form-label">훈련명</label>
-									<select class="form-select form-select-sm" name="s_hunryeonChasu" id="s_hunryeonChasu" title="기준 훈련명 선택"></select>
+								<div class="col-sm-auto">
+									<label for="s_hunryeonChasu" class="form-label">기수</label>
+									<select class="form-select form-select-sm" name="s_hunryeonChasu" id="s_hunryeonChasu" title="기준 기수 선택"></select>
+								</div>
+								<div class="col-sm-auto">
+									<label for="s_hunryeonChasu" class="form-label">교육대</label>
+									<select class="form-select form-select-sm" name="s_hunryeonGb" id="s_hunryeonGb" title="교육대 선택"></select>
+								</div>
+								<div class="col-sm-auto">
+									<label for="s_hunryeonChasu" class="form-label">중대</label>
+									<select class="form-select form-select-sm" name="s_jungdaeGb" id="s_jungdaeGb" title="중대 선택"></select>
 								</div>
 							</div>
-							<div class="row mb-3">
-								<div class="col-sm-4">
+							<div class="row mb-12">
+								<div class="col-sm-3">
 									<label for="c_year" class="form-label">복사 훈련년도</label>
 									<input type="number" size="4" maxlength="4" value="${SYSDATE.substring(0, 4)}" class="form-control form-control-sm text-center" name="c_year" id="c_year" title="기준 훈련년도 선택" />
 								</div>
-								<div class="col-sm-4">
+								<div class="col-sm-auto">
 									<label for="c_gwajeongGb" class="form-label">과정구분</label>
 									<select class="form-select form-select-sm" name="c_gwajeongGb" id="c_gwajeongGb" title="복사 과정구분 선택"></select>
 								</div>
-								<div class="col-sm-4">
-									<label for="c_hunryeonChasu" class="form-label">훈련명</label>
+								<div class="col-sm-auto">
+									<label for="c_hunryeonChasu" class="form-label">기수</label>
 									<select class="form-select form-select-sm" name="c_hunryeonChasu" id="c_hunryeonChasu" title="복사 훈련명 선택"></select>
 								</div>
+								<div class="col-sm-auto">
+									<label for="s_hunryeonChasu" class="form-label">교육대</label>
+									<select class="form-select form-select-sm" name="c_hunryeonGb" id="c_hunryeonGb" title="교육대 선택"></select>
+								</div>
+								<div class="col-sm-auto">
+									<label for="s_hunryeonChasu" class="form-label">중대</label>
+									<select class="form-select form-select-sm" name="c_jungdaeGb" id="c_jungdaeGb" title="중대 선택"></select>
+								</div>
 							</div>
-							<div class="row mb-3">
+							<div class="row mb-3"> 
 								<div class="col-sm-12">
 									<div class="small text-primary text-center">
 										기준 훈련년도, 과정구분, 훈련명의 과목, 과제, 세부과제 모두 복사됩니다.
@@ -82,10 +98,12 @@ $(function() {
 		// 현재 활성화된 탭의 DOM이 완전히 렌더링된 후 모달 처리
 		$('#copyRegisterTaskModal').find('#s_year').val(param.g_year);
 		$('#copyRegisterTaskModal').find('#s_gwajeongGb').val(param.g_gwajeongGb).trigger('change');
+		$('#copyRegisterTaskModal').find('#s_hunryeonGb').val(param.g_hunryeonGb).trigger('change');
 		setTimeout(() => {
-			
+			$('#copyRegisterTaskModal').find('#s_jungdaeGb').val(param.g_jungdaeGb);
 			$('#copyRegisterTaskModal').find('#s_hunryeonChasu').val(param.g_hunryeonChasu);
 		}, 300);
+		
 		console.log("년도 : ",$('#copyRegisterTaskModal').find('#s_year').val());
 	});
 	
@@ -134,6 +152,31 @@ $(function() {
    	        ,optionLabel : "기수 선택"
 		});
 	});
+	// 교육대구분
+    $('#copyRegisterTaskModal').find('#s_hunryeonGb').setCommonCodeList({
+	     daeCd       : 'EE020'
+	    ,sayongYn	 : 'Y'
+	    ,optionLabel : "교육대 선택"
+    	,callbackFunc : function() {
+	    	// 중대 조회
+		    $('#copyRegisterTaskModal').find('#s_jungdaeGb').setCommonCodeList({
+		    	daeCd       : 'EE160'
+	    	    ,sayongYn	 : 'Y'
+    	    	,item01      : $('#copyRegisterTaskModal').find("#s_hunryeonGb").val()
+	    	    ,optionLabel : "중대 선택"
+			});
+   		}
+	});
+ 	// 검색조건: 교육대 변경
+	$('#copyRegisterTaskModal').find("#s_hunryeonGb").on("change", function(e) {
+		// 중대 select 설정
+	    $('#copyRegisterTaskModal').find('#s_jungdaeGb').setCommonCodeList({
+	    	daeCd       : 'EE160'
+    	    ,sayongYn	 : 'Y'
+   	    	,item01      : $('#copyRegisterTaskModal').find("#s_hunryeonGb").val()
+    	    ,optionLabel : "중대 선택"
+		});
+	});
 	// 복사과정구분
     $('#copyRegisterTaskModal').find('#c_gwajeongGb').setCommonCodeList({
 	     daeCd  	 : 'DC010'
@@ -173,6 +216,31 @@ $(function() {
         	,s_year      : $('#copyRegisterTaskModal').find("#c_year").val()
 	        ,s_gwajeongGb: $('#copyRegisterTaskModal').find("#c_gwajeongGb").val()
 	        ,optionLabel : "기수 선택"
+		});
+	});
+	// 교육대구분
+    $('#copyRegisterTaskModal').find('#c_hunryeonGb').setCommonCodeList({
+	     daeCd       : 'EE020'
+	    ,sayongYn	 : 'Y'
+	    ,optionLabel : "교육대 선택"
+    	,callbackFunc : function() {
+	    	// 중대 조회
+		    $('#copyRegisterTaskModal').find('#c_jungdaeGb').setCommonCodeList({
+		    	daeCd       : 'EE160'
+	    	    ,sayongYn	 : 'Y'
+    	    	,item01      : $('#copyRegisterTaskModal').find("#c_hunryeonGb").val()
+	    	    ,optionLabel : "중대 선택"
+			});
+   		}
+	});
+ 	// 검색조건: 교육대 변경
+	$('#copyRegisterTaskModal').find("#c_hunryeonGb").on("change", function(e) {
+		// 중대 select 설정
+	    $('#copyRegisterTaskModal').find('#c_jungdaeGb').setCommonCodeList({
+	    	daeCd       : 'EE160'
+    	    ,sayongYn	 : 'Y'
+   	    	,item01      : $('#copyRegisterTaskModal').find("#c_hunryeonGb").val()
+    	    ,optionLabel : "중대 선택"
 		});
 	});
 	// 모달 닫힘 이벤트 (modal('hide') 발생시 즉시 실행)
@@ -251,12 +319,11 @@ var copyRegisterTaskModal = {
 	//---------------------------------------------------
 	confirm : async function() {
 		const $modal = $('#copyRegisterTaskModal');
-		// 값 설정
+		// 값 설정 s_hunryeonGb s_jungdaeGb
 		$modal.find('#s_gwajeongGbNm').val($modal.find('#s_gwajeongGb option:checked').text());
 		$modal.find('#c_gwajeongGbNm').val($modal.find('#c_gwajeongGb option:checked').text());
 		$modal.find('#s_chasu').val($modal.find('#s_hunryeonChasu option:checked').text());
 		$modal.find('#c_chasu').val($modal.find('#c_hunryeonChasu option:checked').text());
-
 		const message = $modal.find('#s_gwajeongGb option:checked').text() + " " +
 						$modal.find('#s_hunryeonChasu option:checked').text() +
 						"의 평가과목 및 과제를 복사하시겠습니까?";

@@ -563,7 +563,7 @@ var assessmentRegisterTask = {
 							s_year			: $('#assessmentRegisterTask').find("#s_year").val(),
 							s_gwajeongGb	: $('#assessmentRegisterTask').find("#s_gwajeongGb").val(),
 							s_hunryeonChasu	: $('#assessmentRegisterTask').find("#s_hunryeonChasu").val(),
-							s_hunryeonGb	: $('#assessmentRegisterTask').find("#s_hunryeonGb").val(),
+							s_jungdaeGb		: $('#assessmentRegisterTask').find("#s_jungdaeGb").val(),
 							adminYn			: "${LoginUserVO.assessmentAdminYn}",
 							userId			: "${LoginUserVO.userId}",
 						},
@@ -652,7 +652,7 @@ var assessmentRegisterTask = {
 				nyeondo			: $("#assessmentRegisterTask").find("#s_year").val(),
 				gwajeongGb		: $("#assessmentRegisterTask").find("#s_gwajeongGb").val(),
 				chasu			: $("#assessmentRegisterTask").find("#s_hunryeonChasu").val(),
-				s_hunryeonGb	: $('#assessmentRegisterTask').find("#s_hunryeonGb").val(),
+				s_jungdaeGb		: $('#assessmentRegisterTask').find("#s_jungdaeGb").val(),
 			};
 			assessmentRegisterTask.dataView01.beginUpdate();
 			assessmentRegisterTask.dataView01.addItem(item);
@@ -942,6 +942,7 @@ var assessmentRegisterTask = {
 					gwajeongGb		: assessmentRegisterTask.grid01.data.items[activeRow01].gwajeongGb,	// 과정구분
 					chasu			: assessmentRegisterTask.grid01.data.items[activeRow01].chasu,			// 차수
 					gwamokCd		: assessmentRegisterTask.grid01.data.items[activeRow01].gwamokCd,		// 과목코드
+					jungdaeCd		: assessmentRegisterTask.grid01.data.items[activeRow01].jungdaeCd,
 					gwajeCd			: "자동생성"																	// 과제코드
 					};
 			assessmentRegisterTask.dataView02.beginUpdate();
@@ -1011,6 +1012,8 @@ var assessmentRegisterTask = {
 			        g_year: $("#assessmentRegisterTask").find("#s_year").val(),
 			        g_gwajeongGb: $("#assessmentRegisterTask").find("#s_gwajeongGb").val(),
 			        g_hunryeonChasu: $("#assessmentRegisterTask").find("#s_hunryeonChasu").val(),
+			        g_hunryeonGb: $("#assessmentRegisterTask").find("#s_hunryeonGb").val(),
+			        g_jungdaeGb: $("#assessmentRegisterTask").find("#s_jungdaeGb").val(),
 			        
 			    });
 		    openModalPopup("copyRegisterTaskModal");

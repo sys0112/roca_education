@@ -10,6 +10,7 @@
 			GG.GWAJEONG_GB,
 	      	GG.CHASU,
 	      	GG.GWAMOK_CD,
+	      	GG.JUNGDAE_CD,
 	      	GM.GWAMOK_NM,
 	      	GM.GWAMOK_GB,
 	      	GG.PANJEONG_METHOD,
@@ -30,6 +31,9 @@
 		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
 			and GG.CHASU = #{s_hunryeonChasu}
 		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jungdaeGb)">
+			and GG.JUNGDAE_CD = #{s_jungdaeGb}
+		</if>
 			and nvl(GM.JEOMGEOM_YN, 'Y') = 'Y'
 		order by GM.GWAMOK_YUHYEONG, GM.GWAMOK_GB, GM.GWAMOK_NM
 	</select>
@@ -40,6 +44,7 @@
 			GJ.NYEONDO,
 			GJ.GWAJEONG_GB,
 			GJ.CHASU,
+			GJ.JUNGDAE_CD,
 			GJ.GWAMOK_CD,
 			GM.GWAMOK_NM,
 			GJ.GWAJE_CD,
@@ -56,6 +61,7 @@
 		and GJ.GWAJEONG_GB = #{gwajeongGb}
 		and GJ.CHASU = #{chasu}
 		and GJ.GWAMOK_CD = #{gwamokCd}
+		and GJ.JUNGDAE_CD = #{jungdaeCd}
 	</select>
 	
 	<!-- 평가과목 저장 -->
@@ -64,14 +70,14 @@
 			<if test='item.stat == "C"'>
 				insert into AA_GAESEOLGWAMOK_M
 				(
-					NYEONDO, GWAJEONG_GB, CHASU, GWAMOK_CD,
+					NYEONDO, GWAJEONG_GB, CHASU, GWAMOK_CD, JUNGDAE_CD,
 					UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
 					INPUT_ID, INPUT_DT,
 					PANJEONG_METHOD, GIJUN_BIYUL
 				)
 				values
 				(
-					#{item.nyeondo}, #{item.gwajeongGb}, #{item.chasu}, #{item.gwamokCd},
+					#{item.nyeondo}, #{item.gwajeongGb}, #{item.chasu}, #{item.gwamokCd}, #{item.s_jungdaeGb},
 					#{item.updateId}, SYSTIMESTAMP, #{item.updatePg}, #{item.updateIp},
 					#{item.inputId}, SYSTIMESTAMP,
 					#{item.panjeongMethod}, #{item.gijunBiyul}
@@ -81,14 +87,14 @@
 				(
 					NYEONDO, GWAJEONG_GB, CHASU,
 					GWAMOK_CD, GWAJE_CD, SEBU_GWAJE_CD,
-					USER_ID, SODAE_CD,
+					USER_ID, SODAE_CD, JUNGDAE_CD,
 					UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
 					INPUT_ID, INPUT_DT,
 					DAEPYO_YN, DAMDANG_GB, GYEGEUP_CD
 				)
 				select #{item.nyeondo}, #{item.gwajeongGb}, #{item.chasu},
 					   GWAMOK_CD, GWAJE_CD, SEBU_GWAJE_CD,
-					   USER_ID, SODAE_CD,
+					   USER_ID, SODAE_CD, #{item.jungdaeCd},
 					   #{item.updateId}, SYSTIMESTAMP, #{item.updatePg}, #{item.updateIp},
 					   #{item.inputId}, SYSTIMESTAMP,
 					   DAEPYO_YN, DAMDANG_GB, GYEGEUP_CD
@@ -107,6 +113,7 @@
 						   and GWAJE_CD = '00'
 						   and SEBU_GWAJE_CD = '00000'
 						   and SODAE_CD = '00000000'
+						   and JUNGDAE_CD = #{item.jungdaeCd}
 					);
 			</if>
 
@@ -121,7 +128,8 @@
 				 where NYEONDO = #{item.nyeondo}
 				   and GWAJEONG_GB = #{item.gwajeongGb}
 				   and CHASU = #{item.chasu}
-				   and GWAMOK_CD = #{item.gwamokCd};
+				   and GWAMOK_CD = #{item.gwamokCd}
+				   and JUNGDAE_CD = #{item.jungdaeCd};
 			</if>
 		</foreach>
 	</update>
@@ -137,6 +145,7 @@
 					CHASU,
 					GWAMOK_CD,
 					GWAJE_CD,
+					JUNGDAE_CD,
 				    UPDATE_ID,
 				    UPDATE_DT,
 				    UPDATE_PG,
@@ -156,7 +165,7 @@
 						where NYEONDO = #{item.nyeondo} 
 						and GWAJEONG_GB = #{item.gwajeongGb} 
 						and CHASU = #{item.chasu} 
-						and GWAMOK_CD = #{item.gwamokCd}),
+						and GWAMOK_CD = #{item.gwamokCd}), #{item.jungdaeCd},
 					#{item.updateId}, SYSTIMESTAMP, #{item.updatePg}, #{item.updateIp},
 					#{item.inputId}, SYSTIMESTAMP,
 					#{item.gwajeNo}, #{item.gwajeNm}, #{item.baejeom}, #{item.bigo}
@@ -178,7 +187,8 @@
 					 and GWAJEONG_GB = #{item.gwajeongGb}
 					 and CHASU = #{item.chasu}
 					 and GWAMOK_CD = #{item.gwamokCd}
-					 and GWAJE_CD = #{item.gwajeCd};
+					 and GWAJE_CD = #{item.gwajeCd}
+					 and JUNGDAE_CD = #{item.jungdaeCd};
 			</if>
 		</foreach>
 	</update>
@@ -191,6 +201,7 @@
 		   and GWAJEONG_GB = #{gwajeongGb}
 		   and CHASU = #{chasu}
 		   and GWAMOK_CD = #{gwamokCd}
+		   and JUNGDAE_CD = #{jungdaeCd};
 	</select>
 	
 	<!-- 세부과제 존재하는지 체크 -->
@@ -201,6 +212,7 @@
 		   and GWAJEONG_GB = #{gwajeongGb}
 		   and CHASU = #{chasu}
 		   and GWAMOK_CD = #{gwamokCd}
+		   and JUNGDAE_CD = #{jungdaeCd};
 	</select>
 	
 	<!-- 세부과제 존재하는지 체크 -->
@@ -212,6 +224,7 @@
 		   and CHASU = #{chasu}
 		   and GWAMOK_CD = #{gwamokCd}
 		   and GWAJE_CD = #{gwajeCd}
+		   and JUNGDAE_CD = #{jungdaeCd};
 	</select>
 	
 	<!-- 기준 과정, 과제 존재하는지 체크 -->
@@ -222,6 +235,7 @@
 		   and NYEONDO = #{s_year}
 		   and GWAJEONG_GB = #{s_gwajeongGb}
 		   and CHASU = #{s_hunryeonChasu}
+		   and JUNGDAE_CD = #{s_jungdaeGb};
 	</select>
 	
 	<!-- 복사 과정, 과제 존재하는지 체크 -->
@@ -232,6 +246,7 @@
 		   and NYEONDO = #{c_year}
 		   and GWAJEONG_GB = #{c_gwajeongGb}
 		   and CHASU = #{c_hunryeonChasu}
+		   and JUNGDAE_CD = #{c_jungdaeGb};
 	</select>
 	
 	<!-- 훈련일정 삭제  -->
@@ -241,7 +256,8 @@
 		 where NYEONDO = #{nyeondo}
 		 and GWAJEONG_GB = #{gwajeongGb}
 		 and CHASU = #{chasu}
-		 and GWAMOK_CD = #{gwamokCd};
+		 and GWAMOK_CD = #{gwamokCd}
+		 and JUNGDAE_CD = #{jungdaeCd};
 		 
 		 <!-- 과목랭크 삭제(테이블이 없어 주석처리함)
 		/*delete from AA_GWAMOK_RANK_M
@@ -255,7 +271,8 @@
 		 where NYEONDO = #{nyeondo}
 		 and GWAJEONG_GB = #{gwajeongGb}
 		 and CHASU = #{chasu}
-		 and GWAMOK_CD = #{gwamokCd};
+		 and GWAMOK_CD = #{gwamokCd}
+		 and JUNGDAE_CD = #{jungdaeCd};
 	</delete>
 	
 	<!-- 훈련일정 삭제  -->
@@ -266,7 +283,8 @@
 		 and GWAJEONG_GB = #{gwajeongGb}
 		 and CHASU = #{chasu}
 		 and GWAMOK_CD = #{gwamokCd}
-		 and GWAJE_CD = #{gwajeCd};
+		 and GWAJE_CD = #{gwajeCd}
+		 and JUNGDAE_CD = #{jungdaeCd};
 		 
 		 <!--과제교관 삭제-->
 		delete from AA_GWAJE_GYOGWAN_M
@@ -274,7 +292,8 @@
 		 and GWAJEONG_GB = #{gwajeongGb}
 		 and CHASU = #{chasu}
 		 and GWAMOK_CD = #{gwamokCd}
-		 and GWAJE_CD = #{gwajeCd};
+		 and GWAJE_CD = #{gwajeCd}
+		 and JUNGDAE_CD = #{jungdaeCd};
 	</delete>
 	
 	<!-- 과제 복사 삭제  -->
@@ -284,21 +303,24 @@
 		 where 1=1
 		   and NYEONDO = #{c_year}
 		   and GWAJEONG_GB = #{c_gwajeongGb}
-		   and CHASU = #{c_hunryeonChasu};
+		   and CHASU = #{c_hunryeonChasu}
+		   and JUNGDAE_CD = #{c_jungdaeGb};
 		 
 		<!--과제 삭제-->
 		delete from AA_GWAJE_M
 		 where 1=1
 		   and NYEONDO = #{c_year}
 		   and GWAJEONG_GB = #{c_gwajeongGb}
-		   and CHASU = #{c_hunryeonChasu};
+		   and CHASU = #{c_hunryeonChasu}
+		   and JUNGDAE_CD = #{c_jungdaeGb};
 		 
 		 <!--세부과제 삭제-->
 		delete from AA_SEBUGWAJE_M
 		 where 1=1
 		   and NYEONDO = #{c_year}
 		   and GWAJEONG_GB = #{c_gwajeongGb}
-		   and CHASU = #{c_hunryeonChasu};
+		   and CHASU = #{c_hunryeonChasu}
+		   and JUNGDAE_CD = #{c_jungdaeGb};
 	</delete>
 	
 	<!-- 과제 복사  -->
@@ -310,6 +332,7 @@
 			GWAJEONG_GB,
 			CHASU,
 			GWAMOK_CD,
+			JUNGDAE_CD,
 			UPDATE_ID,
 			UPDATE_DT,
 			UPDATE_PG,
@@ -320,6 +343,7 @@
 		select  #{c_year},
 				#{c_gwajeongGb},
 				#{c_hunryeonChasu},
+				#{c_jungdaeGb},
 				GWAMOK_CD,
 		        #{updateId},
 				SYSTIMESTAMP,
@@ -331,7 +355,8 @@
 		where 1=1
 		and NYEONDO = #{s_year}
 	    and GWAJEONG_GB = #{s_gwajeongGb}
-	    and CHASU = #{s_hunryeonChasu};
+	    and CHASU = #{s_hunryeonChasu}
+	    and JUNGDAE_CD = #{s_jungdaeGb};
 		 
 		<!--과제 복사-->
 		insert into AA_GWAJE_M
@@ -341,6 +366,7 @@
 			CHASU,
 			GWAMOK_CD,
 			GWAJE_CD,
+			JUNGDAE_CD,
 		    UPDATE_ID,
 		    UPDATE_DT,
 		    UPDATE_PG,
@@ -355,6 +381,7 @@
 		select  #{c_year},
 				#{c_gwajeongGb},
 				#{c_hunryeonChasu},
+				#{c_jungdaeGb},
 				GWAMOK_CD,
 				GWAJE_CD,
 		        #{updateId},
@@ -371,7 +398,8 @@
 		where 1=1
 		and NYEONDO = #{s_year}
 	    and GWAJEONG_GB = #{s_gwajeongGb}
-	    and CHASU = #{s_hunryeonChasu};
+	    and CHASU = #{s_hunryeonChasu}
+	    and JUNGDAE_CD = #{s_jungdaeGb};
 		 
 		 <!--세부과제 복사-->
 		insert into AA_SEBUGWAJE_M
@@ -379,6 +407,7 @@
 		    NYEONDO,
 			GWAJEONG_GB,
 			CHASU,
+			JUNGDAE_CD,
 			GWAMOK_CD,
 			GWAJE_CD,
 			SEBU_GWAJE_CD,
@@ -403,6 +432,7 @@
 		select  #{c_year},
 				#{c_gwajeongGb},
 				#{c_hunryeonChasu},
+				#{c_jungdaeGb},
 				GWAMOK_CD,
 				GWAJE_CD,
 				SEBU_GWAJE_CD,
@@ -427,6 +457,7 @@
 		where 1=1
 		and NYEONDO = #{s_year}
 	    and GWAJEONG_GB = #{s_gwajeongGb}
-	    and CHASU = #{s_hunryeonChasu};
+	    and CHASU = #{s_hunryeonChasu}
+	    and JUNGDAE_CD = #{s_jungdaeGb};
 	</update>
 </mapper>
