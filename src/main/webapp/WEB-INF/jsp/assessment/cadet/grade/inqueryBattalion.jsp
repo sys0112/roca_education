@@ -33,13 +33,11 @@
     <div class="row mb-2 g-2">
       <!-- 훈련년도 -->
       <div class="col-md-auto">
-        <label for="s_year" class="form-label mb-1">훈련년도</label>
         <input type="number" class="form-control form-control-sm text-center" id="s_year" name="s_year" value="${SYSDATE.substring(0, 4)}" />
       </div>
 
       <!-- 과정구분 -->
       <div class="col-md-auto">
-        <label for="s_gwajeongGb" class="form-label mb-1">과정구분</label>
         <select class="form-select form-select-sm" name="s_gwajeongGb" id="s_gwajeongGb">
           <option value="" disabled selected hidden>선택</option>
         </select>
@@ -47,24 +45,47 @@
       
       <!-- 훈련명 -->
       <div class="col-md-auto">
-        <label for="s_hunryeonChasu" class="form-label mb-1">훈련명</label>
         <select class="form-select form-select-sm" name="s_hunryeonChasu" id="s_hunryeonChasu">
+          <option value="" disabled selected hidden>선택</option>
+        </select>
+      </div>
+      
+      <!-- 교육대 -->
+      <div class="col-md-auto">
+        <select class="form-select form-select-sm" name="s_hunryeonGb" id="s_hunryeonGb">
+          <option value="" disabled selected hidden>선택</option>
+        </select>
+      </div>
+      
+       <!-- 중대 -->
+      <div class="col-md-auto">
+        <select class="form-select form-select-sm" name="s_psJungdae" id="s_psJungdae">
           <option value="" disabled selected hidden>선택</option>
         </select>
       </div>
 
       <!-- 과목코드 -->
       <div class="col-md-auto">
-        <label for="s_gwamokCd" class="form-label mb-1">과목코드</label>
         <div class="input-group input-group-sm">
-          <input type="text" class="form-control text-center" name="s_gwamokCd" id="s_gwamokCd" />
+          <input type="text" class="form-control text-center" name="s_gwamokCd" id="s_gwamokCd" placeholder="과목코드"/>
           <button class="btn btn-outline-secondary" type="button" id="btnSelect03">
             <i class="bx bx-search"></i>
           </button>
-          <input type="text" class="form-control form-control-sm text-center" name="s_gwamokNm" id="s_gwamokNm">
+          <input type="text" class="form-control form-control-sm text-center" name="s_gwamokNm" id="s_gwamokNm" placeholder="과목명">
         </div>
       </div>
 
+	    <!-- 버튼 -->
+      <div class="col-md-auto">
+        <div class="d-flex gap-1">
+          <button type="button" class="btn btn-sm btn-outline-primary" id="btnSelect01">
+            <i class="bx bx-search"></i> 조회
+          </button>
+          <button type="button" class="btn btn-sm btn-outline-primary" id="btnExcel01">
+            <i class="bx bx-spreadsheet"></i> 엑셀
+          </button>
+        </div>
+      </div>
 
       <!-- 성명/번호 
       <div class="col-md-auto">
@@ -81,7 +102,7 @@
 
     <!-- 두 번째 줄 -->
     <div class="row align-items-end g-2">
-      <!-- 중도퇴소자  -->
+      <!-- 중도퇴소자  
       <div class="col-md-auto">
         <label class="form-label mb-1">중도퇴소자</label><br />
         <div class="form-check form-check-inline">
@@ -95,9 +116,9 @@
       </div>
 
 	  <input type="hidden" id="s_toesoYn" name="s_toesoYn" value="">
+	  -->
 	  
-	  
-      <!-- 제출여부 -->
+      <!-- 제출여부
       <div class="col-md-auto">
         <label class="form-label mb-1">제출여부</label><br />
         <div class="form-check form-check-inline">
@@ -112,25 +133,19 @@
           <input class="form-check-input" type="radio" name="s_jechulYn" id="s_jechulYn_N" value="N" />
           <label class="form-check-label" for="s_jechulYn_N">미제출</label>
         </div>
-      </div>
+      </div>   -->
 
-		<!-- 선택된 값을 저장할 hidden input -->
+		<!-- 선택된 값을 저장할 hidden input 
 		<input type="hidden" id="s_jechulYn" name="s_jechulYn" value="">
-					
-      <!-- 대대  -->
+					-->
+      <!-- 대대  
       <div class="col-md-auto">
         <label for="s_psDaedae" class="form-label mb-1">대대</label>
         <select class="form-select form-select-sm" name="s_psDaedae" id="s_psDaedae" title="대대">
 		</select>
-      </div>
+      </div>-->
 
-      <!-- 중대-->
-      <div class="col-md-auto">
-        <label for="s_psJungdae" class="form-label mb-1">중대</label>
-        <select class="form-select form-select-sm" name="s_psJungdae" id="s_psJungdae" title="중대">
-        </select>
-      </div> 
-
+ 
       <!-- 소대 
       <div class="col-md-auto">
         <label for="s_psSodae" class="form-label mb-1">소대</label>
@@ -138,17 +153,7 @@
         </select>
       </div>  -->
 
-      <!-- 버튼 -->
-      <div class="col-md-auto">
-        <div class="d-flex gap-1">
-          <button type="button" class="btn btn-sm btn-outline-primary" id="btnSelect01">
-            <i class="bx bx-search"></i> 조회
-          </button>
-          <button type="button" class="btn btn-sm btn-outline-primary" id="btnExcel01">
-            <i class="bx bx-spreadsheet"></i> 엑셀
-          </button>
-        </div>
-      </div>
+    
     </div>
   </div>
 </div>
@@ -222,6 +227,16 @@ $(document).ready(function() {
 	    ,optionLabel : "훈련구분 선택"
 	});
 	
+ 	// 중대구분
+    $('#assessmentInqueryBattalion').find("#s_hunryeonGb").on("change", function(e) {
+		// 훈련명 select 설정
+	    $('#assessmentInqueryBattalion').find('#s_psJungdae').setCommonCodeList({
+	    	 daeCd       : 'EE160'
+	    	,sayongYn	 : 'Y'
+	        ,item01      : $('#assessmentInqueryBattalion').find("#s_hunryeonGb").val()
+	        ,optionLabel : "중대 선택"
+		});
+	});
 
 	$('#assessmentInqueryBattalion').find("#s_year").on("change", function(e) {
 		// 훈련명 select 설정
@@ -558,7 +573,7 @@ var assessmentInqueryBattalion = {
 	// 리스트 조회
 	//---------------------------------------------------
 	selectList01 : function() {
-		
+
 		var chasuVal = $('#assessmentInqueryBattalion').find("select[name=s_hunryeonChasu]").val();
 		if (!chasuVal || chasuVal.trim() === "") {
 			warningModal.show("확인", "훈련 차수를 입력하세요.");
@@ -745,7 +760,22 @@ var assessmentInqueryBattalion = {
 	
 	
 	selectList03 : function() {
-		openModalPopup('searchSubjectModal');
+		// 과목 입력값 있으면 과목검색창 조회조건 설정
+		if ($('#assessmentInqueryBattalion').find('#s_gwamokCd').val().trim() != "") {
+			$("#searchSubjectModal").find("#s_gwamokNm").val($('#assessmentInqueryBattalion').find('#s_gwamokCd').val().trim());
+		}
+		
+		// 사용자검색 모달 열기
+		openModalPopup("searchSubjectModal");
+		
+		$("#searchSubjectModal").find(".confirm").off("click").on("click", function() {
+			if (!searchSubjectModal.setReturnItem()) return;
+			
+			$('#assessmentInqueryBattalion').find('#s_gwamokCd').val(searchSubjectModal.returnItem.gwamokCd);
+			$('#assessmentInqueryBattalion').find('#s_gwamokNm').val(searchSubjectModal.returnItem.gwamokNm);
+			
+			closeModalPopup("searchSubjectModal");
+		});
 	},
 	
 	

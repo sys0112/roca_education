@@ -59,6 +59,9 @@
 										<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(chasu)">
 											and Z.CHASU = #{chasu}
 										</if>
+										<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_psJungdae)">
+											and Z.JUNGDAE_CD = #{s_psJungdae}
+										</if>
 				   					 and Z.GWAMOK_CD = A.GWAMOK_CD)
 				order by GWAMOK_YUHYEONG, GWAMOK_GB, GWAMOK_NM
 				LIMIT 200;
@@ -69,6 +72,7 @@
 					GG.NYEONDO,
 					GG.GWAJEONG_GB,
 					GG.CHASU,
+					GG.JUNGDAE_CD,
 					GG.GWAMOK_CD,
 					GM.GWAMOK_NM,
 					GM.GWAMOK_GB,
@@ -87,6 +91,9 @@
 					<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(chasu)">
 						and GG.CHASU = #{chasu}
 					</if>
+					<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_psJungdae)">
+						and GG.JUNGDAE_CD = #{s_psJungdae}
+					</if>
 					and nvl(GM.JEOMGEOM_YN, 'Y') = 'Y'
 				order by GM.GWAMOK_YUHYEONG, GM.GWAMOK_GB, GM.GWAMOK_NM
 				LIMIT 200;
@@ -98,6 +105,7 @@
 			 where NYEONDO = #{row_NYEONDO}
 			   and GWAJEONG_GB = #{row_GWAJEONG_GB}
 			   and CHASU = #{row_CHASU}
+			   and JUNGDAE_CD = #{row_JUNGDAE_CD}
 			   and GWAMOK_CD = #{row_GWAMOK_CD};
 
 

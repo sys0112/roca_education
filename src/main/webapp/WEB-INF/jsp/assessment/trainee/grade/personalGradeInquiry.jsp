@@ -52,7 +52,17 @@
 	      </div>
 	
 	      <div class="col-auto">
-	        <select class="form-select form-select-sm" name="s_hunryeonGb" id="s_hunryeonGb" title="훈련구분 선택"></select>
+	        <select class="form-select form-select-sm" name="s_hunryeonGb" id="s_hunryeonGb" title="교육대 선택"></select>
+	      </div>
+	      
+	       <div class="col-auto">
+	        <select class="form-select form-select-sm" name="s_psJungdae" id="s_psJungdae" title="중대 선택"></select>
+	      </div>
+	      
+	      <div class="col-md-auto">
+	        <button type="button" class="btn btn-sm btn-outline-primary ms-2" id="btnSelect01">
+	          <i class="bx bx-search"></i> 조회
+	        </button>
 	      </div>
 	    </div>
 	
@@ -78,11 +88,7 @@
 	        </div>
 	      </div>
 	
-	      <div class="col-md-auto">
-	        <button type="button" class="btn btn-sm btn-outline-primary ms-2" id="btnSelect01">
-	          <i class="bx bx-search"></i> 조회
-	        </button>
-	      </div>
+	      
 	    </div>
 	
 	  </div>
@@ -231,6 +237,17 @@ $(document).ready(function() {
 	    ,optionLabel : "훈련구분 선택"
 	});
 	
+ 	// 중대구분
+    $('#assessmentPersonalGradeInquiry').find("#s_hunryeonGb").on("change", function(e) {
+		// 훈련명 select 설정
+	    $('#assessmentPersonalGradeInquiry').find('#s_psJungdae').setCommonCodeList({
+	    	 daeCd       : 'EE160'
+	    	,sayongYn	 : 'Y'
+	        ,item01      : $('#assessmentPersonalGradeInquiry').find("#s_hunryeonGb").val()
+	        ,optionLabel : "중대 선택"
+		});
+	});
+	
 
 	$('#assessmentPersonalGradeInquiry').find("#s_year").on("change", function(e) {
 		// 훈련명 select 설정
@@ -260,6 +277,7 @@ $(document).ready(function() {
 	$('#assessmentPersonalGradeInquiry').find('#s_jeongjeongGb').setCommonCodeList({
 	     daeCd  	 : 'AA150'
 	    ,sayongYn 	 : "Y"
+	    ,optionLabel : "처리상태"
 	});
 	
 	

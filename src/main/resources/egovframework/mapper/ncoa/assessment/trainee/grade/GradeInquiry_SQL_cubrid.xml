@@ -69,9 +69,24 @@
                     			and decode(Z.SEBU_GWAJE_CD, '00000', JJ.SEBU_GWAJE_CD, Z.SEBU_GWAJE_CD) = JJ.SEBU_GWAJE_CD
 			                    and Z.USER_ID = #{inputId})
 			                    and #{adminYn} = 'N') or (#{adminYn} = 'Y'))
-			         and JJ.JEONGJEONG_GB = #{s_jeongjeongGb}
-			         and JJ.NYEONDO = #{s_year}
-				     and JJ.GWAJEONG_GB = #{s_gwajeongGb}
+			         <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jeongjeongGb)">
+						and JJ.JEONGJEONG_GB = #{s_jeongjeongGb}
+					 </if>
+			         <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
+						and JJ.NYEONDO = #{s_year}
+					 </if>
+			         <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
+						and JJ.CHASU = #{s_hunryeonChasu}
+					 </if>
+			         <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_sagwanNo)">
+						and JJ.HAKBEON = #{s_sagwanNo}
+					 </if>
+					 <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+						and JJ.GWAJEONG_GB = #{s_gwajeongGb}
+					 </if>
+					 <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_psJungdae)">
+						and JJ.JUNGDAE_CD = #{s_psJungdae}
+					 </if>
 			         LIMIT 50;
 	</select>
 	

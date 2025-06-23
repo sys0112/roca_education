@@ -43,7 +43,10 @@
 					<select class="form-select form-select-sm" name="s_hunryeonChasu" id="s_hunryeonChasu" title="훈련명 선택"></select>
 				</div>
 				<div class="col-sm-auto">
-					<select class="form-select form-select-sm" name="s_hunryeonGb" id="s_hunryeonGb" title="훈련구분 선택"></select>
+					<select class="form-select form-select-sm" name="s_hunryeonGb" id="s_hunryeonGb" title="교육대 선택"></select>
+				</div>
+				<div class="col-sm-auto">
+					<select class="form-select form-select-sm" name="s_psJungdae" id="s_psJungdae" title="중대 선택"></select>
 				</div>
 				<div class="col-sm-auto">
 					<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnSelect01"><i class="bx bx-search"></i>조회</button>							
@@ -178,7 +181,18 @@ $(document).ready(function() {
 	    ,optionLabel : "훈련구분 선택"
 	});
 	
-  //---------------------------------------------------
+ 	// 중대구분
+    $('#assessmentRegisterSubject').find("#s_hunryeonGb").on("change", function(e) {
+		// 훈련명 select 설정
+	    $('#assessmentRegisterSubject').find('#s_psJungdae').setCommonCodeList({
+	    	 daeCd       : 'EE160'
+	    	,sayongYn	 : 'Y'
+	        ,item01      : $('#assessmentRegisterSubject').find("#s_hunryeonGb").val()
+	        ,optionLabel : "중대 선택"
+		});
+	});
+	
+ 	//---------------------------------------------------
 	// 이벤트 핸들러
 	//---------------------------------------------------
 	$('#assessmentRegisterSubject').find("#s_year").on("change", function(e) {
@@ -476,6 +490,7 @@ var assessmentRegisterSubject = {
 	        	chasu: chasu,
 	        	year: $('#assessmentRegisterSubject').find("#s_year").val(),
 	        	gwajeonggb: $('#assessmentRegisterSubject').find("#s_gwajeongGb").val(),
+	        	s_psJungdae: $('#assessmentRegisterSubject').find("#s_psJungdae").val(),
 	        },
 	        success : function(responseData, resultList) {
 	            assessmentRegisterSubject.selectListCallback01(responseData, resultList);
@@ -527,6 +542,7 @@ var assessmentRegisterSubject = {
 	        	chasu: $('#assessmentRegisterSubject').find("#s_hunryeonChasu").val(),
 	        	year: $('#assessmentRegisterSubject').find("#s_year").val(),
 	        	gwajeonggb: $('#assessmentRegisterSubject').find("#s_gwajeongGb").val(), 
+	        	s_psJungdae: $('#assessmentRegisterSubject').find("#s_psJungdae").val(),
 	        	},
 	        success : assessmentRegisterSubject.selectListCallback02
 	    };
@@ -585,6 +601,7 @@ var assessmentRegisterSubject = {
 			$("#confirmModal").on('hidden.bs.modal', function () {
 			    $(this).attr("aria-hidden", "true");
 			});
+			//var activeRow = assessmentRegisterSubject.grid02.data.items[activeRow].jungdaeCd;
 			
 			$("#confirmModal").find(".confirm").off("click").on("click", function() {
 				
@@ -595,7 +612,8 @@ var assessmentRegisterSubject = {
 					        row_NYEONDO: assessmentRegisterSubject.grid02.data.items[activeRow].nyeondo,
 					        row_GWAJEONG_GB: assessmentRegisterSubject.grid02.data.items[activeRow].gwajeongGb,
 					        row_CHASU: assessmentRegisterSubject.grid02.data.items[activeRow].chasu,
-					        row_GWAMOK_CD: assessmentRegisterSubject.grid02.data.items[activeRow].gwamokCd
+					        row_GWAMOK_CD: assessmentRegisterSubject.grid02.data.items[activeRow].gwamokCd,
+					        row_JUNGDAE_CD: assessmentRegisterSubject.grid02.data.items[activeRow].jungdaeCd
 					    },
 					success : assessmentRegisterSubject.deleteCallback01
 				};
@@ -604,6 +622,8 @@ var assessmentRegisterSubject = {
 		}
 	},
 	deleteCallback01 : function(responseData) {
+		
+		console.log(responseData, "중대 추가");
 		var activeRow01 = assessmentRegisterSubject.grid02.activeRow;
 		if (responseData.resultCode == "0") {
 			alertModal.show("확인", responseData.resultMsg);

@@ -29,62 +29,62 @@
 
 	<!-- 검색 영역 -->
 	<div class="card mb-1">
-		<div class="card-body" style="padding: 8px;">
-			<div class="row align-items-center">
-				 <!-- 훈련년도 -->
-			     <div class="col-auto">
-		       	   <input type="number" class="form-control form-control-sm text-center" name="s_year" id="s_year"
-		               maxlength="4" value="${SYSDATE.substring(0, 4)}" title="연도 입력" placeholder="훈련년도" />
-		         </div>
-				
-				 <!-- 과정구분 -->
-			      <div class="col-auto">
-			        <select class="form-select form-select-sm" name="s_gwajeongGb" id="s_gwajeongGb" title="과정구분 선택">
-			          <option>과정구분</option>
-			        </select>
-			      </div>
-			      <div class="col-sm-auto">
-					<select class="form-select form-select-sm" name="s_hunryeonChasu" id="s_hunryeonChasu" title="훈련명 선택"></select>
-				  </div>
-			      <div class="col-sm-auto">
-					<select class="form-select form-select-sm" name="s_hunryeonGb" id="s_hunryeonGb" title="훈련구분 선택"></select>
-				  </div>
-			
-			      <!-- 성명/번호
-			      <div class="col-auto">
-			        <div class="input-group input-group-sm">
-			          <input type="text" class="form-control text-center" name="s_sagwanNo" id="s_sagwanNo" placeholder="성명/번호" />
-			          <button class="btn btn-outline-secondary" type="button" id="btnSelect04">
-			            <i class="bx bx-search"></i>
-			          </button>
-			          <input type="text" class="form-control text-center" name="s_kname" id="s_kname" placeholder="이름" />
-			        </div>
-			      </div> -->
-			
-			      <!-- 훈련명 
-			      <div class="col-auto">
-			        <select class="form-select form-select-sm" name="s_hunryeonChasu" id="s_hunryeonChasu" title="훈련명 선택">
-			          <option>훈련명</option>
-			        </select>
-			      </div> -->
-			
-			      <!-- 처리상태 -->
-			      <div class="col-auto">
-			        <select class="form-select form-select-sm" name="s_jeongjeongGb" id="s_jeongjeongGb" title="처리상태">
-			          <option>신청</option>
-			        </select>
-			      </div>
-			      
-			      <!-- 조회 버튼 -->
-			      <div class="col-auto">
-			        <button type="button" class="btn btn-sm btn-outline-primary" id="btnSelect01">
-			          <i class="bx bx-search"></i> 조회
-			        </button>
-			      </div>
-			      
-			</div>
-		</div>
+	  <div class="card-body py-2 px-3">
+	    
+	    <!-- 상단: 훈련년도 ~ 훈련구분 -->
+	    <div class="row align-items-center g-2 mb-2">
+	      <div class="col-auto">
+	        <input type="number" class="form-control form-control-sm text-center" name="s_year" id="s_year"
+	               maxlength="4" value="${SYSDATE.substring(0, 4)}" title="연도 입력" placeholder="훈련년도" />
+	      </div>
+	
+	      <div class="col-auto">
+	        <select class="form-select form-select-sm" name="s_gwajeongGb" id="s_gwajeongGb" title="과정구분 선택">
+	          <option>과정구분</option>
+	        </select>
+	      </div>
+	
+	      <div class="col-auto">
+	        <select class="form-select form-select-sm" name="s_hunryeonChasu" id="s_hunryeonChasu" title="훈련차수 선택"></select>
+	      </div>
+	
+	      <div class="col-auto">
+	        <select class="form-select form-select-sm" name="s_hunryeonGb" id="s_hunryeonGb" title="교육대 선택"></select>
+	      </div>
+	      
+	       <div class="col-auto">
+	        <select class="form-select form-select-sm" name="s_psJungdae" id="s_psJungdae" title="중대 선택"></select>
+	      </div>
+	      
+	       <div class="col-auto">
+	        <select class="form-select form-select-sm" name="s_jeongjeongGb" id="s_jeongjeongGb" title="처리상태"></select>
+	      </div>
+
+	      <div class="col-md-auto">
+	        <button type="button" class="btn btn-sm btn-outline-primary ms-2" id="btnSelect01">
+	          <i class="bx bx-search"></i> 조회
+	        </button>
+	      </div>
+	    </div>
+	
+	    <!-- 하단: 성명/번호 ~ 체크박스 ~ 조회 버튼 -->
+	    <div class="row align-items-center g-2">
+	      <div class="col-md-auto">
+	        <div class="input-group input-group-sm">
+	          <input type="text" class="form-control text-center" name="s_sagwanNo" id="s_sagwanNo" placeholder="성명/번호" />
+	          <button class="btn btn-outline-secondary" type="button" id="btnSelect04">
+	            <i class="bx bx-search"></i>
+	          </button>
+	        </div>
+	      </div>
+	
+	      <div class="col-md-auto">
+	        <input type="text" class="form-control form-control-sm text-center" name="s_kname" id="s_kname" placeholder="이름" />
+	      </div>
+	    </div>
+	  </div>
 	</div>
+
 	
 	<!-- 리스트 영역 -->
 	<div class="card mb-1">
@@ -102,7 +102,7 @@
 					</div>
 				</div>
 			</div>
-				<!-- 그리드와 동기화할 폼 영역 -->
+			<!-- 그리드와 동기화할 폼 영역 -->
 			<div class="row">
 			  <div class="col-sm-6">
 				<div class="row" id="detailArea">
@@ -151,11 +151,11 @@
 										</td>
 									</tr>
 									<tr>
-										<td class="table-primary" colspan="2">교육대대</td>
+										<td class="table-primary" colspan="2">교육단</td>
 										<td>
 											<input class="form-control form-control-sm" name="daedaeNm" id="daedaeNm" readonly onChange="assessmentGradeInquiry.formDataToGrid();" />
 										</td>
-										<td class="table-primary">대대장</td>
+										<td class="table-primary">교육대장</td>
 										<td>
 											<input class="form-control form-control-sm" name="daedaejangNm" id="daedaejangNm" readonly onChange="assessmentGradeInquiry.formDataToGrid();" />
 										</td>
@@ -312,6 +312,16 @@ $(document).ready(function() {
 	    ,optionLabel : "훈련구분 선택"
 	});
 	
+ 	// 중대구분
+    $('#assessmentGradeInquiry').find("#s_hunryeonGb").on("change", function(e) {
+		// 훈련명 select 설정
+	    $('#assessmentGradeInquiry').find('#s_psJungdae').setCommonCodeList({
+	    	 daeCd       : 'EE160'
+	    	,sayongYn	 : 'Y'
+	        ,item01      : $('#assessmentGradeInquiry').find("#s_hunryeonGb").val()
+	        ,optionLabel : "중대 선택"
+		});
+	});
 
 	$('#assessmentGradeInquiry').find("#s_year").on("change", function(e) {
 		// 훈련명 select 설정
@@ -341,6 +351,7 @@ $(document).ready(function() {
 	$('#assessmentGradeInquiry').find('#s_jeongjeongGb').setCommonCodeList({
 	     daeCd  	 : 'AA150'
 	    ,sayongYn 	 : "Y"
+	   	,optionLabel : "처리상태"
 	});
 	
 	$('input[name="jeongjeongGbS"]').on('change', function () {
@@ -367,6 +378,11 @@ $(document).ready(function() {
 	// 저장
 	$('#assessmentGradeInquiry').find("#btnSave02").on("click", function() {
 		assessmentGradeInquiry.dataSave02();
+	});
+	
+	// 저장
+	$('#assessmentGradeInquiry').find("#btnSelect04").on("click", function() {
+		assessmentGradeInquiry.selectList04();
 	});
 
 	//---------------------------------------------------
@@ -446,7 +462,7 @@ var assessmentGradeInquiry = {
 	    	{ id: "sagwanNo", name: "후보생번호", field: "sagwanNo", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false },
 	    	{ id: "kname", name: "성명", field: "kname", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
 	    	{ id: "hakgundanNm", name: "학군단", field: "hakgundanNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
-	    	{ id: "daedaeNm", name: "교육대대", field: "daedaeNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
+	    	{ id: "daedaeNm", name: "교육단", field: "daedaeNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
 	    	{ id: "gwamokNm", name: "과목명", field: "gwamokNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
 	    	{ id: "sebuGwajeNm", name: "훈련과제", field: "sebuGwajeNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
 	    	{ id: "befJeomsu", name: "취득점수", field: "befJeomsu", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
@@ -560,10 +576,17 @@ var assessmentGradeInquiry = {
 		var s_year = $('#assessmentGradeInquiry').find("#s_year").val();
 		var s_gwajeongGb = $('#assessmentGradeInquiry').find("#s_gwajeongGb").val();
 		var s_jeongjeongGb = $('#assessmentGradeInquiry').find("#s_jeongjeongGb").val();
+		var s_hunryeonChasu = $('#assessmentGradeInquiry').find("#s_hunryeonChasu").val();
+		var s_sagwanNo = $('#assessmentGradeInquiry').find("#s_sagwanNo").val();
+		var s_psJungdae = $('#assessmentGradeInquiry').find("#s_psJungdae").val();
 
-		console.log("yy", s_year);
-		console.log("gg", s_gwajeongGb);
-		console.log("jj", s_jeongjeongGb);
+		console.log("년도", s_year);
+		console.log("GB", s_gwajeongGb);
+		console.log("정정GB", s_jeongjeongGb);
+		console.log("차수", s_hunryeonChasu);
+		console.log("학번", s_sagwanNo);
+		console.log("중대", s_psJungdae);
+		
 
 		
 		var ajaxOption = {
@@ -572,7 +595,9 @@ var assessmentGradeInquiry = {
 					s_year			: $('#assessmentGradeInquiry').find("#s_year").val(),
 					s_gwajeongGb	: $('#assessmentGradeInquiry').find("#s_gwajeongGb").val(),
 					s_hunryeonChasu	: $('#assessmentGradeInquiry').find("#s_hunryeonChasu").val(),
+					s_sagwanNo 		: $('#assessmentGradeInquiry').find("#s_sagwanNo").val(),
 					s_jeongjeongGb  : $('#assessmentGradeInquiry').find("#s_jeongjeongGb").val(),
+					s_psJungdae  	: $('#assessmentGradeInquiry').find("#s_psJungdae").val(),
 					adminYn			: "${LoginUserVO.assessmentAdminYn}",
 					userId			: "${LoginUserVO.userId}",
 				},
@@ -783,8 +808,8 @@ var assessmentGradeInquiry = {
 				var returnItem = searchCadetModal.returnItem;
 				
 				// 과목 코드와 과목명 설정
-				$('#assessmentInqueryBattalion').find("#s_sagwanNo").val(returnItem.sagwanNo);
-				$('#assessmentInqueryBattalion').find("#s_kname").val(returnItem.kname);
+				$('#assessmentGradeInquiry').find("#s_sagwanNo").val(returnItem.hakbeon);
+				$('#assessmentGradeInquiry').find("#s_kname").val(returnItem.kname);
 				closeModalPopup('searchCadetModal');
 			}
 		});
