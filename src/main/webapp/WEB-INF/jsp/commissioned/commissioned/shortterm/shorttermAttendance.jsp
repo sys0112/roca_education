@@ -124,14 +124,6 @@ $(document).ready(function() {
 	};
 });
 
-// 	// 학군단 셀렉트 박스 설정
-//     $('#commissionedShorttermAttendnece').find('#s_hakgundanCd').setCommonCodeList({
-//         url  : contextRoot + "/assessment/assessment/standard/traineeMng/selectHakgundanList.do"
-//        ,code : 'hakgundanCd'
-//        ,name : 'hakgundanNm'
-//     ,optionLabel : "전체"
-//     });
-
 // 	//---------------------------------------------------
 // 	// Form select 설정
 // 	//---------------------------------------------------
