@@ -8,6 +8,7 @@
 		select GG.NYEONDO
 		      ,GG.GWAJEONG_GB
 		      ,GG.CHASU
+		      ,GG.JUNGDAE_CD
 		      ,GG.GWAMOK_CD
 		      ,GM.GWAMOK_NM
 		      ,GM.GWAMOK_GB
@@ -39,6 +40,9 @@
 		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
 			and GG.CHASU = #{s_hunryeonChasu}
 		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jungdaeGb)">
+			and GG.JUNGDAE_CD = #{s_jungdaeGb}
+		</if>
 		   and nvl(GM.JEOMGEOM_YN, 'Y') = 'Y'
 	</select>
 	
@@ -47,6 +51,7 @@
 		select NYEONDO
 		      ,GWAJEONG_GB
 		      ,CHASU
+		      ,JUNGDAE_CD
 		      ,GWAMOK_CD
 		      ,RANK_CD
 		      ,RANK_NM
@@ -61,6 +66,7 @@
 			and GWAJEONG_GB = #{gwajeongGb}
 			and CHASU = #{chasu}
 			and GWAMOK_CD = #{gwamokCd}
+			and JUNGDAE_CD = #{jungdaeCd}
 		order by RANK_CD
 	</select>
 	
@@ -69,6 +75,7 @@
 			GJ.NYEONDO,
 			GJ.GWAJEONG_GB,
 			GJ.CHASU,
+			GJ.JUNGDAE_CD,
 			GJ.GWAMOK_CD,
 			GM.GWAMOK_NM,
 			GJ.GWAJE_CD,
@@ -85,6 +92,7 @@
 			and GJ.GWAJEONG_GB = #{gwajeongGb}
 			and GJ.CHASU = #{chasu}
 			and GJ.GWAMOK_CD = #{gwamokCd}
+			and GJ.JUNGDAE_CD = #{jungdaeCd}
 	</select>
 	
 	<!-- 평가과목 상세정보 리스트 가져오기 -->
@@ -97,6 +105,7 @@
 			and GWAJEONG_GB = #{gwajeongGb}
 			and CHASU = #{chasu}
 			and GWAMOK_CD = #{gwamokCd}
+			and JUNGDAE_CD = #{jungdaeCd}
 	</select>
 	
 	<!-- 평가과목 저장 -->
@@ -112,7 +121,8 @@
 		   and NYEONDO = #{nyeondo}
 		   and GWAJEONG_GB = #{gwajeongGb}
 		   and CHASU = #{chasu}
-		   and GWAMOK_CD = #{gwamokCd};
+		   and GWAMOK_CD = #{gwamokCd}
+		   and JUNGDAE_CD = #{jungdaeCd};
 		<foreach collection="dataList" item="item" separator=" ">
 			<if test='item.grid == "02"'>
 			   <if test='panjeongMethod == "03"'>
@@ -120,7 +130,7 @@
 						insert into AA_GWAMOK_RANK_M
 						(
 							NYEONDO, GWAJEONG_GB, CHASU, GWAMOK_CD,
-							RANK_CD,
+							RANK_CD, JUNGDAE_CD,
 						    UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
 						    INPUT_ID, INPUT_DT,
 						    RANK_NM, RANK_NAEYONG, BAEJEOM_BIYUL,
@@ -134,7 +144,7 @@
 						      where NYEONDO = #{item.nyeondo}
 						        and GWAJEONG_GB = #{item.gwajeongGb}
 						        and CHASU = #{item.chasu}
-						        and GWAMOK_CD = #{item.gwamokCd}),
+						        and GWAMOK_CD = #{item.gwamokCd}), #{item.jungdaeCd},
 						    #{item.updateId}, SYSTIMESTAMP, #{item.updatePg}, #{item.updateIp},
 							#{item.inputId}, SYSTIMESTAMP,
 						    #{item.rankNm}, #{item.rankNaeyong}, #{item.baejeomBiyul}, 
@@ -159,7 +169,8 @@
 						   and GWAJEONG_GB = #{item.gwajeongGb}
 						   and CHASU = #{item.chasu}
 						   and GWAMOK_CD = #{item.gwamokCd}
-						   and RANK_CD = #{item.rankCd};
+						   and RANK_CD = #{item.rankCd}
+						   and JUNGDAE_CD = #{item.jungdaeCd};
 					</if>
 				</if >
 				
@@ -168,7 +179,8 @@
 				     where NYEONDO = #{item.nyeondo}
 				       and GWAJEONG_GB = #{item.gwajeongGb}
 				       and CHASU = #{item.chasu}
-				       and GWAMOK_CD = #{item.gwamokCd};
+				       and GWAMOK_CD = #{item.gwamokCd}
+				       and JUNGDAE_CD = #{item.jungdaeCd};
 				</if >
 			</if>
 			<if test='item.grid == "03"'>
@@ -176,7 +188,7 @@
 					insert into AA_GWAJE_M
 					(
 						NYEONDO, GWAJEONG_GB, CHASU, GWAMOK_CD,
-						GWAJE_CD,
+						GWAJE_CD, JUNGDAE_CD,
 					    UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
 					    INPUT_ID, INPUT_DT,
 					    GWAJE_NO, GWAJE_NM, BAEJEOM, BIGO
@@ -189,7 +201,7 @@
 					      where NYEONDO = #{item.nyeondo}
 					        and GWAJEONG_GB = #{item.gwajeongGb}
 					        and CHASU = #{item.chasu}
-					        and GWAMOK_CD = #{item.gwamokCd}),
+					        and GWAMOK_CD = #{item.gwamokCd}), #{item.jungdaeCd},
 					    #{item.updateId}, SYSTIMESTAMP, #{item.updatePg}, #{item.updateIp},
 						#{item.inputId}, SYSTIMESTAMP,
 					    #{item.gwajeNo}, #{item.gwajeNm}, #{item.baejeom}, #{item.bigo}
@@ -211,7 +223,8 @@
 					   and GWAJEONG_GB = #{item.gwajeongGb}
 					   and CHASU = #{item.chasu}
 					   and GWAMOK_CD = #{item.gwamokCd}
-					   and GWAJE_CD = #{item.gwajeCd};
+					   and GWAJE_CD = #{item.gwajeCd}
+					   and JUNGDAE_CD = #{item.jungdaeCd};
 				</if>
 			</if>
 		</foreach>
@@ -225,6 +238,7 @@
 		   and CHASU = #{chasu}
 		   and GWAMOK_CD = #{gwamokCd}
 		   and RANK_CD = #{rankCd}
+		   and JUNGDAE_CD = #{jungdaeCd};
 	</delete>
 	
 	<!-- 세부과제 결과 체크 -->
@@ -236,6 +250,7 @@
 		   and CHASU = #{chasu}
 		   and GWAMOK_CD = #{gwamokCd}
 		   and GWAJE_CD = #{gwajeCd}
+		   and JUNGDAE_CD = #{jungdaeCd};
 	</select>
 	
 	<!-- 세부과제 삭제 -->
@@ -245,14 +260,16 @@
 		   and GWAJEONG_GB = #{gwajeongGb}
 		   and CHASU = #{chasu}
 		   and GWAMOK_CD = #{gwamokCd}
-		   and GWAJE_CD = #{gwajeCd};
+		   and GWAJE_CD = #{gwajeCd}
+		   and JUNGDAE_CD = #{jungdaeCd};
 		   
 		delete from AA_GWAJE_GYOGWAN_M
 		 where NYEONDO = #{nyeondo}
 		   and GWAJEONG_GB = #{gwajeongGb}
 		   and CHASU = #{chasu}
 		   and GWAMOK_CD = #{gwamokCd}
-		   and GWAJE_CD = #{gwajeCd};
+		   and GWAJE_CD = #{gwajeCd}
+		   and JUNGDAE_CD = #{jungdaeCd};
 	</delete>
 	
 	<!-- 과정별 평가과제 및 평가점검표 리스트 가져오기 -->
@@ -260,6 +277,7 @@
 		select A.NYEONDO
 		      ,A.GWAJEONG_GB
 		      ,A.CHASU
+		      ,A.JUNGDAE_CD
 		      ,B.GWAMOK_CD
 		      ,A.HUNRYEON_NM
 		      ,A.START_DT
@@ -296,13 +314,16 @@
 		   and A.NYEONDO = B.NYEONDO
 		   and A.GWAJEONG_GB = B.GWAJEONG_GB
 		   and A.CHASU = B.CHASU
+		   and A.JUNGDAE_CD = B.JUNGDAE_CD
 		   and A.NYEONDO = GJ.NYEONDO
 		   and A.GWAJEONG_GB = GJ.GWAJEONG_GB
 		   and A.CHASU = GJ.CHASU
+		   and A.JUNGDAE_CD = GJ.JUNGDAE_CD
 		   and B.GWAMOK_CD = GJ.GWAMOK_CD
 		   and A.NYEONDO = SJ.NYEONDO
 		   and A.GWAJEONG_GB = SJ.GWAJEONG_GB
 		   and A.CHASU = SJ.CHASU
+		   and A.JUNGDAE_CD = SJ.JUNGDAE_CD
 		   and B.GWAMOK_CD = SJ.GWAMOK_CD
 		   and GJ.GWAJE_CD = SJ.GWAJE_CD
 		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
@@ -314,11 +335,14 @@
 		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
 			and A.CHASU = #{s_hunryeonChasu}
 		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jungdaeGb)">
+			and A.JUNGDAE_CD = #{s_jungdaeGb}
+		</if>
 		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
 			and B.GWAMOK_CD = #{g_gwamokCd}
 		</if>
 		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
-			and A.NYEONDO || A.GWAJEONG_GB || A.CHASU <![CDATA[ <> ]]> #{g_year} || #{g_gwajeongGb} || #{g_chasu}
+			and A.NYEONDO || A.GWAJEONG_GB || A.CHASU || A.JUNGDAE_CD <![CDATA[ <> ]]> #{g_year} || #{g_gwajeongGb} || #{g_chasu} || #{s_jungdaeGb}
 		</if>
 		and rownum &lt; 100
 		order by START_DT desc, A.NYEONDO, A.CHASU, GJ.GWAJE_NO, SJ.SEBU_GWAJE_NO
@@ -332,6 +356,7 @@
 	          and GWAJEONG_GB = #{g_gwajeongGb}
 	          and CHASU = #{g_hunryeonChasu}
 	          and GWAMOK_CD = #{g_gwamokCd}
+	          and JUNGDAE_CD = #{g_jungdaeGb}
 	</select>
 	
 	<select id="vfNewCd" parameterType="map" resultType="int">
@@ -341,6 +366,7 @@
 		          and GWAJEONG_GB = #{g_gwajeongGb}
 		          and CHASU = #{g_hunryeonChasu}
 		          and GWAMOK_CD = #{g_gwamokCd}
+		          and JUNGDAE_CD = #{g_jungdaeGb}
 	</select>
 	
 	
@@ -351,14 +377,14 @@
 	        	<if test='vfRankCnt == "0"'>
 		            insert into AA_GWAMOK_RANK_M (
 		                NYEONDO, GWAJEONG_GB, CHASU, GWAMOK_CD,
-		                RANK_CD,
+		                RANK_CD, JUNGDAE_CD,
 		                UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
 		                INPUT_ID, INPUT_DT,
 		                RANK_NM, RANK_NAEYONG, BAEJEOM_BIYUL,
 		                GIJUN_UP, GIJUN_DOWN
 		            )
 		            select #{g_year}, #{g_gwajeongGb}, #{g_hunryeonChasu}, #{g_gwamokCd},
-		                   RANK_CD,
+		                   RANK_CD, #{g_jungdaeGb},
 		                   #{item.updateId}, SYSTIMESTAMP, #{item.updatePg}, #{item.updateIp},
 		                   #{item.inputId}, SYSTIMESTAMP,
 		                   RANK_NM, RANK_NAEYONG, BAEJEOM_BIYUL,
@@ -367,20 +393,21 @@
 		             where NYEONDO = #{item.nyeondo}
 		               and GWAJEONG_GB = #{item.gwajeongGb}
 		               and CHASU = #{item.chasu}
-		               and GWAMOK_CD = #{item.gwamokCd};
+		               and GWAMOK_CD = #{item.gwamokCd}
+		               and JUNGDAE_CD = #{item.jungdaeGb};
 		        </if>
 			</if>
 	        <if test='item.gwajeCdChk == "1"'>
 		        
 	            insert into AA_GWAJE_M (
 	                NYEONDO, GWAJEONG_GB, CHASU,
-	                GWAMOK_CD, GWAJE_CD,
+	                GWAMOK_CD, GWAJE_CD, JUNGDAE_CD,
 	                UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
 	                INPUT_ID, INPUT_DT,
 	                GWAJE_NO, GWAJE_NM, BAEJEOM, BIGO
 	            )
 	            select #{g_year}, #{g_gwajeongGb}, #{g_hunryeonChasu},
-	                   #{g_gwamokCd}, LPAD(#{item.newGwajeCd}, 2, '0'),
+	                   #{g_gwamokCd}, LPAD(#{item.newGwajeCd}, 2, '0'), #{g_jungdaeGb},
 	                   #{item.updateId}, SYSTIMESTAMP, #{item.updatePg}, #{item.updateIp},
 	                   #{item.inputId}, SYSTIMESTAMP,
 	                   GWAJE_NO, GWAJE_NM, 0, BIGO
@@ -389,12 +416,13 @@
 	               and GWAJEONG_GB = #{item.gwajeongGb}
 	               and CHASU = #{item.chasu}
 	               and GWAMOK_CD = #{item.gwamokCd}
-	               and GWAJE_CD = #{item.gwajeCd};
+	               and GWAJE_CD = #{item.gwajeCd}
+	               and JUNGDAE_CD = #{item.jungdaeCd};
 	
 	            insert into AA_SEBUGWAJE_RANK_M (
 	                NYEONDO, GWAJEONG_GB, CHASU,
 	                GWAMOK_CD, GWAJE_CD, SEBU_GWAJE_CD,
-	                RANK_CD,
+	                RANK_CD, JUNGDAE_CD,
 	                UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
 	                INPUT_ID, INPUT_DT, INPUT_IP,
 	                RANK_NM, RANK_NAEYONG, BAEJEOM_BIYUL,
@@ -402,7 +430,7 @@
 	            )
 	            select #{g_year}, #{g_gwajeongGb}, #{g_hunryeonChasu},
 	                   #{g_gwamokCd}, LPAD(#{item.newGwajeCd}, 2, '0'), SEBU_GWAJE_CD,
-	                   RANK_CD,
+	                   RANK_CD, #{g_jungdaeGb},
 	                   #{item.updateId}, SYSTIMESTAMP, #{item.updatePg}, #{item.updateIp},
 	                   #{item.inputId}, SYSTIMESTAMP, #{item.updateIp},
 	                   RANK_NM, RANK_NAEYONG, BAEJEOM_BIYUL,
@@ -413,10 +441,11 @@
 	               and CHASU = #{item.chasu}
 	               and GWAMOK_CD = #{item.gwamokCd}
 	               and GWAJE_CD = #{item.gwajeCd}
-	               and SEBU_GWAJE_CD = #{item.sebuGwajeCd};
+	               and SEBU_GWAJE_CD = #{item.sebuGwajeCd}
+	               and JUNGDAE_CD = #{item.jungdaeCd};
 	
 	            insert into AA_SEBUGWAJE_M (
-	                NYEONDO, GWAJEONG_GB, CHASU,
+	                NYEONDO, GWAJEONG_GB, CHASU, JUNGDAE_CD,
 	                GWAMOK_CD, GWAJE_CD, SEBU_GWAJE_CD,
 	                UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
 	                INPUT_ID, INPUT_DT, INPUT_IP,
@@ -426,7 +455,7 @@
 	                GAMJEOM_YN, PYEONGGA_NAEYONG, BIGO,
 	                GAMJEOM_TYPE, GAMJEOM_JEOMSU, PYEONGGA_NAEYONG2
 	            )
-	            select #{g_year}, #{g_gwajeongGb}, #{g_hunryeonChasu},
+	            select #{g_year}, #{g_gwajeongGb}, #{g_hunryeonChasu}, #{g_jungdaeGb},
 	                   #{g_gwamokCd}, LPAD(#{item.newGwajeCd}, 2, '0'), SEBU_GWAJE_CD,
 	                   #{item.updateId}, SYSTIMESTAMP, #{item.updatePg}, #{item.updateIp},
 	                   #{item.inputId}, SYSTIMESTAMP, #{item.updateIp},
@@ -441,7 +470,8 @@
 	               and CHASU = #{item.chasu}
 	               and GWAMOK_CD = #{item.gwamokCd}
 	               and GWAJE_CD = #{item.gwajeCd}
-	               and SEBU_GWAJE_CD = #{item.sebuGwajeCd};
+	               and SEBU_GWAJE_CD = #{item.sebuGwajeCd}
+	               and JUNGDAE_CD = #{item.jungdaeCd};
 	        </if>
 	    </foreach>
 	    update AA_GWAJE_M A
@@ -455,6 +485,7 @@
 		 where NYEONDO = #{g_year}
 	          and GWAJEONG_GB = #{g_gwajeongGb}
 	          and CHASU = #{g_hunryeonChasu}
-	          and GWAMOK_CD = #{g_gwamokCd};
+	          and GWAMOK_CD = #{g_gwamokCd}
+	          and JUNGDAE_CD = #{g_jungdaeGb};
 	</update>
 </mapper>

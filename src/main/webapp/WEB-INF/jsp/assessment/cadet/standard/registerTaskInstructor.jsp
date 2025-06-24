@@ -41,10 +41,13 @@
 					<select class="form-select form-select-sm" name="s_gwajeongGb" id="s_gwajeongGb" title="과정구분 선택"></select>
 				</div>
 				<div class="col-sm-auto">
-					<select class="form-select form-select-sm" name="s_hunryeonGb" id="s_hunryeonGb" title="훈련구분 선택"></select>
+					<select class="form-select form-select-sm" name="s_hunryeonChasu" id="s_hunryeonChasu" title="기수 선택"></select>
 				</div>
 				<div class="col-sm-auto">
-					<select class="form-select form-select-sm" name="s_hunryeonChasu" id="s_hunryeonChasu" title="기수 선택"></select>
+					<select class="form-select form-select-sm" name="s_hunryeonGb" id="s_hunryeonGb" title="교육대 선택"></select>
+				</div>
+				<div class="col-sm-auto">
+					<select class="form-select form-select-sm" name="s_jungdaeGb" id="s_jungdaeGb" title="중대 선택"></select>
 				</div>
 				<div class="col-sm-auto">
 					<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnSelect01"><i class="bx bx-search"></i>조회</button>								
@@ -195,11 +198,20 @@ $(document).ready(function() {
    		}
 	});
 	
-	// 훈련구분
+ 	// 훈련구분
     $('#assessmentRegisterTaskInstructor').find('#s_hunryeonGb').setCommonCodeList({
 	     daeCd       : 'EE020'
 	    ,sayongYn	 : 'Y'
-	    ,optionLabel : "훈련구분 선택"
+	    ,optionLabel : "교육대 선택"
+    	,callbackFunc : function() {
+	    	// 중대 조회
+		    $('#assessmentRegisterTaskInstructor').find('#s_jungdaeGb').setCommonCodeList({
+		    	daeCd       : 'EE160'
+	    	    ,sayongYn	 : 'Y'
+    	    	,item01      : $('#assessmentRegisterTaskInstructor').find("#s_hunryeonGb").val()
+	    	    ,optionLabel : "중대 선택"
+			});
+   		}
 	});
 
 	//---------------------------------------------------
@@ -244,7 +256,16 @@ $(document).ready(function() {
 	        ,optionLabel : "기수 선택"
 		});
 	});
-
+	// 검색조건: 교육대 변경
+	$('#assessmentRegisterTaskInstructor').find("#s_hunryeonGb").on("change", function(e) {
+		// 중대 select 설정
+	    $('#assessmentRegisterTaskInstructor').find('#s_jungdaeGb').setCommonCodeList({
+	    	daeCd       : 'EE160'
+    	    ,sayongYn	 : 'Y'
+   	    	,item01      : $('#assessmentRegisterTaskInstructor').find("#s_hunryeonGb").val()
+    	    ,optionLabel : "중대 선택"
+		});
+	});
 	// 조회 
 	$('#assessmentRegisterTaskInstructor').find("#btnSelect01").on("click", function() {
 		assessmentRegisterTaskInstructor.selectList01();
@@ -668,7 +689,7 @@ var assessmentRegisterTaskInstructor = {
 	},
 	
 	//---------------------------------------------------
-	// 리스트 조회
+	// 리스트 조회 
 	//---------------------------------------------------
 	selectList01 : function() {
 		// 훈련차수
@@ -682,6 +703,7 @@ var assessmentRegisterTaskInstructor = {
 					s_year			: $('#assessmentRegisterTaskInstructor').find("#s_year").val(),
 					s_gwajeongGb	: $('#assessmentRegisterTaskInstructor').find("#s_gwajeongGb").val(),
 					s_hunryeonChasu	: $('#assessmentRegisterTaskInstructor').find("#s_hunryeonChasu").val(),
+					s_jungdaeGb		: $('#assessmentRegisterTaskInstructor').find("#s_jungdaeGb").val(),
 					adminYn			: "${LoginUserVO.assessmentAdminYn}",
 					userId			: "${LoginUserVO.userId}",
 				},
@@ -815,6 +837,7 @@ var assessmentRegisterTaskInstructor = {
 				gwajeongGb		: assessmentRegisterTaskInstructor.grid01.data.items[activeRow01].gwajeongGb,	// 과정구분
 				chasu			: assessmentRegisterTaskInstructor.grid01.data.items[activeRow01].chasu,			// 차수
 				gwamokCd		: assessmentRegisterTaskInstructor.grid01.data.items[activeRow01].gwamokCd,		// 과목코드
+				jungdaeCd		: assessmentRegisterTaskInstructor.grid01.data.items[activeRow01].jungdaeCd,	
 				rankCd			: "자동생성",																	// 등급코드
 				gijunDown		: gijunDown
 				};
@@ -849,6 +872,7 @@ var assessmentRegisterTaskInstructor = {
 				gwajeongGb		: assessmentRegisterTaskInstructor.grid01.data.items[activeRow01].gwajeongGb,	// 과정구분
 				chasu			: assessmentRegisterTaskInstructor.grid01.data.items[activeRow01].chasu,			// 차수
 				gwamokCd		: assessmentRegisterTaskInstructor.grid01.data.items[activeRow01].gwamokCd,		// 과목코드
+				jungdaeCd		: assessmentRegisterTaskInstructor.grid01.data.items[activeRow01].jungdaeCd,
 				gwajeCd			: "자동생성",																		// 과제코드
 				};
 		assessmentRegisterTaskInstructor.dataView03.beginUpdate();
@@ -1240,7 +1264,8 @@ var assessmentRegisterTaskInstructor = {
 	        g_gwajeongGb	: item.gwajeongGb,
 	        g_hunryeonChasu	: item.chasu,
 	        g_gwamokCd		: item.gwamokCd,
-	        g_gwamokNm		: item.gwamokNm
+	        g_gwamokNm		: item.gwamokNm,
+	        g_jungdaeGb		: item.jungdaeCd
 	    });
 	
 	    await openModalPopup("copyRegisterTaskInstructorModal");

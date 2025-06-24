@@ -15,18 +15,25 @@
 					<input type="hidden" name="g_hunryeonChasu" id="g_hunryeonChasu" />
 					<input type="hidden" name="g_gwamokCd" id="g_gwamokCd" />
 					<input type="hidden" name="g_gwamokNm" id="g_gwamokNm" />
+					<input type="hidden" name="g_jungdaeGb" id="g_jungdaeGb" />
 					<!-- 상단 영역 -->
 					<div class="card mb-1">
 						<div class="card-body" style="padding: 8px;">
 							<div class="row mb-2">
 								<div class="col-sm-auto">
-									<select class="form-select form-select-sm" name="s_gwajeongGb" id="s_gwajeongGb" title="과정구분 선택"></select>
-								</div>
-								<div class="col-sm-auto">
 									<input type="number" size="4" maxlength="4" class="form-control form-control-sm text-center" name="s_year" id="s_year" title="훈련년도 선택" />
 								</div>
 								<div class="col-sm-auto">
-									<select class="form-select form-select-sm" name="s_hunryeonChasu" id="s_hunryeonChasu" title="훈련명 선택"></select>
+									<select class="form-select form-select-sm" name="s_gwajeongGb" id="s_gwajeongGb" title="과정구분 선택"></select>
+								</div>
+								<div class="col-sm-auto">
+									<select class="form-select form-select-sm" name="s_hunryeonChasu" id="s_hunryeonChasu" title="기수 선택"></select>
+								</div>
+								<div class="col-sm-auto">
+									<select class="form-select form-select-sm" name="s_hunryeonGb" id="s_hunryeonGb" title="교육대 선택"></select>
+								</div>
+								<div class="col-sm-auto">
+									<select class="form-select form-select-sm" name="s_jungdaeGb" id="s_jungdaeGb" title="중대 선택"></select>
 								</div>
 								<div class="col-sm-auto">
 									<button type="button" class="font-14 btn btn-sm btn-info btn-outline-primary" style="padding-top: 2px; padding-bottom: 2px;" name="btnSearch" id="btnSearch">조회</button>	
@@ -78,6 +85,7 @@ $(function() {
 		// 현재 활성화된 탭의 DOM이 완전히 렌더링된 후 모달 처리
 		$('#copyRegisterTaskInstructorModal').find('#s_year').val(param.g_year);
 		$('#copyRegisterTaskInstructorModal').find('#s_gwajeongGb').val(param.g_gwajeongGb).trigger('change');
+		
 		setTimeout(() => {
 			
 			$('#copyRegisterTaskInstructorModal').find('#s_hunryeonChasu').val(param.g_hunryeonChasu);
@@ -95,7 +103,7 @@ $(function() {
 		$('#g_hunryeonChasu').val(param.g_hunryeonChasu);
 		$('#g_gwamokNm').val(param.g_gwamokNm);
 		$('#g_gwamokCd').val(param.g_gwamokCd);
-		
+		$('#g_jungdaeGb').val(param.g_jungdaeGb);
 		// 그리드 초기화
 		copyRegisterTaskInstructorModal.initGrid();
 
@@ -110,38 +118,66 @@ $(function() {
 	    ,item02		 : "Y"
 	    ,callbackFunc : function() {
 	    	// 훈련명 조회
-		    $('#copyRegisterTaskModal').find('#s_hunryeonChasu').setCommonCodeList({
-		        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+		    $('#copyRegisterTaskInstructorModal').find('#s_hunryeonChasu').setCommonCodeList({
+		        url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
 		        ,valueField  : 'chasu'
-		        ,labelField  : 'hunryeonNm'
+		        ,labelField  : 'gisu'
 	        	,s_year      : $('#copyRegisterTaskInstructorModal').find("#s_year").val()
 		        ,s_gwajeongGb: $('#copyRegisterTaskInstructorModal').find("#s_gwajeongGb").val()
+		        ,optionLabel : "기수 선택"
 			});
    		}
 	});
- 	// 검색조건: 기준 연도 변경
+	 // 검색조건: 기준 연도 변경
 	$('#copyRegisterTaskInstructorModal').find("#s_year").on("change", function(e) {
 		// 훈련명 select 설정
 	    $('#copyRegisterTaskInstructorModal').find('#s_hunryeonChasu').setCommonCodeList({
-	        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+	        url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
 	        ,valueField  : 'chasu'
-	        ,labelField  : 'hunryeonNm'
-        	,s_year      : $('#copyRegisterTaskInstructorModal').find("#s_year").val()
-	        ,s_gwajeongGb: $('#copyRegisterTaskInstructorModal').find("#s_gwajeongGb").val()
+        	,labelField  : 'gisu'
+           	,s_year      : $('#copyRegisterTaskInstructorModal').find("#s_year").val()
+   	        ,s_gwajeongGb: $('#copyRegisterTaskInstructorModal').find("#s_gwajeongGb").val()
+   	        ,optionLabel : "기수 선택"
 		});
 	});
 	// 검색조건: 기준 과정구분 변경
 	$('#copyRegisterTaskInstructorModal').find("#s_gwajeongGb").on("change", function(e) {
 		// 훈련명 select 설정
 	    $('#copyRegisterTaskInstructorModal').find('#s_hunryeonChasu').setCommonCodeList({
-	        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+	        url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
 	        ,valueField  : 'chasu'
-	        ,labelField  : 'hunryeonNm'
+       		,labelField  : 'gisu'
         	,s_year      : $('#copyRegisterTaskInstructorModal').find("#s_year").val()
 	        ,s_gwajeongGb: $('#copyRegisterTaskInstructorModal').find("#s_gwajeongGb").val()
+	        ,optionLabel : "기수 선택"
 		});
 	});
-	
+ 	// 훈련구분
+    $('#copyRegisterTaskInstructorModal').find('#s_hunryeonGb').setCommonCodeList({
+	     daeCd       : 'EE020'
+	    ,sayongYn	 : 'Y'
+	    ,optionLabel : "교육대 선택"
+    	,callbackFunc : function() {
+	    	// 중대 조회
+		    $('#copyRegisterTaskInstructorModal').find('#s_jungdaeGb').setCommonCodeList({
+		    	daeCd       : 'EE160'
+	    	    ,sayongYn	 : 'Y'
+    	    	,item01      : $('#copyRegisterTaskInstructorModal').find("#s_hunryeonGb").val()
+	    	    ,optionLabel : "중대 선택"
+			});
+   		}
+	});
+ 	
+	// 검색조건: 교육대 변경
+	$('#copyRegisterTaskInstructorModal').find("#s_hunryeonGb").on("change", function(e) {
+		// 중대 select 설정
+	    $('#copyRegisterTaskInstructorModal').find('#s_jungdaeGb').setCommonCodeList({
+	    	daeCd       : 'EE160'
+    	    ,sayongYn	 : 'Y'
+   	    	,item01      : $('#copyRegisterTaskInstructorModal').find("#s_hunryeonGb").val()
+    	    ,optionLabel : "중대 선택"
+		});
+	});
 	// 모달 닫힘 이벤트 (modal('hide') 발생시 즉시 실행)
 	$("#copyRegisterTaskInstructorModal").on('hide.bs.modal', function() {
 	});
