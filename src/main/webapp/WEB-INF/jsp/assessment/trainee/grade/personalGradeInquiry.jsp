@@ -667,6 +667,7 @@ var assessmentPersonalGradeInquiry = {
 					s_gwajeongGb	: $('#assessmentPersonalGradeInquiry').find("#s_gwajeongGb").val(),
 					s_hunryeonChasu	: $('#assessmentPersonalGradeInquiry').find("#s_hunryeonChasu").val(),
 					s_sagwanNo		: $('#assessmentPersonalGradeInquiry').find("#s_sagwanNo").val(),
+					s_psJungdae		: $('#assessmentPersonalGradeInquiry').find("#s_psJungdae").val(),
 					adminYn			: "${LoginUserVO.assessmentAdminYn}",
 					userId			: "${LoginUserVO.userId}",
 				},

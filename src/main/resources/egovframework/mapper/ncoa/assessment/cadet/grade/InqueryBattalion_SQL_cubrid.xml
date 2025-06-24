@@ -10,6 +10,7 @@
 			      ,SS.CHASU
 			      ,SS.HAKBEON
 			      ,SS.GWAMOK_CD
+			      ,SS.JUNGDAE_CD
 			      ,SS.GWAMOK_CD || SS.GWAJE_CD as GWAJE_CD
 			      ,GM.GWAMOK_NM
 			      ,SS.GWAMOK_CD || SS.GWAJE_CD || SS.SEBU_GWAJE_CD as SEBU_GWAJE_CD
@@ -72,175 +73,17 @@
 				<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(chasu)">
 					and SS.CHASU = #{chasu}
 				</if>
-				<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_psDaedae)">
-					and HD.PS_DAEDAE = #{s_psDaedae}
-				</if>
 				<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_psJungdae)">
-					and HD.PS_JUNGDAE = #{s_psJungdae}
-				</if>
-				<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_psSodae)">
-					and HD.PS_SODAE = #{s_psSodae}
-				</if>
-			    <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jechulYn)">
-					and SS.HWAKJEONG_YN = #{s_jechulYn}
+					and SS.JUNGDAE_CD = #{s_psJungdae}
 				</if>
 				   and HD.IPGYO_YN = 'Y'
 				   and HD.IPGYO_SANGTAE not in ('01', '02')
-			    <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_toesoYn)">
-					  AND CASE WHEN TO_CHAR(HD.IPGYO_SANGTAE) = '91' THEN 'Y' ELSE 'N' END = #{s_toesoYn}
-				</if>
 				order by HD.PS_DAEDAE
 				        ,HD.GYOBEON
 				        ,SS.GWAMOK_CD
 				        ,SS.GWAJE_CD
 				        ,SS.SEBU_GWAJE_CD
 				LIMIT 200;
-
-
-	</select>
-	
-	
-	
-	<!-- 공지리스트 가져오기 -->
-	<select id="selectInqueryBattalionList2" parameterType="map" resultType="egovMap">
-			select SS.NYEONDO
-			      ,SS.GWAJEONG_GB
-			      ,SS.CHASU
-			      ,SS.HAKBEON
-			      ,SS.GWAMOK_CD || SS.GWAJE_CD || SS.SEBU_GWAJE_CD as SEBU_GWAJE_CD
-			      ,GM.GWAMOK_NM || ' > ' ||
-			       '#' || Replace(GJ.GWAJE_NO, '#', '') || '.' || GJ.GWAJE_NM || ' > ' ||
-			       '#' || Replace(SJ.SEBU_GWAJE_NO, '#', '') || '(' || SJ.BAEJEOM || '점)' as SEBU_GWAJE_NO_DETL
-			      ,nvl(SS.HWANSAN_JEOMSU, 0) as HWANSAN_JEOMSU
-			      ,HJ.KNAME
-			      ,HJ.SAGWAN_NO
-			      ,HD.GYOBEON
-			      ,LPAD(HD.GYOBEON, 6, '0') as GYOBEON_SORT
-			      ,case when HD.IPGYO_SANGTAE = '91' then '√' else '' end as TOESO_YN_NM
-			      ,case when HD.IPGYO_SANGTAE = '91' then 'Y' else 'N' end as TOESO_YN
-			      ,(select HAKGUNDAN_NM
-			          from RA_HAKGUNDAN_M Z
-			         where Z.HAKGUNDAN_CD = HJ.HAKGUNDAN_CD) as HAKGUNDAN_NM
-			  from AA_SUGANG_M SS
-			      ,AA_GWAMOK_C GM
-			      ,AA_GWAJE_M GJ
-			      ,AA_SEBUGWAJE_M SJ
-			      ,DC_HAKJEOK_M HJ
-			      ,AA_HUNRYEON_DAESANG_M HD
-			 where 1 = 1
-			   and SS.GWAMOK_CD = GM.GWAMOK_CD
-			   and SS.NYEONDO = GJ.NYEONDO
-			   and SS.GWAJEONG_GB = GJ.GWAJEONG_GB
-			   and SS.CHASU = GJ.CHASU
-			   and SS.GWAMOK_CD = GJ.GWAMOK_CD
-			   and SS.GWAJE_CD = GJ.GWAJE_CD
-			   and SS.NYEONDO = SJ.NYEONDO
-			   and SS.GWAJEONG_GB = SJ.GWAJEONG_GB
-			   and SS.CHASU = SJ.CHASU
-			   and SS.GWAMOK_CD = SJ.GWAMOK_CD
-			   and SS.GWAJE_CD = SJ.GWAJE_CD
-			   and SS.SEBU_GWAJE_CD = SJ.SEBU_GWAJE_CD
-			   and SS.HAKBEON = HJ.HAKBEON
-			   and SS.NYEONDO = HD.NYEONDO
-			   and SS.GWAJEONG_GB = HD.GWAJEONG_GB
-			   and SS.CHASU = HD.CHASU
-			   and SS.HAKBEON = HD.HAKBEON
-			   <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(year)">
-				    and SS.NYEONDO = #{year}
-				</if>
-				<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(gwajeonggb)">
-					and SS.GWAJEONG_GB = #{gwajeonggb}
-				</if>
-				<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(gwamokCd)">
-					and SS.GWAMOK_CD = #{gwamokCd}
-				</if>
-				<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(chasu)">
-					and SS.CHASU = #{chasu}
-				</if>
-				<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_psDaedae)">
-					and HD.PS_DAEDAE = #{s_psDaedae}
-				</if>
-				<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_psJungdae)">
-					and HD.PS_JUNGDAE = #{s_psJungdae}
-				</if>
-				<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_psSodae)">
-					and HD.PS_SODAE = #{s_psSodae}
-				</if>
-			    <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jechulYn)">
-					and SS.HWAKJEONG_YN = #{s_jechulYn}
-				</if>
-			   and HD.IPGYO_YN = 'Y'
-			   and HD.IPGYO_SANGTAE not in ('01', '02')
-			    <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_toesoYn)">
-					 AND CASE WHEN TO_CHAR(HD.IPGYO_SANGTAE) = '91' THEN 'Y' ELSE 'N' END = #{s_toesoYn}
-				</if>
-			union all
-			select SS.NYEONDO
-			      ,SS.GWAJEONG_GB
-			      ,SS.CHASU
-			      ,SS.HAKBEON
-			      ,SS.GWAMOK_CD || '99' || '99999' as SEBU_GWAJE_CD
-			      ,GM.GWAMOK_NM || ' 과목성적' as SEBU_GWAJE_NO_DETL
-			      ,sum(nvl(SS.HWANSAN_JEOMSU, 0)) as HWANSAN_JEOMSU
-			      ,HJ.KNAME
-			      ,HJ.SAGWAN_NO
-			      ,HD.GYOBEON
-			      ,LPAD(HD.GYOBEON, 6, '0') as GYOBEON_SORT
-			      ,case when HD.IPGYO_SANGTAE = '91' then '√' else '' end as TOESO_YN_NM
-			      ,case when HD.IPGYO_SANGTAE = '91' then 'Y' else 'N' end as TOESO_YN
-			      ,(select HAKGUNDAN_NM
-			          from RA_HAKGUNDAN_M Z
-			         where Z.HAKGUNDAN_CD = HJ.HAKGUNDAN_CD) as HAKGUNDAN_NM
-			  from AA_SUGANG_M SS
-			      ,AA_GWAMOK_C GM
-			      ,DC_HAKJEOK_M HJ
-			      ,AA_HUNRYEON_DAESANG_M HD
-			 where 1 = 1
-			   and SS.GWAMOK_CD = GM.GWAMOK_CD
-			   and SS.HAKBEON = HJ.HAKBEON
-			   and SS.NYEONDO = HD.NYEONDO
-			   and SS.GWAJEONG_GB = HD.GWAJEONG_GB
-			   and SS.CHASU = HD.CHASU
-			   and SS.HAKBEON = HD.HAKBEON
-			   <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(year)">
-				    and SS.NYEONDO = #{year}
-				</if>
-				<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(gwajeonggb)">
-					and SS.GWAJEONG_GB = #{gwajeonggb}
-				</if>
-				<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(gwamokCd)">
-					and SS.GWAMOK_CD = #{gwamokCd}
-				</if>
-				<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(chasu)">
-					and SS.CHASU = #{chasu}
-				</if>
-				<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_psDaedae)">
-					and HD.PS_DAEDAE = #{s_psDaedae}
-				</if>
-				<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_psJungdae)">
-					and HD.PS_JUNGDAE = #{s_psJungdae}
-				</if>
-				<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_psSodae)">
-					and HD.PS_SODAE = #{s_psSodae}
-				</if>
-			    <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jechulYn)">
-					and SS.HWAKJEONG_YN = #{s_jechulYn}
-				</if>
-			   and HD.IPGYO_YN = 'Y'
-			   and HD.IPGYO_SANGTAE not in ('01', '02')
-			   <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hakbeon)">
-					 and case when HD.IPGYO_SANGTAE = '91' then 'Y' else 'N' end like decode(#{s_toesoYn}, 'Y', '%', 'N')
-				</if>
-			group by SS.NYEONDO
-			      ,SS.GWAJEONG_GB
-			      ,SS.CHASU
-			      ,SS.HAKBEON
-			      ,SS.GWAMOK_CD
-			      ,GM.GWAMOK_NM
-			      ,HJ.KNAME
-			      ,HJ.SAGWAN_NO
-			      ,HD.GYOBEON
-			      ,HJ.HAKGUNDAN_CD;
 
 
 	</select>

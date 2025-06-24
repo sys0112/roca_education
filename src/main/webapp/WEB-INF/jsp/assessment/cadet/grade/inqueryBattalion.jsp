@@ -497,7 +497,6 @@ var assessmentInqueryBattalion = {
 	        cssClass: "text-center",
 	        resizable: true,
 	        sortable: false,
-	        editor: Slick.Editors.Text,
 	        columnGroup: cleanGwamokNm, // 과목명으로 그룹핑
 	        columnGroupText: gwamokNm,
 	        headerColspan: true
@@ -573,6 +572,13 @@ var assessmentInqueryBattalion = {
 	// 리스트 조회
 	//---------------------------------------------------
 	selectList01 : function() {
+		
+    	var chasu = $('#assessmentInqueryBattalion').find("#s_hunryeonChasu").val();
+    	var year = $('#assessmentInqueryBattalion').find("#s_year").val();
+    	var gwajeonggb = $('#assessmentInqueryBattalion').find("#s_gwajeongGb").val();
+    	
+    	console.log("vartar", chasu, year, gwajeonggb);
+		
 
 		var chasuVal = $('#assessmentInqueryBattalion').find("select[name=s_hunryeonChasu]").val();
 		if (!chasuVal || chasuVal.trim() === "") {

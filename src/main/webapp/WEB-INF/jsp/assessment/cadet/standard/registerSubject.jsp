@@ -715,11 +715,13 @@ var assessmentRegisterSubject = {
 						    year: $('#assessmentRegisterSubject').find("#s_year").val(),
 						    gwajeonggb: $('#assessmentRegisterSubject').find("#s_gwajeongGb").val(),
 						    chasu: $('#assessmentRegisterSubject').find("#s_hunryeonChasu").val(),
+						    s_psJungdae: $('#assessmentRegisterSubject').find("#s_psJungdae").val(),
 					        row_GWAJEONG_GB: assessmentRegisterSubject.grid01.data.items[activeRow].gwajeongGb,
 					        row_CHASU: assessmentRegisterSubject.grid01.data.items[activeRow].chasu,
 					        row_GWAMOK_CD: assessmentRegisterSubject.grid01.data.items[activeRow].gwamokCd,
 					        row_GIJUN_BIYUL: assessmentRegisterSubject.grid01.data.items[activeRow].gijunBiyul,
 					        row_PANJEONG_METHOD: assessmentRegisterSubject.grid01.data.items[activeRow].panjeongMethod,
+					        
 					        
 					    },
 					success : assessmentRegisterSubject.sendCallback
