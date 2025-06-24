@@ -20,6 +20,7 @@
 		AND NYEONDO = #{nyeondo}
 		AND GWAJEONG_GB = #{gwajeongGb}
 		AND CHASU = #{chasu}
+		AND JUNGDAE_CD = #{jungdaeCd}
 		AND GWAMOK_CD = #{gwamokCd}
 		AND GWAJE_CD = #{gwajeCd}
 		AND SEBU_GWAJE_CD = #{sebuGwajeCd};
@@ -39,6 +40,7 @@
 		select SG.NYEONDO
 		      ,SG.GWAJEONG_GB
 		      ,SG.CHASU
+		      ,SG.JUNGDAE_CD
 		      ,SG.GWAMOK_CD
 		      ,GC.GWAMOK_NM
 		      ,SG.GWAJE_CD
@@ -78,11 +80,13 @@
 		   and SG.NYEONDO = GJ.NYEONDO
 		   and SG.GWAJEONG_GB = GJ.GWAJEONG_GB
 		   and SG.CHASU = GJ.CHASU
+		   and SG.JUNGDAE_CD = GJ.JUNGDAE_CD
 		   and SG.GWAMOK_CD = GJ.GWAMOK_CD
 		   and SG.GWAJE_CD = GJ.GWAJE_CD
 		   and SG.NYEONDO = GG.NYEONDO
 		   and SG.GWAJEONG_GB = GG.GWAJEONG_GB
 		   and SG.CHASU = GG.CHASU
+		   and SG.JUNGDAE_CD = GG.JUNGDAE_CD
 		   and SG.GWAMOK_CD = GG.GWAMOK_CD
 		   and SG.GWAMOK_CD = GC.GWAMOK_CD
 	     <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
@@ -94,6 +98,9 @@
 		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
 			and SG.CHASU = #{s_hunryeonChasu}
 		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jungdaeGb)">
+			and SG.JUNGDAE_CD = #{s_jungdaeGb}
+		</if>
 	   <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwamokCd)">
 			and SG.GWAMOK_CD = #{s_gwamokCd}
 		</if>
@@ -103,6 +110,7 @@
 										   and Z.NYEONDO = SG.NYEONDO
 										   and Z.GWAJEONG_GB = SG.GWAJEONG_GB
 										   and Z.CHASU = SG.CHASU
+										   and Z.JUNGDAE_CD = SG.JUNGDAE_CD
 										   and Z.GWAMOK_CD = SG.GWAMOK_CD
 										   and decode(Z.GWAJE_CD, '00', SG.GWAJE_CD, Z.GWAJE_CD) = SG.GWAJE_CD
 										   and decode(Z.SEBU_GWAJE_CD, '00000', SG.SEBU_GWAJE_CD, Z.SEBU_GWAJE_CD) = SG.SEBU_GWAJE_CD
@@ -113,6 +121,7 @@
 										   and Z.NYEONDO = SG.NYEONDO
 										   and Z.GWAJEONG_GB = SG.GWAJEONG_GB
 										   and Z.CHASU = SG.CHASU
+										   and Z.JUNGDAE_CD = SG.JUNGDAE_CD
 										   and Z.GWAMOK_CD = SG.GWAMOK_CD
 										   and SG.GWAJE_CD = SG.GWAJE_CD
 										   and SG.SEBU_GWAJE_CD = SG.SEBU_GWAJE_CD)))
@@ -128,6 +137,7 @@
    			and NYEONDO = #{nyeondo}
 			AND GWAJEONG_GB = #{gwajeongGb}
 			AND CHASU = #{chasu}
+			AND JUNGDAE_CD = #{jungdaeCd}
 			AND GWAMOK_CD = #{gwamokCd}
 			AND GWAJE_CD = #{gwajeCd}
 			AND SEBU_GWAJE_CD = #{sebuGwajeCd}
@@ -140,6 +150,7 @@
 			NYEONDO,
 			GWAJEONG_GB,
 			CHASU,
+			JUNGDAE_CD,
 			GWAMOK_CD,
 			GWAJE_CD,
 			SEBU_GWAJE_CD,
@@ -173,6 +184,7 @@
 			AND NYEONDO = #{nyeondo}
 			AND GWAJEONG_GB = #{gwajeongGb}
 			AND CHASU = #{chasu}
+			AND JUNGDAE_CD = #{jungdaeCd}
 			AND GWAMOK_CD = #{gwamokCd}
 			AND GWAJE_CD = #{gwajeCd}
 			AND SEBU_GWAJE_CD = #{sebuGwajeCd}
@@ -183,6 +195,7 @@
 		select 		SS.NYEONDO
 				,	SS.GWAJEONG_GB
 				,	SS.CHASU
+				,	SS.JUNGDAE_CD
 				,	SS.GWAMOK_CD
 				,	SS.GWAJE_CD
 				,	SS.SEBU_GWAJE_CD
@@ -195,6 +208,7 @@
 					and NYEONDO = HR.NYEONDO
 					and GWAJEONG_GB = HR.GWAJEONG_GB
 					and CHASU = HR.CHASU
+					and JUNGDAE_CD = HR.JUNGDAE_CD
 					and DAEDAE_CD = HR.PS_BUNDAE ) as  DAEDAE_NM
 				, 	HD.HAKGUNDAN_NM
 				,	SG.INPUT_METHOD
@@ -216,6 +230,7 @@
 		and SS.NYEONDO = #{nyeondo}
 		and SS.GWAJEONG_GB = #{gwajeongGb}
 		and SS.CHASU = #{chasu}
+		AND SS.JUNGDAE_CD = #{jungdaeCd}
 		and SS.GWAMOK_CD = #{gwamokCd}
 		and SS.GWAJE_CD = #{gwajeCd}
 		and SS.SEBU_GWAJE_CD = #{sebuGwajeCd}
@@ -234,6 +249,7 @@
 					   and Z.NYEONDO = SS.NYEONDO
 					   and Z.GWAJEONG_GB = SS.GWAJEONG_GB
 					   and Z.CHASU = SS.CHASU
+					   and Z.JUNGDAE_CD = SS.JUNGDAE_CD
 					   and Z.GWAMOK_CD = SS.GWAMOK_CD
 					   and decode(Z.SODAE_CD, '00000000', HR.PS_JUNGDAE, substr(SODAE_CD, 1, 4) || '0000') = HR.PS_JUNGDAE
 					   and decode(Z.GWAJE_CD, '00', #{gwajeCd}, Z.GWAJE_CD) = #{gwajeCd}
@@ -251,6 +267,7 @@
 					   and Z.NYEONDO = SS.NYEONDO
 					   and Z.GWAJEONG_GB = SS.GWAJEONG_GB
 					   and Z.CHASU = SS.CHASU
+					   and Z.JUNGDAE_CD = SS.JUNGDAE_CD
 					   and Z.GWAMOK_CD = SS.GWAMOK_CD
 					   and decode(Z.SODAE_CD, '00000000', HR.PS_SODAE, substr(SODAE_CD, 1, 6) || '00') = HR.PS_SODAE
 					   and decode(Z.GWAJE_CD, '00', #{gwajeCd}, Z.GWAJE_CD) = #{gwajeCd}
@@ -259,6 +276,7 @@
 		and SS.NYEONDO = SG.NYEONDO
 		and SS.GWAJEONG_GB = SG.GWAJEONG_GB
 		and SS.CHASU = SG.CHASU
+		and SS.JUNGDAE_CD = SG.JUNGDAE_CD
 		and SS.GWAMOK_CD = SG.GWAMOK_CD
 		and SS.GWAJE_CD = SG.GWAJE_CD
 		and SS.SEBU_GWAJE_CD = SG.SEBU_GWAJE_CD
@@ -267,6 +285,7 @@
 		and SS.NYEONDO = HR.NYEONDO
 		and SS.GWAJEONG_GB = HR.GWAJEONG_GB
 		and SS.CHASU = HR.CHASU
+		and SS.JUNGDAE_CD = HR.JUNGDAE_CD
 		and SS.HAKBEON = HR.HAKBEON
 		and HR.IPGYO_YN = 'Y'
 		and HR.IPGYO_SANGTAE in ('10', '99')
@@ -469,6 +488,7 @@
 				 and NYEONDO = #{item.nyeondo}
 				 and GWAJEONG_GB = #{item.gwajeongGb}
 				 and CHASU = #{item.chasu}
+				 and JUNGDAE_CD = #{item.jungdaeCd}
 				 and GWAMOK_CD = #{item.gwamokCd}
 				 and GWAJE_CD = #{item.gwajeCd}
 				 and SEBU_GWAJE_CD = #{item.sebuGwajeCd}
@@ -498,6 +518,7 @@
 			     and NYEONDO = #{item.nyeondo}
 				 and GWAJEONG_GB = #{item.gwajeongGb}
 				 and CHASU = #{item.chasu}
+				 and JUNGDAE_CD = #{item.jungdaeCd}
 				 and GWAMOK_CD = #{item.gwamokCd}
 				 and GWAJE_CD = #{item.gwajeCd}
 				 and SEBU_GWAJE_CD = #{item.sebuGwajeCd}
@@ -518,6 +539,9 @@
 			</if>
 			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(g_chasu)">
 				and SS.CHASU = #{g_chasu}
+			</if>
+			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(g_jungdaeGb)">
+				and SS.JUNGDAE_CD = #{g_jungdaeGb}
 			</if>
 			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(g_gwamokCd)">
 				and SS.GWAMOK_CD = #{g_gwamokCd}
@@ -540,6 +564,7 @@
 							   and Z.NYEONDO = SS.NYEONDO
 							   and Z.GWAJEONG_GB = SS.GWAJEONG_GB
 							   and Z.CHASU = SS.CHASU
+							   and Z.JUNGDAE_CD = SS.JUNGDAE_CD
 							   and Z.GWAMOK_CD = SS.GWAMOK_CD
 							   and case when substr(Z.SODAE_CD, 3, 6) = '000000' then substr(HR.PS_JUNGDAE, 1, 4) else substr(SODAE_CD, 1, 4) end || '0000' = HR.PS_JUNGDAE
 							   and decode(Z.GWAJE_CD, '00', #{g_gwajeCd}, Z.GWAJE_CD) = #{g_gwajeCd}
@@ -554,6 +579,7 @@
 							   and Z.NYEONDO = SS.NYEONDO
 							   and Z.GWAJEONG_GB = SS.GWAJEONG_GB
 							   and Z.CHASU = SS.CHASU
+							   and Z.JUNGDAE_CD = SS.JUNGDAE_CD
 							   and Z.GWAMOK_CD = SS.GWAMOK_CD
 							   and case when substr(Z.SODAE_CD, 5, 4) = '0000' then substr(HR.PS_SODAE, 1, 6) else substr(SODAE_CD, 1, 6) end || '00' = HR.PS_SODAE
 							   and decode(Z.GWAJE_CD, '00', #{g_gwajeCd}, Z.GWAJE_CD) = #{g_gwajeCd}
@@ -562,6 +588,7 @@
 			   and SS.NYEONDO = HR.NYEONDO
 			   and SS.GWAJEONG_GB = HR.GWAJEONG_GB
 			   and SS.CHASU = HR.CHASU
+			   and SS.JUNGDAE_CD = HR.JUNGDAE_CD
 			   and SS.HAKBEON = HR.HAKBEON
 			   and HR.IPGYO_YN = 'Y'
 			   and HR.IPGYO_SANGTAE in ('10', '99')
@@ -590,6 +617,9 @@
 			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(g_chasu)">
 				and A.CHASU = #{g_chasu}
 			</if>
+			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(g_jungdaeGb)">
+				and A.JUNGDAE_CD = #{g_jungdaeGb}
+			</if>
 			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(g_gwamokCd)">
 				and A.GWAMOK_CD = #{g_gwamokCd}
 			</if>
@@ -611,6 +641,9 @@
 								<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(g_chasu)">
 									and HR.CHASU = #{g_chasu}
 								</if>
+								<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(g_jungdaeGb)">
+									and HR.JUNGDAE_CD = #{g_jungdaeGb}
+								</if>
 		   					    and HR.IPGYO_YN = 'Y'
 		   					    and HR.IPGYO_SANGTAE in ('10', '99')
 		   					    <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(g_dae)">
@@ -630,6 +663,9 @@
 											</if>
 											<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(g_chasu)">
 												and Z.CHASU = #{g_chasu}
+											</if>
+											<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(g_jungdaeGb)">
+												and Z.JUNGDAE_CD = #{g_jungdaeGb}
 											</if>
 											<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(g_gwamokCd)">
 												and Z.GWAMOK_CD = #{g_gwamokCd}
@@ -659,6 +695,9 @@
 											<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(g_chasu)">
 												and Z.CHASU = #{g_chasu}
 											</if>
+											<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(g_jungdaeGb)">
+												and Z.JUNGDAE_CD = #{g_jungdaeGb}
+											</if>
 											<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(g_gwamokCd)">
 												and Z.GWAMOK_CD = #{g_gwamokCd}
 											</if>
@@ -679,6 +718,7 @@
 			and NYEONDO = #{nyeondo}
 			and GWAJEONG_GB = #{gwajeongGb}
 			and CHASU = #{chasu}
+			and JUNGDAE_CD = #{jungdaeCd}
 			and GWAMOK_CD = #{gwamokCd}
 			and GWAJE_CD = #{gwajeCd}
 			and SEBU_GWAJE_CD = #{sebuGwajeCd}

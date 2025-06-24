@@ -22,6 +22,7 @@
 					<input type="hidden" name="g_nyeondo" id="g_nyeondo" />
 					<input type="hidden" name="g_gwajeongGb" id="g_gwajeongGb" />
 					<input type="hidden" name="g_chasu" id="g_chasu" />
+					<input type="hidden" name="g_jungdaeGb" id="g_jungdaeGb" />
 					<input type="hidden" name="g_gwamokCd" id="g_gwamokCd" />
 					<input type="hidden" name="g_gwamokNm" id="g_gwamokNm" />
 					<input type="hidden" name="g_gwajeCd" id="g_gwajeCd" />
@@ -78,6 +79,7 @@ $(function() {
 		$('#g_nyeondo').val(param.g_year);
 		$('#g_gwajeongGb').val(param.g_gwajeongGb);
 		$('#g_chasu').val(param.g_chasu);
+		$('#g_jungdaeGb').val(param.g_jungdaeGb);
 		$('#g_gwamokNm').val(param.g_gwamokNm);
 		$('#g_gwamokCd').val(param.g_gwamokCd);
 		$('#g_gwajeCd').val(param.g_gwajeCd);

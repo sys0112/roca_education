@@ -46,6 +46,7 @@
 							<input type="number" size="4" maxlength="4" value="${SYSDATE.substring(0, 4)}" class="form-control form-control-sm text-center" name="s_year" id="s_year" title="연도 입력" />
 							<select class="form-select form-select-sm" name="s_gwajeongGb" id="s_gwajeongGb" title="과정구분 선택">
 							</select>
+							<select class="form-select form-select-sm" name="s_hunryeonChasu" id="s_hunryeonChasu" title="기수 선택"></select>
 						</div>
 						<div class="d-flex align-items-center gap-2 flex-fill">
 							<input type="text" class="form-control form-control-sm" name="s_userId" id="s_userId" placeholder="사용자아이디" title="사용자아이디">
@@ -60,7 +61,8 @@
 				<div
 					class="d-flex flex-row align-items-center flex-wrap gap-2 w-100">
 					<div class="col-4 d-flex gap-2">
-						<select class="form-select form-select-sm" name="s_hunryeonChasu" id="s_hunryeonChasu" title="기수 선택"></select>
+						<select class="form-select form-select-sm" name="s_hunryeonGb" id="s_hunryeonGb" title="교육대 선택"></select>
+						<select class="form-select form-select-sm" name="s_jungdaeGb" id="s_jungdaeGb" title="중대 선택"></select>
 					</div>
 					<div class="d-flex flex-row col-4 flex-fill gap-2">
 						<div class="d-flex align-items-center gap-2 flex-fill">
@@ -124,6 +126,7 @@
 							<input type="hidden" name="nyeondo" id="nyeondo" />
 							<input type="hidden" name="gwajeongGb" id="gwajeongGb" />
 							<input type="hidden" name="chasu" id="chasu" />
+							<input type="hidden" name="jungdaeCd" id="jungdaeCd" />
 							<input type="hidden" name="gwamokCd" id="gwamokCd" />
 							<input type="hidden" name="gwajeCd" id="gwajeCd" />
 							<input type="hidden" name="sebugwajeCd" id="sebugwajeCd" />
@@ -296,6 +299,21 @@ $(document).ready(function() {
 			});
    		}
 	});
+	// 훈련구분
+    $('#assessmentRegisterTraining').find('#s_hunryeonGb').setCommonCodeList({
+	     daeCd       : 'EE020'
+	    ,sayongYn	 : 'Y'
+	    ,optionLabel : "교육대 선택"
+    	,callbackFunc : function() {
+	    	// 중대 조회
+		    $('#assessmentRegisterTraining').find('#s_jungdaeGb').setCommonCodeList({
+		    	daeCd       : 'EE160'
+	    	    ,sayongYn	 : 'Y'
+    	    	,item01      : $('#assessmentRegisterTraining').find("#s_hunryeonGb").val()
+	    	    ,optionLabel : "중대 선택"
+			});
+   		}
+	});
 	$('#assessmentRegisterTraining').find('#s_balue02').setCommonCodeList({
 	     daeCd  	 : 'AA140'
 	    ,sayongYn 	 : "Y"
@@ -372,7 +390,16 @@ $(document).ready(function() {
 	        ,optionLabel : "기수 선택"
 		});
 	});
-	
+	// 검색조건: 교육대 변경
+	$('#assessmentRegisterTraining').find("#s_hunryeonGb").on("change", function(e) {
+		// 중대 select 설정
+	    $('#assessmentRegisterTraining').find('#s_jungdaeGb').setCommonCodeList({
+	    	daeCd       : 'EE160'
+    	    ,sayongYn	 : 'Y'
+   	    	,item01      : $('#assessmentRegisterTraining').find("#s_hunryeonGb").val()
+    	    ,optionLabel : "중대 선택"
+		});
+	});
 	// 조회 
 	$('#assessmentRegisterTraining').find("#btnSelect01").on("click", function() {
 		assessmentRegisterTraining.selectList01();
@@ -849,6 +876,7 @@ var assessmentRegisterTraining = {
 							s_gwajeongGb	: $('#assessmentRegisterTraining').find("#s_gwajeongGb").val(),
 							s_hunryeonChasu	: $('#assessmentRegisterTraining').find("#s_hunryeonChasu").val(),
 							s_userId		: $('#assessmentRegisterTraining').find("#s_userId").val(),
+							s_jungdaeGb		: $('#assessmentRegisterTraining').find("#s_jungdaeGb").val(),
 							adminYn			: "${LoginUserVO.assessmentAdminYn}",
 							userId			: "${LoginUserVO.userId}",
 						},
@@ -935,8 +963,8 @@ var assessmentRegisterTraining = {
 			form.find('#pyeonggaNaeyong').val(item.pyeonggaNaeyong || '');
 			form.find('#baejeom').val(item.baejeom || '');
 			form.find('#gamjeomTypeNm').val(item.gamjeomTypeNm || '');
-
-			// select box 설정
+			form.find('#jungdaeCd').val(item.jungdaeCd || '');
+			// select box 설정 
 			form.find('#pyeonggaGb').val(item.pyeonggaGb);
 			form.find('#inputMethod').val(item.inputMethod);
 			form.find('#pyeonggaMethod').val(item.pyeonggaMethod);
@@ -1371,6 +1399,7 @@ var assessmentRegisterTraining = {
 		        g_year			: item.nyeondo,
 		        g_gwajeongGb	: item.gwajeongGb,
 		        g_chasu			: item.chasu,
+		        g_jungdaeGb		: item.jungdaeCd,
 		        g_gwamokCd		: item.gwamokCd,
 		        g_gwamokNm		: item.gwamokNm,
 		        g_gwajeCd		: item.gwajeCd,
