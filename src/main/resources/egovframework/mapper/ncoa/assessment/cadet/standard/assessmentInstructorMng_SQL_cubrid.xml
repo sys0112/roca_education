@@ -8,6 +8,7 @@
 		      ,NYEONDO
 		      ,GWAJEONG_GB
 		      ,CHASU
+		      ,JUNGDAE_CD
 		      ,GWAMOK_CD
 		      ,GWAJE_CD
 		      ,SEBU_GWAJE_CD
@@ -21,6 +22,7 @@
 		               ,GG.NYEONDO
 		               ,GG.GWAJEONG_GB
 		               ,GG.CHASU
+		               ,GG.JUNGDAE_CD
 		               ,GG.GWAMOK_CD
 		               ,'00' as GWAJE_CD
 		               ,'00000' as SEBU_GWAJE_CD
@@ -32,6 +34,7 @@
 		                  where Z.NYEONDO = GG.NYEONDO
 		                    and Z.GWAJEONG_GB = GG.GWAJEONG_GB
 		                    and Z.CHASU = GG.CHASU
+		                    and Z.JUNGDAE_CD = GG.JUNGDAE_CD
 		                    and Z.GWAMOK_CD = GG.GWAMOK_CD) as BAEJEOM
 		               ,'' as PYEONGGA_METHOD
 		               ,'' as GAMJEOM_YN
@@ -51,12 +54,16 @@
 					<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
 						and GG.CHASU = #{s_hunryeonChasu}
 					</if>
+					<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jungdaeGb)">
+						and GG.JUNGDAE_CD = #{s_jungdaeGb}
+					</if>
 					)
 		        union all
 		        (select '1' as GB
 		               ,GJ.NYEONDO
 		               ,GJ.GWAJEONG_GB
 		               ,GJ.CHASU
+		               ,GJ.JUNGDAE_CD
 		               ,GJ.GWAMOK_CD
 		               ,GJ.GWAJE_CD
 		               ,'00000' as SEBU_GWAJE_CD
@@ -75,6 +82,7 @@
 		            and GJ.NYEONDO = GG.NYEONDO
 		            and GJ.GWAJEONG_GB = GG.GWAJEONG_GB
 		            and GJ.CHASU = GG.CHASU
+		            and GJ.JUNGDAE_CD = GG.JUNGDAE_CD
 		            and GJ.GWAMOK_CD = GG.GWAMOK_CD
 		            and GJ.GWAMOK_CD = GM.GWAMOK_CD
 		            and GG.GWAMOK_CD = GM.GWAMOK_CD
@@ -87,12 +95,16 @@
 					<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
 						and GG.CHASU = #{s_hunryeonChasu}
 					</if>
+					<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jungdaeGb)">
+						and GG.JUNGDAE_CD = #{s_jungdaeGb}
+					</if>
 					)
 		        union all
 		        (select '2' as GB
 		               ,GJ.NYEONDO
 		               ,GJ.GWAJEONG_GB
 		               ,GJ.CHASU
+		               ,GJ.JUNGDAE_CD
 		               ,GJ.GWAMOK_CD
 		               ,GJ.GWAJE_CD
 		               ,SG.SEBU_GWAJE_CD
@@ -115,11 +127,13 @@
 		            and GJ.NYEONDO = SG.NYEONDO
 		            and GJ.GWAJEONG_GB = SG.GWAJEONG_GB
 		            and GJ.CHASU = SG.CHASU
+		            and GJ.JUNGDAE_CD = SG.JUNGDAE_CD
 		            and GJ.GWAMOK_CD = SG.GWAMOK_CD
 		            and GJ.GWAJE_CD = SG.GWAJE_CD
 		            and GJ.NYEONDO = GG.NYEONDO
 		            and GJ.GWAJEONG_GB = GG.GWAJEONG_GB
 		            and GJ.CHASU = GG.CHASU
+		            and GJ.JUNGDAE_CD = GG.JUNGDAE_CD
 		            and GJ.GWAMOK_CD = GG.GWAMOK_CD
 		            and GJ.GWAMOK_CD = GM.GWAMOK_CD
 		            and GG.GWAMOK_CD = GM.GWAMOK_CD
@@ -132,11 +146,15 @@
 					<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
 						and GG.CHASU = #{s_hunryeonChasu}
 					</if>
+					<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jungdaeGb)">
+						and GG.JUNGDAE_CD = #{s_jungdaeGb}
+					</if>
 					)) AA
 		 where 1 = 1
 		order by NYEONDO
 		        ,GWAJEONG_GB
 		        ,CHASU
+		        ,JUNGDAE_CD
 		        ,GWAMOK_YUHYEONG
 			    ,GWAMOK_GB
 			    ,GWAMOK_CD
@@ -149,6 +167,7 @@
 		select A.NYEONDO
 		      ,A.GWAJEONG_GB
 		      ,A.CHASU
+		      ,A.JUNGDAE_CD
 		      ,A.GWAMOK_CD
 		      ,A.GWAJE_CD
 		      ,A.SEBU_GWAJE_CD
@@ -173,6 +192,7 @@
 		      ,(select NYEONDO
 		              ,GWAJEONG_GB
 		              ,CHASU
+		              ,JUNGDAE_CD
 		              ,DAEDAE_CD
 		              ,DAEDAE_NM
 		          from AA_DAEDAE_M
@@ -182,10 +202,12 @@
 		   and A.NYEONDO = B.NYEONDO(+)
 		   and A.GWAJEONG_GB = B.GWAJEONG_GB(+)
 		   and A.CHASU = B.CHASU(+)
+		   and A.JUNGDAE_CD = B.JUNGDAE_CD(+)
 		   and A.SODAE_CD = B.DAEDAE_CD(+)
 		   and A.NYEONDO = #{nyeondo}
 		   and A.GWAJEONG_GB = #{gwajeongGb}
 		   and A.CHASU = #{chasu}
+		   and A.JUNGDAE_CD = #{jungdaeCd}
 		   and A.GWAMOK_CD = #{gwamokCd}
 		   and A.GWAJE_CD = #{gwajeCd}
 		   and A.SEBU_GWAJE_CD = #{sebuGwajeCd}
@@ -207,6 +229,9 @@
 		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
 			and A.CHASU = #{s_hunryeonChasu}
 		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jungdaeGb)">
+			and A.JUNGDAE_CD = #{s_jungdaeGb}
+		</if>
 		order by DAEDAE_CD
 	</select>
 	
@@ -219,6 +244,7 @@
 					NYEONDO,
 					GWAJEONG_GB,
 					CHASU,
+					JUNGDAE_CD,
 					GWAMOK_CD,
 					GWAJE_CD,
 					SEBU_GWAJE_CD,
@@ -237,7 +263,7 @@
 				)
 				values
 				(
-					#{item.nyeondo}, #{item.gwajeongGb}, #{item.chasu}, #{item.gwamokCd},
+					#{item.nyeondo}, #{item.gwajeongGb}, #{item.chasu}, #{item.jungdaeCd}, #{item.gwamokCd},
 					#{item.gwajeCd}, #{item.sebuGwajeCd}, #{item.userId}, #{item.sodaeCd},
 					#{item.updateId}, SYSTIMESTAMP, #{item.updatePg}, #{item.updateIp},
 					#{item.inputId}, SYSTIMESTAMP,
@@ -258,11 +284,12 @@
 				 where NYEONDO = #{item.nyeondo}
 					 and GWAJEONG_GB = #{item.gwajeongGb}
 					 and CHASU = #{item.chasu}
+					 and JUNGDAE_CD = #{item.jungdaeCd}
 					 and GWAMOK_CD = #{item.gwamokCd}
 					 and GWAJE_CD = #{item.gwajeCd}
 					 and SEBU_GWAJE_CD = #{item.sebuGwajeCd}
 					 and USER_ID = #{item.userId}
-					 and SODAE_CD = #{item.sodaeCd}
+					 and SODAE_CD = #{item.sodaeCd};
 			</if>
 		</foreach>
 	</update>
@@ -274,6 +301,7 @@
 		 where NYEONDO = #{nyeondo}
 		 and GWAJEONG_GB = #{gwajeongGb}
 		 and CHASU = #{chasu}
+		 and JUNGDAE_CD = #{jungdaeCd}
 		 and GWAMOK_CD = #{gwamokCd}
 		 and GWAJE_CD = #{gwajeCd}
 		 and SEBU_GWAJE_CD = #{sebuGwajeCd}
@@ -289,6 +317,7 @@
 		   and NYEONDO = #{s_year}
 		   and GWAJEONG_GB = #{s_gwajeongGb}
 		   and CHASU = #{s_hunryeonChasu}
+		   and JUNGDAE_CD = #{s_jungdaeGb}
 	</select>
 	
 	<!-- 복사 과정, 과제 존재하는지 체크 -->
@@ -299,6 +328,7 @@
 		   and NYEONDO = #{c_year}
 		   and GWAJEONG_GB = #{c_gwajeongGb}
 		   and CHASU = #{c_hunryeonChasu}
+		   and JUNGDAE_CD = #{c_jungdaeGb}
 	</select>
 	
 	<!-- 과제 복사 삭제  -->
@@ -308,7 +338,8 @@
 		 where 1=1
 		   and NYEONDO = #{c_year}
 		   and GWAJEONG_GB = #{c_gwajeongGb}
-		   and CHASU = #{c_hunryeonChasu};
+		   and CHASU = #{c_hunryeonChasu}
+		   and JUNGDAE_CD = #{c_jungdaeGb};
 		 
 	</delete>
 	
@@ -320,6 +351,7 @@
 		    NYEONDO,
 			GWAJEONG_GB,
 			CHASU,
+			JUNGDAE_CD,
 			GWAMOK_CD,
 			GWAJE_CD,
 			SEBU_GWAJE_CD,
@@ -338,6 +370,7 @@
 		select  #{c_year},
 				#{c_gwajeongGb},
 				#{c_hunryeonChasu},
+				#{c_jungdaeGb},
 				GWAMOK_CD,
 				GWAJE_CD,
 				SEBU_GWAJE_CD,
@@ -357,5 +390,6 @@
 		and NYEONDO = #{s_year}
 	    and GWAJEONG_GB = #{s_gwajeongGb}
 	    and CHASU = #{s_hunryeonChasu}
+	    and JUNGDAE_CD = #{s_jungdaeGb};
 	</update>
 </mapper>

@@ -41,10 +41,13 @@
 					<select class="form-select form-select-sm" name="s_gwajeongGb" id="s_gwajeongGb" title="과정구분 선택"></select>
 				</div>
 				<div class="col-sm-auto">
-					<select class="form-select form-select-sm" name="s_hunryeonGb" id="s_hunryeonGb" title="훈련구분 선택"></select>
+					<select class="form-select form-select-sm" name="s_hunryeonChasu" id="s_hunryeonChasu" title="기수 선택"></select>
 				</div>
 				<div class="col-sm-auto">
-					<select class="form-select form-select-sm" name="s_hunryeonChasu" id="s_hunryeonChasu" title="기수 선택"></select>
+					<select class="form-select form-select-sm" name="s_hunryeonGb" id="s_hunryeonGb" title="교육대 선택"></select>
+				</div>
+				<div class="col-sm-auto">
+					<select class="form-select form-select-sm" name="s_jungdaeGb" id="s_jungdaeGb" title="중대 선택"></select>
 				</div>
 				<div class="col-sm-auto">
 					<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnSelect01"><i class="bx bx-search"></i>조회</button>
@@ -77,7 +80,7 @@
 					<div class="row align-items-center mb-2">
 						<div class="col-sm-6 d-flex">
 							<div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
-							<div class="ms-1">대대별 담당교관</div>
+							<div class="ms-1">중대별 담당교관</div>
 						</div>
 						<div class="col-sm-6 text-end">
 							<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnAdd02"><i class="bx bx-plus"></i>행추가</button>
@@ -131,7 +134,16 @@ $(document).ready(function() {
     $('#assessmentInstructorMng').find('#s_hunryeonGb').setCommonCodeList({
 	     daeCd       : 'EE020'
 	    ,sayongYn	 : 'Y'
-	    ,optionLabel : "훈련구분 선택"
+	    ,optionLabel : "교육대 선택"
+    	,callbackFunc : function() {
+	    	// 중대 조회
+		    $('#assessmentInstructorMng').find('#s_jungdaeGb').setCommonCodeList({
+		    	daeCd       : 'EE160'
+	    	    ,sayongYn	 : 'Y'
+    	    	,item01      : $('#assessmentInstructorMng').find("#s_hunryeonGb").val()
+	    	    ,optionLabel : "중대 선택"
+			});
+   		}
 	});
 
 	//---------------------------------------------------
@@ -171,7 +183,16 @@ $(document).ready(function() {
 	        ,optionLabel : "기수 선택"
 		});
 	});
-	
+	// 검색조건: 교육대 변경
+	$('#assessmentInstructorMng').find("#s_hunryeonGb").on("change", function(e) {
+		// 중대 select 설정
+	    $('#assessmentInstructorMng').find('#s_jungdaeGb').setCommonCodeList({
+	    	daeCd       : 'EE160'
+    	    ,sayongYn	 : 'Y'
+   	    	,item01      : $('#assessmentInstructorMng').find("#s_hunryeonGb").val()
+    	    ,optionLabel : "중대 선택"
+		});
+	});
 	// 조회
 	$('#assessmentInstructorMng').find("#btnSelect01").on("click", function() {
 		assessmentInstructorMng.selectList01();
@@ -349,7 +370,7 @@ var assessmentInstructorMng = {
 			  	{id: "sebuGwajeCd"	,name: "세부과제코드"	,field: "sebuGwajeCd"	,minWidth: 100	,hidden: true},
 			  	{id: "gyegeupCd"	,name: "계급코드"		,field: "gyegeupCd"		,minWidth: 100	,hidden: true},
 			  	{id: "damdangGb"	,name: "담당구분"		,field: "damdangGb"		,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false	,editor: SelectEditor		,formatter: SelectFormatter	,dataSource: assessmentInstructorMng.damdangGbList	},
-			  	{id: "sodaeCd"		,name: "교육대대"		,field: "sodaeCd"		,minWidth:  80	,cssClass: ""			,resizable: true	,sortable: false	,editor: SelectEditor		,formatter: SelectFormatter	,dataSource: assessmentInstructorMng.sodaeCdList	},
+			  	{id: "sodaeCd"		,name: "교육대"		,field: "sodaeCd"		,minWidth:  80	,cssClass: ""			,resizable: true	,sortable: false	,editor: SelectEditor		,formatter: SelectFormatter	,dataSource: assessmentInstructorMng.sodaeCdList	},
 			  	{id: "userId"		,name: "교관번호"		,field: "userId"		,minWidth: 	60	,cssClass: "text-center",resizable: false	,sortable: false	,editor: Slick.Editors.Text	},
 			  	{id: "btnSearchUser",name: "검색"			,field: "btnSearchUser"	,maxWidth: 	60	,cssClass: "text-center",resizable: false	,sortable: false								,formatter: Slick.Formatters.ButtonSearch},
 			  	{id: "userNm"		,name: "성명"			,field: "userNm"		,minWidth:  60	,cssClass: "text-center",resizable: true	,sortable: false},
@@ -510,6 +531,7 @@ var assessmentInstructorMng = {
 						s_year			: $('#assessmentInstructorMng').find("#s_year").val(),
 						s_gwajeongGb	: $('#assessmentInstructorMng').find("#s_gwajeongGb").val(),
 						s_hunryeonChasu	: $('#assessmentInstructorMng').find("#s_hunryeonChasu").val(),
+						s_jungdaeGb		: $('#assessmentInstructorMng').find("#s_jungdaeGb").val(),
 						adminYn			: "${LoginUserVO.assessmentAdminYn}",
 						userId			: "${LoginUserVO.userId}",
 					},
@@ -587,6 +609,7 @@ var assessmentInstructorMng = {
 					nyeondo			: assessmentInstructorMng.grid01.data.items[activeRow01].nyeondo,		// 연도
 					gwajeongGb		: assessmentInstructorMng.grid01.data.items[activeRow01].gwajeongGb,	// 과정구분
 					chasu			: assessmentInstructorMng.grid01.data.items[activeRow01].chasu,			// 차수
+					jungdaeCd		: assessmentInstructorMng.grid01.data.items[activeRow01].jungdaeCd,			// 차수
 					gwamokCd		: assessmentInstructorMng.grid01.data.items[activeRow01].gwamokCd,		// 과목코드
 					gwajeCd			: assessmentInstructorMng.grid01.data.items[activeRow01].gwajeCd,		// 과제코드
 					sebuGwajeCd		: assessmentInstructorMng.grid01.data.items[activeRow01].sebuGwajeCd,	// 세부과제코드
@@ -765,6 +788,8 @@ var assessmentInstructorMng = {
 		        g_year: $("#assessmentInstructorMng").find("#s_year").val(),
 		        g_gwajeongGb: $("#assessmentInstructorMng").find("#s_gwajeongGb").val(),
 		        g_hunryeonChasu: $("#assessmentInstructorMng").find("#s_hunryeonChasu").val(),
+		        g_hunryeonGb: $("#assessmentInstructorMng").find("#s_hunryeonGb").val(),
+		        g_jungdaeGb: $("#assessmentInstructorMng").find("#s_jungdaeGb").val(),
 		    });
 		
 		    await openModalPopup("copyInstructorMngModal");
