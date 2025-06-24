@@ -38,10 +38,13 @@
 					<select class="form-select form-select-sm" name="s_gwajeongGb" id="s_gwajeongGb" title="과정구분 선택"></select>
 				</div>
 				<div class="col-sm-auto">
-					<select class="form-select form-select-sm" name="s_hunryeonGb" id="s_hunryeonGb" title="훈련구분 선택"></select>
+					<select class="form-select form-select-sm" name="s_hunryeonChasu" id="s_hunryeonChasu" title="기수 선택"></select>
 				</div>
 				<div class="col-sm-auto">
-					<select class="form-select form-select-sm" name="s_hunryeonChasu" id="s_hunryeonChasu" title="기수 선택"></select>
+					<select class="form-select form-select-sm" name="s_hunryeonGb" id="s_hunryeonGb" title="교육대 선택"></select>
+				</div>
+				<div class="col-sm-auto">
+					<select class="form-select form-select-sm" name="s_jungdaeGb" id="s_jungdaeGb" title="중대 선택"></select>
 				</div>
 				<!--<div class="col-sm-auto">
 					<select class="form-select form-select-sm" name="s_hakgundanCd" id="s_hakgundanCd" title="학군단 선택"></select>
@@ -126,7 +129,16 @@ $(document).ready(function() {
     $('#assessmentTraineeMng').find('#s_hunryeonGb').setCommonCodeList({
 	     daeCd       : 'EE020'
 	    ,sayongYn	 : 'Y'
-	    ,optionLabel : "훈련구분 선택"
+	    ,optionLabel : "교육대 선택"
+    	,callbackFunc : function() {
+	    	// 중대 조회
+		    $('#assessmentTraineeMng').find('#s_jungdaeGb').setCommonCodeList({
+		    	daeCd       : 'EE160'
+	    	    ,sayongYn	 : 'Y'
+    	    	,item01      : $('#assessmentTraineeMng').find("#s_hunryeonGb").val()
+	    	    ,optionLabel : "중대 선택"
+			});
+   		}
 	});
 	// 학군단 셀렉트 박스 설정
     //$('#assessmentTraineeMng').find('#s_hakgundanCd').setCommonCodeList({
@@ -177,7 +189,15 @@ $(document).ready(function() {
 	        ,optionLabel : "기수 선택"
 		});
 	});
-
+	$('#assessmentTraineeMng').find("#s_hunryeonGb").on("change", function(e) {
+		// 중대 select 설정
+	    $('#assessmentTraineeMng').find('#s_jungdaeGb').setCommonCodeList({
+	    	daeCd       : 'EE160'
+    	    ,sayongYn	 : 'Y'
+   	    	,item01      : $('#assessmentTraineeMng').find("#s_hunryeonGb").val()
+    	    ,optionLabel : "중대 선택"
+		});
+	});
 	// 조회
 	$('#assessmentTraineeMng').find("#btnSelect01").on("click", function() {
 		assessmentTraineeMng.selectList01();
@@ -521,6 +541,7 @@ var assessmentTraineeMng = {
 						s_gwajeongGb	: $('#assessmentTraineeMng').find("#s_gwajeongGb").val(),
 						s_hunryeonChasu	: $('#assessmentTraineeMng').find("#s_hunryeonChasu").val(),
 						s_hakgundanCd	: $('#assessmentTraineeMng').find("#s_hakgundanCd").val(),
+						s_jungdaeGb		: $('#assessmentTraineeMng').find("#s_jungdaeGb").val(),
 						adminYn			: "${LoginUserVO.assessmentAdminYn}",
 						userId			: "${LoginUserVO.userId}",
 					},
@@ -554,10 +575,11 @@ var assessmentTraineeMng = {
 		selectList02 : function(item) {
 			var param = {
 					...item,
-					s_year        : $('#assessmentTraineeMng').find("#s_year").val(),
-					s_gwajeongGb  : $('#assessmentTraineeMng').find("#s_gwajeongGb").val(),
+					s_year        	: $('#assessmentTraineeMng').find("#s_year").val(),
+					s_gwajeongGb  	: $('#assessmentTraineeMng').find("#s_gwajeongGb").val(),
 					s_hunryeonChasu : $('#assessmentTraineeMng').find("#s_hunryeonChasu").val(),
-					s_hakgundanCd : $('#assessmentTraineeMng').find("#s_hakgundanCd").val()
+					s_hakgundanCd 	: $('#assessmentTraineeMng').find("#s_hakgundanCd").val(),
+					s_jungdaeGb		: $('#assessmentTraineeMng').find("#s_jungdaeGb").val()
 				};
 			
 			var ajaxOption = {
@@ -601,6 +623,7 @@ var assessmentTraineeMng = {
 						s_year			: $('#assessmentTraineeMng').find("#s_year").val(),
 						s_gwajeongGb	: $('#assessmentTraineeMng').find("#s_gwajeongGb").val(),
 						s_hunryeonChasu	: $('#assessmentTraineeMng').find("#s_hunryeonChasu").val(),
+						s_jungdaeGb		: $('#assessmentTraineeMng').find("#s_jungdaeGb").val(),
 						adminYn			: "${LoginUserVO.assessmentAdminYn}",
 						userId			: "${LoginUserVO.userId}",
 					},

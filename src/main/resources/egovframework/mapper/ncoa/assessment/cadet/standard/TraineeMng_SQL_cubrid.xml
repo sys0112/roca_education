@@ -26,10 +26,12 @@
 				   	  where Z.NYEONDO = A.NYEONDO
 				   	    and Z.GWAJEONG_GB = A.GWAJEONG_GB
 				   	    and Z.CHASU = A.CHASU
+				   	    and Z.JUNGDAE_CD = A.JUNGDAE_CD
 				   	    and Z.GWAMOK_CD = A.GWAMOK_CD
 				   	    and Z.NYEONDO = Z1.NYEONDO
 				   	    and Z.GWAJEONG_GB = Z1.GWAJEONG_GB
 				   	    and Z.CHASU = Z1.CHASU
+				   	    and Z.JUNGDAE_CD = Z1.JUNGDAE_CD
 				   	    and Z.HAKBEON = Z1.HAKBEON
 				   	    <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hakgundanCd)">
 							and Z1.HAKGUNDAN_CD = #{s_hakgundanCd}
@@ -46,6 +48,9 @@
 				<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
 					and A.CHASU = #{s_hunryeonChasu}
 				</if>
+				<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jungdaeGb)">
+					and A.JUNGDAE_CD = #{s_jungdaeGb}
+				</if>
 			       and nvl(B.JEOMGEOM_YN, 'Y') = 'Y'
 			    union all
 			    select 2 as GB
@@ -56,18 +61,20 @@
 					   	  where Z.NYEONDO = A.NYEONDO
 					   	    and Z.GWAJEONG_GB = A.GWAJEONG_GB
 					   	    and Z.CHASU = A.CHASU
+					   	    and Z.JUNGDAE_CD = A.JUNGDAE_CD
 					   	    and Z.GWAMOK_CD = A.GWAMOK_CD
 					   	    and Z.GWAJE_CD = A.GWAJE_CD
 					   	    and Z.NYEONDO = Z1.NYEONDO
 					   	    and Z.GWAJEONG_GB = Z1.GWAJEONG_GB
 					   	    and Z.CHASU = Z1.CHASU
+					   	    and Z.JUNGDAE_CD = Z1.JUNGDAE_CD
 					   	    and Z.HAKBEON = Z1.HAKBEON
 					   	    <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hakgundanCd)">
 								and Z1.HAKGUNDAN_CD = #{s_hakgundanCd}
 							</if>
 					   	    ) as S_INWON
 			      from AA_GWAJE_M A
-			            join AA_GAESEOLGWAMOK_M B on A.NYEONDO = B.NYEONDO and A.GWAJEONG_GB = B.GWAJEONG_GB and A.CHASU = B.CHASU and A.GWAMOK_CD = B.GWAMOK_CD
+			            join AA_GAESEOLGWAMOK_M B on A.NYEONDO = B.NYEONDO and A.GWAJEONG_GB = B.GWAJEONG_GB and A.CHASU = B.CHASU and A.JUNGDAE_CD = B.JUNGDAE_CD and A.GWAMOK_CD = B.GWAMOK_CD
 			     where 1 = 1
 			      	<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
 						and A.NYEONDO = #{s_year}
@@ -78,6 +85,9 @@
 					<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
 						and A.CHASU = #{s_hunryeonChasu}
 					</if>
+					<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jungdaeGb)">
+						and A.JUNGDAE_CD = #{s_jungdaeGb}
+					</if>
 			    union all
 			    select 3 as GB
 			           ,A.GWAMOK_CD || A.GWAJE_CD || A.SEBU_GWAJE_CD as GWAMOK_CD
@@ -87,20 +97,22 @@
 					   	  where Z.NYEONDO = A.NYEONDO
 					   	    and Z.GWAJEONG_GB = A.GWAJEONG_GB
 					   	    and Z.CHASU = A.CHASU
+					   	    and Z.JUNGDAE_CD = A.JUNGDAE_CD
 					   	    and Z.GWAMOK_CD = A.GWAMOK_CD
 					   	    and Z.GWAJE_CD = A.GWAJE_CD
 					   	    and Z.SEBU_GWAJE_CD = A.SEBU_GWAJE_CD
 					   	    and Z.NYEONDO = Z1.NYEONDO
 					   	    and Z.GWAJEONG_GB = Z1.GWAJEONG_GB
 					   	    and Z.CHASU = Z1.CHASU
+					   	    and Z.JUNGDAE_CD = Z1.JUNGDAE_CD
 					   	    and Z.HAKBEON = Z1.HAKBEON
 					   	    <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hakgundanCd)">
 								and Z1.HAKGUNDAN_CD = #{s_hakgundanCd}
 							</if>
 					   	    ) as S_INWON
 			      from AA_SEBUGWAJE_M A
-			            join AA_GWAJE_M B on A.NYEONDO = B.NYEONDO and A.GWAJEONG_GB = B.GWAJEONG_GB and A.CHASU = B.CHASU and A.GWAMOK_CD = B.GWAMOK_CD and A.GWAJE_CD = B.GWAJE_CD
-			            join AA_GAESEOLGWAMOK_M C on A.NYEONDO = C.NYEONDO and A.GWAJEONG_GB = C.GWAJEONG_GB and A.CHASU = C.CHASU and A.GWAMOK_CD = C.GWAMOK_CD
+			            join AA_GWAJE_M B on A.NYEONDO = B.NYEONDO and A.GWAJEONG_GB = B.GWAJEONG_GB and A.CHASU = B.CHASU and A.JUNGDAE_CD = B.JUNGDAE_CD and A.GWAMOK_CD = B.GWAMOK_CD and A.GWAJE_CD = B.GWAJE_CD
+			            join AA_GAESEOLGWAMOK_M C on A.NYEONDO = C.NYEONDO and A.GWAJEONG_GB = C.GWAJEONG_GB and A.CHASU = C.CHASU and A.JUNGDAE_CD = C.JUNGDAE_CD and A.GWAMOK_CD = C.GWAMOK_CD
 			     where 1 = 1
 			     	<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
 						and A.NYEONDO = #{s_year}
@@ -110,6 +122,9 @@
 					</if>
 					<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
 						and A.CHASU = #{s_hunryeonChasu}
+					</if>
+					<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jungdaeGb)">
+						and A.JUNGDAE_CD = #{s_jungdaeGb}
 					</if>
 			       ) A,
 			   (select count(*) as T_INWON
@@ -124,6 +139,9 @@
 					<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
 						and A.CHASU = #{s_hunryeonChasu}
 					</if>
+					<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jungdaeGb)">
+						and A.JUNGDAE_CD = #{s_jungdaeGb}
+					</if>
 			       and A.DS_IPGYO_YN = 'Y'
 			       and A.WITAK_YN = 'N') as B
 		 where 1 = 1
@@ -135,6 +153,7 @@
 		select distinct A.NYEONDO
 		      ,A.GWAJEONG_GB
 		      ,A.CHASU
+		      ,A.JUNGDAE_CD
 		      ,case when #{gb} = '3' then A.GWAMOK_CD else '' end as GWAMOK_CD
 		      ,case when #{gb} = '3' then A.GWAJE_CD else '' end as GWAJE_CD
 		      ,case when #{gb} = '3' then A.SEBU_GWAJE_CD else '' end as SEBU_GWAJE_CD
@@ -149,7 +168,7 @@
 		      ,C.IPGYO_SANGTAE
 		  from AA_SUGANG_M A
 		       left outer join DC_HAKJEOK_M B on A.HAKBEON = B.HAKBEON
-		       left outer join AA_HUNRYEON_DAESANG_M C on A.NYEONDO = C.NYEONDO and A.GWAJEONG_GB = C.GWAJEONG_GB and A.CHASU = C.CHASU and A.HAKBEON = C.HAKBEON
+		       left outer join AA_HUNRYEON_DAESANG_M C on A.NYEONDO = C.NYEONDO and A.GWAJEONG_GB = C.GWAJEONG_GB and A.CHASU = C.CHASU and A.JUNGDAE_CD = C.JUNGDAE_CD and A.HAKBEON = C.HAKBEON
 		       left outer join RA_HAKGUNDAN_M D on C.HAKGUNDAN_CD = D.HAKGUNDAN_CD
 		 where 1 = 1
 		    <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
@@ -160,6 +179,9 @@
 			</if>
 			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
 				and A.CHASU = #{s_hunryeonChasu}
+			</if>
+			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jungdaeGb)">
+				and A.JUNGDAE_CD = #{s_jungdaeGb}
 			</if>
 		    <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hakgundanCd)">
 				and C.HAKGUNDAN_CD = #{s_hakgundanCd}
@@ -173,7 +195,7 @@
 	<insert id="createSugangIsu" parameterType="map">
 			insert into AA_SUGANG_M
 			(
-			    NYEONDO, GWAJEONG_GB, CHASU,
+			    NYEONDO, GWAJEONG_GB, CHASU, JUNGDAE_CD,
 			    GWAMOK_CD, GWAJE_CD, SEBU_GWAJE_CD, HAKBEON,
 			    UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
 			    INPUT_ID, INPUT_DT, HWAKJEONG_YN, LAST_HWAKJEONG_YN
@@ -181,6 +203,7 @@
 			select A.NYEONDO
 			      ,A.GWAJEONG_GB
 			      ,A.CHASU
+			      ,A.JUNGDAE_CD
 			      ,B.GWAMOK_CD
 			      ,B.GWAJE_CD
 			      ,B.SEBU_GWAJE_CD
@@ -194,8 +217,8 @@
 			      ,'N' as HWAKJEONG_YN
 			      ,'N' as LAST_HWAKJEONG_YN
 			  from AA_HUNRYEON_DAESANG_M A
-			       join AA_SEBUGWAJE_M B on A.NYEONDO = B.NYEONDO and A.GWAJEONG_GB = B.GWAJEONG_GB and A.CHASU = B.CHASU
-			       join AA_GAESEOLGWAMOK_M C on A.NYEONDO = C.NYEONDO and A.GWAJEONG_GB = C.GWAJEONG_GB and A.CHASU = C.CHASU and B.GWAMOK_CD = C.GWAMOK_CD
+			       join AA_SEBUGWAJE_M B on A.NYEONDO = B.NYEONDO and A.GWAJEONG_GB = B.GWAJEONG_GB and A.CHASU = B.CHASU and A.JUNGDAE_CD = B.JUNGDAE_CD
+			       join AA_GAESEOLGWAMOK_M C on A.NYEONDO = C.NYEONDO and A.GWAJEONG_GB = C.GWAJEONG_GB and A.CHASU = C.CHASU and A.JUNGDAE_CD = C.JUNGDAE_CD and B.GWAMOK_CD = C.GWAMOK_CD
 			 where 1 = 1
 				<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
 					and A.NYEONDO = #{s_year}
@@ -206,11 +229,15 @@
 				<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
 					and A.CHASU = #{s_hunryeonChasu}
 				</if>
+				<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jungdaeGb)">
+					and A.JUNGDAE_CD = #{s_jungdaeGb}
+				</if>
 			   and not exists (select *
 			                     from AA_SUGANG_M Z
 			                    where Z.NYEONDO = A.NYEONDO
 			                      and Z.GWAJEONG_GB = A.GWAJEONG_GB
 			                      and Z.CHASU = A.CHASU
+			                      and Z.JUNGDAE_CD = A.JUNGDAE_CD
 			                      and Z.GWAMOK_CD = B.GWAMOK_CD
 			                      and Z.GWAJE_CD = B.GWAJE_CD
 			                      and Z.SEBU_GWAJE_CD = B.SEBU_GWAJE_CD
@@ -221,7 +248,7 @@
 			   
 			   insert into AA_SUGANG_M
 		(
-		    NYEONDO, GWAJEONG_GB, CHASU,
+		    NYEONDO, GWAJEONG_GB, CHASU, JUNGDAE_CD,
 		    GWAMOK_CD, GWAJE_CD, SEBU_GWAJE_CD, HAKBEON,
 		    UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
 		    INPUT_ID, INPUT_DT, HWAKJEONG_YN, LAST_HWAKJEONG_YN
@@ -229,6 +256,7 @@
 		select A.NYEONDO
 		      ,A.GWAJEONG_GB
 		      ,A.CHASU
+		      ,A.JUNGDAE_CD
 		      ,B.GWAMOK_CD
 		      ,B.GWAJE_CD
 		      ,B.SEBU_GWAJE_CD
@@ -242,8 +270,8 @@
 		      ,'N' as HWAKJEONG_YN
 		      ,'N' as LAST_HWAKJEONG_YN
 		  from AA_HUNRYEON_DAESANG_M A
-		       join AA_SEBUGWAJE_M B on A.NYEONDO = B.NYEONDO and A.GWAJEONG_GB = B.GWAJEONG_GB and A.CHASU = B.CHASU
-		       join AA_GAESEOLGWAMOK_M C on A.NYEONDO = C.NYEONDO and A.GWAJEONG_GB = C.GWAJEONG_GB and A.CHASU = C.CHASU and B.GWAMOK_CD = C.GWAMOK_CD
+		       join AA_SEBUGWAJE_M B on A.NYEONDO = B.NYEONDO and A.GWAJEONG_GB = B.GWAJEONG_GB and A.CHASU = B.CHASU and A.JUNGDAE_CD = B.JUNGDAE_CD
+		       join AA_GAESEOLGWAMOK_M C on A.NYEONDO = C.NYEONDO and A.GWAJEONG_GB = C.GWAJEONG_GB and A.CHASU = C.CHASU and A.JUNGDAE_CD = C.JUNGDAE_CD and B.GWAMOK_CD = C.GWAMOK_CD
 		 where 1 = 1
 		    <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
 				and A.NYEONDO = #{s_year}
@@ -254,11 +282,15 @@
 			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
 				and A.CHASU = #{s_hunryeonChasu}
 			</if>
+			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jungdaeGb)">
+				and A.JUNGDAE_CD = #{s_jungdaeGb}
+			</if>
 		   and exists (select *
 		   				 from AA_GWAMOK_ISU_M Z
 		                    where Z.NYEONDO = A.NYEONDO
 		                      and Z.GWAJEONG_GB = A.GWAJEONG_GB
 		                      and Z.CHASU = A.CHASU
+		                      and Z.JUNGDAE_CD = A.JUNGDAE_CD
 		                      and Z.GWAMOK_CD = B.GWAMOK_CD
 		                      and Z.HAKBEON = A.HAKBEON)
 		   and not exists (select *
@@ -266,6 +298,7 @@
 		                    where Z.NYEONDO = A.NYEONDO
 		                      and Z.GWAJEONG_GB = A.GWAJEONG_GB
 		                      and Z.CHASU = A.CHASU
+		                      and Z.JUNGDAE_CD = A.JUNGDAE_CD
 		                      and Z.GWAMOK_CD = B.GWAMOK_CD
 		                      and Z.GWAJE_CD = B.GWAJE_CD
 		                      and Z.SEBU_GWAJE_CD = B.SEBU_GWAJE_CD
@@ -277,7 +310,7 @@
 	<insert id="createSugang" parameterType="map">
 	   insert into AA_SUGANG_M
 		(
-		    NYEONDO, GWAJEONG_GB, CHASU,
+		    NYEONDO, GWAJEONG_GB, CHASU, JUNGDAE_CD,
 		    GWAMOK_CD, GWAJE_CD, SEBU_GWAJE_CD, HAKBEON,
 		    UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
 		    INPUT_ID, INPUT_DT, HWAKJEONG_YN, LAST_HWAKJEONG_YN
@@ -285,6 +318,7 @@
 		select A.NYEONDO
 		      ,A.GWAJEONG_GB
 		      ,A.CHASU
+		      ,A.JUNGDAE_CD
 		      ,B.GWAMOK_CD
 		      ,B.GWAJE_CD
 		      ,B.SEBU_GWAJE_CD
@@ -298,8 +332,8 @@
 		      ,'N' as HWAKJEONG_YN
 		      ,'N' as LAST_HWAKJEONG_YN
 		  from AA_HUNRYEON_DAESANG_M A
-		       join AA_SEBUGWAJE_M B on A.NYEONDO = B.NYEONDO and A.GWAJEONG_GB = B.GWAJEONG_GB and A.CHASU = B.CHASU
-		       join AA_GAESEOLGWAMOK_M C on A.NYEONDO = C.NYEONDO and A.GWAJEONG_GB = C.GWAJEONG_GB and A.CHASU = C.CHASU and B.GWAMOK_CD = C.GWAMOK_CD
+		       join AA_SEBUGWAJE_M B on A.NYEONDO = B.NYEONDO and A.GWAJEONG_GB = B.GWAJEONG_GB and A.CHASU = B.CHASU and A.JUNGDAE_CD = B.JUNGDAE_CD
+		       join AA_GAESEOLGWAMOK_M C on A.NYEONDO = C.NYEONDO and A.GWAJEONG_GB = C.GWAJEONG_GB and A.CHASU = C.CHASU and A.JUNGDAE_CD = C.JUNGDAE_CD and B.GWAMOK_CD = C.GWAMOK_CD
 		 where 1 = 1
 		    <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
 				and A.NYEONDO = #{s_year}
@@ -310,11 +344,15 @@
 			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
 				and A.CHASU = #{s_hunryeonChasu}
 			</if>
+			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jungdaeGb)">
+				and A.JUNGDAE_CD = #{s_jungdaeGb}
+			</if>
 		   and exists (select *
 		   				 from AA_GWAMOK_ISU_M Z
 		                    where Z.NYEONDO = A.NYEONDO
 		                      and Z.GWAJEONG_GB = A.GWAJEONG_GB
 		                      and Z.CHASU = A.CHASU
+		                      and Z.JUNGDAE_CD = A.JUNGDAE_CD
 		                      and Z.GWAMOK_CD = B.GWAMOK_CD
 		                      and Z.HAKBEON = A.HAKBEON)
 		   and not exists (select *
@@ -322,6 +360,7 @@
 		                    where Z.NYEONDO = A.NYEONDO
 		                      and Z.GWAJEONG_GB = A.GWAJEONG_GB
 		                      and Z.CHASU = A.CHASU
+		                      and Z.JUNGDAE_CD = A.JUNGDAE_CD
 		                      and Z.GWAMOK_CD = B.GWAMOK_CD
 		                      and Z.GWAJE_CD = B.GWAJE_CD
 		                      and Z.SEBU_GWAJE_CD = B.SEBU_GWAJE_CD
@@ -345,6 +384,9 @@
 		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
 			and A.CHASU = #{s_hunryeonChasu}
 		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jungdaeGb)">
+			and A.JUNGDAE_CD = #{s_jungdaeGb}
+		</if>
 		 and A.GWAMOK_CD not in (select GWAMOK_CD
 	   							 from AA_GAESEOLGWAMOK_M
 	   							<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
@@ -355,6 +397,9 @@
 								</if>
 								<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
 									and CHASU = #{s_hunryeonChasu}
+								</if>
+								<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jungdaeGb)">
+									and JUNGDAE_CD = #{s_jungdaeGb}
 								</if>);
 		 
 		 <!--개설과목에 없을 경우 삭제처리-->
@@ -369,11 +414,15 @@
 		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
 			and A.CHASU = #{s_hunryeonChasu}
 		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jungdaeGb)">
+			and A.JUNGDAE_CD = #{s_jungdaeGb}
+		</if>
 		 and not exists (select *
 	   					 from AA_SEBUGWAJE_M Z
 	   					where Z.NYEONDO = A.NYEONDO
 	   					  and Z.GWAJEONG_GB = A.GWAJEONG_GB
 	   					  and Z.CHASU = A.CHASU
+	   					  and Z.JUNGDAE_CD = A.JUNGDAE_CD
 	   					  and Z.GWAMOK_CD = A.GWAMOK_CD
 	   					  and Z.GWAJE_CD = A.GWAJE_CD
 	   					  and Z.SEBU_GWAJE_CD = A.SEBU_GWAJE_CD);
