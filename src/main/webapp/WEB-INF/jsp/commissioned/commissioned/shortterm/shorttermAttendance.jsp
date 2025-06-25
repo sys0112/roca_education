@@ -55,23 +55,24 @@
 	</div>
 	<!-- 일괄적용 탭 -->
 	<div class="card mb-1">
-		<div class="card-body d-flex flex-row gap-5" style="padding: 8px;">
+		<div class="card-body d-flex flex-row gap-3" style="padding: 8px;">
 			<div class="ms-1 d-flex align-items-center" style="white-space: nowrap; min-width: 150px;">출석통지서 정보 일괄적용</div>
 			<!--출석일시-->
-			<div class="d-flex flex-row col-2 gap-2">
-				<div class="d-flex align-items-center" style="white-space: nowrap; min-width: 80px;">출석일시</div>
+			<div class="d-flex flex-row col-2">
+				<div class="d-flex align-items-center" style="white-space: nowrap; min-width: 60px;">출석일시</div>
 				<div class="input-group input-group-sm d-flex flex-a-c">
 					<input type="text" class="form-control form-control-sm flatpickr date-num text-center" name="i_tonjiseo_chulseok_dt" id="i_tonjiseo_chulseok_dt" title="출석일시">
+					<input type="text" class="form-control form-control-sm flatpickr time-num text-center" name="i_tonjiseo_chulseok_time" id="i_tonjiseo_chulseok_time" title="출석시간" placeholder="시간" value="00:00">
 				</div>
 			</div>
 			<!--출석장소-->
-			<div class="d-flex flex-row col-2 gap-2">
-				<div class="d-flex align-items-center" style="white-space: nowrap; min-width: 80px;">출석장소</div>
+			<div class="d-flex flex-row col-2">
+				<div class="d-flex align-items-center" style="white-space: nowrap; min-width: 60px;">출석장소</div>
 				<input type="text" class="form-control form-control-sm" name="i_tonjiseo_chulseok_jangso" id="i_tonjiseo_chulseok_jangso" placeholder="출석장소" title="출석장소">
 			</div>
 			<!--복장-->
-			<div class="d-flex flex-row col-2 gap-2">
-				<div class="d-flex align-items-center" style="white-space: nowrap; min-width: 60px;">복장</div>
+			<div class="d-flex flex-row col-2">
+				<div class="d-flex align-items-center" style="white-space: nowrap; min-width: 40px;">복장</div>
 				<input type="text" class="form-control form-control-sm" name="i_tonjiseo_chulseok_bokjang" id="i_tonjiseo_chulseok_bokjang" value="전투복" placeholder="전투복" title="전투복" readonly>
 			</div>
 			<!--일괄적용 버튼-->
@@ -261,8 +262,27 @@ $(document).ready(function() {
 	//---------------------------------------------------
 	setInputFormat();
 
-	flatpickr($('#commissionedShorttermAttendance').find('.flatpickr'), {dateFormat: "Y-m-d", allowInput: true}); 
-	$('#commissionedShorttermAttendance').find('#i_tonjiseo_chulseok_dt').val("${fn:substring(SYSDATE, 0, 8)}01");
+	//---------------------------------------------------
+	// flatpickr 설정
+	//---------------------------------------------------
+    // 날짜 선택기
+    flatpickr($('#commissionedShorttermAttendance').find('.date-num'), {dateFormat: "Y-m-d", allowInput: true}); 
+    
+    // 시간 선택기
+    flatpickr($('#commissionedShorttermAttendance').find('.time-num'), {
+        enableTime: true,
+        noCalendar: true,
+        dateFormat: "H:i",
+        time_24hr: true,
+        minuteIncrement: 1,
+        allowInput: true
+    });
+
+	//---------------------------------------------------
+	// 검색조건 초기값 설정
+	//---------------------------------------------------
+    $('#commissionedShorttermAttendance').find('#i_tonjiseo_chulseok_dt').val("${SYSDATE}");
+
 	//---------------------------------------------------
 	// 검색조건 SelectBox 설정
 	//---------------------------------------------------
