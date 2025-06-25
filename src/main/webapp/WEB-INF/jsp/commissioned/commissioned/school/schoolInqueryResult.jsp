@@ -30,56 +30,57 @@
 	<!-- 검색 영역 -->
 	<div class="card mb-1">
 		<div class="card-body d-flex flex-row" style="padding: 8px;">
-			<!-- 검색 영역 -->
-			<div class="d-flex flex-row align-items-left gap-2">
-				<!-- 좌측 -->
-				<div class="d-flex flex-column gap-2 col-2">
-					<div class="d-flex gap-2">
-						<input type="number" size="4" maxlength="4" value="${SYSDATE.substring(0, 4)}" class="form-control form-control-sm text-center" name="s_year" id="s_year" title="연도 입력" />
+				<!-- 검색 영역 -->
+				<div class="d-flex flex-row align-items-left gap-2">
+					<!-- 좌측 -->
+					<div class="d-flex flex-column gap-2 col-2">
+						<div class="d-flex gap-2">
+							<input type="number" size="4" maxlength="4" value="${SYSDATE.substring(0, 4)}" class="form-control form-control-sm text-center" name="s_year" id="s_year" title="연도 입력" />
+						</div>
 					</div>
-				</div>
-				<!-- 중간 -->
-				<div class="d-flex flex-column gap-2 col-3">
-					<select class="form-select form-select-sm" name="s_gwajeongGb" id="s_gwajeongGb" title="과정구분 선택">
-					</select>
-					<select class="form-select form-select-sm" name="s_gwonyeokGb" id="s_gwonyeokGb" title="권역구분 선택">
-					</select>
-				</div>
-				<!-- 우측 -->
-				<div class="d-flex flex-column gap-2 col-5">
-					<div class="d-flex flex-row flex-fill gap-2">
-						<input type="text" class="form-control form-control-sm" name="s_sagwanNo" id="s_sagwanNo" placeholder="후보생 번호" title="후보생 번호">
-						<button type="button" class="btn btn-sm btn-outline-primary" id="s_btnSearchCadet">
-							<i class="bx bx-search"></i>
-						</button>
-						<input type="text" class="form-control form-control-sm" name="s_kname" id="s_kname" placeholder="후보생 이름" title="후보생 이름" readonly disabled tabindex="-1">
+					<!-- 중간 -->
+					<div class="d-flex flex-column gap-2 col-3">
+						<select class="form-select form-select-sm" name="s_gwajeongGb" id="s_gwajeongGb" title="과정구분 선택">
+						</select>
+						<select class="form-select form-select-sm" name="s_gwonyeokGb" id="s_gwonyeokGb" title="권역구분 선택">
+						</select>
 					</div>
-					<div class="col-4 d-flex gap-2">
-						<div class="col-md-auto">
-							<div class="d-flex align-items-center gap-2 flex-fill">
-							<label class="form-label mb-1">제출여부</label><br />
-							<div class="form-check form-check-inline">
-								<input class="form-check-input" type="radio" name="s_jechulYn" id="s_jechulYn_ALL"  value="" checked />
-								<label class="form-check-label" for="s_jechulYn_ALL">전체</label>
-							</div>
-							<div class="form-check form-check-inline">
-								<input class="form-check-input" type="radio" name="s_jechulYn" id="s_jechulYn_Y" value="Y" />
-								<label class="form-check-label" for="s_jechulYn_Y">제출</label>
-							</div>
-							<div class="form-check form-check-inline">
-								<input class="form-check-input" type="radio" name="s_jechulYn" id="s_jechulYn_N" value="N" />
-								<label class="form-check-label" for="s_jechulYn_N">미제출</label>
+					<!-- 우측 -->
+					<div class="d-flex flex-column gap-2 col-5">
+						<div class="d-flex flex-row flex-fill gap-2">
+							<input type="text" class="form-control form-control-sm" name="s_sagwanNo" id="s_sagwanNo" placeholder="후보생 번호" title="후보생 번호">
+							<button type="button" class="btn btn-sm btn-outline-primary" id="s_btnSearchCadet">
+								<i class="bx bx-search"></i>
+							</button>
+							<input type="text" class="form-control form-control-sm" name="s_kname" id="s_kname" placeholder="후보생 이름" title="후보생 이름" readonly disabled tabindex="-1">
+						</div>
+						<div class="col-4 d-flex gap-2">
+							<div class="col-md-auto">
+								<div class="d-flex align-items-center gap-2 flex-fill">
+								<label class="form-label mb-1">제출여부</label><br />
+								<div class="form-check form-check-inline">
+									<input class="form-check-input" type="radio" name="s_jechulYn" id="s_jechulYn_ALL"  value="" checked />
+									<label class="form-check-label" for="s_jechulYn_ALL">전체</label>
+								</div>
+								<div class="form-check form-check-inline">
+									<input class="form-check-input" type="radio" name="s_jechulYn" id="s_jechulYn_Y" value="Y" />
+									<label class="form-check-label" for="s_jechulYn_Y">제출</label>
+								</div>
+								<div class="form-check form-check-inline">
+									<input class="form-check-input" type="radio" name="s_jechulYn" id="s_jechulYn_N" value="N" />
+									<label class="form-check-label" for="s_jechulYn_N">미제출</label>
+								</div>
 							</div>
 						</div>
 					</div>
 				</div>
-			</div>
-			<!-- 조회 버튼 영역 -->
-			<div class="d-flex align-items-start">
-				<button type="button" class="btn btn-sm btn-outline-primary"
-					id="btnSelect01">
-					<i class="bx bx-search"></i> 조회
-				</button>
+				<!-- 조회 버튼 영역 -->
+				<div class="d-flex align-items-start">
+					<button type="button" class="btn btn-sm btn-outline-primary"
+						id="btnSelect01">
+						<i class="bx bx-search"></i> 조회
+					</button>
+				</div>
 			</div>
 		</div>
 	</div>
@@ -108,7 +109,7 @@
 			</div>
 		</div>
 	</div>		
-</div>
+
 
 <script>
 $(document).ready(function() {

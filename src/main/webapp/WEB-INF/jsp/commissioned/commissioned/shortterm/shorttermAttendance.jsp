@@ -10,14 +10,14 @@
 	<fmt:formatDate value="${now}" pattern="yyyy-MM-dd"/>
 </c:set>
 
-<div class="page-content" id="commissionedShorttermAttendnece" style="padding: 0.25rem 3px 3px 3px">
+<div class="page-content" id="commissionedShorttermAttendance" style="padding: 0.25rem 3px 3px 3px">
 	<!--breadcrumb-->
 	<div class="page-breadcrumb d-none d-sm-flex align-items-center mb-1">
 		<div class="">
 			<nav aria-label="breadcrumb">
 				<ol class="breadcrumb mb-0 p-0">
 					<li class="breadcrumb-item" style="font-size: 14px;"><i class="bx bx-home-alt"></i></li>
-					<li class="breadcrumb-item" style="font-size: 14px;">${menuInfo.menuNm1}</li>G
+					<li class="breadcrumb-item" style="font-size: 14px;">${menuInfo.menuNm1}</li>
 					<li class="breadcrumb-item" style="font-size: 14px;">${menuInfo.menuNm2}</li>
 					<li class="breadcrumb-item" style="font-size: 14px;">${menuInfo.menuNm3}</li>
 					<li class="breadcrumb-item" style="font-size: 14px;">${menuInfo.menuNm}</li>
@@ -47,10 +47,38 @@
 			</div>
 			<!-- 조회 버튼 영역 -->
 			<div class="d-flex align-items-start">
-				<button type="button" class="btn btn-sm btn-outline-primary"
-					id="btnSelect01">
+				<button type="button" class="btn btn-sm btn-outline-primary" id="btnSelect01">
 					<i class="bx bx-search"></i> 조회
 				</button>
+			</div>
+		</div>
+	</div>
+	<!-- 일괄적용 탭 -->
+	<div class="card mb-1">
+		<div class="card-body d-flex flex-row gap-5" style="padding: 8px;">
+			<div class="ms-1 d-flex align-items-center" style="white-space: nowrap; min-width: 150px;">출석통지서 정보 일괄적용</div>
+			<!--출석일시-->
+			<div class="d-flex flex-row col-2 gap-2">
+				<div class="d-flex align-items-center" style="white-space: nowrap; min-width: 80px;">출석일시</div>
+				<div class="input-group input-group-sm d-flex flex-a-c">
+					<input type="text" class="form-control form-control-sm flatpickr date-num text-center" name="i_tonjiseo_chulseok_dt" id="i_tonjiseo_chulseok_dt" title="출석일시">
+				</div>
+			</div>
+			<!--출석장소-->
+			<div class="d-flex flex-row col-2 gap-2">
+				<div class="d-flex align-items-center" style="white-space: nowrap; min-width: 80px;">출석장소</div>
+				<input type="text" class="form-control form-control-sm" name="i_tonjiseo_chulseok_jangso" id="i_tonjiseo_chulseok_jangso" placeholder="출석장소" title="출석장소">
+			</div>
+			<!--복장-->
+			<div class="d-flex flex-row col-2 gap-2">
+				<div class="d-flex align-items-center" style="white-space: nowrap; min-width: 60px;">복장</div>
+				<input type="text" class="form-control form-control-sm" name="i_tonjiseo_chulseok_bokjang" id="i_tonjiseo_chulseok_bokjang" value="전투복" placeholder="전투복" title="전투복" readonly>
+			</div>
+			<!--일괄적용 버튼-->
+			<div class="d-flex align-items-start">
+				<div class="col-sm-auto">
+					<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnApply01"><i class="bx bx-check-square"></i>일괄적용</button>
+				</div>
 			</div>
 		</div>
 	</div>
@@ -72,10 +100,10 @@
 						<div class="col-sm text-end" id="rowCnt01">총 0 건</div>
 					</div>
 					<div class="row align-items-center mb-2">
-						<div class="col-sm-12 d-flex" id="commissionedShorttermAttendnece-myContainer01">
-							<div id="commissionedShorttermAttendnece-myGrid01" class="slick-container alpine-theme"></div>
+						<div class="col-sm-12 d-flex" id="commissionedShorttermAttendance-myContainer01">
+							<div id="commissionedShorttermAttendance-myGrid01" class="slick-container alpine-theme"></div>
 						</div>
-						<div id="commissionedShorttermAttendnece-pagination01" class="tui-pagination"></div>
+						<div id="commissionedShorttermAttendance-pagination01" class="tui-pagination"></div>
 					</div>
 				</div>
 			</div>
@@ -86,16 +114,160 @@
 <script>
 $(document).ready(function() {
 
-	// 	//--------------------------------------------------- 
-	// 	// 메뉴정보 설정
-	// 	//---------------------------------------------------
-	// 	commissionedResultMng.menuInfo = ${menuInfo};
+	var commissionedShorttermAttendance = {
+		menuInfo : null,
+		resizer01 : null,
+		pagination01 : null,
+		grid01 : null,
+		dataView01 : null,
+		data01 : {},
+		columns01 : [],
+		options01 : {
+			editable: true,
+			enableAddRow: false,
+			enableCellNavigation: true,
+			enableColumnReorder: false,
+			forceFitColumns: true,
+			rowHeight: 30,
+			headerHeight: headerHeight,		// 헤더 높이 (멀티라인 헤더인 경우 headerHeight*2)
+			createPreHeaderPanel: true,		// 헤더 grouping 사용하는 경우 사용되는 패널
+		},
+		//---------------------------------------------------
+		// 전체 그리드 초기화 
+		//---------------------------------------------------
+		initGridAll : function() {
+			commissionedShorttermAttendance.initGrid01();
+		},
+		
+		//---------------------------------------------------
+		// grid01, dataView01 초기화 
+		//---------------------------------------------------
+		initGrid01 : function() {
+			if (commissionedShorttermAttendance.dataView01) commissionedShorttermAttendance.dataView01.destroy();
+			if (commissionedShorttermAttendance.grid01) commissionedShorttermAttendance.grid01.destroy();
 
+
+			commissionedShorttermAttendance.columns01 = [
+				{id: "checked"		,name: ""				,field: "checked"			,maxWidth:  40	,cssClass: "text-center",resizable: false	,sortable: false	,formatter: Slick.Formatters.Checkmark,		editor: Slick.Editors.Checkbox},
+				{id: "no"		,name: "No."				,field: "no"			,maxWidth:  40	,cssClass: "text-center",resizable: false	,sortable: false},
+				{id: "sagwanNo", name: "후보생번호"			,field: "sagwanNo", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
+				{id: "kname"			,name: "성명"			,field: "kname"			,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false},
+				{id: "daedaeNm", name: "소속", field: "daedaeNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
+				{id: "sexNm", name: "성별", field: "sexNm", minWidth: 80, cssClass: "text-center", resizable: true, sortable: false },
+				{id: "birthDt", name: "생년월일", field: "birthDt", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false },
+				
+				{id: "birthDt", name: "통지서번호", field: "birthDt", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false },
+				{id: "birthDt", name: "", field: "birthDt", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false },//그룹 일시
+				{id: "birthDt", name: "", field: "birthDt", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false },//그룹 일시
+				{id: "birthDt", name: "복장", field: "birthDt", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false },
+				{id: "birthDt", name: "장소", field: "birthDt", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false },
+				
+			];
+
+			// instantiate SlickGrid and SlickDataView
+			commissionedShorttermAttendance.dataView01 = new Slick.Data.DataView({ inlineFilters: true });
+			commissionedShorttermAttendance.grid01 = new Slick.Grid("#commissionedShorttermAttendance-myGrid01", commissionedShorttermAttendance.dataView01, commissionedShorttermAttendance.columns01, commissionedShorttermAttendance.options01);
+			commissionedShorttermAttendance.grid01.setSelectionModel(new Slick.RowSelectionModel({ selectActiveRow: false }));
+
+			commissionedShorttermAttendance.resizer01 = new Slick.Plugins.Resizer({
+				container: '#commissionedShorttermAttendance-myContainer01', // DOM element selector, can be an ID or a class name
+
+					// optionally define some padding and dimensions
+					rightPadding: 0,    // defaults to 0
+					bottomPadding: 90,  // defaults to 20
+					minHeight: 180,     // defaults to 180
+					minWidth: 300,      // defaults to 300
+
+					// you can also add some max values (none by default)
+					// maxHeight: 1000
+					// maxWidth: 2000
+				}
+				// the 2nd argument is an object and is optional
+				// you could pass fixed dimensions, you can pass both height/width or a single dimension (passing both would obviously disable the auto-resize completely)
+				// for example if we pass only the height (as shown below), it will use a fixed height but will auto-resize only the width
+				// { height: 300 }
+			);
+			commissionedShorttermAttendance.grid01.registerPlugin(commissionedShorttermAttendance.resizer01);
+
+			// 페이징 처리
+			commissionedShorttermAttendance.pagination01 = new tui.Pagination('#commissionedShorttermAttendance-pagination01', {
+				totalItems: 0,
+				itemsPerPage: 20,
+				visiblePages: 10,
+			});
+			commissionedShorttermAttendance.dataView01.setPagingOptions({ pageSize: 20 });
+			commissionedShorttermAttendance.pagination01.on('beforeMove', function(eventData) {
+				// 변경사항 반영
+				commissionedShorttermAttendance.grid01.getEditController().commitCurrentEdit();
+				commissionedShorttermAttendance.dataView01.setPagingOptions({ pageNum: eventData.page - 1 });
+
+				// 체크박스 행 선택기 사용하는 경우 전체 선택행 선택해제
+				commissionedShorttermAttendance.grid01.setSelectedRows([]);
+			});
+
+			// 총 건수 초기화
+			$('#commissionedShorttermAttendance').find('#rowCnt01').text("총 0 건");
+
+			// 헤더 grouping 함수 있는 경우 실행
+			if (commissionedShorttermAttendance.createHeaderRow01) commissionedShorttermAttendance.createHeaderRow01();	    
+
+			//---------------------------------------------------
+			// 그리드 이벤트 처리
+			//---------------------------------------------------
+			commissionedShorttermAttendance.dataView01.onRowsOrCountChanged.subscribe(function (e, args) {
+				commissionedShorttermAttendance.grid01.updateRowCount();
+				commissionedShorttermAttendance.grid01.render();
+				
+				// 총 건수 표시
+				$('#commissionedShorttermAttendance').find('#rowCnt01').text("총 " + args.itemCount + " 건");
+				commissionedShorttermAttendance.pagination01.reset(args.itemCount);
+			});
+
+			commissionedShorttermAttendance.dataView01.onRowsChanged.subscribe(function (e, args) {
+				commissionedShorttermAttendance.grid01.invalidateRows(args.rows);
+				commissionedShorttermAttendance.grid01.render();
+			});
+
+			commissionedShorttermAttendance.grid01.onSort.subscribe(function (e, args) {
+				sortCol = args.sortCol.field;
+				
+				// using native sort with comparer
+				commissionedShorttermAttendance.dataView01.sort(comparer, args.sortAsc);
+				// 첫 페이지로 이동
+				commissionedShorttermAttendance.pagination01.movePageTo(1);
+			});
+
+			commissionedShorttermAttendance.grid01.onCellChange.subscribe(function (e, args) {
+				// 해당 Row의 stat="R" 이면 "U"로 변경
+				var activePage = commissionedShorttermAttendance.pagination01.getCurrentPage();
+				var activeRow = commissionedShorttermAttendance.grid01.activeRow + (commissionedShorttermAttendance.pagination01._options.itemsPerPage * (commissionedShorttermAttendance.pagination01.getCurrentPage() - 1));
+				if (args.item.stat == "R") commissionedShorttermAttendance.dataView01.items[activeRow].stat = "U";
+				
+			});
+
+			// 헤더 grouping 관련 다시 그리기
+			commissionedShorttermAttendance.grid01.onRendered.subscribe(function (e, args) {
+				commissionedShorttermAttendance.createHeaderRow01();
+			});
+		},
+	};
+	//--------------------------------------------------- 
+	// 메뉴정보 설정
+	//---------------------------------------------------
+	commissionedShorttermAttendance.menuInfo = ${menuInfo};
+
+	//---------------------------------------------------
+	// input 포맷 설정
+	//---------------------------------------------------
+	setInputFormat();
+
+	flatpickr($('#commissionedShorttermAttendance').find('.flatpickr'), {dateFormat: "Y-m-d", allowInput: true}); 
+	$('#commissionedShorttermAttendance').find('#i_tonjiseo_chulseok_dt').val("${fn:substring(SYSDATE, 0, 8)}01");
 	//---------------------------------------------------
 	// 검색조건 SelectBox 설정
 	//---------------------------------------------------
 	// 과정구분
-    $('#commissionedShorttermAttendnece').find('#s_gwajeongGb').setCommonCodeList({
+    $('#commissionedShorttermAttendance').find('#s_gwajeongGb').setCommonCodeList({
 	     daeCd  	 : 'DC010'
 	    ,sayongYn 	 : "Y"
 	    ,item02		 : "Y"
@@ -103,14 +275,18 @@ $(document).ready(function() {
     	,like		 : "1%"
 	});
 
+	//---------------------------------------------------
+	// 전체 그리드 초기화
+	//---------------------------------------------------
+	commissionedShorttermAttendance.initGridAll();
 	
 	//---------------------------------------------------
 	// 이벤트 핸들러
 	//---------------------------------------------------
 	// 검색조건: 연도 변경
-	$('#commissionedShorttermAttendnece').find("#s_year").on("change", function(e) {
+	$('#commissionedShorttermAttendance').find("#s_year").on("change", function(e) {
 		// 훈련명 select 설정
-		$('#commissionedShorttermAttendnece').find('#s_hunryeonChasu').setCommonCodeList({
+		$('#commissionedShorttermAttendance').find('#s_hunryeonChasu').setCommonCodeList({
 			url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
 			,valueField  : 'chasu'
 			,labelField  : 'hunryeonNm'
@@ -118,50 +294,5 @@ $(document).ready(function() {
 			,s_gwajeongGb: $('#commissionedShorttermPeople').find("#s_gwajeongGb").val()
 		});
 	});
-
-	var commissionedShorttermAttendnece = {
-
-	};
 });
-
-// 	//---------------------------------------------------
-// 	// Form select 설정
-// 	//---------------------------------------------------
-// 	// 입력방법
-	
-// 	//---------------------------------------------------
-// 	// 그리드 SelectBox 목록 할당
-// 	//---------------------------------------------------
-	
-// 	//---------------------------------------------------
-// 	// 전체 그리드 초기화
-// 	//---------------------------------------------------
-// 	//commissionedShorttermAttendnece.initGridAll();
-
-// 	//---------------------------------------------------
-// 	// 이벤트 핸들러
-// 	//---------------------------------------------------
-// 	// 검색조건: 후보생 input 엔터키
-// 	$('#commissionedShorttermAttendnece').find("#s_sagwanNo").on("keydown", function(e) {
-// 		// 소속 검색 실행
-// 		if (e.keyCode == 13) commissionedShorttermAttendnece.searchCadet();
-// 	});
-// 	// 검색조건: 후보생 검색 버튼
-// 	$('#commissionedShorttermAttendnece').find("#s_btnSearchCadet").on("click", function(e) {
-// 		// 소속 검색 실행
-// 		commissionedShorttermAttendnece.searchCadet("all");
-// 	});
-// 	// 조회
-// 	$('#commissionedShorttermAttendnece').find("#btnSelect01").on("click", function() {
-// 		commissionedShorttermAttendnece.selectList01();
-// 	});
-// 	// 기간설정
-// 	$('#commissionedShorttermAttendnece').find("#btnGigan02").on("click", function() {
-// 		commissionedShorttermAttendnece.rowGigan02();
-// 	});
-// 	//---------------------------------------------------
-// 	// 화면 오픈시 조회
-// 	//---------------------------------------------------
-// 	//assessmentRegisterChecklist.selectList01();
-// });
-// </script>
+</script>
