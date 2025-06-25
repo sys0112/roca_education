@@ -19,6 +19,12 @@
 												<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
 													and GWAJEONG_GB = #{s_gwajeongGb}
 												</if>
+												<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
+													and CHASU = #{s_hunryeonChasu}
+												</if>
+												<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jungdaeGb)">
+													and JUNGDAE_CD = #{s_jungdaeGb}
+												</if>
 		                                         ) B on A.SO_CD = B.BYEONGGWA_CD
 		                     left outer join (select JIMANG_CD1
 		                                            ,count(*) as HOPE_INWON
@@ -29,6 +35,12 @@
 												</if>
 												<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
 													and GWAJEONG_GB = #{s_gwajeongGb}
+												</if>
+												<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
+													and CHASU = #{s_hunryeonChasu}
+												</if>
+												<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jungdaeGb)">
+													and JUNGDAE_CD = #{s_jungdaeGb}
 												</if>
 		                                         and nvl(JECHUL_YN, 'N') = 'Y'
 		                                   group by JIMANG_CD1) H on A.SO_CD = H.JIMANG_CD1
@@ -41,6 +53,12 @@
 												</if>
 												<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
 													and GWAJEONG_GB = #{s_gwajeongGb}
+												</if>
+												<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
+													and CHASU = #{s_hunryeonChasu}
+												</if>
+												<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jungdaeGb)">
+													and JUNGDAE_CD = #{s_jungdaeGb}
 												</if>
 		                                   group by RST_BYEONGGWA_CD) R on A.SO_CD = R.RST_BYEONGGWA_CD
 		 where 1 = 1
@@ -85,6 +103,8 @@
 	<select id="selectByeonggwaSincheongList" parameterType="map" resultType="egovMap">
 		select  A.NYEONDO
 			   ,A.GWAJEONG_GB
+			   ,A.CHASU
+			   ,A.JUNGDAE_CD
 			   ,A.HAKBEON
 			   ,C.SAGWAN_NO
 			   ,C.KNAME
@@ -129,6 +149,12 @@
 		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
 			and A.GWAJEONG_GB = #{s_gwajeongGb}
 		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
+			and A.CHASU = #{s_hunryeonChasu}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jungdaeGb)">
+			and A.JUNGDAE_CD = #{s_jungdaeGb}
+		</if>
 		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hakgundanCd)">
 			and A.HAKGUNDAN_CD = #{s_hakgundanCd}
 		</if>
@@ -145,16 +171,18 @@
 					    UPDATE_DT = SYSTIMESTAMP,
 					    UPDATE_PG = #{item.updatePg},
 					    UPDATE_IP = #{item.updateIp},
-		                RST_BYEONGGWA_CD = #{item.rstByeonggwaCd}
-		                JIMANG_CD1 = #{item.jimangCd1}
-		                JIMANG_CD2 = #{item.jimangCd2}
-		                JIMANG_CD3 = #{item.jimangCd3}
-		                JIMANG_CD4 = #{item.jimangCd4}
-		                JIMANG_CD5 = #{item.jimangCd5}
+		                RST_BYEONGGWA_CD = #{item.rstByeonggwaCd},
+		                JIMANG_CD1 = #{item.jimangCd1},
+		                JIMANG_CD2 = #{item.jimangCd2},
+		                JIMANG_CD3 = #{item.jimangCd3},
+		                JIMANG_CD4 = #{item.jimangCd4},
+		                JIMANG_CD5 = #{item.jimangCd5},
 		                JIMANG_CD6 = #{item.jimangCd6}
 		            where
 		                NYEONDO = #{item.nyeondo}
 	                	and GWAJEONG_GB = #{item.gwajeongGb}
+	                	and CHASU = #{item.chasu}
+	                	and JUNGDAE_CD = #{item.jungdaeCd}
 	                	and HAKBEON = #{item.hakbeon};
 			</if>
 		</foreach>
