@@ -21,6 +21,7 @@
 		select A.NYEONDO
 		      ,A.GWAJEONG_GB
 		      ,A.CHASU
+		      ,A.JUNGDAE_CD
 		      ,A.PG_HANGMOK_CD
 		      ,B.PG_HANGMOK_NM
 		      ,A.GIBON_YN
@@ -38,6 +39,9 @@
 		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_chasu)">
 			and A.CHASU = #{s_chasu}
 		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jungdaeGb)">
+			and A.JUNGDAE_CD = #{s_jungdaeGb}
+		</if>
 		order by A.PG_HANGMOK_CD
 	</select>
 	
@@ -47,14 +51,14 @@
 			<if test='item.stat == "C"'>
 				insert into GC_IP_GWAMOK_M
 				(
-					NYEONDO, GWAJEONG_GB, CHASU, PG_HANGMOK_CD,
+					NYEONDO, GWAJEONG_GB, CHASU, JUNGDAE_CD, PG_HANGMOK_CD,
 				    UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
 				    INPUT_ID, INPUT_DT, INPUT_IP,
 				    GIBON_YN , BIGO
 				)
 				values
 				(
-					#{item.nyeondo}, #{item.gwajeongGb}, #{item.chasu}, #{item.pgHangmokCd},
+					#{item.nyeondo}, #{item.gwajeongGb}, #{item.chasu}, #{item.jungdaeCd}, #{item.pgHangmokCd},
 					#{item.updateId}, SYSTIMESTAMP, #{item.updatePg}, #{item.updateIp},
 					#{item.inputId}, SYSTIMESTAMP, #{item.inputIp},
 					#{item.gibonYn}, #{item.bigo}
@@ -72,6 +76,7 @@
 				 where NYEONDO = #{item.nyeondo}
 				   and GWAJEONG_GB = #{item.gwajeongGb}
 				   and CHASU = #{item.chasu}
+				   and JUNGDAE_CD = #{item.jungdaeCd}
 				   and PG_HANGMOK_CD = #{item.pgHangmokCd};
 			</if>
 		</foreach>

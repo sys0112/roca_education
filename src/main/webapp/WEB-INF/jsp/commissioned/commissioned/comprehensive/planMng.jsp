@@ -38,6 +38,15 @@
 					<select class="form-select form-select-sm" name="s_gwajeongGb" id="s_gwajeongGb" title="과정구분 선택"></select>
 				</div>
 				<div class="col-sm-auto">
+					<select class="form-select form-select-sm" name="s_hunryeonChasu" id="s_hunryeonChasu" title="기수 선택"></select>
+				</div>
+				<div class="col-sm-auto">
+					<select class="form-select form-select-sm" name="s_hunryeonGb" id="s_hunryeonGb" title="교육대 선택"></select>
+				</div>
+				<div class="col-sm-auto">
+					<select class="form-select form-select-sm" name="s_jungdaeGb" id="s_jungdaeGb" title="중대 선택"></select>
+				</div>
+				<div class="col-sm-auto">
 					<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnSelect01"><i class="bx bx-search"></i>조회</button>								
 				</div>
 			</div>
@@ -78,6 +87,7 @@
 							<input type="hidden" name="nyeondo" id="nyeondo" />
 							<input type="hidden" name="gwajeongGb" id="gwajeongGb" />
 							<input type="hidden" name="chasu" id="chasu" />
+							<input type="hidden" name="jungdaeCd" id="jungdaeCd" />
 							<input type="hidden" name="fileId" id="fileId" />
 							<table class="table table-bordered border-secondary-subtle text-center align-middle">
 								<tr>
@@ -160,15 +170,30 @@ $(document).ready(function() {
 	    ,callbackFunc : function() {
 	    	// 훈련명 조회
 		    $('#commissionedPlanMng').find('#s_hunryeonChasu').setCommonCodeList({
-		        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+		    	url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
 		        ,valueField  : 'chasu'
-		        ,labelField  : 'hunryeonNm'
+		        ,labelField  : 'gisu'
 		        ,s_year      : $('#commissionedPlanMng').find("#s_year").val()
 		        ,s_gwajeongGb: $('#commissionedPlanMng').find("#s_gwajeongGb").val()
+		        ,optionLabel : "기수 선택"
 			});
    		}
 	});
-	
+	// 훈련구분
+    $('#commissionedPlanMng').find('#s_hunryeonGb').setCommonCodeList({
+	     daeCd       : 'EE020'
+	    ,sayongYn	 : 'Y'
+	    ,optionLabel : "교육대 선택"
+    	,callbackFunc : function() {
+	    	// 중대 조회
+		    $('#commissionedPlanMng').find('#s_jungdaeGb').setCommonCodeList({
+		    	daeCd       : 'EE160'
+	    	    ,sayongYn	 : 'Y'
+    	    	,item01      : $('#commissionedPlanMng').find("#s_hunryeonGb").val()
+	    	    ,optionLabel : "중대 선택"
+			});
+   		}
+	});
 	//---------------------------------------------------
 	// 그리드 SelectBox 목록 할당
 	//---------------------------------------------------
@@ -187,11 +212,34 @@ $(document).ready(function() {
 	$('#commissionedPlanMng').find("#s_year").on("change", function(e) {
 		// 훈련명 select 설정
 	    $('#commissionedPlanMng').find('#s_hunryeonChasu').setCommonCodeList({
-	        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+	        url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
 	        ,valueField  : 'chasu'
-	        ,labelField  : 'hunryeonNm'
+	        ,labelField  : 'gisu'
 	        ,s_year      : $('#commissionedPlanMng').find("#s_year").val()
 	        ,s_gwajeongGb: $('#commissionedPlanMng').find("#s_gwajeongGb").val()
+	        ,optionLabel : "기수 선택"
+		});
+	});
+	// 검색조건: 과정구분 변경
+	$('#commissionedPlanMng').find("#s_gwajeongGb").on("change", function(e) {
+		// 훈련명 select 설정
+	    $('#commissionedPlanMng').find('#s_hunryeonChasu').setCommonCodeList({
+	        url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+	        ,valueField  : 'chasu'
+	        ,labelField  : 'gisu'
+	        ,s_year      : $('#commissionedPlanMng').find("#s_year").val()
+	        ,s_gwajeongGb: $('#commissionedPlanMng').find("#s_gwajeongGb").val()
+	        ,optionLabel : "기수 선택"
+		});
+	});
+	// 검색조건: 교육대 변경
+	$('#commissionedPlanMng').find("#s_hunryeonGb").on("change", function(e) {
+		// 중대 select 설정
+	    $('#commissionedPlanMng').find('#s_jungdaeGb').setCommonCodeList({
+	    	daeCd       : 'EE160'
+    	    ,sayongYn	 : 'Y'
+   	    	,item01      : $('#commissionedPlanMng').find("#s_hunryeonGb").val()
+    	    ,optionLabel : "중대 선택"
 		});
 	});
 	
@@ -556,8 +604,10 @@ var commissionedPlanMng = {
 	        var ajaxOption = {
 	            url : contextRoot + "/commissioned/commissioned/comprehensive/planMng/selectIpChasuList.do",
 	            data : {
-	                s_year: $('#commissionedPlanMng').find("#s_year").val(),
-	                s_gwajeongGb: $('#commissionedPlanMng').find("#s_gwajeongGb").val(),
+	                s_year			: $('#commissionedPlanMng').find("#s_year").val(),
+	                s_gwajeongGb	: $('#commissionedPlanMng').find("#s_gwajeongGb").val(),
+	                s_hunryeonChasu	: $('#commissionedPlanMng').find("#s_hunryeonChasu").val(),
+					s_jungdaeGb		: $('#commissionedPlanMng').find("#s_jungdaeGb").val(),
 	                adminYn: "${LoginUserVO.assessmentAdminYn}",
 	                userId: "${LoginUserVO.userId}",
 	            },
@@ -658,7 +708,9 @@ var commissionedPlanMng = {
 				stat		: "C",
 				id			: "id_" + (new Date()).getTime(),
 				nyeondo		: $('#commissionedPlanMng').find("#s_year").val(),
-				gwajeongGb	: $('#commissionedPlanMng').find("#s_gwajeongGb").val(), 
+				gwajeongGb	: $('#commissionedPlanMng').find("#s_gwajeongGb").val(),
+				chasu		: $('#commissionedPlanMng').find("#s_hunryeonChasu").val(),
+				jungdaeCd	: $('#commissionedPlanMng').find("#s_jungdaeGb").val(),
 				hwakjeongYn	: "N"
 				};
 		commissionedPlanMng.dataView01.beginUpdate();
@@ -1091,6 +1143,7 @@ var commissionedPlanMng = {
 				nyeondo			: commissionedPlanMng.grid01.data.items[activeRow01].nyeondo,		// 연도
 				gwajeongGb		: commissionedPlanMng.grid01.data.items[activeRow01].gwajeongGb,	// 과정구분
 				chasu			: commissionedPlanMng.grid01.data.items[activeRow01].chasu,			// 차수
+				jungdaeCd		: commissionedPlanMng.grid01.data.items[activeRow01].jungdaeCd,			// 차수
 				};
 		commissionedPlanMng.dataView03.beginUpdate();
 		commissionedPlanMng.dataView03.addItem(item);

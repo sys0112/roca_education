@@ -7,6 +7,7 @@
 		select A.NYEONDO
 		      ,A.GWAJEONG_GB
 		      ,A.CHASU
+		      ,A.JUNGDAE_CD
 		      ,A.PYEONGGA_NM
 		      ,A.SEBU_NAEYONG
 		      ,A.BIGO
@@ -25,7 +26,13 @@
 		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
 			and A.GWAJEONG_GB = #{s_gwajeongGb}
 		</if>
-		order by A.NYEONDO, A.GWAJEONG_GB, A.CHASU
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
+			and A.CHASU = #{s_hunryeonChasu}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jungdaeGb)">
+			and A.JUNGDAE_CD = #{s_jungdaeGb}
+		</if>
+		order by A.NYEONDO, A.GWAJEONG_GB, A.CHASU, A.JUNGDAE_CD
 	</select>
 	
 	<!-- 차수별 임관종합평가 리스트 가져오기 -->
@@ -33,6 +40,7 @@
 		select NYEONDO
 		      ,GWAJEONG_GB
 		      ,CHASU
+		      ,JUNGDAE_CD
 		      ,PYEONGGA_GB
 		      ,START_DT
 		      ,END_DT
@@ -43,6 +51,7 @@
 		   and NYEONDO = #{nyeondo}
 		   and GWAJEONG_GB = #{gwajeongGb}
 		   and CHASU = #{chasu}
+		   and JUNGDAE_CD = #{jungdaeCd}
 		order by PYEONGGA_GB
 	</select>
 	
@@ -53,19 +62,21 @@
 			     from GC_IP_CHASU_M
 					where NYEONDO = #{nyeondo}
 					and GWAJEONG_GB = #{gwajeongGb}
+					and CHASU = #{chasu}
+		   			and JUNGDAE_CD = #{jungdaeCd};
 		</selectKey>
 		
 		<if test='stat == "C"'>
 			insert into GC_IP_CHASU_M
 			(
-			    NYEONDO, GWAJEONG_GB, CHASU,
+			    NYEONDO, GWAJEONG_GB, CHASU, JUNGDAE_CD,
 			    UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
 			    INPUT_ID, INPUT_DT, INPUT_IP,
 			    PYEONGGA_NM, SEBU_NAEYONG, HWAKJEONG_YN ,FILE_ID
 			)
 			values
 			(
-				#{nyeondo}, #{gwajeongGb}, #{newNo},
+				#{nyeondo}, #{gwajeongGb}, #{newNo}, #{jungdaeCd},
 			    #{updateId}, SYSTIMESTAMP, #{updatePg}, #{updateIp},
 			    #{inputId}, SYSTIMESTAMP, #{updateIp},
 			    #{pyeonggaNm}, #{sebuNaeyong}, #{hwakjeongYn}, #{fileId}
@@ -82,20 +93,21 @@
 			   	   FILE_ID = #{fileId}
 			 where NYEONDO = #{nyeondo}
 			   and GWAJEONG_GB = #{gwajeongGb}
-			   and CHASU = #{chasu};
+			   and CHASU = #{chasu}
+			   and JUNGDAE_CD = #{jungdaeCd};
 		</if>
 		<foreach collection="dataList" item="item" separator=" ">
 			<if test='item.stat == "C"'>
 				insert into GC_IP_ILJEONG_M
 				(
-				    NYEONDO, GWAJEONG_GB, CHASU, PYEONGGA_GB,
+				    NYEONDO, GWAJEONG_GB, CHASU, JUNGDAE_CD, PYEONGGA_GB,
 				    UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
 				    INPUT_ID, INPUT_DT, INPUT_IP,
 				    START_DT, END_DT, SEBU_NAEYONG, BIGO
 				)
 				values
 				(
-				    #{item.nyeondo}, #{item.gwajeongGb}, #{newNo}, #{item.pyeonggaGb},
+				    #{item.nyeondo}, #{item.gwajeongGb}, #{newNo}, #{item.jungdaeCd}, #{item.pyeonggaGb},
 				    #{item.updateId}, SYSTIMESTAMP, #{item.updatePg}, #{item.updateIp},
 				    #{inputId}, SYSTIMESTAMP, #{item.updateIp},
 				    replace(#{item.startDt}, '-', ''), replace(#{item.endDt}, '-', ''), #{item.sebuNaeyong}, #{item.bigo}
@@ -114,6 +126,7 @@
 				 where NYEONDO = #{item.nyeondo}
 				   and GWAJEONG_GB = #{item.gwajeongGb}
 				   and CHASU = #{item.chasu}
+				   and JUNGDAE_CD = #{item.jungdaeCd}
 				   and PYEONGGA_GB = #{item.pyeonggaGb};		
 			</if>
 		</foreach>
@@ -131,6 +144,7 @@
 		 where NYEONDO = #{nyeondo}
 		   and GWAJEONG_GB = #{gwajeongGb}
 		   and CHASU = #{chasu}
+		   and JUNGDAE_CD = #{jungdaeCd}
 		   and PYEONGGA_GB = #{pyeonggaGb}
 	</delete>
 	
