@@ -58,8 +58,7 @@
 			           and SJ.NYEONDO = GG.NYEONDO
 			           and SJ.GWAJEONG_GB = GG.GWAJEONG_GB
 			           and SJ.CHASU = GG.CHASU
-			           and SJ.GWAMOK_CD = GG.GWAMOK_CD
-			           and decode(#{SEL_CHK}, 'H', HR.HAKGUNDAN_CD_SUB, HR.PS_DAEDAE) = #{s_psDaedae}) as JIPGYE_CNT
+			           and SJ.GWAMOK_CD = GG.GWAMOK_CD) as JIPGYE_CNT
 			      ,(select CODE_NM
 			          from CS_COMMON_C
 			         where DAE_CD = 'AA010'
@@ -71,6 +70,7 @@
 			   and GG.NYEONDO = #{s_year}
 			   and GG.GWAJEONG_GB = #{s_gwajeongGb}
 			   and GG.CHASU = #{s_hunryeonChasu}
+			   and GG.JUNGDAE_CD = #{s_psJungdae}
 			   and nvl(GM.JEOMGEOM_YN, 'Y') = 'Y'
 			order by GG.GWAMOK_CD;
 

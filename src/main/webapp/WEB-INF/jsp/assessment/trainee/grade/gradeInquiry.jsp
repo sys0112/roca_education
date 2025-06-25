@@ -337,7 +337,7 @@ $(document).ready(function() {
 	// 검색조건: 과정구분 변경
 	$('#assessmentGradeInquiry').find("#s_gwajeongGb").on("change", function(e) {
 		// 훈련명 select 설정
-	    $('#assessmentRegisterSubject').find('#s_hunryeonChasu').setCommonCodeList({
+	    $('#assessmentGradeInquiry').find('#s_hunryeonChasu').setCommonCodeList({
 	        url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
 	        ,valueField  : 'chasu'
 	        ,labelField  : 'gisu'
@@ -741,14 +741,14 @@ var assessmentGradeInquiry = {
 
 		
 		// 처리결과
-		if (jeongjeongGbS == null || jeongjeongGbS === "") {
+		/*if (jeongjeongGbS == null || jeongjeongGbS === "") {
 				warningModal.show("확인", "처리결과를 선택하세요.");
 				$("#warningModal").find(".confirm").off("click").on("click", function() {
 					$('#assessmentGradeInquiry').find('#detailForm').find('#jeongjeongGbS').focus();
 				});
 			
 			return false;
-		}
+		} */
 		
 		// 처리결과
 		if (jeongjeongGbS === "03" || jeongjeongGbS === "04") {
@@ -765,12 +765,11 @@ var assessmentGradeInquiry = {
 		if (jeongjeongGbS == "02" || jeongjeongGbS == "01") {
 
 			if (jeongjeongNaeyong == null || jeongjeongNaeyong === "") {
-					warningModal.show("확인", "처리내용 입력하세요.");
-					$("#warningModal").find(".confirm").off("click").on("click", function() {
-						$('#assessmentGradeInquiry').find('#detailForm').find('#jeongjeongNaeyong').focus();
-					});
-				
-					return false;
+				warningModal.show("확인", "처리내용 입력하세요.");
+				$("#warningModal").find(".confirm").off("click").on("click", function() {
+					$('#assessmentGradeInquiry').find('#detailForm').find('#jeongjeongNaeyong').focus();
+				});
+				return false;
 			}
 			
 			if (aftJeomsu1 == "" || aftJeomsu1 === 0) {
@@ -793,11 +792,7 @@ var assessmentGradeInquiry = {
 
 		}
 
-		// 그리드01 현재 Row
-		//var activeRow01 = assessmentRegisterTaskInstructor.grid01.activeRow;
-		//var itemdata = assessmentRegisterTaskInstructor.grid01.data.items[activeRow01];
-		//var item = {...itemdata, panjeongMethod : panjeongMethod, gijunBiyul : gijunBiyulStr};
-		//data.push(item);
+
 		return true;
 	},
 	

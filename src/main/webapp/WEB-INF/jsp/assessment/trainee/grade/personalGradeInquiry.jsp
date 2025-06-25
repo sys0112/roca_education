@@ -370,7 +370,7 @@ var assessmentPersonalGradeInquiry = {
 	//---------------------------------------------------
 	initGridAll : function() {
 		assessmentPersonalGradeInquiry.initGrid01();
-		assessmentPersonalGradeInquiry.initGrid02();
+		//assessmentPersonalGradeInquiry.initGrid02();
 	},
 
 	//---------------------------------------------------
@@ -386,6 +386,7 @@ var assessmentPersonalGradeInquiry = {
 	    	{ id: "gwamokNm", name: "과목명", field: "gwamokNm", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false },
 	    	{ id: "gwajeNoNm", name: "훈련과제", field: "gwajeNoNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
 	    	{ id: "sebuGwajeNm", name: "세부과제", field: "sebuGwajeNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
+	    	{ id: "hwansanJeomsu", name: "점수", field: "hwansanJeomsu", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
 	    	{ id: "baejeom", name: "평가배점", field: "baejeom", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
 	    	{ id: "rankHwansan", name: "등급", field: "rankHwansan", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
 	    	

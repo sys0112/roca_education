@@ -49,9 +49,12 @@
 	        <select class="form-select form-select-sm" name="s_hunryeonChasu" id="s_hunryeonChasu" title="훈련명 선택"></select>
 	      </div>
 	
-	      <!-- 훈련구분 -->
 	      <div class="col-auto">
-	        <select class="form-select form-select-sm" name="s_hunryeonGb" id="s_hunryeonGb" title="훈련구분 선택"></select>
+	        <select class="form-select form-select-sm" name="s_hunryeonGb" id="s_hunryeonGb" title="교육대 선택"></select>
+	      </div>
+	      
+	       <div class="col-auto">
+	        <select class="form-select form-select-sm" name="s_psJungdae" id="s_psJungdae" title="중대 선택"></select>
 	      </div>
 	
 	      <!-- 과목코드 + 검색버튼 + 과목명 -->
@@ -63,10 +66,6 @@
 	        <input type="text" class="form-control form-control-sm text-center" name="s_gwamokNm" id="s_gwamokNm" style="width: 200px;" placeholder="과목명 입력">
 	      </div>
 	
-	      <!-- 교육대 -->
-	      <div class="col-auto">
-	        <select class="form-select form-select-sm" name="s_psDaedae" id="s_psDaedae" title="교육대"></select>
-	      </div>
 	
 	      <!-- 조회/엑셀 버튼 -->
 	      <div class="col-auto ms-auto d-flex gap-2">
@@ -195,6 +194,16 @@ $(document).ready(function() {
 	    ,optionLabel : "훈련구분 선택"
 	});
 	
+ 	// 중대구분
+    $('#assessmentSubmit').find("#s_hunryeonGb").on("change", function(e) {
+		// 훈련명 select 설정
+	    $('#assessmentSubmit').find('#s_psJungdae').setCommonCodeList({
+	    	 daeCd       : 'EE160'
+	    	,sayongYn	 : 'Y'
+	        ,item01      : $('#assessmentSubmit').find("#s_hunryeonGb").val()
+	        ,optionLabel : "중대 선택"
+		});
+	});
  	//---------------------------------------------------
 	// 이벤트 핸들러
 	//---------------------------------------------------
@@ -258,9 +267,9 @@ $(document).ready(function() {
 		assessmentSubmit.selectList05();
 	});
 	// vChk
-	$('#assessmentSubmit').find('#s_hunryeonChasu').off("change").on("change", function () {
-		assessmentSubmit.vChkFunction();
-	});
+	//$('#assessmentSubmit').find('#s_hunryeonChasu').off("change").on("change", function () {
+	//	assessmentSubmit.vChkFunction();
+	//});
 
 	//---------------------------------------------------
 	// 화면 오픈시 조회
@@ -697,11 +706,10 @@ var assessmentSubmit = {
 		var ajaxOption = {
 				url : contextRoot + "/assessment/cadet/grade/submit/selectSubmitList.do",
 				data : {
-					SEL_CHK: SEL_CHK,
-					s_psDaedae: $('#assessmentSubmit').find("#s_psDaedae").val(),
 					s_year: $('#assessmentSubmit').find("#s_year").val(),
 					s_gwajeongGb: $('#assessmentSubmit').find("#s_gwajeongGb").val(),
 					s_hunryeonChasu: $('#assessmentSubmit').find("#s_hunryeonChasu").val(),
+					s_psJungdae: $('#assessmentSubmit').find("#s_psJungdae").val(),
 				},
 				success : assessmentSubmit.selectListCallback01
 			};
@@ -738,7 +746,7 @@ var assessmentSubmit = {
 				url : contextRoot + "/assessment/cadet/grade/submit/selectSubmitList2.do",
 				data : {
 					s_psDaedae: $('#assessmentSubmit').find("#s_psDaedae").val(),
-					SEL_CHK: SEL_CHK,
+					//SEL_CHK: SEL_CHK,
 					item
 				},
 				success : assessmentSubmit.selectListCallback02
@@ -778,7 +786,7 @@ var assessmentSubmit = {
 				url : contextRoot + "/assessment/cadet/grade/submit/selectSubmitList3.do",
 				data : {
 					s_psDaedae: $('#assessmentSubmit').find("#s_psDaedae").val(),
-					SEL_CHK: SEL_CHK,
+					//SEL_CHK: SEL_CHK,
 					item
 				},
 				success : assessmentSubmit.selectListCallback03
@@ -843,22 +851,22 @@ var assessmentSubmit = {
 			
 
 			if (String(V_CHK.hunryeonGwajeong).substring(0, 1) === '2') {
-				SEL_CHK = 'H';
+				//SEL_CHK = 'H';
 			} else {
-				SEL_CHK = 'D';
+				//SEL_CHK = 'D';
 			}
-			assessmentSubmit.myFollowUpFunction(SEL_CHK);
+			//assessmentSubmit.myFollowUpFunction(SEL_CHK);
 		} else {
 			console.warn("resultList가 비어있거나 someField가 없습니다.");
 		}
 
 		console.log("▶ V_CHK:", V_CHK);
-		console.log("▶ SEL_CHK:", SEL_CHK);
+		//console.log("▶ SEL_CHK:", SEL_CHK);
 
 	},
 	
 	myFollowUpFunction : function(selValue) {
-		console.log("SEL_CHK 받아옴:", selValue);
+		//console.log("SEL_CHK 받아옴:", selValue);
 		var ajaxOption = {
 				url : contextRoot + "/assessment/cadet/grade/submit/procD.do",
 				data : {

@@ -13,6 +13,7 @@
 			      ,JJ.SEBU_GWAJE_CD
 			      ,JJ.HAKBEON
 			      ,JJ.SINCHEONG_DT
+			      ,JJ.SINCHEONG_SAYU
 			      ,JJ.BEF_JEOMSU
 			      ,JJ.AFT_JEOMSU
 			      ,JJ.JEONGJEONG_GB
@@ -159,7 +160,7 @@
 			update AA_JEONGJEONG_M
 			   set JEONGJEONG_GB = #{jeongjeongGbS}
 			      ,JEONGJEONG_NAEYONG = #{jeongjeongNaeyong}
-			      ,AFT_JEOMSU = case when #{jeongjeongGbS} = '02' THEN #{aftJeomsu1} else BEF_JEOMSU END
+			      ,AFT_JEOMSU = #{aftJeomsu1}
 			      ,HWAKIN_ID = #{inputId}
 			      ,GYOGWAN_ID = #{inputId}
 			      ,UPDATE_ID = #{inputId}
