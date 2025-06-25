@@ -6,6 +6,8 @@
 	<select id="selectImgwanList" parameterType="map" resultType="egovMap">
 		select A.NYEONDO
 		      ,A.GWAJEONG_GB
+		      ,A.CHASU
+		      ,A.JUNGDAE_CD
 		      ,A.HAKBEON
 		      ,B.SAGWAN_NO
 		      ,B.KNAME
@@ -40,7 +42,7 @@
 				,#{totCnt} as AVG_INWON
 			</if>
 		  from GC_IMGWANDAESANG_M A left outer join DC_HAKJEOK_M B on A.HAKBEON = B.HAKBEON
-		                             left outer join GC_IMGWANSEONGJEOK_M C on A.NYEONDO = C.NYEONDO and A.GWAJEONG_GB = C.GWAJEONG_GB and A.HAKBEON = C.HAKBEON
+		                             left outer join GC_IMGWANSEONGJEOK_M C on A.NYEONDO = C.NYEONDO and A.GWAJEONG_GB = C.GWAJEONG_GB and A.HAKBEON = C.HAKBEON and A.CHASU = C.CHASU and A.JUNGDAE_CD = C.JUNGDAE_CD
 		                             left outer join RA_HAKGUNDAN_M H on A.HAKGUNDAN_CD = H.HAKGUNDAN_CD
 		 where 1 = 1
 		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
@@ -48,6 +50,12 @@
 		</if>
 		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
 			and A.GWAJEONG_GB = #{s_gwajeongGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
+			and A.CHASU = #{s_hunryeonChasu}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jungdaeGb)">
+			and A.JUNGDAE_CD = #{s_jungdaeGb}
 		</if>
 		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwonyeokGb)">
 			and A.GWONYEOK_GB= #{s_gwonyeokGb}
@@ -76,6 +84,12 @@
 		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
 			and GWAJEONG_GB = #{s_gwajeongGb}
 		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
+			and CHASU = #{s_hunryeonChasu}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jungdaeGb)">
+			and JUNGDAE_CD = #{s_jungdaeGb}
+		</if>
 	</select>
 	
 	<!-- 임관종합평가 확정된 내역 체크 -->
@@ -87,6 +101,12 @@
 		</if>
 		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
 			and GWAJEONG_GB = #{s_gwajeongGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
+			and CHASU = #{s_hunryeonChasu}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jungdaeGb)">
+			and JUNGDAE_CD = #{s_jungdaeGb}
 		</if>
 	     and JECHUL_YN = 'Y'
 	</select>
@@ -101,6 +121,12 @@
 		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
 			and GWAJEONG_GB = #{s_gwajeongGb}
 		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
+			and CHASU = #{s_hunryeonChasu}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jungdaeGb)">
+			and JUNGDAE_CD = #{s_jungdaeGb}
+		</if>
 	</select>
 	
 	<!-- 생성된 내역 체크 -->
@@ -112,6 +138,12 @@
 		</if>
 		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
 			and GWAJEONG_GB = #{s_gwajeongGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
+			and CHASU = #{s_hunryeonChasu}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jungdaeGb)">
+			and JUNGDAE_CD = #{s_jungdaeGb}
 		</if>
 	</select>
 	
@@ -126,6 +158,12 @@
 		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
 			and GWAJEONG_GB = #{s_gwajeongGb}
 		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
+			and CHASU = #{s_hunryeonChasu}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jungdaeGb)">
+			and JUNGDAE_CD = #{s_jungdaeGb}
+		</if>
 	</select>
 	
 	<!-- 임관종합평가 내역 체크 -->
@@ -138,6 +176,12 @@
 		</if>
 		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
 			and GWAJEONG_GB = #{s_gwajeongGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
+			and CHASU = #{s_hunryeonChasu}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jungdaeGb)">
+			and JUNGDAE_CD = #{s_jungdaeGb}
 		</if>
 		and HWAKJEONG_YN <![CDATA[ <> ]]> 'Y'
 	</select>
@@ -153,6 +197,12 @@
 		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
 			and GWAJEONG_GB = #{s_gwajeongGb}
 		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
+			and CHASU = #{s_hunryeonChasu}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jungdaeGb)">
+			and JUNGDAE_CD = #{s_jungdaeGb}
+		</if>
 	</select>
 	
 	<!-- 임관종합 삭제 -->
@@ -164,6 +214,12 @@
 		</if>
 		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
 			and GWAJEONG_GB = #{s_gwajeongGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
+			and CHASU = #{s_hunryeonChasu}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jungdaeGb)">
+			and JUNGDAE_CD = #{s_jungdaeGb}
 		</if>;
 		<!-- 임관성적 삭제 -->
 		delete from GC_IMGWANSEONGJEOK_M
@@ -172,6 +228,12 @@
 		</if>
 		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
 			and GWAJEONG_GB = #{s_gwajeongGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
+			and CHASU = #{s_hunryeonChasu}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jungdaeGb)">
+			and JUNGDAE_CD = #{s_jungdaeGb}
 		</if>;
 		<!-- 임관평가 삭제 -->
 		delete from GC_IMGWANPYEONGGA_M
@@ -180,6 +242,12 @@
 		</if>
 		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
 			and GWAJEONG_GB = #{s_gwajeongGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
+			and CHASU = #{s_hunryeonChasu}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jungdaeGb)">
+			and JUNGDAE_CD = #{s_jungdaeGb}
 		</if>;
 	</delete>
 	
@@ -193,13 +261,19 @@
 		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
 			and GWAJEONG_GB = #{s_gwajeongGb}
 		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
+			and CHASU = #{s_hunryeonChasu}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jungdaeGb)">
+			and JUNGDAE_CD = #{s_jungdaeGb}
+		</if>
 	</delete>
 	
 	<!-- 대상자 생성 -->
 	<insert id="insertImgwan" parameterType="map">
 		insert into GC_IMGWANDAESANG_M
 		(
-		    NYEONDO, GWAJEONG_GB, HAKBEON,
+		    NYEONDO, GWAJEONG_GB, CHASU, JUNGDAE_CD, HAKBEON,
 		    UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
 		    INPUT_ID, INPUT_DT,
 		    GISU, GWONYEOK_GB, HAKGUNDAN_CD,
@@ -210,7 +284,7 @@
 		    BYEONGGWA_CD, GUNBEON, GYEOLGWA_GB,
 		    MARINE_YN, IMGWAN_GYEGEUP, BIGO, LAST_CHEORI_YN
 		)
-		select #{s_year}, A.GWAJEONG_GB, A.HAKBEON,
+		select #{s_year}, A.GWAJEONG_GB, #{s_hunryeonChasu}, #{s_jungdaeGb}, A.HAKBEON,
 			   #{updateId}, SYSTIMESTAMP, #{updatePg}, #{updateIp},
 			   #{inputId}, SYSTIMESTAMP,
 		       A.GISU, H.GWONYEOK_GB, A.HAKGUNDAN_CD,
@@ -224,8 +298,8 @@
 		  from DC_HAKJEOK_M A left outer join RA_HAKGUNDAN_M H on A.HAKGUNDAN_CD = H.HAKGUNDAN_CD
 		 where 1 = 1
 		   <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
-								and GWAJEONG_GB = #{s_gwajeongGb}
-							</if>
+				and GWAJEONG_GB = #{s_gwajeongGb}
+			</if>
 		   and A.HAKJEOKSANGTAE in(select SO_CD
 		                           from CS_COMMON_C
 		                          where DAE_CD = 'DC060'
@@ -239,21 +313,27 @@
 	<insert id="insertImgwanseongjeok" parameterType="map">
 		insert into GC_IMGWANSEONGJEOK_M
 		(
-		    NYEONDO, GWAJEONG_GB, HAKBEON,
+		    NYEONDO, GWAJEONG_GB, CHASU, JUNGDAE_CD, HAKBEON,
 		    UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
 		    INPUT_ID, INPUT_DT
 		)
-		select A.NYEONDO, A.GWAJEONG_GB, A.HAKBEON,
+		select A.NYEONDO, A.GWAJEONG_GB, A.CHASU, A.JUNGDAE_CD, A.HAKBEON,
 			   #{updateId}, SYSTIMESTAMP, #{updatePg}, #{updateIp},
 			   #{inputId}, SYSTIMESTAMP
 		  from GC_IMGWANDAESANG_M A
 		 where 1 = 1
-		   and NYEONDO = <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
-								#{s_year}
-							</if>
-		   and GWAJEONG_GB = <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
-								#{s_gwajeongGb}
-							</if>
+		 <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
+		   and NYEONDO = #{s_year}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+		   and GWAJEONG_GB = #{s_gwajeongGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
+			and CHASU = #{s_hunryeonChasu}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jungdaeGb)">
+			and JUNGDAE_CD = #{s_jungdaeGb}
+		</if>
 	</insert>
 	
 	<!-- 대상자 생성 -->
@@ -269,6 +349,12 @@
   		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
 			 and TT.GWAJEONG_GB = #{s_gwajeongGb}
 		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
+			and TT.CHASU = #{s_hunryeonChasu}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jungdaeGb)">
+			and TT.JUNGDAE_CD = #{s_jungdaeGb}
+		</if>
 	</update>
 	
 	<!-- 과목별 성적 반영 -->
@@ -279,82 +365,114 @@
 		                             from AA_SEONGJEOKJIPGYE_M B join AA_HUNRYEON_ILJEONG_M C on B.NYEONDO = C.NYEONDO
 		                                                                                     and B.GWAJEONG_GB = C.GWAJEONG_GB
 		                                                                                     and B.CHASU = C.CHASU
+		                                                                                     and B.JUNGDAE_CD = C.JUNGDAE_CD
 		                            where C.HUNRYEON_GWAJEONG = '31'
 		                              and C.HUNRYEON_GB = '11'
 		                              and A.HAKBEON = B.HAKBEON
-		                              and A.GWAJEONG_GB = B.GWAJEONG_GB)
+		                              and A.GWAJEONG_GB = B.GWAJEONG_GB
+		                              and A.CHASU = B.CHASU
+                                      and A.JUNGDAE_CD = B.JUNGDAE_CD)
 		      ,GR3_WIN_IPYEONG =  (select nvl(sum(B.HWANSAN_JEOMSU), 0)
 		                             from AA_SEONGJEOKJIPGYE_M B join AA_HUNRYEON_ILJEONG_M C on B.NYEONDO = C.NYEONDO
 		                                                                                     and B.GWAJEONG_GB = C.GWAJEONG_GB
 		                                                                                     and B.CHASU = C.CHASU
+		                                                                                     and B.JUNGDAE_CD = C.JUNGDAE_CD
 		                            where C.HUNRYEON_GWAJEONG = '31'
 		                              and C.HUNRYEON_GB = '21'
 		                              and A.HAKBEON = B.HAKBEON
-		                              and A.GWAJEONG_GB = B.GWAJEONG_GB)
+		                              and A.GWAJEONG_GB = B.GWAJEONG_GB
+		                              and A.CHASU = B.CHASU
+                                      and A.JUNGDAE_CD = B.JUNGDAE_CD)
 		      ,GR4_SUM_IPYEONG =  (select nvl(sum(B.HWANSAN_JEOMSU), 0)
 		                             from AA_SEONGJEOKJIPGYE_M B join AA_HUNRYEON_ILJEONG_M C on B.NYEONDO = C.NYEONDO
 		                                                                                     and B.GWAJEONG_GB = C.GWAJEONG_GB
 		                                                                                     and B.CHASU = C.CHASU
+		                                                                                     and B.JUNGDAE_CD = C.JUNGDAE_CD
 		                            where C.HUNRYEON_GWAJEONG = '32'
 		                              and C.HUNRYEON_GB = '11'
 		                              and A.HAKBEON = B.HAKBEON
-		                              and A.GWAJEONG_GB = B.GWAJEONG_GB)
+		                              and A.GWAJEONG_GB = B.GWAJEONG_GB
+		                              and A.CHASU = B.CHASU
+                                      and A.JUNGDAE_CD = B.JUNGDAE_CD)
 		      ,GR4_WIN_IPYEONG =  (select nvl(sum(B.HWANSAN_JEOMSU), 0)
 		                             from AA_SEONGJEOKJIPGYE_M B join AA_HUNRYEON_ILJEONG_M C on B.NYEONDO = C.NYEONDO
 		                                                                                     and B.GWAJEONG_GB = C.GWAJEONG_GB
 		                                                                                     and B.CHASU = C.CHASU
+		                                                                                     and B.JUNGDAE_CD = C.JUNGDAE_CD
 		                            where C.HUNRYEON_GWAJEONG = '32'
 		                              and C.HUNRYEON_GB = '21'
 		                              and A.HAKBEON = B.HAKBEON
-		                              and A.GWAJEONG_GB = B.GWAJEONG_GB)
+		                              and A.GWAJEONG_GB = B.GWAJEONG_GB
+		                              and A.CHASU = B.CHASU
+                                      and A.JUNGDAE_CD = B.JUNGDAE_CD)
 		      ,GR3_FIR_GYONAE  =  (select nvl(sum(B.HWANSAN_JEOMSU), 0)
 		                             from AA_SEONGJEOKJIPGYE_M B join AA_HUNRYEON_ILJEONG_M C on B.NYEONDO = C.NYEONDO
 		                                                                                     and B.GWAJEONG_GB = C.GWAJEONG_GB
 		                                                                                     and B.CHASU = C.CHASU
+		                                                                                     and B.JUNGDAE_CD = C.JUNGDAE_CD
 		                            where C.HUNRYEON_GWAJEONG = '21'
 		                              and C.HUNRYEON_GB = '10'
 		                              and A.HAKBEON = B.HAKBEON
-		                              and A.GWAJEONG_GB = B.GWAJEONG_GB)
+		                              and A.GWAJEONG_GB = B.GWAJEONG_GB
+		                              and A.CHASU = B.CHASU
+                                      and A.JUNGDAE_CD = B.JUNGDAE_CD)
 		      ,GR3_SEC_GYONAE  =  (select nvl(sum(B.HWANSAN_JEOMSU), 0)
 		                             from AA_SEONGJEOKJIPGYE_M B join AA_HUNRYEON_ILJEONG_M C on B.NYEONDO = C.NYEONDO
 		                                                                                     and B.GWAJEONG_GB = C.GWAJEONG_GB
 		                                                                                     and B.CHASU = C.CHASU
+		                                                                                     and B.JUNGDAE_CD = C.JUNGDAE_CD
 		                            where C.HUNRYEON_GWAJEONG = '21'
 		                              and C.HUNRYEON_GB = '20'
 		                              and A.HAKBEON = B.HAKBEON
-		                              and A.GWAJEONG_GB = B.GWAJEONG_GB)
+		                              and A.GWAJEONG_GB = B.GWAJEONG_GB
+		                              and A.CHASU = B.CHASU
+                                      and A.JUNGDAE_CD = B.JUNGDAE_CD)
 		      ,GR4_FIR_GYONAE  =  (select nvl(sum(B.HWANSAN_JEOMSU), 0)
 		                             from AA_SEONGJEOKJIPGYE_M B join AA_HUNRYEON_ILJEONG_M C on B.NYEONDO = C.NYEONDO
 		                                                                                     and B.GWAJEONG_GB = C.GWAJEONG_GB
 		                                                                                     and B.CHASU = C.CHASU
+		                                                                                     and B.JUNGDAE_CD = C.JUNGDAE_CD
 		                            where C.HUNRYEON_GWAJEONG = '22'
 		                              and C.HUNRYEON_GB = '10'
 		                              and A.HAKBEON = B.HAKBEON
-		                              and A.GWAJEONG_GB = B.GWAJEONG_GB)
+		                              and A.GWAJEONG_GB = B.GWAJEONG_GB
+		                              and A.CHASU = B.CHASU
+                                      and A.JUNGDAE_CD = B.JUNGDAE_CD)
 		      ,GR4_SEC_GYONAE  =  (select nvl(sum(B.HWANSAN_JEOMSU), 0)
 		                             from AA_SEONGJEOKJIPGYE_M B join AA_HUNRYEON_ILJEONG_M C on B.NYEONDO = C.NYEONDO
 		                                                                                     and B.GWAJEONG_GB = C.GWAJEONG_GB
 		                                                                                     and B.CHASU = C.CHASU
+		                                                                                     and B.JUNGDAE_CD = C.JUNGDAE_CD
 		                            where C.HUNRYEON_GWAJEONG = '22'
 		                              and C.HUNRYEON_GB = '20'
 		                              and A.HAKBEON = B.HAKBEON
-		                              and A.GWAJEONG_GB = B.GWAJEONG_GB)
+		                              and A.GWAJEONG_GB = B.GWAJEONG_GB
+		                              and A.CHASU = B.CHASU
+                                      and A.JUNGDAE_CD = B.JUNGDAE_CD)
 		      ,GUNSA_JEOMSU    =  (select nvl(sum(B.HWANSAN_JEOMSU), 0)
 		                             from AA_GUNSA_JIPGYE_M B join AA_GUNSA_ILJEONG_M C on B.NYEONDO = C.NYEONDO
 		                             												   and B.GWAJEONG_GB = C.GWAJEONG_GB
 		                             												   and B.CHASU = C.CHASU
+		                             												   and B.JUNGDAE_CD = C.JUNGDAE_CD
 		                             												   and B.PYEONGGA_CHASU = C.PYEONGGA_CHASU
 		                             												   and C.PYEONGGA_GB = '1'
 		                            where A.HAKBEON = B.HAKBEON
-		                              and A.GWAJEONG_GB = B.GWAJEONG_GB)
-	
+		                              and A.GWAJEONG_GB = B.GWAJEONG_GB
+		                              and A.CHASU = B.CHASU
+                                      and A.JUNGDAE_CD = B.JUNGDAE_CD)
 		 where 1 = 1
-		   and A.NYEONDO = <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
-								#{s_year}
-							</if>
-		   and A.GWAJEONG_GB = <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
-								#{s_gwajeongGb}
-							</if>;
+		 <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
+			and A.NYEONDO = #{s_year}
+		</if>
+  		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+			 and A.GWAJEONG_GB = #{s_gwajeongGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
+			and A.CHASU = #{s_hunryeonChasu}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jungdaeGb)">
+			and A.JUNGDAE_CD = #{s_jungdaeGb}
+		</if>;
 							
 		update GC_IMGWANSEONGJEOK_M A
 		   set JEOMSU = NVL(GR3_SUM_IPYEONG, 0) +
@@ -369,23 +487,35 @@
 	
 		   			    NVL(GUNSA_JEOMSU, 0)
 		 where 1 = 1
-		   and A.NYEONDO = <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
-									#{s_year}
-								</if>
-		   and A.GWAJEONG_GB = <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
-								#{s_gwajeongGb}
-						</if>;
+		   <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
+			and A.NYEONDO = #{s_year}
+		</if>
+  		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+			 and A.GWAJEONG_GB = #{s_gwajeongGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
+			and A.CHASU = #{s_hunryeonChasu}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jungdaeGb)">
+			and A.JUNGDAE_CD = #{s_jungdaeGb}
+		</if>;
 						
 		update GC_IMGWANSEONGJEOK_M A
 		   set SUNWI = RANK() OVER(order by JEOMSU desc, GR4_SUM_IPYEONG desc, GR4_WIN_IPYEONG desc, GR3_SUM_IPYEONG desc,
 		   									GR3_WIN_IPYEONG desc, GR4_SEC_GYONAE desc, GR4_FIR_GYONAE desc, GR3_SEC_GYONAE desc, GR3_FIR_GYONAE desc)
 		 where 1 = 1
-		   and A.NYEONDO = <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
-									#{s_year}
-								</if>
-		   and A.GWAJEONG_GB = <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
-								#{s_gwajeongGb}
-						</if>;
+		   <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
+			and A.NYEONDO = #{s_year}
+		</if>
+  		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+			 and A.GWAJEONG_GB = #{s_gwajeongGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
+			and A.CHASU = #{s_hunryeonChasu}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jungdaeGb)">
+			and A.JUNGDAE_CD = #{s_jungdaeGb}
+		</if>;
 	</update>
 	
 	<!-- 임관종합평가 반영 -->
@@ -403,22 +533,34 @@
 														and Z.PANJEONG_GB <![CDATA[ <> ]]> 'Y'
 														and Z.PG_HANGMOK_CD = Z1.PG_HANGMOK_CD)
 		 where 1 = 1
-		   and NYEONDO = <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
-									#{s_year}
-								</if>
-		   and GWAJEONG_GB = <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
-								#{s_gwajeongGb}
-						</if>;
+		   <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
+			and NYEONDO = #{s_year}
+		</if>
+  		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+			 and GWAJEONG_GB = #{s_gwajeongGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
+			and CHASU = #{s_hunryeonChasu}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jungdaeGb)">
+			and JUNGDAE_CD = #{s_jungdaeGb}
+		</if>;
 						
 		update GC_IMGWANDAESANG_M
 		   set JEOKBU_DAESANG_YN = case when IMPYEONG_RST = 'N' THEN 'Y' else 'N' END
 		 where 1 = 1
-		   and NYEONDO = <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
-									#{s_year}
-								</if>
-		   and GWAJEONG_GB = <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
-								#{s_gwajeongGb}
-						</if>;
+		   <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
+			and NYEONDO = #{s_year}
+		</if>
+  		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+			 and GWAJEONG_GB = #{s_gwajeongGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
+			and CHASU = #{s_hunryeonChasu}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jungdaeGb)">
+			and JUNGDAE_CD = #{s_jungdaeGb}
+		</if>;
 	</update>
 	
 	<!-- 평가과목별 과제 저장 -->
@@ -444,7 +586,9 @@
 				 where
 				     NYEONDO = #{item.nyeondo}
 					 and GWAJEONG_GB = #{item.gwajeongGb}
-					 and HAKBEON = #{item.hakbeon}
+					 and CHASU = #{item.chasu}
+					 and JUNGDAE_CD = #{item.jungdae_cd}
+					 and HAKBEON = #{item.hakbeon};
 			</if>
 		</foreach>
 	</update>

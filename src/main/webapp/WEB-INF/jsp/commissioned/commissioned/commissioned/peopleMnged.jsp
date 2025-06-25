@@ -39,6 +39,7 @@
 							<input type="number" size="4" maxlength="4" value="${SYSDATE.substring(0, 4)}" class="form-control form-control-sm text-center" name="s_year" id="s_year" title="연도 입력" />
 							<select class="form-select form-select-sm" name="s_gwajeongGb" id="s_gwajeongGb" title="과정구분 선택">
 							</select>
+							<select class="form-select form-select-sm" name="s_hunryeonChasu" id="s_hunryeonChasu" title="기수 선택"></select>
 						</div>
 						<div class="d-flex align-items-center gap-2 col-auto">
 							<input type="text" class="form-control form-control-sm" name="s_sagwanNo" id="s_sagwanNo" placeholder="후보생 번호" title="후보생 번호">
@@ -47,27 +48,27 @@
 							</button>
 							<input type="text" class="form-control form-control-sm" name="s_kname" id="s_kname" placeholder="후보생 이름" title="후보생 이름" readonly disabled tabindex="-1">
 						</div>
-						<div class="col-auto">
-							<select class="form-select form-select-sm" name="s_impyeongRst" id="s_impyeongRst" title="임관종합평가 선택">
-							</select>
-						</div>
 					</div>
 				</div>
 				<!-- 아랫줄 -->
 				<div class="d-flex flex-row align-items-center gap-2 flex-wrap">
 					<div class="d-flex gap-2 col-auto">
-						<select class="form-select form-select-sm" name="s_jeoeYn" id="s_jeoeYn" title="임관대상 선택">
-						</select>
-						<select class="form-select form-select-sm" name="s_gwonyeokGb" id="s_gwonyeokGb" title="권역구분 선택">
-						</select>
+						<select class="form-select form-select-sm" name="s_hunryeonGb" id="s_hunryeonGb" title="교육대 선택"></select>
+						<select class="form-select form-select-sm" name="s_jungdaeGb" id="s_jungdaeGb" title="중대 선택"></select>
 					</div>
 					<div class="d-flex align-items-center gap-2 col-auto">
-						<select class="form-select form-select-sm" name="s_hakgundanCd" id="s_hakgundanCd" title="학군단 선택"></select>
+						<select class="form-select form-select-sm" name="s_jeoeYn" id="s_jeoeYn" title="임관대상 선택">
+						</select>
+						<select class="form-select form-select-sm" name="s_imgwanjagyeok" id="s_imgwanjagyeok" title="임관자격심의 선택">
+						</select>
+						<select class="form-select form-select-sm" name="s_impyeongRst" id="s_impyeongRst" title="임관종합평가 선택">
+						</select>
 					</div>
-					<div class="col-auto">
-							<select class="form-select form-select-sm" name="s_imgwanjagyeok" id="s_imgwanjagyeok" title="임관자격심의 선택">
-							</select>
-						</div>
+					<!-- <div class="col-auto">
+						<select class="form-select form-select-sm" name="s_hakgundanCd" id="s_hakgundanCd" title="학군단 선택"></select>
+						<select class="form-select form-select-sm" name="s_gwonyeokGb" id="s_gwonyeokGb" title="권역구분 선택">
+						</select>
+					</div>-->
 				</div>
 			</div>
 			<!-- 조회 버튼 영역 -->
@@ -91,10 +92,10 @@
 							<div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
 							<div class="ms-1">임관대상자 리스트</div>
 						</div>
-						<div class="col-sm-auto">
+						<!--  <div class="col-sm-auto">
 							<input type="text" class="form-control form-control-sm text-center" name="s_gisu" id="s_gisu" placeholder="대상기수 입력" title="대상기수 입력"
        						step="1" min="1" pattern="\d+" oninput="this.value = this.value.replace(/[^0-9]/g, '')" />
-						</div>
+						</div>-->
 						<div class="col-sm-auto">
 							<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnCreate01"><i class="bx bx-cogr"></i>대상자생성</button>
 							<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnCreate02"><i class="bx bx-check-square"></i>임관성적반영</button>
@@ -136,17 +137,33 @@ $(document).ready(function() {
 	    ,callbackFunc : function() {
 	    	// 훈련명 조회
 		    $('#commissionedPeopleMnged').find('#s_hunryeonChasu').setCommonCodeList({
-		        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+		    	url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
 		        ,valueField  : 'chasu'
-		        ,labelField  : 'hunryeonNm'
+		        ,labelField  : 'gisu'
 		        ,s_year      : $('#commissionedPeopleMnged').find("#s_year").val()
 		        ,s_gwajeongGb: $('#commissionedPeopleMnged').find("#s_gwajeongGb").val()
+		        ,optionLabel : "기수 선택"
+			});
+   		}
+	});
+	// 훈련구분
+    $('#commissionedPeopleMnged').find('#s_hunryeonGb').setCommonCodeList({
+	     daeCd       : 'EE020'
+	    ,sayongYn	 : 'Y'
+	    ,optionLabel : "교육대 선택"
+    	,callbackFunc : function() {
+	    	// 중대 조회
+		    $('#commissionedPeopleMnged').find('#s_jungdaeGb').setCommonCodeList({
+		    	daeCd       : 'EE160'
+	    	    ,sayongYn	 : 'Y'
+    	    	,item01      : $('#commissionedPeopleMnged').find("#s_hunryeonGb").val()
+	    	    ,optionLabel : "중대 선택"
 			});
    		}
 	});
 	// 임관종합평가
 	const options01 = [
-	  { code: '', name: '전체' },
+	  { code: '', name: '임관종합평가 선택' },
 	  { code: 'Y', name: '합격' },
 	  { code: 'N', name: '불합격' }
 	];
@@ -159,7 +176,7 @@ $(document).ready(function() {
 	});
 	// 임관대상
 	const options02 = [
-	  { code: '', name: '전체' },
+	  { code: '', name: '임관대상 선택' },
 	  { code: 'Y', name: '미대상' },
 	  { code: 'N', name: '대상' }
 	];
@@ -184,10 +201,15 @@ $(document).ready(function() {
    ,optionLabel : "전체"
    });
 	// 임관자격심의
+	const options03 = [
+	  { code: '', name: '임관자격심의 선택' },
+	  { code: 'Y', name: '합격' },
+	  { code: 'N', name: '불합격' }
+	];
 	const $select03 = $('#commissionedPeopleMnged').find('#s_imgwanjagyeok');
 	$select03.empty();
 	
-	options01.forEach(opt => {
+	options03.forEach(opt => {
 	  $select03.append(new Option(opt.name, opt.code));
 	});
 	//---------------------------------------------------
@@ -218,11 +240,34 @@ $(document).ready(function() {
 	$('#commissionedPeopleMnged').find("#s_year").on("change", function(e) {
 		// 훈련명 select 설정
 	    $('#commissionedPeopleMnged').find('#s_hunryeonChasu').setCommonCodeList({
-	        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+	        url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
 	        ,valueField  : 'chasu'
-	        ,labelField  : 'hunryeonNm'
+	        ,labelField  : 'gisu'
 	        ,s_year      : $('#commissionedPeopleMnged').find("#s_year").val()
 	        ,s_gwajeongGb: $('#commissionedPeopleMnged').find("#s_gwajeongGb").val()
+	        ,optionLabel : "기수 선택"
+		});
+	});
+	// 검색조건: 과정구분 변경
+	$('#commissionedPeopleMnged').find("#s_gwajeongGb").on("change", function(e) {
+		// 훈련명 select 설정
+	    $('#commissionedPeopleMnged').find('#s_hunryeonChasu').setCommonCodeList({
+	        url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+	        ,valueField  : 'chasu'
+	        ,labelField  : 'gisu'
+	        ,s_year      : $('#commissionedPeopleMnged').find("#s_year").val()
+	        ,s_gwajeongGb: $('#commissionedPeopleMnged').find("#s_gwajeongGb").val()
+	        ,optionLabel : "기수 선택"
+		});
+	});
+	// 검색조건: 교육대 변경
+	$('#commissionedPeopleMnged').find("#s_hunryeonGb").on("change", function(e) {
+		// 중대 select 설정
+	    $('#commissionedPeopleMnged').find('#s_jungdaeGb').setCommonCodeList({
+	    	daeCd       : 'EE160'
+    	    ,sayongYn	 : 'Y'
+   	    	,item01      : $('#commissionedPeopleMnged').find("#s_hunryeonGb").val()
+    	    ,optionLabel : "중대 선택"
 		});
 	});
 	
@@ -549,10 +594,12 @@ var commissionedPeopleMnged = {
 				data : {
 					s_year			: $('#commissionedPeopleMnged').find("#s_year").val(),
 					s_gwajeongGb	: $('#commissionedPeopleMnged').find("#s_gwajeongGb").val(),
+					s_hunryeonChasu	: $('#commissionedPeopleMnged').find("#s_hunryeonChasu").val(),
 					s_jeoeYn		: $('#commissionedPeopleMnged').find("#s_jeoeYn").val(),
-					s_gwonyeokGb	: $('#commissionedPeopleMnged').find("#s_gwonyeokGb").val(),
+					//s_gwonyeokGb	: $('#commissionedPeopleMnged').find("#s_gwonyeokGb").val(),
 					s_hakgundanCd	: $('#commissionedPeopleMnged').find("#s_hakgundanCd").val(),
 					s_impyeongRst	: $('#commissionedPeopleMnged').find("#s_impyeongRst").val(),
+					s_jungdaeGb		: $('#commissionedPeopleMnged').find("#s_jungdaeGb").val(),
 					adminYn			: "${LoginUserVO.assessmentAdminYn}",
 					userId			: "${LoginUserVO.userId}",
 				},
@@ -591,7 +638,7 @@ var commissionedPeopleMnged = {
 		// 변경사항 반영
 		commissionedPeopleMnged.grid01.getEditController().commitCurrentEdit();
 		// 과목명
-		if ($('#commissionedPeopleMnged').find("#s_gisu").val() == null || $('#commissionedPeopleMnged').find("#s_gisu").val() === "" || $('#commissionedPeopleMnged').find("#s_gisu").val() <= 0) {
+		if ($('#commissionedPeopleMnged').find("#s_hunryeonChasu").val() == null || $('#commissionedPeopleMnged').find("#s_gisu").val() === "" || $('#commissionedPeopleMnged').find("#s_gisu").val() <= 0) {
 			warningModal.show("확인", "대상 기수를 입력하세요.");
 			return;
 		}
@@ -599,10 +646,12 @@ var commissionedPeopleMnged = {
 	        var result = await $.ajax({
 	            url : contextRoot + "/commissioned/commissioned/commissioned/peopleMng/checkImgwan.do",
 	            data : {
-	                gwajeongGbNm : $('#commissionedPeopleMnged').find("#s_gwajeongGb option:checked").text(),
-	                s_year       : $('#commissionedPeopleMnged').find("#s_year").val(),
-	                s_gwajeongGb : $('#commissionedPeopleMnged').find("#s_gwajeongGb").val(),
-	                s_hunryeonChasu : $('#commissionedPeopleMnged').find("#s_gisu").val(),
+	                gwajeongGbNm 	: $('#commissionedPeopleMnged').find("#s_gwajeongGb option:checked").text(),
+	                s_year       	: $('#commissionedPeopleMnged').find("#s_year").val(),
+	                s_gwajeongGb 	: $('#commissionedPeopleMnged').find("#s_gwajeongGb").val(),
+	                //s_hunryeonChasu : $('#commissionedPeopleMnged').find("#s_gisu").val(),
+	                s_hunryeonChasu	: $('#commissionedPeopleMnged').find("#s_hunryeonChasu").val(),
+	                s_jungdaeGb		: $('#commissionedPeopleMnged').find("#s_jungdaeGb").val(),
 	            },
 	            type : "post",
 	            dataType : "json"
@@ -630,6 +679,8 @@ var commissionedPeopleMnged = {
 	                            gwajeongGbNm : $('#commissionedPeopleMnged').find("#s_gwajeongGb option:checked").text(),
 	                            s_year       : $('#commissionedPeopleMnged').find("#s_year").val(),
 	                            s_gwajeongGb : $('#commissionedPeopleMnged').find("#s_gwajeongGb").val(),
+	                            s_jungdaeGb		: $('#commissionedPeopleMnged').find("#s_jungdaeGb").val(),
+	                            s_hunryeonChasu	: $('#commissionedPeopleMnged').find("#s_hunryeonChasu").val(),
 	                            s_gisu : $('#commissionedPeopleMnged').find("#s_gisu").val(),
 	                        },
 	                        type : "post",
@@ -673,6 +724,8 @@ var commissionedPeopleMnged = {
 	                gwajeongGbNm : $('#commissionedPeopleMnged').find("#s_gwajeongGb option:checked").text(),
 	                s_year       : $('#commissionedPeopleMnged').find("#s_year").val(),
 	                s_gwajeongGb : $('#commissionedPeopleMnged').find("#s_gwajeongGb").val(),
+	                s_jungdaeGb		: $('#commissionedPeopleMnged').find("#s_jungdaeGb").val(),
+                    s_hunryeonChasu	: $('#commissionedPeopleMnged').find("#s_hunryeonChasu").val(),
 	            },
 	            type : "post",
 	            dataType : "json"
@@ -700,6 +753,8 @@ var commissionedPeopleMnged = {
 	                            gwajeongGbNm : $('#commissionedPeopleMnged').find("#s_gwajeongGb option:checked").text(),
 	                            s_year       : $('#commissionedPeopleMnged').find("#s_year").val(),
 	                            s_gwajeongGb : $('#commissionedPeopleMnged').find("#s_gwajeongGb").val(),
+	                            s_jungdaeGb		: $('#commissionedPeopleMnged').find("#s_jungdaeGb").val(),
+	                            s_hunryeonChasu	: $('#commissionedPeopleMnged').find("#s_hunryeonChasu").val(),
 	                        },
 	                        type : "post",
 	                        dataType : "json"
@@ -742,6 +797,8 @@ var commissionedPeopleMnged = {
 	                gwajeongGbNm : $('#commissionedPeopleMnged').find("#s_gwajeongGb option:checked").text(),
 	                s_year       : $('#commissionedPeopleMnged').find("#s_year").val(),
 	                s_gwajeongGb : $('#commissionedPeopleMnged').find("#s_gwajeongGb").val(),
+	                s_jungdaeGb		: $('#commissionedPeopleMnged').find("#s_jungdaeGb").val(),
+                    s_hunryeonChasu	: $('#commissionedPeopleMnged').find("#s_hunryeonChasu").val(),
 	            },
 	            type : "post",
 	            dataType : "json"
@@ -769,6 +826,8 @@ var commissionedPeopleMnged = {
 	                            gwajeongGbNm : $('#commissionedPeopleMnged').find("#s_gwajeongGb option:checked").text(),
 	                            s_year       : $('#commissionedPeopleMnged').find("#s_year").val(),
 	                            s_gwajeongGb : $('#commissionedPeopleMnged').find("#s_gwajeongGb").val(),
+	                            s_jungdaeGb		: $('#commissionedPeopleMnged').find("#s_jungdaeGb").val(),
+	                            s_hunryeonChasu	: $('#commissionedPeopleMnged').find("#s_hunryeonChasu").val(),
 	                        },
 	                        type : "post",
 	                        dataType : "json"
