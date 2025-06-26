@@ -16,6 +16,7 @@
 			      ,JJ.SINCHEONG_SAYU
 			      ,JJ.BEF_JEOMSU
 			      ,JJ.AFT_JEOMSU
+			      ,JJ.JUNGDAE_CD
 			      ,JJ.JEONGJEONG_GB
 			      ,JJ.HWAKIN_ID
 			      ,(select CODE_NM
@@ -156,39 +157,45 @@
 			   and SJ.HAKBEON = #{hakbeon};
 	</select>
 	
+	
 	<update id="updateGradeInquiry" parameterType="map">
 			update AA_JEONGJEONG_M
 			   set JEONGJEONG_GB = #{jeongjeongGbS}
-			      ,JEONGJEONG_NAEYONG = #{jeongjeongNaeyong}
-			      ,AFT_JEOMSU = #{aftJeomsu1}
+			      ,JEONGJEONG_NAEYONG2 = #{jeongjeongNaeyong}
+			      ,AFT_JEOMSU = case when #{jeongjeongGbS} = '04' THEN #{aftJeomsu1} else BEF_JEOMSU END
 			      ,HWAKIN_ID = #{inputId}
 			      ,GYOGWAN_ID = #{inputId}
 			      ,UPDATE_ID = #{inputId}
 			      ,UPDATE_DT = SYSTIMESTAMP
 			      ,UPDATE_PG = #{updatePg}
 			      ,UPDATE_IP = #{updateIp}
-			 where 
-			 	NYEONDO = #{nyeondo}
+			 where NYEONDO = #{nyeondo}
 			   and GWAJEONG_GB  = #{gwajeongGb}
 			   and CHASU = #{chasu}
 			   and GWAMOK_CD = #{gwamokCd}
 			   and GWAJE_CD = #{gwajeCd}
 			   and SEBU_GWAJE_CD = #{sebuGwajeCd}
-			   and HAKBEON = #{hakbeon};
-	</update>
+			   and HAKBEON = #{hakbeon}
+			   and JUNGDAE_CD = #{jungdaeCd};
 		
 		
-	<update id="updateGradeInquiry22222" parameterType="map">
-			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
-			and JJ.GWAJEONG_GB = #{s_gwajeongGb}
-		</if>
-		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
-			and JJ.CHASU = #{s_hunryeonChasu}
-		</if>
-		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jeongjeongGb)">
-			and JJ.JEONGJEONG_GB = #{s_jeongjeongGb}
-		</if>
-	</update>
+			update AA_SUGANG_M
+			   set HWANSAN_JEOMSU = #{aftJeomsu1}
+			      ,UPDATE_ID = #{inputId}
+			      ,UPDATE_DT = SYSTIMESTAMP
+			      ,UPDATE_PG = #{updatePg}
+			      ,UPDATE_IP = #{updateIp}
+			      ,BIGO = '성적이의신청에 따른 정정'
+			 where NYEONDO = #{nyeondo}
+			   and GWAJEONG_GB  = #{gwajeongGb}
+			   and CHASU = #{chasu}
+			   and GWAMOK_CD = #{gwamokCd}
+			   and GWAJE_CD = #{gwajeCd}
+			   and SEBU_GWAJE_CD = #{sebuGwajeCd}
+			   and HAKBEON = #{hakbeon}
+			   and JUNGDAE_CD = #{jungdaeCd};
+			   ;
+	</update>	
 		
 	
 </mapper>

@@ -313,7 +313,7 @@ var assessmentRegisterGrade = {
 		formData.append("file", files[0]);
 		
 		$.ajax({
-			url : contextRoot + "/assessment/trainee/grade/gradeRegistation/uploadExcel.do",
+			url : contextRoot + "/assessment/trainee/grade/registerGrade/uploadExcel.do",
 			processData : false,
 			contentType : false,
 			data : formData,
@@ -323,7 +323,7 @@ var assessmentRegisterGrade = {
 				// 세션 종료 체크
 				//----------------------------------------
 				
-
+				console.log("1111111111111111111111");
 				// 결과 메시지 처리
 				if (responseData.resultCode == "0") {
 					alertModal.show("확인", responseData.resultMsg);
@@ -388,7 +388,7 @@ var assessmentRegisterGrade = {
 		confirmModal.show("저장확인", message);
 		$("#confirmModal").find(".confirm").off("click").on("click", function() {
 			var ajaxOption = {
-				url : contextRoot + "/assessment/trainee/grade/gradeRegistation/saveExcelData.do",
+				url : contextRoot + "/assessment/trainee/grade/registerGrade/saveExcelData.do",
 				data : {"dataList": JSON.stringify(data)},
 				success : assessmentRegisterGrade.saveCallback02
 			};

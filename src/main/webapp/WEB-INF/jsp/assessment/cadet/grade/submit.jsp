@@ -115,23 +115,23 @@
 	        </div>
 	
 	        <!-- Grid02 -->
-	        <div id="assessmentSubmit-myContainer02" class="mb-2" style="min-height: 100px;">
-	          <div id="assessmentSubmit-myGrid02" class="slick-container alpine-theme"></div>
+	        <div id="assessmentSubmit-myContainer03" class="mb-2" style="min-height: 100px;">
+	          <div id="assessmentSubmit-myGrid03" class="slick-container alpine-theme"></div>
 	        </div>
 	
-	        <!-- Grid03 헤더 -->
+	        <!-- Grid03 헤더 
 	        <div class="d-flex justify-content-between align-items-center mb-0 mt-0">
 			  <div class="d-flex align-items-center">
 			    <div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
 			    <div class="ms-1">편성대대 성적집계현황</div>
 			  </div>
 			  <div class="font-14 text-end" id="rowCnt02">총 0 건</div>
-			</div>
+			</div> -->
 	
-	        <!-- Grid03 -->
+	        <!-- Grid03 
 	        <div id="assessmentSubmit-myContainer03" style="margin-top: 0;">
 	          <div id="assessmentSubmit-myGrid03" class="slick-container alpine-theme"></div>
-	        </div>
+	        </div> -->
 	      </div>
 	
 	    </div>
@@ -142,8 +142,7 @@
 </div>
 
 <style>
-	#assessmentSubmit-myGrid01 div div div  .slick-cell.l0.r0,
-	#assessmentSubmit-myGrid02 div div div  .slick-cell.l0.r0 {
+	#assessmentSubmit-myGrid01 div div div  .slick-cell.l0.r0 {
 		display: flex;
 	}
 </style>
@@ -421,7 +420,7 @@ var assessmentSubmit = {
 	//---------------------------------------------------
 	initGridAll : function() {
 		assessmentSubmit.initGrid01();
-		assessmentSubmit.initGrid02();
+		//assessmentSubmit.initGrid02();
 		assessmentSubmit.initGrid03();
 	},
 
@@ -518,7 +517,7 @@ var assessmentSubmit = {
 			console.log("item ''", item);
 	    	// 부서 하위리스트 조회
 			setTimeout(function() {
-				assessmentSubmit.selectList02(item);
+				//assessmentSubmit.selectList02(item);
 				assessmentSubmit.selectList03(item);
 			}, 100);
 	    	
@@ -529,7 +528,7 @@ var assessmentSubmit = {
 	//---------------------------------------------------
 	// grid02, dataView02 초기화 
 	//---------------------------------------------------
-	initGrid02 : function() {
+	<%-- initGrid02 : function() {
 		if (assessmentSubmit.dataView02) assessmentSubmit.dataView02.destroy();
 		if (assessmentSubmit.grid02) assessmentSubmit.grid02.destroy();
 
@@ -610,7 +609,7 @@ var assessmentSubmit = {
 			// 현재 Row의 상세정보 표출
 			$('#assessmentSubmit').find('#detailForm').setDataToForm(item);
 		});
-	},
+	},  --%>
 	
 	
 	//---------------------------------------------------
@@ -755,7 +754,7 @@ var assessmentSubmit = {
 	},
 	selectListCallback02 : function(responseData, resultList) {
 		// 그리드 초기화
-		assessmentSubmit.initGrid02();
+		//assessmentSubmit.initGrid02();
 		
 		assessmentSubmit.data02 = resultList;
 		
@@ -785,7 +784,7 @@ var assessmentSubmit = {
 		var ajaxOption = {
 				url : contextRoot + "/assessment/cadet/grade/submit/selectSubmitList3.do",
 				data : {
-					s_psDaedae: $('#assessmentSubmit').find("#s_psDaedae").val(),
+					s_psJungdae: $('#assessmentSubmit').find("#s_psJungdae").val(),
 					//SEL_CHK: SEL_CHK,
 					item
 				},
@@ -909,7 +908,7 @@ var assessmentSubmit = {
 	fnJipgye : function() {
 		var item = assessmentSubmit.selectedItem;
 		console.log("fnJipgye", item);
-		console.log("fnJipgye", $('#assessmentSubmit').find("#s_psDaedae").val());
+		console.log("fnJipgye", $('#assessmentSubmit').find("#s_psJungdae").val());
 		//$('#assessmentSubmit').find("#s_psDaedae").val()
 		
 		
@@ -920,23 +919,19 @@ var assessmentSubmit = {
 			return false;
 		}
 		
-		if (String(V_CHK.hunryeonGwajeong).substring(0, 1) === '2') {
-			//SEL_CHK = 'H'
-			
-		} else {
 			//SEL_CHK = 'D'
 			var ajaxOption = {
 					url : contextRoot + "/assessment/cadet/grade/submit/fnJipgye.do",
 					data : {
 						item,
-						s_psDaedae: $('#assessmentSubmit').find("#s_psDaedae").val(),
+						s_psJungdae: $('#assessmentSubmit').find("#s_psJungdae").val(),
 					},
 					success : assessmentSubmit.fnJipgyeCallback
 				};
 				ajaxRequest(ajaxOption);
 				
 			
-		}
+		
 	},
 	
 	
@@ -965,34 +960,29 @@ var assessmentSubmit = {
 	
 	//최종제출
 	fnJaechul : function() {
-		var item = assessmentSubmit.jaechul;
 		var item1 = assessmentSubmit.selectedItem;
 		
 		// 처리결과
-		if (item == null || item === "") {
+		if (item1 == null || item1 === "") {
 				warningModal.show("확인", "확정 할 내역이 없습니다.");
 			
 			return false;
 		}
 		
-		console.log(item, "tete");
-		if (String(V_CHK.hunryeonGwajeong).substring(0, 1) === '2') {
-			//SEL_CHK = 'H'
+
 			
-		} else {
-			//SEL_CHK = 'D'
 			var ajaxOption = {
 					url : contextRoot + "/assessment/cadet/grade/submit/fnJaechul.do",
 					data : {
 						item1,
-						s_psDaedae: $('#assessmentSubmit').find("#s_psDaedae").val(),
+						s_psJungdae: $('#assessmentSubmit').find("#s_psJungdae").val(),
 					},
 					success : assessmentSubmit.fnJaechulCallback
 				};
 				ajaxRequest(ajaxOption);
 				
 			
-		}
+	
 		
 	},
 	

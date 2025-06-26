@@ -202,12 +202,19 @@ public class SubmitService {
 				
 				// ---------------------- 조건 1: 최종제출 여부 확인 ----------------------
 				int cnt = (int) commonDao.selectOne(SQLNAMESPACE, "selectAlreadySubmittedCount", paramMap);
-				if (cnt <= 0) {
+				if (cnt > 0) {
 					resultMap.put("resultCode", "-1");
 					resultMap.put("resultMsg", "이미 최종제출된 내역이 있습니다.");
 					return resultMap;
 				}
-
+				
+				// ---------------------- 조건 1: 최종제출 여부 확인 ----------------------
+				cnt = (int) commonDao.selectOne(SQLNAMESPACE, "selectAlreadyJipgeaCount", paramMap);
+				if (cnt > 0) {
+					resultMap.put("resultCode", "-1");
+					resultMap.put("resultMsg", "이미 성적집계된 내역이 있습니다.\\n삭제 후 재집계하시겠습니까?");
+				}
+				/*
 				// ---------------------- 조건 2: 수강내역 확인 ----------------------
 				cnt = (int) commonDao.selectOne(SQLNAMESPACE, "selectSugangMn", paramMap);
 				if (cnt > 0) {
@@ -240,11 +247,14 @@ public class SubmitService {
 					return resultMap;
 				}
 				
+				*/
 				
 				commonDao.delete(SQLNAMESPACE, "deleteJipgye", paramMap);
 				
 				// 전송 처리
 				resultCount = commonDao.insert(SQLNAMESPACE, "fnJipgye", paramMap);
+				
+				
 				if (resultCount > -1) {
 					resultMap.put("resultCode", "0");
 					resultMap.put("resultMsg" , "과목성적 집계가 완료되었습니다.");
@@ -254,6 +264,7 @@ public class SubmitService {
 				}
 			} catch (Exception e) {
 				log.info("insertAnnouncement error!");
+				throw new RuntimeException("fnJipgye 처리 중 오류 발생", e); // 트랜잭션 롤백 유도
 			}
 
 			return resultMap;

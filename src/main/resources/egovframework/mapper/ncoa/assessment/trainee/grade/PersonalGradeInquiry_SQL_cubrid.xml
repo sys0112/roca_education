@@ -377,7 +377,7 @@
 				#{inputId}, SYSTIMESTAMP, #{updatePg}, #{updateIp},
 			    #{inputId}, SYSTIMESTAMP,
 				TO_CHAR(SYSDATE, 'YYYYMMDD'), #{sayu},
-				'01', '',
+				'04', '',
 				'', case when #{gubun} = 'SB' then 0 else #{hwansanJeomsu} end, 0,
 				case when #{gubun} in ('SB', 'CR', 'HG') then #{rankHwansan} else '' end
 			);

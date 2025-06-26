@@ -750,19 +750,9 @@ var assessmentGradeInquiry = {
 			return false;
 		} */
 		
-		// 처리결과
-		if (jeongjeongGbS === "03" || jeongjeongGbS === "04") {
-				warningModal.show("확인", "수정할 수 없습니다.");
-				$("#warningModal").find(".confirm").off("click").on("click", function() {
-					$('#assessmentGradeInquiry').find('#detailForm').find('#jeongjeongGbS').focus();
-				});
-			
-			return false;
-		}
-		
 
 		// 처리내용
-		if (jeongjeongGbS == "02" || jeongjeongGbS == "01") {
+		if (jeongjeongGbS == "04" ) {
 
 			if (jeongjeongNaeyong == null || jeongjeongNaeyong === "") {
 				warningModal.show("확인", "처리내용 입력하세요.");
@@ -789,7 +779,13 @@ var assessmentGradeInquiry = {
 				return false;
 			}
 			
-
+		}else{
+			warningModal.show("확인", "수정할 수 없습니다.");
+			$("#warningModal").find(".confirm").off("click").on("click", function() {
+				$('#assessmentGradeInquiry').find('#detailForm').find('#jeongjeongGbS').focus();
+			});
+		
+			return false;
 		}
 
 
