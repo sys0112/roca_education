@@ -44,7 +44,7 @@ public class GradeInquiryController {
 		// 판정방법 리스트 가져오기(AA210)
 				paramMap.put("daeCd", "AA150");
 				paramMap.put("sayongYn", "Y");
-				paramMap.put("item01", "Y");
+				paramMap.put("item03", "Y");
 				ReturnHashMap jeongjeongMethodMap = commonService.selectCommonCodeList(paramMap);
 				if (jeongjeongMethodMap != null && jeongjeongMethodMap.containsKey("resultList")) {
 					model.addAttribute("jeongjeongMethodList", CommonUtil.convertListToJson( (List<Map<String, Object>>) jeongjeongMethodMap.get("resultList") ));
