@@ -331,6 +331,57 @@ $(document).ready(function() {
 			});
 
 		},
+			//---------------------------------------------------
+		// 리스트 조회 
+		//---------------------------------------------------
+		selectList01 : function() {
+			return new Promise((resolve, reject) => {
+				// // 훈련차수
+				// if ($('#commissionedSchoolPeople').find('#s_hunryeonChasu').val() == null || $('#commissionedSchoolPeople').find('#s_hunryeonChasu').val() == 0) {
+				// 	warningModal.show("확인", "훈련차수를 선택하세요.");
+				// 	return;
+				// }
+			
+				// var ajaxOption = {
+				// 		url : contextRoot + "/assessment/cadet/grade/registerTraining/selectSubjectList.do",
+				// 		data : {
+				// 			s_year			: $('#commissionedSchoolPeople').find("#s_year").val(),
+				// 			s_gwajeongGb	: $('#commissionedSchoolPeople').find("#s_gwajeongGb").val(),
+				// 			s_hunryeonChasu	: $('#commissionedSchoolPeople').find("#s_hunryeonChasu").val(),
+				// 			s_userId		: $('#commissionedSchoolPeople').find("#s_userId").val(),
+				// 			s_jungdaeGb		: $('#commissionedSchoolPeople').find("#s_jungdaeGb").val(),
+				// 			adminYn			: "${LoginUserVO.assessmentAdminYn}",
+				// 			userId			: "${LoginUserVO.userId}",
+				// 		},
+				// 		success : commissionedSchoolPeople.selectListCallback01
+				// 	};
+				// 	ajaxRequest(ajaxOption);
+			});
+		},
+		selectListCallback01 : function(responseData, resultList) {
+			// // 그리드 초기화
+			// commissionedSchoolPeople.initGrid01();
+			
+			// commissionedSchoolPeople.data01 = resultList;
+			// console.log("resultList2 : ",resultList);
+			// // stat, id, No. 설정
+			// for (var i = 0; i < commissionedSchoolPeople.data01.length; i++){
+			// 	commissionedSchoolPeople.data01[i].stat 	= "R";
+			// 	commissionedSchoolPeople.data01[i].id 	= "id_" + i;
+			// 	commissionedSchoolPeople.data01[i].no 	= i + 1;
+			// 	commissionedSchoolPeople.data01[i].sort 	= (commissionedSchoolPeople.data01[i].sort) ? commissionedSchoolPeople.data01[i].sort + "" : "";	// 숫자형 컬럼값 문자형으로 변환
+			// 	commissionedSchoolPeople.data01[i].btnSearchGwamok= "검색";		// 버튼의 텍스트로 사용할 문구 설정
+			// }
+			// commissionedSchoolPeople.dataView01.beginUpdate();
+			// commissionedSchoolPeople.dataView01.setItems(commissionedSchoolPeople.data01);
+			// commissionedSchoolPeople.dataView01.endUpdate();
+			
+			// commissionedSchoolPeople.grid01.setFocus();
+			// commissionedSchoolPeople.grid01.invalidate();
+			
+			// // 첫번째 Row 선택
+			// commissionedSchoolPeople.grid01.setActiveCell(0, 0);
+		},
 		//---------------------------------------------------
 		// 검색조건 : 후보생 검색
 		//---------------------------------------------------
