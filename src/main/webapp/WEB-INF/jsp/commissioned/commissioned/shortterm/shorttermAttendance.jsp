@@ -59,7 +59,7 @@
 			<div class="ms-1 d-flex align-items-center" style="white-space: nowrap; min-width: 150px;">출석통지서 정보 일괄적용</div>
 			<!--출석일시-->
 			<div class="d-flex flex-row col-2">
-				<div class="d-flex align-items-center" style="white-space: nowrap; min-width: 60px;">출석일시</div>
+				<div class="d-flex align-items-center" style="min-width: 60px;">출석일시</div>
 				<div class="input-group input-group-sm d-flex flex-a-c">
 					<input type="text" class="form-control form-control-sm flatpickr date-num text-center" name="i_tonjiseo_chulseok_dt" id="i_tonjiseo_chulseok_dt" title="출석일시">
 					<input type="text" class="form-control form-control-sm flatpickr time-num text-center" name="i_tonjiseo_chulseok_time" id="i_tonjiseo_chulseok_time" title="출석시간" placeholder="시간" value="00:00">
@@ -67,12 +67,12 @@
 			</div>
 			<!--출석장소-->
 			<div class="d-flex flex-row col-2">
-				<div class="d-flex align-items-center" style="white-space: nowrap; min-width: 60px;">출석장소</div>
+				<div class="d-flex align-items-center" style="min-width: 60px;">출석장소</div>
 				<input type="text" class="form-control form-control-sm" name="i_tonjiseo_chulseok_jangso" id="i_tonjiseo_chulseok_jangso" placeholder="출석장소" title="출석장소">
 			</div>
 			<!--복장-->
 			<div class="d-flex flex-row col-2">
-				<div class="d-flex align-items-center" style="white-space: nowrap; min-width: 40px;">복장</div>
+				<div class="d-flex align-items-center" style="min-width: 40px;">복장</div>
 				<input type="text" class="form-control form-control-sm" name="i_tonjiseo_chulseok_bokjang" id="i_tonjiseo_chulseok_bokjang" value="전투복" placeholder="전투복" title="전투복" readonly>
 			</div>
 			<!--일괄적용 버튼-->

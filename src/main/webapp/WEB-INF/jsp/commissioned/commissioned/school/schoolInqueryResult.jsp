@@ -94,9 +94,11 @@
 							<div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
 							<div class="ms-1">학군사관 임관 적부 심의 대상자</div>
 						</div>
-						<div class="col-sm-auto">
-							<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnGigan02"><i class="bx bx-check-square"></i>기간설정</button>
-						</div>
+						<!-- 
+							<div class="col-sm-auto">
+								<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnGigan02"><i class="bx bx-check-square"></i>기간설정</button>
+							</div> 
+						-->
 						<div class="col-sm text-end" id="rowCnt01">총 0 건</div>
 					</div>
 					<div class="row align-items-center mb-2">
@@ -113,10 +115,254 @@
 
 <script>
 $(document).ready(function() {
-		//--------------------------------------------------- 
+	var commissionedSchoolInqueryResult = {
+		//---------------------------------------------------
+		// 페이지 변수
+		//---------------------------------------------------
+		menuInfo : null,
+		resizer01 : null,
+		pagination01 : null,
+		grid01 : null,
+		dataView01 : null,
+		data01 : {},
+		columns01 : [],
+		options01 : {
+			editable: true,
+			enableAddRow: false,
+			enableCellNavigation: true,
+			enableColumnReorder: false,
+			forceFitColumns: true,
+			rowHeight: 30,
+			headerHeight: headerHeight * 2, // 2줄 헤더
+			createPreHeaderPanel: true,		// 헤더 grouping 사용하는 경우 사용되는 패널
+		},
+		//---------------------------------------------------
+		// 헤더 Grouping 함수
+		//---------------------------------------------------
+		createHeaderRow01 : function() {
+			var header = commissionedSchoolInqueryResult.grid01.getHeader();
+			var headerColumnWidthDiff = commissionedSchoolInqueryResult.grid01.getHeaderColumnWidthDiff();
+			const columns = commissionedSchoolInqueryResult.grid01.getColumns();
+
+			var preHeaderPanelElm = commissionedSchoolInqueryResult.grid01.getPreHeaderPanel();
+			preHeaderPanelElm.innerHTML = "";
+			preHeaderPanelElm.className = "slick-header-columns";
+			preHeaderPanelElm.style.left = "-1000px";
+			preHeaderPanelElm.style.width = `\${commissionedSchoolInqueryResult.grid01.getHeadersWidth()}px`;
+			preHeaderPanelElm.parentElement.classList.add("slick-header");
+			preHeaderPanelElm.parentElement.classList.add("slick-group-header");
+			preHeaderPanelElm.parentElement.classList.remove("slick-preheader-panel");
+			
+			var m, headerElm, lastColumnGroup = '', widthTotal = 0, mergeStartInfo = [];
+
+			for (var i = 0; i < columns.length; i++) {
+				m = columns[i];
+				
+				if ($("#commissionedSchoolInqueryResult").find("#" + m.id + "_colspan")[0]) {
+					header.removeChild($("#commissionedSchoolInqueryResult").find("#" + m.id + "_colspan")[0]);
+				}
+				
+				if (m) {
+					if (lastColumnGroup === m.columnGroup && i>0) {
+						widthTotal += m.width;
+						headerElm.style.width = `\${widthTotal - headerColumnWidthDiff}px`;
+					} else {
+						widthTotal = m.width;
+						headerElm = document.createElement("div");
+						headerElm.className = "slick-group-header-span slick-group-header-cell slick-header-column";
+						headerElm.style.width = `\${m.width - headerColumnWidthDiff}px`;
+						headerElm.dataset.group = m.columnGroup || "";
+		
+						const spanElm = document.createElement("span");
+						spanElm.className = "slick-column-name";
+						spanElm.textContent = m.columnGroupText || "";
+						headerElm.appendChild(spanElm);
+						if (spanElm.textContent == "") headerElm.classList.remove("slick-group-header-span");
+						preHeaderPanelElm.appendChild(headerElm);
+					}
+					
+					// 헤더 Merge 처리 시작
+					if (i>0 && m.headerColspan && lastColumnGroup != m.columnGroup) {
+						// 병합 대상 첫번째 컬럼 정보
+						var info = {"id": m.id, "left": $("#"+ commissionedSchoolInqueryResult.grid01.getHeaderColumn(m.id).id).position().left};
+						mergeStartInfo.push(info);
+					}
+					
+					if (m.headerColspan && (i == (columns.length-1) || m.columnGroup != columns[i+1].columnGroup)) {
+						var mergeCol = headerElm.cloneNode(true);
+						mergeCol.id = m.id + "_colspan";
+						//mergeCol.classList.remove("slick-group-header-span");
+						mergeCol.style.position = "absolute";
+						//mergeCol.style.backgroundColor = "var(--alpine-header-bg-color,#f8f8f8)";
+						mergeCol.style.left = mergeStartInfo.pop().left + "px";
+						header.appendChild(mergeCol);
+					}
+					
+					if (m.headerColspan) {
+						// 헤더 Merge 대상 컬럼인 경우  height, top 조정
+						$("#"+ commissionedSchoolInqueryResult.grid01.getHeaderColumn(m.id).id)[0].style.height = headerHeight + "px";
+						$("#"+ commissionedSchoolInqueryResult.grid01.getHeaderColumn(m.id).id)[0].style.top = headerHeight + "px";
+					}
+					// 헤더 Merge 처리 끝		        
+
+					lastColumnGroup = m.columnGroup;
+				}
+			}
+		},
+		//---------------------------------------------------
+		// 전체 그리드 초기화 
+		//---------------------------------------------------
+		initGridAll : function() {
+			commissionedSchoolInqueryResult.initGrid01();
+			// 헤더 grouping 사용 그리드 헤더 다시 그리기
+			commissionedSchoolInqueryResult.createHeaderRow01();
+		},
+		
+		//---------------------------------------------------
+		// grid01, dataView01 초기화 
+		//---------------------------------------------------
+		initGrid01 : function() {
+			if (commissionedSchoolInqueryResult.dataView01) commissionedSchoolInqueryResult.dataView01.destroy();
+			if (commissionedSchoolInqueryResult.grid01) commissionedSchoolInqueryResult.grid01.destroy();
+
+
+			commissionedSchoolInqueryResult.columns01 = [
+			  	{id: "no"		,name: "No."				,field: "no"			,maxWidth:  40	,cssClass: "text-center",resizable: false	,sortable: false},
+				{id: "sagwanNo", name: "후보생번호"			,field: "sagwanNo", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
+			  	{id: "kname"			,name: "성명"			,field: "kname"			,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false},
+				{id: "daedaeNm", name: "소속", field: "daedaeNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
+				{id: "sexNm", name: "성별", field: "sexNm", minWidth: 80, cssClass: "text-center", resizable: true, sortable: false },
+				{id: "birthDt", name: "생년월일", field: "birthDt", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false},				
+				{id: "select", name: "", field: "select", minWidth: 80, cssClass: "text-center", resizable: true, sortable: false },
+				{id: "jeokbu_rst", name: "최종결과", field: "jeokbu_rst", minWidth: 80, cssClass: "text-center", resizable: true, sortable: false },
+				{id: "is_count", name: "횟수(인성검사)", field: "sexNm", minWidth: 80, cssClass: "text-center", resizable: true, sortable: false, columnGroup: "참고자료", columnGroupText: "참고자료", headerColspan: true},
+				{id: "is_yangho", name: "양호(인성검사)", field: "sexNm", minWidth: 80, cssClass: "text-center", resizable: true, sortable: false, columnGroup: "참고자료", columnGroupText: "참고자료",headerColspan: true},
+				{id: "is_gwangsim", name: "관심(인성검사)", field: "sexNm", minWidth: 80, cssClass: "text-center", resizable: true, sortable: false, columnGroup: "참고자료", columnGroupText: "참고자료",headerColspan: true},
+				{id: "is_juui", name: "주의(인성검사)", field: "sexNm", minWidth: 80, cssClass: "text-center", resizable: true, sortable: false, columnGroup: "참고자료", columnGroupText: "참고자료",headerColspan: true},
+				{id: "is_bulga", name: "해석불가(인성검사)", field: "sexNm", minWidth: 80, cssClass: "text-center", resizable: true, sortable: false, columnGroup: "참고자료", columnGroupText: "참고자료",headerColspan: true},
+				{id: "ug_jonghap", name: "학군단장의견", field: "sexNm", minWidth: 80, cssClass: "text-center", resizable: true, sortable: false, columnGroup: "참고자료", columnGroupText: "참고자료",headerColspan: true},
+				{id: "ug_sangtae", name: "의견", field: "sexNm", minWidth: 80, cssClass: "text-center", resizable: true, sortable: false, columnGroup: "참고자료", columnGroupText: "참고자료",headerColspan: true}
+			];
+
+			// instantiate SlickGrid and SlickDataView
+			commissionedSchoolInqueryResult.dataView01 = new Slick.Data.DataView({ inlineFilters: true });
+			commissionedSchoolInqueryResult.grid01 = new Slick.Grid("#commissionedSchoolInqueryResult-myGrid01", commissionedSchoolInqueryResult.dataView01, commissionedSchoolInqueryResult.columns01, commissionedSchoolInqueryResult.options01);
+			commissionedSchoolInqueryResult.grid01.setSelectionModel(new Slick.RowSelectionModel({ selectActiveRow: false }));
+
+			commissionedSchoolInqueryResult.resizer01 = new Slick.Plugins.Resizer({
+			 	container: '#commissionedSchoolInqueryResult-myContainer01', // DOM element selector, can be an ID or a class name
+			
+			     // optionally define some padding and dimensions
+			     rightPadding: 0,    // defaults to 0
+			     bottomPadding: 90,  // defaults to 20
+			     minHeight: 180,     // defaults to 180
+			     minWidth: 300,      // defaults to 300
+			
+			     // you can also add some max values (none by default)
+			     // maxHeight: 1000
+			     // maxWidth: 2000
+			 }
+			 // the 2nd argument is an object and is optional
+			 // you could pass fixed dimensions, you can pass both height/width or a single dimension (passing both would obviously disable the auto-resize completely)
+			 // for example if we pass only the height (as shown below), it will use a fixed height but will auto-resize only the width
+			 // { height: 300 }
+			);
+			commissionedSchoolInqueryResult.grid01.registerPlugin(commissionedSchoolInqueryResult.resizer01);
+			
+		  	// 페이징 처리
+		    commissionedSchoolInqueryResult.pagination01 = new tui.Pagination('#commissionedSchoolInqueryResult-pagination01', {
+		        totalItems: 0,
+		        itemsPerPage: 20,
+		        visiblePages: 10,
+		    });
+		    commissionedSchoolInqueryResult.dataView01.setPagingOptions({ pageSize: 20 });
+		    commissionedSchoolInqueryResult.pagination01.on('beforeMove', function(eventData) {
+				// 변경사항 반영
+				commissionedSchoolInqueryResult.grid01.getEditController().commitCurrentEdit();
+				commissionedSchoolInqueryResult.dataView01.setPagingOptions({ pageNum: eventData.page - 1 });
+
+				// 체크박스 행 선택기 사용하는 경우 전체 선택행 선택해제
+				commissionedSchoolInqueryResult.grid01.setSelectedRows([]);
+		    });
+			
+			// 총 건수 초기화
+		    $('#commissionedSchoolInqueryResult').find('#rowCnt01').text("총 0 건");
+		    
+		    // 헤더 grouping 함수 있는 경우 실행
+		    if (commissionedSchoolInqueryResult.createHeaderRow01) commissionedSchoolInqueryResult.createHeaderRow01();	    
+
+			//---------------------------------------------------
+			// 그리드 이벤트 처리
+			//---------------------------------------------------
+			commissionedSchoolInqueryResult.dataView01.onRowsOrCountChanged.subscribe(function (e, args) {
+				commissionedSchoolInqueryResult.grid01.updateRowCount();
+				commissionedSchoolInqueryResult.grid01.render();
+				
+				// 총 건수 표시
+				$('#commissionedSchoolInqueryResult').find('#rowCnt01').text("총 " + args.itemCount + " 건");
+				commissionedSchoolInqueryResult.pagination01.reset(args.itemCount);
+			});
+			
+			commissionedSchoolInqueryResult.dataView01.onRowsChanged.subscribe(function (e, args) {
+				commissionedSchoolInqueryResult.grid01.invalidateRows(args.rows);
+				commissionedSchoolInqueryResult.grid01.render();
+			});
+			
+			commissionedSchoolInqueryResult.grid01.onSort.subscribe(function (e, args) {
+			    sortCol = args.sortCol.field;
+			    
+			 	// using native sort with comparer
+			    commissionedSchoolInqueryResult.dataView01.sort(comparer, args.sortAsc);
+			 	// 첫 페이지로 이동
+				commissionedSchoolInqueryResult.pagination01.movePageTo(1);
+			});
+
+			commissionedSchoolInqueryResult.grid01.onCellChange.subscribe(function (e, args) {
+				// 해당 Row의 stat="R" 이면 "U"로 변경
+				var activePage = commissionedSchoolInqueryResult.pagination01.getCurrentPage();
+				var activeRow = commissionedSchoolInqueryResult.grid01.activeRow + (commissionedSchoolInqueryResult.pagination01._options.itemsPerPage * (commissionedSchoolInqueryResult.pagination01.getCurrentPage() - 1));
+				if (args.item.stat == "R") commissionedSchoolInqueryResult.dataView01.items[activeRow].stat = "U";
+				
+			});
+			
+			// 헤더 grouping 관련 다시 그리기
+			commissionedSchoolInqueryResult.grid01.onRendered.subscribe(function (e, args) {
+				commissionedSchoolInqueryResult.createHeaderRow01();
+			});
+
+		},
+		//---------------------------------------------------
+		// 검색조건 : 후보생 검색
+		//---------------------------------------------------
+		searchCadet : function(all) {
+			// 후보생번호 입력값 있으면 후보생 검색창 조회조건 설정
+			if ($('#commissionedSchoolInqueryResult').find('#s_sagwanNo').val().trim() != "" && all != "all") {
+				$("#searchCadetModal").find("#s_sagwanNo").val($('#commissionedSchoolInqueryResult').find('#s_sagwanNo').val().trim());
+			}
+
+			// 후보생 검색 모달 열기
+			openModalPopup("searchCadetModal");
+			
+			$("#searchCadetModal").find(".confirm").off("click").on("click", function() {
+				if (!searchCadetModal.setReturnItem()) return;
+				
+				$('#commissionedSchoolInqueryResult').find('#s_sagwanNo').val(searchCadetModal.returnItem.sagwanNo);
+				$('#commissionedSchoolInqueryResult').find('#s_kname').val(searchCadetModal.returnItem.kname);
+				
+				closeModalPopup("searchCadetModal");
+			});
+		}
+	};
+
+	//---------------------------------------------------
+	// 전체 그리드 초기화
+	//---------------------------------------------------
+	commissionedSchoolInqueryResult.initGridAll();
+
+	//--------------------------------------------------- 
 	// 메뉴정보 설정
 	//---------------------------------------------------
-	// commissionedSchoolInqueryResult.menuInfo = ${menuInfo};
+	commissionedSchoolInqueryResult.menuInfo = ${menuInfo};
 
 	//---------------------------------------------------
 	// 검색조건 SelectBox 설정
@@ -164,94 +410,4 @@ $(document).ready(function() {
 	        ,s_gwajeongGb: $('#commissionedSchoolInqueryResult').find("#s_gwajeongGb").val()
 		});
 	});
-
-	var commissionedSchoolInqueryResult = {
-			//---------------------------------------------------
-			// 검색조건 : 후보생 검색
-			//---------------------------------------------------
-			searchCadet : function(all) {
-				// 후보생번호 입력값 있으면 후보생 검색창 조회조건 설정
-				if ($('#commissionedSchoolInqueryResult').find('#s_sagwanNo').val().trim() != "" && all != "all") {
-					$("#searchCadetModal").find("#s_sagwanNo").val($('#commissionedSchoolInqueryResult').find('#s_sagwanNo').val().trim());
-				}
-	
-				// 후보생 검색 모달 열기
-				openModalPopup("searchCadetModal");
-				
-				$("#searchCadetModal").find(".confirm").off("click").on("click", function() {
-					if (!searchCadetModal.setReturnItem()) return;
-					
-					$('#commissionedSchoolInqueryResult').find('#s_sagwanNo').val(searchCadetModal.returnItem.sagwanNo);
-					$('#commissionedSchoolInqueryResult').find('#s_kname').val(searchCadetModal.returnItem.kname);
-					
-					closeModalPopup("searchCadetModal");
-				});
-			}
-	}
 });	
-// $(document).ready(function() {
-// 	//--------------------------------------------------- 
-// 	// 메뉴정보 설정
-// 	//---------------------------------------------------
-// 	commissionedResultMng.menuInfo = ${menuInfo};
-
-// 	//---------------------------------------------------
-// 	// 검색조건 SelectBox 설정
-// 	//---------------------------------------------------
-// 	// 과정구분
-//     $('#commissionedSchoolInqueryResult').find('#s_gwajeongGb').setCommonCodeList({
-// 	     daeCd  	 : 'DC010'
-// 	    ,sayongYn 	 : "Y"
-// 	    ,item02		 : "Y"
-//     	,item07		 : "Y"
-//     	,like		 : "1%"
-// 	});
-// 	// 학군단 셀렉트 박스 설정
-//     $('#commissionedSchoolInqueryResult').find('#s_hakgundanCd').setCommonCodeList({
-//         url  : contextRoot + "/assessment/assessment/standard/traineeMng/selectHakgundanList.do"
-//        ,code : 'hakgundanCd'
-//        ,name : 'hakgundanNm'
-//     ,optionLabel : "전체"
-//     });
-
-// 	//---------------------------------------------------
-// 	// Form select 설정
-// 	//---------------------------------------------------
-// 	// 입력방법
-	
-// 	//---------------------------------------------------
-// 	// 그리드 SelectBox 목록 할당
-// 	//---------------------------------------------------
-	
-// 	//---------------------------------------------------
-// 	// 전체 그리드 초기화
-// 	//---------------------------------------------------
-// 	//commissionedSchoolInqueryResult.initGridAll();
-
-// 	//---------------------------------------------------
-// 	// 이벤트 핸들러
-// 	//---------------------------------------------------
-// 	// 검색조건: 후보생 input 엔터키
-// 	$('#commissionedSchoolInqueryResult').find("#s_sagwanNo").on("keydown", function(e) {
-// 		// 소속 검색 실행
-// 		if (e.keyCode == 13) commissionedSchoolInqueryResult.searchCadet();
-// 	});
-// 	// 검색조건: 후보생 검색 버튼
-// 	$('#commissionedSchoolInqueryResult').find("#s_btnSearchCadet").on("click", function(e) {
-// 		// 소속 검색 실행
-// 		commissionedSchoolInqueryResult.searchCadet("all");
-// 	});
-// 	// 조회
-// 	$('#commissionedSchoolInqueryResult').find("#btnSelect01").on("click", function() {
-// 		commissionedSchoolInqueryResult.selectList01();
-// 	});
-// 	// 기간설정
-// 	$('#commissionedSchoolInqueryResult').find("#btnGigan02").on("click", function() {
-// 		commissionedSchoolInqueryResult.rowGigan02();
-// 	});
-// 	//---------------------------------------------------
-// 	// 화면 오픈시 조회
-// 	//---------------------------------------------------
-// 	//assessmentRegisterChecklist.selectList01();
-// });
-// </script>
