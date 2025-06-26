@@ -23,18 +23,15 @@ public class ShorttermWriteOpinionService {
 	private CommonDao commonDao;
 
 	private final String SQLNAMESPACE = "commissioned.commissioned.shortterm.writeOpinion.";
-	// 병과병 인원 리스트 가져오기
-	/*
-	 * public ReturnHashMap selectByeonggwaList(ParamMap paramMap) { ReturnHashMap
-	 * resultMap = new ReturnHashMap();
-	 * 
-	 * List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE,
-	 * "selectByeonggwaList", paramMap);
-	 * 
-	 * resultMap.put("resultList", resultList);
-	 * 
-	 * return resultMap;
-	 * 
-	 * }
-	 */
+	// 리스트 조회
+	public ReturnHashMap selectList(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		
+	//			List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectByeonggwaList", paramMap);
+	//
+	//			resultMap.put("resultList", resultList);
+	
+		return resultMap;
+		
+	}
 }

@@ -10,13 +10,14 @@ import javax.servlet.http.HttpSession;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.ModelMap;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseBody;
 
 import egovframework.com.cmm.util.EgovUserDetailsHelper;
 
 import kr.mil.ncoa.common.service.CommonService;
 import kr.mil.ncoa.common.util.CommonUtil;
 import kr.mil.ncoa.common.vo.ParamMap;
-
+import kr.mil.ncoa.common.vo.ReturnHashMap;
 import kr.mil.ncoa.commissioned.commissioned.school.service.SchoolPeopleService;
 
 @Controller
@@ -45,4 +46,21 @@ public class SchoolPeopleController {
 		
         return "commissioned/commissioned/school/schoolPeople";
     }
+
+		
+	// 리스트 조회
+	@RequestMapping(value ="/commissioned/commissioned/school/schoolPeople/selectList.do")
+	public @ResponseBody ReturnHashMap selectList(List<Map<String, Object>> paramMapList) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		// resultMap = schoolPeopleService.saveResultMng(paramMapList);
+		return resultMap;
+	}
 }

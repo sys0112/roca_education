@@ -10,6 +10,7 @@ import javax.servlet.http.HttpSession;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.ModelMap;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseBody;
 
 import egovframework.com.cmm.util.EgovUserDetailsHelper;
 
@@ -47,4 +48,20 @@ public class ShorttermAttendanceController {
 		
         return "commissioned/commissioned/shortterm/shorttermAttendance";
     }
+	
+	// 리스트 조회
+	@RequestMapping(value ="/commissioned/commissioned/school/shorttermAttendance/selectList.do")
+	public @ResponseBody ReturnHashMap selectList(List<Map<String, Object>> paramMapList) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		// resultMap = shorttermAttendanceService.saveResultMng(paramMapList);
+		return resultMap;
+	}
 }
