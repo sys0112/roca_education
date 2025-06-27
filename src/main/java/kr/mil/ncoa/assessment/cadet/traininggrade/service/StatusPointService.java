@@ -24,7 +24,7 @@ public class StatusPointService {
 	@Autowired
 	private CommonDao commonDao;
 	
-	private final String SQLNAMESPACE = "assessment.assessment.traininggrade.statusPoint.";
+	private final String SQLNAMESPACE = "assessment.cadet.traininggrade.statusPoint.";
 	
 	// 공지사항 리스트 가져오기
 	public ReturnHashMap selectStatusPointTitle(ParamMap paramMap) {

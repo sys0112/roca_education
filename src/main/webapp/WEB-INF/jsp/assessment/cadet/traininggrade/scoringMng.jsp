@@ -654,7 +654,7 @@ var assessmentScoringMng = {
 		sndMap.s_hunryeonChasu 	= $("#assessmentScoringMng").find("#s_hunryeonChasu").val();
 		sndMap.s_gwamokYuhyeong = $("#assessmentScoringMng").find("#s_gwamokYuhyeong").val();
 
-		var rv = mgr.fc("/assessment/assessment/traininggrade/selectScoringMngTitle.do", sndMap, mgr.makeGrid01);
+		var rv = mgr.fc("/assessment/cadet/traininggrade/selectScoringMngTitle.do", sndMap, mgr.makeGrid01);
 	},	
 	makeGrid01 : function(rv) {
 		// 그리드 초기화
@@ -706,7 +706,7 @@ var assessmentScoringMng = {
 		confirmModal.show("저장확인", "저장 하시겠습니까?");
 		$("#confirmModal").find(".confirm").off("click").on("click", async function() {
 			
-			var rv = mgr.fc("/assessment/assessment/traininggrade/saveScoringMng.do", {"dataList": JSON.stringify(data)}, mgr.saveCallback01);
+			var rv = mgr.fc("/assessment/cadet/traininggrade/saveScoringMng.do", {"dataList": JSON.stringify(data)}, mgr.saveCallback01);
 		});
 	},	
 	btnSave021 : async function() {
@@ -721,7 +721,7 @@ var assessmentScoringMng = {
 		$("#confirmModal").find(".confirm").off("click").on("click", async function() {
 			try {				
 				var result = await $.ajax({
-					url : contextRoot + "/assessment/assessment/traininggrade/saveScoringMng.do",
+					url : contextRoot + "/assessment/cadet/traininggrade/saveScoringMng.do",
 					data : {"dataList": JSON.stringify(data)},
 					type : "post",
 					dataType : "json"

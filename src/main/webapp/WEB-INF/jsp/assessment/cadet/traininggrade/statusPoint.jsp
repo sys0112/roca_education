@@ -693,7 +693,7 @@ var assessmentStatusPoint = {
 		}
 		return new Promise((resolve, reject) => {
 			var ajaxOption = {
-				url : contextRoot + "/assessment/assessment/traininggrade/selectSb01List.do",
+				url : contextRoot + "/assessment/cadet/traininggrade/selectSb01List.do",
 				data : item,
 				success : assessmentStatusPoint.selectListCallback01,
 	            error: function(xhr, status, error) {
@@ -845,7 +845,7 @@ var assessmentStatusPoint = {
 		console.log("btnExcel01 item 2 : ", item);
 		return new Promise((resolve, reject) => {
 			var ajaxOption = {
-				url : contextRoot + "/assessment/assessment/traininggrade/selectSb01List.do",
+				url : contextRoot + "/assessment/cadet/traininggrade/selectSb01List.do",
 				data : item,
 				success : function (responseData, resultList) {
 					downloadExcelData = resultList;

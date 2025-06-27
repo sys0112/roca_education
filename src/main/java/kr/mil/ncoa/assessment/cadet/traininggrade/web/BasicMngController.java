@@ -29,7 +29,7 @@ public class BasicMngController {
 	@Resource(name = "CommonService")
 	private CommonService commonService;
 
-	@RequestMapping(value = "/assessment/assessment/traininggrade/basicMng.do")
+	@RequestMapping(value = "/assessment/cadet/traininggrade/basicMng.do")
 	public String assessmentBasicMng(ParamMap paramMap, HttpServletRequest request, HttpSession session,
 			ModelMap model) throws Exception {
 
@@ -38,10 +38,10 @@ public class BasicMngController {
 
 		// 메뉴정보
 		model.addAttribute("menuInfo", CommonUtil.convertMapToJson(paramMap.getMap()));
-		return "assessment/assessment/traininggrade/basicMng";
+		return "assessment/cadet/traininggrade/basicMng";
 	}
 
-	@RequestMapping(value = "/assessment/assessment/traininggrade/selectBasicMngList.do")
+	@RequestMapping(value = "/assessment/cadet/traininggrade/selectBasicMngList.do")
 	public @ResponseBody ReturnHashMap selectBasicMngList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -59,7 +59,7 @@ public class BasicMngController {
 	}
 
 	// 삭제
-	@RequestMapping(value = "/assessment/assessment/traininggrade/deleteBasicMng.do")
+	@RequestMapping(value = "/assessment/cadet/traininggrade/deleteBasicMng.do")
 	public @ResponseBody ReturnHashMap deleteBasicMng(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -78,7 +78,7 @@ public class BasicMngController {
 		return resultMap;
 	}
 
-	@RequestMapping(value = "/assessment/assessment/traininggrade/deleteInsertBatchMng.do")
+	@RequestMapping(value = "/assessment/cadet/traininggrade/deleteInsertBatchMng.do")
 	public @ResponseBody ReturnHashMap deleteInsertBatchMng(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -95,7 +95,7 @@ public class BasicMngController {
 		return resultMap;
 	}
 
-	@RequestMapping(value = "/assessment/assessment/traininggrade/insertBatchMng.do")
+	@RequestMapping(value = "/assessment/cadet/traininggrade/insertBatchMng.do")
 	public @ResponseBody ReturnHashMap insertBatchMng(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -112,7 +112,7 @@ public class BasicMngController {
 		return resultMap;
 	}
 
-	@RequestMapping(value = "/assessment/assessment/traininggrade/haveJucha.do")
+	@RequestMapping(value = "/assessment/cadet/traininggrade/haveJucha.do")
 	public @ResponseBody ReturnHashMap saveBasicMng(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -129,7 +129,7 @@ public class BasicMngController {
 		return resultMap;
 	}
 
-	@RequestMapping(value = "/assessment/assessment/traininggrade/saveBasicMng.do")
+	@RequestMapping(value = "/assessment/cadet/traininggrade/saveBasicMng.do")
 	public @ResponseBody ReturnHashMap saveBasicMng(List<Map<String, Object>> paramMapList) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 

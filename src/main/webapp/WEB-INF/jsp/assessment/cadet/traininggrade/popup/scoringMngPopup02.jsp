@@ -292,7 +292,7 @@ var searchScoreMngModal02 = {
 		sndMap.gwamokCd 		= $("#searchScoreMngModal02").find("#gwamokCd").val();
 		sndMap.sangbeolType 	= $("#searchScoreMngModal02").find("#sangbeolType").val();
 		
-		var rv = mgr.fc("/assessment/assessment/traininggrade/selectScoreMngModal02.do", sndMap, searchScoreMngModal02.selectModalListCallback02);
+		var rv = mgr.fc("/assessment/cadet/traininggrade/selectScoreMngModal02.do", sndMap, searchScoreMngModal02.selectModalListCallback02);
 		
 	},	
 	selectModalListCallback02 : function(responseData) {
@@ -336,7 +336,7 @@ var searchScoreMngModal02 = {
 		sndMap.gwamokCd 		= $("#searchScoreMngModal02").find("#gwamokCd").val();
 		sndMap.sangbeolType 	= $("#searchScoreMngModal02").find("#sangbeolType").val();
 		
-		var rv = mgr.fc("/assessment/assessment/traininggrade/selectScoreMngModalList02.do", sndMap, searchScoreMngModal02.selectModalListCallback03);
+		var rv = mgr.fc("/assessment/cadet/traininggrade/selectScoreMngModalList02.do", sndMap, searchScoreMngModal02.selectModalListCallback03);
 		
 	},
 	selectModalListCallback03 : function(responseData) {
@@ -396,7 +396,7 @@ var searchScoreMngModal02 = {
 		confirmModal.show("저장확인", "저장 하시겠습니까?");
 		$("#confirmModal").find(".confirm").off("click").on("click", async function() {
 			
-			var rv = mgr.fc("/assessment/assessment/traininggrade/saveScoringMngModal02.do", sndMap, searchScoreMngModal02.btnSave02Callback);
+			var rv = mgr.fc("/assessment/cadet/traininggrade/saveScoringMngModal02.do", sndMap, searchScoreMngModal02.btnSave02Callback);
 			
 		});
 	},
@@ -411,7 +411,7 @@ var searchScoreMngModal02 = {
 		if (responseData.resultCode > "0") {
 			//alertModal.show("확인", responseData.resultMsg);
 			
-			var rv = mgr.fc("/assessment/assessment/traininggrade/saveScoringMngModalList02.do", {"dataList": JSON.stringify(data)}, searchScoreMngModal02.btnSave03Callback);
+			var rv = mgr.fc("/assessment/cadet/traininggrade/saveScoringMngModalList02.do", {"dataList": JSON.stringify(data)}, searchScoreMngModal02.btnSave03Callback);
 			
 			
 		} else {

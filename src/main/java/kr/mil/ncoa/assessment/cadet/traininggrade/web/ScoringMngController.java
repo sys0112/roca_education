@@ -29,7 +29,7 @@ public class ScoringMngController {
 	@Resource(name = "CommonService")
 	private CommonService commonService;
 
-	@RequestMapping(value = "/assessment/assessment/traininggrade/scoringMng.do")
+	@RequestMapping(value = "/assessment/cadet/traininggrade/scoringMng.do")
 	public String assessmentScoringMng(ParamMap paramMap, HttpServletRequest request, HttpSession session,
 			ModelMap model) throws Exception {
 
@@ -38,10 +38,10 @@ public class ScoringMngController {
 
 		// 메뉴정보
 		model.addAttribute("menuInfo", CommonUtil.convertMapToJson(paramMap.getMap()));
-		return "assessment/assessment/traininggrade/scoringMng";
+		return "assessment/cadet/traininggrade/scoringMng";
 	}
 
-	@RequestMapping(value = "/assessment/assessment/traininggrade/selectScoringMngTitle.do")
+	@RequestMapping(value = "/assessment/cadet/traininggrade/selectScoringMngTitle.do")
 	public @ResponseBody ReturnHashMap selectScoringMngTitle(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -58,7 +58,7 @@ public class ScoringMngController {
 		return resultMap;
 	}
 
-	@RequestMapping(value = "/assessment/assessment/traininggrade/saveScoringMng.do")
+	@RequestMapping(value = "/assessment/cadet/traininggrade/saveScoringMng.do")
 	public @ResponseBody ReturnHashMap saveScoringMng(List<Map<String, Object>> paramMapList) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -78,7 +78,7 @@ public class ScoringMngController {
 	}
 	
 	
-	@RequestMapping(value = "/assessment/assessment/traininggrade/selectScoreMngModal.do")
+	@RequestMapping(value = "/assessment/cadet/traininggrade/selectScoreMngModal.do")
 	public @ResponseBody ReturnHashMap selectScoreMngModal(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -95,7 +95,7 @@ public class ScoringMngController {
 		return resultMap;
 	}	
 	
-	@RequestMapping(value = "/assessment/assessment/traininggrade/selectScoreMngModal02.do")
+	@RequestMapping(value = "/assessment/cadet/traininggrade/selectScoreMngModal02.do")
 	public @ResponseBody ReturnHashMap selectScoreMngModal02(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -112,7 +112,7 @@ public class ScoringMngController {
 		return resultMap;
 	}	
 	
-	@RequestMapping(value = "/assessment/assessment/traininggrade/selectScoreMngModalList.do")
+	@RequestMapping(value = "/assessment/cadet/traininggrade/selectScoreMngModalList.do")
 	public @ResponseBody ReturnHashMap selectScoreMngModalList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -129,7 +129,7 @@ public class ScoringMngController {
 		return resultMap;
 	}		
 	
-	@RequestMapping(value = "/assessment/assessment/traininggrade/selectScoreMngModalList02.do")
+	@RequestMapping(value = "/assessment/cadet/traininggrade/selectScoreMngModalList02.do")
 	public @ResponseBody ReturnHashMap selectScoreMngModalList02(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -146,7 +146,7 @@ public class ScoringMngController {
 		return resultMap;
 	}	
 	
-	@RequestMapping(value = "/assessment/assessment/traininggrade/saveScoringMngModal02.do")
+	@RequestMapping(value = "/assessment/cadet/traininggrade/saveScoringMngModal02.do")
 	public @ResponseBody ReturnHashMap saveScoringMngModal02(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -165,7 +165,7 @@ public class ScoringMngController {
 		return resultMap;
 	}		
 	
-	@RequestMapping(value = "/assessment/assessment/traininggrade/saveScoringMngModalList02.do")
+	@RequestMapping(value = "/assessment/cadet/traininggrade/saveScoringMngModalList02.do")
 	public @ResponseBody ReturnHashMap saveScoringMngModalList02(List<Map<String, Object>> paramMapList) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -185,7 +185,7 @@ public class ScoringMngController {
 	}		
 	
 	
-	@RequestMapping(value = "/assessment/assessment/traininggrade/saveScoringMngModal.do")
+	@RequestMapping(value = "/assessment/cadet/traininggrade/saveScoringMngModal.do")
 	public @ResponseBody ReturnHashMap saveScoringMngModal(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -205,7 +205,7 @@ public class ScoringMngController {
 	}	
 	
 	
-	@RequestMapping(value = "/assessment/assessment/traininggrade/saveScoringMngModalList.do")
+	@RequestMapping(value = "/assessment/cadet/traininggrade/saveScoringMngModalList.do")
 	public @ResponseBody ReturnHashMap saveScoringMngModalList(List<Map<String, Object>> paramMapList) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
