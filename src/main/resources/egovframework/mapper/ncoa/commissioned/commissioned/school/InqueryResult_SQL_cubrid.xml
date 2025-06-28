@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+<!-- 저장 -->
+
+<!-- 조회 -->
+
+<mapper namespace="commissioned.commissioned.school.inqueryResult">
+	<!-- 저장  -->
+	<update id="saveAll" parameterType="map">
+	<!-- 
+	update GC_IMGWANDAESANG_M
+	   set UPDATE_ID = :App.USERID
+	      ,UPDATE_DT = SYSTIMESTAMP
+	      ,UPDATE_PG = :Master_View.FILE_NAME
+	      ,UPDATE_IP = :App.USERIP
+	      ,JEOKBU_RST = :row_JEOKBU_RST
+	 where NYEONDO = :row_NYEONDO
+	   and GWAJEONG_GB = :row_GWAJEONG_GB
+	   and HAKBEON = :row_HAKBEON
+	   DBID = 1;
+	 -->
+	</update>
+	
+	<!-- 조회 -->
+	<select id="selectList" parameterType="map" resultType="egovMap">
+	<!--
+		select A.NYEONDO
+	      ,A.GWAJEONG_GB
+	      ,A.HAKBEON
+	      ,B.SAGWAN_NO
+	      ,B.KNAME
+	      ,B.BIRTH_DT
+	      ,B.SEX_CD
+	      ,(select CODE_NM from CS_COMMON_C Z where Z.DAE_CD = 'CS180' and Z.SO_CD = B.SEX_CD) as SEX_NM
+	      ,A.GISU
+	      ,A.GWONYEOK_GB
+	      ,A.HAKGUNDAN_CD
+	      ,H.HAKGUNDAN_NM
+	      ,A.DAEHAK_CD
+	      ,A.DAEHAK_NM
+	      ,A.JEOE_YN
+	      ,A.JEOE_SAYU
+	      ,A.IMPYEONG_RST
+	      ,A.IMPYEONG_GWAMOK
+	      ,A.JEOKBU_DAESANG_YN
+	      ,A.JEOKBU_RST
+	      ,A.SINWON_RST
+	      ,A.SINGEOM_RST
+	      ,A.JOLEOP_RST
+	      ,A.BYEONGGWA_CD
+	      ,A.GUNBEON
+	      ,A.GYEOLGWA_GB
+	      ,A.MARINE_YN
+	      ,A.IMGWAN_GYEGEUP
+	      ,A.BIGO
+	      ,C.UG_JONGHAP
+	      ,C.UG_SANGTAE
+	      ,case when C.HAKBEON is not null then 'Y' else 'N' end INPUT_YN
+	      ,nvl(C.JECHUL_YN, 'N') as JECHUL_YN
+	      ,D.FAIL_GWAMOK_CNT
+	      ,D.FAIL_GWAMOK_NM
+	      ,C.IS_COUNT
+	      ,C.IS_YANGHO
+	      ,C.IS_GWANSIM
+	      ,C.IS_JUUI
+	      ,C.IS_BULGA
+	      ,C.IS_WIHEOM
+		  from GC_IMGWANDAESANG_M A left outer join DC_HAKJEOK_M B on A.HAKBEON = B.HAKBEON
+		                            left outer join RA_HAKGUNDAN_M H on A.HAKGUNDAN_CD = H.HAKGUNDAN_CD
+		                            left outer join GC_IMGWANJEOKBU_M C on A.NYEONDO = C.NYEONDO and A.GWAJEONG_GB = C.GWAJEONG_GB and A.HAKBEON = C.HAKBEON
+		                            left outer join GC_IMGWANPYEONGGA_V D on A.NYEONDO = D.NYEONDO and A.GWAJEONG_GB = D.GWAJEONG_GB and A.HAKBEON = D.HAKBEON
+		 where 1 = 1
+		   and A.NYEONDO = :option.S_YEAR
+		   and A.GWAJEONG_GB = :option.S_GWAJEONG_GB
+		   and H.GWEONYEOK_GB = :option.S_GWONYEOK_GB
+		   and A.HAKGUNDAN_CD = :option.S_HAKGUNDAN_CD
+		   and A.HAKBEON = :option.S_HAKBEON
+		   and nvl(A.JEOE_YN, 'N') = 'N'
+		   and nvl(A.JEOKBU_DAESANG_YN, 'N') = 'Y'
+		order by KNAME
+		DBID = 1; 
+	 -->
+	</select>
+</mapper>

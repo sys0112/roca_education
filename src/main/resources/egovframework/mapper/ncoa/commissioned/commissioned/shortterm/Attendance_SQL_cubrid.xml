@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<!-- 조회 -->
+<!-- 저장 -->
+<!-- 중복 검증 -->
+<!-- 일괄적용 -->
+<!-- 통지서 번호 부여-->
+
+<mapper namespace="commissioned.commissioned.shortterm.attendance">
+	<!-- 조회 -->
+	<select id="selectList" parameterType="map" resultType="egovMap">
+	<!--
+	select A.NYEONDO
+      ,A.GWAJEONG_GB
+      ,A.HAKBEON
+      ,B.SAGWAN_NO
+      ,B.KNAME
+      ,B.BIRTH_DT
+      ,B.SEX_CD
+      ,(select CODE_NM from CS_COMMON_C Z where Z.DAE_CD = 'CS180' and Z.SO_CD = B.SEX_CD) as SEX_NM
+      ,A.GISU
+      ,A.GWONYEOK_GB
+      ,A.HAKGUNDAN_CD
+      ,A.DAEHAK_CD
+      ,A.DAEHAK_NM
+      ,A.JEOE_YN
+      ,A.JEOE_SAYU
+      ,A.IMPYEONG_RST
+      ,A.IMPYEONG_GWAMOK
+      ,A.JEOKBU_DAESANG_YN
+      ,A.JEOKBU_RST
+      ,A.SINWON_RST
+      ,A.SINGEOM_RST
+      ,A.JOLEOP_RST
+      ,A.BYEONGGWA_CD
+      ,A.GUNBEON
+      ,A.GYEOLGWA_GB
+      ,A.MARINE_YN
+      ,A.IMGWAN_GYEGEUP
+      ,A.BIGO
+      ,A.TONJISEO_NO
+      ,A.TONJISEO_NO  as TONJISEO_NO_ORG
+      ,A.TONJISEO_CHULSEOK_DT
+      ,A.TONJISEO_CHULSEOK_TIME
+      ,A.TONJISEO_CHULSEOK_JANGSO
+      ,A.TONJISEO_CHULSEOK_BOKJANG
+      ,A.TONJISEO_CHULSEOK_DT
+      ,  ( select DAEDAE_NM from AA_DAEDAE_M where NYEONDO = AA.NYEONDO and GWAJEONG_GB= AA.GWAJEONG_GB and CHASU = AA.CHASU  and DAEDAE_CD = AA.ps_daedae and DAEDAE_GB = '01' ) as HAKGUNDAN_NM
+   from GC_IMGWANDAESANG_M A
+  	 , DC_HAKJEOK_M B
+  	 , aa_hunryeon_daesang_m AA
+	 where 1 = 1
+	   and A.HAKBEON = B.HAKBEON
+	   and A.nyeondo  = AA.nyeondo
+	   and A.gwajeong_gb  = AA.gwajeong_gb
+	   and A.HAKBEON = AA.HAKBEON
+	   and AA.CHASU = ( select max(chasu) from  aa_hunryeon_daesang_m where nyeondo =AA.nyeondo and gwajeong_gb=AA.gwajeong_gb and hakbeon = AA.hakbeon )
+	   and A.NYEONDO = :option.S_YEAR
+	   and A.GWAJEONG_GB = :option.S_GWAJEONG_GB
+	   and ( B.KNAME like ::option.S_SAGWAN_NO  or B.SAGWAN_NO like ::option.S_SAGWAN_NO  )
+	   and nvl(A.JEOE_YN, 'N') = 'N'
+	   and nvl(A.JEOKBU_DAESANG_YN, 'N') = 'Y'
+	order by B.KNAME
+	DBID = 1; 
+	 -->
+	</select>
+	<!-- 저장-->
+	<update id="saveAll" parameterType="map">
+	<!--
+	update GC_IMGWANDAESANG_M
+			   set UPDATE_ID = :App.UserID
+			   	,  UPDATE_DT = SYSTIMESTAMP
+			   	,  UPDATE_PG = :Master_View.FILE_NAME
+			   	,  UPDATE_IP = :App.UserIP
+			   	,  TONJISEO_NO 	=Replace(:row_TONJISEO_NO,'-','')
+			   	,  TONJISEO_CHULSEOK_DT 	=:row_TONJISEO_CHULSEOK_DT
+			   	,  TONJISEO_CHULSEOK_TIME 	=:row_TONJISEO_CHULSEOK_TIME
+			   	,  TONJISEO_CHULSEOK_JANGSO =:row_TONJISEO_CHULSEOK_JANGSO
+			   	,  TONJISEO_CHULSEOK_BOKJANG =  :row_TONJISEO_CHULSEOK_BOKJANG
+	 where NYEONDO = :row_NYEONDO
+	   and GWAJEONG_GB = :row_GWAJEONG_GB
+	   and HAKBEON = :row_HAKBEON
+	   DBID = 1; 
+	 -->
+	</update>
+	<!-- 중복 검증 -->
+	<update id="checkAbudunt" parameterType="map">
+	<!--
+	select count(*) from GC_IMGWANDAESANG_M
+	where 1=1
+	and TONJISEO_NO= Replace(:row_TONJISEO_NO,'-','')
+	 and NYEONDO = :row_NYEONDO
+	 and GWAJEONG_GB = :row_GWAJEONG_GB
+	 and HAKBEON <> :row_HAKBEON
+	DBID=1;
+	 -->
+	</update>
+	<!-- 일괄적용 -->
+	<update id="updateAll" parameterType="map">
+	<!--
+	update GC_IMGWANDAESANG_M
+	   set UPDATE_ID = :App.UserID
+	   	,  UPDATE_DT = SYSTIMESTAMP
+	   	,  UPDATE_PG = :Master_View.FILE_NAME
+	   	,  UPDATE_IP = :App.UserIP
+	   	,  TONJISEO_CHULSEOK_DT 	=:OPTION_SUB.I_TONJISEO_CHULSEOK_DT
+	   	,  TONJISEO_CHULSEOK_TIME 	=:OPTION_SUB.I_TONJISEO_CHULSEOK_TIME
+	   	,  TONJISEO_CHULSEOK_JANGSO =:OPTION_SUB.I_TONJISEO_CHULSEOK_JANGSO
+	   	,  TONJISEO_CHULSEOK_BOKJANG =  :OPTION_SUB.I_TONJISEO_CHULSEOK_BOKJANG
+	 where NYEONDO = :row_NYEONDO
+	   and GWAJEONG_GB = :row_GWAJEONG_GB
+	   and HAKBEON = :row_HAKBEON
+	   DBID = 1; 
+	 -->
+	</update>
+	<!-- 통지서 번호 부여-->
+	<update id="assignAll" parameterType="map">
+	<!--
+	select count(*)
+		from GC_IMGWANDAESANG_M
+	where 1=1
+	and NYEONDO 	=:option.S_YEAR
+	and GWAJEONG_GB = :option.S_GWAJEONG_GB
+	and nvl(TONJISEO_NO,' ') <> ' '
+	DBID=1; 
+	 -->
+	</update>
+</mapper>
