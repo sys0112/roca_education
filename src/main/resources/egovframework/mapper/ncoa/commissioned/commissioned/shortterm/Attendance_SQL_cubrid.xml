@@ -60,8 +60,7 @@
 	   and ( B.KNAME like ::option.S_SAGWAN_NO  or B.SAGWAN_NO like ::option.S_SAGWAN_NO  )
 	   and nvl(A.JEOE_YN, 'N') = 'N'
 	   and nvl(A.JEOKBU_DAESANG_YN, 'N') = 'Y'
-	order by B.KNAME
-	DBID = 1; 
+	order by B.KNAME;
 	 -->
 	</select>
 	<!-- 저장-->
@@ -79,8 +78,7 @@
 			   	,  TONJISEO_CHULSEOK_BOKJANG =  :row_TONJISEO_CHULSEOK_BOKJANG
 	 where NYEONDO = :row_NYEONDO
 	   and GWAJEONG_GB = :row_GWAJEONG_GB
-	   and HAKBEON = :row_HAKBEON
-	   DBID = 1; 
+	   and HAKBEON = :row_HAKBEON;
 	 -->
 	</update>
 	<!-- 중복 검증 -->
@@ -91,8 +89,7 @@
 	and TONJISEO_NO= Replace(:row_TONJISEO_NO,'-','')
 	 and NYEONDO = :row_NYEONDO
 	 and GWAJEONG_GB = :row_GWAJEONG_GB
-	 and HAKBEON <> :row_HAKBEON
-	DBID=1;
+	 and HAKBEON <> :row_HAKBEON;
 	 -->
 	</update>
 	<!-- 일괄적용 -->
@@ -109,8 +106,7 @@
 	   	,  TONJISEO_CHULSEOK_BOKJANG =  :OPTION_SUB.I_TONJISEO_CHULSEOK_BOKJANG
 	 where NYEONDO = :row_NYEONDO
 	   and GWAJEONG_GB = :row_GWAJEONG_GB
-	   and HAKBEON = :row_HAKBEON
-	   DBID = 1; 
+	   and HAKBEON = :row_HAKBEON;
 	 -->
 	</update>
 	<!-- 통지서 번호 부여-->
@@ -121,8 +117,7 @@
 	where 1=1
 	and NYEONDO 	=:option.S_YEAR
 	and GWAJEONG_GB = :option.S_GWAJEONG_GB
-	and nvl(TONJISEO_NO,' ') <> ' '
-	DBID=1; 
+	and nvl(TONJISEO_NO,' ') <> ' ';
 	 -->
 	</update>
 </mapper>

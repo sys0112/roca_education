@@ -18,7 +18,6 @@
 	 where NYEONDO = :row_NYEONDO
 	   and GWAJEONG_GB = :row_GWAJEONG_GB
 	   and HAKBEON = :row_HAKBEON
-	   DBID = 1;
 	 -->
 	</update>
 	
@@ -79,7 +78,6 @@
 		   and nvl(A.JEOE_YN, 'N') = 'N'
 		   and nvl(A.JEOKBU_DAESANG_YN, 'N') = 'Y'
 		order by KNAME
-		DBID = 1; 
 	 -->
 	</select>
 </mapper>

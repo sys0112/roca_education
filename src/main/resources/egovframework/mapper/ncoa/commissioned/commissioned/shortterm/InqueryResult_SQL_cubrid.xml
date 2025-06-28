@@ -14,8 +14,7 @@
 		      ,JEOKBU_RST = :row_JEOKBU_RST
 		 where NYEONDO = :row_NYEONDO
 		   and GWAJEONG_GB = :row_GWAJEONG_GB
-		   and HAKBEON = :row_HAKBEON
-		   DBID = 1;
+		   and HAKBEON = :row_HAKBEON;
 	-->
 	</update>
 	<!-- 조회 -->
@@ -72,8 +71,7 @@
 		   and A.HAKBEON = :option.S_HAKBEON
 		   and nvl(A.JEOE_YN, 'N') = 'N'
 		   and nvl(A.JEOKBU_DAESANG_YN, 'N') = 'Y'
-		order by KNAME
-		DBID = 1;
+		order by KNAME;		
 	 -->
 	</select>
 </mapper>

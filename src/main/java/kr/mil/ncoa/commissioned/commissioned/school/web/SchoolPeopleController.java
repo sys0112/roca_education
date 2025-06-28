@@ -62,7 +62,7 @@ public class SchoolPeopleController {
 		// resultMap = schoolPeopleService.saveResultMng(paramMapList);
 		return resultMap;
 	}
-	// 의견서 작성기간 조회
+	// 의견서 작성기간범위 조회
 	@RequestMapping(value ="/commissioned/commissioned/school/schoolPeople/selectWriteOpinionRange.do")
 	public @ResponseBody ReturnHashMap selectWriteOpinionRange(List<Map<String, Object>> paramMapList) {
 		ReturnHashMap resultMap = new ReturnHashMap();

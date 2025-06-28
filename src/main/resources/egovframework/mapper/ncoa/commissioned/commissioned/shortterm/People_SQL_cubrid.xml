@@ -11,9 +11,6 @@
 <!-- 삭제 제출내역 조회-->
 <!-- 삭제 -->
 
-<!--일괄적용 작성내역 조회-->
-<!--일괄적용 포함내역 조회-->
-<!--일괄적용 누락내역 조회-->
 <!--일괄적용-->
 <mapper namespace="commissioned.commissioned.shortterm.people">
 	<!-- 조회 -->
@@ -64,8 +61,7 @@
 		   and A.HAKBEON = :option.S_HAKBEON
 		   and nvl(A.JEOE_YN, 'N') = 'N'
 		   and nvl(A.JEOKBU_DAESANG_YN, 'N') = 'Y'
-		order by KNAME
-		DBID = 1;
+		order by KNAME;
 	 -->
 	</select>
 	
@@ -73,8 +69,7 @@
 	<select id="selectSangtae" parameterType="map" resultType="egovMap">
 		select SO_CD, CODE_NM
 		from CS_COMMON_C
-		where DAE_CD = 'GC090'
-		DBID = 1;
+		where DAE_CD = 'GC090';
 	</select>
 	
 	<!-- 조회 의견서 작성기간 조회 -->
@@ -87,8 +82,7 @@
 	     and HAKSARYEOK_YUHYEONG = 'GC02'
 	     and NYEONDO = :option.S_YEAR
 	     and GWAJEONG_GB = :option.S_GWAJEONG_GB
-	     and TO_CHAR(SYSTIMESTAMP, 'YYYYMMDDHH24MI') between START_DT || START_TIME and END_DT || END_TIME
-	     DBID = 1;
+	     and TO_CHAR(SYSTIMESTAMP, 'YYYYMMDDHH24MI') between START_DT || START_TIME and END_DT || END_TIME;
 	 -->
 	</select>
 	<!-- 조회 작성기간 조회 -->
@@ -101,75 +95,40 @@
 	     and EOPMU_GB = 'GC'
 	     and HAKSARYEOK_YUHYEONG = 'GC02'
 	     and NYEONDO = :option.S_YEAR
-	     and GWAJEONG_GB = :option.S_GWAJEONG_GB
-	     DBID = 1;
+	     and GWAJEONG_GB = :option.S_GWAJEONG_GB;
 	 -->
 	</select>
 	
 	<!-- 삭제 자료조회 -->
 	<select id="selectDeleteItem" parameterType="map" resultType="egovMap">
 	<!-- 
-	select count(*)
-    from GC_IMGWANJEOKBU_M
-   	where NYEONDO = ::List1.NYEONDO
-     and GWAJEONG_GB = ::List1.GWAJEONG_GB
-     and HAKBEON = ::List1.HAKBEON
-     DBID = 1;
+		select count(*)
+		from GC_IMGWANJEOKBU_M
+		where NYEONDO = ::List1.NYEONDO
+		and GWAJEONG_GB = ::List1.GWAJEONG_GB
+		and HAKBEON = ::List1.HAKBEON;
 	 -->
 	</select>
 	<!-- 삭제 제출내역 조회-->
 	<select id="selectDeleteJejuleItem" parameterType="map" resultType="egovMap">
 	<!-- 
-	select count(*)
-    from GC_IMGWANJEOKBU_M
-	where NYEONDO = ::List1.NYEONDO
-	  and GWAJEONG_GB = ::List1.GWAJEONG_GB
-	  and HAKBEON = ::List1.HAKBEON
-	  and JECHUL_YN = 'Y'
-	  DBID = 1;
+		select count(*)
+		from GC_IMGWANJEOKBU_M
+		where NYEONDO = ::List1.NYEONDO
+		and GWAJEONG_GB = ::List1.GWAJEONG_GB
+		and HAKBEON = ::List1.HAKBEON
+		and JECHUL_YN = 'Y';
 	 -->
 	</select>
 	<!-- 삭제 -->
 	<delete id="deleteItem" parameterType="map">
 	<!-- 
-	delete from GC_IMGWANJEOKBU_M
-	where NYEONDO = ::List1.NYEONDO
-	  and GWAJEONG_GB = ::List1.GWAJEONG_GB
-	  and HAKBEON = ::List1.HAKBEON
-	  DBID = 1;
+		delete from GC_IMGWANJEOKBU_M
+		where NYEONDO = ::List1.NYEONDO
+		and GWAJEONG_GB = ::List1.GWAJEONG_GB
+		and HAKBEON = ::List1.HAKBEON;
 	 -->
 	</delete>
-	
-	<!--일괄적용 작성내역 조회-->
-	<select id="selectUpdateWritten" parameterType="map" resultType="egovMap">
-	<!--
-		select count(*)
-		from List1
-		where INPUT_YN = '+'
-		  and IsSelected() = True
-		DBID = OBJECT; 
-	 -->
-	</select>
-	<!--일괄적용 포함내역 조회-->
-	<select id="selectUpdateContain" parameterType="map" resultType="egovMap">
-	<!-- 
-		select count(*)
-		from List1
-		  where JECHUL_YN = :F_BTN1.S_JECHUL_GB
-		    and IsSelected() = True
-		  DBID = OBJECT;
-	 -->
-	</select>
-	<!--일괄적용 누락내역 조회-->
-	<select id="selectUpdateMiss" parameterType="map" resultType="egovMap">
-	<!-- 
-		select count(*)
-			from List1
-		   where JIMANG_YN = 'N'
-		     and IsSelected() = True
-		   DBID = OBJECT;
-	-->
-	</select>
 	<!--일괄적용-->
 	<update id="updateAll" parameterType="map">
 		<!-- 
@@ -185,8 +144,7 @@
 			       JECHUL_DT = case when :F_BTN1.S_JECHUL_GB = 'Y' THEN TO_CHAR(SYSTIMESTAMP, 'YYYYMMDD') else '' END
 			 where NYEONDO = :row_NYEONDO
 			   and GWAJEONG_GB = :row_GWAJEONG_GB
-			   and HAKBEON = :row_HAKBEON
-			   DBID = 1;
+			   and HAKBEON = :row_HAKBEON;
 		 -->
 	</update>
 </mapper>
