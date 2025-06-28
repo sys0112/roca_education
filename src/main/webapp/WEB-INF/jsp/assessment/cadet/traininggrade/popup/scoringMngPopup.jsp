@@ -291,7 +291,7 @@ var searchScoreMngModal = {
 		sndMap.gwamokCd 		= $("#searchScoreMngModal").find("#gwamokCd").val();
 		sndMap.panjeongMethod 	= $("#searchScoreMngModal").find("#panjeongMethod").val();
 		
-		var rv = mgr.fc("/assessment/assessment/traininggrade/selectScoreMngModalList.do", sndMap, searchScoreMngModal.selectModalListCallback);
+		var rv = mgr.fc("/assessment/cadet/traininggrade/selectScoreMngModalList.do", sndMap, searchScoreMngModal.selectModalListCallback);
 		
 	},	
 	selectList : function() {
@@ -350,7 +350,7 @@ var searchScoreMngModal = {
 		confirmModal.show("저장확인", "저장 하시겠습니까?");
 		$("#confirmModal").find(".confirm").off("click").on("click", async function() {
 			
-			var rv = mgr.fc("/assessment/assessment/traininggrade/saveScoringMngModal.do", sndMap, searchScoreMngModal.btnSave01Callback);
+			var rv = mgr.fc("/assessment/cadet/traininggrade/saveScoringMngModal.do", sndMap, searchScoreMngModal.btnSave01Callback);
 			
 		});
 	},
@@ -365,7 +365,7 @@ var searchScoreMngModal = {
 		if (responseData.resultCode > "0") {
 			//alertModal.show("확인", responseData.resultMsg);
 			
-			var rv = mgr.fc("/assessment/assessment/traininggrade/saveScoringMngModalList.do", {"dataList": JSON.stringify(data)}, searchScoreMngModal.btnSave02Callback);
+			var rv = mgr.fc("/assessment/cadet/traininggrade/saveScoringMngModalList.do", {"dataList": JSON.stringify(data)}, searchScoreMngModal.btnSave02Callback);
 			
 			
 		} else {

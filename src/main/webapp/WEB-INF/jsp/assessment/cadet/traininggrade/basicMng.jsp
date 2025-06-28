@@ -472,7 +472,7 @@ var assessmentBasicMng = {
 		assessmentBasicMng.jucha 		= $("#assessmentBasicMng").find("#s_jucha").val();
 		
 		var ajaxOption = {
-			url : contextRoot + "/assessment/assessment/traininggrade/selectBasicMngList.do",
+			url : contextRoot + "/assessment/cadet/traininggrade/selectBasicMngList.do",
 			data : {
 				s_year: $("#assessmentBasicMng").find("#s_year").val(),
 				s_gwajeongGb: $("#assessmentBasicMng").find("#s_gwajeongGb").val(),
@@ -597,7 +597,7 @@ var assessmentBasicMng = {
 			$("#confirmModal").find(".confirm").off("click").on("click", async function() {
 				try {				
 					var result = await $.ajax({
-						url : contextRoot + "/assessment/assessment/traininggrade/deleteBasicMng.do",
+						url : contextRoot + "/assessment/cadet/traininggrade/deleteBasicMng.do",
 						data : assessmentBasicMng.grid01.data.items[activeRow],
 						type : "post",
 						dataType : "json"
@@ -635,7 +635,7 @@ var assessmentBasicMng = {
 		confirmModal.show("저장확인", "변경사항을 저장 하시겠습니까?");
 		$("#confirmModal").find(".confirm").off("click").on("click", function() {
 			var ajaxOption = {
-				url : contextRoot + "/assessment/assessment/traininggrade/saveBasicMng.do",
+				url : contextRoot + "/assessment/cadet/traininggrade/saveBasicMng.do",
 				data : {"dataList": JSON.stringify(data)},
 				success : assessmentBasicMng.saveCallback01
 			};
@@ -800,7 +800,7 @@ var assessmentBasicMng = {
 		
 		setTimeout(function() {
 			var ajaxOption = {
-				url : contextRoot + "/assessment/assessment/traininggrade/haveJucha.do",
+				url : contextRoot + "/assessment/cadet/traininggrade/haveJucha.do",
 				data : {
 					nyeondo		: $("#assessmentBasicMng").find("#s_year").val(),
 					gwajeongGb	: $("#assessmentBasicMng").find("#s_gwajeongGb").val(),
@@ -827,7 +827,7 @@ var assessmentBasicMng = {
  			$("#confirmModal").find(".confirm").off("click").on("click", function() {
  				setTimeout(function() { 				
 	 				var ajaxOption = {
-						url : contextRoot + "/assessment/assessment/traininggrade/deleteInsertBatchMng.do",
+						url : contextRoot + "/assessment/cadet/traininggrade/deleteInsertBatchMng.do",
 						data : {
 							nyeondo		: $("#assessmentBasicMng").find("#s_year").val(),
 							gwajeongGb	: $("#assessmentBasicMng").find("#s_gwajeongGb").val(),
@@ -846,7 +846,7 @@ var assessmentBasicMng = {
  			$("#confirmModal").find(".confirm").off("click").on("click", function() {
  				assessmentBasicMng.dWrap( function() {
 	 				var ajaxOption = {
-						url : contextRoot + "/assessment/assessment/traininggrade/insertBatchMng.do",
+						url : contextRoot + "/assessment/cadet/traininggrade/insertBatchMng.do",
 						data : {
 							nyeondo		: $("#assessmentBasicMng").find("#s_year").val(),
 							gwajeongGb	: $("#assessmentBasicMng").find("#s_gwajeongGb").val(),

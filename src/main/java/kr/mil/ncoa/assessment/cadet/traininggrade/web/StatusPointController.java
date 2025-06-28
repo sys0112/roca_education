@@ -29,7 +29,7 @@ public class StatusPointController {
 	@Resource(name = "CommonService")
 	private CommonService commonService;
 
-	@RequestMapping(value = "/assessment/assessment/traininggrade/statusPoint.do")
+	@RequestMapping(value = "/assessment/cadet/traininggrade/statusPoint.do")
 	public String assessmentStatusPoint(ParamMap paramMap, HttpServletRequest request, HttpSession session,
 			ModelMap model) throws Exception {
 
@@ -38,10 +38,10 @@ public class StatusPointController {
 
 		// 메뉴정보
 		model.addAttribute("menuInfo", CommonUtil.convertMapToJson(paramMap.getMap()));
-		return "assessment/assessment/traininggrade/statusPoint";
+		return "assessment/cadet/traininggrade/statusPoint";
 	}
 	
-	@RequestMapping(value = "/assessment/assessment/traininggrade/selectSb01List.do")
+	@RequestMapping(value = "/assessment/cadet/traininggrade/selectSb01List.do")
 	public @ResponseBody ReturnHashMap selectSb01List(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
