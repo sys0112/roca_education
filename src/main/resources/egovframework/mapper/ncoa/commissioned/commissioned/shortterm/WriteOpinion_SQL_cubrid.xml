@@ -15,54 +15,52 @@
 <mapper namespace="commissioned.commissioned.shortterm.writeOpinion">
 	<!-- 조회 -->
 	<select id="selectList" parameterType="map" resultType="egovMap">
-	<!-- 
-	select A.NYEONDO
-	      ,A.GWAJEONG_GB
-	      ,A.HAKBEON
-	      ,B.SAGWAN_NO
-	      ,B.KNAME
-	      ,B.BIRTH_DT
-	      ,B.SEX_CD
-	      ,(select CODE_NM from CS_COMMON_C Z where Z.DAE_CD = 'CS180' and Z.SO_CD = B.SEX_CD) as SEX_NM
-	      ,A.GISU
-	      ,A.GWONYEOK_GB
-	      ,A.HAKGUNDAN_CD
-	      ,H.HAKGUNDAN_NM
-	      ,A.DAEHAK_CD
-	      ,A.DAEHAK_NM
-	      ,A.JEOE_YN
-	      ,A.JEOE_SAYU
-	      ,A.IMPYEONG_RST
-	      ,A.IMPYEONG_GWAMOK
-	      ,A.JEOKBU_DAESANG_YN
-	      ,A.JEOKBU_RST
-	      ,A.SINWON_RST
-	      ,A.SINGEOM_RST
-	      ,A.JOLEOP_RST
-	      ,A.BYEONGGWA_CD
-	      ,A.GUNBEON
-	      ,A.GYEOLGWA_GB
-	      ,A.MARINE_YN
-	      ,A.IMGWAN_GYEGEUP
-	      ,A.BIGO
-	      ,C.UG_JONGHAP
-	      ,C.UG_SANGTAE
-	      ,case when C.HAKBEON is not null then '*' else '+' end INPUT_YN
-	      ,nvl(C.JECHUL_YN, 'N') as JECHUL_YN
-	      ,D.FAIL_GWAMOK_CNT
-	  from GC_IMGWANDAESANG_M A left outer join DC_HAKJEOK_M B on A.HAKBEON = B.HAKBEON
-	                            left outer join RA_HAKGUNDAN_M H on A.HAKGUNDAN_CD = H.HAKGUNDAN_CD
-	                            left outer join GC_IMGWANJEOKBU_M C on A.NYEONDO = C.NYEONDO and A.GWAJEONG_GB = C.GWAJEONG_GB and A.HAKBEON = C.HAKBEON
-	                            left outer join GC_IMGWANPYEONGGA_V D on A.NYEONDO = D.NYEONDO and A.GWAJEONG_GB = D.GWAJEONG_GB and A.HAKBEON = D.HAKBEON
-	 where 1 = 1
-	   and A.NYEONDO = :option.S_YEAR
-	   and A.GWAJEONG_GB = :option.S_GWAJEONG_GB
-	   and A.HAKBEON = :option.S_HAKBEON
-	   and nvl(C.JECHUL_YN, 'N') = :option.S_JECHUL_YN
-	   and nvl(A.JEOE_YN, 'N') = 'N'
-	   and nvl(A.JEOKBU_DAESANG_YN, 'N') = 'Y'
-	order by KNAME;
-	-->
+		select A.NYEONDO
+			,A.GWAJEONG_GB
+			,A.HAKBEON
+			,B.SAGWAN_NO
+			,B.KNAME
+			,B.BIRTH_DT
+			,B.SEX_CD
+			,(select CODE_NM from CS_COMMON_C Z where Z.DAE_CD = 'CS180' and Z.SO_CD = B.SEX_CD) as SEX_NM
+			,A.GISU
+			,A.GWONYEOK_GB
+			,A.HAKGUNDAN_CD
+			,H.HAKGUNDAN_NM
+			,A.DAEHAK_CD
+			,A.DAEHAK_NM
+			,A.JEOE_YN
+			,A.JEOE_SAYU
+			,A.IMPYEONG_RST
+			,A.IMPYEONG_GWAMOK
+			,A.JEOKBU_DAESANG_YN
+			,A.JEOKBU_RST
+			,A.SINWON_RST
+			,A.SINGEOM_RST
+			,A.JOLEOP_RST
+			,A.BYEONGGWA_CD
+			,A.GUNBEON
+			,A.GYEOLGWA_GB
+			,A.MARINE_YN
+			,A.IMGWAN_GYEGEUP
+			,A.BIGO
+			,C.UG_JONGHAP
+			,C.UG_SANGTAE
+			,case when C.HAKBEON is not null then '*' else '+' end INPUT_YN
+			,NVL(C.JECHUL_YN, 'N') as JECHUL_YN
+			,D.FAIL_GWAMOK_CNT
+		from GC_IMGWANDAESANG_M A left outer join DC_HAKJEOK_M B on A.HAKBEON = B.HAKBEON
+									left outer join RA_HAKGUNDAN_M H on A.HAKGUNDAN_CD = H.HAKGUNDAN_CD
+									left outer join GC_IMGWANJEOKBU_M C on A.NYEONDO = C.NYEONDO and A.GWAJEONG_GB = C.GWAJEONG_GB and A.HAKBEON = C.HAKBEON
+									left outer join GC_IMGWANPYEONGGA_V D on A.NYEONDO = D.NYEONDO and A.GWAJEONG_GB = D.GWAJEONG_GB and A.HAKBEON = D.HAKBEON
+		where 1 = 1
+		and A.NYEONDO = #{s_year}
+		and A.GWAJEONG_GB = #{s_gwaJeong_gb}
+		and A.HAKBEON = #{s_hakbeon}
+		and NVL(C.JECHUL_YN, 'N') = #{s_jechul_yn}
+		and NVL(A.JEOE_YN, 'N') = 'N'
+		and NVL(A.JEOKBU_DAESANG_YN, 'N') = 'Y'
+		order by KNAME;
 	</select>
 	<!-- 상태 가져오기 -->
 	<select id="selectSangtae" parameterType="map" resultType="egovMap">	
@@ -73,60 +71,51 @@
 	
 	<!-- 조회 의견서 작성기간 조회 -->
 	<select id="selectRange" parameterType="map" resultType="egovMap">
-	  <!-- 
+	  
 	  select count(*)
 		from CS_HAKSARYEOK_M
 	  where 1 = 1
 	    and EOPMU_GB = 'GC'
 	    and HAKSARYEOK_YUHYEONG = 'GC02'
-	    and NYEONDO = :option.S_YEAR
-	    and GWAJEONG_GB = :option.S_GWAJEONG_GB
+	    and NYEONDO = #{s_year}
+	    and GWAJEONG_GB = #{s_gwaJeong_gb}
 	    and TO_CHAR(SYSTIMESTAMP, 'YYYYMMDDHH24MI') between START_DT || START_TIME and END_DT || END_TIME;
-	  -->
 	</select>
 	<!-- 조회 작성기간 조회 -->
 	<select id="selectDate" parameterType="map" resultType="egovMap">
-		<!-- 
 		select TO_CHAR(TO_DATETIME(START_DT || START_TIME, 'YYYYMMDDHH24MI'), 'YYYY-MM-DD HH24:MI') || ' ~ ' ||
 							  TO_CHAR(TO_DATETIME(END_DT || END_TIME, 'YYYYMMDDHH24MI'), 'YYYY-MM-DD HH24:MI')
 		from CS_HAKSARYEOK_M
 		where 1 = 1
 		    and EOPMU_GB = 'GC'
 		    and HAKSARYEOK_YUHYEONG = 'GC02'
-		    and NYEONDO = :option.S_YEAR
-		    and GWAJEONG_GB = :option.S_GWAJEONG_GB;
-		 -->
+		    and NYEONDO = #{s_year}
+		    and GWAJEONG_GB = #{s_gwaJeong_gb};
 	</select>
 	
 	<!-- 삭제 자료조회 -->
 	<select id="selectDeleteItem" parameterType="map" resultType="egovMap">
-		<!-- 
 		select count(*)
 		from GC_IMGWANJEOKBU_M
-		where NYEONDO = ::List1.NYEONDO
-		  and GWAJEONG_GB = ::List1.GWAJEONG_GB
-		  and HAKBEON = ::List1.HAKBEON;
-		 -->
+		where NYEONDO = #{s_year}
+		  and GWAJEONG_GB = #{s_gwaJeong_gb}
+		  and HAKBEON = #{s_hakbeon};
 	</select>
 	<!-- 삭제 제출내역 조회-->
 	<select id="selectDeleteJejuleItem" parameterType="map" resultType="egovMap">
-	<!-- 
 		select count(*)
-	    from GC_IMGWANJEOKBU_M
-	    where NYEONDO = ::List1.NYEONDO
-	      and GWAJEONG_GB = ::List1.GWAJEONG_GB
-	      and HAKBEON = ::List1.HAKBEON
-	      and JECHUL_YN = 'Y';
-	 -->
+		from GC_IMGWANJEOKBU_M
+		where NYEONDO = #{s_year}
+		  and GWAJEONG_GB = #{s_gwaJeong_gb}
+		  and HAKBEON = #{s_hakbeon}
+		  and JECHUL_YN = 'Y';
 	</select>
 	<!-- 삭제 -->
 	<delete id="deleteItem" parameterType="map">
-	<!-- 
 		delete from GC_IMGWANJEOKBU_M
-		where NYEONDO = ::List1.NYEONDO
-		  and GWAJEONG_GB = ::List1.GWAJEONG_GB
-		  and HAKBEON = ::List1.HAKBEON;
-	 -->
+		where NYEONDO = #{s_year}
+		  and GWAJEONG_GB = #{s_gwaJeong_gb}
+		  and HAKBEON = #{s_hakbeon};
 	</delete>
 	<!--일괄적용-->
 	<update id="updateAll" parameterType="map">

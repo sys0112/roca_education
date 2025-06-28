@@ -19,7 +19,6 @@
 	</update>
 	<!-- 조회 -->
 	<select id="selectList" parameterType="map" resultType="egovMap">
-	<!-- 
 		select A.NYEONDO
 	      ,A.GWAJEONG_GB
 	      ,A.HAKBEON
@@ -52,7 +51,7 @@
 	      ,C.UG_JONGHAP
 	      ,C.UG_SANGTAE
 	      ,case when C.HAKBEON is not null then 'Y' else 'N' end INPUT_YN
-	      ,nvl(C.JECHUL_YN, 'N') as JECHUL_YN
+	      ,NVL(C.JECHUL_YN, 'N') as JECHUL_YN
 	      ,D.FAIL_GWAMOK_CNT
 	      ,C.IS_COUNT
 	      ,C.IS_YANGHO
@@ -64,14 +63,13 @@
 		                            left outer join GC_IMGWANJEOKBU_M C on A.NYEONDO = C.NYEONDO and A.GWAJEONG_GB = C.GWAJEONG_GB and A.HAKBEON = C.HAKBEON
 		                            left outer join GC_IMGWANPYEONGGA_V D on A.NYEONDO = D.NYEONDO and A.GWAJEONG_GB = D.GWAJEONG_GB and A.HAKBEON = D.HAKBEON
 		 where 1 = 1
-		   and A.NYEONDO = :option.S_YEAR
-		   and A.GWAJEONG_GB = :option.S_GWAJEONG_GB
-		   and H.GWEONYEOK_GB = :option.S_GWONYEOK_GB
-		   and A.HAKGUNDAN_CD = :option.S_HAKGUNDAN_CD
-		   and A.HAKBEON = :option.S_HAKBEON
-		   and nvl(A.JEOE_YN, 'N') = 'N'
-		   and nvl(A.JEOKBU_DAESANG_YN, 'N') = 'Y'
+		   and A.NYEONDO = #{s_year}
+		   and A.GWAJEONG_GB = #{s_gwajeong_gb}
+		   and H.GWEONYEOK_GB = #{s_gwonyeok_gb}
+		   and A.HAKGUNDAN_CD = #{s_hakgundan_cd}
+		   and A.HAKBEON = #{s_hakbeon}
+		   and NVL(A.JEOE_YN, 'N') = 'N'
+		   and NVL(A.JEOKBU_DAESANG_YN, 'N') = 'Y'
 		order by KNAME;		
-	 -->
 	</select>
 </mapper>

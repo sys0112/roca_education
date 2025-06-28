@@ -55,7 +55,7 @@
 		and A.NYEONDO = #{s_year}
 		and A.GWAJEONG_GB = #{s_gwajeong_gb}
 		and A.HAKGUNDAN_CD = #{s_hakgundan_cd}
-		and A.HAKBEON = #{hakbeon}
+		and A.HAKBEON = #{s_hakbeon}
 		and nvl(A.JEOE_YN, 'N') = 'N'
 		and nvl(A.JEOKBU_DAESANG_YN, 'N') = 'Y'
 		order by KNAME;
@@ -94,7 +94,7 @@
 		from GC_IMGWANJEOKBU_M
 		where NYEONDO = #{nyeondo}
 			and GWAJEONG_GB = #{gwajeong_gb}
-			and HAKBEON = #{hakbeon};
+			and HAKBEON = #{s_hakbeon};
 	</select>
 	<!-- 삭제 제출내역 조회-->
 	<select id="selectDeleteJejuleItem" parameterType="map" resultType="egovMap">
@@ -102,7 +102,7 @@
 		from GC_IMGWANJEOKBU_M
 		where NYEONDO = #{nyeondo}
 			and GWAJEONG_GB = #{gwajeong_gb}
-			and HAKBEON = #{hakbeon}
+			and HAKBEON = #{s_hakbeon}
 			and JECHUL_YN = 'Y';
 	</select>
 	<!-- 삭제 -->
@@ -110,7 +110,7 @@
 		delete from GC_IMGWANJEOKBU_M
 		where NYEONDO = #{nyeondo}
 			and GWAJEONG_GB = #{gwajeong_gb}
-			and HAKBEON = #{hakbeon};
+			and HAKBEON = #{s_hakbeon};
 	</delete>
 	<!-- 일괄적용 -->
 	<update id="updateAll" parameterType="map">
@@ -127,7 +127,7 @@
 			JECHUL_DT = case when :F_BTN1.S_JECHUL_GB = 'Y' THEN TO_CHAR(SYSTIMESTAMP, 'YYYYMMDD') else '' END
 		where NYEONDO = #{nyeondo}
 			and GWAJEONG_GB = #{gwajeong_gb}
-			and HAKBEON = #{hakbeon}
+			and HAKBEON = #{s_hakbeon}
 	-->
 	</update>
 </mapper>
