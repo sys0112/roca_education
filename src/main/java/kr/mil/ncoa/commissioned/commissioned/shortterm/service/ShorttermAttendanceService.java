@@ -32,7 +32,34 @@ public class ShorttermAttendanceService {
 	//
 	//			resultMap.put("resultList", resultList);
 	
-		return resultMap;
+		return resultMap;	
+	}
+
+	// 저장
+	public ReturnHashMap saveResultMng(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
 		
+		return resultMap;
+	}
+
+	// 중복 체크
+	public ReturnHashMap checkDuplicate(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		
+		return resultMap;
+	}
+
+	// 배치 저장
+	public ReturnHashMap batchApply(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		
+		return resultMap;
+	}
+
+	// 통지번호 배정
+	public ReturnHashMap assignNoticeNumber(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		
+		return resultMap;
 	}
 }

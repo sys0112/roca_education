@@ -34,4 +34,39 @@ public class ShorttermWriteOpinionService {
 		return resultMap;
 		
 	}
+	public ReturnHashMap selectWriteOpinionRange(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		
+		return resultMap;
+	}
+	public ReturnHashMap selectWriteOpinionDate(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		
+		return resultMap;
+	}
+	public ReturnHashMap selectDeleteItem(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		
+		return resultMap;
+	}
+	public ReturnHashMap selectDeleteJejuleItem(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		
+		return resultMap;
+	}
+	public ReturnHashMap selectBatchApplyWriteOpinion(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		
+		return resultMap;
+	}
+	public ReturnHashMap selectUpdateJejule(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		
+		return resultMap;
+	}
+	public ReturnHashMap batchApply(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		
+		return resultMap;
+	}
 }
