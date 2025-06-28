@@ -63,4 +63,116 @@ public class SchoolWriteOpinionController{
 		// resultMap = schoolWriteOpinion.saveResultMng(paramMapList);
 		return resultMap;
 	}
+
+	//상태 조회
+	@RequestMapping(value ="/commissioned/commissioned/school/schoolWriteOpinion/selectState.do")
+	public @ResponseBody ReturnHashMap selectState(List<Map<String, Object>> paramMapList) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		// resultMap = schoolWriteOpinion.selectState(paramMapList);
+		return resultMap;
+	}	
+
+	//조회 의견서 작성기간 조회
+	@RequestMapping(value ="/commissioned/commissioned/school/schoolWriteOpinion/selectWriteOpinionRange.do")
+	public @ResponseBody ReturnHashMap selectWriteOpinionRange(List<Map<String, Object>> paramMapList) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		// resultMap = schoolWriteOpinion.selectWriteOpinionRange(paramMapList);
+		return resultMap;
+	}
+
+	//삭제 자료조회
+	@RequestMapping(value ="/commissioned/commissioned/school/schoolWriteOpinion/selectDeleteItem.do")
+	public @ResponseBody ReturnHashMap selectDeleteItem(List<Map<String, Object>> paramMapList) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		// resultMap = schoolWriteOpinion.selectDeleteItem(paramMapList);
+		return resultMap;
+	}
+
+	//일괄적용 작성내역 조회
+	@RequestMapping(value ="/commissioned/commissioned/school/schoolWriteOpinion/selectBatchApplyWriteOpinion.do")
+	public @ResponseBody ReturnHashMap selectBatchApplyWriteOpinion(List<Map<String, Object>> paramMapList) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {	
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		// resultMap = schoolWriteOpinion.selectBatchApplyWriteOpinion(paramMapList);
+		return resultMap;
+	}
+
+	//일괄적용 포함내역 조회
+	@RequestMapping(value ="/commissioned/commissioned/school/schoolWriteOpinion/selectBatchApplyInclude.do")
+	public @ResponseBody ReturnHashMap selectBatchApplyInclude(List<Map<String, Object>> paramMapList) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");	
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		// resultMap = schoolWriteOpinion.selectBatchApplyInclude(paramMapList);
+		return resultMap;
+	}
+
+	//일괄적용 누락내역 조회
+	@RequestMapping(value ="/commissioned/commissioned/school/schoolWriteOpinion/selectBatchApplyMissing.do")
+	public @ResponseBody ReturnHashMap selectBatchApplyMissing(List<Map<String, Object>> paramMapList) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {	
+			resultMap.put("resultCode", "-9999");	
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		// resultMap = schoolWriteOpinion.selectBatchApplyMissing(paramMapList);
+		return resultMap;
+	}
+
+	//일괄적용
+	@RequestMapping(value ="/commissioned/commissioned/school/schoolWriteOpinion/batchApply.do")
+	public @ResponseBody ReturnHashMap batchApply(List<Map<String, Object>> paramMapList) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");		
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		// resultMap = schoolWriteOpinion.batchApply(paramMapList);
+		return resultMap;
+	}
 }

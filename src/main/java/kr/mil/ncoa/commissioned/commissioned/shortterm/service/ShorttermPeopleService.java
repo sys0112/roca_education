@@ -31,7 +31,6 @@ public class ShorttermPeopleService {
 	//
 	//			resultMap.put("resultList", resultList);
 	
-		return resultMap;
-		
+		return resultMap;	
 	}
 }

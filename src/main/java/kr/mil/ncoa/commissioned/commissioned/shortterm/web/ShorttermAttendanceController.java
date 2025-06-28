@@ -64,4 +64,68 @@ public class ShorttermAttendanceController {
 		// resultMap = shorttermAttendanceService.saveResultMng(paramMapList);
 		return resultMap;
 	}
+
+	// 저장
+	@RequestMapping(value ="/commissioned/commissioned/school/shorttermAttendance/saveResultMng.do")
+	public @ResponseBody ReturnHashMap saveResultMng(List<Map<String, Object>> paramMapList) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		// resultMap = shorttermAttendanceService.saveResultMng(paramMapList);
+		return resultMap;
+	}
+
+	// 중복 검증
+	@RequestMapping(value ="/commissioned/commissioned/school/shorttermAttendance/checkDuplicate.do")
+	public @ResponseBody ReturnHashMap checkDuplicate(List<Map<String, Object>> paramMapList) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		// resultMap = shorttermAttendanceService.checkDuplicate(paramMapList);
+		return resultMap;
+	}
+
+	// 일괄적용
+	@RequestMapping(value ="/commissioned/commissioned/school/shorttermAttendance/batchApply.do")
+	public @ResponseBody ReturnHashMap batchApply(List<Map<String, Object>> paramMapList) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		// resultMap = shorttermAttendanceService.batchApply(paramMapList);
+		return resultMap;
+	}
+
+	// 통지서 번호 부여
+	@RequestMapping(value ="/commissioned/commissioned/school/shorttermAttendance/assignNoticeNumber.do")
+	public @ResponseBody ReturnHashMap assignNoticeNumber(List<Map<String, Object>> paramMapList) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}	
+		// resultMap = shorttermAttendanceService.assignNoticeNumber(paramMapList);
+		return resultMap;
+	}
 }
