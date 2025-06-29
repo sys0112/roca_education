@@ -88,17 +88,23 @@
 		<div class="card-body" style="padding: 8px;">
 			<div class="row">
 				<div class="col-sm-12">
-					<div class="row align-items-center mb-2">
+					<div class="row justify-content-between mb-2">
 						<div class="col-sm-6 d-flex">
 							<div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
 							<div class="ms-1">학사사관 / 단기간부사관 임관 적부 심의 대상자</div>
 						</div>
-						<!-- 		
+						<div class="col-sm-auto d-flex align-items-center gap-2">
 							<div class="col-sm-auto">
-								<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnGigan02"><i class="bx bx-check-square"></i>기간설정</button>
+								<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnGigan02"><i class="bx bx-check-square"></i>통지서번호부여</button>
 							</div> 
-						-->
-						<div class="col-sm text-end" id="rowCnt01">총 0 건</div>
+							<div class="col-sm-auto">
+								<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnGigan02"><i class="bx bx-check-square"></i>출석통지서</button>
+							</div> 
+							<div class="col-sm-auto">
+								<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnGigan02"><i class="bx bx-check-square"></i>저장</button>
+							</div> 
+							<div class="col-sm text-end" style="max-width: 100px;" id="rowCnt01">총 0 건</div>
+						</div> 
 					</div>
 					<div class="row align-items-center mb-2">
 						<div class="col-sm-12 d-flex" id="commissionedShorttermAttendance-myContainer01">
@@ -351,13 +357,13 @@ $(document).ready(function() {
 	//---------------------------------------------------
 	// 검색조건: 연도 변경
 	$('#commissionedShorttermAttendance').find("#s_year").on("change", function(e) {
-		// 훈련명 select 설정
-		$('#commissionedShorttermAttendance').find('#s_hunryeonChasu').setCommonCodeList({
-			url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
-			,valueField  : 'chasu'
-			,labelField  : 'hunryeonNm'
-			,s_year      : $('#commissionedShorttermPeople').find("#s_year").val()
-			,s_gwajeongGb: $('#commissionedShorttermPeople').find("#s_gwajeongGb").val()
+		$('#commissionedSchoolInqueryResult').find('#s_gwajeongGb').setCommonCodeList({
+	        daeCd  	 : 'DC010'
+			,sayongYn 	 : "Y"
+			,item02		 : "Y"
+			,item07		 : "Y"
+			,like		 : "1%"
+	        ,s_year      : $('#commissionedShorttermAttendance').find("#s_year").val()
 		});
 	});
 	// 조회

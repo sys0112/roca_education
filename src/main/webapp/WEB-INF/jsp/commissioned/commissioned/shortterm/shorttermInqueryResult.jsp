@@ -64,17 +64,22 @@
 		<div class="card-body" style="padding: 8px;">
 			<div class="row">
 				<div class="col-sm-12">
-					<div class="row align-items-center mb-2">
+					<div class="row justify-content-between mb-2">
 						<div class="col-sm-6 d-flex">
 							<div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
 							<div class="ms-1">학군사관 임관 적부 심의 대상자</div>
 						</div>
-						<!-- 
-						<div class="col-sm-auto">
-							<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnGigan02"><i class="bx bx-check-square"></i>기간설정</button>
-						</div> 
-						-->
-						<div class="col-sm text-end" id="rowCnt01">총 0 건</div>
+						<div class="col-sm-auto d-flex align-items-center gap-2">
+							<span class="text-nowrap">임관적부심의 결과</span>
+							<select class="form-select form-select-sm" id="s_gubun" title="적부심의 결과"></select>
+							<div class="col-sm-auto">
+								<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnInsert"><i class="bx bx-check-square"></i>일괄적용</button>
+							</div> 
+							<div class="col-sm-auto">
+								<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnSave"><i class="bx bx-check-square"></i>저장</button>
+							</div> 
+							<div class="col-sm-auto text-end" style="max-width: 100px;" id="rowCnt01">총 0 건</div>
+						</div>
 					</div>
 					<div class="row align-items-center mb-2">
 						<div class="col-sm-12 d-flex" id="commissionedShorttermInqueryResult-myContainer01">
@@ -203,11 +208,11 @@ $(document).ready(function() {
 				{id: "no"		,name: "No."				,field: "no"			,maxWidth:  40	,cssClass: "text-center",resizable: false	,sortable: false},
 				{id: "sagwanNo", name: "후보생번호"			,field: "sagwanNo", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
 			  	{id: "kname"			,name: "성명"			,field: "kname"			,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false},
-				{id: "daedaeNm", name: "소속", field: "daedaeNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
+				{id: "hakgundanNm", name: "소속", field: "hakgundanNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
 				{id: "sexNm", name: "성별", field: "sexNm", minWidth: 80, cssClass: "text-center", resizable: true, sortable: false },
 				{id: "birthDt", name: "생년월일", field: "birthDt", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false},				
-				{id: "select", name: "", field: "select", minWidth: 80, cssClass: "text-center", resizable: true, sortable: false },
 				{id: "jeokbuRst", name: "최종결과", field: "jeokbuRst", minWidth: 80, cssClass: "text-center", resizable: true, sortable: false },
+				{id: "_selected_", name: "", field: "_selected_", minWidth: 40, cssClass: "text-center", resizable: true, sortable: false },
 				{id: "isCount", name: "횟수(인성검사)", field: "isCount", minWidth: 80, cssClass: "text-center", resizable: true, sortable: false, columnGroup: "참고자료", columnGroupText: "참고자료", headerColspan: true},
 				{id: "isYangho", name: "양호(인성검사)", field: "isYangho", minWidth: 80, cssClass: "text-center", resizable: true, sortable: false, columnGroup: "참고자료", columnGroupText: "참고자료",headerColspan: true},
 				{id: "isGwangsim", name: "관심(인성검사)", field: "isGwangsim", minWidth: 80, cssClass: "text-center", resizable: true, sortable: false, columnGroup: "참고자료", columnGroupText: "참고자료",headerColspan: true},
@@ -392,7 +397,12 @@ $(document).ready(function() {
     	,item07		 : "Y"
     	,like		 : "1%"
 	});		
-
+	$('#commissionedShorttermInqueryResult').find('#s_gubun').setCommonCodeList({
+		url  	     : contextRoot + "/commissioned/commissioned/school/schoolInqueryResult/selectJekbList.do"
+	    ,valueField  : 'soCd'
+		,labelField  : 'codeNm'
+		,optionLabel : "전체"
+	});
 	//---------------------------------------------------
 	// 이벤트 핸들러
 	//---------------------------------------------------
@@ -409,13 +419,13 @@ $(document).ready(function() {
 
 	// 검색조건: 연도 변경
 	$('#commissionedShorttermInqueryResult').find("#s_year").on("change", function(e) {
-		// 훈련명 select 설정
-		$('#commissionedShorttermInqueryResult').find('#s_hunryeonChasu').setCommonCodeList({
-			url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
-			,valueField  : 'chasu'
-			,labelField  : 'hunryeonNm'
-			,s_year      : $('#commissionedShorttermInqueryResult').find("#s_year").val()
-			,s_gwajeongGb: $('#commissionedShorttermInqueryResult').find("#s_gwajeongGb").val()
+		$('#commissionedSchoolInqueryResult').find('#s_gwajeongGb').setCommonCodeList({
+	        daeCd  	 : 'DC010'
+			,sayongYn 	 : "Y"
+			,item02		 : "Y"
+			,item07		 : "Y"
+			,like		 : "1%"
+	        ,s_year      : $('#commissionedShorttermInqueryResult').find("#s_year").val()
 		});
 	});
 	// 조회

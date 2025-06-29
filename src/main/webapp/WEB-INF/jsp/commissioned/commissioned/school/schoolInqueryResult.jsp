@@ -89,17 +89,22 @@
 		<div class="card-body" style="padding: 8px;">
 			<div class="row">
 				<div class="col-sm-12">
-					<div class="row align-items-center mb-2">
+					<div class="row justify-content-between mb-2">
 						<div class="col-sm-6 d-flex">
 							<div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
 							<div class="ms-1">학군사관 임관 적부 심의 대상자</div>
 						</div>
-						<!-- 
+						<div class="col-sm-auto d-flex align-items-center gap-2">
+							<span class="text-nowrap">임관적부심의 결과</span>
+							<select class="form-select form-select-sm" id="s_gubun" title="적부심의 결과"></select>
 							<div class="col-sm-auto">
-								<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnGigan02"><i class="bx bx-check-square"></i>기간설정</button>
+								<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnInsert"><i class="bx bx-check-square"></i>일괄적용</button>
 							</div> 
-						-->
-						<div class="col-sm text-end" id="rowCnt01">총 0 건</div>
+							<div class="col-sm-auto">
+								<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnSave"><i class="bx bx-check-square"></i>저장</button>
+							</div> 
+							<div class="col-sm-auto text-end" style="max-width: 100px;" id="rowCnt01">총 0 건</div>
+						</div>
 					</div>
 					<div class="row align-items-center mb-2">
 						<div class="col-sm-12 d-flex" id="commissionedSchoolInqueryResult-myContainer01">
@@ -331,7 +336,7 @@ $(document).ready(function() {
 			});
 
 		},
-			//---------------------------------------------------
+		//---------------------------------------------------
 		// 리스트 조회 
 		//---------------------------------------------------
 		selectList01 : function() {
@@ -419,6 +424,7 @@ $(document).ready(function() {
 	    ,item02		 : "Y"
     	,item07		 : "Y"
     	,like		 : "1%"
+    	,s_year		 : $('#commissionedSchoolInqueryResult').find("#s_year").val()
 	});
 	// 권역구분
 	$('#commissionedSchoolInqueryResult').find('#s_gwonyeokGb').setCommonCodeList({
@@ -431,9 +437,15 @@ $(document).ready(function() {
         url  : contextRoot + "/assessment/assessment/standard/traineeMng/selectHakgundanList.do"
        ,code : 'hakgundanCd'
        ,name : 'hakgundanNm'
-    ,optionLabel : "전체"
+    	,optionLabel : "전체"
     });
-	
+	$('#commissionedSchoolInqueryResult').find('#s_gubun').setCommonCodeList({
+		url  	     : contextRoot + "/commissioned/commissioned/school/schoolInqueryResult/selectJekbList.do"
+	    ,valueField  : 'soCd'
+		,labelField  : 'codeNm'
+		,optionLabel : "전체"
+	});
+
 	$('#commissionedSchoolInqueryResult').find("#s_sagwanNo").on("keydown", function(e) {
 		// 소속 검색 실행
 		if (e.keyCode == 13) commissionedSchoolInqueryResult.searchCadet();
@@ -446,13 +458,14 @@ $(document).ready(function() {
 
 	// 검색조건: 연도 변경
 	$('#commissionedSchoolInqueryResult').find("#s_year").on("change", function(e) {
-		// 훈련명 select 설정
-	    $('#commissionedSchoolInqueryResult').find('#s_hunryeonChasu').setCommonCodeList({
-	        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
-	        ,valueField  : 'chasu'
-	        ,labelField  : 'hunryeonNm'
+		// 과정구분 select 설정
+	    $('#commissionedSchoolInqueryResult').find('#s_gwajeongGb').setCommonCodeList({
+	         daeCd  	 : 'DC010'
+			,sayongYn 	 : "Y"
+			,item02		 : "Y"
+			,item07		 : "Y"
+			,like		 : "1%"
 	        ,s_year      : $('#commissionedSchoolInqueryResult').find("#s_year").val()
-	        ,s_gwajeongGb: $('#commissionedSchoolInqueryResult').find("#s_gwajeongGb").val()
 		});
 	});
 

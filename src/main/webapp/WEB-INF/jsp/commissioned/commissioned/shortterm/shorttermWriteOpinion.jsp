@@ -210,7 +210,7 @@ $(document).ready(function() {
 			$('#commissionedShorttermWriteOpinion').find('#rowCnt01').text("총 0 건");
 
 			// 헤더 grouping 함수 있는 경우 실행
-			if (commissionedShorttermWriteOpinion.createHeaderRow01) commissionedShorttermWriteOpinion.createHeaderRow01();	    
+			// if (commissionedShorttermWriteOpinion.createHeaderRow01) commissionedShorttermWriteOpinion.createHeaderRow01();	    
 
 			//---------------------------------------------------
 			// 그리드 이벤트 처리
@@ -247,9 +247,9 @@ $(document).ready(function() {
 			});
 
 			// 헤더 grouping 관련 다시 그리기
-			commissionedShorttermWriteOpinion.grid01.onRendered.subscribe(function (e, args) {
-				commissionedShorttermWriteOpinion.createHeaderRow01();
-			});
+			// commissionedShorttermWriteOpinion.grid01.onRendered.subscribe(function (e, args) {
+			// 	commissionedShorttermWriteOpinion.createHeaderRow01();
+			// });
 		},
 			//---------------------------------------------------
 		// 리스트 조회 
@@ -362,12 +362,13 @@ $(document).ready(function() {
 	// 검색조건: 연도 변경
 	$('#commissionedShorttermWriteOpinion').find("#s_year").on("change", function(e) {
 		// 훈련명 select 설정
-	    $('#commissionedShorttermWriteOpinion').find('#s_hunryeonChasu').setCommonCodeList({
-	        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
-	        ,valueField  : 'chasu'
-	        ,labelField  : 'hunryeonNm'
+		$('#commissionedSchoolInqueryResult').find('#s_gwajeongGb').setCommonCodeList({
+	        daeCd  	 : 'DC010'
+			,sayongYn 	 : "Y"
+			,item02		 : "Y"
+			,item07		 : "Y"
+			,like		 : "1%"
 	        ,s_year      : $('#commissionedShorttermWriteOpinion').find("#s_year").val()
-	        ,s_gwajeongGb: $('#commissionedShorttermWriteOpinion').find("#s_gwajeongGb").val()
 		});
 	});
 	// 조회

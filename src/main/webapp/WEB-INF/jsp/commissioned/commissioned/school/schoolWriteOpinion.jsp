@@ -362,12 +362,13 @@ $(document).ready(function() {
 	// 검색조건: 연도 변경
 	$('#commissionedSchoolWriteOpinion').find("#s_year").on("change", function(e) {
 		// 훈련명 select 설정
-	    $('#commissionedSchoolWriteOpinion').find('#s_hunryeonChasu').setCommonCodeList({
-	        url  	     : contextRoot + "/education/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
-	        ,valueField  : 'chasu'
-	        ,labelField  : 'hunryeonNm'
-	        ,s_year      : $('#commissionedSchoolWriteOpinion').find("#s_year").val()
-	        ,s_gwajeongGb: $('#commissionedSchoolWriteOpinion').find("#s_gwajeongGb").val()
+		$('#commissionedSchoolInqueryResult').find('#s_gwajeongGb').setCommonCodeList({
+	        daeCd  	 : 'DC010'
+			,sayongYn 	 : "Y"
+			,item02		 : "Y"
+			,item07		 : "Y"
+			,like		 : "1%"
+	        ,s_year      : $('#commissionedSchoolInqueryResult').find("#s_year").val()
 		});
 	});
 
