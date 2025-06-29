@@ -122,7 +122,7 @@ $(document).ready(function() {
         url  : contextRoot + "/assessment/assessment/standard/traineeMng/selectHakgundanList.do"
        ,code : 'hakgundanCd'
        ,name : 'hakgundanNm'
-    	,optionLabel : "전체"
+       ,optionLabel : "전체"
     });
 
 	var commissionedSchoolPeople = {
@@ -163,16 +163,16 @@ $(document).ready(function() {
 
 
 			commissionedSchoolPeople.columns01 = [
-			  	{id: "no"		,name: "No."				,field: "no"			,maxWidth:  40	,cssClass: "text-center",resizable: false	,sortable: false},
+			  	{id: "seq"		,name: "No."				,field: "no"			,maxWidth:  40	,cssClass: "text-center",resizable: false	,sortable: false},
 				{id: "sagwanNo", name: "후보생번호"			,field: "sagwanNo", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
 			  	{id: "kname"			,name: "성명"			,field: "kname"			,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false},
-				{id: "daedaeNm", name: "소속", field: "daedaeNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
+				{id: "hakgundanNm", name: "소속", field: "hakgundanNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
 				{id: "sexNm", name: "성별", field: "sexNm", minWidth: 80, cssClass: "text-center", resizable: true, sortable: false },
 				{id: "birthDt", name: "생년월일", field: "birthDt", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false },
 				{id: "inputYn"		,name: "작성"			,field: "inputYn"			,minWidth:  60	,cssClass: ""			,resizable: true	,sortable: false	,formatter: Slick.Formatters.Checkmark,		editor: Slick.Editors.Checkbox},
 		  		{id: "jechulYn"		,name: "제출"			,field: "jechulYn"			,minWidth:  60	,cssClass: ""			,resizable: true	,sortable: false	,formatter: Slick.Formatters.Checkmark,		editor: Slick.Editors.Checkbox},
-			  	{id: "impyeonggwamok"	,name: "불합격과목"	,field: "impyeonggwamok",minWidth: 200	,cssClass: ""			,resizable: true	,sortable: false},
-				{id: "suggestion"	,name: "임관건의"	,field: "suggestion",minWidth: 100	,cssClass: ""			,resizable: true	,sortable: false},
+			  	{id: "failGwamokNm"	,name: "불합격과목"	,field: "failGwamokNm",minWidth: 200	,cssClass: ""			,resizable: true	,sortable: false},
+				{id: "ugSangta"	,name: "임관건의"	,field: "ugSangta",minWidth: 100	,cssClass: ""			,resizable: true	,sortable: false},
 			];
 
 			// instantiate SlickGrid and SlickDataView
@@ -220,7 +220,7 @@ $(document).ready(function() {
 		    $('#commissionedSchoolPeople').find('#rowCnt01').text("총 0 건");
 		    
 		    // 헤더 grouping 함수 있는 경우 실행
-		    if (commissionedSchoolPeople.createHeaderRow01) commissionedSchoolPeople.createHeaderRow01();	    
+		    // if (commissionedSchoolPeople.createHeaderRow01) commissionedSchoolPeople.createHeaderRow01();	    
 
 			//---------------------------------------------------
 			// 그리드 이벤트 처리
@@ -256,10 +256,10 @@ $(document).ready(function() {
 				
 			});
 			
-			// 헤더 grouping 관련 다시 그리기
-			commissionedSchoolPeople.grid01.onRendered.subscribe(function (e, args) {
-				commissionedSchoolPeople.createHeaderRow01();
-			});
+			// // 헤더 grouping 관련 다시 그리기
+			// commissionedSchoolPeople.grid01.onRendered.subscribe(function (e, args) {
+			// 	commissionedSchoolPeople.createHeaderRow01();
+			// });
 
 		},
 		
@@ -279,6 +279,7 @@ $(document).ready(function() {
 				},
 				type : 'POST',
 				success : function(responseData){
+					// console.log("responseData : ",responseData);
 					commissionedSchoolPeople.selectListCallback01(responseData, responseData.resultList);
 				}
 			});

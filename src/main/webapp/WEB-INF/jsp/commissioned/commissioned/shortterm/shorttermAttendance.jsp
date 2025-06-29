@@ -149,19 +149,17 @@ $(document).ready(function() {
 
 
 			commissionedShorttermAttendance.columns01 = [
-				{id: "checked"		,name: ""				,field: "checked"			,maxWidth:  40	,cssClass: "text-center",resizable: false	,sortable: false	,formatter: Slick.Formatters.Checkmark,		editor: Slick.Editors.Checkbox},
-				{id: "no"		,name: "No."				,field: "no"			,maxWidth:  40	,cssClass: "text-center",resizable: false	,sortable: false},
+				{id: "_selected_"		,name: ""				,field: "selected"			,maxWidth:  40	,cssClass: "text-center",resizable: false	,sortable: false	,formatter: Slick.Formatters.Checkmark,		editor: Slick.Editors.Checkbox},
+				{id: "seq"		,name: "No."				,field: "no"			,maxWidth:  40	,cssClass: "text-center",resizable: false	,sortable: false},
 				{id: "sagwanNo", name: "후보생번호"			,field: "sagwanNo", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
 				{id: "kname"			,name: "성명"			,field: "kname"			,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false},
-				{id: "daedaeNm", name: "소속", field: "daedaeNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
+				{id: "hakgundanNm", name: "소속", field: "hakgundanNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
 				{id: "sexNm", name: "성별", field: "sexNm", minWidth: 80, cssClass: "text-center", resizable: true, sortable: false },
 				{id: "birthDt", name: "생년월일", field: "birthDt", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false },
-				
-				{id: "birthDt", name: "통지서번호", field: "birthDt", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false },
-				{id: "birthDt", name: "", field: "birthDt", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false },//그룹 일시
-				{id: "birthDt", name: "", field: "birthDt", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false },//그룹 일시
-				{id: "birthDt", name: "복장", field: "birthDt", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false },
-				{id: "birthDt", name: "장소", field: "birthDt", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false },
+				{id: "tonjiseoNo", name: "통지서번호", field: "tonjiseoNo", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false },
+				{id: "tonjiseoChulseokDt", name: "일시", field: "tonjiseoChulseokDt", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false },
+				{id: "tonjiseoBokjang", name: "복장", field: "tonjiseoBokjang", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false },
+				{id: "tonjiseoChulseokJangso", name: "장소", field: "tonjiseoChulseokJangso", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false },
 				
 			];
 
@@ -270,6 +268,7 @@ $(document).ready(function() {
 				},
 				type : 'POST',
 				success : function(responseData){
+					console.log("responseData : ",responseData);
 					commissionedShorttermAttendance.selectListCallback01(responseData, responseData.resultList);
 				}
 			});

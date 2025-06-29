@@ -150,19 +150,19 @@ $(document).ready(function() {
 
 
 			commissionedShorttermWriteOpinion.columns01 = [
-				{id: "checked"		,name: ""				,field: "checked"			,maxWidth:  40	,cssClass: "text-center",resizable: false	,sortable: false	,formatter: Slick.Formatters.Checkmark,		editor: Slick.Editors.Checkbox},
-				{id: "no"		,name: "No."				,field: "no"			,maxWidth:  40	,cssClass: "text-center",resizable: false	,sortable: false},
+				{id: "_selected_"		,name: ""				,field: "selected"			,maxWidth:  40	,cssClass: "text-center",resizable: false	,sortable: false	,formatter: Slick.Formatters.Checkmark,		editor: Slick.Editors.Checkbox},
+				{id: "seq"		,name: "No."				,field: "no"			,maxWidth:  40	,cssClass: "text-center",resizable: false	,sortable: false},
 				{id: "sagwanNo", name: "후보생번호"			,field: "sagwanNo", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
 				{id: "kname"			,name: "성명"			,field: "kname"			,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false},
-				{id: "daedaeNm", name: "소속", field: "daedaeNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
+				{id: "hakgundanNm", name: "소속", field: "hakgundanNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
 				{id: "sexNm", name: "성별", field: "sexNm", minWidth: 80, cssClass: "text-center", resizable: true, sortable: false },
 				{id: "birthDt", name: "생년월일", field: "birthDt", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false },
 				{id: "opinionPaper"	,name: "의견서"	,field: "opinionPaper",minWidth: 100	,cssClass: ""			,resizable: true	,sortable: false},
 				{id: "inputYn"		,name: "작성"			,field: "inputYn"			,minWidth:  60	,cssClass: ""			,resizable: true	,sortable: false	,formatter: Slick.Formatters.Checkmark,		editor: Slick.Editors.Checkbox},
 				{id: "jechulYn"		,name: "제출"			,field: "jechulYn"			,minWidth:  60	,cssClass: ""			,resizable: true	,sortable: false	,formatter: Slick.Formatters.Checkmark,		editor: Slick.Editors.Checkbox},
-				{id: "impyeonggwamokNum"	,name: "불합격과목수"	,field: "impyeonggwamokNum",minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false},
-				{id: "totalOpinion"	,name: "종합의견"	,field: "totalOpinion",minWidth: 100	,cssClass: ""			,resizable: true	,sortable: false},
-				{id: "finalOpinion"	,name: "의견서 최종"	,field: "finalOpinion",minWidth: 100	,cssClass: ""			,resizable: true	,sortable: false},
+				{id: "failGwamokCnt"	,name: "불합격과목수"	,field: "failGwamokCnt",minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false},
+				{id: "ugJonghap"	,name: "종합의견"	,field: "ugJonghap",minWidth: 100	,cssClass: ""			,resizable: true	,sortable: false},
+				{id: "ugSangta"	,name: "의견서 최종"	,field: "ugSangta",minWidth: 100	,cssClass: ""			,resizable: true	,sortable: false}
 			];
 
 			// instantiate SlickGrid and SlickDataView

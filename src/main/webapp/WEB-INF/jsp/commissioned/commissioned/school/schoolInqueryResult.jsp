@@ -227,21 +227,21 @@ $(document).ready(function() {
 
 
 			commissionedSchoolInqueryResult.columns01 = [
-			  	{id: "no"		,name: "No."				,field: "no"			,maxWidth:  40	,cssClass: "text-center",resizable: false	,sortable: false},
+			  	{id: "seq"		,name: "No."				,field: "no"			,maxWidth:  40	,cssClass: "text-center",resizable: false	,sortable: false},
 				{id: "sagwanNo", name: "후보생번호"			,field: "sagwanNo", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
 			  	{id: "kname"			,name: "성명"			,field: "kname"			,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false},
-				{id: "daedaeNm", name: "소속", field: "daedaeNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
+				{id: "hakgundanNm", name: "소속", field: "hakgundanNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
 				{id: "sexNm", name: "성별", field: "sexNm", minWidth: 80, cssClass: "text-center", resizable: true, sortable: false },
 				{id: "birthDt", name: "생년월일", field: "birthDt", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false},				
-				{id: "select", name: "", field: "select", minWidth: 80, cssClass: "text-center", resizable: true, sortable: false },
-				{id: "jeokbu_rst", name: "최종결과", field: "jeokbu_rst", minWidth: 80, cssClass: "text-center", resizable: true, sortable: false },
-				{id: "is_count", name: "횟수(인성검사)", field: "sexNm", minWidth: 80, cssClass: "text-center", resizable: true, sortable: false, columnGroup: "참고자료", columnGroupText: "참고자료", headerColspan: true},
-				{id: "is_yangho", name: "양호(인성검사)", field: "sexNm", minWidth: 80, cssClass: "text-center", resizable: true, sortable: false, columnGroup: "참고자료", columnGroupText: "참고자료",headerColspan: true},
-				{id: "is_gwangsim", name: "관심(인성검사)", field: "sexNm", minWidth: 80, cssClass: "text-center", resizable: true, sortable: false, columnGroup: "참고자료", columnGroupText: "참고자료",headerColspan: true},
-				{id: "is_juui", name: "주의(인성검사)", field: "sexNm", minWidth: 80, cssClass: "text-center", resizable: true, sortable: false, columnGroup: "참고자료", columnGroupText: "참고자료",headerColspan: true},
-				{id: "is_bulga", name: "해석불가(인성검사)", field: "sexNm", minWidth: 80, cssClass: "text-center", resizable: true, sortable: false, columnGroup: "참고자료", columnGroupText: "참고자료",headerColspan: true},
-				{id: "ug_jonghap", name: "학군단장의견", field: "sexNm", minWidth: 80, cssClass: "text-center", resizable: true, sortable: false, columnGroup: "참고자료", columnGroupText: "참고자료",headerColspan: true},
-				{id: "ug_sangtae", name: "의견", field: "sexNm", minWidth: 80, cssClass: "text-center", resizable: true, sortable: false, columnGroup: "참고자료", columnGroupText: "참고자료",headerColspan: true}
+				{id: "_select_", name: "", field: "select", minWidth: 40, cssClass: "text-center", resizable: true, sortable: false },
+				{id: "jeokbuRst", name: "최종결과", field: "jeokbuRst", minWidth: 80, cssClass: "text-center", resizable: true, sortable: false },
+				{id: "isCount", name: "횟수(인성검사)", field: "isCount", minWidth: 80, cssClass: "text-center", resizable: true, sortable: false, columnGroup: "참고자료", columnGroupText: "참고자료", headerColspan: true},
+				{id: "isYangho", name: "양호(인성검사)", field: "isYangho", minWidth: 80, cssClass: "text-center", resizable: true, sortable: false, columnGroup: "참고자료", columnGroupText: "참고자료",headerColspan: true},
+				{id: "isGwangsim", name: "관심(인성검사)", field: "isGwangsim", minWidth: 80, cssClass: "text-center", resizable: true, sortable: false, columnGroup: "참고자료", columnGroupText: "참고자료",headerColspan: true},
+				{id: "isJuui", name: "주의(인성검사)", field: "isJuui", minWidth: 80, cssClass: "text-center", resizable: true, sortable: false, columnGroup: "참고자료", columnGroupText: "참고자료",headerColspan: true},
+				{id: "isBulga", name: "해석불가(인성검사)", field: "isBulga", minWidth: 80, cssClass: "text-center", resizable: true, sortable: false, columnGroup: "참고자료", columnGroupText: "참고자료",headerColspan: true},
+				{id: "ugJonghap", name: "학군단장의견", field: "ugJonghap", minWidth: 80, cssClass: "text-center", resizable: true, sortable: false, columnGroup: "참고자료", columnGroupText: "참고자료",headerColspan: true},
+				{id: "ugSangtae", name: "의견", field: "ugSangtae", minWidth: 80, cssClass: "text-center", resizable: true, sortable: false, columnGroup: "참고자료", columnGroupText: "참고자료",headerColspan: true}
 			];
 
 			// instantiate SlickGrid and SlickDataView
@@ -374,7 +374,7 @@ $(document).ready(function() {
 			commissionedSchoolInqueryResult.grid01.invalidate();
 			
 			// 첫번째 Row 선택
-			commissionedSchoolWriteOpinion.grid01.setActiveCell(0, 0);
+			commissionedSchoolInqueryResult.grid01.setActiveCell(0, 0);
 		},
 		//---------------------------------------------------
 		// 검색조건 : 후보생 검색
