@@ -136,7 +136,7 @@
 			</if>
 	</delete>
 	<!-- 일괄적용 -->
-	<update id="updateAll" parameterType="map">
+	<update id="batchApply" parameterType="map">
 	<!--
 		update GC_IMGWANJEOKBU_M
 		set UPDATE_ID = :App.UserID,

@@ -52,7 +52,6 @@ public class ShorttermAttendanceController {
 	// 리스트 조회
 	@RequestMapping(value ="/commissioned/commissioned/school/shorttermAttendance/selectList.do")
 	public @ResponseBody ReturnHashMap selectList(ParamMap paramMap) {
-		System.out.println("전달되는 paramMap: " + paramMap);
 		ReturnHashMap resultMap = new ReturnHashMap();
 		// 사용자권한 처리
 		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
@@ -79,13 +78,13 @@ public class ShorttermAttendanceController {
 			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
 			return resultMap;
 		}
-		// resultMap = shorttermAttendanceService.saveResultMng(paramMapList);
+		resultMap = shorttermAttendanceService.saveResultMng(paramMapList);
 		return resultMap;
 	}
 
 	// 중복 검증
 	@RequestMapping(value ="/commissioned/commissioned/school/shorttermAttendance/checkDuplicate.do")
-	public @ResponseBody ReturnHashMap checkDuplicate(List<Map<String, Object>> paramMapList) {
+	public @ResponseBody ReturnHashMap checkDuplicate(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 		
 		// 사용자권한 처리
@@ -95,7 +94,7 @@ public class ShorttermAttendanceController {
 			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
 			return resultMap;
 		}
-		// resultMap = shorttermAttendanceService.checkDuplicate(paramMapList);
+		resultMap = shorttermAttendanceService.checkDuplicate(paramMap);
 		return resultMap;
 	}
 
@@ -111,7 +110,7 @@ public class ShorttermAttendanceController {
 			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
 			return resultMap;
 		}
-		// resultMap = shorttermAttendanceService.batchApply(paramMapList);
+		resultMap = shorttermAttendanceService.batchApply(paramMapList);
 		return resultMap;
 	}
 
@@ -127,7 +126,8 @@ public class ShorttermAttendanceController {
 			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
 			return resultMap;
 		}	
-		// resultMap = shorttermAttendanceService.assignNoticeNumber(paramMapList);
+
+		resultMap = shorttermAttendanceService.assignNoticeNumber(paramMapList);
 		return resultMap;
 	}
 }

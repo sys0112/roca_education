@@ -68,7 +68,7 @@ public class SchoolWriteOpinionController{
 
 	//상태 조회
 	@RequestMapping(value ="/commissioned/commissioned/school/schoolWriteOpinion/selectState.do")
-	public @ResponseBody ReturnHashMap selectState(List<Map<String, Object>> paramMapList) {
+	public @ResponseBody ReturnHashMap selectState(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
 		// 사용자권한 처리
@@ -79,18 +79,13 @@ public class SchoolWriteOpinionController{
 			return resultMap;
 		}
 		
-		// ParamMap으로 변환하여 서비스 호출
-		ParamMap paramMap = new ParamMap();
-		if (paramMapList != null && !paramMapList.isEmpty()) {
-			paramMap.putAll(paramMapList.get(0));
-		}
 		resultMap = schoolWriteOpinionService.selectWriteOpinionRange(paramMap);
 		return resultMap;
 	}	
 
 	//조회 의견서 작성기간 조회
 	@RequestMapping(value ="/commissioned/commissioned/school/schoolWriteOpinion/selectWriteOpinionRange.do")
-	public @ResponseBody ReturnHashMap selectWriteOpinionRange(List<Map<String, Object>> paramMapList) {
+	public @ResponseBody ReturnHashMap selectWriteOpinionRange(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
 		// 사용자권한 처리
@@ -101,18 +96,22 @@ public class SchoolWriteOpinionController{
 			return resultMap;
 		}
 		
-		// ParamMap으로 변환하여 서비스 호출
-		ParamMap paramMap = new ParamMap();
-		if (paramMapList != null && !paramMapList.isEmpty()) {
-			paramMap.putAll(paramMapList.get(0));
-		}
 		resultMap = schoolWriteOpinionService.selectWriteOpinionRange(paramMap);
+		return resultMap;
+	}
+
+	//조회 의견서 작성기간 조회
+	@RequestMapping(value ="/commissioned/commissioned/school/schoolWriteOpinion/selectWriteOpinionDate.do")
+	public @ResponseBody ReturnHashMap selectWriteOpinionDate(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		
+		resultMap = schoolWriteOpinionService.selectWriteOpinionDate(paramMap);
 		return resultMap;
 	}
 
 	//삭제 자료조회
 	@RequestMapping(value ="/commissioned/commissioned/school/schoolWriteOpinion/selectDeleteItem.do")
-	public @ResponseBody ReturnHashMap selectDeleteItem(List<Map<String, Object>> paramMapList) {
+	public @ResponseBody ReturnHashMap selectDeleteItem(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
 		// 사용자권한 처리
@@ -123,18 +122,39 @@ public class SchoolWriteOpinionController{
 			return resultMap;
 		}
 		
-		// ParamMap으로 변환하여 서비스 호출
-		ParamMap paramMap = new ParamMap();
-		if (paramMapList != null && !paramMapList.isEmpty()) {
-			paramMap.putAll(paramMapList.get(0));
-		}
 		resultMap = schoolWriteOpinionService.selectDeleteItem(paramMap);
+		return resultMap;
+	}
+
+	//삭제 자료조회
+	@RequestMapping(value ="/commissioned/commissioned/school/schoolWriteOpinion/selectDeleteJejuleItem.do")
+	public @ResponseBody ReturnHashMap selectDeleteJejuleItem(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		
+		resultMap = schoolWriteOpinionService.selectDeleteJejuleItem(paramMap);
+		return resultMap;
+	}
+
+	@RequestMapping(value ="/commissioned/commissioned/school/schoolWriteOpinion/selectBatchApplyWriteOpinion.do")
+	public @ResponseBody ReturnHashMap selectBatchApplyWriteOpinion(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		
+		resultMap = schoolWriteOpinionService.selectBatchApplyWriteOpinion(paramMap);
+		return resultMap;
+	}
+
+	//제출 내역 조회
+	@RequestMapping(value ="/commissioned/commissioned/school/schoolWriteOpinion/selectUpdateJejule.do")
+	public @ResponseBody ReturnHashMap selectUpdateJejule(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		
+		resultMap = schoolWriteOpinionService.selectUpdateJejule(paramMap);
 		return resultMap;
 	}
 
 	//일괄적용
 	@RequestMapping(value ="/commissioned/commissioned/school/schoolWriteOpinion/batchApply.do")
-	public @ResponseBody ReturnHashMap batchApply(List<Map<String, Object>> paramMapList) {
+	public @ResponseBody ReturnHashMap batchApply(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
 		// 사용자권한 처리
@@ -145,12 +165,8 @@ public class SchoolWriteOpinionController{
 			return resultMap;
 		}
 		
-		// ParamMap으로 변환하여 서비스 호출
-		ParamMap paramMap = new ParamMap();
-		if (paramMapList != null && !paramMapList.isEmpty()) {
-			paramMap.putAll(paramMapList.get(0));
-		}
 		resultMap = schoolWriteOpinionService.batchApply(paramMap);
+		
 		return resultMap;
 	}
 }

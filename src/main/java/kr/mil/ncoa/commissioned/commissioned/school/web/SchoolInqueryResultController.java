@@ -67,7 +67,7 @@ public class SchoolInqueryResultController{
 
 	// 저장
 	@RequestMapping(value ="/commissioned/commissioned/school/schoolInqueryResult/saveResultMng.do")
-	public @ResponseBody ReturnHashMap saveResultMng(List<Map<String, Object>> paramMapList) {
+	public @ResponseBody ReturnHashMap saveResultMng(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
 		// 사용자권한 처리
@@ -77,13 +77,13 @@ public class SchoolInqueryResultController{
 			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
 			return resultMap;
 		}
-		// resultMap = schoolInqueryResultService.saveResultMng(paramMapList);
+		resultMap = schoolInqueryResultService.saveResultMng(paramMap);
 		return resultMap;
 	}
 	
 	// 적부 조회
-	@RequestMapping(value ="/commissioned/commissioned/school/schoolInqueryResult/selectIpIljeongList.do")
-	public @ResponseBody ReturnHashMap selectIpIljeongList(List<Map<String, Object>> paramMapList) {
+	@RequestMapping(value ="/commissioned/commissioned/school/schoolInqueryResult/selectJekbList.do")
+	public @ResponseBody ReturnHashMap selectJekbList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
 		// 사용자권한 처리
@@ -93,13 +93,13 @@ public class SchoolInqueryResultController{
 			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
 			return resultMap;
 		}
-		// resultMap = schoolInqueryResultService.selectIpIljeongList(paramMapList);
+		resultMap = schoolInqueryResultService.selectJekbList(paramMap);
 		return resultMap;
 	}
 
 	// 상태 가져오기
 	@RequestMapping(value ="/commissioned/commissioned/school/schoolInqueryResult/selectState.do")
-	public @ResponseBody ReturnHashMap selectState(List<Map<String, Object>> paramMapList) {
+	public @ResponseBody ReturnHashMap selectState(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
 		// 사용자권한 처리
@@ -109,7 +109,7 @@ public class SchoolInqueryResultController{
 			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
 			return resultMap;
 		}
-		// resultMap = schoolInqueryResultService.selectState(paramMapList);
+		resultMap = schoolInqueryResultService.selectState(paramMap);
 		return resultMap;
 	}
 }

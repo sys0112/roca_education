@@ -67,7 +67,7 @@ public class ShorttermPeopleController {
 	}
 	// 상태 조회
 	@RequestMapping(value ="/commissioned/commissioned/school/shorttermPeople/selectState.do")
-	public @ResponseBody ReturnHashMap selectState(List<Map<String, Object>> paramMapList) {
+	public @ResponseBody ReturnHashMap selectState(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
 		// 사용자권한 처리
@@ -84,7 +84,7 @@ public class ShorttermPeopleController {
 
 	// 조회 의견서 작성기간 조회
 	@RequestMapping(value ="/commissioned/commissioned/school/shorttermPeople/selectWriteOpinionRange.do")
-	public @ResponseBody ReturnHashMap selectWriteOpinionRange(List<Map<String, Object>> paramMapList) {
+	public @ResponseBody ReturnHashMap selectWriteOpinionRange(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
 		// 사용자권한 처리
@@ -94,12 +94,12 @@ public class ShorttermPeopleController {
 			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
 			return resultMap;
 		}
-		// resultMap = shorttermPeopleService.selectWriteOpinionDate(paramMapList);
+		resultMap = shorttermPeopleService.selectWriteOpinionRange(paramMap);
 		return resultMap;
 	}
 			
 	@RequestMapping(value ="/commissioned/commissioned/school/shorttermPeople/selectWriteOpinionDate.do")
-	public @ResponseBody ReturnHashMap selectWriteOpinionDate(List<Map<String, Object>> paramMapList) {
+	public @ResponseBody ReturnHashMap selectWriteOpinionDate(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
 		// 사용자권한 처리
@@ -109,7 +109,7 @@ public class ShorttermPeopleController {
 			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
 			return resultMap;
 		}
-		// resultMap = shorttermPeopleService.selectWriteOpinionDate(paramMapList);
+		resultMap = shorttermPeopleService.selectWriteOpinionDate(paramMap);
 		return resultMap;
 	}
 
@@ -125,7 +125,7 @@ public class ShorttermPeopleController {
 			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
 			return resultMap;
 		}
-		// resultMap = shorttermPeopleService.batchApply(paramMapList);
+		resultMap = shorttermPeopleService.batchApply(paramMapList);
 		return resultMap;
 	}
 }

@@ -26,47 +26,40 @@ public class ShorttermWriteOpinionService {
 	// 리스트 조회
 	public ReturnHashMap selectList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
-		
-	//			List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectByeonggwaList", paramMap);
-	//
-	//			resultMap.put("resultList", resultList);
-	
+		List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectList", paramMap);
+		resultMap.put("resultList", resultList);
 		return resultMap;
 		
 	}
+	public ReturnHashMap selectState(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectState", paramMap);
+		resultMap.put("resultList", resultList);
+		return resultMap;
+	}
+	
 	public ReturnHashMap selectWriteOpinionRange(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
-		
+		List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectWriteOpinionRange", paramMap);
+		resultMap.put("resultList", resultList);
 		return resultMap;
 	}
 	public ReturnHashMap selectWriteOpinionDate(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
-		
+		List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectWriteOpinionDate", paramMap);
+		resultMap.put("resultList", resultList);
 		return resultMap;
 	}
 	public ReturnHashMap selectDeleteItem(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
-		
+		List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectDeleteItem", paramMap);
+		resultMap.put("resultList", resultList);
 		return resultMap;
 	}
-	public ReturnHashMap selectDeleteJejuleItem(ParamMap paramMap) {
+	
+	public ReturnHashMap batchApply(List<Map<String, Object>> paramMapList) {
 		ReturnHashMap resultMap = new ReturnHashMap();
-		
-		return resultMap;
-	}
-	public ReturnHashMap selectBatchApplyWriteOpinion(ParamMap paramMap) {
-		ReturnHashMap resultMap = new ReturnHashMap();
-		
-		return resultMap;
-	}
-	public ReturnHashMap selectUpdateJejule(ParamMap paramMap) {
-		ReturnHashMap resultMap = new ReturnHashMap();
-		
-		return resultMap;
-	}
-	public ReturnHashMap batchApply(ParamMap paramMap) {
-		ReturnHashMap resultMap = new ReturnHashMap();
-		
+		commonDao.update(SQLNAMESPACE, "batchApply", paramMapList);
 		return resultMap;
 	}
 }

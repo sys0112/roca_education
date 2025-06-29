@@ -10,7 +10,6 @@ import org.springframework.stereotype.Service;
 import egovframework.com.cmm.util.EgovHttpRequestHelper;
 import egovframework.rte.psl.dataaccess.util.EgovMap;
 import kr.mil.ncoa.common.dao.CommonDao;
-import kr.mil.ncoa.common.util.SessionUtil;
 import kr.mil.ncoa.common.vo.ParamMap;
 import kr.mil.ncoa.common.vo.ReturnHashMap;
 import lombok.extern.slf4j.Slf4j;
@@ -28,16 +27,17 @@ public class ShorttermAttendanceService {
 	public ReturnHashMap selectList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 		
-	//			List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectByeonggwaList", paramMap);
-	//
-	//			resultMap.put("resultList", resultList);
+		List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectList", paramMap);
+		resultMap.put("resultList", resultList);
 	
 		return resultMap;	
 	}
 
 	// 저장
-	public ReturnHashMap saveResultMng(ParamMap paramMap) {
+	public ReturnHashMap saveResultMng(List<Map<String, Object>> paramMapList) {
 		ReturnHashMap resultMap = new ReturnHashMap();
+
+		commonDao.update(SQLNAMESPACE, "saveResultMng", paramMapList);
 		
 		return resultMap;
 	}
@@ -45,20 +45,26 @@ public class ShorttermAttendanceService {
 	// 중복 체크
 	public ReturnHashMap checkDuplicate(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
+		List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectSaveResultMng", paramMap);
+		resultMap.put("resultList", resultList);
 		
 		return resultMap;
 	}
 
 	// 배치 저장
-	public ReturnHashMap batchApply(ParamMap paramMap) {
+	public ReturnHashMap batchApply(List<Map<String, Object>> paramMapList) {
 		ReturnHashMap resultMap = new ReturnHashMap();
+		commonDao.update(SQLNAMESPACE, "batchApply", paramMapList);
 		
 		return resultMap;
 	}
 
 	// 통지번호 배정
-	public ReturnHashMap assignNoticeNumber(ParamMap paramMap) {
+	public ReturnHashMap assignNoticeNumber(List<Map<String, Object>> paramMapList) {
 		ReturnHashMap resultMap = new ReturnHashMap();
+		
+		List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectAssignNoticeNumber", paramMapList);
+		resultMap.put("resultList", resultList);
 		
 		return resultMap;
 	}
