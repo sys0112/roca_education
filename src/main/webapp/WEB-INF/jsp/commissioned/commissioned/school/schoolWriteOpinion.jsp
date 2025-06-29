@@ -244,61 +244,54 @@ $(document).ready(function() {
 				
 			});
 
-			// 헤더 grouping 관련 다시 그리기
-			commissionedSchoolWriteOpinion.grid01.onRendered.subscribe(function (e, args) {
-				commissionedSchoolWriteOpinion.createHeaderRow01();
-			});
+			// // 헤더 grouping 관련 다시 그리기
+			// commissionedSchoolWriteOpinion.grid01.onRendered.subscribe(function (e, args) {
+			// 	commissionedSchoolWriteOpinion.createHeaderRow01();
+			// });
 		},
 			//---------------------------------------------------
 		// 리스트 조회 
 		//---------------------------------------------------
 		selectList01 : function() {
-			return new Promise((resolve, reject) => {
-				// // 훈련차수
-				// if ($('#commissionedSchoolPeople').find('#s_hunryeonChasu').val() == null || $('#commissionedSchoolPeople').find('#s_hunryeonChasu').val() == 0) {
-				// 	warningModal.show("확인", "훈련차수를 선택하세요.");
-				// 	return;
-				// }
-			
-				// var ajaxOption = {
-				// 		url : contextRoot + "/assessment/cadet/grade/registerTraining/selectSubjectList.do",
-				// 		data : {
-				// 			s_year			: $('#commissionedSchoolPeople').find("#s_year").val(),
-				// 			s_gwajeongGb	: $('#commissionedSchoolPeople').find("#s_gwajeongGb").val(),
-				// 			s_hunryeonChasu	: $('#commissionedSchoolPeople').find("#s_hunryeonChasu").val(),
-				// 			s_userId		: $('#commissionedSchoolPeople').find("#s_userId").val(),
-				// 			s_jungdaeGb		: $('#commissionedSchoolPeople').find("#s_jungdaeGb").val(),
-				// 			adminYn			: "${LoginUserVO.assessmentAdminYn}",
-				// 			userId			: "${LoginUserVO.userId}",
-				// 		},
-				// 		success : commissionedSchoolPeople.selectListCallback01
-				// 	};
-				// 	ajaxRequest(ajaxOption);
+			$.ajax({
+				url : contextRoot + "/commissioned/commissioned/school/schoolWriteOpinion/selectList.do",
+				data : {
+					s_year			: $('#commissionedSchoolWriteOpinion').find("#s_year").val(),
+					s_gwajeongGb	: $('#commissionedSchoolWriteOpinion').find("#s_gwajeongGb").val(),
+					s_hakgundanCd	: $('#commissionedSchoolWriteOpinion').find("#s_hakgundanCd").val(),
+					s_sagwanNo		: $('#commissionedSchoolWriteOpinion').find("#s_sagwanNo").val(),
+					adminYn			: "${LoginUserVO.assessmentAdminYn}",
+					userId			: "${LoginUserVO.userId}",
+				},
+				type : 'POST',
+				success : function(responseData){
+					commissionedSchoolWriteOpinion.selectListCallback01(responseData, responseData.resultList);
+				}
 			});
 		},
 		selectListCallback01 : function(responseData, resultList) {
-			// // 그리드 초기화
-			// commissionedSchoolPeople.initGrid01();
+			// 그리드 초기화
+			commissionedSchoolWriteOpinion.initGrid01();
 			
-			// commissionedSchoolPeople.data01 = resultList;
-			// console.log("resultList2 : ",resultList);
-			// // stat, id, No. 설정
-			// for (var i = 0; i < commissionedSchoolPeople.data01.length; i++){
-			// 	commissionedSchoolPeople.data01[i].stat 	= "R";
-			// 	commissionedSchoolPeople.data01[i].id 	= "id_" + i;
-			// 	commissionedSchoolPeople.data01[i].no 	= i + 1;
-			// 	commissionedSchoolPeople.data01[i].sort 	= (commissionedSchoolPeople.data01[i].sort) ? commissionedSchoolPeople.data01[i].sort + "" : "";	// 숫자형 컬럼값 문자형으로 변환
-			// 	commissionedSchoolPeople.data01[i].btnSearchGwamok= "검색";		// 버튼의 텍스트로 사용할 문구 설정
-			// }
-			// commissionedSchoolPeople.dataView01.beginUpdate();
-			// commissionedSchoolPeople.dataView01.setItems(commissionedSchoolPeople.data01);
-			// commissionedSchoolPeople.dataView01.endUpdate();
+			commissionedSchoolWriteOpinion.data01 = resultList;
+			console.log("resultList2 : ",resultList);
+			// stat, id, No. 설정
+			for (var i = 0; i < commissionedSchoolWriteOpinion.data01.length; i++){
+				commissionedSchoolWriteOpinion.data01[i].stat 	= "R";
+				commissionedSchoolWriteOpinion.data01[i].id 	= "id_" + i;
+				commissionedSchoolWriteOpinion.data01[i].no 	= i + 1;
+				commissionedSchoolWriteOpinion.data01[i].sort 	= (commissionedSchoolWriteOpinion.data01[i].sort) ? commissionedSchoolWriteOpinion.data01[i].sort + "" : "";	// 숫자형 컬럼값 문자형으로 변환
+				commissionedSchoolWriteOpinion.data01[i].btnSearchGwamok= "검색";		// 버튼의 텍스트로 사용할 문구 설정
+			}
+			commissionedSchoolWriteOpinion.dataView01.beginUpdate();
+			commissionedSchoolWriteOpinion.dataView01.setItems(commissionedSchoolWriteOpinion.data01);
+			commissionedSchoolWriteOpinion.dataView01.endUpdate();
 			
-			// commissionedSchoolPeople.grid01.setFocus();
-			// commissionedSchoolPeople.grid01.invalidate();
+			commissionedSchoolWriteOpinion.grid01.setFocus();
+			commissionedSchoolWriteOpinion.grid01.invalidate();
 			
-			// // 첫번째 Row 선택
-			// commissionedSchoolPeople.grid01.setActiveCell(0, 0);
+			// 첫번째 Row 선택
+			commissionedSchoolWriteOpinion.grid01.setActiveCell(0, 0);
 		},
 		searchCadet : function(all) {
 			// 후보생번호 입력값 있으면 후보생 검색창 조회조건 설정

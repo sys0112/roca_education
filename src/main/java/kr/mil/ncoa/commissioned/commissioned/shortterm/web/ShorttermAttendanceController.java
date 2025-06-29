@@ -50,7 +50,7 @@ public class ShorttermAttendanceController {
     }
 	
 	// 리스트 조회
-	@RequestMapping(value ="/commissioned/commissioned/school/shorttermAttendance/selectList.do")
+	@RequestMapping(value ="/commissioned/commissioned/shortterm/shorttermAttendance/selectList.do")
 	public @ResponseBody ReturnHashMap selectList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 		// 사용자권한 처리
@@ -67,7 +67,7 @@ public class ShorttermAttendanceController {
 	}
 
 	// 저장
-	@RequestMapping(value ="/commissioned/commissioned/school/shorttermAttendance/saveResultMng.do")
+	@RequestMapping(value ="/commissioned/commissioned/shortterm/shorttermAttendance/saveResultMng.do")
 	public @ResponseBody ReturnHashMap saveResultMng(List<Map<String, Object>> paramMapList) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -83,7 +83,7 @@ public class ShorttermAttendanceController {
 	}
 
 	// 중복 검증
-	@RequestMapping(value ="/commissioned/commissioned/school/shorttermAttendance/checkDuplicate.do")
+	@RequestMapping(value ="/commissioned/commissioned/shortterm/shorttermAttendance/checkDuplicate.do")
 	public @ResponseBody ReturnHashMap checkDuplicate(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 		
@@ -99,7 +99,7 @@ public class ShorttermAttendanceController {
 	}
 
 	// 일괄적용
-	@RequestMapping(value ="/commissioned/commissioned/school/shorttermAttendance/batchApply.do")
+	@RequestMapping(value ="/commissioned/commissioned/shortterm/shorttermAttendance/batchApply.do")
 	public @ResponseBody ReturnHashMap batchApply(List<Map<String, Object>> paramMapList) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -115,7 +115,7 @@ public class ShorttermAttendanceController {
 	}
 
 	// 통지서 번호 부여
-	@RequestMapping(value ="/commissioned/commissioned/school/shorttermAttendance/assignNoticeNumber.do")
+	@RequestMapping(value ="/commissioned/commissioned/shortterm/shorttermAttendance/assignNoticeNumber.do")
 	public @ResponseBody ReturnHashMap assignNoticeNumber(List<Map<String, Object>> paramMapList) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 

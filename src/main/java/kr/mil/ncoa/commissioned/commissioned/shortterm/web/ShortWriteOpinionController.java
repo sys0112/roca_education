@@ -47,7 +47,7 @@ public class ShortWriteOpinionController {
     }
 	
 	// 리스트 조회
-	@RequestMapping(value ="/commissioned/commissioned/school/shorttermWriteOpinion/selectList.do")
+	@RequestMapping(value ="/commissioned/commissioned/shortterm/shorttermWriteOpinion/selectList.do")
 	public @ResponseBody ReturnHashMap selectList(ParamMap paramMap) {
 		System.out.println("전달되는 paramMap: " + paramMap);
 		ReturnHashMap resultMap = new ReturnHashMap();
@@ -65,7 +65,7 @@ public class ShortWriteOpinionController {
 	}
 
 	// 상태 가져오기
-	@RequestMapping(value ="/commissioned/commissioned/school/shorttermWriteOpinion/selectState.do")
+	@RequestMapping(value ="/commissioned/commissioned/shortterm/shorttermWriteOpinion/selectState.do")
 	public @ResponseBody ReturnHashMap selectState(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -82,7 +82,7 @@ public class ShortWriteOpinionController {
 
 
 	// 조회 의견서 작성기간 조회
-	@RequestMapping(value ="/commissioned/commissioned/school/shorttermWriteOpinion/selectWriteOpinionRange.do")
+	@RequestMapping(value ="/commissioned/commissioned/shortterm/shorttermWriteOpinion/selectWriteOpinionRange.do")
 	public @ResponseBody ReturnHashMap selectWriteOpinionRange(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -98,7 +98,7 @@ public class ShortWriteOpinionController {
 	}
 
 	// 조회 의견서 작성기간 조회
-	@RequestMapping(value ="/commissioned/commissioned/school/shorttermWriteOpinion/selectWriteOpinionDate.do")
+	@RequestMapping(value ="/commissioned/commissioned/shortterm/shorttermWriteOpinion/selectWriteOpinionDate.do")
 	public @ResponseBody ReturnHashMap selectWriteOpinionDate(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -114,7 +114,7 @@ public class ShortWriteOpinionController {
 	}
 	
 	// 삭제 자료조회
-	@RequestMapping(value ="/commissioned/commissioned/school/shorttermWriteOpinion/selectDeleteItem.do")
+	@RequestMapping(value ="/commissioned/commissioned/shortterm/shorttermWriteOpinion/selectDeleteItem.do")
 	public @ResponseBody ReturnHashMap selectDeleteItem(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -129,7 +129,7 @@ public class ShortWriteOpinionController {
 		return resultMap;
 	}
 	// 일괄적용
-	@RequestMapping(value ="/commissioned/commissioned/school/shorttermWriteOpinion/batchApply.do")
+	@RequestMapping(value ="/commissioned/commissioned/shortterm/shorttermWriteOpinion/batchApply.do")
 	public @ResponseBody ReturnHashMap batchApply(List<Map<String, Object>> paramMapList) {
 		ReturnHashMap resultMap = new ReturnHashMap();	
 		

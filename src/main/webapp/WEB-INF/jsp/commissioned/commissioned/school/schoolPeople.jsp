@@ -279,34 +279,33 @@ $(document).ready(function() {
 				},
 				type : 'POST',
 				success : function(responseData){
-					console.log("responseData : ",responseData);
+					commissionedSchoolPeople.selectListCallback01(responseData, responseData.resultList);
 				}
 			});
 		},
 		selectListCallback01 : function(responseData, resultList) {
-			console.log("resultList : ",resultList);
-			// // 그리드 초기화
-			// commissionedSchoolPeople.initGrid01();
+			// console.log("resultList : ",resultList);
+			commissionedSchoolPeople.initGrid01();
 			
-			// commissionedSchoolPeople.data01 = resultList;
-			// console.log("resultList2 : ",resultList);
-			// // stat, id, No. 설정
-			// for (var i = 0; i < commissionedSchoolPeople.data01.length; i++){
-			// 	commissionedSchoolPeople.data01[i].stat 	= "R";
-			// 	commissionedSchoolPeople.data01[i].id 	= "id_" + i;
-			// 	commissionedSchoolPeople.data01[i].no 	= i + 1;
-			// 	commissionedSchoolPeople.data01[i].sort 	= (commissionedSchoolPeople.data01[i].sort) ? commissionedSchoolPeople.data01[i].sort + "" : "";	// 숫자형 컬럼값 문자형으로 변환
-			// 	commissionedSchoolPeople.data01[i].btnSearchGwamok= "검색";		// 버튼의 텍스트로 사용할 문구 설정
-			// }
-			// commissionedSchoolPeople.dataView01.beginUpdate();
-			// commissionedSchoolPeople.dataView01.setItems(commissionedSchoolPeople.data01);
-			// commissionedSchoolPeople.dataView01.endUpdate();
+			commissionedSchoolPeople.data01 = resultList;
+			console.log("resultList2 : ",resultList);
+			// stat, id, No. 설정
+			for (var i = 0; i < commissionedSchoolPeople.data01.length; i++){
+				commissionedSchoolPeople.data01[i].stat 	= "R";
+				commissionedSchoolPeople.data01[i].id 	= "id_" + i;
+				commissionedSchoolPeople.data01[i].no 	= i + 1;
+				commissionedSchoolPeople.data01[i].sort 	= (commissionedSchoolPeople.data01[i].sort) ? commissionedSchoolPeople.data01[i].sort + "" : "";	// 숫자형 컬럼값 문자형으로 변환
+				commissionedSchoolPeople.data01[i].btnSearchGwamok= "검색";		// 버튼의 텍스트로 사용할 문구 설정
+			}
+			commissionedSchoolPeople.dataView01.beginUpdate();
+			commissionedSchoolPeople.dataView01.setItems(commissionedSchoolPeople.data01);
+			commissionedSchoolPeople.dataView01.endUpdate();
 			
-			// commissionedSchoolPeople.grid01.setFocus();
-			// commissionedSchoolPeople.grid01.invalidate();
+			commissionedSchoolPeople.grid01.setFocus();
+			commissionedSchoolPeople.grid01.invalidate();
 			
-			// // 첫번째 Row 선택
-			// commissionedSchoolPeople.grid01.setActiveCell(0, 0);
+			// 첫번째 Row 선택
+			commissionedSchoolPeople.grid01.setActiveCell(0, 0);
 		},
 		
 		//---------------------------------------------------

@@ -49,7 +49,7 @@ public class ShorttermPeopleController {
     }
 	
 	// 리스트 조회
-	@RequestMapping(value ="/commissioned/commissioned/school/shorttermPeople/selectList.do")
+	@RequestMapping(value ="/commissioned/commissioned/shortterm/shorttermPeople/selectList.do")
 	public @ResponseBody ReturnHashMap selectList(ParamMap paramMap) {
 		System.out.println("전달되는 paramMap: " + paramMap);
 		ReturnHashMap resultMap = new ReturnHashMap();
@@ -66,7 +66,7 @@ public class ShorttermPeopleController {
 		return resultMap;
 	}
 	// 상태 조회
-	@RequestMapping(value ="/commissioned/commissioned/school/shorttermPeople/selectState.do")
+	@RequestMapping(value ="/commissioned/commissioned/shortterm/shorttermPeople/selectState.do")
 	public @ResponseBody ReturnHashMap selectState(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -83,7 +83,7 @@ public class ShorttermPeopleController {
 
 
 	// 조회 의견서 작성기간 조회
-	@RequestMapping(value ="/commissioned/commissioned/school/shorttermPeople/selectWriteOpinionRange.do")
+	@RequestMapping(value ="/commissioned/commissioned/shortterm/shorttermPeople/selectWriteOpinionRange.do")
 	public @ResponseBody ReturnHashMap selectWriteOpinionRange(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -98,7 +98,7 @@ public class ShorttermPeopleController {
 		return resultMap;
 	}
 			
-	@RequestMapping(value ="/commissioned/commissioned/school/shorttermPeople/selectWriteOpinionDate.do")
+	@RequestMapping(value ="/commissioned/commissioned/shortterm/shorttermPeople/selectWriteOpinionDate.do")
 	public @ResponseBody ReturnHashMap selectWriteOpinionDate(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
@@ -114,7 +114,7 @@ public class ShorttermPeopleController {
 	}
 
 	// 일괄적용
-	@RequestMapping(value ="/commissioned/commissioned/school/shorttermPeople/batchApply.do")
+	@RequestMapping(value ="/commissioned/commissioned/shortterm/shorttermPeople/batchApply.do")
 	public @ResponseBody ReturnHashMap batchApply(List<Map<String, Object>> paramMapList) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 		

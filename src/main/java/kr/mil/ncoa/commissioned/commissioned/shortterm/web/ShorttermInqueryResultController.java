@@ -48,7 +48,7 @@ public class ShorttermInqueryResultController {
         return "commissioned/commissioned/shortterm/shorttermInqueryResult";
     }
 	// 리스트 조회
-	@RequestMapping(value ="/commissioned/commissioned/school/shorttermInqueryResult/selectList.do")
+	@RequestMapping(value ="/commissioned/commissioned/shortterm/shorttermInqueryResult/selectist.do")
 	public @ResponseBody ReturnHashMap selectList(ParamMap paramMap) {
 		
 		ReturnHashMap resultMap = new ReturnHashMap();
@@ -65,7 +65,7 @@ public class ShorttermInqueryResultController {
 		return resultMap;
 	}
 	// 저장
-	@RequestMapping(value ="/commissioned/commissioned/school/shorttermInqueryResult/saveResultMng.do")
+	@RequestMapping(value ="/commissioned/commissioned/shortterm/shorttermInqueryResult/saveResultMng.do")
 	public @ResponseBody ReturnHashMap saveResultMng(List<Map<String, Object>> paramMapList) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
