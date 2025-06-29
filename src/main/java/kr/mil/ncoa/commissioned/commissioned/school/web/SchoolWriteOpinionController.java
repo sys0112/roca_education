@@ -50,9 +50,9 @@ public class SchoolWriteOpinionController{
 	
 	// 리스트 조회
 	@RequestMapping(value ="/commissioned/commissioned/school/schoolWriteOpinion/selectList.do")
-	public @ResponseBody ReturnHashMap selectList(List<Map<String, Object>> paramMapList) {
+	public @ResponseBody ReturnHashMap selectList(ParamMap paramMap) {
+		System.out.println("전달되는 paramMap: " + paramMap);
 		ReturnHashMap resultMap = new ReturnHashMap();
-
 		// 사용자권한 처리
 		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
 		if (!isAuthenticated) {
@@ -60,7 +60,9 @@ public class SchoolWriteOpinionController{
 			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
 			return resultMap;
 		}
-		// resultMap = schoolWriteOpinion.saveResultMng(paramMapList);
+		
+		resultMap = schoolWriteOpinionService.selectList(paramMap);
+		
 		return resultMap;
 	}
 
@@ -76,7 +78,13 @@ public class SchoolWriteOpinionController{
 			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
 			return resultMap;
 		}
-		// resultMap = schoolWriteOpinion.selectState(paramMapList);
+		
+		// ParamMap으로 변환하여 서비스 호출
+		ParamMap paramMap = new ParamMap();
+		if (paramMapList != null && !paramMapList.isEmpty()) {
+			paramMap.putAll(paramMapList.get(0));
+		}
+		resultMap = schoolWriteOpinionService.selectWriteOpinionRange(paramMap);
 		return resultMap;
 	}	
 
@@ -92,7 +100,13 @@ public class SchoolWriteOpinionController{
 			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
 			return resultMap;
 		}
-		// resultMap = schoolWriteOpinion.selectWriteOpinionRange(paramMapList);
+		
+		// ParamMap으로 변환하여 서비스 호출
+		ParamMap paramMap = new ParamMap();
+		if (paramMapList != null && !paramMapList.isEmpty()) {
+			paramMap.putAll(paramMapList.get(0));
+		}
+		resultMap = schoolWriteOpinionService.selectWriteOpinionRange(paramMap);
 		return resultMap;
 	}
 
@@ -108,7 +122,13 @@ public class SchoolWriteOpinionController{
 			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
 			return resultMap;
 		}
-		// resultMap = schoolWriteOpinion.selectDeleteItem(paramMapList);
+		
+		// ParamMap으로 변환하여 서비스 호출
+		ParamMap paramMap = new ParamMap();
+		if (paramMapList != null && !paramMapList.isEmpty()) {
+			paramMap.putAll(paramMapList.get(0));
+		}
+		resultMap = schoolWriteOpinionService.selectDeleteItem(paramMap);
 		return resultMap;
 	}
 
@@ -124,7 +144,13 @@ public class SchoolWriteOpinionController{
 			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
 			return resultMap;
 		}
-		// resultMap = schoolWriteOpinion.batchApply(paramMapList);
+		
+		// ParamMap으로 변환하여 서비스 호출
+		ParamMap paramMap = new ParamMap();
+		if (paramMapList != null && !paramMapList.isEmpty()) {
+			paramMap.putAll(paramMapList.get(0));
+		}
+		resultMap = schoolWriteOpinionService.batchApply(paramMap);
 		return resultMap;
 	}
 }

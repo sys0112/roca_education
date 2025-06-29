@@ -55,8 +55,12 @@
 		and A.HAKBEON = AA.HAKBEON
 		and AA.CHASU = ( select max(chasu) from  aa_hunryeon_daesang_m where nyeondo =AA.nyeondo and gwajeong_gb=AA.gwajeong_gb and hakbeon = AA.hakbeon )
 		and A.NYEONDO = #{s_year}
-		and A.GWAJEONG_GB = #{s_gwajeong_gb}
-		and ( B.KNAME like #{s_sagwan_no}  or B.SAGWAN_NO like #{s_sagwan_no}  )
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeong_gb)">`
+		  and A.GWAJEONG_GB = #{s_gwajeong_gb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_sagwan_no)">
+		  and ( B.KNAME like #{s_sagwan_no}  or B.SAGWAN_NO like #{s_sagwan_no}  )
+		</if>
 		and NVL(A.JEOE_YN, 'N') = 'N'
 		and NVL(A.JEOKBU_DAESANG_YN, 'N') = 'Y'
 		order by B.KNAME;

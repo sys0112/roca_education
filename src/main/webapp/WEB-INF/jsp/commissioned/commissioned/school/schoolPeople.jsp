@@ -116,12 +116,13 @@ $(document).ready(function() {
     	,item07		 : "Y"
     	,like		 : "1%"
 	});
+	
 	// 학군단 셀렉트 박스 설정
     $('#commissionedSchoolPeople').find('#s_hakgundanCd').setCommonCodeList({
         url  : contextRoot + "/assessment/assessment/standard/traineeMng/selectHakgundanList.do"
        ,code : 'hakgundanCd'
        ,name : 'hakgundanNm'
-    ,optionLabel : "전체"
+    	,optionLabel : "전체"
     });
 
 	var commissionedSchoolPeople = {
@@ -266,30 +267,24 @@ $(document).ready(function() {
 		// 리스트 조회 
 		//---------------------------------------------------
 		selectList01 : function() {
-			return new Promise((resolve, reject) => {
-				// // 훈련차수
-				// if ($('#commissionedSchoolPeople').find('#s_hunryeonChasu').val() == null || $('#commissionedSchoolPeople').find('#s_hunryeonChasu').val() == 0) {
-				// 	warningModal.show("확인", "훈련차수를 선택하세요.");
-				// 	return;
-				// }
-			
-				// var ajaxOption = {
-				// 		url : contextRoot + "/assessment/cadet/grade/registerTraining/selectSubjectList.do",
-				// 		data : {
-				// 			s_year			: $('#commissionedSchoolPeople').find("#s_year").val(),
-				// 			s_gwajeongGb	: $('#commissionedSchoolPeople').find("#s_gwajeongGb").val(),
-				// 			s_hunryeonChasu	: $('#commissionedSchoolPeople').find("#s_hunryeonChasu").val(),
-				// 			s_userId		: $('#commissionedSchoolPeople').find("#s_userId").val(),
-				// 			s_jungdaeGb		: $('#commissionedSchoolPeople').find("#s_jungdaeGb").val(),
-				// 			adminYn			: "${LoginUserVO.assessmentAdminYn}",
-				// 			userId			: "${LoginUserVO.userId}",
-				// 		},
-				// 		success : commissionedSchoolPeople.selectListCallback01
-				// 	};
-				// 	ajaxRequest(ajaxOption);
+			$.ajax({
+				url : contextRoot + "/commissioned/commissioned/school/schoolPeople/selectList.do",
+				data : {
+					s_year			: $('#commissionedSchoolPeople').find("#s_year").val(),
+					s_gwajeongGb	: $('#commissionedSchoolPeople').find("#s_gwajeongGb").val(),
+					s_hakgundanCd	: $('#commissionedSchoolPeople').find("#s_hakgundanCd").val(),
+					s_sagwanNo		: $('#commissionedSchoolPeople').find("#s_sagwanNo").val(),
+					adminYn			: "${LoginUserVO.assessmentAdminYn}",
+					userId			: "${LoginUserVO.userId}",
+				},
+				type : 'POST',
+				success : function(responseData){
+					console.log("responseData : ",responseData);
+				}
 			});
 		},
 		selectListCallback01 : function(responseData, resultList) {
+			console.log("resultList : ",resultList);
 			// // 그리드 초기화
 			// commissionedSchoolPeople.initGrid01();
 			

@@ -27,11 +27,7 @@ public class ShorttermPeopleService {
 	public ReturnHashMap selectList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 		
-	//			List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectByeonggwaList", paramMap);
-	//
-	//			resultMap.put("resultList", resultList);
-	
-		return resultMap;	
+		return resultMap;
 	}
 	public ReturnHashMap selectWriteOpinionRange(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();

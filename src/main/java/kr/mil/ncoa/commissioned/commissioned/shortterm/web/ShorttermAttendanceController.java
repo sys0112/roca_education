@@ -28,7 +28,7 @@ public class ShorttermAttendanceController {
 	private CommonService commonService;
 		
 	@Resource(name = "commissionedShorttermAttendanceService")
-	private ShorttermAttendanceService shottermInqueryResultService;
+	private ShorttermAttendanceService shorttermAttendanceService;
 	
 	// 학사/단기 적부심의 임관심의 대상자 
 	@RequestMapping(value ="/commissioned/commissioned/shortterm/shorttermAttendance.do")
@@ -51,9 +51,9 @@ public class ShorttermAttendanceController {
 	
 	// 리스트 조회
 	@RequestMapping(value ="/commissioned/commissioned/school/shorttermAttendance/selectList.do")
-	public @ResponseBody ReturnHashMap selectList(List<Map<String, Object>> paramMapList) {
+	public @ResponseBody ReturnHashMap selectList(ParamMap paramMap) {
+		System.out.println("전달되는 paramMap: " + paramMap);
 		ReturnHashMap resultMap = new ReturnHashMap();
-
 		// 사용자권한 처리
 		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
 		if (!isAuthenticated) {
@@ -61,7 +61,9 @@ public class ShorttermAttendanceController {
 			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
 			return resultMap;
 		}
-		// resultMap = shorttermAttendanceService.saveResultMng(paramMapList);
+		
+		resultMap = shorttermAttendanceService.selectList(paramMap);
+		
 		return resultMap;
 	}
 

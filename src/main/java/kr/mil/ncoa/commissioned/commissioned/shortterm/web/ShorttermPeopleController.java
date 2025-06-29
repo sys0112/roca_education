@@ -50,9 +50,9 @@ public class ShorttermPeopleController {
 	
 	// 리스트 조회
 	@RequestMapping(value ="/commissioned/commissioned/school/shorttermPeople/selectList.do")
-	public @ResponseBody ReturnHashMap selectList(List<Map<String, Object>> paramMapList) {
+	public @ResponseBody ReturnHashMap selectList(ParamMap paramMap) {
+		System.out.println("전달되는 paramMap: " + paramMap);
 		ReturnHashMap resultMap = new ReturnHashMap();
-
 		// 사용자권한 처리
 		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
 		if (!isAuthenticated) {
@@ -60,10 +60,11 @@ public class ShorttermPeopleController {
 			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
 			return resultMap;
 		}
-		// resultMap = shorttermPeopleService.saveResultMng(paramMapList);
+		
+		resultMap = shorttermPeopleService.selectList(paramMap);
+		
 		return resultMap;
 	}
-
 	// 상태 조회
 	@RequestMapping(value ="/commissioned/commissioned/school/shorttermPeople/selectState.do")
 	public @ResponseBody ReturnHashMap selectState(List<Map<String, Object>> paramMapList) {

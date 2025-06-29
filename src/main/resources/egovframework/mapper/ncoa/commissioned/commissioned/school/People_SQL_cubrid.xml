@@ -43,19 +43,26 @@
 		,A.BIGO
 		,C.UG_JONGHAP
 		,C.UG_SANGTAE
-		,case when C.HAKBEON is not null then 'Y' else 'N' end INPUT_YN
-		,nvl(C.JECHUL_YN, 'N') as JECHUL_YN
-		,D.FAIL_GWAMOK_CNT
-		,D.FAIL_GWAMOK_NM
+
+		--,case when C.HAKBEON is not null then 'Y' else 'N' end INPUT_YN
+		--,nvl(C.JECHUL_YN, 'N') as JECHUL_YN
+		--,D.FAIL_GWAMOK_CNT
+		--,D.FAIL_GWAMOK_NM
 		from GC_IMGWANDAESANG_M A left outer join DC_HAKJEOK_M B on A.HAKBEON = B.HAKBEON
 									left outer join RA_HAKGUNDAN_M H on A.HAKGUNDAN_CD = H.HAKGUNDAN_CD
 									left outer join GC_IMGWANJEOKBU_M C on A.NYEONDO = C.NYEONDO and A.GWAJEONG_GB = C.GWAJEONG_GB and A.HAKBEON = C.HAKBEON
-									left outer join GC_IMGWANPYEONGGA_V D on A.NYEONDO = D.NYEONDO and A.GWAJEONG_GB = D.GWAJEONG_GB and A.HAKBEON = D.HAKBEON
+									left outer join GC_IMGWANPYEONGGA_M D on A.NYEONDO = D.NYEONDO and A.GWAJEONG_GB = D.GWAJEONG_GB and A.HAKBEON = D.HAKBEON
 		where 1 = 1
 		and A.NYEONDO = #{s_year}
-		and A.GWAJEONG_GB = #{s_gwajeong_gb}
-		and A.HAKGUNDAN_CD = #{s_hakgundan_cd}
-		and A.HAKBEON = #{s_hakbeon}
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeong_gb)">
+		  and A.GWAJEONG_GB = #{s_gwajeong_gb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hakgundanCd)">
+		  and A.HAKGUNDAN_CD = #{s_hakgundanCd}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_sagwanNo)">
+		  and B.SAGWAN_NO = #{s_sagwanNo}
+		</if>
 		and nvl(A.JEOE_YN, 'N') = 'N'
 		and nvl(A.JEOKBU_DAESANG_YN, 'N') = 'Y'
 		order by KNAME;

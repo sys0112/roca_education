@@ -27,12 +27,11 @@ public class SchoolPeopleService {
 	public ReturnHashMap selectList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 		
-	//			List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectByeonggwaList", paramMap);
-	//
-	//			resultMap.put("resultList", resultList);
+		List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectList", paramMap);
+
+		resultMap.put("resultList", resultList);
 	
-		return resultMap;
-		
+		return resultMap;	
 	}
 	public ReturnHashMap selectWriteOpinionRange(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
