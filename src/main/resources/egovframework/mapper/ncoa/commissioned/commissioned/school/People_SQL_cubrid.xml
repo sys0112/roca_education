@@ -81,7 +81,9 @@
 			and EOPMU_GB = 'GC'
 			and HAKSARYEOK_YUHYEONG = 'GC01'
 			and NYEONDO = #{s_year}
-			and GWAJEONG_GB = #{s_gwajeong_gb}
+			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeong_gb)">
+			  and GWAJEONG_GB = #{s_gwajeong_gb}
+			</if>
 			and TO_CHAR(SYSTIMESTAMP, 'YYYYMMDDHH24MI') between START_DT || START_TIME and END_DT || END_TIME;
 	</select>
 	<!-- 조회 작성기간 조회 -->
@@ -93,31 +95,45 @@
 			and EOPMU_GB = 'GC'
 			and HAKSARYEOK_YUHYEONG = 'GC01'
 			and NYEONDO = #{s_year}
-			and GWAJEONG_GB = #{s_gwajeong_gb}
+			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeong_gb)">
+			  and GWAJEONG_GB = #{s_gwajeong_gb}
+			</if>
 	</select>
 	<!-- 삭제 자료조회 -->
 	<select id="selectDeleteItem" parameterType="map" resultType="egovMap">
 		select count(*)
 		from GC_IMGWANJEOKBU_M
 		where NYEONDO = #{nyeondo}
-			and GWAJEONG_GB = #{gwajeong_gb}
-			and HAKBEON = #{s_hakbeon};
+			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeong_gb)">
+			  and GWAJEONG_GB = #{gwajeong_gb}
+			</if>
+			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hakbeon)">
+			  and HAKBEON = #{s_hakbeon}
+			</if>
 	</select>
 	<!-- 삭제 제출내역 조회-->
 	<select id="selectDeleteJejuleItem" parameterType="map" resultType="egovMap">
 		select count(*)
 		from GC_IMGWANJEOKBU_M
 		where NYEONDO = #{nyeondo}
-			and GWAJEONG_GB = #{gwajeong_gb}
-			and HAKBEON = #{s_hakbeon}
+			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeong_gb)">
+			  and GWAJEONG_GB = #{gwajeong_gb}
+			</if>
+			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hakbeon)">
+			  and HAKBEON = #{s_hakbeon}
+			</if>
 			and JECHUL_YN = 'Y';
 	</select>
 	<!-- 삭제 -->
 	<delete id="deleteItem" parameterType="map">
 		delete from GC_IMGWANJEOKBU_M
 		where NYEONDO = #{nyeondo}
-			and GWAJEONG_GB = #{gwajeong_gb}
-			and HAKBEON = #{s_hakbeon};
+			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeong_gb)">
+			  and GWAJEONG_GB = #{gwajeong_gb}
+			</if>
+			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hakbeon)">
+			  and HAKBEON = #{s_hakbeon}
+			</if>
 	</delete>
 	<!-- 일괄적용 -->
 	<update id="updateAll" parameterType="map">

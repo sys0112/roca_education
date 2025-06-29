@@ -89,8 +89,12 @@
 		where 1=1
 		and TONJISEO_NO= Replace(#{tonjuseo_no},'-','')
 		and NYEONDO = #{s_year}
-		and GWAJEONG_GB = #{s_gwajeong_gb}
-		and HAKBEON = #{s_hakbeon};
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeong_gb)">
+	     	and GWAJEONG_GB = #{s_gwajeong_gb}
+	     </if>
+	     <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hakbeon)">
+	     	and HAKBEON = #{s_hakbeon}
+	     </if>
 	</select>
 	<!-- 일괄적용 -->
 	<update id="updateAll" parameterType="map">
@@ -115,7 +119,9 @@
 			from GC_IMGWANDAESANG_M
 		where 1=1
 		and NYEONDO 	= #{s_year}
-		and GWAJEONG_GB = #{s_gwajeong_gb}
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeong_gb)">
+	     	and GWAJEONG_GB = #{s_gwajeong_gb}
+	     </if>
 		and NVL(TONJISEO_NO,' ') &lt;&gt; ' ';
 	</select>
 </mapper>

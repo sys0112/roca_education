@@ -54,23 +54,23 @@
 		                            left outer join GC_IMGWANPYEONGGA_M D on A.NYEONDO = D.NYEONDO and A.GWAJEONG_GB = D.GWAJEONG_GB and A.HAKBEON = D.HAKBEON
 		 where 1 = 1
 		   and A.NYEONDO = #{s_year}
-		   <if test="s_gwajeong_gb != null and s_gwajeong_gb != ''">
-		   and A.GWAJEONG_GB = #{s_gwajeong_gb}
+		   <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeong_gb)">
+		     and A.GWAJEONG_GB = #{s_gwajeong_gb}
 		   </if>
-		   <if test="s_hakgundan_cd != null and s_hakgundan_cd != ''">
-		   and A.HAKGUNDAN_CD = #{s_hakgundan_cd}
+		   <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hakgundan_cd)">
+		     and A.HAKGUNDAN_CD = #{s_hakgundan_cd}
 		   </if>
-		   <if test="s_hakbeon != null and s_hakbeon != ''">
-		   and A.HAKBEON = #{s_hakbeon}
+		   <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hakbeon)">
+		     and A.HAKBEON = #{s_hakbeon}
 		   </if>
-		   <if test="s_sagwanNo != null and s_sagwanNo != ''">
-		   and B.SAGWAN_NO = #{s_sagwanNo}
+		   <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_sagwanNo)">
+		     and B.SAGWAN_NO = #{s_sagwanNo}
 		   </if>
-		   <if test="s_kname != null and s_kname != ''">
-		   and B.KNAME like '%' || #{s_kname} || '%'
+		   <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_kname)">
+		     and B.KNAME like '%' || #{s_kname} || '%'
 		   </if>
-		   <if test="s_jechulYn != null and s_jechulYn != ''">
-		   and nvl(C.JECHUL_YN, 'N') = #{s_jechulYn}
+		   <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jechulYn)">
+		     and nvl(C.JECHUL_YN, 'N') = #{s_jechulYn}
 		   </if>
 		   and nvl(A.JEOE_YN, 'N') = 'N'
 		   and nvl(A.JEOKBU_DAESANG_YN, 'N') = 'Y'
@@ -90,7 +90,9 @@
 			and EOPMU_GB = 'GC'
 			and HAKSARYEOK_YUHYEONG = 'GC01'
 			and NYEONDO = #{s_year}
-			and GWAJEONG_GB = #{s_gwajeong_gb}
+			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeong_gb)">
+				and GWAJEONG_GB = #{s_gwajeong_gb}
+			</if>
 			and TO_CHAR(SYSTIMESTAMP, 'YYYYMMDDHH24MI') between START_DT || START_TIME and END_DT || END_TIME;
 	</select>
 	<!-- 조회 작성기간 조회 -->
@@ -102,7 +104,9 @@
 	     and EOPMU_GB = 'GC'
 	     and HAKSARYEOK_YUHYEONG = 'GC01'
 	     and NYEONDO = #{s_year}
-	     and GWAJEONG_GB = #{s_gwajeong_gb};
+	     <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeong_gb)">
+	     	and GWAJEONG_GB = #{s_gwajeong_gb}
+	     </if>
 	</select>
 	
 	<!-- 삭제 자료조회 -->
@@ -110,24 +114,36 @@
 		select count(*)
 		from GC_IMGWANJEOKBU_M
 	    where NYEONDO = #{nyeondo}
-	     and GWAJEONG_GB = #{gwajeong_gb}
-	     and HAKBEON = #{s_hakbeon};
+	     <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeong_gb)">
+	     	and GWAJEONG_GB = #{gwajeong_gb}
+	     </if>
+	     <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hakbeon)">
+	     	and HAKBEON = #{s_hakbeon}
+	     </if>
 	</select>
 	<!-- 삭제 제출내역 조회-->
 	<select id="selectDeleteJejuleItem" parameterType="map" resultType="egovMap">
 		select count(*)
 		from GC_IMGWANJEOKBU_M
 	    where NYEONDO = #{nyeondo}
-	     and GWAJEONG_GB = #{gwajeong_gb}
-	     and HAKBEON = #{s_hakbeon}
+	     <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeong_gb)">
+	     	and GWAJEONG_GB = #{gwajeong_gb}
+	     </if>
+	     <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hakbeon)">
+	     	and HAKBEON = #{s_hakbeon}
+	     </if>
 	     and JECHUL_YN = 'Y';
 	</select>
 	<!-- 삭제 -->
 	<delete id="deleteItem" parameterType="map">
 		delete from GC_IMGWANJEOKBU_M
 		where NYEONDO = #{nyeondo}
-		   and GWAJEONG_GB = #{gwajeong_gb}
-		   and HAKBEON = #{s_hakbeon};
+		 <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeong_gb)">
+	     	and GWAJEONG_GB = #{gwajeong_gb}
+	     </if>
+	     <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hakbeon)">
+	     	and HAKBEON = #{s_hakbeon}
+	     </if>
 	</delete>
 	<!--일괄적용-->
 	<update id="updateAll" parameterType="map">
