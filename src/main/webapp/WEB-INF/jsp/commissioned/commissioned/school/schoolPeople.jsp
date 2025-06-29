@@ -10,6 +10,8 @@
 	<fmt:formatDate value="${now}" pattern="yyyy-MM-dd"/>
 </c:set>
 
+<jsp:include page="../popup/haksaryeokIljeongManagementPopup.jsp" />
+
 <div class="page-content" id="commissionedSchoolPeople" style="padding: 0.25rem 3px 3px 3px">
 	<!--breadcrumb-->
 	<div class="page-breadcrumb d-none d-sm-flex align-items-center mb-1">
@@ -367,6 +369,12 @@ $(document).ready(function() {
 	// 조회
 	$('#commissionedSchoolPeople').find("#btnSelect01").on("click", function() {
 		commissionedSchoolPeople.selectList01();
+	});
+
+	//btnGigan
+	$('#commissionedSchoolPeople').find("#btnGigan").on("click", function() {
+		console.log("clicked");
+		openModalPopup("haksaryeokIljeongManagementModal");
 	});
 });
 </script>

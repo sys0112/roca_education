@@ -10,6 +10,8 @@
 	<fmt:formatDate value="${now}" pattern="yyyy-MM-dd"/>
 </c:set>
 
+<jsp:include page="../popup/imgwanOpinionPopup.jsp" />
+
 <div class="page-content" id="commissionedShorttermWriteOpinion" style="padding: 0.25rem 3px 3px 3px">
 	<!--breadcrumb-->
 	<div class="page-breadcrumb d-none d-sm-flex align-items-center mb-1">
