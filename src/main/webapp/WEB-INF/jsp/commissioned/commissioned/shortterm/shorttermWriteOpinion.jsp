@@ -159,7 +159,9 @@ $(document).ready(function() {
 				{id: "hakgundanNm", name: "소속", field: "hakgundanNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
 				{id: "sexNm", name: "성별", field: "sexNm", minWidth: 80, cssClass: "text-center", resizable: true, sortable: false },
 				{id: "birthDt", name: "생년월일", field: "birthDt", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false },
-				{id: "opinionPaper"	,name: "의견서"	,field: "opinionPaper",minWidth: 100	,cssClass: ""			,resizable: true	,sortable: false},
+				{id: "btnInput"	,name: "의견서"	,field: "btnInput",minWidth: 100	,cssClass: "text-center"	,resizable: true	,sortable: false, formatter: function(row, cell, value, columnDef, dataContext) {
+					return "<button type='button' class='btn btn-sm btn-outline-primary' onclick='openModalPopup(\"imgwanOpinionModal\");'>의견서</button>";
+				}},
 				{id: "inputYn"		,name: "작성"			,field: "inputYn"			,minWidth:  60	,cssClass: ""			,resizable: true	,sortable: false	,formatter: Slick.Formatters.Checkmark,		editor: Slick.Editors.Checkbox},
 				{id: "jechulYn"		,name: "제출"			,field: "jechulYn"			,minWidth:  60	,cssClass: ""			,resizable: true	,sortable: false	,formatter: Slick.Formatters.Checkmark,		editor: Slick.Editors.Checkbox},
 				{id: "failGwamokCnt"	,name: "불합격과목수"	,field: "failGwamokCnt",minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false},
@@ -174,7 +176,6 @@ $(document).ready(function() {
 
 			commissionedShorttermWriteOpinion.resizer01 = new Slick.Plugins.Resizer({
 				container: '#commissionedShorttermWriteOpinion-myContainer01', // DOM element selector, can be an ID or a class name
-
 					// optionally define some padding and dimensions
 					rightPadding: 0,    // defaults to 0
 					bottomPadding: 90,  // defaults to 20

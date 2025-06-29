@@ -119,7 +119,7 @@ $(function() {
 	// 모달 팝업 열림 이벤트
 	$("#haksaryeokIljeongManagementModal").on('shown.bs.modal', function() {
 		// 그리드 초기화
-		haksaryeokIljeongManagementModal.initGrid();
+		// haksaryeokIljeongManagementModal.initGrid();
 
 		// //---------------------------------------------------
 		// // 검색조건 select 설정

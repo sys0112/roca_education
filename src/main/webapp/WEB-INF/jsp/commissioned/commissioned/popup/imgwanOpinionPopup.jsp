@@ -5,44 +5,181 @@
 	<div class="modal-dialog modal-dialog-centered modal-lg">
 		<div class="modal-content">
 			<div class="modal-header">
-				<h5 class="modal-title">사용자 검색</h5>
+				<h5 class="modal-title">임관적부심의 의견서</h5>
 				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 			</div>
-			<div class="modal-body">
-				<!-- 검색 영역 -->
-				<div class="card mb-1">
-					<div class="card-body" style="padding: 8px;">
-						<div class="row align-items-center">
-							<div class="col-sm-2 text-end" style="padding-right: 0px;">사용자 성명/군번</div>
-							<div class="col-sm-auto">
-								<input type="text" class="form-control form-control-sm" placeholder="성명/군번 입력..." name="s_userNm" id="s_userNm" />
+			<div class="modal-body d-flex flex-column gap-2">	
+				<div class="col-sm-6 d-flex flex-row align-items-center w-100 justify-content-between">
+					<div class="d-flex flex-row align-items-center">
+						<div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
+						<div class="ms-1">후보생 인적사항</div>
+					</div>
+					<!-- <button type="button" class="btn btn-sm btn-secondary cancel" data-bs-dismiss="modal">닫기</button> -->
+				</div>
+				<div class="d-flex flex-row gap-2">
+					<div class="col-sm-6 d-flex flex-column w-100 gap-2">
+						<div class="col-sm-6 d-flex flex-column w-100">
+							<!--후보생 인적사항-->
+							<!--첫번째줄-->
+							<div class="d-flex flex-row w-100 align-items-center">
+								<div class="d-flex flex-row w-100 align-items-center" style="height: 40px;">
+									<div class="col-sm-6 text-center h-100 d-flex align-items-center justify-content-center" style="background-color: #f8f9fa;">소속(학군단)</div>
+									<div class="col-sm-6"></div>
+								</div>
+								<div class="d-flex flex-row w-100 align-items-center" style="height: 40px;">
+									<div class="col-sm-6 text-center h-100 d-flex align-items-center justify-content-center" style="background-color: #f8f9fa;">성명</div>
+									<div class="col-sm-6"></div>
+								</div>
+								<div class="d-flex flex-row w-100 align-items-center" style="height: 40px;">
+									<div class="col-sm-6 text-center h-100 d-flex align-items-center justify-content-center" style="background-color: #f8f9fa;">생년월일</div>
+									<div class="col-sm-6"></div>
+								</div>
 							</div>
-							<div class="col-sm-2 text-end" style="padding-right: 0px;">재직상태</div>
-							<div class="col-sm-auto">
-								<select class="form-select form-select-sm" name="s_sayongYn" id="s_jaejikGb" title="재직상태 선택"></select>
+							<!--두번째줄-->
+							<div class="d-flex flex-row w-100 align-items-center">
+								<div class="d-flex flex-row w-100 align-items-center" style="height: 40px;">
+									<div class="col-sm-6 text-center h-100 d-flex align-items-center justify-content-center" style="background-color: #f8f9fa;">후호생 관리번호</div>
+									<div class="col-sm-6"></div>
+								</div>
+								<div class="d-flex flex-row w-100 align-items-center" style="height: 40px;">
+									<div class="col-sm-6 text-center h-100 d-flex align-items-center justify-content-center" style="background-color: #f8f9fa;">성별</div>
+									<div class="col-sm-6"></div>
+								</div>
+								<div class="d-flex flex-row w-100 align-items-center" style="height: 40px;">
+									<div class="col-sm-6 text-center h-100 d-flex align-items-center justify-content-center" style="background-color: #f8f9fa;">학과</div>
+									<div class="col-sm-6"></div>
+								</div>
 							</div>
-							<div class="col-sm">
-								<button type="button" class="font-14 btn btn-sm btn-info btn-outline-primary" style="padding-top: 2px; padding-bottom: 2px;" name="btnSearch" id="btnSearch">검색</button>	
+							<!--세번째줄-->
+							<div class="d-flex flex-row w-100 align-items-center">
+								<div class="d-flex flex-row w-100 align-items-center" style="height: 40px;">
+									<div class="col-sm-4 text-center h-100 d-flex align-items-center justify-content-center" style="background-color: #f8f9fa;">불합격 과목</div>
+									<div class="col-sm-8"></div>
+								</div>
 							</div>
 						</div>
 					</div>
 				</div>
-				
-				<!-- 리스트 영역 -->
-				<div class="card mb-1">
-					<div class="card-body" style="padding: 8px;">
-						<div class="row align-items-center mb-2">
-							<div class="col text-end" id="rowCnt">총 0 건</div>
-						</div>
-						<div class="row align-items-center">
-							<div class="col-12 d-flex" id="imgwanOpinionModal-myContainer">
-								<div id="imgwanOpinionModal-myGrid" class="slick-container alpine-theme w-100"></div>
+				<div class="col-sm-6 d-flex">
+					<div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
+					<div class="ms-1">의견서</div>
+				</div>
+				<div class="d-flex flex-row gap-2">
+					<div class="col-sm-6 d-flex flex-column w-100 gap-2">
+						<div class="col-sm-6 d-flex flex-column w-100">
+							<!--헤더-->
+							<div class="d-flex flex-row w-100 align-items-center">
+								<div class="col-sm-6 d-flex flex-column w-100">
+									<div class="d-flex flex-row w-100 align-items-center text-center" style="background-color: #f8f9fa; height: 40px;">
+										<h5 class="text-center w-100" style="font-size: 1rem; margin-top:0.5rem;">잠재역량 / 체력측정 결과</h5>
+									</div>
+									<div class="col-sm-6 d-flex flex-column w-100">
+										<div class="col-sm-6 d-flex flex-row w-100">
+											<div class="d-flex flex-row w-100 align-items-center" style="height: 40px;">
+												<div class="col-sm-4 text-center h-100 d-flex align-items-center justify-content-center" style="background-color: #f8f9fa;">자격증</div>
+												<div class="col-sm-8"></div>
+											</div>
+											<div class="d-flex flex-row w-100 align-items-center" style="height: 40px;">
+												<div class="col-sm-4 text-center h-100 d-flex align-items-center justify-content-center" style="background-color: #f8f9fa;">체력</div>
+												<div class="col-sm-8"></div>
+											</div>
+										</div>
+										<div class="col-sm-6 d-flex flex-row w-100">
+											<div class="d-flex flex-row w-100 align-items-center" style="height: 40px;">
+												<div class="col-sm-4 text-center h-100 d-flex align-items-center justify-content-center" style="background-color: #f8f9fa;">수상경력</div>
+												<div class="col-sm-8"></div>
+											</div>
+											<div class="d-flex flex-row w-100 align-items-center" style="height: 40px;">
+												<div class="col-sm-4 text-center h-100 d-flex align-items-center justify-content-center" style="background-color: #f8f9fa;">건강상태</div>
+												<div class="col-sm-8"></div>
+											</div>
+										</div>
+									</div>
+								</div>
 							</div>
-							<div id="imgwanOpinionModal-pagination" class="tui-pagination"></div>
+							<!--헤더-->
+							<div class="d-flex flex-column w-100 align-items-center" style="height: 120px;">
+								<div class="d-flex flex-row w-100 align-items-center text-center" style="background-color: #f8f9fa; height: 40px;">
+									<h5 class="text-center w-100" style="font-size: 1rem; margin-top:0.5rem;">인성검사 결과 : 복무 적응도 검사(반기1회)</h5>
+								</div>
+								<div class="d-flex flex-row w-100 align-items-center text-center" style="background-color: #f8f9fa; height: 40px;">
+									<div class="d-flex flex-column w-100 align-items-center" style="height: 40px;">
+										<div class="col-sm-4 text-center h-100 d-flex align-items-center justify-content-center" style="background-color: #f8f9fa;">구분</div>
+										<div class="col-sm-4 h-100">내용</div>
+									</div>
+									<div class="d-flex flex-column w-100 align-items-center" style="height: 40px;">
+										<div class="col-sm-4 text-center h-100 d-flex align-items-center justify-content-center">횟수</div>
+										<div class="col-sm-4 h-100"></div>
+									</div>
+									<div class="d-flex flex-column w-100 align-items-center" style="height: 40px;">
+										<div class="col-sm-4 text-center h-100 d-flex align-items-center justify-content-center">양호</div>
+										<div class="col-sm-4 h-100"></div>
+									</div>
+									<div class="d-flex flex-column w-100 align-items-center" style="height: 40px;">
+										<div class="col-sm-4 text-center h-100 d-flex align-items-center justify-content-center">관심</div>
+										<div class="col-sm-4 h-100"></div>
+									</div>
+									<div class="d-flex flex-column w-100 align-items-center" style="height: 40px;">
+										<div class="col-sm-4 text-center h-100 d-flex align-items-center justify-content-center">위험</div>
+										<div class="col-sm-4 h-100"></div>
+									</div>
+									<div class="d-flex flex-column w-100 align-items-center" style="height: 40px;">
+										<div class="col-sm-4 text-center h-100 d-flex align-items-center justify-content-center"></div>
+										<div class="col-sm-4 h-100"></div>
+									</div>
+								</div>
+							</div>
+							<!--헤더-->
+							<div class="d-flex flex-column w-100 align-items-center">
+								<div class="d-flex flex-row w-100 align-items-center text-center" style="background-color: #f8f9fa; height: 40px;">
+									<h5 class="text-center w-100" style="font-size: 1rem; margin-top:0.5rem;">다면평가 결과</h5>
+								</div>
+								<div class="col-sm-6 d-flex flex-row w-100">
+									<div class="d-flex flex-row w-100 align-items-center" style="height: 40px;">
+										<div class="col-sm-4 text-center h-100 d-flex align-items-center justify-content-center" style="background-color: #f8f9fa;">내용(특이사항 기술)</div>
+										<div class="col-sm-8"></div>
+									</div>
+								</div>
+							</div>
+							<!--헤더-->
+							<div class="d-flex flex-column w-100 align-items-center">
+								<div class="d-flex flex-row w-100 align-items-center text-center" style="background-color: #f8f9fa; height: 40px;">
+									<h5 class="text-center w-100" style="font-size: 1rem; margin-top:0.5rem;">비행사실 *폭력,금전,성,보안,음주 등에 대한 훈육심의 결과(2급이상)</h5>
+								</div>
+								<div class="col-sm-6 d-flex flex-row w-100">
+									<div class="d-flex flex-row w-100 align-items-center" style="height: 40px;">
+										<div class="col-sm-4 text-center h-100 d-flex align-items-center justify-content-center" style="background-color: #f8f9fa;">내용(6하원칙 기술)</div>
+										<div class="col-sm-8"></div>
+									</div>
+								</div>
+							</div>
+							<!--헤더-->
+							<div class="d-flex flex-column w-100 align-items-center">
+								<div class="d-flex flex-row w-100 align-items-center text-center" style="background-color: #f8f9fa; height: 40px;">
+									<h5 class="text-center w-100" style="font-size: 1rem; margin-top:0.5rem;">종합 의견</h5>
+								</div>
+								<div class="col-sm-6 d-flex flex-row w-100">
+									<div class="d-flex flex-row w-100 align-items-center" style="height: 80px;">
+										<div class="col-sm-4 text-center h-100 d-flex align-items-center justify-content-center" style="background-color: #f8f9fa;">주요내용</div>
+										<div class="col-sm-8"></div>
+									</div>
+								</div>
+								<div class="col-sm-6 d-flex flex-row w-100">
+									<div class="d-flex flex-row w-100 align-items-center" style="height: 80px;">
+										<div class="col-sm-4 text-center h-100 d-flex align-items-center justify-content-center" style="background-color: #f8f9fa;">종합의견</div>
+										<div class="col-sm-8"></div>
+									</div>
+								</div>
+								<div class="col-sm-6 d-flex flex-row w-100">
+									<div class="d-flex flex-row w-100 align-items-center" style="height: 40px;">
+										<div class="col-sm-4 text-center h-100 d-flex align-items-center justify-content-center" style="background-color: #f8f9fa;">의견서 임관 건의</div>
+										<div class="col-sm-8"></div>
+									</div>
+								</div>
+							</div>
 						</div>
 					</div>
-				</div>		
-
+				</div>
 			</div>
 			<div class="modal-footer">
 				<button type="button" class="btn btn-secondary cancel" data-bs-dismiss="modal">취소</button>
@@ -57,7 +194,7 @@ $(function() {
 	// 모달 팝업 열림 이벤트
 	$("#imgwanOpinionModal").on('shown.bs.modal', function() {
 		// 그리드 초기화
-		imgwanOpinionModal.initGrid();
+		// imgwanOpinionModal.initGrid();
 
 		// //---------------------------------------------------
 		// // 검색조건 select 설정

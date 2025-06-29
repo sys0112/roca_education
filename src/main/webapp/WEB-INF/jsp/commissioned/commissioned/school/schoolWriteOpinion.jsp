@@ -156,10 +156,9 @@ $(document).ready(function() {
 				{id: "hakgundanNm", name: "소속", field: "hakgundanNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
 				{id: "sexNm", name: "성별", field: "sexNm", minWidth: 80, cssClass: "text-center", resizable: true, sortable: false },
 				{id: "birthDt", name: "생년월일", field: "birthDt", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false },
-				{id: "opinionPaper"	,name: "의견서"	,field: "opinionPaper",minWidth: 100	,cssClass: "text-center"	,resizable: true	,sortable: false, formatter: function(row, cell, value, columnDef, dataContext) {
-					return "<button type='button' class='btn btn-sm btn-outline-primary' onclick='commissionedSchoolWriteOpinion.viewOpinionPaper(" + row + ")'>의견서</button>";
+				{id: "btnInput"	,name: "의견서"	,field: "btnInput",minWidth: 100	,cssClass: "text-center"	,resizable: true	,sortable: false, formatter: function(row, cell, value, columnDef, dataContext) {
+					return "<button type='button' class='btn btn-sm btn-outline-primary' onclick='openModalPopup(\"imgwanOpinionModal\");'>의견서</button>";
 				}},
-				// 버튼추가
 				{id: "inputYn"		,name: "작성"			,field: "inputYn"			,minWidth:  60	,cssClass: ""			,resizable: true	,sortable: false	,formatter: Slick.Formatters.Checkmark,		editor: Slick.Editors.Checkbox},
 				{id: "failGwamokCnt"	,name: "불합격과목수"	,field: "failGwamokCnt",minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false},
 				{id: "ugJonghap"	,name: "종합의견"	,field: "ugJonghap",minWidth: 100	,cssClass: ""			,resizable: true	,sortable: false},
