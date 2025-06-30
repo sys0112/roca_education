@@ -34,6 +34,16 @@ public class ShorttermInqueryResultService {
 		return resultMap;
 		
 	}
+	
+	public ReturnHashMap selectJekbList(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		
+		List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectJekbList", paramMap);
+		resultMap.put("resultList", resultList);
+		
+		return resultMap;
+	}
+
 	public ReturnHashMap saveResultMng(List<Map<String, Object>> paramMapList) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 		

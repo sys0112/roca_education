@@ -172,8 +172,8 @@ $(document).ready(function() {
 				{id: "hakgundanNm", name: "소속", field: "hakgundanNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
 				{id: "sexNm", name: "성별", field: "sexNm", minWidth: 80, cssClass: "text-center", resizable: true, sortable: false },
 				{id: "birthDt", name: "생년월일", field: "birthDt", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false },
-				{id: "inputYn"		,name: "작성"			,field: "inputYn"			,minWidth:  60	,cssClass: ""			,resizable: true	,sortable: false	,formatter: Slick.Formatters.Checkmark,		editor: Slick.Editors.Checkbox},
-		  		{id: "jechulYn"		,name: "제출"			,field: "jechulYn"			,minWidth:  60	,cssClass: ""			,resizable: true	,sortable: false	,formatter: Slick.Formatters.Checkmark,		editor: Slick.Editors.Checkbox},
+				{id: "inputYn"		,name: "작성"			,field: "inputYn"			,maxWidth:  40	,cssClass: ""			,resizable: true	,sortable: false	,formatter: Slick.Formatters.Checkmark,		editor: Slick.Editors.Checkbox},
+		  		{id: "jechulYn"		,name: "제출"			,field: "jechulYn"			,maxWidth:  40	,cssClass: ""			,resizable: true	,sortable: false	,formatter: Slick.Formatters.Checkmark,		editor: Slick.Editors.Checkbox},
 			  	{id: "failGwamokNm"	,name: "불합격과목"	,field: "failGwamokNm",minWidth: 200	,cssClass: ""			,resizable: true	,sortable: false},
 				{id: "ugSangta"	,name: "임관건의"	,field: "ugSangta",minWidth: 100	,cssClass: ""			,resizable: true	,sortable: false},
 			];

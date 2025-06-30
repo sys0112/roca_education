@@ -116,8 +116,59 @@
 			</div>
 		</div>
 	</div>		
+<script>
+Slick.Editors.Select = function (args) {
+	var $select;
+	var defaultValue;
+	var scope = this;
 
+	this.init = function () {
+		var option_str = "";
+		var options = args.column.editorArgs.options || [];
+		for (var i = 0; i < options.length; i++) {
+			option_str += "<option value='" + options[i].value + "'>" + options[i].text + "</option>";
+		}
 
+		$select = $("<SELECT tabIndex='0' class='editor-select'>" + option_str + "</SELECT>");
+		$select.appendTo(args.container);
+		$select.focus();
+	};
+
+	this.destroy = function () {
+		$select.remove();
+	};
+
+	this.focus = function () {
+		$select.focus();
+	};
+
+	this.loadValue = function (item) {
+		defaultValue = item[args.column.field];
+		$select.val(defaultValue);
+	};
+
+	this.serializeValue = function () {
+		return $select.val();
+	};
+
+	this.applyValue = function (item, state) {
+		item[args.column.field] = state;
+	};
+
+	this.isValueChanged = function () {
+		return ($select.val() != defaultValue);
+	};
+
+	this.validate = function () {
+		return {
+			valid: true,
+			msg: null
+		};
+	};
+
+	this.init();
+};
+</script>
 <script>
 $(document).ready(function() {
 	var commissionedSchoolInqueryResult = {
@@ -238,8 +289,15 @@ $(document).ready(function() {
 				{id: "hakgundanNm", name: "소속", field: "hakgundanNm", minWidth: 120, cssClass: "text-center", resizable: true, sortable: false },
 				{id: "sexNm", name: "성별", field: "sexNm", minWidth: 80, cssClass: "text-center", resizable: true, sortable: false },
 				{id: "birthDt", name: "생년월일", field: "birthDt", minWidth: 100, cssClass: "text-center", resizable: true, sortable: false},				
-				{id: "_select_", name: "", field: "select", minWidth: 40, cssClass: "text-center", resizable: true, sortable: false },
-				{id: "jeokbuRst", name: "최종결과", field: "jeokbuRst", minWidth: 80, cssClass: "text-center", resizable: true, sortable: false },
+				{id: "_selected_", name: "", field: "_selected_", maxWidth: 40, cssClass: "text-center", resizable: true, sortable: false, formatter: Slick.Formatters.Checkmark, editor: Slick.Editors.Checkbox},
+				{id: "jeokbuRst", name: "최종결과", field: "jeokbuRst", minWidth: 40, cssClass: "text-center", resizable: true, sortable: false, editor: Slick.Editors.Select, editorArgs: {
+					options: [
+						{value: "", text: ""},
+						{value: "01", text: "임관"},
+						{value: "02", text: "유급"},
+						{value: "03", text: "제적"}
+					]
+				}},
 				{id: "isCount", name: "횟수(인성검사)", field: "isCount", minWidth: 80, cssClass: "text-center", resizable: true, sortable: false, columnGroup: "참고자료", columnGroupText: "참고자료", headerColspan: true},
 				{id: "isYangho", name: "양호(인성검사)", field: "isYangho", minWidth: 80, cssClass: "text-center", resizable: true, sortable: false, columnGroup: "참고자료", columnGroupText: "참고자료",headerColspan: true},
 				{id: "isGwangsim", name: "관심(인성검사)", field: "isGwangsim", minWidth: 80, cssClass: "text-center", resizable: true, sortable: false, columnGroup: "참고자료", columnGroupText: "참고자료",headerColspan: true},
