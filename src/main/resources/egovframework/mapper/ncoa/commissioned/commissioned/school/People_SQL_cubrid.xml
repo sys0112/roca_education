@@ -44,10 +44,10 @@
 		,C.UG_JONGHAP
 		,C.UG_SANGTAE
 
-		--,case when C.HAKBEON is not null then 'Y' else 'N' end INPUT_YN
-		--,nvl(C.JECHUL_YN, 'N') as JECHUL_YN
-		--,D.FAIL_GWAMOK_CNT
-		--,D.FAIL_GWAMOK_NM
+		,case when C.HAKBEON is not null then 'Y' else 'N' end INPUT_YN
+		,NVL(C.JECHUL_YN, 'N') as JECHUL_YN
+		,D.FAIL_GWAMOK_CNT
+		,D.FAIL_GWAMOK_NM
 		from GC_IMGWANDAESANG_M A left outer join DC_HAKJEOK_M B on A.HAKBEON = B.HAKBEON
 									left outer join RA_HAKGUNDAN_M H on A.HAKGUNDAN_CD = H.HAKGUNDAN_CD
 									left outer join GC_IMGWANJEOKBU_M C on A.NYEONDO = C.NYEONDO and A.GWAJEONG_GB = C.GWAJEONG_GB and A.HAKBEON = C.HAKBEON

@@ -61,10 +61,10 @@
 	      ,A.BIGO
 	      ,C.UG_JONGHAP
 	      ,C.UG_SANGTAE
-	      --,case when C.HAKBEON is not null then 'Y' else 'N' end INPUT_YN
-	      --,nvl(C.JECHUL_YN, 'N') as JECHUL_YN
-	      --,D.FAIL_GWAMOK_CNT
-	      --,D.FAIL_GWAMOK_NM
+	      ,case when C.HAKBEON is not null then 'Y' else 'N' end INPUT_YN
+	      ,NVL(C.JECHUL_YN, 'N') as JECHUL_YN
+	      ,D.FAIL_GWAMOK_CNT
+	      ,D.FAIL_GWAMOK_NM
 	      ,C.IS_COUNT
 	      ,C.IS_YANGHO
 	      ,C.IS_GWANSIM

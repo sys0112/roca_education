@@ -159,11 +159,11 @@ $(document).ready(function() {
 				{id: "btnInput"	,name: "의견서"	,field: "btnInput",minWidth: 100	,cssClass: "text-center"	,resizable: true	,sortable: false, formatter: function(row, cell, value, columnDef, dataContext) {
 					return "<button type='button' class='btn btn-sm btn-outline-primary' onclick='openModalPopup(\"imgwanOpinionModal\");'>의견서</button>";
 				}},
-				{id: "inputYn"		,name: "작성"			,field: "inputYn"			,minWidth:  60	,cssClass: ""			,resizable: true	,sortable: false	,formatter: Slick.Formatters.Checkmark,		editor: Slick.Editors.Checkbox},
+				{id: "inputYn"		,name: "작성"			,field: "inputYn"			,maxWidth:  40	,cssClass: ""			,resizable: true	,sortable: false	,formatter: Slick.Formatters.Checkmark,		editor: Slick.Editors.Checkbox},
 				{id: "failGwamokCnt"	,name: "불합격과목수"	,field: "failGwamokCnt",minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false},
 				{id: "ugJonghap"	,name: "종합의견"	,field: "ugJonghap",minWidth: 100	,cssClass: ""			,resizable: true	,sortable: false},
 				{id: "ugSangta"	,name: "의견서 최종"	,field: "ugSangta",minWidth: 100	,cssClass: ""			,resizable: true	,sortable: false},
-				{id: "jechulYn"		,name: "제출"			,field: "jechulYn"			,minWidth:  60	,cssClass: ""			,resizable: true	,sortable: false	,formatter: Slick.Formatters.Checkmark,		editor: Slick.Editors.Checkbox},
+				{id: "jechulYn"		,name: "제출"			,field: "jechulYn"			,maxWidth:  40	,cssClass: ""			,resizable: true	,sortable: false	,formatter: Slick.Formatters.Checkmark,		editor: Slick.Editors.Checkbox},
 			];
 
 			// instantiate SlickGrid and SlickDataView
@@ -335,12 +335,12 @@ $(document).ready(function() {
 	});
 
 	// // 학군단 셀렉트 박스 설정
-	// $('#commissionedSchoolWriteOpinion').find('#s_hakgundanCd').setCommonCodeList({
-	// 	url  : contextRoot + "/assessment/assessment/standard/traineeMng/selectHakgundanList.do"
-	// 	,code : 'hakgundanCd'
-	// 	,name : 'hakgundanNm'
-	// 	,optionLabel : "전체"
-	// });
+	$('#commissionedSchoolWriteOpinion').find('#s_hakgundanCd').setCommonCodeList({
+		url  : contextRoot + "/assessment/assessment/standard/traineeMng/selectHakgundanList.do"
+		,code : 'hakgundanCd'
+		,name : 'hakgundanNm'
+		,optionLabel : "전체"
+	});
 	//---------------------------------------------------
 	// 전체 그리드 초기화
 	//---------------------------------------------------
