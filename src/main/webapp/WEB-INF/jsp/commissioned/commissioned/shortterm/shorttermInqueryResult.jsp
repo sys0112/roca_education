@@ -271,6 +271,11 @@ $(document).ready(function() {
 						{value: "02", text: "유급"},
 						{value: "03", text: "제적"}
 					]
+				}, formatter: function(row, cell, value, columnDef, dataContext) {
+					if (value === "01") return "임관";
+					if (value === "02") return "유급";
+					if (value === "03") return "제적";
+					return value || "";
 				}},
 				{id: "_selected_", name: "", field: "_selected_", maxWidth: 40, cssClass: "text-center", resizable: true, sortable: false, formatter: Slick.Formatters.Checkmark, editor: Slick.Editors.Checkbox},
 				{id: "isCount", name: "횟수(인성검사)", field: "isCount", minWidth: 80, cssClass: "text-center", resizable: true, sortable: false, columnGroup: "참고자료", columnGroupText: "참고자료", headerColspan: true},
@@ -461,7 +466,7 @@ $(document).ready(function() {
 		url  	     : contextRoot + "/commissioned/commissioned/shortterm/shorttermInqueryResult/selectJekbList.do"
 	    ,valueField  : 'soCd'
 		,labelField  : 'codeNm'
-		,optionLabel : "전체"
+		,optionLabel : "선택"
 	});
 	//---------------------------------------------------
 	// 이벤트 핸들러
@@ -491,5 +496,27 @@ $(document).ready(function() {
 	// 조회
 	$('#commissionedShorttermInqueryResult').find("#btnSelect01").on("click", function() {
 		commissionedShorttermInqueryResult.selectList01();
+	});
+	
+	// 일괄적용 버튼 클릭
+	$('#commissionedShorttermInqueryResult').find("#btnInsert").on("click", function() {
+		var selectedValue = $('#commissionedShorttermInqueryResult').find("#s_gubun").val();
+		if (!selectedValue) {
+			alert("임관적부심의 결과를 선택해주세요.");
+			return;
+		}
+		
+		// 모든 행의 jeokbuRst 값을 변경
+		var allItems = commissionedShorttermInqueryResult.dataView01.getItems();
+		for (var i = 0; i < allItems.length; i++) {
+			allItems[i].jeokbuRst = selectedValue;
+			allItems[i].stat = "U"; // 수정 상태로 변경
+		}
+		
+		// 그리드 새로고침
+		commissionedShorttermInqueryResult.dataView01.refresh();
+		commissionedShorttermInqueryResult.grid01.invalidate();
+		
+		alert("모든 행에 일괄 적용이 완료되었습니다.");
 	});
 });
