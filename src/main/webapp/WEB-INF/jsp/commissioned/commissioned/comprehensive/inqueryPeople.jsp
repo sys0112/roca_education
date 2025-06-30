@@ -333,6 +333,82 @@ var commissionedInqueryPeople = {
 	    		}
 	    	}
 		},
+		
+		crossTabData : function(data) {
+		  const resultMap = {};
+		  const resultList = [];
+		  
+		  data.forEach(row => {
+		    const key = row.hakbeon;
+		    if (!resultMap[key]) {
+		      resultMap[key] = {
+		    	nyeondo: row.nyeondo,
+		    	gwajeongGb: row.gwajeongGb,
+		    	chasu: row.chasu,
+		    	daedaeNm: row.daedaeNm,
+		    	daesangYn: row.daesangYn,
+		    	gisu: row.gisu,
+		    	hakbeon: row.hakbeon,
+		    	hakgundanCd: row.hakgundanCd,
+		    	hakgundanNm: row.hakgundanNm,
+		    	kname: row.kname,
+		    	listTitle: row.listTitle,
+		    	pgHangmokCd: row.pgHangmokCd,
+		    	pgHangmokNm: row.pgHangmokNm,
+		    	psDaedae: row.psDaedae,
+		    	sagwanNo: row.sagwanNo,
+		    	sexCd : row.sexCd,
+		    	sexNm: row.sexNm
+		      };
+		    }
+		    const pgHangmokNmKey = "pgHangmokNm_" + row.pgHangmokGb;
+		    const pgHangmokJeomsuKey = "pgHangmokJeomsu_" + row.pgHangmokGb;
+		    // 핵심: pgHangmokNm => pgHangmokJeomsu
+		    if (row.pgHangmokNm) {
+		      resultMap[key][pgHangmokNmKey] = row.pgHangmokNm ?? "";
+		      resultMap[key][pgHangmokJeomsuKey] = row.pgHangmokJeomsu ?? "";
+		    }
+		  });
+
+		  for (let key in resultMap) {
+		    resultList.push(resultMap[key]);
+		  }
+
+		  return resultList;
+		},
+		crossTabColumns : function(rawData) {
+			const dynamicColumns = [];
+		    
+		    if (!rawData || rawData.length === 0) return dynamicColumns;
+
+		    // 첫 번째 행에서 컬럼 정보를 추출합니다.
+		    const firstRow = rawData[0];
+		    
+		 	// title 값을 미리 추출
+			const groupTitle = firstRow.title || "";
+
+		    Object.keys(firstRow).forEach(key => {
+		        if (key.startsWith("pgHangmokNm_")) {
+		            const index = key.split("_")[1];
+		            const headerName = firstRow[key];
+		            const fieldName = "pgHangmokJeomsu_" + index;
+		            dynamicColumns.push({
+		                id: fieldName,
+		                name: headerName,
+		                field: fieldName,
+		                minWidth: 100,
+		                cssClass: "text-center",
+		                resizable: true,
+		                sortable: false,
+		                columnGroup: groupTitle, 
+		                columnGroupText: groupTitle,
+		                headerColspan: true
+		            });
+		        }
+		    });
+
+		    return dynamicColumns;
+		},
 		initGridAll : function() {
 			commissionedInqueryPeople.initGrid01();
 			commissionedInqueryPeople.initGrid02();
@@ -436,7 +512,7 @@ var commissionedInqueryPeople = {
 			  	{id: "hakgundanNm"		,name: "학군단"		,field: "hakgundanNm"		,minWidth: 100	,cssClass: ""			,resizable: true	,sortable: false},
 			  	{id: "birthDt"			,name: "생년월일"		,field: "birthDt"			,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false},
 			  	{id: "sexNm"			,name: "성별"			,field: "sexNm"				,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false},
-			  	{id: "daedaeNm"			,name: "교육대대"		,field: "daedaeNm"			,minWidth: 100	,cssClass: ""			,resizable: true	,sortable: false},
+			  	{id: "daedaeNm"			,name: "교육대"		,field: "daedaeNm"			,minWidth: 100	,cssClass: ""			,resizable: true	,sortable: false},
 			  	
 			];
 
