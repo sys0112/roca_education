@@ -128,3 +128,147 @@
 		</div>
 	</div>		
 </div>
+
+<script>
+
+$(document).ready(function() {
+	//---------------------------------------------------
+	// 메뉴정보 설정
+	//---------------------------------------------------
+	commissionedResultSubjectMng.menuInfo = ${menuInfo};
+	
+	
+	//---------------------------------------------------
+	// 검색조건 SelectBox 설정
+	//---------------------------------------------------
+	
+	// 과정구분
+	$('#commissionedResultSubjectMng').find('#s_gwajeongGb').setCommonCodeList({
+	     daeCd  	 : 'DC010'
+	    ,sayongYn 	 : "Y"
+	    ,item02		 : "Y"
+	    ,callbackFunc : function() {
+	    	// 훈련명 조회
+		    $('#commissionedResultSubjectMng').find('#s_hunryeonChasu').setCommonCodeList({
+		        url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+		        ,valueField  : 'chasu'
+		        ,labelField  : 'gisu'
+		        ,s_year      : $('#commissionedResultSubjectMng').find("#s_year").val()
+		        ,s_gwajeongGb: $('#commissionedResultSubjectMng').find("#s_gwajeongGb").val()
+		        ,optionLabel : "기수 선택"
+			});
+   		}
+	});
+	
+	// 훈련구분
+    $('#commissionedResultSubjectMng').find('#s_hunryeonGb').setCommonCodeList({
+	     daeCd       : 'EE020'
+	    ,sayongYn	 : 'Y'
+	    ,optionLabel : "교육대 선택"
+    	,callbackFunc : function() {
+	    	// 중대 조회
+		    $('#commissionedResultSubjectMng').find('#s_jungdaeGb').setCommonCodeList({
+		    	daeCd       : 'EE160'
+	    	    ,sayongYn	 : 'Y'
+    	    	,item01      : $('#commissionedResultSubjectMng').find("#s_hunryeonGb").val()
+	    	    ,optionLabel : "중대 선택"
+			});
+   		}
+	});
+	
+	
+	//---------------------------------------------------
+	// 그리드 SelectBox 목록 할당
+	//---------------------------------------------------
+	//assessmentRegisterTask.panjeongMethodList = ${panjeongMethodList};
+	
+	//---------------------------------------------------
+	// 전체 그리드 초기화
+	//---------------------------------------------------
+	//assessmentRegisterTask.initGridAll();
+	
+	//---------------------------------------------------
+	// 이벤트 핸들러
+	//---------------------------------------------------
+	$('#commissionedResultSubjectMng').find("#s_year").on("change", function(e) {
+		// 훈련명 select 설정
+	    $('#commissionedResultSubjectMng').find('#s_hunryeonChasu').setCommonCodeList({
+	        url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+	        ,valueField  : 'chasu'
+	        ,labelField  : 'gisu'
+	        ,s_year      : $('#commissionedResultSubjectMng').find("#s_year").val()
+	        ,s_gwajeongGb: $('#commissionedResultSubjectMng').find("#s_gwajeongGb").val()
+	        ,optionLabel : "기수 선택"
+		});
+	});
+	// 검색조건: 과정구분 변경
+	$('#commissionedResultSubjectMng').find("#s_gwajeongGb").on("change", function(e) {
+		// 훈련명 select 설정
+	    $('#commissionedResultSubjectMng').find('#s_hunryeonChasu').setCommonCodeList({
+	        url  	     : contextRoot + "/cadet/education/basicinfo/createTrainingSchedule/selectTrainingScheduleList.do"
+	        ,valueField  : 'chasu'
+	        ,labelField  : 'gisu'
+	        ,s_year      : $('#commissionedResultSubjectMng').find("#s_year").val()
+	        ,s_gwajeongGb: $('#commissionedResultSubjectMng').find("#s_gwajeongGb").val()
+	        ,optionLabel : "기수 선택"
+		});
+	});
+	// 검색조건: 교육대 변경
+	$('#commissionedResultSubjectMng').find("#s_hunryeonGb").on("change", function(e) {
+		// 중대 select 설정
+	    $('#commissionedResultSubjectMng').find('#s_jungdaeGb').setCommonCodeList({
+	    	daeCd       : 'EE160'
+    	    ,sayongYn	 : 'Y'
+   	    	,item01      : $('#commissionedResultSubjectMng').find("#s_hunryeonGb").val()
+    	    ,optionLabel : "중대 선택"
+		});
+	});
+
+});
+
+var commissionedInqueryPeople = {
+		menuInfo : null,
+		resizer01 : null,
+		resizer02 : null,
+		resizer03 : null,
+		grid01 : null,
+		grid02 : null,
+		grid03 : null,
+		dataView01 : null,
+		dataView02 : null,
+		dataView03 : null,
+		data01 : {},
+		data02 : {},
+		data03 : {},
+		columns01 : [],
+		columns02 : [],
+		columns03 : [],
+		options01 : {
+			editable: false,
+			enableAddRow: false,
+			enableCellNavigation: true,
+			enableColumnReorder: false,
+			forceFitColumns: true,
+			rowHeight: 30,
+			headerHeight: headerHeight,		// 헤더 높이 (멀티라인 헤더인 경우 headerHeight*2)
+		},
+		options02 : {
+			editable: true,
+			enableAddRow: false,
+			enableCellNavigation: true,
+			enableColumnReorder: false,
+			forceFitColumns: true,
+			rowHeight: 30,
+			headerHeight: headerHeight,		// 헤더 높이 (멀티라인 헤더인 경우 headerHeight*2)
+		},
+		options03 : {
+			editable: true,
+			enableAddRow: false,
+			enableCellNavigation: true,
+			enableColumnReorder: false,
+			forceFitColumns: true,
+			rowHeight: 30,
+			headerHeight: headerHeight,		// 헤더 높이 (멀티라인 헤더인 경우 headerHeight*2)
+		},
+}
+</script>
