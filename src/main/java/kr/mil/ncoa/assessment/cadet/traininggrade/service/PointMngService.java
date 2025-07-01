@@ -22,5 +22,54 @@ import lombok.extern.slf4j.Slf4j;
 @Service("assessmentPointMngService")
 public class PointMngService {
 	
+	@Autowired
+	private CommonDao commonDao;
+	
+	private final String SQLNAMESPACE = "assessment.cadet.traininggrade.pointMng.";
+	
+	// 공지사항 리스트 가져오기
+	public ReturnHashMap selectSubjectList(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		
+		List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectSubjectList", paramMap);
+
+		resultMap.put("resultList", resultList);
+
+		return resultMap;
+	}
+	
+	public ReturnHashMap pointMngOpen(List<Map<String, Object>> paramMapList) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		
+		int resultCount = 0;
+
+		try {
+			for (int i = 0; i < paramMapList.size(); i++) {
+				// 사용자 IP
+				paramMapList.get(i).put("updateIp", EgovHttpRequestHelper.getRequestIp());
+				// 사용자 ID
+				paramMapList.get(i).put("inputId", SessionUtil.getUserId());
+				paramMapList.get(i).put("updateId", SessionUtil.getUserId());
+				// 수정 URI
+				paramMapList.get(i).put("updatePg", EgovHttpRequestHelper.getRequestURI());
+			}
+			
+			// 저장 처리
+			Map<String, Object> paramMap = new HashMap<String, Object>();
+			paramMap.put("dataList", paramMapList);
+			resultCount = commonDao.insert(SQLNAMESPACE, "pointMngOpen", paramMap);
+			if (resultCount > 0) {
+				resultMap.put("resultCode", "1");
+				resultMap.put("resultMsg" , "저장 되었습니다.");
+			} else {
+				resultMap.put("resultCode", "-1");
+				resultMap.put("resultMsg" , "저장에 실패하였습니다.");
+			}
+		} catch (Exception e) {
+			log.info("saveScoringMng error!");
+		}
+
+		return resultMap;
+	}	
 
 }

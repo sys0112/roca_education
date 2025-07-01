@@ -40,5 +40,41 @@ public class PointMngController {
 		model.addAttribute("menuInfo", CommonUtil.convertMapToJson(paramMap.getMap()));
 		return "assessment/cadet/traininggrade/pointMng";
 	}
+	
+	@RequestMapping(value = "/assessment/cadet/traininggrade/pointMng/selectSubjectList.do")
+	public @ResponseBody ReturnHashMap selectSubjectList(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+//		 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg", "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+
+		resultMap = PointMngService.selectSubjectList(paramMap);
+
+		return resultMap;
+	}
+	
+	@RequestMapping(value = "/assessment/cadet/traininggrade/pointMng/pointMngOpen.do")
+	public @ResponseBody ReturnHashMap pointMngOpen(List<Map<String, Object>> paramMapList) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg", "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		//System.out.println(CommonUtil.mapListToString(paramMapList));
+		
+		resultMap = PointMngService.pointMngOpen(paramMapList);
+
+		return resultMap;
+	}
 
 }

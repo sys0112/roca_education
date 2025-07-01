@@ -11,8 +11,8 @@
 	<fmt:formatDate value="${now}" pattern="yyyy-MM-dd" />
 </c:set>
 
-<!-- 평가 과목, 과제, 세부과제 복사 모달 -->
-
+<!-- 공개 모달 -->
+<jsp:include page="./popup/objectionTaskManage.jsp" />
 
 <div class="page-content gap-2" id="assessmentPointMng"
 	style="padding: 0.25rem 3px 3px 3px">
@@ -99,11 +99,14 @@
 					    상벌점 관리 (
 					    <input type="number" class="form-control form-control-sm ms-2 me-2" name="s_gijun_jeosu" id="s_gijun_jeosu" style="width: 80px;"> )
 					  </label>
-					  <select class="form-select form-select-sm" name="s_jechulGb" id="s_jechulGb" title="상벌점 등급" style="width: 150px;"></select>
+					
 					</div>
 					
 					<!-- 버튼 오른쪽 정렬 -->
 					<div class="d-flex justify-content-end align-items-center gap-2 mb-2">
+					  	
+					  	상벌점등급 <select class="form-select form-select-sm" name="s_jechulGb" id="s_jechulGb" title="상벌점 등급" style="width: 150px;"></select>
+						
 					  <button type="button" class="btn btn-sm btn-outline-primary" id="btnInsert"><i class="bx bx-search"></i> 일괄적용</button>
 					  <button type="button" class="btn btn-sm btn-outline-primary" id="btnOpen"><i class="bx bx-search"></i> 성적공개</button>
 					  <button type="button" class="btn btn-sm btn-outline-primary" id="btnCancel"><i class="bx bx-search"></i> 성적공개취소</button>
@@ -219,6 +222,13 @@ $(document).ready(function() {
    		}
 	});
 	
+ // 훈련구분
+    $('#assessmentPointMng').find('#s_hunryeonGb').setCommonCodeList({
+	     daeCd       : 'AA230'
+	    ,sayongYn	 : 'Y'
+	    ,optionLabel : "상벌점등급 선택"
+	});
+	
 	//---------------------------------------------------
 	// 전체 그리드 초기화
 	//---------------------------------------------------
@@ -273,9 +283,13 @@ $(document).ready(function() {
 	$('#assessmentPointMng').find("#btnSelect01").on("click", function() {
 		assessmentPointMng.selectList01();
 	});
-	//$('#assessmentPointMng').find("#btnSelect02").on("click", function() {
-	//	assessmentPointMng.selectList03();
-	//});
+	$('#assessmentPointMng').find("#btnOpen").on("click", function() {
+		assessmentPointMng.selectOpen();
+	});
+	$('#assessmentPointMng').find("#btnInsert").on("click", function() {
+		assessmentPointMng.rowApply01();
+	});
+	btnInsert
 	$('#assessmentPointMng').find("#btnSave02").on("click", function() {
 		assessmentPointMng.dataSave02();
 	});
@@ -338,7 +352,7 @@ var assessmentPointMng = {
 		//---------------------------------------------------
 		// 헤더 Grouping 함수
 		//---------------------------------------------------
-		createHeaderRow01 : function() {
+		<%-- createHeaderRow01 : function() {
 			var header = assessmentPointMng.grid01.getHeader();
 		    var headerColumnWidthDiff = assessmentPointMng.grid01.getHeaderColumnWidthDiff();
 		    const columns = assessmentPointMng.grid01.getColumns();
@@ -347,7 +361,7 @@ var assessmentPointMng = {
 		    preHeaderPanelElm.innerHTML = "";
 		    preHeaderPanelElm.className = "slick-header-columns";
 		    preHeaderPanelElm.style.left = "-1000px";
-		    preHeaderPanelElm.style.width = `\${assessmentPointMng.grid01.getHeadersWidth()}px`;
+		    preHeaderPanelElm.style.width = `${assessmentPointMng.grid01.getHeadersWidth()}px`;
 		    preHeaderPanelElm.parentElement.classList.add("slick-header");
 		    preHeaderPanelElm.parentElement.classList.add("slick-group-header");
 		    preHeaderPanelElm.parentElement.classList.remove("slick-preheader-panel");
@@ -407,11 +421,11 @@ var assessmentPointMng = {
 			        lastColumnGroup = m.columnGroup;
 	    		}
 	    	}
-		},
+		},  --%>
 		
 		initGridAll : function() {
 			assessmentPointMng.initGrid01();
-			assessmentPointMng.initGrid02();
+			//assessmentPointMng.initGrid02();
 			//assessmentPointMng.initGrid03();
 		},
 		
@@ -515,7 +529,7 @@ var assessmentPointMng = {
 			});
 		},
 		
-		initGrid02 : function() {
+		<%--initGrid02 : function() {
 			if (assessmentPointMng.dataView02) assessmentPointMng.dataView02.destroy();
 			if (assessmentPointMng.grid02) assessmentPointMng.grid02.destroy();
 
@@ -586,7 +600,7 @@ var assessmentPointMng = {
 				var item = assessmentPointMng.dataView02.getItem(args.rows[0]);
 				
 			});
-		},
+		},  --%>
 		
 		
 		
@@ -607,7 +621,7 @@ var assessmentPointMng = {
 							s_year			: $('#assessmentPointMng').find("#s_year").val(),
 							s_gwajeongGb	: $('#assessmentPointMng').find("#s_gwajeongGb").val(),
 							s_hunryeonChasu	: $('#assessmentPointMng').find("#s_hunryeonChasu").val(),
-							s_userId		: $('#assessmentPointMng').find("#s_userId").val(),
+							s_gwamokCd		: $('#assessmentPointMng').find("#s_gwamokCd").val(),
 							s_jungdaeGb		: $('#assessmentPointMng').find("#s_jungdaeGb").val(),
 							adminYn			: "${LoginUserVO.assessmentAdminYn}",
 							userId			: "${LoginUserVO.userId}",
@@ -651,7 +665,7 @@ var assessmentPointMng = {
 		},
 		selectListCallback02 : function(responseData, resultList) {
 			// 그리드 초기화
-			assessmentPointMng.initGrid02();
+			//assessmentPointMng.initGrid02();
 			
 			assessmentPointMng.data02 = resultList;
 
@@ -953,22 +967,22 @@ var assessmentPointMng = {
 		//---------------------------------------------------
 		rowApply01 : function() {
 			// 변경사항 반영
-			assessmentPointMng.grid03.getEditController().commitCurrentEdit();
+			//assessmentPointMng.grid03.getEditController().commitCurrentEdit();
 			// 변경사항 반영
 			assessmentPointMng.grid01.getEditController().commitCurrentEdit();
-			var activeRow01 = assessmentPointMng.grid01.activeRow;
-			const item = assessmentPointMng.grid01.data.items[activeRow01]
-			var items = assessmentPointMng.grid03.data.items;
-			var selctedIdx = assessmentPointMng.grid03.getSelectedRows();
+			//var activeRow01 = assessmentPointMng.grid01.activeRow;
+			const item = assessmentPointMng.grid01.data.item[activeRow01]
+			//var items = assessmentPointMng.grid03.data.items;
+			var selctedIdx = assessmentPointMng.grid01.getSelectedRows();
 			const selectedCount = selctedIdx.length;
-			const s_balue = $('#assessmentPointMng').find("#s_balue01").val();
-			const s_balueNM = $('#assessmentPointMng').find("#s_balue01 option:checked").text();
-			if (assessmentPointMng.grid03.data.items.length == 0) {
-				warningModal.show("확인", "저장할 내역이 없습니다.");
+			//const s_balue = $('#assessmentPointMng').find("#s_balue01").val();
+			//const s_balueNM = $('#assessmentPointMng').find("#s_balue01 option:checked").text();
+			if (assessmentPointMng.grid01.data.item.length == 0) {
+				warningModal.show("확인", "조회된 자료가 없습니다.");
 			} else if (selectedCount <= 0) {
 				warningModal.show("확인", "선택된 내역이 없습니다.");
-			} else if (!s_balue || s_balue.trim() === ""){
-				warningModal.show("확인", "등급을 입력하세요.");
+			} else if (!s_jechulGb || s_jechulGb.trim() === ""){
+				warningModal.show("확인", "일괄적용하고자 하는 상벌점 등급을 선택하세요.");
 			} else {
 				
 				var ajaxOption = {
@@ -992,7 +1006,7 @@ var assessmentPointMng = {
 			var items = assessmentPointMng.grid03.data.items;
 			var selctedIdx = assessmentPointMng.grid03.getSelectedRows();
 			const selectedCount = selctedIdx.length;
-			const s_balue = $('#assessmentPointMng').find("#s_balue01").val();
+			//const s_balue = $('#assessmentPointMng').find("#s_balue01").val();
 			const baejeom = item.baejeom;
 			const vRankJeomsu = (baejeom * resultList[0].baejeomBiyul) / 100;
 			var vRankHwansan = s_balue;
@@ -1109,6 +1123,33 @@ var assessmentPointMng = {
 			});
 		},
 		
+		//---------------------------------------------------
+		// 성적공개
+		//---------------------------------------------------
+		selectOpen: function () {
+			
+			 console.log("성적공개 버튼 클릭됨");
+			 
+				 var item = {
+					    s_year:         $('#assessmentPointMng').find("#s_year").val(),
+					    s_gwajeongGb:   $('#assessmentPointMng').find("#s_gwajeongGb").val(),
+					    s_hunryeonChasu:$('#assessmentPointMng').find("#s_hunryeonChasu").val(),
+					    s_gwamokCd:     $('#assessmentPointMng').find("#s_gwamokCd").val(),
+					    s_jungdaeGb:    $('#assessmentPointMng').find("#s_jungdaeGb").val(),
+					    g_type:         'SB'
+				};
+			    console.log(item, "성적공개 아이템 클릭12");
+			 
+			    // 모달 열기
+			    openModalPopup("pointMngModal");
+			    
+			    pointMngModal.setParamItem(item);
+
+			    setTimeout(() => {
+			        $('#pointMngModal').modal('show'); // 강제 show
+			    }, 100);
+			    
+		},
 		//---------------------------------------------------
 		// 공개
 		//---------------------------------------------------

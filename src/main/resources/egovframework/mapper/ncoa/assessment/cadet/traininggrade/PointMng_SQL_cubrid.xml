@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+<mapper namespace="assessment.cadet.traininggrade.pointMng">
+
+	<!-- 공지리스트 가져오기 -->
+	<select id="selectSubjectList" parameterType="map" resultType="egovMap">
+			
+			select A.NYEONDO
+			      ,A.GWAJEONG_GB
+			      ,A.CHASU
+			      ,A.HAKBEON
+			      ,HJ.KNAME
+			      ,HJ.SAGWAN_NO
+			      ,A.PS_DAEDAE
+			      ,A.GYOBEON
+			      ,H.HAKGUNDAN_NM
+			      ,B.JEOMSU_S
+			      ,B.JEOMSU_B
+			      ,B.JEOMSU_SUM
+			      ,B.RANK_NO
+			      ,B.HWANSAN_RANK
+			      ,B.HWANSAN_JEOMSU
+			      ,B.GROUP_GB
+			      ,B1.HWAKIN_YN
+			      ,B1.HWAKIN_DT
+			      ,nvl(A.IPGYO_SANGTAE, '01') as IPGYO_SANGTAE
+			      ,D1.DAEDAE_NM as PS_JUNGDAE_NM
+			      ,D2.DAEDAE_NM as PS_SODAE_NM
+			      ,D3.DAEDAE_NM as PS_BUNDAE_NM
+			      ,(select CODE_NM
+			          from CS_COMMON_C
+			         where DAE_CD = 'EE050'
+			           and SO_CD = nvl(A.IPGYO_SANGTAE, '01')) as IPGYO_SANGTAE_NM
+			      ,nvl(B1.HWAKIN_YN, 'N') as HWAKIN_YN
+			      ,case when nvl(A.IPGYO_SANGTAE, '01') in ('01', '91') then ''
+			      		when nvl(B1.HWAKIN_YN, 'N') = 'Y' then
+			                 case when JJ.HAKBEON is not null then '이의제기'
+			                      else '이상없음'
+			                 end
+			            when nvl(G.GONGGAE_YN, 'N') = 'N' then ''
+			            when nvl(B1.HWAKIN_YN, 'N') = 'N' then '미확인'
+			       end as HWAKIN_YN_NM
+			      ,B1.HWAKIN_DT
+			      ,case when JJ.JEONGJEONG_GB is not null then 'Y' else 'N' end as JEONGJEONG_YN
+			      ,(select CODE_NM
+			          from CS_COMMON_C
+			         where DAE_CD = 'AA150'
+			           and SO_CD = JJ.JEONGJEONG_GB) as JEONGJEONG_GB_NM
+			      ,JJ.SINCHEONG_SAYU
+			      ,JJ.JEONGJEONG_NAEYONG
+			      ,GG.SANGBEOL_TYPE
+			  from AA_HUNRYEON_DAESANG_M A   left outer join AA_SANGBEOL_JIPGYE_M B on A.NYEONDO = B.NYEONDO and A.GWAJEONG_GB = B.GWAJEONG_GB and A.CHASU = B.CHASU and A.HAKBEON = B.HAKBEON
+					                         left outer join AA_SANGBEOL_GONGGAE_M B1 on A.NYEONDO = B1.NYEONDO and A.GWAJEONG_GB = B1.GWAJEONG_GB and A.CHASU = B1.CHASU and A.HAKBEON = B1.HAKBEON
+					                         left outer join AA_GAESEOLGWAMOK_M GG on A.NYEONDO = GG.NYEONDO and A.GWAJEONG_GB = GG.GWAJEONG_GB and A.CHASU = GG.CHASU and GG.GWAMOK_CD = #{s_gwamokCd}
+					                         left outer join DC_HAKJEOK_M HJ on A.HAKBEON = HJ.HAKBEON
+					                         left outer join RA_HAKGUNDAN_M H on HJ.HAKGUNDAN_CD = H.HAKGUNDAN_CD
+					                         left outer join AA_SEONGJEOK_GONGGAE_M G on A.NYEONDO = G.NYEONDO and A.GWAJEONG_GB = G.GWAJEONG_GB and A.CHASU = G.CHASU and G.GWAMOK_CD = #{s_gwamokCd} and G.PS_DAEDAE = A.PS_DAEDAE
+					                         left outer join AA_DAEDAE_M D1 on A.NYEONDO = D1.NYEONDO and A.GWAJEONG_GB = D1.GWAJEONG_GB and A.CHASU = D1.CHASU and A.PS_JUNGDAE = D1.DAEDAE_CD and D1.DAEDAE_GB = '02'
+					                         left outer join AA_DAEDAE_M D2 on A.NYEONDO = D2.NYEONDO and A.GWAJEONG_GB = D2.GWAJEONG_GB and A.CHASU = D2.CHASU and A.PS_SODAE = D2.DAEDAE_CD and D2.DAEDAE_GB = '03'
+					                         left outer join AA_DAEDAE_M D3 on A.NYEONDO = D3.NYEONDO and A.GWAJEONG_GB = D3.GWAJEONG_GB and A.CHASU = D3.CHASU and A.PS_BUNDAE = D3.DAEDAE_CD and D3.DAEDAE_GB = '04'
+					      					 left outer join
+					      					 (select HAKBEON, JEONGJEONG_GB, JEONGJEONG_NAEYONG, AFT_JEOMSU, SINCHEONG_SAYU
+					      					    from AA_JEONGJEONG_M
+					      					   where 1 = 1
+					      					     and NYEONDO = #{s_year}
+					      					     and GWAJEONG_GB = #{s_gwajeongGb}
+					      					     and CHASU = #{s_hunryeonChasu}
+					      					     and GWAMOK_CD = #{s_gwamokCd}) JJ on A.HAKBEON = JJ.HAKBEON
+			 where 1 = 1
+			   and A.NYEONDO = #{s_year}
+		       and A.GWAJEONG_GB = #{s_gwajeongGb}
+		       and A.CHASU = #{s_hunryeonChasu}
+			   and A.JUNGDAE_CD = #{s_jungdaeGb}
+			   and A.IPGYO_YN = 'Y'
+			   and A.IPGYO_SANGTAE in ('10', '99')
+			order by A.PS_DAEDAE, B.GROUP_GB, A.GYOBEON
+			;
+
+	</select>
+	
+	
+
+	<insert id="pointMngOpen" parameterType="map">
+		insert into AA_SANGBEOL_GONGGAE_M
+		(
+			NYEONDO, GWAJEONG_GB, CHASU, HAKBEON,
+			UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
+			INPUT_ID, INPUT_DT,
+			GS_START_DT, GS_END_DT
+		)
+		select NYEONDO, GWAJEONG_GB, CHASU, HAKBEON,
+			   #{inputId}, SYSTIMESTAMP, #{updatePg}, #{updateIp},
+			   #{inputId}, SYSTIMESTAMP,
+			   #{fromDate}, #{toDate}
+		  from AA_HUNRYEON_DAESANG_M HR
+		 where HR.NYEONDO = #{s_year}
+		   and HR.GWAJEONG_GB = #{s_gwajeongGb}
+		   and HR.CHASU = #{s_hunryeonChasu}
+		   and HR.IPGYO_YN = 'Y'
+		   and HR.IPGYO_SANGTAE in ('10', '99')
+		   and HR.JUNGDAE_CD = #{s_jungdaeGb}
+		   ;
+	</insert>	
+		
+
+	
+
+</mapper>
