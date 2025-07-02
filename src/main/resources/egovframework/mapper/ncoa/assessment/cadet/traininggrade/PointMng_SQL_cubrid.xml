@@ -84,12 +84,12 @@
 	<insert id="pointMngOpen" parameterType="map">
 		insert into AA_SANGBEOL_GONGGAE_M
 		(
-			NYEONDO, GWAJEONG_GB, CHASU, HAKBEON,
+			NYEONDO, GWAJEONG_GB, CHASU, HAKBEON, JUNGDAE_CD,
 			UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
 			INPUT_ID, INPUT_DT,
 			GS_START_DT, GS_END_DT
 		)
-		select NYEONDO, GWAJEONG_GB, CHASU, HAKBEON,
+		select NYEONDO, GWAJEONG_GB, CHASU, HAKBEON, JUNGDAE_CD,
 			   #{inputId}, SYSTIMESTAMP, #{updatePg}, #{updateIp},
 			   #{inputId}, SYSTIMESTAMP,
 			   #{fromDate}, #{toDate}

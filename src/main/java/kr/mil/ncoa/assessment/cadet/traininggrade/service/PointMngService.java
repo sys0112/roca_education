@@ -1,5 +1,6 @@
 package kr.mil.ncoa.assessment.cadet.traininggrade.service;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 
 
@@ -38,25 +39,33 @@ public class PointMngService {
 		return resultMap;
 	}
 	
-	public ReturnHashMap pointMngOpen(List<Map<String, Object>> paramMapList) {
+	public ReturnHashMap pointMngOpen(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 		
 		int resultCount = 0;
 
 		try {
-			for (int i = 0; i < paramMapList.size(); i++) {
+				//Map<String, Object> tempToAdd = new HashMap<>();
+				//List<String> keysToRemove = new ArrayList<>();
+				Map<String, Object> toAdd = new HashMap<>();
+				for (Map.Entry<String, Object> entry : paramMap.entrySet()) {
+					String key = entry.getKey();
+					if (key.startsWith("param[")) {
+						String newKey = key.substring(6, key.length() - 1); // "param[s_year]" → "s_year"
+						toAdd.put(newKey, entry.getValue());
+					}
+				}
+				
+				paramMap.putAll(toAdd);
 				// 사용자 IP
-				paramMapList.get(i).put("updateIp", EgovHttpRequestHelper.getRequestIp());
+				paramMap.put("updateIp", EgovHttpRequestHelper.getRequestIp());
 				// 사용자 ID
-				paramMapList.get(i).put("inputId", SessionUtil.getUserId());
-				paramMapList.get(i).put("updateId", SessionUtil.getUserId());
+				paramMap.put("inputId", SessionUtil.getUserId());
+				paramMap.put("updateId", SessionUtil.getUserId());
 				// 수정 URI
-				paramMapList.get(i).put("updatePg", EgovHttpRequestHelper.getRequestURI());
-			}
-			
-			// 저장 처리
-			Map<String, Object> paramMap = new HashMap<String, Object>();
-			paramMap.put("dataList", paramMapList);
+				paramMap.put("updatePg", EgovHttpRequestHelper.getRequestURI());
+				
+				System.out.println(paramMap);
 			resultCount = commonDao.insert(SQLNAMESPACE, "pointMngOpen", paramMap);
 			if (resultCount > 0) {
 				resultMap.put("resultCode", "1");
@@ -66,7 +75,7 @@ public class PointMngService {
 				resultMap.put("resultMsg" , "저장에 실패하였습니다.");
 			}
 		} catch (Exception e) {
-			log.info("saveScoringMng error!");
+			log.error("saveScoringMng error!", e); // 예외 내용을 포함한 로그 출력
 		}
 
 		return resultMap;

@@ -29,7 +29,7 @@
         </div>
 
         <div class="text-center mt-3">
-          <button type="button" class="btn btn-primary btn-sm">성적공개</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btnSubmit" >성적공개</button>
           <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">취소</button>
         </div>
 
@@ -60,9 +60,11 @@ $(function() {
 	
 		
 		const param = pointMngModal.paramItem;
+		
+		console.log("param 상벌점", param);
 		setInputFormat();
 		
-	
+		
 		// 그리드 초기화
 		//pointMngModal.initGrid();
 
@@ -77,26 +79,14 @@ $(function() {
     	pointMngModal.reset();
     });
 	
-	//$("#pointMngModal").find("#btnSubmit").on("click", function() {
-	//	pointMngModal.submitList();
-	//});
-	
-	$(document).on("click", "#btnSubmit", function () {
-	    pointMngModal.submitList();
-	});
-	
-	$(document).on("click", "#btnSubmitObjection", function () {
-		  console.log("사유 ㅋㅋ");
-		  pointMngModal.submitObjection();
-	});
-	
-	
-	$(document).on("click", "#btnSubmitObjection", function () {
-    console.log("처리");
-  	});
 	
 	$("#pointMngModal").find("#btnCancleObjection").on("click", function() {
 		pointMngModal.submitObjection(true); // '취소' 동작임을 알려주는 플래그 전달
+	});
+	
+	$(document).on("click", "#btnSubmit", function () {
+		console.log("처리");
+		pointMngModal.submitObjection();
 	});
 	//---------------------------------------------------
 	// 이벤트 핸들러
@@ -137,7 +127,7 @@ var pointMngModal = {
 		}else if (!fromDate || !fromDate.trim()) {
 			dangerModal.show("확인", "성적 이의신청 종료일자를 입력하세요.");
 			return;
-		}else (fromDate > toDate){
+		}else if (fromDate > toDate){
 			dangerModal.show("확인", "성적 이의신청기간을 올바르게 입력하세요.");
 			return;
 		}

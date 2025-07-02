@@ -59,7 +59,7 @@ public class PointMngController {
 	}
 	
 	@RequestMapping(value = "/assessment/cadet/traininggrade/pointMng/pointMngOpen.do")
-	public @ResponseBody ReturnHashMap pointMngOpen(List<Map<String, Object>> paramMapList) {
+	public @ResponseBody ReturnHashMap pointMngOpen(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
 		// 사용자권한 처리
@@ -70,9 +70,9 @@ public class PointMngController {
 			return resultMap;
 		}
 		
-		//System.out.println(CommonUtil.mapListToString(paramMapList));
+		System.out.println(paramMap);
 		
-		resultMap = PointMngService.pointMngOpen(paramMapList);
+		resultMap = PointMngService.pointMngOpen(paramMap);
 
 		return resultMap;
 	}

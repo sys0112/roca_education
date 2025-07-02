@@ -12,7 +12,7 @@
 </c:set>
 
 <!-- 공개 모달 -->
-<jsp:include page="./popup/objectionTaskManage.jsp" />
+<jsp:include page="./popup/objectionTaskManage2.jsp" />
 
 <div class="page-content gap-2" id="assessmentPointMng"
 	style="padding: 0.25rem 3px 3px 3px">
@@ -184,7 +184,7 @@ $(document).ready(function() {
 	//---------------------------------------------------
 	// 그리드 SelectBox 목록 할당
 	//---------------------------------------------------
-	//assessmentPointMng.gajeomCdList = ${gajeomCdList};
+
 	//---------------------------------------------------
 	// 검색조건 SelectBox 설정
 	//---------------------------------------------------
@@ -289,7 +289,6 @@ $(document).ready(function() {
 	$('#assessmentPointMng').find("#btnInsert").on("click", function() {
 		assessmentPointMng.rowApply01();
 	});
-	btnInsert
 	$('#assessmentPointMng').find("#btnSave02").on("click", function() {
 		assessmentPointMng.dataSave02();
 	});
@@ -966,20 +965,27 @@ var assessmentPointMng = {
 		// 일괄적용 
 		//---------------------------------------------------
 		rowApply01 : function() {
+			
+			var activeRow01 = assessmentPointMng.grid01.activeRow;
+			const item = assessmentPointMng.grid01.data.items[activeRow01]
+			var items = assessmentPointMng.grid01.data.items;
+			
+			console.log(item, "11111111221111111");
 			// 변경사항 반영
 			//assessmentPointMng.grid03.getEditController().commitCurrentEdit();
 			// 변경사항 반영
 			assessmentPointMng.grid01.getEditController().commitCurrentEdit();
-			//var activeRow01 = assessmentPointMng.grid01.activeRow;
-			const item = assessmentPointMng.grid01.data.item[activeRow01]
+			//var item = assessmentPointMng.grid01.activeRow;
+			//const item = assessmentPointMng.grid01.data.item[activeRow01]
 			//var items = assessmentPointMng.grid03.data.items;
 			var selctedIdx = assessmentPointMng.grid01.getSelectedRows();
 			const selectedCount = selctedIdx.length;
 			//const s_balue = $('#assessmentPointMng').find("#s_balue01").val();
 			//const s_balueNM = $('#assessmentPointMng').find("#s_balue01 option:checked").text();
-			if (assessmentPointMng.grid01.data.item.length == 0) {
-				warningModal.show("확인", "조회된 자료가 없습니다.");
-			} else if (selectedCount <= 0) {
+			//if (assessmentPointMng.grid01.data.item.length == 0) {
+			//	warningModal.show("확인", "조회된 자료가 없습니다.");
+			//}
+			if (selectedCount <= 0) {
 				warningModal.show("확인", "선택된 내역이 없습니다.");
 			} else if (!s_jechulGb || s_jechulGb.trim() === ""){
 				warningModal.show("확인", "일괄적용하고자 하는 상벌점 등급을 선택하세요.");
@@ -988,8 +994,8 @@ var assessmentPointMng = {
 				var ajaxOption = {
 						url : contextRoot + "/assessment/cadet/grade/registerTraining/selectBaejeomBiyulList.do",
 						data : {
-							...item,
-							s_balue01			: $('#assessmentPointMng').find("#s_balue01").val()
+							//...item,
+							//s_balue01			: $('#assessmentPointMng').find("#s_balue01").val()
 						},
 						success : assessmentPointMng.rowApply01Callback
 					};
@@ -1137,7 +1143,7 @@ var assessmentPointMng = {
 					    s_gwamokCd:     $('#assessmentPointMng').find("#s_gwamokCd").val(),
 					    s_jungdaeGb:    $('#assessmentPointMng').find("#s_jungdaeGb").val(),
 					    g_type:         'SB'
-				};
+				}; 
 			    console.log(item, "성적공개 아이템 클릭12");
 			 
 			    // 모달 열기
