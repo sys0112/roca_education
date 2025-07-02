@@ -35,5 +35,15 @@ public class ResultSubjectMngService {
 	private CommonDao commonDao;
 
 	private final String SQLNAMESPACE = "commissioned.commissioned.comprehensive.resultSubjectMng.";
+	
+	//
+	public ReturnHashMap selectHangmokCdList(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		
+		List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectHangmokCdList", paramMap);
 
+		resultMap.put("resultList", resultList);
+
+		return resultMap;
+	}
 }

@@ -334,81 +334,66 @@ var commissionedInqueryPeople = {
 	    	}
 		},
 		
-		crossTabData : function(data) {
-		  const resultMap = {};
-		  const resultList = [];
-		  
-		  data.forEach(row => {
-		    const key = row.hakbeon;
-		    if (!resultMap[key]) {
-		      resultMap[key] = {
-		    	nyeondo: row.nyeondo,
-		    	gwajeongGb: row.gwajeongGb,
-		    	chasu: row.chasu,
-		    	daedaeNm: row.daedaeNm,
-		    	daesangYn: row.daesangYn,
-		    	gisu: row.gisu,
-		    	hakbeon: row.hakbeon,
-		    	hakgundanCd: row.hakgundanCd,
-		    	hakgundanNm: row.hakgundanNm,
-		    	kname: row.kname,
-		    	listTitle: row.listTitle,
-		    	pgHangmokCd: row.pgHangmokCd,
-		    	pgHangmokNm: row.pgHangmokNm,
-		    	psDaedae: row.psDaedae,
-		    	sagwanNo: row.sagwanNo,
-		    	sexCd : row.sexCd,
-		    	sexNm: row.sexNm
-		      };
-		    }
-		    const pgHangmokNmKey = "pgHangmokNm_" + row.pgHangmokGb;
-		    const pgHangmokJeomsuKey = "pgHangmokJeomsu_" + row.pgHangmokGb;
-		    // 핵심: pgHangmokNm => pgHangmokJeomsu
-		    if (row.pgHangmokNm) {
-		      resultMap[key][pgHangmokNmKey] = row.pgHangmokNm ?? "";
-		      resultMap[key][pgHangmokJeomsuKey] = row.pgHangmokJeomsu ?? "";
-		    }
-		  });
+		crossTabColumns: function(rawData) {
+			const columnMap = new Map();
 
-		  for (let key in resultMap) {
-		    resultList.push(resultMap[key]);
-		  }
+			rawData.forEach(item => {
+				const colId = item.pgHangmokCd;
+				const colName = item.pgHangmokNm;
 
-		  return resultList;
+				// 이미 정의된 컬럼이면 중복 제거
+				if (!columnMap.has(colId)) {
+					columnMap.set(colId, {
+						id: colId,
+						name: colName,
+						field: colId,  // 컬럼명과 동일하게 필드명 지정
+						minWidth: 100,
+						cssClass: "text-center",
+						resizable: true,
+						sortable: false
+					});
+				}
+			});
+
+			// PG_HANGMOK_CD 기준 정렬
+			return Array.from(columnMap.entries())
+			            .sort(([a], [b]) => a.localeCompare(b))
+			            .map(([, col]) => col);
 		},
-		crossTabColumns : function(rawData) {
-			const dynamicColumns = [];
-		    
-		    if (!rawData || rawData.length === 0) return dynamicColumns;
+		
+		transformDataWithCrossTab: function(rawData) {
+			const grouped = {};
 
-		    // 첫 번째 행에서 컬럼 정보를 추출합니다.
-		    const firstRow = rawData[0];
-		    
-		 	// title 값을 미리 추출
-			const groupTitle = firstRow.title || "";
+			// 먼저 HAKBEON 기준으로 그룹화
+			rawData.forEach((item) => {
+				const key = item.hakbeon;
+				if (!grouped[key]) {
+					grouped[key] = {
+						no: 0,
+						hakbeon: item.hakbeon,
+						sagwanNo: item.sagwanNo,
+						kname: item.kname,
+						gisu: item.gisu,
+						hakgundanNm: item.hakgundanNm,
+						birthDt: item.birthDt,
+						sexNm: item.sexNm,
+						daedaeNm: item.daedaeNm
+					};
+				}
 
-		    Object.keys(firstRow).forEach(key => {
-		        if (key.startsWith("pgHangmokNm_")) {
-		            const index = key.split("_")[1];
-		            const headerName = firstRow[key];
-		            const fieldName = "pgHangmokJeomsu_" + index;
-		            dynamicColumns.push({
-		                id: fieldName,
-		                name: headerName,
-		                field: fieldName,
-		                minWidth: 100,
-		                cssClass: "text-center",
-		                resizable: true,
-		                sortable: false,
-		                columnGroup: groupTitle, 
-		                columnGroupText: groupTitle,
-		                headerColspan: true
-		            });
-		        }
-		    });
+				// 각 항목 항목별 값 할당
+				if (item.pgHangmokCd) {
+					grouped[key][item.pgHangmokCd] = item.daesangYn;
+				}
+			});
 
-		    return dynamicColumns;
+			// 결과 배열로 변환하면서 번호 부여
+			return Object.values(grouped).map((row, idx) => {
+				row.no = idx + 1;
+				return row;
+			});
 		},
+
 		initGridAll : function() {
 			commissionedInqueryPeople.initGrid01();
 			commissionedInqueryPeople.initGrid02();
@@ -500,7 +485,8 @@ var commissionedInqueryPeople = {
 			});
 		},
 		
-		initGrid02 : function() {
+		initGrid02 : function(rawData) {
+			rawData = rawData || [];
 			if (commissionedInqueryPeople.dataView02) commissionedInqueryPeople.dataView02.destroy();
 			if (commissionedInqueryPeople.grid02) commissionedInqueryPeople.grid02.destroy();
 
@@ -513,7 +499,7 @@ var commissionedInqueryPeople = {
 			  	{id: "birthDt"			,name: "생년월일"		,field: "birthDt"			,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false},
 			  	{id: "sexNm"			,name: "성별"			,field: "sexNm"				,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false},
 			  	{id: "daedaeNm"			,name: "교육대"		,field: "daedaeNm"			,minWidth: 100	,cssClass: ""			,resizable: true	,sortable: false},
-			  	
+			  	...commissionedInqueryPeople.crossTabColumns(rawData)
 			];
 
 			// instantiate SlickGrid and SlickDataView
@@ -664,9 +650,11 @@ var commissionedInqueryPeople = {
 		},
 		selectListCallback02 : function(responseData, resultList) {
 			// 그리드 초기화
+			
+			var rawData = commissionedInqueryPeople.transformDataWithCrossTab(resultList);
 			commissionedInqueryPeople.initGrid02();
 			
-			commissionedInqueryPeople.data02 = resultList;
+			commissionedInqueryPeople.data02 = rawData;
 			console.log("commissionedInqueryPeople.data02 : ",commissionedInqueryPeople.data02);
 			// stat, id, No. 설정
 			for (var i = 0; i < commissionedInqueryPeople.data02.length; i++){

@@ -51,6 +51,43 @@ public class ResultSubjectMngController {
 		// 메뉴정보
 		model.addAttribute("menuInfo", CommonUtil.convertMapToJson( paramMap.getMap() ));
 		
+		List<Map<String, Object>> s_hwakjeongYnList = new ArrayList<>();
+
+		Map<String, Object> itemAll = new HashMap<>();
+		itemAll.put("code", "");
+		itemAll.put("name", "전체");
+		s_hwakjeongYnList.add(itemAll);
+
+		Map<String, Object> itemYes = new HashMap<>();
+		itemYes.put("code", "Y");
+		itemYes.put("name", "확정");
+		s_hwakjeongYnList.add(itemYes);
+
+		Map<String, Object> itemNo = new HashMap<>();
+		itemNo.put("code", "N");
+		itemNo.put("name", "미확정자");
+		s_hwakjeongYnList.add(itemNo);
+
+		model.addAttribute("s_hwakjeongYnList", CommonUtil.convertListToJson(s_hwakjeongYnList));
+		
 		return "/commissioned/commissioned/comprehensive/resultSubjectMng";
+	}
+	
+	//
+	@RequestMapping(value ="/commissioned/commissioned/comprehensive/resultSubjectMng/selectHangmokCdList.do")
+	public @ResponseBody ReturnHashMap selectHangmokCdList(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = resultSubjectMngService.selectHangmokCdList(paramMap);
+		
+		return resultMap;
 	}
 }

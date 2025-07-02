@@ -51,7 +51,7 @@
 				<div
 					class="d-flex flex-row align-items-center flex-wrap gap-2 w-100">
 					<div class="col-4 d-flex gap-2">
-						<select class="form-select form-select-sm" name="s_chasu" id="s_chasu" title="임평차수 선택"></select>
+						<select class="form-select form-select-sm" name="s_hunryeonChasu" id="s_hunryeonChasu" title="임평차수 선택"></select>
 					</div>
 					<div class="d-flex flex-row col-4 flex-fill gap-2">
 						<select class="form-select form-select-sm" name="s_pgHangmokCd" id="s_pgHangmokCd" title="평가과목 선택"></select>
@@ -64,9 +64,6 @@
 					id="btnSelect01">
 					<i class="bx bx-search"></i> 조회
 				</button>
-			</div>
-			<div class="d-flex align-items-start">
-				<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnExcel01"><i class="bx bx-spreadsheet"></i>엑셀</button>	
 			</div>
 		</div>
 	</div>
@@ -109,7 +106,7 @@
 					<div class="row align-items-center mb-2">
 						<div class="col-sm-6 d-flex">
 							<div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
-							<div class="ms-1">임관종합쳥가 결과리스트</div>
+							<div class="ms-1">임관종합평가 결과리스트</div>
 						</div>
 						<div class="col-sm-6 text-end">
 							<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnDownload03"><i class="bx bx-plus"></i>양식다운로드</button>
@@ -117,6 +114,36 @@
 							<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnSave03"><i class="bx bx-save"></i>저장</button>		
 						</div>
 						<div class="col-sm text-end" id="rowCnt03">총 0 건</div>
+					</div>
+					<div class="row align-items-center mb-2">
+						<div class="col-sm-6 d-flex">
+							<div class="col-sm-auto">
+								<input type="text" class="form-control form-control-sm text-center" name="s_value" id="s_value" placeholder="합격기준 입력" title="합격기준 입력"
+	       						step="1" min="1" pattern="\d+" oninput="this.value = this.value.replace(/[^0-9]/g, '')" />
+							</div>
+							<div class="col-sm-auto">
+								<select class="form-select form-select-sm" name="s_jechulGb" id="s_jechulGb" title="판정구분 선택"></select>
+							</div>
+							<div class="col-sm-auto">
+								<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnInsert03"><i class="bx bx-search"></i>일괄적용</button>
+							</div>	
+						</div>
+					</div>
+					<div class="row align-items-center mb-2">
+						<div class="col-sm-6 d-flex">
+							<div class="col-sm-auto">
+								<input type="text" class="form-control form-control-sm" name="s_name" id="s_name" placeholder="성명" title="성명">
+							</div>
+							<div class="col-sm-auto">
+								<c:forEach var="item" items="${s_hwakjeongYnList}">
+									<input type="radio" class="form-check-input" name="s_hwakjeongYn" id="s_hwakjeongYn${item.code}" value="${item.code}" />
+									<label class="form-check-label" for="s_hwakjeongYn${item.code}">${item.name}&nbsp;&nbsp;</label>
+								</c:forEach>
+							</div>
+							<div class="col-sm-auto">
+								<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnSelect02"><i class="bx bx-search"></i>조회</button>
+							</div>	
+						</div>
 					</div>
 					<div class="row align-items-center">
 						<div class="col-sm-12" id="commissionedResultSubjectMng-myContainer03">
@@ -160,23 +187,43 @@ $(document).ready(function() {
    		}
 	});
 	
-	// 훈련구분
-    $('#commissionedResultSubjectMng').find('#s_hunryeonGb').setCommonCodeList({
-	     daeCd       : 'EE020'
-	    ,sayongYn	 : 'Y'
-	    ,optionLabel : "교육대 선택"
-    	,callbackFunc : function() {
-	    	// 중대 조회
-		    $('#commissionedResultSubjectMng').find('#s_jungdaeGb').setCommonCodeList({
-		    	daeCd       : 'EE160'
-	    	    ,sayongYn	 : 'Y'
-    	    	,item01      : $('#commissionedResultSubjectMng').find("#s_hunryeonGb").val()
-	    	    ,optionLabel : "중대 선택"
-			});
-   		}
+	// 평가구분
+    $('#commissionedResultSubjectMng').find('#s_pyeonggaGb').setCommonCodeList({
+        daeCd       : 'GC100'
+       ,sayongYn    : 'Y'
+       ,optionLabel : "평가 선택"
 	});
 	
+ 	// 임관대상
+	const options01 = [
+	  { code: '1', name: '대대별' },
+	  { code: '2', name: '학군단별' }
+	];
 	
+	const $select01 = $('#commissionedResultSubjectMng').find('#s_selGb');
+	$select01.empty();
+	
+	options01.forEach(opt => {
+	  $select01.append(new Option(opt.name, opt.code));
+	});
+	
+	// 학군단 셀렉트 박스 설정
+    $('#commissionedResultSubjectMng').find('#s_pgHangmokCd').setCommonCodeList({
+        url  : contextRoot + "/commissioned/commissioned/comprehensive/resultSubjectMng/selectHangmokCdList.do"
+       ,valueField : 'pgHangmokCd'
+       ,labelField : 'pgHangmokNm'
+   	   ,s_year      : $('#commissionedResultSubjectMng').find("#s_year").val()
+       ,s_gwajeongGb: $('#commissionedResultSubjectMng').find("#s_gwajeongGb").val()
+       ,s_chasu: $('#commissionedResultSubjectMng').find("#s_hunryeonChasu").val()
+   	   ,optionLabel : "전체"
+   });
+	
+ 	// 판정구분
+    $('#commissionedResultSubjectMng').find('#s_jechulGb').setCommonCodeList({
+        daeCd       : 'GC110'
+       ,sayongYn    : 'Y'
+       ,optionLabel : "판정 선택"
+	});
 	//---------------------------------------------------
 	// 그리드 SelectBox 목록 할당
 	//---------------------------------------------------
@@ -185,7 +232,7 @@ $(document).ready(function() {
 	//---------------------------------------------------
 	// 전체 그리드 초기화
 	//---------------------------------------------------
-	//assessmentRegisterTask.initGridAll();
+	commissionedResultSubjectMng.initGridAll();
 	
 	//---------------------------------------------------
 	// 이벤트 핸들러
@@ -213,20 +260,25 @@ $(document).ready(function() {
 	        ,optionLabel : "기수 선택"
 		});
 	});
-	// 검색조건: 교육대 변경
-	$('#commissionedResultSubjectMng').find("#s_hunryeonGb").on("change", function(e) {
-		// 중대 select 설정
-	    $('#commissionedResultSubjectMng').find('#s_jungdaeGb').setCommonCodeList({
-	    	daeCd       : 'EE160'
-    	    ,sayongYn	 : 'Y'
-   	    	,item01      : $('#commissionedResultSubjectMng').find("#s_hunryeonGb").val()
-    	    ,optionLabel : "중대 선택"
-		});
+	
+	// 검색조건: 기수 변경
+	$('#commissionedResultSubjectMng').find("#s_hunryeonChasu").on("change", function(e) {
+		// 훈련명 select 설정
+		$('#commissionedResultSubjectMng').find('#s_pgHangmokCd').setCommonCodeList({
+	        url  : contextRoot + "/commissioned/commissioned/comprehensive/resultSubjectMng/selectHangmokCdList.do"
+	       ,valueField : 'pgHangmokCd'
+	       ,labelField : 'pgHangmokNm'
+	   	   ,s_year      : $('#commissionedResultSubjectMng').find("#s_year").val()
+	       ,s_gwajeongGb: $('#commissionedResultSubjectMng').find("#s_gwajeongGb").val()
+	       ,s_chasu: $('#commissionedResultSubjectMng').find("#s_hunryeonChasu").val()
+	   	   ,optionLabel : "전체"
+	   });
 	});
+
 
 });
 
-var commissionedInqueryPeople = {
+var commissionedResultSubjectMng = {
 		menuInfo : null,
 		resizer01 : null,
 		resizer02 : null,
@@ -269,6 +321,90 @@ var commissionedInqueryPeople = {
 			forceFitColumns: true,
 			rowHeight: 30,
 			headerHeight: headerHeight,		// 헤더 높이 (멀티라인 헤더인 경우 headerHeight*2)
+		},
+		
+		initGridAll : function() {
+			commissionedResultSubjectMng.initGrid01();
+			commissionedResultSubjectMng.initGrid02();
+			commissionedResultSubjectMng.initGrid03();
+		},
+		
+		//---------------------------------------------------
+		// grid01, dataView01 초기화 
+		//---------------------------------------------------
+		initGrid01 : function() {
+			if (commissionedResultSubjectMng.dataView01) commissionedResultSubjectMng.dataView01.destroy();
+			if (commissionedResultSubjectMng.grid01) commissionedResultSubjectMng.grid01.destroy();
+			
+			commissionedResultSubjectMng.columns01 = [
+				{id: "no"				,name: "No."		,field: "no"			,maxWidth:  60	,cssClass: "text-center",resizable: false	,sortable: false},
+			  	{id: "pghangmokNm"		,name: "과목명"		,field: "pghangmokNm"	,minWidth:  120	,cssClass: ""				,resizable: true	,sortable: false},
+			  	{id: "daesangInwon"		,name: "최초인원"		,field: "daesangInwon"	,minWidth: 80	,cssClass: "text-center"	,resizable: true	,sortable: false},
+			];
+
+			// instantiate SlickGrid and SlickDataView
+			commissionedResultSubjectMng.dataView01 = new Slick.Data.DataView({ inlineFilters: true });
+			commissionedResultSubjectMng.grid01 = new Slick.Grid("#commissionedResultSubjectMng-myGrid01", commissionedResultSubjectMng.dataView01, commissionedResultSubjectMng.columns01, commissionedResultSubjectMng.options01);
+			commissionedResultSubjectMng.grid01.setSelectionModel(new Slick.RowSelectionModel());
+
+			commissionedResultSubjectMng.resizer01 = new Slick.Plugins.Resizer({
+		    	container: '#commissionedResultSubjectMng-myContainer01', // DOM element selector, can be an ID or a class name
+
+		        // optionally define some padding and dimensions
+		        rightPadding: 0,    // defaults to 0
+		        bottomPadding: 30,  // defaults to 20
+		        minHeight: 180,     // defaults to 180
+		        minWidth: 300,      // defaults to 300
+
+		        // you can also add some max values (none by default)
+		        // maxHeight: 1000
+		        // maxWidth: 2000
+		    }
+		    // the 2nd argument is an object and is optional
+		    // you could pass fixed dimensions, you can pass both height/width or a single dimension (passing both would obviously disable the auto-resize completely)
+		    // for example if we pass only the height (as shown below), it will use a fixed height but will auto-resize only the width
+		    // { height: 300 }
+		  	);
+			
+			commissionedResultSubjectMng.grid01.registerPlugin(commissionedResultSubjectMng.resizer01);
+		  	
+		    
+			//---------------------------------------------------
+			// 그리드 이벤트 처리
+			//---------------------------------------------------
+			commissionedResultSubjectMng.dataView01.onRowsOrCountChanged.subscribe(function (e, args) {
+				commissionedResultSubjectMng.grid01.updateRowCount();
+				commissionedResultSubjectMng.grid01.render();
+				
+			});
+			
+			commissionedResultSubjectMng.dataView01.onRowsChanged.subscribe(function (e, args) {
+				commissionedResultSubjectMng.grid01.invalidateRows(args.rows);
+				commissionedResultSubjectMng.grid01.render();
+			});
+			
+			commissionedResultSubjectMng.grid01.onSort.subscribe(function (e, args) {
+			    sortCol = args.sortCol.field;
+			    
+			 	// using native sort with comparer
+			    commissionedResultSubjectMng.dataView01.sort(comparer, args.sortAsc);
+			});
+			
+
+			commissionedResultSubjectMng.grid01.onCellChange.subscribe(function (e, args) {
+				// 해당 Row의 stat="R" 이면 "U"로 변경
+				if (args.item.stat == "R") commissionedResultSubjectMng.dataView01.items[args.row].stat = "U";
+			});
+			
+			
+			
+			commissionedResultSubjectMng.grid01.onClick.subscribe(function (e, args) {
+			});
+			
+			commissionedResultSubjectMng.grid01.onSelectedRowsChanged.subscribe(function (e, args) {
+				var item = commissionedResultSubjectMng.dataView01.getItem(args.rows[0]);
+
+			});
 		},
 }
 </script>
