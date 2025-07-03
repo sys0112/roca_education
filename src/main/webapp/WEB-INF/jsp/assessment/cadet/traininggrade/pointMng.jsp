@@ -223,7 +223,7 @@ $(document).ready(function() {
 	});
 	
  // 훈련구분
-    $('#assessmentPointMng').find('#s_hunryeonGb').setCommonCodeList({
+    $('#assessmentPointMng').find('#s_jechulGb').setCommonCodeList({
 	     daeCd       : 'AA230'
 	    ,sayongYn	 : 'Y'
 	    ,optionLabel : "상벌점등급 선택"
@@ -286,11 +286,17 @@ $(document).ready(function() {
 	$('#assessmentPointMng').find("#btnOpen").on("click", function() {
 		assessmentPointMng.selectOpen();
 	});
+	$('#assessmentPointMng').find("#btnCreate").on("click", function() {
+		assessmentPointMng.selectCreate();
+	});
 	$('#assessmentPointMng').find("#btnInsert").on("click", function() {
 		assessmentPointMng.rowApply01();
 	});
 	$('#assessmentPointMng').find("#btnSave02").on("click", function() {
 		assessmentPointMng.dataSave02();
+	});
+	$('#assessmentPointMng').find("#btnJechul").on("click", function() {
+		assessmentPointMng.dataJechul();
 	});
 });
 //==================================================
@@ -446,7 +452,7 @@ var assessmentPointMng = {
 			  	{id: "jeomsuB"			,name: "벌점"		,field: "jeomsuB"				,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false  ,columnGroup: "총계"	,columnGroupText: "총계"	,headerColspan: true},
 			  	{id: "jeomsuSum"		,name: "소계" 	,field: "jeomsuSum"				,maxWidth:  40	,cssClass: "text-center",resizable: false	,sortable: false  ,columnGroup: "총계"	,columnGroupText: "총계"	,headerColspan: true},
 			  	{id: "rankNo"			,name: "서열"		,field: "rankNo"				,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false},
-			  	{id: "sayongYn"			,name: ""		,field: "sayongYn"				,minWidth: 120	,cssClass: ""			,resizable: true	,sortable: false  ,editor: Slick.Editors.Checkbox,formatter: Slick.Formatters.Checkbox},
+			  	{id: "sayongYn"			,name: ""		,field: "sayongYn"				,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false  ,editor: Slick.Editors.Checkbox,formatter: Slick.Formatters.Checkbox},
 			  	{id: "hwansanRank"		,name: "등급"		,field: "hwansanRank"			,minWidth: 80	,cssClass: ""			,resizable: true	,sortable: false},
 			  	{id: "hwansanJeomsu"	,name: "최종점수"	,field: "hwansanJeomsu"			,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false},
 			  	{id: "bigo"				,name: "비고"		,field: "bigo"					,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false},
@@ -792,7 +798,7 @@ var assessmentPointMng = {
 				(async function() {
 					try {
 	                    var result = await $.ajax({
-	                    	url : contextRoot + "/assessment/cadet/grade/registerTraining/saveJeomsu.do",
+	                    	url : contextRoot + "/assessment/cadet/traininggrade/pointMng/saveJeomsu.do",
 	                        data : {"dataList": JSON.stringify(data)},
 	                        type : "post",
 	                        dataType : "json"
@@ -808,7 +814,7 @@ var assessmentPointMng = {
 		saveCallback01 : async function(responseData) {
 			var activeRow01 = assessmentPointMng.grid01.activeRow;
 			
-			const item = assessmentPointMng.grid01.data.items[activeRow01]
+			//const item = assessmentPointMng.grid01.data.items[activeRow01]
 			try {
 		        if (responseData.resultCode == "0") {
 		            await alertModal.show("확인", responseData.resultMsg);
@@ -873,11 +879,11 @@ var assessmentPointMng = {
 		dataDeleteCallback01 : async function(responseData) {
 			var activeRow01 = assessmentPointMng.grid01.activeRow;
 			
-			const item = assessmentPointMng.grid01.data.items[activeRow01]
+			//const item = assessmentPointMng.grid01.data.items[activeRow01]
 			try {
 		        if (responseData.resultCode == "0") {
 		            await alertModal.show("확인", responseData.resultMsg);
-		            	await assessmentPointMng.selectList03(item);
+		            	//await assessmentPointMng.selectList03(item);
 		        } else {
 		            await dangerModal.show("확인", responseData.resultMsg);
 		        }
@@ -966,40 +972,50 @@ var assessmentPointMng = {
 		//---------------------------------------------------
 		rowApply01 : function() {
 			
-			var activeRow01 = assessmentPointMng.grid01.activeRow;
-			const item = assessmentPointMng.grid01.data.items[activeRow01]
-			var items = assessmentPointMng.grid01.data.items;
 			
 			console.log(item, "11111111221111111");
 			// 변경사항 반영
 			//assessmentPointMng.grid03.getEditController().commitCurrentEdit();
 			// 변경사항 반영
 			assessmentPointMng.grid01.getEditController().commitCurrentEdit();
-			//var item = assessmentPointMng.grid01.activeRow;
-			//const item = assessmentPointMng.grid01.data.item[activeRow01]
-			//var items = assessmentPointMng.grid03.data.items;
+			var activeRow01 = assessmentPointMng.grid01.activeRow;
+			const item = assessmentPointMng.grid01.data.item[activeRow01]
+			var items = assessmentPointMng.grid01.data.items;
 			var selctedIdx = assessmentPointMng.grid01.getSelectedRows();
 			const selectedCount = selctedIdx.length;
-			//const s_balue = $('#assessmentPointMng').find("#s_balue01").val();
-			//const s_balueNM = $('#assessmentPointMng').find("#s_balue01 option:checked").text();
-			//if (assessmentPointMng.grid01.data.item.length == 0) {
-			//	warningModal.show("확인", "조회된 자료가 없습니다.");
-			//}
+			const s_balue = $('#assessmentPointMng').find("#s_jechulGb").val();
+			const s_balueNM = $('#assessmentPointMng').find("#s_gijun_jeosu").val();
+			if (assessmentPointMng.grid01.data.item.length == 0) {
+				warningModal.show("확인", "조회된 자료가 없습니다.");
+			}
 			if (selectedCount <= 0) {
 				warningModal.show("확인", "선택된 내역이 없습니다.");
-			} else if (!s_jechulGb || s_jechulGb.trim() === ""){
+			} else if (!s_balue || s_balue.trim() === ""){
 				warningModal.show("확인", "일괄적용하고자 하는 상벌점 등급을 선택하세요.");
 			} else {
 				
-				var ajaxOption = {
-						url : contextRoot + "/assessment/cadet/grade/registerTraining/selectBaejeomBiyulList.do",
-						data : {
-							//...item,
-							//s_balue01			: $('#assessmentPointMng').find("#s_balue01").val()
-						},
-						success : assessmentPointMng.rowApply01Callback
-					};
-					ajaxRequest(ajaxOption);
+				const message = "선택하신 " + selectedCount + "건을 일괄 적용하시겠습니까?\n(일괄변경 후 반드시 저장버튼을 클릭하여야합니다)";
+				confirmModal.show("확인", message);
+				$("#confirmModal").find(".confirm").off("click").on("click", function() {
+		        	if (s_balue === "+") {
+		        		vGajeomJeomsu = Math.floor(item.gamjeomJeomsu * 1000) / 1000;
+		        	} else if (s_balue === '-') {
+		        	    vGajeomJeomsu = Math.floor(Math.abs(item.gamjeomJeomsu) * 1000) / 1000 * -1;
+		        	} else {
+		        	    vGajeomJeomsu = 0;
+		        	}
+		        	for (var i = 0; i < selctedIdx.length; i++) {
+						
+						const idx = selctedIdx[i];  // 선택된 인덱스 값
+						if (idx >= 0 && items[idx]) {
+						    items[idx].gajeomCd = s_balue;
+						    items[idx].gajeomJeomsu = vGajeomJeomsu;
+						    items[idx].hwansanJeomsu = rankJeomsu + vGajeomJeomsu;
+						    items[idx].stat = "U"; 
+						    assessmentPointMng.dataView03.updateItem(items[idx].id, items[idx]);
+						}
+					}
+		        });
 		        
 			}
 			
@@ -1009,11 +1025,10 @@ var assessmentPointMng = {
 			console.log("1111111111111111");
 			var activeRow01 = assessmentPointMng.grid01.activeRow;
 			const item = assessmentPointMng.grid01.data.items[activeRow01]
-			var items = assessmentPointMng.grid03.data.items;
-			var selctedIdx = assessmentPointMng.grid03.getSelectedRows();
+			var items = assessmentPointMng.grid01.data.items;
+			var selctedIdx = assessmentPointMng.grid01.getSelectedRows();
 			const selectedCount = selctedIdx.length;
 			//const s_balue = $('#assessmentPointMng').find("#s_balue01").val();
-			const baejeom = item.baejeom;
 			const vRankJeomsu = (baejeom * resultList[0].baejeomBiyul) / 100;
 			var vRankHwansan = s_balue;
 			var vJeomsuChk = vRankJeomsu;
@@ -1044,13 +1059,11 @@ var assessmentPointMng = {
 		
 		rowApply02 : function() {
 			// 변경사항 반영
-			assessmentPointMng.grid03.getEditController().commitCurrentEdit();
-			// 변경사항 반영
 			assessmentPointMng.grid01.getEditController().commitCurrentEdit();
 			var activeRow01 = assessmentPointMng.grid01.activeRow;
 			const item = assessmentPointMng.grid01.data.items[activeRow01]
-			var items = assessmentPointMng.grid03.data.items;
-			var selctedIdx = assessmentPointMng.grid03.getSelectedRows();
+			var items = assessmentPointMng.grid01.data.items;
+			var selctedIdx = assessmentPointMng.grid01.getSelectedRows();
 			const selectedCount = selctedIdx.length;
 			const s_balue = $('#assessmentPointMng').find("#s_balue02").val();
 			const s_balueNM = $('#assessmentPointMng').find("#s_balue02 option:checked").text();
@@ -1155,6 +1168,64 @@ var assessmentPointMng = {
 			        $('#pointMngModal').modal('show'); // 강제 show
 			    }, 100);
 			    
+		},
+		
+		
+		
+		//---------------------------------------------------
+		// 성적집계
+		//---------------------------------------------------
+		selectCreate: function () {
+			 
+				 var item = {
+					    s_year:         $('#assessmentPointMng').find("#s_year").val(),
+					    s_gwajeongGb:   $('#assessmentPointMng').find("#s_gwajeongGb").val(),
+					    s_hunryeonChasu:$('#assessmentPointMng').find("#s_hunryeonChasu").val(),
+					    s_gwamokCd:     $('#assessmentPointMng').find("#s_gwamokCd").val(),
+					    s_jungdaeGb:    $('#assessmentPointMng').find("#s_jungdaeGb").val(),
+				}; 
+			    console.log(item, "성적공개 아이템 클릭12");
+			 	
+			    var ajaxOption = {
+						url : contextRoot + "/assessment/cadet/traininggrade/pointMng/fnJipgye.do",
+						data : {...item,
+							adminYn			: "${LoginUserVO.assessmentAdminYn}",
+							userId			: "${LoginUserVO.userId}",},
+						success : assessmentPointMng.selectCreateCallback03
+					};
+					ajaxRequest(ajaxOption);
+		},    
+		
+		selectCreateCallback03 : function(responseData, resultList) {
+			
+		},
+		
+		
+		//---------------------------------------------------
+		// 평가실 제출
+		//---------------------------------------------------
+		dataJechul: function () {
+			
+				 var item = {
+					    s_year:         $('#assessmentPointMng').find("#s_year").val(),
+					    s_gwajeongGb:   $('#assessmentPointMng').find("#s_gwajeongGb").val(),
+					    s_hunryeonChasu:$('#assessmentPointMng').find("#s_hunryeonChasu").val(),
+					    s_gwamokCd:     $('#assessmentPointMng').find("#s_gwamokCd").val(),
+					    s_jungdaeGb:    $('#assessmentPointMng').find("#s_jungdaeGb").val(),
+				}; 
+
+			    var ajaxOption = {
+						url : contextRoot + "/assessment/cadet/traininggrade/pointMng/dataJechul.do",
+						data : {...item,
+							adminYn			: "${LoginUserVO.assessmentAdminYn}",
+							userId			: "${LoginUserVO.userId}",},
+						success : assessmentPointMng.dataJechulCallback03
+					};
+					ajaxRequest(ajaxOption);
+		},    
+		
+		dataJechulCallback03 : function(responseData, resultList) {
+			
 		},
 		//---------------------------------------------------
 		// 공개

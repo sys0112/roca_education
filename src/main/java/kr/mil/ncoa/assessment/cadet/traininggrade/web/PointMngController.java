@@ -76,5 +76,61 @@ public class PointMngController {
 
 		return resultMap;
 	}
+	
+	@RequestMapping(value ="/assessment/cadet/traininggrade/pointMng/saveJeomsu.do")
+	public @ResponseBody ReturnHashMap saveJeomsu(List<Map<String, Object>> paramMapList) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		for(Map<String, Object> paramMap : paramMapList) {
+		    System.out.println("paramMap : " + paramMap);
+		}
+
+		resultMap = PointMngService.saveJeomsu(paramMapList);
+
+		return resultMap;
+	}
+	
+	@RequestMapping(value ="/assessment/cadet/traininggrade/pointMng/fnJipgye.do")
+	public @ResponseBody ReturnHashMap fnJipgye(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		
+		resultMap = PointMngService.fnJipgye(paramMap);
+		
+		return resultMap;
+	}
+	
+	@RequestMapping(value ="/assessment/cadet/traininggrade/pointMng/dataJechul.do")
+	public @ResponseBody ReturnHashMap dataJechul(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		
+		resultMap = PointMngService.dataJechul(paramMap);
+		
+		return resultMap;
+	}
 
 }

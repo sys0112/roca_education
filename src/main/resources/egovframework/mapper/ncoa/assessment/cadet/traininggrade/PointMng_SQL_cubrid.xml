@@ -102,7 +102,256 @@
 		   and HR.JUNGDAE_CD = #{s_jungdaeGb}
 		   ;
 	</insert>	
+	
+		<!-- 평가과목별 과제 저장 -->
+	<update id="saveJeomsu" parameterType="map">
+		<foreach collection="dataList" item="item" separator=" ">
+			<if test='item.stat == "U"'>
+				 update AA_SANGBEOL_JIPGYE_M
+				   set UPDATE_ID = #{item.updateId}
+				   	  ,UPDATE_DT = SYSTIMESTAMP
+				   	  ,UPDATE_PG = #{item.updatePg}
+				   	  ,UPDATE_IP = #{item.updateIp}
+				   	  ,HWANSAN_RANK = #{item.hwansanRank}
+				   	  ,HWANSAN_JEOMSU = #{item.hwansanJeomsu}
+				 where 1 = 1
+				  	 and NYEONDO = #{item.nyeondo}
+					 and GWAJEONG_GB = #{item.gwajeongGb}
+					 and CHASU = #{item.chasu}
+					 and HAKBEON = #{item.hakbeon}
+				  ;
+			</if>
+		</foreach>
+	</update>
+	
+	<delete id="deleteJipgye" parameterType="map">
+			delete from AA_SANGBEOL_JIPGYE_M A
+			 where 1 = 1
+			   and NYEONDO = #{s_year}
+			   and GWAJEONG_GB = #{s_gwajeongGb}
+			   and CHASU = #{s_hunryeonChasu}
+			   and exists (select *
+			   				 from AA_HUNRYEON_DAESANG_M Z
+			   				where Z.NYEONDO = A.NYEONDO
+			   				  and Z.GWAJEONG_GB = A.GWAJEONG_GB
+			   				  and Z.CHASU = A.CHASU
+			   				  and Z.HAKBEON = A.HAKBEON
+			   				  and Z.JUNGDAE_CD = #{s_jungdaeGb})
+			   ;
 		
+			delete from AA_SANGBEOL_JUGYE_M A
+			 where 1 = 1
+			   and NYEONDO = #{s_year}
+			   and GWAJEONG_GB = #{s_gwajeongGb}
+			   and CHASU = #{s_hunryeonChasu}
+			   and exists (select *
+			   				 from AA_HUNRYEON_DAESANG_M Z
+			   				where Z.NYEONDO = A.NYEONDO
+			   				  and Z.GWAJEONG_GB = A.GWAJEONG_GB
+			   				  and Z.CHASU = A.CHASU
+			   				  and Z.HAKBEON = A.HAKBEON
+			   				  and Z.JUNGDAE_CD = #{s_jungdaeGb})
+			   ;
+	</delete>
+	
+	<insert id="fnJipgye" parameterType="map">
+			insert into AA_SANGBEOL_JUGYE_M
+			(
+				NYEONDO, GWAJEONG_GB, CHASU,
+				HAKBEON, JUCHA,
+				UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
+				INPUT_ID, INPUT_DT,
+				JEOMSU_S, JEOMSU_B, JEOMSU_SUM
+			)
+			select A.NYEONDO, A.GWAJEONG_GB, A.CHASU,
+			       A.HAKBEON, A.JUCHA,
+			       #{inputId}, SYSTIMESTAMP, #{updatePg}, #{updateIp},
+			   	   #{inputId}, SYSTIMESTAMP,
+			       sum(A.S_JEOMSU) as S_JEOMSU,
+			       sum(A.B_JEOMSU) as B_JEOMSU,
+			       sum(A.S_JEOMSU) - sum(A.B_JEOMSU)
+			  from (select A.NYEONDO
+			              ,A.GWAJEONG_GB
+			              ,A.CHASU
+			              ,A.HAKBEON
+			              ,(select JUCHA
+			                  from AA_SANGBEOL_JUCHA_M Z
+			                 where Z.NYEONDO = A.NYEONDO
+			                   and Z.GWAJEONG_GB = A.GWAJEONG_GB
+			                   and Z.CHASU = A.CHASU
+			                   and A.SANGBEOL_DT between Z.START_DT and Z.END_DT) as JUCHA
+			              ,decode(B.SANGBEOL_GB, '1', A.SANGBEOL_JEOMSU, 0) as S_JEOMSU
+			              ,decode(B.SANGBEOL_GB, '2', A.SANGBEOL_JEOMSU * -1, 0) as B_JEOMSU
+			          from DC_SANGBEOL_M A left outer join DC_SANGBEOL_C B on A.SANGBEOL_CD = B.SANGBEOL_CD
+			         where 1 = 1
+			           and A.NYEONDO = #{s_year}
+			  		   and A.GWAJEONG_GB = #{s_gwajeongGb}
+			   		   and A.CHASU = #{s_hunryeonChasu}
+					   and exists (select *
+					   				 from AA_HUNRYEON_DAESANG_M Z
+					   				where Z.NYEONDO = A.NYEONDO
+					   				  and Z.GWAJEONG_GB = A.GWAJEONG_GB
+					   				  and Z.CHASU = A.CHASU
+					   				  and Z.HAKBEON = A.HAKBEON
+					   				  and Z.JUNGDAE_CD = #{s_jungdaeGb}
+									  and nvl(Z.IPGYO_YN, 'N') = 'Y'
+									  and Z.IPGYO_SANGTAE in ('10', '99'))
+					) A
+			   where 1 = 1
+			group by A.NYEONDO, A.GWAJEONG_GB, A.CHASU, A.HAKBEON, A.JUCHA
+			;
+		
+			insert into AA_SANGBEOL_JUGYE_M
+			(
+				NYEONDO, GWAJEONG_GB, CHASU,
+				HAKBEON, JUCHA,
+				UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
+				INPUT_ID, INPUT_DT,
+				JEOMSU_S, JEOMSU_B, JEOMSU_SUM
+			)
+			select NYEONDO, GWAJEONG_GB, CHASU, HAKBEON,
+				   (select min(JUCHA)
+		              from AA_SANGBEOL_JUCHA_M Z
+		             where Z.NYEONDO = A.NYEONDO
+		               and Z.GWAJEONG_GB = A.GWAJEONG_GB
+		               and Z.CHASU = A.CHASU) as JUCHA,
+			       #{inputId}, SYSTIMESTAMP, #{updatePg}, #{updateIp},
+			   	   #{inputId}, SYSTIMESTAMP,
+				   0, 0, 0
+			  from AA_HUNRYEON_DAESANG_M A
+		     where 1 = 1
+		       and A.NYEONDO = #{s_year}
+	  		   and A.GWAJEONG_GB = #{s_gwajeongGb}
+	   		   and A.CHASU = #{s_hunryeonChasu}
+		       and A.JUNGDAE_CD = #{s_jungdaeGb}
+			   and nvl(A.IPGYO_YN, 'N') = 'Y'
+			   and A.IPGYO_SANGTAE in ('10', '99')
+		       and not exists (select *
+		       					 from AA_SANGBEOL_JUGYE_M Z
+		       					where Z.NYEONDO = A.NYEONDO
+		       					  and Z.GWAJEONG_GB = A.GWAJEONG_GB
+		       					  and Z.CHASU = A.CHASU
+		       					  and Z.HAKBEON = A.HAKBEON)
+			;
+		
+			insert into AA_SANGBEOL_JIPGYE_M
+			(
+				NYEONDO, GWAJEONG_GB, CHASU, HAKBEON,
+				UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
+				INPUT_ID, INPUT_DT,
+				JEOMSU_S, JEOMSU_B, JEOMSU_SUM, HWANSAN_JEOMSU,
+				RANK_NO
+			)
+			select NYEONDO, GWAJEONG_GB, CHASU, HAKBEON,
+			       #{inputId}, SYSTIMESTAMP, #{updatePg}, #{updateIp},
+			   	   #{inputId}, SYSTIMESTAMP,
+				   JEOMSU_S, JEOMSU_B, JEOMSU_SUM,
+				   case when SANGBEOL_TYPE = '1' then
+				   			   <![CDATA[
+							   case when (BAEJEOM * SANGBEOL_GIBON / 100) + (JEOMSU_SUM * SANGBEOL_OVER / 100) > BAEJEOM then BAEJEOM
+							   		when (BAEJEOM * SANGBEOL_GIBON / 100) + (JEOMSU_SUM * SANGBEOL_OVER / 100) < 0 then 0
+							   		else (BAEJEOM * SANGBEOL_GIBON / 100) + (JEOMSU_SUM * SANGBEOL_OVER / 100)
+							   end
+							   ]]>
+				   		else 0
+				   end,
+				   case when SANGBEOL_TYPE = '1' then ''
+				   		else DENSE_RANK() OVER(order by JEOMSU_SUM desc, JEOMSU_S desc, JEOMSU_B)
+				   end
+			  from (select NYEONDO, GWAJEONG_GB, CHASU, HAKBEON,
+						   sum(JEOMSU_S) as JEOMSU_S,
+						   sum(JEOMSU_B) as JEOMSU_B,
+						   sum(JEOMSU_SUM) as JEOMSU_SUM
+					  from AA_SANGBEOL_JUGYE_M A
+				     where 1 = 1
+				       and A.NYEONDO = #{s_year}
+			  		   and A.GWAJEONG_GB = #{s_gwajeongGb}
+			   		   and A.CHASU = #{s_hunryeonChasu}
+					   and exists (select *
+					   				 from AA_HUNRYEON_DAESANG_M Z
+					   				where Z.NYEONDO = A.NYEONDO
+					   				  and Z.GWAJEONG_GB = A.GWAJEONG_GB
+					   				  and Z.CHASU = A.CHASU
+					   				  and Z.HAKBEON = A.HAKBEON
+					   				  and Z.JUNGDAE_CD = #{s_jungdaeGb}
+									  and nvl(Z.IPGYO_YN, 'N') = 'Y'
+									  and Z.IPGYO_SANGTAE in ('10', '99'))
+					group by NYEONDO, GWAJEONG_GB, CHASU, HAKBEON) A,
+			  	   (select BAEJEOM, SANGBEOL_GIBON, SANGBEOL_OVER, SANGBEOL_TYPE
+					  from AA_GAESEOLGWAMOK_M
+					 where 1 = 1
+			           and NYEONDO = #{s_year}
+			  		   and GWAJEONG_GB = #{s_gwajeongGb}
+			   		   and CHASU = #{s_hunryeonChasu}
+			           and GWAMOK_CD = #{s_gwamokCd}) B
+			 where 1 = 1;
+	
+	</insert>
+	
+	<update id="fnJipgyeUpdate" parameterType="map">
+			update AA_SANGBEOL_JIPGYE_M M
+			   set (HWAKIN_YN,
+				    HWAKIN_DT,
+				    GS_START_DT,
+				    GS_END_DT) = (select HWAKIN_YN, HWAKIN_DT, GS_START_DT, GS_END_DT
+				    				from AA_SANGBEOL_GONGGAE_M Z
+				    			   where Z.NYEONDO = M.NYEONDO
+				    			     and Z.GWAJEONG_GB = M.GWAJEONG_GB
+				    			     and Z.CHASU = M.CHASU
+				    			     and Z.HAKBEON = M.HAKBEON)
+			 where 1 = 1
+			   and M.NYEONDO = #{s_year}
+	  		   and M.GWAJEONG_GB = #{s_gwajeongGb}
+	   		   and M.CHASU = #{s_hunryeonChasu}
+			   and exists (select *
+			   				 from AA_HUNRYEON_DAESANG_M Z
+			   				where Z.NYEONDO = M.NYEONDO
+			   				  and Z.GWAJEONG_GB = M.GWAJEONG_GB
+			   				  and Z.CHASU = M.CHASU
+			   				  and Z.HAKBEON = M.HAKBEON
+			   				  and Z.JUNGDAE_CD = #{s_jungdaeGb}
+							  and nvl(Z.IPGYO_YN, 'N') = 'Y'
+							  and Z.IPGYO_SANGTAE in ('10', '99'))
+			  ;
+	</update>
+		
+	<update id="dataJechul" parameterType="map">
+			
+			update AA_SEONGJEOK_GONGGAE_M
+			   set UPDATE_ID = #{inputId}
+			      ,UPDATE_DT = SYSTIMESTAMP
+			      ,UPDATE_PG = #{updatePg}
+			      ,UPDATE_IP = #{updateIp}
+			      ,HWAKJEONG_YN = 'Y'
+			      ,HWAKJEONG_DT = SYSTIMESTAMP
+			 where 1 = 1
+			   and NYEONDO = #{s_year}
+	  		   and GWAJEONG_GB = #{s_gwajeongGb}
+	   		   and CHASU = #{s_hunryeonChasu}
+	           and GWAMOK_CD = #{s_gwamokCd}
+			   and JUNGDAE_CD = #{s_jungdaeGb}
+			   ;
+		
+			update AA_SANGBEOL_JIPGYE_M A
+			   set HWAKJEONG_DT = SYSTIMESTAMP,
+			   	   HWAKJEONG_YN = 'Y',
+			   	   UPDATE_ID = #{inputId},
+			   	   UPDATE_DT = SYSTIMESTAMP,
+			   	   UPDATE_PG = #{updatePg},
+			   	   UPDATE_IP = #{updateIp}
+			 where A.NYEONDO = #{s_year}
+	  		   and A.GWAJEONG_GB = #{s_gwajeongGb}
+	   		   and A.CHASU = #{s_hunryeonChasu}
+			   and A.HAKBEON in (SELECT HAKBEON
+			   					   FROM AA_HUNRYEON_DAESANG_M HR
+			   					  where HR.NYEONDO = #{s_year}
+						  		    and HR.GWAJEONG_GB = #{s_gwajeongGb}
+						   		    and HR.CHASU = #{s_hunryeonChasu}
+			   					    and HR.IPGYO_YN = 'Y'
+			   					    and HR.IPGYO_SANGTAE in ('10', '99')
+								    and HR.JUNGDAE_CD = #{s_jungdaeGb})
+				;
+	</update>
 
 	
 

@@ -119,8 +119,8 @@ var pointMngModal = {
 		const param = pointMngModal.paramItem;
 	    
 	 // ✅ 입력값이 없을 경우 경고 모달 띄우기
-	    const fromDate = $('#pointMngModal').find("#fromDate").val();
-	    const toDate = $('#pointMngModal').find("#toDate").val();
+	    const fromDate = $('#pointMngModal').find("#fromDate").val().replace(/-/g, '');
+		const toDate = $('#pointMngModal').find("#toDate").val().replace(/-/g, '');
 		if (!fromDate || !fromDate.trim()) {
 			dangerModal.show("확인", "성적 이의신청 시작일자를 입력하세요.");
 			return;
