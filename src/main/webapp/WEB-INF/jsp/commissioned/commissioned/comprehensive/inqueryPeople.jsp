@@ -336,11 +336,11 @@ var commissionedInqueryPeople = {
 		
 		crossTabColumns: function(rawData) {
 			const columnMap = new Map();
-
+			
 			rawData.forEach(item => {
 				const colId = item.pgHangmokCd;
 				const colName = item.pgHangmokNm;
-
+				const listTitle = item.listTitle;
 				// 이미 정의된 컬럼이면 중복 제거
 				if (!columnMap.has(colId)) {
 					columnMap.set(colId, {
@@ -350,7 +350,10 @@ var commissionedInqueryPeople = {
 						minWidth: 100,
 						cssClass: "text-center",
 						resizable: true,
-						sortable: false
+						sortable: false,
+						columnGroup: listTitle,
+						columnGroupText: listTitle,
+						headerColspan: true
 					});
 				}
 			});
@@ -530,7 +533,7 @@ var commissionedInqueryPeople = {
 			
 		    
 		    // 헤더 grouping 함수 있는 경우 실행
-		    //if (assessmentRegisterChecklist.createHeaderRow02) assessmentRegisterChecklist.createHeaderRow02();	    
+		    if (commissionedInqueryPeople.createHeaderRow01) commissionedInqueryPeople.createHeaderRow01();	    
 			// 페이징 처리
 		    commissionedInqueryPeople.pagination01 = new tui.Pagination('#commissionedInqueryPeople-pagination01', {
 		        totalItems: 0,
@@ -582,6 +585,12 @@ var commissionedInqueryPeople = {
 				var item = commissionedInqueryPeople.dataView02.getItem(args.rows[0]);
 				
 				
+			});
+			// 헤더 grouping 관련 다시 그리기
+			commissionedInqueryPeople.grid02.onRendered.subscribe(function (e, args) {
+				setTimeout(function() {
+					commissionedInqueryPeople.createHeaderRow01();
+				}, 10);
 			});
 		},
 		
@@ -652,7 +661,7 @@ var commissionedInqueryPeople = {
 			// 그리드 초기화
 			
 			var rawData = commissionedInqueryPeople.transformDataWithCrossTab(resultList);
-			commissionedInqueryPeople.initGrid02();
+			commissionedInqueryPeople.initGrid02(resultList);
 			
 			commissionedInqueryPeople.data02 = rawData;
 			console.log("commissionedInqueryPeople.data02 : ",commissionedInqueryPeople.data02);
@@ -672,6 +681,18 @@ var commissionedInqueryPeople = {
 			
 			// 첫번째 Row 선택
 			commissionedInqueryPeople.grid02.setActiveCell(0, 0);
+		},
+		//---------------------------------------------------
+		// Excel 저장
+		//---------------------------------------------------
+		excel01 : function() {
+			if (commissionedInqueryPeople.grid02.data.items.length == 0) {
+				warningModal.show("확인", "저장할 데이터가 없습니다.");
+			} else {
+							
+				exportExcelForGrid("평가과목별 과제목록", commissionedInqueryPeople.grid02.getColumns(), commissionedInqueryPeople.dataView02.getItems(), commissionedInqueryPeople.menuInfo);
+			
+			}
 		},
 }
 </script>
