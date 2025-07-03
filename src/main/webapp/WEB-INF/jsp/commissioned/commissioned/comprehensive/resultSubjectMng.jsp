@@ -92,6 +92,7 @@
 							<div class="ms-1" id="TITLE"></div>
 							<div class="col-sm text-end">(더블클릭하세요)</div>
 						</div>
+						<div class="ms-1"><span id="GWAMOK_NM">${GWAMOK_NM}</span></div>
 						<div class="col-sm-6 text-end">
 							<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnJechul02"><i class="bx bx-plus"></i>확정</button>
 							<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnCancel02"><i class="bx bx-minus"></i>확정취소</button>
@@ -274,6 +275,14 @@ $(document).ready(function() {
 	   	   ,optionLabel : "전체"
 	   });
 	});
+	
+	$('#commissionedResultSubjectMng').find('#s_selGb').on("change", function() {
+		const selectedOption = $(this).find("option:selected").text(); // name(label)
+		const titleText = selectedOption + ' 평가대상';
+		$('#commissionedResultSubjectMng').find('#TITLE').text(titleText);
+		// 컬럼명 다시 설정 및 그리드 재초기화
+		commissionedInqueryPeople.initGrid02();
+	});
 
 
 });
@@ -405,6 +414,167 @@ var commissionedResultSubjectMng = {
 				var item = commissionedResultSubjectMng.dataView01.getItem(args.rows[0]);
 
 			});
+		},
+		
+		initGrid02 : function() {
+			if (commissionedResultSubjectMng.dataView02) commissionedResultSubjectMng.dataView02.destroy();
+			if (commissionedResultSubjectMng.grid02) commissionedResultSubjectMng.grid02.destroy();
+	
+			// s_selGb 값에 따라 컬럼명 설정
+			let selGbVal = $('#commissionedResultSubjectMng').find('#s_selGb').val();
+			let columnName = (selGbVal === '1') ? '대대' : (selGbVal === '2') ? '학군단' : '';
+			
+			commissionedResultSubjectMng.columns02 = [
+				{id: "daedaeNm"		,name: columnName	,field: "daedaeNm"		,maxWidth:  80	,cssClass: ""				,resizable: true	,sortable: false},
+				{id: "daesangInwon"	,name: "평가대상인원"	,field: "daesangInwon"	,minWidth: 60	,cssClass: "text-center"	,resizable: true	,sortable: false},
+			  	{id: "hapInwon"		,name: "합격"			,field: "hapInwon"		,minWidth:  60	,cssClass: "text-center"	,resizable: true	,sortable: false},
+			  	{id: "bulInwon"		,name: "불합격"		,field: "bulInwon"		,minWidth: 100	,cssClass: ""				,resizable: true	,sortable: false},
+			  	{id: "miInwon"		,name: "미평가"		,field: "miInwon"		,minWidth:  60	,cssClass: "text-center"	,resizable: true	,sortable: false},
+			  	{id: "nonInwon"		,name: "미입력"		,field: "nonInwon"		,minWidth:  60	,cssClass: ""			,resizable: true	,sortable: false},
+			  	{id: "pgBiyul"		,name: "평가율(%)"	,field: "pgBiyul"		,minWidth:  60	,cssClass: "text-center"	,resizable: true	,sortable: false},
+			  	{id: "psBiyul"		,name: "합격율(%)"	,field: "psBiyul"		,minWidth:  60	,cssClass: ""			,resizable: true	,sortable: false},
+			];
+
+			// instantiate SlickGrid and SlickDataView
+			commissionedResultSubjectMng.dataView02 = new Slick.Data.DataView({ inlineFilters: true });
+			commissionedResultSubjectMng.grid02 = new Slick.Grid("#commissionedResultSubjectMng-myGrid02", commissionedResultSubjectMng.dataView02, commissionedResultSubjectMng.columns02, commissionedResultSubjectMng.options02);
+			commissionedResultSubjectMng.grid02.setSelectionModel(new Slick.RowSelectionModel());
+
+			commissionedResultSubjectMng.resizer02 = new Slick.Plugins.Resizer({
+			 	container: '#commissionedResultSubjectMng-myContainer02', // DOM element selector, can be an ID or a class name
+			
+			     // optionally define some padding and dimensions
+			     rightPadding: 0,    // defaults to 0
+			     bottomPadding: 30,  // defaults to 20
+			     minHeight: 100,     // defaults to 180
+			     minWidth: 300,      // defaults to 300
+			
+			     // you can also add some max values (none by default)
+			     // maxHeight: 1000
+			     // maxWidth: 2000
+			 }
+			 // the 2nd argument is an object and is optional
+			 // you could pass fixed dimensions, you can pass both height/width or a single dimension (passing both would obviously disable the auto-resize completely)
+			 // for example if we pass only the height (as shown below), it will use a fixed height but will auto-resize only the width
+			 // { height: 300 }
+			);
+			commissionedResultSubjectMng.grid02.registerPlugin(commissionedResultSubjectMng.resizer02);
+			
+			// 총 건수 초기화
+		    $('#commissionedResultSubjectMng').find('#rowCnt02').text("총 0 건");	    
+
+			//---------------------------------------------------
+			// 그리드 이벤트 처리
+			//---------------------------------------------------
+			commissionedResultSubjectMng.dataView02.onRowsOrCountChanged.subscribe(function (e, args) {
+				commissionedResultSubjectMng.grid02.updateRowCount();
+				commissionedResultSubjectMng.grid02.render();
+				
+				// 총 건수 표시
+				$('#commissionedResultSubjectMng').find('#rowCnt02').text("총 " + args.itemCount + " 건");
+			});
+			
+			commissionedResultSubjectMng.dataView02.onRowsChanged.subscribe(function (e, args) {
+				commissionedResultSubjectMng.grid02.invalidateRows(args.rows);
+				commissionedResultSubjectMng.grid02.render();
+			});
+			
+			commissionedResultSubjectMng.grid02.onSort.subscribe(function (e, args) {
+			    sortCol = args.sortCol.field;
+			    
+			 	// using native sort with comparer
+			    commissionedResultSubjectMng.dataView02.sort(comparer, args.sortAsc);
+			});
+
+			commissionedResultSubjectMng.grid02.onCellChange.subscribe(function (e, args) {
+				// 해당 Row의 stat="R" 이면 "U"로 변경
+				if (args.item.stat == "R") commissionedResultSubjectMng.dataView02.items[args.row].stat = "U";
+			});
+			
+			commissionedResultSubjectMng.grid02.onSelectedRowsChanged.subscribe(function (e, args) {
+				var item = commissionedResultSubjectMng.dataView02.getItem(args.rows[0]);
+			});
+		},
+		
+		//---------------------------------------------------
+		// grid03, dataView03 초기화 
+		//---------------------------------------------------
+		initGrid03 : function() {
+			if (commissionedResultSubjectMng.dataView03) commissionedResultSubjectMng.dataView03.destroy();
+			if (commissionedResultSubjectMng.grid03) commissionedResultSubjectMng.grid03.destroy();
+
+			commissionedResultSubjectMng.columns03 = [
+			  	{id: "no"			,name: "No."		,field: "no"			,maxWidth:  40	,cssClass: "text-center",resizable: false	,sortable: false},
+			  	{id: "gyobeon"	,name: "*평가구분"		,field: "gyobeon"	,minWidth:  80	,cssClass: "text-center",resizable: true	,sortable: false},
+			  	{id: "hakgundanNm"		,name: "시작일자"		,field: "hakgundanNm"		,minWidth: 100	,cssClass: ""			,resizable: true	,sortable: false},
+			  	{id: "sagwanNo"		,name: "종료일자"		,field: "sagwanNo"			,minWidth:  60	,cssClass: "text-center",resizable: true	,sortable: false},
+			  	{id: "kname"	,name: "평가계획"		,field: "kname"	,minWidth:  60	,cssClass: "text-center",resizable: true	,sortable: false},
+			  	{id: "bigo"			,name: "비고"			,field: "bigo"			,minWidth: 200	,cssClass: ""			,resizable: true	,sortable: false	,editor: Slick.Editors.Text},
+			];
+
+			// instantiate SlickGrid and SlickDataView
+			commissionedResultSubjectMng.dataView03 = new Slick.Data.DataView({ inlineFilters: true });
+			commissionedResultSubjectMng.grid03 = new Slick.Grid("#commissionedResultSubjectMng-myGrid03", commissionedResultSubjectMng.dataView03, commissionedResultSubjectMng.columns03, commissionedResultSubjectMng.options03);
+			commissionedResultSubjectMng.grid03.setSelectionModel(new Slick.RowSelectionModel());
+
+			commissionedResultSubjectMng.resizer03 = new Slick.Plugins.Resizer({
+			 	container: '#commissionedResultSubjectMng-myContainer03', // DOM element selector, can be an ID or a class name
+			
+			     // optionally define some padding and dimensions
+			     rightPadding: 0,    // defaults to 0
+			     bottomPadding: 30,  // defaults to 20
+			     minHeight: 180,     // defaults to 180
+			     minWidth: 300,      // defaults to 300
+			
+			     // you can also add some max values (none by default)
+			     // maxHeight: 1000
+			     // maxWidth: 2000
+			 }
+			 // the 2nd argument is an object and is optional
+			 // you could pass fixed dimensions, you can pass both height/width or a single dimension (passing both would obviously disable the auto-resize completely)
+			 // for example if we pass only the height (as shown below), it will use a fixed height but will auto-resize only the width
+			 // { height: 300 }
+			);
+			commissionedResultSubjectMng.grid03.registerPlugin(commissionedPlanMng.resizer03);
+			
+			// 총 건수 초기화
+		    $('#commissionedResultSubjectMng').find('#rowCnt03').text("총 0 건");
+		    
+		    // 헤더 grouping 함수 있는 경우 실행
+		    //if (commissionedResultSubjectMng.createHeaderRow01) commissionedResultSubjectMng.createHeaderRow01();	    
+
+			//---------------------------------------------------
+			// 그리드 이벤트 처리
+			//---------------------------------------------------
+			commissionedResultSubjectMng.dataView03.onRowsOrCountChanged.subscribe(function (e, args) {
+				commissionedResultSubjectMng.grid03.updateRowCount();
+				commissionedResultSubjectMng.grid03.render();
+				
+				// 총 건수 표시
+				$('#commissionedResultSubjectMng').find('#rowCnt03').text("총 " + args.itemCount + " 건");
+			});
+			
+			commissionedResultSubjectMng.dataView03.onRowsChanged.subscribe(function (e, args) {
+				commissionedResultSubjectMng.grid03.invalidateRows(args.rows);
+				commissionedResultSubjectMng.grid03.render();
+			});
+			
+			commissionedResultSubjectMng.grid03.onSort.subscribe(function (e, args) {
+			    sortCol = args.sortCol.field;
+			    
+			 	// using native sort with comparer
+			    commissionedResultSubjectMng.dataView03.sort(comparer, args.sortAsc);
+			});
+
+			commissionedResultSubjectMng.grid03.onCellChange.subscribe(function (e, args) {
+				// 해당 Row의 stat="R" 이면 "U"로 변경
+				if (args.item.stat == "R") commissionedResultSubjectMng.dataView03.items[args.row].stat = "U";
+			});
+			
+			commissionedResultSubjectMng.grid03.onSelectedRowsChanged.subscribe(function (e, args) {
+				var item = commissionedResultSubjectMng.dataView03.getItem(args.rows[0]);
+			});
+			
 		},
 }
 </script>
