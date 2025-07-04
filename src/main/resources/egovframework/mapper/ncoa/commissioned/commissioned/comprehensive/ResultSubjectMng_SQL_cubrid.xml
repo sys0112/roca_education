@@ -20,4 +20,259 @@
 			and A.CHASU = #{s_chasu}
 		</if>
 	</select>
+	
+	<!-- 대대,학군단별 리스트 가져오기 -->
+	<select id="selectSubjectList" parameterType="map" resultType="egovMap">
+		select A.NYEONDO
+		      ,A.GWAJEONG_GB
+		      ,A.CHASU
+		      ,A.PG_HANGMOK_CD
+		      ,(select case when sum(decode(Z.HWAKJEONG_YN, 'Y', 1, 0)) <![CDATA[ > ]]> 0 and sum(decode(Z.HWAKJEONG_YN, 'N', 1, 0)) <![CDATA[ <= ]]> 0 then ''
+		       				when sum(decode(Z.HWAKJEONG_YN, 'Y', 1, 0)) <![CDATA[ > ]]> 0 and sum(decode(Z.HWAKJEONG_YN, 'N', 1, 0)) <![CDATA[ > ]]> 0 then 'N'
+		       				else ''
+		       		   end
+		          from GC_IP_GWAMOK_RST_M Z
+		         where Z.NYEONDO = A.NYEONDO
+		           and Z.GWAJEONG_GB = A.GWAJEONG_GB
+		           and Z.CHASU = A.CHASU
+		           and Z.PG_HANGMOK_CD = A.PG_HANGMOK_CD
+		       <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_pyeonggaGb)">
+				   and Z.PYEONGGA_GB = #{s_pyeonggaGb}
+			   </if>
+		           ) as HWAKJEONG_CHK
+		      ,B.PG_HANGMOK_NM ||
+		       (select case when sum(decode(Z.HWAKJEONG_YN, 'Y', 1, 0)) <![CDATA[ > ]]> 0 and sum(decode(Z.HWAKJEONG_YN, 'N', 1, 0)) <![CDATA[ <= ]]> 0 then '(확정)'
+		       				when sum(decode(Z.HWAKJEONG_YN, 'Y', 1, 0)) <![CDATA[ > ]]> 0 and sum(decode(Z.HWAKJEONG_YN, 'N', 1, 0)) <![CDATA[ > ]]> 0 then '(부분확정)'
+		       				else ''
+		       		   end
+		          from GC_IP_GWAMOK_RST_M Z
+		         where Z.NYEONDO = A.NYEONDO
+		           and Z.GWAJEONG_GB = A.GWAJEONG_GB
+		           and Z.CHASU = A.CHASU
+		           and Z.PG_HANGMOK_CD = A.PG_HANGMOK_CD
+		       <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_pyeonggaGb)">
+				   and Z.PYEONGGA_GB = #{s_pyeonggaGb}
+			   </if>
+		           ) as PG_HANGMOK_NM
+		      ,A.GIBON_YN
+		      ,A.BIGO
+		      ,'0001' as PG_GWAJE_CD
+		      ,(select count(*)
+		          from GC_IP_DAESANG_M Z
+		         where Z.NYEONDO = A.NYEONDO
+		           and Z.GWAJEONG_GB = A.GWAJEONG_GB
+		           and Z.CHASU = A.CHASU
+		           and Z.PG_HANGMOK_CD = A.PG_HANGMOK_CD
+		           and Z.DAESANG_YN = 'Y'
+		           and Z.HWAKJEONG_YN = 'Y') as DAESANG_INWON
+		      ,(select distinct HUNRYEON_NYEONDO || HUNRYEON_GWAJEONG || HUNRYEON_CHASU
+		          from GC_IP_DAESANG_M Z
+		         where Z.NYEONDO = A.NYEONDO
+		           and Z.GWAJEONG_GB = A.GWAJEONG_GB
+		           and Z.CHASU = A.CHASU
+		           and Z.PG_HANGMOK_CD = A.PG_HANGMOK_CD) as HUNRYEON_CHASU
+		  from GC_IP_GWAMOK_M A
+		      ,GC_GWAMOK_C B
+		 where 1 = 1
+		   and A.PG_HANGMOK_CD = B.PG_HANGMOK_CD
+		    <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
+				and A.NYEONDO = #{s_year}
+			</if>
+			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+				and A.GWAJEONG_GB = #{s_gwajeongGb}
+			</if>
+			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_chasu)">
+				and A.CHASU = #{s_chasu}
+			</if>
+			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_pgHangmokCd)">
+				and B.PG_HANGMOK_CD = #{s_pgHangmokCd}
+			</if>
+			order by A.PG_HANGMOK_CD
+	</select>
+	
+	<!-- 과목별 교육생 리스트 가져오기 -->
+	<select id="selectPyeonggaList" parameterType="map" resultType="egovMap">
+		select A.PS_DAEDAE
+		      ,A.DAEDAE_NM
+		      ,B.DAESANG_INWON
+		      ,B.HAP_INWON
+		      ,B.BUL_INWON
+		      ,B.MI_INWON
+		      ,B.NON_INWON
+		      ,B.HJ_INWON
+		      ,round((B.PG_INWON - B.MI_INWON) / B.DAESANG_INWON * 100, 1) as PG_BIYUL
+		      ,case when B.PG_INWON > 0 then round(B.HAP_INWON / B.PG_INWON * 100, 1) else 0 end as PS_BIYUL
+		  from (select A.PS_DAEDAE
+		              ,C.DAEDAE_NM
+		              ,count(distinct A.HAKBEON) as DAESANG_INWON
+		          from GC_IP_DAESANG_M A
+		              ,AA_DAEDAE_V C
+		         where 1 = 1
+		           and A.HUNRYEON_NYEONDO = C.NYEONDO
+		           and A.HUNRYEON_GWAJEONG = C.GWAJEONG_GB
+		           and A.HUNRYEON_CHASU = C.CHASU
+		           and A.PS_DAEDAE = C.DAEDAE_CD
+		           and A.NYEONDO = #{nyeondo}
+		           and A.GWAJEONG_GB = #{gwajeongGb}
+		           and A.CHASU = #{chasu}
+		           and A.PG_HANGMOK_CD = #{pgHangmokCd}
+		           and A.DAESANG_YN = 'Y'
+		           and A.HWAKJEONG_YN = 'Y'
+		           and #{s_selGb} = '1'
+		      group by A.PS_DAEDAE, C.DAEDAE_NM
+		      union all
+		        select B.HAKGUNDAN_CD
+		              ,D.HAKGUNDAN_NM
+		              ,count(distinct A.HAKBEON) as DAESANG_INWON
+		          from GC_IP_DAESANG_M A
+		              ,DC_HAKJEOK_M B
+		              ,RA_HAKGUNDAN_M D
+		         where 1 = 1
+		           and A.HAKBEON = B.HAKBEON
+		           and B.HAKGUNDAN_CD = D.HAKGUNDAN_CD
+		           and A.NYEONDO = #{nyeondo}
+		           and A.GWAJEONG_GB = #{gwajeongGb}
+		           and A.CHASU = #{chasu}
+		           and A.PG_HANGMOK_CD = #{pgHangmokCd}
+		           and A.DAESANG_YN = 'Y'
+		           and A.HWAKJEONG_YN = 'Y'
+		           and #{s_selGb} = '2'
+		      group by B.HAKGUNDAN_CD
+		              ,D.HAKGUNDAN_NM) A
+		  ,(select   B.PS_DAEDAE
+		  			,count(*) as DAESANG_INWON
+		            ,sum(decode(A.PANJEONG_GB, 'Y', 1, 0)) + 0.0 as HAP_INWON
+		            ,sum(decode(A.PANJEONG_GB, 'N', 1, 'X', 1, 0)) + 0.0 as BUL_INWON
+		            ,sum(decode(A.PANJEONG_GB, 'X', 1, 0)) + 0.0 as MI_INWON
+		            ,sum(decode(A.PANJEONG_GB, '', 1, 0)) + 0.0 as NON_INWON
+		            ,sum(decode(A.PANJEONG_GB, '', 0, 1)) + 0.0 as PG_INWON
+		            ,sum(decode(A.HWAKJEONG_YN, 'Y', 1, 0)) as HJ_INWON
+		        from GC_IP_GWAMOK_RST_M A
+		            ,GC_IP_DAESANG_M B
+		       where 1 = 1
+		         and A.NYEONDO = B.NYEONDO
+		         and A.GWAJEONG_GB = B.GWAJEONG_GB
+		         and A.CHASU = B.CHASU
+		         and A.HAKBEON = B.HAKBEON
+		         and A.PG_HANGMOK_CD = B.PG_HANGMOK_CD
+		         and A.NYEONDO = #{nyeondo}
+	             and A.GWAJEONG_GB = #{gwajeongGb}
+	             and A.CHASU = #{chasu}
+	             and A.PG_HANGMOK_CD = #{pgHangmokCd}
+	         <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_pyeonggaGb)">
+				 and A.PYEONGGA_GB = #{s_pyeonggaGb}
+			 </if>
+		         and B.DAESANG_YN = 'Y'
+		         and B.HWAKJEONG_YN = 'Y'
+		         and #{s_selGb} = '1'
+		    group by B.PS_DAEDAE
+		    union all
+		    select   C.HAKGUNDAN_CD
+		  			,count(*) as DAESANG_INWON
+		            ,sum(decode(A.PANJEONG_GB, 'Y', 1, 0)) + 0.0 as HAP_INWON
+		            ,sum(decode(A.PANJEONG_GB, 'N', 1, 'X', 1, 0)) + 0.0 as BUL_INWON
+		            ,sum(decode(A.PANJEONG_GB, 'X', 1, 0)) + 0.0 as MI_INWON
+		            ,sum(decode(A.PANJEONG_GB, '', 1, 0)) + 0.0 as NON_INWON
+		            ,sum(decode(A.PANJEONG_GB, '', 0, 1)) + 0.0 as PG_INWON
+		            ,sum(decode(A.HWAKJEONG_YN, 'Y', 1, 0)) as HJ_INWON
+		        from GC_IP_GWAMOK_RST_M A
+		            ,GC_IP_DAESANG_M B
+		            ,DC_HAKJEOK_M C
+		       where 1 = 1
+		         and A.NYEONDO = B.NYEONDO
+		         and A.GWAJEONG_GB = B.GWAJEONG_GB
+		         and A.CHASU = B.CHASU
+		         and A.HAKBEON = B.HAKBEON
+		         and A.PG_HANGMOK_CD = B.PG_HANGMOK_CD
+		         and A.HAKBEON = C.HAKBEON
+		         and A.NYEONDO = #{nyeondo}
+	             and A.GWAJEONG_GB = #{gwajeongGb}
+	             and A.CHASU = #{chasu}
+	             and A.PG_HANGMOK_CD = #{pgHangmokCd}
+		     <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_pyeonggaGb)">
+				 and A.PYEONGGA_GB = #{s_pyeonggaGb}
+			 </if>
+		         and B.DAESANG_YN = 'Y'
+		         and B.HWAKJEONG_YN = 'Y'
+		         and #{s_selGb} = '2'
+		    group by C.HAKGUNDAN_CD) B
+		 where 1 = 1
+		   and A.PS_DAEDAE = B.PS_DAEDAE
+		order by A.PS_DAEDAE
+	</select>
+	
+	<select id="selectPyeonggaResultList" parameterType="map" resultType="egovMap">
+		select A.NYEONDO
+		      ,A.GWAJEONG_GB
+		      ,A.CHASU
+		      ,A.HAKBEON
+		      ,A.PG_HANGMOK_CD
+		      ,B.PG_GWAJE_CD
+		      ,B.PYEONGGA_GB
+		      ,B.PANJEONG_GB
+		      ,B.BIGO
+		      ,B.JEOMSU
+		      ,C.SAGWAN_NO
+		      ,C.KNAME
+		      ,C.GISU
+		      ,C.SEX_CD
+		      ,(select CODE_NM
+		          from CS_COMMON_C Z
+		         where Z.DAE_CD = 'CS180'
+		           and Z.SO_CD = C.SEX_CD) as SEX_NM
+		      ,C.HAKGUNDAN_CD
+		      ,H.HAKGUNDAN_NM
+		      ,C.BIRTH_DT
+		      ,TRUNC(MONTHS_BETWEEN(SYSDATE, TO_DATE(C.BIRTH_DT, 'YYYYMMDD')) / 12, 0) as AGE
+		      ,case when B.PG_HANGMOK_CD is not null then '*' else '+' end as INPUT_GB
+		      ,B.HWAKJEONG_YN
+		      ,HR.GYOBEON
+		  from GC_IP_DAESANG_M A
+		      ,(select NYEONDO
+		              ,GWAJEONG_GB
+		              ,CHASU
+		              ,HAKBEON
+		              ,PYEONGGA_GB
+		              ,PG_HANGMOK_CD
+		              ,PG_GWAJE_CD
+		              ,PANJEONG_GB
+		              ,BIGO
+		              ,JEOMSU
+		              ,HWAKJEONG_YN
+		          from GC_IP_GWAMOK_RST_M
+		         where 1 = 1
+		           and NYEONDO = #{nyeondo}
+	               and GWAJEONG_GB = #{gwajeongGb}
+	               and CHASU = #{chasu}
+	               and PG_HANGMOK_CD = #{pgHangmokCd}
+	               and PG_HANGMOK_CD = #{pgGwajeCd}
+	           <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_pyeonggaGb)">
+				   and A.PYEONGGA_GB = #{s_pyeonggaGb}
+			   </if>
+		           ) B
+		      ,DC_HAKJEOK_M C
+		      ,RA_HAKGUNDAN_M H
+		      ,AA_HUNRYEON_DAESANG_M HR
+		 where 1 = 1
+		   and A.HUNRYEON_NYEONDO = HR.NYEONDO
+		   and A.HUNRYEON_GWAJEONG = HR.GWAJEONG_GB
+		   and A.HUNRYEON_CHASU = HR.CHASU
+		   and A.HAKBEON = HR.HAKBEON
+		   and A.NYEONDO = B.NYEONDO
+		   and A.GWAJEONG_GB = B.GWAJEONG_GB
+		   and A.CHASU = B.CHASU
+		   and A.HAKBEON = B.HAKBEON
+		   and A.PG_HANGMOK_CD = B.PG_HANGMOK_CD
+		   and A.HAKBEON = C.HAKBEON
+		   and C.HAKGUNDAN_CD = H.HAKGUNDAN_CD(+)
+		   and A.HAKBEON = C.HAKBEON
+	       and A.NYEONDO = #{nyeondo}
+           and A.GWAJEONG_GB = #{gwajeongGb}
+           and A.CHASU = #{chasu}
+           and A.PG_HANGMOK_CD = #{pgHangmokCd}
+		   and decode(#{s_selGb}, '1', A.PS_DAEDAE, C.HAKGUNDAN_CD) = #{psDaedae}
+		   and A.DAESANG_YN = 'Y'
+		   and A.HWAKJEONG_YN = 'Y'
+		order by A.PS_DAEDAE, TO_NUMBER(HR.GYOBEON), C.HAKGUNDAN_CD, C.KNAME
+	</select>
 </mapper>

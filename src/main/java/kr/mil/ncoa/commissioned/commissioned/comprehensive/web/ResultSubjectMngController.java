@@ -35,6 +35,7 @@ public class ResultSubjectMngController {
 	private ResultSubjectMngService resultSubjectMngService;
 	
 	//평가과목 관리 화면
+	@SuppressWarnings("unchecked")
 	@RequestMapping(value = {"/commissioned/commissioned/comprehensive/resultSubjectMng.do"})
 	public String inqueryPeople(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
 
@@ -48,7 +49,7 @@ public class ResultSubjectMngController {
 		// 메뉴 접속로그 저장
 		commonService.insertLogMenu(paramMap);
 
-		// 메뉴정보
+		// 메뉴정보 
 		model.addAttribute("menuInfo", CommonUtil.convertMapToJson( paramMap.getMap() ));
 		
 		List<Map<String, Object>> s_hwakjeongYnList = new ArrayList<>();
@@ -70,6 +71,14 @@ public class ResultSubjectMngController {
 
 		model.addAttribute("s_hwakjeongYnList", CommonUtil.convertListToJson(s_hwakjeongYnList));
 		
+		// 판정방법  리스트 가져오기(AA210)
+	    paramMap.put("daeCd", "GC110");
+	    paramMap.put("sayongYn", "Y");
+	    ReturnHashMap panjeongGbMap = commonService.selectCommonCodeList(paramMap);
+	    if (panjeongGbMap != null && panjeongGbMap.containsKey("resultList")) {
+	        model.addAttribute("panjeongGbList", CommonUtil.convertListToJson((List<Map<String, Object>>) panjeongGbMap.get("resultList")));
+	    }
+		
 		return "/commissioned/commissioned/comprehensive/resultSubjectMng";
 	}
 	
@@ -88,6 +97,56 @@ public class ResultSubjectMngController {
 		
 		resultMap = resultSubjectMngService.selectHangmokCdList(paramMap);
 		
+		return resultMap;
+	}
+	
+	// 대대,학군단별 리스트 가져오기 
+	@RequestMapping(value ="/commissioned/commissioned/comprehensive/resultSubjectMng/selectSubjectList.do")
+	public @ResponseBody ReturnHashMap selectSubjectList(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = resultSubjectMngService.selectSubjectList(paramMap);
+		return resultMap;
+	}
+	
+	@RequestMapping(value ="/commissioned/commissioned/comprehensive/resultSubjectMng/selectPyeonggaList.do")
+	public @ResponseBody ReturnHashMap selectPyeonggaList(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = resultSubjectMngService.selectPyeonggaList(paramMap);
+		return resultMap;
+	}
+	
+	// 
+	@RequestMapping(value ="/commissioned/commissioned/comprehensive/resultSubjectMng/selectPyeonggaResultList.do")
+	public @ResponseBody ReturnHashMap selectPyeonggaResultList(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = resultSubjectMngService.selectPyeonggaResultList(paramMap);
 		return resultMap;
 	}
 }

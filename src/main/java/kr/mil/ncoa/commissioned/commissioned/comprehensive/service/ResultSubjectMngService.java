@@ -46,4 +46,36 @@ public class ResultSubjectMngService {
 
 		return resultMap;
 	}
+	
+	// 대대,학군단별 리스트 가져오기 
+	public ReturnHashMap selectSubjectList(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		
+		List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectSubjectList", paramMap);
+
+		resultMap.put("resultList", resultList);
+
+		return resultMap;
+	}
+	
+	// 과목별 교육생 리스트 가져오기 
+	public ReturnHashMap selectPyeonggaList(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		
+		List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectPyeonggaList", paramMap);
+
+		resultMap.put("resultList", resultList);
+
+		return resultMap;
+	}
+	
+	public ReturnHashMap selectPyeonggaResultList(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		
+		List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectPyeonggaResultList", paramMap);
+
+		resultMap.put("resultList", resultList);
+
+		return resultMap;
+	}
 }
