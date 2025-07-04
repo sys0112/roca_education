@@ -292,7 +292,7 @@ $(document).ready(function() {
 	$('#assessmentPointMng').find("#btnInsert").on("click", function() {
 		assessmentPointMng.rowApply01();
 	});
-	$('#assessmentPointMng').find("#btnSave02").on("click", function() {
+	$('#assessmentPointMng').find("#btnSave").on("click", function() {
 		assessmentPointMng.dataSave02();
 	});
 	$('#assessmentPointMng').find("#btnJechul").on("click", function() {
@@ -784,11 +784,11 @@ var assessmentPointMng = {
 		//---------------------------------------------------
 		dataSave02 : function() {
 			// 변경사항 반영
-			assessmentPointMng.grid03.getEditController().commitCurrentEdit();
-			var data = [];
-			if (!assessmentPointMng.checkValid01(data)) return;
+			assessmentPointMng.grid01.getEditController().commitCurrentEdit();
+			var data01 = [];
+			if (!assessmentPointMng.checkValid01(data01)) return;
 			
-			if (data.length == 0) {
+			if (data01.length == 0) {
 				warningModal.show("확인", "저장할 데이터가 없습니다.");
 				return;
 			}
@@ -799,7 +799,7 @@ var assessmentPointMng = {
 					try {
 	                    var result = await $.ajax({
 	                    	url : contextRoot + "/assessment/cadet/traininggrade/pointMng/saveJeomsu.do",
-	                        data : {"dataList": JSON.stringify(data)},
+	                        data : {"dataList": JSON.stringify(data01)},
 	                        type : "post",
 	                        dataType : "json"
 	                    });
@@ -896,24 +896,24 @@ var assessmentPointMng = {
 		//---------------------------------------------------
 		// 데이터 유효성 체크
 		//---------------------------------------------------
-		checkValid01 : function(data) {
-			var items = assessmentPointMng.grid03.data.items;
+		checkValid01 : function(data01) {
+			var items = assessmentPointMng.grid01.data.items;
 
 			for (var i = 0; i < items.length; i++) {
-				assessmentPointMng.grid03.scrollRowIntoView(items.length - 1);
-				assessmentPointMng.grid03.setActiveCell(items.length - 1, 0);
+				assessmentPointMng.grid01.scrollRowIntoView(items.length - 1);
+				assessmentPointMng.grid01.setActiveCell(items.length - 1, 0);
 				
 				if (items[i].stat == "C" || items[i].stat == "U") {
 					
 					// 담당구분
-					if (items[i].rankCd == null || items[i].rankCd === "") {
-						warningModal.show("확인", "평가점수를 입력하세요.");
-						assessmentPointMng.grid03.scrollRowIntoView(i);
-						assessmentPointMng.grid03.setActiveCell(i, 1);
-						return false;
-					}
+					//if (items[i].rankCd == null || items[i].rankCd === "") {
+					warningModal.show("확인", "평가점수를 입력하세요.");
+					assessmentPointMng.grid01.scrollRowIntoView(i);
+					assessmentPointMng.grid01.setActiveCell(i, 1);
+					//return false;
+					//}
 					
-					data.push(items[i]);
+					data01.push(items[i]);
 				}
 			}
 			
@@ -973,46 +973,49 @@ var assessmentPointMng = {
 		rowApply01 : function() {
 			
 			
-			console.log(item, "11111111221111111");
+			//console.log(item, "11111111221111111");
 			// 변경사항 반영
 			//assessmentPointMng.grid03.getEditController().commitCurrentEdit();
 			// 변경사항 반영
 			assessmentPointMng.grid01.getEditController().commitCurrentEdit();
 			var activeRow01 = assessmentPointMng.grid01.activeRow;
-			const item = assessmentPointMng.grid01.data.item[activeRow01]
+			console.log("11111111221111111");
+			const item = assessmentPointMng.grid01.data.items[activeRow01]
+			console.log("11111111221111111");
 			var items = assessmentPointMng.grid01.data.items;
+			console.log("11111111221111111");
 			var selctedIdx = assessmentPointMng.grid01.getSelectedRows();
 			const selectedCount = selctedIdx.length;
+			console.log("idx xxx", selectedCount);
 			const s_balue = $('#assessmentPointMng').find("#s_jechulGb").val();
 			const s_balueNM = $('#assessmentPointMng').find("#s_gijun_jeosu").val();
-			if (assessmentPointMng.grid01.data.item.length == 0) {
+			if (assessmentPointMng.grid01.data.items.length == 0) {
 				warningModal.show("확인", "조회된 자료가 없습니다.");
 			}
 			if (selectedCount <= 0) {
 				warningModal.show("확인", "선택된 내역이 없습니다.");
-			} else if (!s_balue || s_balue.trim() === ""){
-				warningModal.show("확인", "일괄적용하고자 하는 상벌점 등급을 선택하세요.");
 			} else {
 				
 				const message = "선택하신 " + selectedCount + "건을 일괄 적용하시겠습니까?\n(일괄변경 후 반드시 저장버튼을 클릭하여야합니다)";
 				confirmModal.show("확인", message);
 				$("#confirmModal").find(".confirm").off("click").on("click", function() {
 		        	if (s_balue === "+") {
-		        		vGajeomJeomsu = Math.floor(item.gamjeomJeomsu * 1000) / 1000;
+		        		vGajeomJeomsu = Math.floor(item.hwansanJeomsu * 1000) / 1000;
 		        	} else if (s_balue === '-') {
-		        	    vGajeomJeomsu = Math.floor(Math.abs(item.gamjeomJeomsu) * 1000) / 1000 * -1;
+		        	    vGajeomJeomsu = Math.floor(Math.abs(item.hwansanJeomsu) * 1000) / 1000 * -1;
 		        	} else {
 		        	    vGajeomJeomsu = 0;
 		        	}
 		        	for (var i = 0; i < selctedIdx.length; i++) {
 						
 						const idx = selctedIdx[i];  // 선택된 인덱스 값
+						
+						console.log("idx xxx", idx);
 						if (idx >= 0 && items[idx]) {
-						    items[idx].gajeomCd = s_balue;
-						    items[idx].gajeomJeomsu = vGajeomJeomsu;
-						    items[idx].hwansanJeomsu = rankJeomsu + vGajeomJeomsu;
+						    items[idx].hwansanJeomsu = s_balueNM;
+						    items[idx].hwansanRank = s_balue;
 						    items[idx].stat = "U"; 
-						    assessmentPointMng.dataView03.updateItem(items[idx].id, items[idx]);
+						    assessmentPointMng.dataView01.updateItem(items[idx].id, items[idx]);
 						}
 					}
 		        });
@@ -1198,6 +1201,25 @@ var assessmentPointMng = {
 		
 		selectCreateCallback03 : function(responseData, resultList) {
 			
+		},
+		
+		s_btnSearchGwamok : function() {
+			// 과목 입력값 있으면 과목검색창 조회조건 설정
+			if ($('#assessmentPointMng').find('#s_gwamokCd').val().trim() != "") {
+				$("#searchSubjectModal").find("#s_gwamokNm").val($('#assessmentPointMng').find('#s_gwamokCd').val().trim());
+			}
+			
+			// 사용자검색 모달 열기
+			openModalPopup("searchSubjectModal");
+			
+			$("#searchSubjectModal").find(".confirm").off("click").on("click", function() {
+				if (!searchSubjectModal.setReturnItem()) return;
+				
+				$('#assessmentPointMng').find('#s_gwamokCd').val(searchSubjectModal.returnItem.gwamokCd);
+				$('#assessmentPointMng').find('#s_gwamokNm').val(searchSubjectModal.returnItem.gwamokNm);
+				
+				closeModalPopup("searchSubjectModal");
+			});
 		},
 		
 		

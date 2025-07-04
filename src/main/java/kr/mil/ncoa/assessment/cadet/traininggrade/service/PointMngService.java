@@ -46,6 +46,8 @@ public class PointMngService {
 		int resultCount = 0;
 
 		try {
+			
+			System.out.println(paramMapList);
 			for (int i = 0; i < paramMapList.size(); i++) {
 				// 사용자 IP
 				paramMapList.get(i).put("updateIp", EgovHttpRequestHelper.getRequestIp());

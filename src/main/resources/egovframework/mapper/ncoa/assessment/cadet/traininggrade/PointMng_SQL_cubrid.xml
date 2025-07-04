@@ -112,7 +112,6 @@
 				   	  ,UPDATE_DT = SYSTIMESTAMP
 				   	  ,UPDATE_PG = #{item.updatePg}
 				   	  ,UPDATE_IP = #{item.updateIp}
-				   	  ,HWANSAN_RANK = #{item.hwansanRank}
 				   	  ,HWANSAN_JEOMSU = #{item.hwansanJeomsu}
 				 where 1 = 1
 				  	 and NYEONDO = #{item.nyeondo}
@@ -317,7 +316,7 @@
 		
 	<update id="dataJechul" parameterType="map">
 			
-			update AA_SEONGJEOK_GONGGAE_M
+			<!--  update AA_SEONGJEOK_GONGGAE_M
 			   set UPDATE_ID = #{inputId}
 			      ,UPDATE_DT = SYSTIMESTAMP
 			      ,UPDATE_PG = #{updatePg}
@@ -330,8 +329,8 @@
 	   		   and CHASU = #{s_hunryeonChasu}
 	           and GWAMOK_CD = #{s_gwamokCd}
 			   and JUNGDAE_CD = #{s_jungdaeGb}
-			   ;
-		
+			   ;	-->
+			   
 			update AA_SANGBEOL_JIPGYE_M A
 			   set HWAKJEONG_DT = SYSTIMESTAMP,
 			   	   HWAKJEONG_YN = 'Y',
