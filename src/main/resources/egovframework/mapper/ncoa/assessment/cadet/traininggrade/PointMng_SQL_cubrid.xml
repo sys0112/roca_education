@@ -235,13 +235,13 @@
 		
 			insert into AA_SANGBEOL_JIPGYE_M
 			(
-				NYEONDO, GWAJEONG_GB, CHASU, HAKBEON,
+				NYEONDO, GWAJEONG_GB, CHASU, HAKBEON, JUNGDAE_CD,
 				UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
 				INPUT_ID, INPUT_DT,
 				JEOMSU_S, JEOMSU_B, JEOMSU_SUM, HWANSAN_JEOMSU,
 				RANK_NO
 			)
-			select NYEONDO, GWAJEONG_GB, CHASU, HAKBEON,
+			select NYEONDO, GWAJEONG_GB, CHASU, HAKBEON, JUNGDAE_CD,
 			       #{inputId}, SYSTIMESTAMP, #{updatePg}, #{updateIp},
 			   	   #{inputId}, SYSTIMESTAMP,
 				   JEOMSU_S, JEOMSU_B, JEOMSU_SUM,
@@ -276,7 +276,7 @@
 									  and nvl(Z.IPGYO_YN, 'N') = 'Y'
 									  and Z.IPGYO_SANGTAE in ('10', '99'))
 					group by NYEONDO, GWAJEONG_GB, CHASU, HAKBEON) A,
-			  	   (select BAEJEOM, SANGBEOL_GIBON, SANGBEOL_OVER, SANGBEOL_TYPE
+			  	   (select BAEJEOM, SANGBEOL_GIBON, SANGBEOL_OVER, SANGBEOL_TYPE, JUNGDAE_CD
 					  from AA_GAESEOLGWAMOK_M
 					 where 1 = 1
 			           and NYEONDO = #{s_year}
@@ -351,6 +351,71 @@
 								    and HR.JUNGDAE_CD = #{s_jungdaeGb})
 				;
 	</update>
+	
+	<delete id="cancelDelete" parameterType="map">
+		delete from DC_SANGBEOL_EDIT_M A
+		 where A.NYEONDO = #{s_year}
+		   and A.GWAJEONG_GB = #{s_gwajeongGb}
+		   and A.CHASU = #{s_hunryeonChasu}
+		   and A.EDIT_TYPE = 'J'
+		   and A.HAKBEON in (select HAKBEON
+		   					   from AA_HUNRYEON_DAESANG_M HR
+		   					  where HR.NYEONDO = #{s_year}
+		   					    and HR.GWAJEONG_GB = #{s_gwajeongGb}
+		   					    and HR.CHASU = #{s_hunryeonChasu}
+							    and HR.JUNGDAE_CD = #{s_jungdaeGb})
+			;
+	
+		delete from AA_JEONGJEONG_M A
+		 where 1 = 1
+	       and A.NYEONDO = #{s_year}
+	       and A.GWAJEONG_GB = #{s_gwajeongGb}
+	       and A.CHASU = #{s_hunryeonChasu}
+	       and A.HAKBEON in (select HAKBEON
+	       					   from AA_HUNRYEON_DAESANG_M
+	       					  where 1 = 1
+						        and NYEONDO = #{s_year}
+						        and GWAJEONG_GB = #{s_gwajeongGb}
+						        and CHASU = #{s_hunryeonChasu}
+						        and JUNGDAE_CD = #{s_jungdaeGb})
+	       and A.GWAMOK_CD = #{s_gwamokCd}
+	       ;
+	
+		delete from AA_SANGBEOL_GONGGAE_M A
+		 where A.NYEONDO = #{s_year}
+		   and A.GWAJEONG_GB = #{s_gwajeongGb}
+		   and A.CHASU =  #{s_hunryeonChasu}
+		   and A.HAKBEON in (select HAKBEON
+		   					   from AA_HUNRYEON_DAESANG_M HR
+		   					  where HR.NYEONDO = #{s_year}
+		   					    and HR.GWAJEONG_GB = #{s_gwajeongGb}
+		   					    and HR.CHASU = #{s_hunryeonChasu}
+		   					    and HR.IPGYO_YN = 'Y'
+		   					    and HR.IPGYO_SANGTAE in ('10', '99')
+							    and HR.JUNGDAE_CD = #{s_jungdaeGb})
+			;
+	</delete>
+
+	<update id="cancelUpdate" parameterType="map">
+		update AA_SEONGJEOK_GONGGAE_M
+		   set UPDATE_ID = #{inputId}
+		      ,UPDATE_DT = SYSTIMESTAMP
+		      ,UPDATE_PG = #{updatePg}
+			  ,UPDATE_IP = #{updateIp}
+		      ,GONGGAE_YN = 'N'
+		      ,GONGGAE_DT = null
+		      ,GS_START_DT = ''
+		      ,GS_END_DT = ''
+		      ,HWAKJEONG_YN = 'N'
+		      ,HWAKJEONG_DT = null
+		 where 1 = 1
+		   and NYEONDO = #{s_year}
+		   and GWAJEONG_GB = #{s_gwajeongGb}
+		   and CHASU = #{s_hunryeonChasu}
+		   and GWAMOK_CD = #{s_gwamokCd}
+		   and JUNGDAE_CD = #{s_jungdaeGb}
+		   ;
+	 </update>
 
 	
 

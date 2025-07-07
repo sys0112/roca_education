@@ -96,8 +96,8 @@
 				    <!-- 상벌점 + 배점 + 등급 셀렉트 -->
 					<div class="d-flex align-items-center gap-2 mb-2">
 					  <label class="d-flex align-items-center mb-0">
-					    상벌점 관리 (
-					    <input type="number" class="form-control form-control-sm ms-2 me-2" name="s_gijun_jeosu" id="s_gijun_jeosu" style="width: 80px;"> )
+					    상벌점 관리 
+					    <input type="number" class="form-control form-control-sm ms-2 me-2" name="s_gijun_jeosu" id="s_gijun_jeosu" style="width: 80px;" value ="0"> 
 					  </label>
 					
 					</div>
@@ -105,7 +105,7 @@
 					<!-- 버튼 오른쪽 정렬 -->
 					<div class="d-flex justify-content-end align-items-center gap-2 mb-2">
 					  	
-					  	상벌점등급 <select class="form-select form-select-sm" name="s_jechulGb" id="s_jechulGb" title="상벌점 등급" style="width: 150px;"></select>
+					  	<div hidden>상벌점등급 <select class="form-select form-select-sm" name="s_jechulGb" id="s_jechulGb" title="상벌점 등급" style="width: 150px;"></select>  </div>
 						
 					  <button type="button" class="btn btn-sm btn-outline-primary" id="btnInsert"><i class="bx bx-search"></i> 일괄적용</button>
 					  <button type="button" class="btn btn-sm btn-outline-primary" id="btnOpen"><i class="bx bx-search"></i> 성적공개</button>
@@ -119,48 +119,15 @@
 				  </div>
 				
 				  <!-- 그리드 -->
-				  <div class="row align-items-center mb-2">
+				  <div class="row align-items-center mb-0">
 				    <div class="col-sm-12 d-flex" id="assessmentPointMng-myContainer01">
 				      <div id="assessmentPointMng-myGrid01" class="slick-container alpine-theme"></div>
 				    </div>
 				  </div>
 				</div>
 				
-				<div class="col-sm-12">
-					<!-- 그리드와 동기화할 폼 영역 -->
-					<div class="row align-items-center" id="detailArea">
-						<form class="col-sm-12" name="detailForm" id="detailForm">
-							<input type="hidden" name="id" id="id" />
-							<input type="hidden" name="stat" id="stat" />
-							<!-- SQL 모든 컬럼 존재해야 함 -->
-							<input type="hidden" name="nyeondo" id="nyeondo" />
-							<input type="hidden" name="gwajeongGb" id="gwajeongGb" />
-							<input type="hidden" name="chasu" id="chasu" />
-							<input type="hidden" name="jungdaeCd" id="jungdaeCd" />
-							<input type="hidden" name="gwamokCd" id="gwamokCd" />
-							<input type="hidden" name="gwajeCd" id="gwajeCd" />
-							<input type="hidden" name="sebugwajeCd" id="sebugwajeCd" />
-							<input type="hidden" name="" id="" />
-							<table class="table table-bordered border-secondary-subtle text-center align-middle">
-								  <tr>
-								    <!-- 3줄: 평가구분, 입력방법, 가감점기준 -->
-								    <td class="table-primary">평가구분</td>
-								    <td>
-								      <select class="form-select form-select-sm" name="pyeonggaGb" id="pyeonggaGb"></select>
-								    </td>
-								    <td class="table-primary">입력방법</td>
-								    <td>
-								      <select class="form-select form-select-sm" name="inputMethod" id="inputMethod"></select>
-								    </td>
-								    <td class="table-primary">가감점기준</td>
-								    <td>
-								      <input type="text" class="form-control form-control-sm num-only text-center" name="gamjeomTypeNm" id="gamjeomTypeNm" />
-								    </td>
-								    <td colspan="5"></td> <!-- 빈 셀 정렬 맞춤용 -->
-								  </tr>
-							</table>
-						</form>
-					</div>
+				<div class="col-sm-12" >
+
 				</div>
 			</div>
 		</div>
@@ -294,6 +261,9 @@ $(document).ready(function() {
 	});
 	$('#assessmentPointMng').find("#btnSave").on("click", function() {
 		assessmentPointMng.dataSave02();
+	});
+	$('#assessmentPointMng').find("#btnCancel").on("click", function() {
+		assessmentPointMng.cancelSave();
 	});
 	$('#assessmentPointMng').find("#btnJechul").on("click", function() {
 		assessmentPointMng.dataJechul();
@@ -806,7 +776,7 @@ var assessmentPointMng = {
 	                    await assessmentPointMng.saveCallback01(result);
 	                } catch (error) {
 	                    console.error("저장 실패:", error);
-	                    dangerModal.show("오류", "저장 중 오류가 발생했습니다.");
+	                    //dangerModal.show("오류", "저장 중 오류가 발생했습니다.");
 	                }
 				})();
 			});
@@ -820,11 +790,11 @@ var assessmentPointMng = {
 		            await alertModal.show("확인", responseData.resultMsg);
 		            	await assessmentPointMng.selectList03(item);
 		        } else {
-		            await dangerModal.show("확인", responseData.resultMsg);
+		            //await dangerModal.show("확인", responseData.resultMsg);
 		        }
 		    } catch (error) {
 		    	console.error("저장 실패:", error);
-                dangerModal.show("오류", "저장 중 오류가 발생했습니다.");
+                //dangerModal.show("오류", "저장 중 오류가 발생했습니다.");
 		    }
 		},
 		
@@ -833,43 +803,40 @@ var assessmentPointMng = {
 		//---------------------------------------------------
 		// Data 삭제
 		//---------------------------------------------------
-		dataDelete02 : function() {
+		cancelSave : function() {
 			// 변경사항 반영
-			assessmentPointMng.grid03.getEditController().commitCurrentEdit();
+			assessmentPointMng.grid01.getEditController().commitCurrentEdit();
 			var data = [];
-			var items = assessmentPointMng.grid03.data.items;
-			var selctedIdx = assessmentPointMng.grid03.getSelectedRows();
-			const selectedCount = selctedIdx.length;
+			var items = assessmentPointMng.grid01.data.items;
+			var s_jungdaeGb = $('#assessmentPointMng').find("#s_jungdaeGb").val();
+			//var selctedIdx = assessmentPointMng.grid01.getSelectedRows();
+			//const selectedCount = selctedIdx.length;
 			
-			if (assessmentPointMng.grid03.data.items.length == 0) {
+			if (assessmentPointMng.grid01.data.items.length == 0) {
 				warningModal.show("확인", "삭제 할 내역이 없습니다.");
-			} else if (selectedCount <= 0) {
-				warningModal.show("확인", "선택된 내역이 없습니다.");
-				return;
 			} else {
-				const message = "선택한 후보생 " + selectedCount + "명의 성적 입력정보를 삭제하시겠습니까?";
+				const message = '[' || s_jungdaeGb || '] 상벌점 공개내역을 취소하시겠습니까?' ||
+				  '\n(사관후보생이 이상없음 또는 이의제기한 내역도 초기화됩니다)';
 				confirmModal.show("확인", message);
 		        $("#confirmModal").find(".confirm").off("click").on("click", function() {
-		        	for (var i = 0; i < selctedIdx.length; i++) {
-						
-						const idx = selctedIdx[i];  // 선택된 인덱스 값
-						if (idx >= 0 && items[idx]) {
-							data.push(items[idx]);
-						}
-					}
-		        	console.log("data : ",data);
 		        	(async function() {
 						try {
 		                    var result = await $.ajax({
-		                    	url : contextRoot + "/assessment/cadet/grade/registerTraining/deleteJeomsu.do",
-		                        data : {"dataList": JSON.stringify(data)},
-		                        type : "post",
-		                        dataType : "json"
+		                    	url : contextRoot + "/assessment/cadet/traininggrade/pointMng/deleteJechul.do",
+		                        data : {
+		                        	s_year			: $('#assessmentPointMng').find("#s_year").val(),
+									s_gwajeongGb	: $('#assessmentPointMng').find("#s_gwajeongGb").val(),
+									s_hunryeonChasu	: $('#assessmentPointMng').find("#s_hunryeonChasu").val(),
+									s_gwamokCd		: $('#assessmentPointMng').find("#s_gwamokCd").val(),
+									s_jungdaeGb		: $('#assessmentPointMng').find("#s_jungdaeGb").val(),
+									adminYn			: "${LoginUserVO.assessmentAdminYn}",
+									userId			: "${LoginUserVO.userId}",
+									},
 		                    });
 		                    await assessmentPointMng.dataDeleteCallback01(result);
 		                } catch (error) {
-		                    console.error("저장 실패:", error);
-		                    dangerModal.show("오류", "저장 중 오류가 발생했습니다.");
+		                    //console.error("저장 실패:", error);
+		                    //dangerModal.show("오류", "저장 중 오류가 발생했습니다.");
 		                }
 					})();
 		        });
@@ -877,7 +844,7 @@ var assessmentPointMng = {
 			}
 		},
 		dataDeleteCallback01 : async function(responseData) {
-			var activeRow01 = assessmentPointMng.grid01.activeRow;
+			//var activeRow01 = assessmentPointMng.grid01.activeRow;
 			
 			//const item = assessmentPointMng.grid01.data.items[activeRow01]
 			try {
@@ -885,11 +852,11 @@ var assessmentPointMng = {
 		            await alertModal.show("확인", responseData.resultMsg);
 		            	//await assessmentPointMng.selectList03(item);
 		        } else {
-		            await dangerModal.show("확인", responseData.resultMsg);
+		           // await dangerModal.show("확인", responseData.resultMsg);
 		        }
 		    } catch (error) {
 		    	console.error("저장 실패:", error);
-                dangerModal.show("오류", "저장 중 오류가 발생했습니다.");
+                //dangerModal.show("오류", "저장 중 오류가 발생했습니다.");
 		    }
 		},
 		
@@ -907,7 +874,7 @@ var assessmentPointMng = {
 					
 					// 담당구분
 					//if (items[i].rankCd == null || items[i].rankCd === "") {
-					warningModal.show("확인", "평가점수를 입력하세요.");
+					//warningModal.show("확인", "평가점수를 입력하세요.");
 					assessmentPointMng.grid01.scrollRowIntoView(i);
 					assessmentPointMng.grid01.setActiveCell(i, 1);
 					//return false;
@@ -1200,7 +1167,13 @@ var assessmentPointMng = {
 		},    
 		
 		selectCreateCallback03 : function(responseData, resultList) {
-			
+			if (responseData.resultCode == "0") {
+				alertModal.show("확인", responseData.resultMsg);
+				// 저장 성공이므로 재조회
+				//pointMngModal.selectList01();
+			} else {
+				dangerModal.show("확인", "이미 집계가 완료됀 성적입니다.");
+			}
 		},
 		
 		s_btnSearchGwamok : function() {
@@ -1247,8 +1220,16 @@ var assessmentPointMng = {
 		},    
 		
 		dataJechulCallback03 : function(responseData, resultList) {
-			
+			if (responseData.resultCode == "0") {
+				alertModal.show("확인", responseData.resultMsg);
+				// 저장 성공이므로 재조회
+				//pointMngModal.selectList01();
+			} else {
+				dangerModal.show("확인", "이미 집계가 완료됀 성적입니다.");
+			}
 		},
+		
+		
 		//---------------------------------------------------
 		// 공개
 		//---------------------------------------------------

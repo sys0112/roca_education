@@ -156,7 +156,7 @@ var pointMngModal = {
 			// 저장 성공이므로 재조회
 			//pointMngModal.selectList01();
 		} else {
-			dangerModal.show("확인", responseData.resultMsg);
+			dangerModal.show("확인", "이미 공개된 성적입니다.");
 		}
 	},
 

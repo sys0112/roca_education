@@ -148,6 +148,14 @@ public class PointMngService {
 			paramMap.put("gwajeongGb", paramMap.get("item[gwajeongGb]"));
 			paramMap.put("gwamokCd", paramMap.get("item[gwamokCd]"));
 			
+			// ---------------------- 조건 1: 최종제출 여부 확인 ----------------------
+			//int cnt = (int) commonDao.selectOne(SQLNAMESPACE, "selectAlreadySubmittedCount", paramMap);
+			//if (cnt > 0) {
+			//	resultMap.put("resultCode", "-1");
+			//	resultMap.put("resultMsg", "[성적집계불가] 이미 평가실로 제출된 내역입니다.");
+			//	return resultMap;
+			//}
+
 			
 			commonDao.delete(SQLNAMESPACE, "deleteJipgye", paramMap);
 			
@@ -199,14 +207,15 @@ public class PointMngService {
 	        
 			
 
-			// 전송 처리
-			resultCount = commonDao.update(SQLNAMESPACE, "dataJechul", paramMap);
+	        // 전송 처리
+	     	resultCount = commonDao.delete(SQLNAMESPACE, "dataJechul", paramMap);
+	     			
 			
 			
 			
 			if (resultCount > -1) {
 				resultMap.put("resultCode", "0");
-				resultMap.put("resultMsg" , "과목성적 집계가 완료되었습니다.");
+				resultMap.put("resultMsg" , "상벌점 공개가 취소되었습니다.");
 			} else {
 				resultMap.put("resultCode", "-1");
 				resultMap.put("resultMsg" , "제출에 실패하였습니다.");
@@ -218,5 +227,55 @@ public class PointMngService {
 
 		return resultMap;
 	}
+	
+	
+	// dataJechul 가져오기
+	public ReturnHashMap deleteJechul(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		
+		int resultCount = 0;
+		
+		try {
+			// 사용자 IP
+			String updateIp = EgovHttpRequestHelper.getRequestIp();
+	        // 사용자 ID
+	        String inputId = SessionUtil.getUserId();
+	        String updateId = SessionUtil.getUserId();
+	        // 수정 URI
+	        String updatePg = EgovHttpRequestHelper.getRequestURI();
+
+	        
+			//System.out.println("📦 sendRegisterSubject paramMap2: " + paramMap);
+
+	        // ParamMap에 값 추가
+	        paramMap.put("updateIp", updateIp);
+	        paramMap.put("inputId", inputId);
+	        paramMap.put("updateId", updateId);
+	        paramMap.put("updatePg", updatePg);
+	        
+			
+
+			
+			commonDao.delete(SQLNAMESPACE, "cancelDelete", paramMap);
+				
+			// 전송 처리
+			resultCount = commonDao.update(SQLNAMESPACE, "cancelUpdate", paramMap);
+			
+			if (resultCount > -1) {
+				resultMap.put("resultCode", "0");
+				resultMap.put("resultMsg" , "성적 공개 취소가 완료되었습니다.");
+			} else {
+				resultMap.put("resultCode", "-1");
+				resultMap.put("resultMsg" , "제출에 실패하였습니다.");
+			}
+		} catch (Exception e) {
+			log.info("insertAnnouncement error!");
+			throw new RuntimeException("fnJipgye 처리 중 오류 발생", e); // 트랜잭션 롤백 유도
+		}
+
+		return resultMap;
+	}
+	
+	
 
 }
