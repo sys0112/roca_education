@@ -149,4 +149,88 @@ public class ResultSubjectMngController {
 		resultMap = resultSubjectMngService.selectPyeonggaResultList(paramMap);
 		return resultMap;
 	}
+	
+	// 
+	@RequestMapping(value ="/commissioned/commissioned/comprehensive/resultSubjectMng/checkHwakjeongCount.do")
+	public @ResponseBody ReturnHashMap checkHwakjeongCount(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = resultSubjectMngService.checkHwakjeongCount(paramMap);
+		return resultMap;
+	}
+	
+	// 
+	@RequestMapping(value ="/commissioned/commissioned/comprehensive/resultSubjectMng/updateHwakjeong.do")
+	public @ResponseBody ReturnHashMap updateHwakjeong(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = resultSubjectMngService.updateHwakjeong(paramMap);
+		return resultMap;
+	}
+	
+	// 
+	@RequestMapping(value ="/commissioned/commissioned/comprehensive/resultSubjectMng/checkCancelCount.do")
+	public @ResponseBody ReturnHashMap checkCancelCount(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = resultSubjectMngService.checkCancelCount(paramMap);
+		return resultMap;
+	}
+	
+	// 
+	@RequestMapping(value ="/commissioned/commissioned/comprehensive/resultSubjectMng/HwakjeongCalcel.do")
+	public @ResponseBody ReturnHashMap HwakjeongCalcel(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = resultSubjectMngService.HwakjeongCalcel(paramMap);
+		return resultMap;
+	}
+	
+	// 엑셀 업로드
+	@PostMapping(value ="/commissioned/commissioned/comprehensive/resultSubjectMng/uploadExcel.do")
+	public @ResponseBody ReturnHashMap uploadExcel(@RequestPart(value = "file", required = false) MultipartFile file) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		resultMap = resultSubjectMngService.uploadExcel(file);
+		return resultMap;
+	}
 }

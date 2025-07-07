@@ -110,7 +110,7 @@
 							<div class="ms-1">임관종합평가 결과리스트</div>
 						</div>
 						<div class="col-sm-6 text-end">
-							<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnDownload03"><i class="bx bx-plus"></i>양식다운로드</button>
+							<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnDownloadForm"><i class="bx bx-plus"></i>양식다운로드</button>
 							<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnUpload"><i class="bx bx-minus"></i>엑셀업로드</button>
 							<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnSave03"><i class="bx bx-save"></i>저장</button>		
 						</div>
@@ -154,7 +154,12 @@
 				</div>
 			</div>
 		</div>
-	</div>		
+	</div>
+	
+	<!-- 양식다운로드용 그리드 -->
+	<div id="commissionedResultSubjectMng-downloadFormGrid" class="d-none"></div>
+	<!-- 파일 선택 실행용-->
+	<input type="file" name="uploadFile" id="uploadFile" class="d-none" accept=".xls,.xlsx," onchange="commissionedResultSubjectMng.uploadExcel();" />				
 </div>
 
 <script>
@@ -291,6 +296,18 @@ $(document).ready(function() {
 	// 조회
 	$('#commissionedResultSubjectMng').find("#btnSelect03").on("click", function() {
 		commissionedResultSubjectMng.selectList03();
+	});
+	// 조회
+	$('#commissionedResultSubjectMng').find("#btnJechul02").on("click", function() {
+		commissionedResultSubjectMng.jechul02();
+	});
+	// 조회
+	$('#commissionedResultSubjectMng').find("#btnCancel02").on("click", function() {
+		commissionedResultSubjectMng.cancel02();
+	});
+	// 양식다운로드
+	$('#commissionedResultSubjectMng').find("#btnDownloadForm").on("click", function() {
+		commissionedResultSubjectMng.downloadForm();
 	});
 });
 
@@ -522,7 +539,7 @@ var commissionedResultSubjectMng = {
 			
 			commissionedResultSubjectMng.columns03 = [
 			  	{id: "no"			,name: "No."	,field: "no"			,maxWidth:  40	,cssClass: "text-center",resizable: false	,sortable: false},
-			  	{id: "gyobeon"		,name: "*교번"	,field: "gyobeon"		,minWidth:  80	,cssClass: "text-center",resizable: true	,sortable: false},
+			  	{id: "gyobeon"		,name: "교번"	,field: "gyobeon"		,minWidth:  80	,cssClass: "text-center",resizable: true	,sortable: false},
 			  	{id: "hakgundanNm"	,name: "학군단"	,field: "hakgundanNm"	,minWidth: 100	,cssClass: ""			,resizable: true	,sortable: false},
 			  	{id: "sagwanNo"		,name: "후보생번호"	,field: "sagwanNo"		,minWidth:  60	,cssClass: "text-center",resizable: true	,sortable: false},
 			  	{id: "kname"		,name: "성명"		,field: "kname"			,minWidth:  60	,cssClass: "text-center",resizable: true	,sortable: false},
@@ -734,6 +751,285 @@ var commissionedResultSubjectMng = {
 			
 			// 첫번째 Row 선택
 			commissionedResultSubjectMng.grid03.setActiveCell(0, 0);
+		},
+		
+		//---------------------------------------------------
+		// 확정
+		//--------------------------------------------------- 
+		jechul02 : async function() {
+			// 변경사항 반영
+			commissionedResultSubjectMng.grid01.getEditController().commitCurrentEdit();
+			var activeRow01 = commissionedResultSubjectMng.grid01.activeRow;
+			var item = commissionedResultSubjectMng.grid01.data.items[activeRow01];
+		    try {
+		        var result = await $.ajax({
+		            url : contextRoot + "/commissioned/commissioned/comprehensive/resultSubjectMng/checkHwakjeongCount.do",
+		            data : {
+		            	...item,
+		            	s_pyeonggaGbNm 	: $('#commissionedPeopleMnged').find("#s_pyeonggaGb option:checked").text(),
+		                s_year       	: $('#commissionedPeopleMnged').find("#s_year").val(),
+		                s_gwajeongGb 	: $('#commissionedPeopleMnged').find("#s_gwajeongGb").val(),
+		                s_chasu		 	: $('#commissionedResultSubjectMng').find("#s_hunryeonChasu").val(),
+		                s_pyeonggaGb	: $('#commissionedResultSubjectMng').find("#s_pyeonggaGb").val()
+		            },
+		            type : "post",
+		            dataType : "json"
+		        });
+
+		        await commissionedResultSubjectMng.jechulCallback01(result);
+		    } catch (error) {
+		        console.error("확정에 실패:", error);
+		        dangerModal.show("오류", "확정 중 오류가 발생했습니다.");
+		    }
+		},
+		jechulCallback01 : function(responseData) {
+			var activeRow01 = commissionedResultSubjectMng.grid01.activeRow;
+			var item = commissionedResultSubjectMng.grid01.data.items[activeRow01];
+
+		    if (responseData.resultCode == "1") {
+		        confirmModal.show("확인", responseData.resultMsg);
+		        $("#confirmModal").find(".confirm").off("click").on("click", function(e) {
+		            e.currentTarget.blur();
+
+		            (async function() {
+		                try {
+		                    var result = await $.ajax({
+		                        url : contextRoot + "/commissioned/commissioned/comprehensive/resultSubjectMng/updateHwakjeong.do",
+		                        data : {
+		                        	...item,
+		                        	s_pyeonggaGb	: $('#commissionedResultSubjectMng').find("#s_pyeonggaGb").val()
+		                        },
+		                        type : "post",
+		                        dataType : "json"
+		                    });
+		                    await commissionedResultSubjectMng.jechulCallback02(result);
+		                } catch (error) {
+		                	console.error("확정에 실패:", error);
+		    		        dangerModal.show("오류", "확정 중 오류가 발생했습니다.");
+		                }
+		            })(); // 즉시실행 async 함수로 감싸줌
+		        });
+		    } else {
+		        dangerModal.show("확인", responseData.resultMsg);
+		    }
+		},
+
+		jechulCallback02 : async function(responseData) {
+			
+		    try {
+		        if (responseData.resultCode == "0") {
+		            await alertModal.show("확인", responseData.resultMsg);
+		            setTimeout(function() {
+		            	commissionedResultSubjectMng.selectList01();
+		            }, 100);
+		         	// 변경사항 반영
+					commissionedResultSubjectMng.grid01.getEditController().commitCurrentEdit();
+		            var activeRow01 = commissionedResultSubjectMng.grid01.activeRow;
+					var item = commissionedResultSubjectMng.grid01.data.items[activeRow01];
+					setTimeout(function() {
+		            	commissionedResultSubjectMng.selectList02(item);
+		            }, 100);
+		        } else {
+		            await dangerModal.show("확인", responseData.resultMsg);
+		        }
+		    } catch (error) {
+		    	console.error("확정에 실패:", error);
+		        dangerModal.show("오류", "확정 중 오류가 발생했습니다.");
+		    }
+		},
+		
+		//---------------------------------------------------
+		// 확정 취소
+		//--------------------------------------------------- 
+		cancel02 : async function() {
+			// 변경사항 반영
+			commissionedResultSubjectMng.grid01.getEditController().commitCurrentEdit();
+			var activeRow01 = commissionedResultSubjectMng.grid01.activeRow;
+			var item = commissionedResultSubjectMng.grid01.data.items[activeRow01];
+		    try {
+		        var result = await $.ajax({
+		            url : contextRoot + "/commissioned/commissioned/comprehensive/resultSubjectMng/checkCancelCount.do",
+		            data : {
+		            	...item,
+		            	s_pyeonggaGbNm 	: $('#commissionedPeopleMnged').find("#s_pyeonggaGb option:checked").text(),
+		                s_year       	: $('#commissionedPeopleMnged').find("#s_year").val(),
+		                s_gwajeongGb 	: $('#commissionedPeopleMnged').find("#s_gwajeongGb").val(),
+		                s_chasu		 	: $('#commissionedResultSubjectMng').find("#s_hunryeonChasu").val(),
+		                s_pyeonggaGb	: $('#commissionedResultSubjectMng').find("#s_pyeonggaGb").val()
+		            },
+		            type : "post",
+		            dataType : "json"
+		        });
+
+		        await commissionedResultSubjectMng.cancelCallback01(result);
+		    } catch (error) {
+		        console.error("확정에 실패:", error);
+		        dangerModal.show("오류", "확정 중 오류가 발생했습니다.");
+		    }
+		},
+		cancelCallback01 : function(responseData) {
+			var activeRow01 = commissionedResultSubjectMng.grid01.activeRow;
+			var item = commissionedResultSubjectMng.grid01.data.items[activeRow01];
+
+		    if (responseData.resultCode == "1") {
+		        confirmModal.show("확인", responseData.resultMsg);
+		        $("#confirmModal").find(".confirm").off("click").on("click", function(e) {
+		            e.currentTarget.blur();
+
+		            (async function() {
+		                try {
+		                    var result = await $.ajax({
+		                        url : contextRoot + "/commissioned/commissioned/comprehensive/resultSubjectMng/HwakjeongCalcel.do",
+		                        data : {
+		                        	...item,
+		                        	s_pyeonggaGb	: $('#commissionedResultSubjectMng').find("#s_pyeonggaGb").val()
+		                        },
+		                        type : "post",
+		                        dataType : "json"
+		                    });
+		                    await commissionedResultSubjectMng.cancelCallback02(result);
+		                } catch (error) {
+		                	console.error("확정 취소에 실패:", error);
+		    		        dangerModal.show("오류", "확정 취소 중 오류가 발생했습니다.");
+		                }
+		            })(); // 즉시실행 async 함수로 감싸줌
+		        });
+		    } else {
+		        dangerModal.show("확인", responseData.resultMsg);
+		    }
+		},
+
+		cancelCallback02 : async function(responseData) {
+			
+		    try {
+		        if (responseData.resultCode == "0") {
+		            await alertModal.show("확인", responseData.resultMsg);
+		            setTimeout(function() {
+		            	commissionedResultSubjectMng.selectList01();
+		            }, 100);
+		         	// 변경사항 반영
+					commissionedResultSubjectMng.grid01.getEditController().commitCurrentEdit();
+		            var activeRow01 = commissionedResultSubjectMng.grid01.activeRow;
+					var item = commissionedResultSubjectMng.grid01.data.items[activeRow01];
+					setTimeout(function() {
+		            	commissionedResultSubjectMng.selectList02(item);
+		            }, 100);
+		        } else {
+		            await dangerModal.show("확인", responseData.resultMsg);
+		        }
+		    } catch (error) {
+		    	console.error("확정 취소에 실패:", error);
+		        dangerModal.show("오류", "확정 취소 중 오류가 발생했습니다.");
+		    }
+		},
+		
+		//---------------------------------------------------
+		// 양식다운로드
+		//---------------------------------------------------
+		downloadForm : function() {
+			// 양식다운로드용 그리드 관련 변수
+			var downloadFormGrid = null;
+			var downloadFormDataView = null;
+			var downloadFormOptions = [];
+			var downloadFormData = {id: "1"};	// 빈 데이터 한 건 추가
+			var downloadFormColumns = [
+				{id: "no"			,name: "No."					,field: "no"			},
+			  	{id: "gyobeon"		,name: "교번"						,field: "gyobeon"		},
+			  	{id: "hakgundanNm"	,name: "학군단"					,field: "hakgundanNm"	},
+			  	{id: "sagwanNo"		,name: "후보생번호"					,field: "sagwanNo"		},
+			  	{id: "kname"		,name: "성명"						,field: "kname"			},
+			  	{id: "sexNm"		,name: "성별"						,field: "sexNm"			},
+			  	{id: "age"			,name: "나이"						,field: "age"			},
+			  	{id: "gisu"			,name: "기수"						,field: "gisu"			},
+			  	{id: "jeomsu"		,name: "점수"						,field: "jeomsu"		},
+			  	{id: "panjeongGb"	,name: "판정(합:Y,불:N,미:X)"		,field: "panjeongGb"	},
+			  	{id: "bigo"			,name: "비고"						,field: "bigo"			}
+			];
+			
+			// 그리드 설정
+			downloadFormDataView = new Slick.Data.DataView({ inlineFilters: true });
+			downloadFormDataView.addItem(downloadFormData);
+			downloadFormGrid = new Slick.Grid("#commissionedResultSubjectMng-downloadFormGrid", downloadFormDataView, downloadFormColumns, downloadFormOptions);
+			
+			var responseData = {
+				resultCode: "0",
+				paramData: {
+					fileName: "임관종합평가 결과리스트",
+					columns: downloadFormGrid.getColumns(),
+					datas: downloadFormDataView.getItems(),
+				},
+			};
+			exportExcelForGridCallback(responseData);
+		},
+		
+		//---------------------------------------------------
+		// 파일선택버튼 실행
+		//---------------------------------------------------
+		uploadFile : function() {
+			$("#commissionedResultSubjectMng").find("#uploadFile").trigger("click");
+		},
+		
+		//---------------------------------------------------
+		// 엑셀업로드
+		//---------------------------------------------------
+		uploadExcel : function() {
+			var activeRow = commissionedResultSubjectMng.grid01.activeRow;		// 그리드01 현재 Row
+			var item = commissionedResultSubjectMng.grid01.data.items[activeRow];
+			
+			var regexp = new RegExp("(.*?)\.(xls|xlsx$)");
+			var maxSize = 1048576*10; // 10MB
+			
+			var formData = new FormData();
+			var jsonData = item;
+			var inputFile = $("#commissionedResultSubjectMng").find("#uploadFile");
+			var files = inputFile[0].files;
+			
+			if (files.length == 0) return;
+			
+			// 확장자, 사이즈 검사
+			if(!regexp.test(files[0].name)){
+				warningModal.show("확인", "해당 종류의 파일은 업로드할 수 없습니다.");
+				return;
+			}
+			if(files[0].size > maxSize){
+				warningModal.show("확인", "파일 용량이 10MB를 초과하였습니다.");
+				return;
+			}
+			
+			formData.append("file", files[0]);
+			formData.append("jsonData", new Blob([JSON.stringify(jsonData)], {type: "application/json"}));
+			
+			$.ajax({
+				url : contextRoot + "/commissioned/commissioned/comprehensive/resultSubjectMng/uploadExcel.do",
+				processData : false,
+				contentType : false,
+				data : formData,
+				type : 'POST',
+				success : function(responseData){
+					//----------------------------------------
+					// 세션 종료 체크
+					//----------------------------------------
+					if (responseData.resultCode == '-9999') {
+						dangerModal.show("시스템 알림", responseData.resultMsg);
+						$("#dangerModal").find(".confirm").off("click").on("click", function() {
+							location.href= contextRoot + "/";
+						});	
+						return;
+					}
+
+					// 결과 메시지 처리
+					if (responseData.resultCode == "0") {
+						alertModal.show("확인", responseData.resultMsg);
+						// 저장 성공이므로 대상자 재조회
+						//cadetEnrollCourse.selectList03();
+					} else {
+						dangerModal.show("확인", responseData.resultMsg);
+					}
+					
+					// 파일 초기화
+					$("#cadetEnrollCourse").find("#uploadFile").val("");
+				}
+			});
 		},
 }
 </script>

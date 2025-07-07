@@ -275,4 +275,168 @@
 		   and A.HWAKJEONG_YN = 'Y'
 		order by A.PS_DAEDAE, TO_NUMBER(HR.GYOBEON), C.HAKGUNDAN_CD, C.KNAME
 	</select>
+	
+	<!-- 임관종합평가 결과 체크 -->
+	<select id="checkImChasuCount" parameterType="map" resultType="int">
+		select count(*)
+	    from GC_IP_CHASU_M
+			where NYEONDO = #{s_year}
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+			and GWAJEONG_GB = #{s_gwajeongGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_chasu)">
+			and CHASU = #{s_chasu}
+		</if>
+		   and HWAKJEONG_YN = 'Y';
+	</select>
+	
+	<!-- 임관종합평가 결과 체크 -->
+	<select id="checkHwakjeongCount" parameterType="map" resultType="int">
+		select count(*)
+	    from GC_IP_GWAMOK_RST_M Z
+			where 1 = 1
+			and Z.NYEONDO = #{nyeondo}
+			and Z.GWAJEONG_GB = #{gwajeongGb}
+			and Z.CHASU = #{chasu}
+			and Z.PG_HANGMOK_CD = #{pgHangmokCd}
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_pyeonggaGb)">
+		    and Z.PYEONGGA_GB = #{s_pyeonggaGb}
+	    </if>
+		    and Z.HWAKJEONG_YN = 'Y';
+	</select>
+	
+	<!-- 임관종합평가 결과 체크 -->
+	<select id="checkHwakjeongCount2" parameterType="map" resultType="int">
+		select count(*)
+	    from GC_IP_GWAMOK_RST_M Z
+			where 1 = 1
+			and Z.NYEONDO = #{nyeondo}
+			and Z.GWAJEONG_GB = #{gwajeongGb}
+			and Z.CHASU = #{chasu}
+			and Z.PG_HANGMOK_CD = #{pgHangmokCd}
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_pyeonggaGb)">
+		    and Z.PYEONGGA_GB = #{s_pyeonggaGb}
+	    </if>
+		    and Z.HWAKJEONG_YN <![CDATA[ <> ]]>  'Y';
+	</select>
+	
+	<!-- 임관종합평가 결과 체크 -->
+	<select id="checkDaesangCount" parameterType="map" resultType="int">
+		select count(*)
+	    from GC_IP_DAESANG_M Z
+			where 1 = 1
+			and Z.NYEONDO = #{nyeondo}
+			and Z.GWAJEONG_GB = #{gwajeongGb}
+			and Z.CHASU = #{chasu}
+			and Z.PG_HANGMOK_CD = #{pgHangmokCd};
+	</select>
+	
+	<!-- 임관종합평가 결과 체크 -->
+	<select id="checkPanjeongCount" parameterType="map" resultType="int">
+		select count(*)
+		  from GC_IP_GWAMOK_RST_M Z,
+		  	   GC_IP_DAESANG_M B,
+		  	   DC_HAKJEOK_M C,
+		  	   AA_HUNRYEON_DAESANG_M D
+		 where 1 = 1
+		   and Z.HAKBEON = C.HAKBEON
+		   and Z.NYEONDO = B.NYEONDO
+		   and Z.GWAJEONG_GB = B.GWAJEONG_GB
+		   and Z.CHASU = B.CHASU
+		   and Z.HAKBEON = B.HAKBEON
+		   and Z.PG_HANGMOK_CD = B.PG_HANGMOK_CD
+		   and B.HUNRYEON_NYEONDO = D.NYEONDO
+		   and B.HUNRYEON_GWAJEONG = D.GWAJEONG_GB
+		   and B.HUNRYEON_CHASU = D.CHASU
+		   and B.HAKBEON = D.HAKBEON
+           and Z.NYEONDO = #{nyeondo}
+           and Z.GWAJEONG_GB = #{gwajeongGb}
+           and Z.CHASU = #{chasu}
+           and Z.PG_HANGMOK_CD = #{pgHangmokCd}
+       <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_pyeonggaGb)">
+		   and Z.PYEONGGA_GB = #{s_pyeonggaGb}
+	   </if>
+           and length(nvl(Z.PANJEONG_GB, '')) <![CDATA[ <= ]]> 0
+		   and B.DAESANG_YN = 'Y'
+		   and B.HWAKJEONG_YN = 'Y'
+		   and B.PS_DAEDAE <![CDATA[ <> ]]> '';
+	</select>
+	
+	<!-- 임관종합평가 계획 리스트 가져오기 -->
+	<select id="selectMinList" parameterType="map" resultType="String">
+		select min(SO_CD)
+		   from CS_COMMON_C
+		  where DAE_CD = 'GC100'
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_pyeonggaGb)">
+		    and SO_CD > #{s_pyeonggaGb}
+	    </if>
+		    and SAYONG_YN = 'Y';
+	</select>
+	
+	<!-- 평가과목 저장 -->
+	<update id="hwakjeongYn" parameterType="map">
+		<if test='v_next_chk == ""'>
+			insert into GC_IP_GWAMOK_RST_M
+			(
+			    NYEONDO, GWAJEONG_GB, CHASU,
+			    HAKBEON, PYEONGGA_GB,
+			    PG_HANGMOK_CD, PG_GWAJE_CD,
+			    UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
+			    INPUT_ID, INPUT_DT, INPUT_IP,
+			    PANJEONG_GB, BIGO, HWAKJEONG_YN
+			)
+			select NYEONDO, GWAJEONG_GB, CHASU,
+				   HAKBEON, ::V_NEXT_CHK,
+				   PG_HANGMOK_CD, PG_GWAJE_CD,
+				   #{updateId}, SYSTIMESTAMP, #{updatePg}, #{updateIp},
+				   #{inputId}, SYSTIMESTAMP, #{inputIp},
+				   '', '', 'N'
+			  from GC_IP_GWAMOK_RST_M
+			 where NYEONDO = #{nyeondo}
+		       and GWAJEONG_GB = #{gwajeongGb}
+		       and CHASU = #{chasu}
+		       and PG_HANGMOK_CD = #{pgHangmokCd}
+		   <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_pyeonggaGb)">
+		       and PYEONGGA_GB = #{s_pyeonggaGb}
+	       </if>
+		       and PANJEONG_GB in ('N')
+		       and HWAKJEONG_YN = 'N';
+		</if>
+		update GC_IP_GWAMOK_RST_M
+		   set HWAKJEONG_YN = 'Y'
+	     where NYEONDO = #{nyeondo}
+	       and GWAJEONG_GB = #{gwajeongGb}
+	       and CHASU = #{chasu}
+	       and PG_HANGMOK_CD = #{pgHangmokCd}
+	   <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_pyeonggaGb)">
+		   and PYEONGGA_GB = #{s_pyeonggaGb}
+	   </if>
+	       and HWAKJEONG_YN = 'N'
+	       and PANJEONG_GB not in ('X');
+	</update>
+	
+	<!-- 평가과목 저장 -->
+	<update id="updateHwakjeongCancel" parameterType="map">
+		update GC_IP_GWAMOK_RST_M
+		   set HWAKJEONG_YN = 'N'
+	     where NYEONDO = #{nyeondo}
+	       and GWAJEONG_GB = #{gwajeongGb}
+	       and CHASU = #{chasu}
+	       and PG_HANGMOK_CD = #{pgHangmokCd}
+	   <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_pyeonggaGb)">
+		   and PYEONGGA_GB = #{s_pyeonggaGb}
+	   </if>;
+	</update>
+	
+	<!-- 세부과제 삭제 -->
+	<delete id="deleteHwakjeongCancel" parameterType="map">
+		delete from GC_IP_GWAMOK_RST_M
+	     where NYEONDO = #{nyeondo}
+	       and GWAJEONG_GB = #{gwajeongGb}
+	       and CHASU = #{chasu}
+	       and PG_HANGMOK_CD = #{pgHangmokCd}
+	   <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_pyeonggaGb)">
+		   and PYEONGGA_GB = #{s_pyeonggaGb}
+	   </if>;
+	</delete>
 </mapper>
