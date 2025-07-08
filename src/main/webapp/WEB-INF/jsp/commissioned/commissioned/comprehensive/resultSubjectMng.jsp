@@ -556,7 +556,7 @@ var commissionedResultSubjectMng = {
 			  	{id: "gisu"			,name: "기수"		,field: "gisu"			,minWidth:  60	,cssClass: "text-center",resizable: true	,sortable: false},
 			  	commissionedResultSubjectMng.checkboxSelector01.getColumnDefinition(),
 			  	{id: "jeomsu"		,name: "점수"		,field: "jeomsu"		,minWidth:  60	,cssClass: "text-center",resizable: true	,sortable: false},
-			  	{id: "panjeongGb"	,name: "판정"		,field: "panjeongGb"	,minWidth:  60	,cssClass: "text-center",resizable: true	,sortable: false},
+			  	{id: "panjeongGb"	,name: "판정"		,field: "panjeongGb"	,minWidth:  60	,cssClass: "text-center",resizable: true	,sortable: false	,editor: SelectEditor	,formatter: SelectFormatter	,dataSource: commissionedResultSubjectMng.panjeongGbList},
 			  	{id: "bigo"			,name: "비고"		,field: "bigo"			,minWidth: 200	,cssClass: ""			,resizable: true	,sortable: false	,editor: Slick.Editors.Text},
 			];
 
@@ -1053,7 +1053,7 @@ var commissionedResultSubjectMng = {
 			var dataDetail = [];
 			if (!commissionedResultSubjectMng.checkValid01(dataDetail)) return;
 			item.s_pyeonggaGb = $('#commissionedResultSubjectMng').find("#s_pyeonggaGb").val();
-			if ((dataDetail.length) == 0) {
+			if (dataDetail.length == 0) {
 				warningModal.show("확인", "저장할 데이터가 없습니다.");
 				return;
 			}

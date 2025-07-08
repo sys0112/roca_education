@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+<mapper namespace="commissioned.commissioned.comprehensive.resultRntcMng">
+	<!-- 임관종합평가 계획 리스트 가져오기 -->
+	<select id="selectHakgundanList" parameterType="map" resultType="egovMap">
+		select HAKGUNDAN_CD, HAKGUNDAN_NM
+			from RA_HAKGUNDAN_M
+			where 1=1
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwonyeokGb)">
+			and GWONYEOK_GB = #{s_gwonyeokGb}
+		</if>
+			and SAYONG_YN = 'Y'
+	</select>
+	<select id="selectHakgundanList2" parameterType="map" resultType="egovMap">
+		select HAKGUNDAN_CD, HAKGUNDAN_NM
+			from RA_HAKGUNDAN_M
+	</select>
+	
+	<select id="selectSubjectList" parameterType="map" resultType="egovMap">
+		select B.HAKGUNDAN_CD
+	      ,D.GWONYEOK_GB
+	      ,D.HAKGUNDAN_NM
+	      ,A.PG_HANGMOK_CD
+	      ,GC.PG_HANGMOK_NM
+	      ,count(distinct A.HAKBEON) as DAESANG_INWON
+	  from GC_IP_DAESANG_M A
+	      ,DC_HAKJEOK_M B
+	      ,RA_HAKGUNDAN_M D
+	      ,GC_GWAMOK_C GC
+	 where 1 = 1
+	   and A.PG_HANGMOK_CD = GC.PG_HANGMOK_CD
+	   and A.HAKBEON = B.HAKBEON
+	   and B.HAKGUNDAN_CD = D.HAKGUNDAN_CD
+    <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
+		and A.NYEONDO = #{s_year}
+	</if>
+	<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+		and A.GWAJEONG_GB = #{s_gwajeongGb}
+	</if>
+	<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_chasu)">
+		and A.CHASU = #{s_chasu}
+	</if>
+	   and A.DAESANG_YN = 'Y'
+	   and A.HWAKJEONG_YN = 'Y'
+	<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwonyeokGb)">
+		and D.GWONYEOK_GB = #{s_gwonyeokGb}
+	</if>
+	<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hakgundanCd)">
+		and D.HAKGUNDAN_CD = #{s_hakgundanCd}
+	</if>
+	   and #{s_gubun} = '2'
+	group by B.HAKGUNDAN_CD
+	        ,D.HAKGUNDAN_NM
+	        ,A.PG_HANGMOK_CD
+	union all
+	select D.GWONYEOK_GB
+	      ,D.GWONYEOK_GB
+	      ,(select CODE_NM from CS_COMMON_C where DAE_CD = 'RA010' and SO_CD = D.GWONYEOK_GB)
+	      ,A.PG_HANGMOK_CD
+	      ,GC.PG_HANGMOK_NM
+	      ,count(distinct A.HAKBEON) as DAESANG_INWON
+	  from GC_IP_DAESANG_M A
+	      ,DC_HAKJEOK_M B
+	      ,RA_HAKGUNDAN_M D
+	      ,GC_GWAMOK_C GC
+	 where 1 = 1
+	   and A.PG_HANGMOK_CD = GC.PG_HANGMOK_CD
+	   and A.HAKBEON = B.HAKBEON
+	   and B.HAKGUNDAN_CD = D.HAKGUNDAN_CD
+    <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
+		and A.NYEONDO = #{s_year}
+	</if>
+	<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+		and A.GWAJEONG_GB = #{s_gwajeongGb}
+	</if>
+	<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_chasu)">
+		and A.CHASU = #{s_chasu}
+	</if>
+	   and A.DAESANG_YN = 'Y'
+	   and A.HWAKJEONG_YN = 'Y'
+	<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwonyeokGb)">
+		and D.GWONYEOK_GB = #{s_gwonyeokGb}
+	</if>
+	<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hakgundanCd)">
+		and D.HAKGUNDAN_CD = #{s_hakgundanCd}
+	</if>
+	
+	   and #{s_gubun} = '1'
+	group by D.GWONYEOK_GB
+	        ,A.PG_HANGMOK_CD
+	</select>
+</mapper>
