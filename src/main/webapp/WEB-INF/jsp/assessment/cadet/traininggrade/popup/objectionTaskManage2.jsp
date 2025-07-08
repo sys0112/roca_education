@@ -151,7 +151,8 @@ var pointMngModal = {
 	},
 	
 	saveCallback01 : function(responseData) {
-		if (responseData.resultCode == "0") {
+		console.log("resultCode:", responseData.resultCode, typeof responseData.resultCode);
+		if (responseData.resultCode == "-1") {
 			alertModal.show("확인", responseData.resultMsg);
 			// 저장 성공이므로 재조회
 			//pointMngModal.selectList01();

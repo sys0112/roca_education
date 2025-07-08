@@ -79,17 +79,303 @@
 
 	</select>
 	
+	<!-- 공지리스트 가져오기 -->
+	<select id="selectFormInwon" parameterType="map" resultType="egovMap">
+			select A.S_BIYUL
+				  ,A.A_BIYUL
+				  ,A.B_BIYUL
+				  ,A.C_BIYUL
+			      ,ceil(nvl(B.ALL_INWON, 0) * nvl(A.S_BIYUL, 0) / 100) as S_GIJUN
+			      ,ceil(nvl(B.ALL_INWON, 0) * nvl(A.A_BIYUL, 0) / 100) as A_GIJUN
+			      ,ceil(nvl(B.ALL_INWON, 0) * nvl(A.B_BIYUL, 0) / 100) as B_GIJUN
+			      ,0 as S_INWON
+			      ,0 as A_INWON
+			      ,0 as B_INWON
+			      ,0 as C_INWON
+			      ,nvl(B.ALL_INWON, 0) as ALL_INWON
+			  from (select sum(decode(RANK_CD, '01', INWON_BIYUL, 0)) as S_BIYUL
+					      ,sum(decode(RANK_CD, '02', INWON_BIYUL, 0)) as A_BIYUL
+					      ,sum(decode(RANK_CD, '03', INWON_BIYUL, 0)) as B_BIYUL
+					      ,sum(decode(RANK_CD, '04', INWON_BIYUL, 0)) as C_BIYUL
+					      ,0 as S_GIJUN
+					      ,0 as A_GIJUN
+					      ,0 as B_GIJUN
+					      ,0 as C_GIJUN
+					      ,0 as S_INWON
+					      ,0 as A_INWON
+					      ,0 as B_INWON
+					      ,0 as C_INWON
+					  from AA_SANGBEOL_RANK_M
+					 where 1 = 1
+					   and NYEONDO = #{s_year}
+				       and GWAJEONG_GB = #{s_gwajeongGb}
+				       and CHASU = #{s_hunryeonChasu}) A
+				  ,(select count(*) as ALL_INWON
+				      from AA_HUNRYEON_DAESANG_M A
+					 where 1 = 1
+					   and A.NYEONDO = #{s_year}
+				       and A.GWAJEONG_GB = #{s_gwajeongGb}
+				       and A.CHASU = #{s_hunryeonChasu}
+					   and A.JUNGDAE_CD = #{s_jungdaeGb}
+					   and A.IPGYO_YN = 'Y'
+					   and A.IPGYO_SANGTAE in ('10', '99')) B
+			 where 1 = 1
+			 ;
+			
+	</select>
 	
+	<!-- 공지리스트 가져오기 -->
+	<select id="selectSubjectList3" parameterType="map" resultType="egovMap">
+			select SEQ
+			      ,max(S_DT) as S_DT
+			      ,max(S_BUNRYU_NM) as S_BUNRYU_NM
+			      ,max(S_CD) as S_CD
+			      ,max(S_NM) as S_NM
+			      ,sum(S_JEOMSU) as S_JEOMSU
+			      ,max(B_DT) as B_DT
+			      ,max(B_BUNRYU_NM) as B_BUNRYU_NM
+			      ,max(B_CD) as B_CD
+			      ,max(B_NM) as B_NM
+			      ,sum(B_JEOMSU) as B_JEOMSU
+			  from (select ROW_NUMBER() OVER(order by SA.SANGBEOL_DT, SA.SUNBEON) as SEQ
+			              ,SA.SANGBEOL_DT as S_DT
+			              ,(select CODE_NM
+			                  from CS_COMMON_C
+			                 where DAE_CD = 'DC030'
+			                   and SO_CD = SC.SANGBEOL_BUNRYU_CD) as S_BUNRYU_NM
+			              ,SA.SANGBEOL_CD as S_CD
+			              ,SC.SANGBEOL_NM as S_NM
+			              ,SA.SANGBEOL_JEOMSU as S_JEOMSU
+			              ,'' as B_DT
+			              ,'' as B_BUNRYU_NM
+			              ,'' as B_CD
+			              ,'' as B_NM
+			              ,0 as B_JEOMSU
+			          from DC_SANGBEOL_M SA
+			              ,DC_SANGBEOL_C SC
+			         where 1 = 1
+			           and SA.SANGBEOL_CD = SC.SANGBEOL_CD
+			           and SC.SANGBEOL_GB = '1'
+			           and SA.NYEONDO = #{nyeondo}
+			           and SA.GWAJEONG_GB = #{gwajeongGb}
+			           and SA.CHASU = #{chasu}
+			           and SA.HAKBEON = #{hakbeon}
+			        union all
+			        select ROW_NUMBER() OVER(order by SA.SANGBEOL_DT, SA.SUNBEON) as SEQ
+			              ,'' as S_DT
+			              ,'' as S_BUNRYU_NM
+			              ,'' as S_CD
+			              ,'' as S_NM
+			              ,0 as S_JEOMSU
+			              ,SA.SANGBEOL_DT as B_DT
+			              ,(select CODE_NM
+			                  from CS_COMMON_C
+			                 where DAE_CD = 'DC030'
+			                   and SO_CD = SC.SANGBEOL_BUNRYU_CD) as B_BUNRYU_NM
+			              ,SA.SANGBEOL_CD as B_CD
+			              ,SC.SANGBEOL_NM as B_NM
+			              ,SA.SANGBEOL_JEOMSU as B_JEOMSU
+			          from DC_SANGBEOL_M SA
+			              ,DC_SANGBEOL_C SC
+			         where 1 = 1
+			           and SA.SANGBEOL_CD = SC.SANGBEOL_CD
+			           and SC.SANGBEOL_GB = '2'
+			           and SA.NYEONDO = #{nyeondo}
+			           and SA.GWAJEONG_GB = #{gwajeongGb}
+			           and SA.CHASU = #{chasu}
+			           and SA.HAKBEON = #{hakbeon})
+			group by SEQ
+			order by SEQ
+			;
+			
+	</select>
+	
+	<!-- 공지리스트 가져오기 -->
+	<select id="binOpenCheck1" parameterType="map" resultType="int">
+			select count(*)
+			  from AA_SANGBEOL_GONGGAE_M
+			 where 1 = 1
+			   and NYEONDO = #{s_year}
+			   and GWAJEONG_GB = #{s_gwajeongGb}
+			   and CHASU = #{s_hunryeonChasu}
+			   and JUNGDAE_CD = #{s_jungdaeGb}
+			   and nvl(GONGGAE_YN, 'N') = 'Y'
+			   ;
+	</select>
+	
+	<!-- 공지리스트 가져오기 
+	<select id="binOpenCheck2" parameterType="map" resultType="int">
+			select count(*)
+			  from AA_SEONGJEOK_GONGGAE_M
+			 where 1 = 1
+			   and NYEONDO = #{s_year}
+			   and GWAJEONG_GB = #{s_gwajeongGb}
+			   and CHASU = #{s_hunryeonChasu}
+			   and GWAMOK_CD = #{s_gwamokCd}
+			   and JUNGDAE_CD = #{s_jungdaeGb}
+			   and nvl(HWAKJEONG_YN, 'N') = 'Y'
+			   ;
+	</select>-->
+	
+	<!-- 공지리스트 가져오기 -->
+	<select id="openCancelCheck1" parameterType="map" resultType="int">
+			select count(*)
+			  from AA_SEONGJEOK_GONGGAE_M
+			 where 1 = 1
+			   and NYEONDO = #{s_year}
+			   and GWAJEONG_GB = #{s_gwajeongGb}
+			   and CHASU = #{s_hunryeonChasu}
+			   and GWAMOK_CD = #{s_gwamokCd}
+			   and JUNGDAE_CD = #{s_jungdaeGb}
+			   and nvl(HWAKJEONG_YN, 'N') = 'Y'
+			   ;
+	</select>
 
+	<!-- 공지리스트 가져오기 -->
+	<select id="openCancelCheck2" parameterType="map" resultType="int">
+			select count(*)
+			  from AA_SEONGJEOK_GONGGAE_M
+			 where 1 = 1
+			   and NYEONDO = #{s_year}
+			   and GWAJEONG_GB = #{s_gwajeongGb}
+			   and CHASU = #{s_hunryeonChasu}
+			   and GWAMOK_CD = #{s_gwamokCd}
+			   and JUNGDAE_CD = #{s_jungdaeGb}
+			   and nvl(GONGGAE_YN, 'N') = 'N'
+			   ;
+	</select>
+	
+	<!-- 공지리스트 가져오기 -->
+	<select id="fnCreateCheck1" parameterType="map" resultType="int">
+			select count(*)
+		          from AA_SANGBEOL_JUCHA_M Z
+			 where 1 = 1
+			   and Z.NYEONDO = #{s_year}
+			   and Z.GWAJEONG_GB = #{s_gwajeongGb}
+			   and Z.CHASU = #{s_hunryeonChasu}
+			   ;
+	</select>
+	<!-- 공지리스트 가져오기 -->
+	<select id="fnCreateCheck2" parameterType="map" resultType="int">
+			select count(*)
+			  from AA_SEONGJEOK_GONGGAE_M
+			 where 1 = 1
+			   and NYEONDO = #{s_year}
+			   and GWAJEONG_GB = #{s_gwajeongGb}
+			   and CHASU = #{s_hunryeonChasu}
+			   and GWAMOK_CD = #{s_gwamokCd}
+			   and JUNGDAE_CD = #{s_jungdaeGb}
+			   and nvl(HWAKJEONG_YN, 'N') = 'Y'
+			   ;
+	</select>
+	<!-- 공지리스트 가져오기 -->
+	<select id="fnCreateCheck3" parameterType="map" resultType="int">
+			select count(*)
+			  from AA_SEONGJEOK_GONGGAE_M
+			 where 1 = 1
+			   and NYEONDO = #{s_year}
+			   and GWAJEONG_GB = #{s_gwajeongGb}
+			   and CHASU = #{s_hunryeonChasu}
+			   and GWAMOK_CD = #{s_gwamokCd}
+			   and JUNGDAE_CD = #{s_jungdaeGb}
+			   and nvl(GONGGAE_YN, 'N') = 'Y'
+			   ;
+	</select>
+	<!-- 공지리스트 가져오기 -->
+	<select id="fnCreateCheck4" parameterType="map" resultType="int">
+			select count(*)
+			  from AA_JEONGJEONG_M JJ,
+			  	   AA_HUNRYEON_DAESANG_M HR
+			 where 1 = 1
+			   and JJ.NYEONDO = HR.NYEONDO
+			   and JJ.GWAJEONG_GB = HR.GWAJEONG_GB
+			   and JJ.CHASU = HR.CHASU
+			   and JJ.HAKBEON = HR.HAKBEON
+			   and JJ.NYEONDO = #{s_year}
+			   and JJ.GWAJEONG_GB = #{s_gwajeongGb}
+			   and JJ.CHASU = #{s_hunryeonChasu}
+			   and JJ.GWAMOK_CD = #{s_gwamokCd}
+			   and JJ.JUNGDAE_CD = #{s_jungdaeGb}
+			   and nvl(HR.IPGYO_YN, 'N') = 'Y'
+			   and HR.IPGYO_SANGTAE in ('10', '99')
+			   and JJ.JEONGJEONG_GB in ('01', '02')
+			   ;
+	</select>
+	<!-- 공지리스트 가져오기 -->
+	<select id="fnCreateCheck5" parameterType="map" resultType="int">
+			select count(*)
+			  from AA_SANGBEOL_GONGGAE_M A
+			 where A.NYEONDO = #{s_year}
+			   and A.GWAJEONG_GB = #{s_gwajeongGb}
+			   and A.CHASU = #{s_hunryeonChasu}
+			   and nvl(A.HWAKIN_YN, 'N') = 'N'
+			   and A.HAKBEON in (select HAKBEON
+			   					   from AA_HUNRYEON_DAESANG_M HR
+			   					  where HR.NYEONDO = #{s_year}
+									and HR.GWAJEONG_GB = #{s_gwajeongGb}
+									and HR.CHASU = #{s_hunryeonChasu}
+			   					    and HR.IPGYO_YN = 'Y'
+			   					    and HR.IPGYO_SANGTAE in ('10', '99')
+								    and HR.JUNGDAE_CD = #{s_jungdaeGb})
+				;
+	</select>
+	<!-- 공지리스트 가져오기 -->
+	<select id="fnCreateCheck" parameterType="map" resultType="int">
+			select count(*)
+			  from AA_SANGBEOL_JIPGYE_M A
+			 where 1 = 1
+			   and A.NYEONDO = #{s_year}
+			   and A.GWAJEONG_GB = #{s_gwajeongGb}
+			   and A.CHASU = #{s_hunryeonChasu}
+			   and exists (select *
+			   				 from AA_HUNRYEON_DAESANG_M Z
+			   				where Z.NYEONDO = A.NYEONDO
+			   				  and Z.GWAJEONG_GB = A.GWAJEONG_GB
+			   				  and Z.CHASU = A.CHASU
+			   				  and Z.HAKBEON = A.HAKBEON
+			   				  and Z.JUNGDAE_CD = #{s_jungdaeGb})
+			   ;
+	</select>
+	
+	<select id="fnJechulCheck1" parameterType="map" resultType="int">
+			select count(*)
+			  from AA_SEONGJEOK_GONGGAE_M
+			 where 1 = 1
+			   and NYEONDO = #{s_year}
+			   and GWAJEONG_GB = #{s_gwajeongGb}
+			   and CHASU = #{s_hunryeonChasu}
+			   and GWAMOK_CD = #{s_gwamokCd}
+			   and JUNGDAE_CD = #{s_jungdaeGb}
+			   and nvl(HWAKJEONG_YN, 'N') = 'Y'
+			   ;
+	</select>
+	<!-- 공지리스트 가져오기 -->
+	<select id="ssaCheck" parameterType="map" resultType="int">
+			select count(*)
+			  from AA_SANGBEOL_JIPGYE_M A
+			 where 1 = 1
+			   and A.NYEONDO = #{s_year}
+			   and A.GWAJEONG_GB = #{s_gwajeongGb}
+			   and A.CHASU = #{s_hunryeonChasu}
+			   and exists (select *
+			   				 from AA_HUNRYEON_DAESANG_M Z
+			   				where Z.NYEONDO = A.NYEONDO
+			   				  and Z.GWAJEONG_GB = A.GWAJEONG_GB
+			   				  and Z.CHASU = A.CHASU
+			   				  and Z.HAKBEON = A.HAKBEON
+			   				  and Z.JUNGDAE_CD = #{s_jungdaeGb})
+			   ;
+	</select>
+	
 	<insert id="pointMngOpen" parameterType="map">
 		insert into AA_SANGBEOL_GONGGAE_M
 		(
-			NYEONDO, GWAJEONG_GB, CHASU, HAKBEON, JUNGDAE_CD,
+			NYEONDO, GWAJEONG_GB, CHASU, HAKBEON, JUNGDAE_CD, GONGGAE_YN,
 			UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
 			INPUT_ID, INPUT_DT,
 			GS_START_DT, GS_END_DT
 		)
-		select NYEONDO, GWAJEONG_GB, CHASU, HAKBEON, JUNGDAE_CD,
+		select NYEONDO, GWAJEONG_GB, CHASU, HAKBEON, JUNGDAE_CD, 'Y',
 			   #{inputId}, SYSTIMESTAMP, #{updatePg}, #{updateIp},
 			   #{inputId}, SYSTIMESTAMP,
 			   #{fromDate}, #{toDate}
@@ -316,7 +602,7 @@
 		
 	<update id="dataJechul" parameterType="map">
 			
-			<!--  update AA_SEONGJEOK_GONGGAE_M
+			update AA_SEONGJEOK_GONGGAE_M
 			   set UPDATE_ID = #{inputId}
 			      ,UPDATE_DT = SYSTIMESTAMP
 			      ,UPDATE_PG = #{updatePg}
@@ -329,7 +615,7 @@
 	   		   and CHASU = #{s_hunryeonChasu}
 	           and GWAMOK_CD = #{s_gwamokCd}
 			   and JUNGDAE_CD = #{s_jungdaeGb}
-			   ;	-->
+			   ;
 			   
 			update AA_SANGBEOL_JIPGYE_M A
 			   set HWAKJEONG_DT = SYSTIMESTAMP,
