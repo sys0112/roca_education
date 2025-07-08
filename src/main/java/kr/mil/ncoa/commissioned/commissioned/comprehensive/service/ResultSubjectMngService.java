@@ -82,7 +82,7 @@ public class ResultSubjectMngService {
 	
 	public ReturnHashMap selectPyeonggaResultList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
-		
+		log.debug("dataList : {}", paramMap);
 		List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectPyeonggaResultList", paramMap);
 
 		resultMap.put("resultList", resultList);
@@ -260,53 +260,126 @@ public class ResultSubjectMngService {
 	}
 	
 	// 엑셀 업로드
-	public ReturnHashMap uploadExcel(MultipartFile excelFile) {
+	public ReturnHashMap uploadExcel(Map<String, Object> paramMap, MultipartFile excelFile) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
-		System.out.println("1111111111111111111111");
-		try (InputStream is = excelFile.getInputStream()) {
-	        Workbook workbook = new XSSFWorkbook(is);
-	       
-	        Sheet sheet = workbook.getSheetAt(0);
-	        System.out.println("22222222222222222222222");
-	        if (sheet == null) {
-	            resultMap.put("resultCode", "-1");
-	            resultMap.put("resultMsg", "엑셀 시트가 존재하지 않습니다.");
-	            return resultMap;
-	        }
-	        Row headerRow = sheet.getRow(0);
-	        if (headerRow == null) {
-	            resultMap.put("resultCode", "-1");
-	            resultMap.put("resultMsg", "엑셀의 첫 번째 행(헤더)이 비어 있습니다.");
-	            return resultMap;
-	        }
-	        int cellCount = headerRow.getPhysicalNumberOfCells();
+		int resultCount = 0;
+		String hakbeon = null;
 
-	        List<EgovMap> dataList = new ArrayList<>();
-
-	        for (int i = 1; i <= sheet.getLastRowNum(); i++) {
-	            Row row = sheet.getRow(i);
-	            if (row == null) continue;
-
-	            EgovMap rowMap = new EgovMap();
-	            for (int j = 0; j < cellCount; j++) {
-	                String key = EgovExcelUtil.getValue(headerRow.getCell(j));
-	                String value = EgovExcelUtil.getValue(row.getCell(j));
-	                rowMap.put(key, value);
-	            }
-	            dataList.add(rowMap);
-	        }
-
-	        resultMap.put("resultCode", "0");
-	        resultMap.put("resultMsg", "엑셀 업로드 성공");
-	        resultMap.put("dataList", dataList);
-
-	    } catch (Exception e) {
-	    	e.printStackTrace();
-	        resultMap.put("resultCode", "-1");
-	        resultMap.put("resultMsg", "엑셀 파싱 실패: " + e.getMessage());
-	    }
+		try {
+			OPCPackage opcPackage = OPCPackage.open(excelFile.getInputStream());
+			XSSFWorkbook workbook = new XSSFWorkbook(opcPackage);
+			XSSFSheet worksheet = workbook.getSheetAt(0);
+			// 사용자 IP
+			paramMap.put("updateIp", EgovHttpRequestHelper.getRequestIp());
+			paramMap.put("inputIp", EgovHttpRequestHelper.getRequestIp());
+			// 사용자 ID
+			paramMap.put("inputId", SessionUtil.getUserId());
+			paramMap.put("updateId", SessionUtil.getUserId());
+			// 수정 URI
+			paramMap.put("updatePg", EgovHttpRequestHelper.getRequestURI());
+			for (int i=1; i<worksheet.getPhysicalNumberOfRows(); i++) {
+				XSSFRow row = worksheet.getRow(i);
+				EgovMap rowData = new EgovMap();
+				rowData.put("No"		, row.getCell( 0) != null ? EgovExcelUtil.getValue(row.getCell( 1)) : "");
+				rowData.put("gyobeon"		, row.getCell( 1) != null ? EgovExcelUtil.getValue(row.getCell( 1)) : "");	// 부여군번
+				rowData.put("hakgundanNm"   		, row.getCell( 2) != null ? EgovExcelUtil.getValue(row.getCell( 2)) : "");	// 임관구분
+				rowData.put("sagwanNo" 		, row.getCell( 3) != null ? EgovExcelUtil.getValue(row.getCell( 3)) : "");	// 선발기수
+				rowData.put("kname"			, row.getCell( 4) != null ? EgovExcelUtil.getValue(row.getCell( 4)) : "");	// 수험번호
+				rowData.put("sexNm"   		, row.getCell( 5) != null ? EgovExcelUtil.getValue(row.getCell( 5)) : "");	// 권역
+				rowData.put("age" 		, row.getCell( 6) != null ? EgovExcelUtil.getValue(row.getCell( 6)) : "");	// 모집부대
+				rowData.put("gisu"				, row.getCell( 7) != null ? EgovExcelUtil.getValue(row.getCell( 7)) : "");	// 성명
+				rowData.put("jeomsu"   			, row.getCell( 8) != null ? EgovExcelUtil.getValue(row.getCell( 8)) : "");	// 성별(남:1/여:2)
+				rowData.put("panjeongGb" 			, row.getCell( 9) != null ? EgovExcelUtil.getValue(row.getCell( 9)) : "");	// 한자
+				rowData.put("bigo"			, row.getCell(10) != null ? EgovExcelUtil.getValue(row.getCell(10)) : "");	// 주민번호
+				if(rowData.get("sagwanNo") == null || rowData.get("sagwanNo").toString().trim().isEmpty()) {
+					resultMap.put("resultCode", "-1");
+					resultMap.put("resultMsg" , "엑셀업로드 파일을 확인하십시오.기수가 미입력된 정보가 있습니다.");
+					return resultMap;
+				}
+				// 등록된 대상자인지 체크
+				if(rowData.get("panjeongGb") == "합") {
+					rowData.put("panjeongGb", "Y");
+				} else if (rowData.get("panjeongGb") == "불") {
+					rowData.put("panjeongGb", "N");
+				} else if (rowData.get("panjeongGb") == "미") {
+					rowData.put("panjeongGb", "X");
+				} 
+				log.debug("panjeongGb : {}", rowData.get("panjeongGb"));
+				String panjeongGb = String.valueOf(rowData.get("panjeongGb"));
+				if ("Y".equals(panjeongGb) || "N".equals(panjeongGb) || "X".equals(panjeongGb)) {
+					paramMap.put("sagwanNo", rowData.get("sagwanNo"));
+					hakbeon = commonDao.selectOne(SQLNAMESPACE, "selectHakbeonList", paramMap);
+					
+					paramMap.put("hakbeon", hakbeon);
+					resultCount = commonDao.selectOne(SQLNAMESPACE, "checkGwamokCount", paramMap);
+					
+					paramMap.put("panjeongGb", rowData.get("panjeongGb"));
+					paramMap.put("bigo", rowData.get("bigo"));
+					paramMap.put("jeomsu", rowData.get("jeomsu"));
+					// 저장 처리
+					log.debug("dataList : {}", paramMap);
+					if (resultCount > 0) {
+						resultCount = commonDao.update(SQLNAMESPACE, "updateUploadExcel", paramMap);
+					} else {
+						resultCount = commonDao.update(SQLNAMESPACE, "insertUploadExcel", paramMap);
+					}
+				} else {
+					resultMap.put("resultCode", "-1");
+					resultMap.put("resultMsg" , "엑셀업로드 파일을 확인하십시오.판정방법 값이 올바르지 않습니다.");
+					return resultMap;
+				}
+				
+			}
+			if (resultCount > 0) {
+				resultMap.put("resultCode", "0");
+				resultMap.put("resultMsg" , "업로드 되었습니다.");
+			} else {
+				resultMap.put("resultCode", "-1");
+				resultMap.put("resultMsg" , "저장에 실패하였습니다.");
+			}
+			workbook.close();
+		} catch (Exception e) {
+			log.info("uploadExcel error!");
+		}
 		
+		return resultMap;
+	}
+	
+	// 평가과목별 과제 저장  
+	public ReturnHashMap saveGwamok(ParamMap paramMap, List<Map<String, Object>> paramMapList) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		
+		int resultCount = 0;
+
+		try {
+			for (int i = 0; i < paramMapList.size(); i++) {
+				// 사용자 IP
+				paramMapList.get(i).put("updateIp", EgovHttpRequestHelper.getRequestIp());
+				paramMapList.get(i).put("inputIp", EgovHttpRequestHelper.getRequestIp());
+				// 사용자 ID
+				paramMapList.get(i).put("inputId", SessionUtil.getUserId());
+				paramMapList.get(i).put("updateId", SessionUtil.getUserId());
+				// 수정 URI
+				paramMapList.get(i).put("updatePg", EgovHttpRequestHelper.getRequestURI());
+			}
+			
+			// 저장 처리
+			log.debug("dataList : {}", paramMap);
+			log.debug("paramMapList : {}", paramMapList);
+			paramMap.put("dataList", paramMapList);
+			resultCount = commonDao.update(SQLNAMESPACE, "saveGwamok", paramMap);
+			if (resultCount > 0) {
+				resultMap.put("resultCode", "0");
+				resultMap.put("resultMsg" , "저장 되었습니다.");
+			} else {
+				resultMap.put("resultCode", "-1");
+				resultMap.put("resultMsg" , "저장에 실패하였습니다.");
+			}
+		} catch (Exception e) {
+			log.info("saveRegisterTask error!");
+		}
+
 		return resultMap;
 	}
 }

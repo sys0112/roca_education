@@ -111,7 +111,7 @@
 						</div>
 						<div class="col-sm-6 text-end">
 							<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnDownloadForm"><i class="bx bx-plus"></i>양식다운로드</button>
-							<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnUpload"><i class="bx bx-minus"></i>엑셀업로드</button>
+							<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnUploadExcel"><i class="bx bx-minus"></i>엑셀업로드</button>
 							<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnSave03"><i class="bx bx-save"></i>저장</button>		
 						</div>
 						<div class="col-sm text-end" id="rowCnt03">총 0 건</div>
@@ -308,6 +308,14 @@ $(document).ready(function() {
 	// 양식다운로드
 	$('#commissionedResultSubjectMng').find("#btnDownloadForm").on("click", function() {
 		commissionedResultSubjectMng.downloadForm();
+	});
+	// 엑셀 업로드 
+	$('#commissionedResultSubjectMng').find("#btnUploadExcel").on("click", function() {
+		commissionedResultSubjectMng.uploadFile();
+	});
+	// 양식다운로드
+	$('#commissionedResultSubjectMng').find("#btnInsert03").on("click", function() {
+		commissionedResultSubjectMng.rowApply02();
 	});
 });
 
@@ -980,6 +988,7 @@ var commissionedResultSubjectMng = {
 			var maxSize = 1048576*10; // 10MB
 			
 			var formData = new FormData();
+			item.s_pyeonggaGb = $('#commissionedResultSubjectMng').find("#s_pyeonggaGb").val();
 			var jsonData = item;
 			var inputFile = $("#commissionedResultSubjectMng").find("#uploadFile");
 			var files = inputFile[0].files;
@@ -1027,9 +1036,113 @@ var commissionedResultSubjectMng = {
 					}
 					
 					// 파일 초기화
-					$("#cadetEnrollCourse").find("#uploadFile").val("");
+					$("#commissionedResultSubjectMng").find("#uploadFile").val("");
 				}
 			});
+		},
+		
+		//---------------------------------------------------
+		// Data 저장
+		//---------------------------------------------------
+		dataSave02 : function() {
+			// 변경사항 반영
+			commissionedResultSubjectMng.grid01.getEditController().commitCurrentEdit();
+			commissionedResultSubjectMng.grid03.getEditController().commitCurrentEdit();
+			var activeRow = commissionedResultSubjectMng.grid01.activeRow;		// 그리드01 현재 Row
+			var item = commissionedResultSubjectMng.grid01.data.items[activeRow];
+			var dataDetail = [];
+			if (!commissionedResultSubjectMng.checkValid01(dataDetail)) return;
+			item.s_pyeonggaGb = $('#commissionedResultSubjectMng').find("#s_pyeonggaGb").val();
+			if ((dataDetail.length) == 0) {
+				warningModal.show("확인", "저장할 데이터가 없습니다.");
+				return;
+			}
+			
+			confirmModal.show("저장확인", "변경사항을 저장 하시겠습니까?");
+			$("#confirmModal").find(".confirm").off("click").on("click", function() {
+				var param = item;
+
+				param.dataList = JSON.stringify(dataDetail);	// 디테일 데이터
+				//param.dataList = JSON.stringify(dataDetail02);	// 디테일 데이터
+				//param.dataList = JSON.stringify([...dataDetail01, ...dataDetail02]);
+				console.log("dataDetail01 : ",dataDetail01);
+				console.log("param : ",param);
+				var ajaxOption = {
+					url : contextRoot + "/commissioned/commissioned/comprehensive/resultSubjectMng/saveGwamok.do",
+					data : param,
+					success : commissionedResultSubjectMng.saveCallback02
+				};
+				ajaxRequest(ajaxOption);
+			});
+		},
+		saveCallback02 : function(responseData) {
+			var activeRow01 = commissionedResultSubjectMng.grid01.activeRow;
+			if (responseData.resultCode == "0") {
+				alertModal.show("확인", responseData.resultMsg);
+				// 저장 성공이므로 재조회
+				setTimeout(function() {
+					commissionedResultSubjectMng.selectList03(commissionedResultSubjectMng.grid01.data.items[activeRow01]);
+				}, 100);
+			} else {
+				dangerModal.show("확인", responseData.resultMsg);
+			}
+		},
+		
+		checkValid01 : function(data) {
+			var items = commissionedResultSubjectMng.grid03.data.items;
+			console.log("items02 : ",items);
+			for (var i = 0; i < items.length; i++) {
+				commissionedResultSubjectMng.grid03.scrollRowIntoView(items.length - 1);
+				commissionedResultSubjectMng.grid03.setActiveCell(items.length - 1, 0);
+				
+				if (items[i].stat == "C" || items[i].stat == "U") {
+					
+					// 등급코드 
+					if (items[i].panjeongGb.length == 0) {
+						warningModal.show("확인", "판정구분을 선택하세요.");
+						commissionedResultSubjectMng.grid03.scrollRowIntoView(i);
+						commissionedResultSubjectMng.grid03.setActiveCell(i, 10);
+						return false;
+					}
+					data.push(items[i]);
+				}
+			}
+			return true;
+		},
+		
+		//---------------------------------------------------
+		// 일괄적용
+		//---------------------------------------------------
+		rowApply02 : function() {
+			// 변경사항 반영
+			commissionedResultSubjectMng.grid03.getEditController().commitCurrentEdit();
+			var items = commissionedResultSubjectMng.grid03.data.items;
+			var selctedIdx = commissionedResultSubjectMng.grid03.getSelectedRows();
+			const selectedCount = selctedIdx.length;
+			const sjechulGb = $('#commissionedResultSubjectMng').find("#s_jechulGb").val();
+			const sjechulGbNm = $('#commissionedResultSubjectMng').find("#s_jechulGb option:checked").text();
+			if (commissionedResultSubjectMng.grid03.data.items.length == 0) {
+				warningModal.show("확인", "조회된 자료가 없습니다.");
+			} else if (selectedCount <= 0) {
+				warningModal.show("확인", "선택된 내역이 없습니다.");
+			} else if (!sjechulGb || sjechulGb.trim() === ""){
+				warningModal.show("확인", "일괄적용하고자 하는 판정구분을 선택하세요.");
+			} else {
+				const message = "선택된 " + selectedCount + "건을 일괄" + sjechulGbNm + "처리하시겠습니까?\n(일괄적용 후 반드시 저장하세요)";
+				confirmModal.show("확인", message);
+		        $("#confirmModal").find(".confirm").off("click").on("click", function() {
+		        	for (var i = 0; i < selctedIdx.length; i++) {
+						
+						const idx = selctedIdx[i];  // 선택된 인덱스 값
+						if (idx >= 0 && items[idx]) {
+						    items[idx].panjeongGb = sjechulGb;
+						    items[idx].stat = "U"; 
+						    commissionedResultSubjectMng.dataView03.updateItem(items[idx].id, items[idx]);
+						}
+					}
+		        });
+			}
+			
 		},
 }
 </script>

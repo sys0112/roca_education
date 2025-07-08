@@ -245,9 +245,9 @@
 	               and GWAJEONG_GB = #{gwajeongGb}
 	               and CHASU = #{chasu}
 	               and PG_HANGMOK_CD = #{pgHangmokCd}
-	               and PG_HANGMOK_CD = #{pgGwajeCd}
+	               and PG_GWAJE_CD = #{pgGwajeCd}
 	           <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_pyeonggaGb)">
-				   and A.PYEONGGA_GB = #{s_pyeonggaGb}
+				   and PYEONGGA_GB = #{s_pyeonggaGb}
 			   </if>
 		           ) B
 		      ,DC_HAKJEOK_M C
@@ -439,4 +439,115 @@
 		   and PYEONGGA_GB = #{s_pyeonggaGb}
 	   </if>;
 	</delete>
+	
+	<!-- 등록된 후보생인지 체크 -->
+	<select id="selectHakbeonList" parameterType="map" resultType="String">
+		select HAKBEON
+			from DC_HAKJEOK_M
+		  where SAGWAN_NO = #{sagwanNo}
+		   and GWAJEONG_GB = #{gwajeongGb};
+	</select>
+	
+	<!-- 임관종합평가 결과 체크 -->
+	<select id="checkGwamokCount" parameterType="map" resultType="int">
+		select count(*)
+          from GC_IP_GWAMOK_RST_M
+         where 1 = 1
+           and NYEONDO = #{nyeondo}
+	       and GWAJEONG_GB = #{gwajeongGb}
+	       and CHASU = #{chasu}
+	       and PG_HANGMOK_CD = #{pgHangmokCd}
+	       and PG_GWAJE_CD = #{pgGwajeCd}
+	   <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_pyeonggaGb)">
+		   and PYEONGGA_GB = #{s_pyeonggaGb}
+	   </if>
+           and HAKBEON = #{hakbeon};
+	</select>
+	
+	<!-- 평가과목 저장 -->
+	<update id="updateUploadExcel" parameterType="map">
+		update GC_IP_GWAMOK_RST_M
+		   set UPDATE_ID = #{updateId}
+		      ,UPDATE_DT = SYSTIMESTAMP
+		      ,UPDATE_PG = #{updatePg}
+		      ,UPDATE_IP = #{updateIp}
+		      ,PANJEONG_GB = #{panjeongGb}
+		      ,BIGO = #{bigo}
+		 where 1 = 1
+           and NYEONDO = #{nyeondo}
+	       and GWAJEONG_GB = #{gwajeongGb}
+	       and CHASU = #{chasu}
+	       and PG_HANGMOK_CD = #{pgHangmokCd}
+	       and PG_GWAJE_CD = #{pgGwajeCd}
+	   <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_pyeonggaGb)">
+		   and PYEONGGA_GB = #{s_pyeonggaGb}
+	   </if>
+           and HAKBEON = #{hakbeon};
+	</update>
+	<update id="insertUploadExcel" parameterType="map">
+			insert into GC_IP_GWAMOK_RST_M
+			(
+			    NYEONDO, GWAJEONG_GB, CHASU,
+			    HAKBEON, PYEONGGA_GB,
+			    PG_HANGMOK_CD, PG_GWAJE_CD,
+			    UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
+			    INPUT_ID, INPUT_DT, INPUT_IP,
+			    PANJEONG_GB, BIGO, HWAKJEONG_YN, JEOMSU
+			)
+			values
+			(
+			    #{nyeondo}, #{gwajeongGb}, #{chasu},
+			    #{hakbeon}, #{s_pyeonggaGb},
+			    #{pgHangmokCd}, #{pgGwajeCd},
+			    #{updateId}, SYSTIMESTAMP, #{updatePg}, #{updateIp},
+				#{inputId}, SYSTIMESTAMP, #{inputIp},
+			    #{panjeongGb}, #{bigo}, 'N', #{jeomsu}
+			);
+	</update>
+	
+	<!-- 평가과목 저장 -->
+	<update id="saveGwamok" parameterType="map">
+		<foreach collection="dataList" item="item" separator=" ">
+			<if test='item.stat == "C"'>
+				insert into GC_IP_GWAMOK_RST_M
+				(
+				    NYEONDO, GWAJEONG_GB, CHASU,
+				    HAKBEON, PYEONGGA_GB,
+				    PG_HANGMOK_CD, PG_GWAJE_CD,
+				    UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
+				    INPUT_ID, INPUT_DT, INPUT_IP,
+				    PANJEONG_GB, BIGO, HWAKJEONG_YN, JEOMSU
+				)
+				values
+				(
+				    #{item.nyeondo}, #{item.gwajeongGb}, #{item.chasu},
+				    #{item.hakbeon}, #{s_pyeonggaGb},
+				    #{item.pgHangmokCd}, #{item.pgGwajeCd},
+				    #{item.updateId}, SYSTIMESTAMP, #{item.updatePg}, #{item.updateIp},
+				    #{item.inputId}, SYSTIMESTAMP, #{item.inputIp},
+				    #{item.panjeongGb}, #{item.bigo}, 'N', #{item.jeomsu}
+				);
+			</if>
+
+			<if test='item.stat == "U"'>
+				update GC_IP_GWAMOK_RST_M
+				   set UPDATE_ID = #{item.updateId}
+				      ,UPDATE_DT = SYSTIMESTAMP
+				      ,UPDATE_PG = #{item.updatePg}
+				      ,UPDATE_IP = #{item.updateIp}
+				      ,PANJEONG_GB = #{item.panjeongGb
+				      ,BIGO = #{item.bigo}
+				      ,JEOMSU = #{item.jeomsu}
+				      where NYEONDO = #{item.nyeondo}
+			       and GWAJEONG_GB = #{item.gwajeongGb}
+			       and CHASU = #{item.chasu}
+			       and HAKBEON = #{item.hakbeon}
+			       and PG_HANGMOK_CD = #{pgHangmokCd}
+			       and PG_GWAJE_CD = #{pgGwajeCd}
+			   <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_pyeonggaGb)">
+				   and PYEONGGA_GB = #{s_pyeonggaGb}
+			   </if>;
+			</if>
+		</foreach>
+	</update>
 </mapper>

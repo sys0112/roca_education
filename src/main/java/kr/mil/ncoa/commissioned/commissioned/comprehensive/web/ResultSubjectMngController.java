@@ -220,7 +220,8 @@ public class ResultSubjectMngController {
 	
 	// 엑셀 업로드
 	@PostMapping(value ="/commissioned/commissioned/comprehensive/resultSubjectMng/uploadExcel.do")
-	public @ResponseBody ReturnHashMap uploadExcel(@RequestPart(value = "file", required = false) MultipartFile file) {
+	public @ResponseBody ReturnHashMap uploadExcel(@RequestPart(value = "jsonData") Map<String, Object> paramMap,
+            									   @RequestPart(value = "file", required = false) MultipartFile file) {
 		ReturnHashMap resultMap = new ReturnHashMap();
 
 		// 사용자권한 처리
@@ -230,7 +231,25 @@ public class ResultSubjectMngController {
 			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
 			return resultMap;
 		}
-		resultMap = resultSubjectMngService.uploadExcel(file);
+		resultMap = resultSubjectMngService.uploadExcel(paramMap, file);
+		return resultMap;
+	}
+	
+	// 평가과목별 과제목록 저장 
+	@RequestMapping(value ="/commissioned/commissioned/comprehensive/resultSubjectMng/saveGwamok.do")
+	public @ResponseBody ReturnHashMap saveGwamok(ParamMap paramMap, List<Map<String, Object>> paramMapList) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+
+		resultMap = resultSubjectMngService.saveGwamok(paramMap, paramMapList);
+
 		return resultMap;
 	}
 }
