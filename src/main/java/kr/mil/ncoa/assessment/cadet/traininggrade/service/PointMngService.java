@@ -39,6 +39,40 @@ public class PointMngService {
 		return resultMap;
 	}
 	
+	// 공지사항 리스트 가져오기
+	public ReturnHashMap selectFormInwon(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		
+		List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectFormInwon", paramMap);
+
+		resultMap.put("resultList", resultList);
+
+		return resultMap;
+	}
+		
+	// 공지사항 리스트 가져오기
+	public ReturnHashMap selectSubjectList3(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		
+		List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectSubjectList3", paramMap);
+
+		resultMap.put("resultList", resultList);
+
+		return resultMap;
+	}
+	
+	// 공지사항 리스트 가져오기
+	public ReturnHashMap ssaCheck(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		
+		List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "ssaCheck", paramMap);
+
+		resultMap.put("resultList", resultList);
+
+		return resultMap;
+	}
+	
+	
 	 // 
     public ReturnHashMap saveJeomsu(List<Map<String, Object>> paramMapList) {
 		ReturnHashMap resultMap = new ReturnHashMap();
@@ -102,7 +136,31 @@ public class PointMngService {
 				// 수정 URI
 				paramMap.put("updatePg", EgovHttpRequestHelper.getRequestURI());
 				
-				System.out.println(paramMap);
+				// ---------------------- 조건 1: 최종제출 여부 확인 ----------------------
+				int cnt = (int) commonDao.selectOne(SQLNAMESPACE, "binOpenCheck1", paramMap);
+				if (cnt > 0) {
+					resultMap.put("resultCode", "-1");
+					resultMap.put("resultMsg", "[공개불가] 이미 성적공개가 완료된 내역입니다.");
+					return resultMap;
+				}
+				
+				// ---------------------- 조건 1: 최종제출 여부 확인 ----------------------
+//				cnt = (int) commonDao.selectOne(SQLNAMESPACE, "binOpenCheck2", paramMap);
+//				if (cnt > 0) {
+//					resultMap.put("resultCode", "-1");
+//					resultMap.put("resultMsg", "[공개불가] 이미 성적이 공개된 내역입니다.");
+//					return resultMap;
+//				}
+				
+//				// ---------------------- 조건 1: 최종제출 여부 확인 ----------------------
+//				cnt = (int) commonDao.selectOne(SQLNAMESPACE, "vfCntCheck", paramMap);
+//				if (cnt > 0) {
+//					resultMap.put("resultCode", "-1");
+//					resultMap.put("resultMsg", "[공개불가] 이미 성적이 공개된 내역입니다.");
+//					return resultMap;
+//				}
+//				
+				//System.out.println(paramMap);
 			resultCount = commonDao.insert(SQLNAMESPACE, "pointMngOpen", paramMap);
 			if (resultCount > 0) {
 				resultMap.put("resultCode", "1");
@@ -148,17 +206,50 @@ public class PointMngService {
 			paramMap.put("gwajeongGb", paramMap.get("item[gwajeongGb]"));
 			paramMap.put("gwamokCd", paramMap.get("item[gwamokCd]"));
 			
-			// ---------------------- 조건 1: 최종제출 여부 확인 ----------------------
-			//int cnt = (int) commonDao.selectOne(SQLNAMESPACE, "selectAlreadySubmittedCount", paramMap);
-			//if (cnt > 0) {
-			//	resultMap.put("resultCode", "-1");
-			//	resultMap.put("resultMsg", "[성적집계불가] 이미 평가실로 제출된 내역입니다.");
-			//	return resultMap;
-			//}
 
+
+			// ---------------------- 조건 1: 최종제출 여부 확인 ----------------------
+			int cnt = (int) commonDao.selectOne(SQLNAMESPACE, "fnCreateCheck1", paramMap);
+			if (cnt == 0) {
+				resultMap.put("resultCode", "-1");
+				resultMap.put("resultMsg", "[평가>성적합산관리>훈육평가기초관리] 정보를 먼저 입력후 처리 가능합니다.");
+				return resultMap;
+			}
+			
+			// ---------------------- 조건 1: 최종제출 여부 확인 ----------------------
+			cnt = (int) commonDao.selectOne(SQLNAMESPACE, "fnCreateCheck2", paramMap);
+			if (cnt > 0) {
+				resultMap.put("resultCode", "-1");
+				resultMap.put("resultMsg", "[성적집계불가] 이미 평가실로 제출된 내역입니다.");
+				return resultMap;
+			}
+			
+			// ---------------------- 조건 1: 최종제출 여부 확인 ----------------------
+//			cnt = (int) commonDao.selectOne(SQLNAMESPACE, "fnCreateCheck3", paramMap);
+//			if (cnt <= 0) {
+//				resultMap.put("resultCode", "-1");
+//				resultMap.put("resultMsg", "[성적집계불가] 성적이 공개되지 않은 내역입니다.");
+//				return resultMap;
+//			}
+			
+			// ---------------------- 조건 1: 최종제출 여부 확인 ----------------------
+			cnt = (int) commonDao.selectOne(SQLNAMESPACE, "fnCreateCheck4", paramMap);
+			if (cnt > 0) {
+				resultMap.put("resultCode", "-1");
+				resultMap.put("resultMsg", "[제출불가] 처리되지 않은 성적이의제기 내역이 존재합니다.성적이의제기 내역을 모두 처리하신 후 집계하실 수 있습니다.");
+				return resultMap;
+			}
+			
+			// ---------------------- 조건 1: 최종제출 여부 확인 ----------------------
+//			cnt = (int) commonDao.selectOne(SQLNAMESPACE, "fnCreateCheck5", paramMap);
+//			if (cnt > 0) {
+//				resultMap.put("resultCode", "-1");
+//				resultMap.put("resultMsg", "[제출불가] 성적확인되지 않은 사관후보생이 존재합니다.\\r\\n모든 사관후보생이 성적을 확인한 후 집계하실 수 있습니다.");
+//				return resultMap;
+//			}
+			
 			
 			commonDao.delete(SQLNAMESPACE, "deleteJipgye", paramMap);
-			
 			// 전송 처리
 			resultCount = commonDao.insert(SQLNAMESPACE, "fnJipgye", paramMap);
 			
@@ -206,7 +297,14 @@ public class PointMngService {
 	        paramMap.put("updatePg", updatePg);
 	        
 			
-
+	     // ---------------------- 조건 1: 최종제출 여부 확인 ----------------------
+ 			int cnt = (int) commonDao.selectOne(SQLNAMESPACE, "fnJechulCheck1", paramMap);
+ 			if (cnt == 0) {
+ 				resultMap.put("resultCode", "-1");
+ 				resultMap.put("resultMsg", "[제출불가] 이미 평가실로 제출된 내역입니다.");
+ 				return resultMap;
+ 			}
+	     			
 	        // 전송 처리
 	     	resultCount = commonDao.delete(SQLNAMESPACE, "dataJechul", paramMap);
 	     			
@@ -215,10 +313,10 @@ public class PointMngService {
 			
 			if (resultCount > -1) {
 				resultMap.put("resultCode", "0");
-				resultMap.put("resultMsg" , "상벌점 공개가 취소되었습니다.");
+				resultMap.put("resultMsg" , "상벌점 내역 제출이 완료되었습니다.");
 			} else {
 				resultMap.put("resultCode", "-1");
-				resultMap.put("resultMsg" , "제출에 실패하였습니다.");
+				resultMap.put("resultMsg" , "상벌점 내역 제출에 실패하였습니다");
 			}
 		} catch (Exception e) {
 			log.info("insertAnnouncement error!");
@@ -252,6 +350,22 @@ public class PointMngService {
 	        paramMap.put("inputId", inputId);
 	        paramMap.put("updateId", updateId);
 	        paramMap.put("updatePg", updatePg);
+	        
+	    	// ---------------------- 조건 1: 최종제출 여부 확인 ----------------------
+			int cnt = (int) commonDao.selectOne(SQLNAMESPACE, "openCancelCheck1", paramMap);
+			if (cnt > 0) {
+				resultMap.put("resultCode", "-1");
+				resultMap.put("resultMsg", "[공개취소 불가] 이미 평가실로 제출된 내역입니다.");
+				return resultMap;
+			}
+			
+			// ---------------------- 조건 1: 최종제출 여부 확인 ----------------------
+			cnt = (int) commonDao.selectOne(SQLNAMESPACE, "openCancelCheck2", paramMap);
+			if (cnt > 0) {
+				resultMap.put("resultCode", "-1");
+				resultMap.put("resultMsg", "[공개취소 불가] 공개된 성적이 없습니다.");
+				return resultMap;
+			}
 	        
 			
 

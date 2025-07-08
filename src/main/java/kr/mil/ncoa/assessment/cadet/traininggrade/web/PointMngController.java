@@ -58,6 +58,57 @@ public class PointMngController {
 		return resultMap;
 	}
 	
+	@RequestMapping(value = "/assessment/cadet/traininggrade/pointMng/ssaCheck.do")
+	public @ResponseBody ReturnHashMap ssaCheck(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+//		 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg", "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+
+		resultMap = PointMngService.ssaCheck(paramMap);
+
+		return resultMap;
+	}
+	
+	@RequestMapping(value = "/assessment/cadet/traininggrade/pointMng/selectFormInwon.do")
+	public @ResponseBody ReturnHashMap selectFormInwon(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+//		 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg", "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+
+		resultMap = PointMngService.selectFormInwon(paramMap);
+
+		return resultMap;
+	}
+	
+	@RequestMapping(value = "/assessment/cadet/traininggrade/pointMng/selectSubjectList3.do")
+	public @ResponseBody ReturnHashMap selectSubjectList3(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+//		 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg", "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+
+		resultMap = PointMngService.selectSubjectList3(paramMap);
+
+		return resultMap;
+	}
+	
 	@RequestMapping(value = "/assessment/cadet/traininggrade/pointMng/pointMngOpen.do")
 	public @ResponseBody ReturnHashMap pointMngOpen(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
