@@ -217,7 +217,7 @@ commissionedProcessing = {
 		  	{id: "gwajeongNm"		,name: "과정"		,field: "gwajeongNm"		,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false},
 		  	{id: "gjsu"				,name: "기수"		,field: "gjsu"				,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false},
 		  	{id: "sagwanNo"			,name: "후보생번호",field: "sagwanNo"			,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false},
-		  	{id: "knme"				,name: "성명"		,field: "gwajeongNm"		,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false},
+		  	{id: "knme"				,name: "성명"		,field: "knme"				,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false},
 		  	{id: "sexNm"			,name: "성별"		,field: "sexNm"				,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false},
 		  	{id: "birthDt"			,name: "생년원일"	,field: "birthDt"			,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false},
 		  	{id: "gyeolgwaGb"		,name: "수료결과"	,field: "gyeolgwaGb"		,minWidth:  80	,cssClass: "text-center",resizable: false	,sortable: false,editor: SelectEditor,		formatter: SelectFormatter	,dataSource: commissionedProcessing.gyeolgwaList	},
