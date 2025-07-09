@@ -129,7 +129,7 @@ public class SubmitService {
 			paramMap.put("gwamokCd", paramMap.get("item[gwamokCd]"));
 			//paramMap.put("nyeondo", paramMap.get("item[nyeondo]"));
 			
-			System.out.println("selectSubmitList2service???" + paramMap);
+			
 			
 			List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectSubmitList2", paramMap);
 
