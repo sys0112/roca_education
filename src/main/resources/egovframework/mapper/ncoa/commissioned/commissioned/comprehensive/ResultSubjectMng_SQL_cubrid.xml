@@ -535,7 +535,7 @@
 				      ,UPDATE_DT = SYSTIMESTAMP
 				      ,UPDATE_PG = #{item.updatePg}
 				      ,UPDATE_IP = #{item.updateIp}
-				      ,PANJEONG_GB = #{item.panjeongGb
+				      ,PANJEONG_GB = #{item.panjeongGb}
 				      ,BIGO = #{item.bigo}
 				      ,JEOMSU = #{item.jeomsu}
 				      where NYEONDO = #{item.nyeondo}

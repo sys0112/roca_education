@@ -774,9 +774,9 @@ var commissionedResultSubjectMng = {
 		            url : contextRoot + "/commissioned/commissioned/comprehensive/resultSubjectMng/checkHwakjeongCount.do",
 		            data : {
 		            	...item,
-		            	s_pyeonggaGbNm 	: $('#commissionedPeopleMnged').find("#s_pyeonggaGb option:checked").text(),
-		                s_year       	: $('#commissionedPeopleMnged').find("#s_year").val(),
-		                s_gwajeongGb 	: $('#commissionedPeopleMnged').find("#s_gwajeongGb").val(),
+		            	s_pyeonggaGbNm 	: $('#commissionedResultSubjectMng').find("#s_pyeonggaGb option:checked").text(),
+		                s_year       	: $('#commissionedResultSubjectMng').find("#s_year").val(),
+		                s_gwajeongGb 	: $('#commissionedResultSubjectMng').find("#s_gwajeongGb").val(),
 		                s_chasu		 	: $('#commissionedResultSubjectMng').find("#s_hunryeonChasu").val(),
 		                s_pyeonggaGb	: $('#commissionedResultSubjectMng').find("#s_pyeonggaGb").val()
 		            },
@@ -859,9 +859,9 @@ var commissionedResultSubjectMng = {
 		            url : contextRoot + "/commissioned/commissioned/comprehensive/resultSubjectMng/checkCancelCount.do",
 		            data : {
 		            	...item,
-		            	s_pyeonggaGbNm 	: $('#commissionedPeopleMnged').find("#s_pyeonggaGb option:checked").text(),
-		                s_year       	: $('#commissionedPeopleMnged').find("#s_year").val(),
-		                s_gwajeongGb 	: $('#commissionedPeopleMnged').find("#s_gwajeongGb").val(),
+		            	s_pyeonggaGbNm 	: $('#commissionedResultSubjectMng').find("#s_pyeonggaGb option:checked").text(),
+		                s_year       	: $('#commissionedResultSubjectMng').find("#s_year").val(),
+		                s_gwajeongGb 	: $('#commissionedResultSubjectMng').find("#s_gwajeongGb").val(),
 		                s_chasu		 	: $('#commissionedResultSubjectMng').find("#s_hunryeonChasu").val(),
 		                s_pyeonggaGb	: $('#commissionedResultSubjectMng').find("#s_pyeonggaGb").val()
 		            },
