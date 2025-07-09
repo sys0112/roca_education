@@ -204,7 +204,7 @@ $(document).ready(function() {
 	//---------------------------------------------------
 	// 그리드 SelectBox 목록 할당
 	//---------------------------------------------------
-	//commissionedResultRntcMng.panjeongGbList = ${panjeongGbList};
+	commissionedResultRntcMng.panjeongGbList = ${panjeongGbList};
 	commissionedResultRntcMng.hakgundanList = ${hakgundanList};
 	//---------------------------------------------------
 	// 전체 그리드 초기화
@@ -302,7 +302,8 @@ var commissionedResultRntcMng = {
 			enableColumnReorder: false,
 			forceFitColumns: true,
 			rowHeight: 30,
-			headerHeight: headerHeight,		// 헤더 높이 (멀티라인 헤더인 경우 headerHeight*2)
+			headerHeight: headerHeight*2,		// 헤더 높이 (멀티라인 헤더인 경우 headerHeight*2)
+			createPreHeaderPanel: true,		// 헤더 grouping 사용하는 경우 true (default: false)
 		},
 		options03 : {
 			editable: true,
@@ -321,12 +322,275 @@ var commissionedResultRntcMng = {
 		
 		hakgundanList : [],
 		
+		//---------------------------------------------------
+		// 헤더 Grouping 함수
+		//---------------------------------------------------
+		createHeaderRow01 : function() {
+			var header = commissionedResultRntcMng.grid02.getHeader();
+		    var headerColumnWidthDiff = commissionedResultRntcMng.grid02.getHeaderColumnWidthDiff();
+		    const columns = commissionedResultRntcMng.grid02.getColumns();
+	
+			var preHeaderPanelElm = commissionedResultRntcMng.grid02.getPreHeaderPanel();
+		    preHeaderPanelElm.innerHTML = "";
+		    preHeaderPanelElm.className = "slick-header-columns";
+		    preHeaderPanelElm.style.left = "-1000px";
+		    preHeaderPanelElm.style.width = `\${commissionedResultRntcMng.grid02.getHeadersWidth()}px`;
+		    preHeaderPanelElm.parentElement.classList.add("slick-header");
+		    preHeaderPanelElm.parentElement.classList.add("slick-group-header");
+		    preHeaderPanelElm.parentElement.classList.remove("slick-preheader-panel");
+		    
+		    var m, headerElm, lastColumnGroup = '', widthTotal = 0, mergeStartInfo = [];
+	
+		    for (var i = 0; i < columns.length; i++) {
+		    	m = columns[i];
+		    	
+		    	if ($("#commissionedResultRntcMng").find("#" + m.id + "_colspan")[0]) {
+		    		header.removeChild($("#commissionedResultRntcMng").find("#" + m.id + "_colspan")[0]);
+		    	}
+		    	
+	    		if (m) {
+	        		if (lastColumnGroup === m.columnGroup && i>0) {
+	          			widthTotal += m.width;
+	          			headerElm.style.width = `\${widthTotal - headerColumnWidthDiff}px`;
+	        		} else {
+	            		widthTotal = m.width;
+			            headerElm = document.createElement("div");
+			            headerElm.className = "slick-group-header-span slick-group-header-cell slick-header-column";
+			            headerElm.style.width = `\${m.width - headerColumnWidthDiff}px`;
+			            headerElm.dataset.group = m.columnGroup || "";
+		
+			            const spanElm = document.createElement("span");
+			            spanElm.className = "slick-column-name";
+			            spanElm.textContent = m.columnGroupText || "";
+			            headerElm.appendChild(spanElm);
+			            if (spanElm.textContent == "") headerElm.classList.remove("slick-group-header-span");
+			            preHeaderPanelElm.appendChild(headerElm);
+			        }
+			        
+	        		// 헤더 Merge 처리 시작
+			        if (i>0 && m.headerColspan && lastColumnGroup != m.columnGroup) {
+			        	// 병합 대상 첫번째 컬럼 정보
+			        	var info = {"id": m.id, "left": $("#"+ commissionedResultRntcMng.grid02.getHeaderColumn(m.id).id).position().left};
+			        	mergeStartInfo.push(info);
+			        }
+			        
+			        if (m.headerColspan && (i == (columns.length-1) || m.columnGroup != columns[i+1].columnGroup)) {
+			        	var mergeCol = headerElm.cloneNode(true);
+			        	mergeCol.id = m.id + "_colspan";
+			        	//mergeCol.classList.remove("slick-group-header-span");
+			        	mergeCol.style.position = "absolute";
+			        	//mergeCol.style.backgroundColor = "var(--alpine-header-bg-color,#f8f8f8)";
+			        	mergeCol.style.left = mergeStartInfo.pop().left + "px";
+			        	header.appendChild(mergeCol);
+			        }
+			        
+			        if (m.headerColspan) {
+			        	// 헤더 Merge 대상 컬럼인 경우  height, top 조정
+			        	$("#"+ commissionedResultRntcMng.grid02.getHeaderColumn(m.id).id)[0].style.height = headerHeight + "px";
+			        	$("#"+ commissionedResultRntcMng.grid02.getHeaderColumn(m.id).id)[0].style.top = headerHeight + "px";
+			        }
+			        // 헤더 Merge 처리 끝
+	
+			        lastColumnGroup = m.columnGroup;
+	    		}
+	    	}
+		},
+
+		
 		initGridAll : function() {
 			commissionedResultRntcMng.initGrid01();
-			//commissionedResultRntcMng.initGrid02();
-			//commissionedResultRntcMng.initGrid03();
+			commissionedResultRntcMng.initGrid02();
+			commissionedResultRntcMng.initGrid03();
 		},
 		
+		crossTabColumns01: function(rawData) {
+			const columnMap = new Map();
+			
+			rawData.forEach(item => {
+				const colId = item.pgHangmokNm;
+				const colName = item.pgHangmokNm;
+				// 이미 정의된 컬럼이면 중복 제거
+				if (!columnMap.has(colId)) {
+					columnMap.set(colId, {
+						id: colId,
+						name: colName,
+						field: colId,  // 컬럼명과 동일하게 필드명 지정
+						minWidth: 100,
+						cssClass: "text-center",
+						resizable: true,
+						sortable: false,
+					});
+				}
+			});
+
+			// PG_HANGMOK_CD 기준 정렬
+			return Array.from(columnMap.entries())
+		            .sort(([a], [b]) => a.toString().localeCompare(b.toString()))
+		            .map(([, col]) => col);
+		},
+		
+		transformDataWithCrossTab01: function(rawData) {
+			const grouped = {};
+
+			// 먼저 HAKBEON 기준으로 그룹화
+			rawData.forEach((item) => {
+				const key = item.hakgundanCd;
+				if (!grouped[key]) {
+					grouped[key] = {
+						no: 0,
+						daesangInwon: item.daesangInwon,
+						gwonyeokGb: item.gwonyeokGb,
+						hakgundanCd: item.hakgundanCd,
+						hakgundanNm: item.hakgundanNm,
+						pgHangmokCd: item.pgHangmokCd,
+						pgHangmokNm: item.pgHangmokNm
+					};
+				}
+
+				// 각 항목 항목별 값 할당
+				if (item.pgHangmokCd) {
+					grouped[key][item.pgHangmokNm] = item.daesangInwon;
+				}
+			});
+
+			// 결과 배열로 변환하면서 번호 부여 및 정렬 (hakgundanCd 기준)
+		    return Object.values(grouped).map((row, idx) => {
+		        row.no = idx + 1;
+		        return row;
+		    }).sort((a, b) => a.hakgundanCd.localeCompare(b.hakgundanCd));
+		},
+		
+		crossTabColumns02: function(rawData) {
+			const columnMap = new Map();
+
+			rawData.forEach(item => {
+				const colGroupId = item.pgHangmokNm;  // 그룹명 (정신전력, 체력, 등)
+				const fields = [
+					{ id: 'daesangInwon', name: '대상', suffix: 'daesangInwon' },
+					{ id: 'hapInwon', name: '합격', suffix: 'hapInwon' },
+					{ id: 'bulInwon', name: '불합격', suffix: 'bulInwon' },
+					{ id: 'miInwon', name: '미평가', suffix: 'miInwon' },
+					{ id: 'nonInwon', name: '미입력', suffix: 'nonInwon' },
+					{ id: 'pgBiyul', name: '평가율(%)', suffix: 'pgBiyul' },
+					{ id: 'psBiyul', name: '합격율(%)', suffix: 'psBiyul' }
+				];
+
+				fields.forEach(field => {
+					const colId = colGroupId + '_' + field.suffix;  // 중복되지 않도록 ID 생성
+					if (!columnMap.has(colId)) {
+						columnMap.set(colId, {
+							id: colId,
+							name: field.name,
+							field: colId,
+							minWidth: 70,
+							cssClass: "text-center",
+							resizable: true,
+							sortable: false,
+							columnGroup: colGroupId,        // 그룹명(멀티헤더 상단)
+							columnGroupText: colGroupId,    // 표시할 그룹 텍스트
+							headerColspan: true             // 컬럼 병합 처리
+						});
+					}
+				});
+			});
+
+			// PG_HANGMOK_CD 기준으로 그룹 정렬이 필요하면 추가 작업 필요
+			return Array.from(columnMap.values());
+		},
+		
+		transformDataWithCrossTab02: function(rawData) {
+			const grouped = {};
+
+			rawData.forEach((item) => {
+				const key = item.hakgundanCd;
+				if (!grouped[key]) {
+					grouped[key] = {
+						no: 0,
+						gwonyeokGb: item.gwonyeokGb,
+						hakgundanCd: item.hakgundanCd,
+						hakgundanNm: item.hakgundanNm
+					};
+				}
+
+				// 각 항목명(pgHangmokNm)에 속한 상세 컬럼들을 정의하여 값 할당
+				const prefix = item.pgHangmokNm;
+				grouped[key][prefix + '_daesangInwon'] = item.daesangInwon;
+				grouped[key][prefix + '_hapInwon'] = item.hapInwon;
+				grouped[key][prefix + '_bulInwon'] = item.bulInwon;
+				grouped[key][prefix + '_miInwon'] = item.miInwon;
+				grouped[key][prefix + '_nonInwon'] = item.nonInwon;
+				grouped[key][prefix + '_pgBiyul'] = item.pgBiyul;
+				grouped[key][prefix + '_psBiyul'] = item.psBiyul;
+			});
+
+			return Object.values(grouped).map((row, idx) => {
+				row.no = idx + 1;
+				return row;
+			}).sort((a, b) => a.hakgundanCd.localeCompare(b.hakgundanCd));
+		},
+		crossTabColumns03: function(rawData) {
+			const columnMap = new Map();
+			
+			rawData.forEach(item => {
+				const colId = item.pgHangmokNm;
+				const colName = item.pgHangmokNm;
+				// 이미 정의된 컬럼이면 중복 제거
+				if (!columnMap.has(colId)) {
+					columnMap.set(colId, {
+						id: colId,
+						name: colName,
+						field: colId,  // 컬럼명과 동일하게 필드명 지정
+						minWidth: 100,
+						cssClass: "text-center",
+						resizable: true,
+						sortable: false,
+						editor: SelectEditor,
+						formatter: SelectFormatter,
+						dataSource: commissionedResultRntcMng.panjeongGbList
+					});
+				}
+			});
+
+			// PG_HANGMOK_CD 기준 정렬
+			return Array.from(columnMap.entries())
+		            .sort(([a], [b]) => a.toString().localeCompare(b.toString()))
+		            .map(([, col]) => col);
+		},
+		
+		transformDataWithCrossTab03: function(rawData) {
+			const grouped = {};
+
+			// 먼저 HAKBEON 기준으로 그룹화
+			rawData.forEach((item) => {
+				const key = item.hakgundanCd;
+				if (!grouped[key]) {
+					grouped[key] = {
+						no: 0,
+						sagwanNo: item.sagwanNo,
+						hakgundanCd: item.hakgundanCd,
+						kname: item.kname,
+						sexNm: item.sexNm,
+						age: item.age,
+						gisu: item.gisu,
+						pgHangmokCd: item.pgHangmokCd,
+						pgHangmokNm: item.pgHangmokNm,
+						panjeongGb: item.panjeongGb,
+						pgGwajeCd: item.pgGwajeCd
+					};
+				}
+
+				// 각 항목 항목별 값 할당
+				if (item.pgHangmokCd) {
+					grouped[key][item.pgHangmokNm] = item.panjeongGb;
+				}
+			});
+
+			// 결과 배열로 변환하면서 번호 부여 및 정렬 (hakgundanCd 기준)
+		    return Object.values(grouped).map((row, idx) => {
+		        row.no = idx + 1;
+		        return row;
+		    }).sort((a, b) => a.hakgundanCd.localeCompare(b.hakgundanCd));
+		},
 		//---------------------------------------------------
 		// grid01, dataView01 초기화 
 		//---------------------------------------------------
@@ -346,7 +610,7 @@ var commissionedResultRntcMng = {
 			
 			commissionedResultRntcMng.columns01 = [
 				{id: "hakgundanNm"		,name: columnName	,field: "hakgundanNm"	,maxWidth:  60	,cssClass: "text-center",resizable: true	,sortable: false},
-			  	{id: "daesangInwon"		,name: pgHangmokNm	,field: "daesangInwon"	,minWidth:  120	,cssClass: ""			,resizable: true	,sortable: false}
+				...commissionedResultRntcMng.crossTabColumns01(rawData)
 			];
 
 			// instantiate SlickGrid and SlickDataView
@@ -415,6 +679,9 @@ var commissionedResultRntcMng = {
 				setTimeout(function() {
 					commissionedResultRntcMng.selectList02(item);
 				}, 100);
+				setTimeout(function() {
+					commissionedResultRntcMng.selectList03(item);
+				}, 200);
 			});
 		},
 		
@@ -425,7 +692,7 @@ var commissionedResultRntcMng = {
 			
 			commissionedResultRntcMng.columns02 = [
 				{id: "hakgundanNm"		,name: '학군단'	,field: "hakgundanNm"		,maxWidth:  80	,cssClass: ""				,resizable: true	,sortable: false},
-				...commissionedResultRntcMng.crossTabColumns01(rawData)
+				...commissionedResultRntcMng.crossTabColumns02(rawData)
 			];
 
 			// instantiate SlickGrid and SlickDataView
@@ -454,7 +721,8 @@ var commissionedResultRntcMng = {
 			commissionedResultRntcMng.grid02.registerPlugin(commissionedResultRntcMng.resizer02);
 			
 			   
-
+			// 헤더 grouping 함수 있는 경우 실행
+		    if (commissionedResultRntcMng.createHeaderRow01) commissionedResultRntcMng.createHeaderRow01();	
 			//---------------------------------------------------
 			// 그리드 이벤트 처리
 			//---------------------------------------------------
@@ -484,6 +752,13 @@ var commissionedResultRntcMng = {
 			commissionedResultRntcMng.grid02.onSelectedRowsChanged.subscribe(function (e, args) {
 				var item = commissionedResultRntcMng.dataView02.getItem(args.rows[0]);
 			});
+			
+			// 헤더 grouping 관련 다시 그리기
+			commissionedResultRntcMng.grid02.onRendered.subscribe(function (e, args) {
+				setTimeout(function() {
+					commissionedResultRntcMng.createHeaderRow01();
+				}, 10);
+			});
 		},
 		
 		//---------------------------------------------------
@@ -506,7 +781,7 @@ var commissionedResultRntcMng = {
 			  	{id: "sexNm"		,name: "성별"		,field: "sexNm"			,minWidth:  60	,cssClass: "text-center",resizable: true	,sortable: false},
 			  	{id: "age"			,name: "나이"		,field: "age"			,minWidth:  60	,cssClass: "text-center",resizable: true	,sortable: false},
 			  	{id: "gisu"			,name: "기수"		,field: "gisu"			,minWidth:  60	,cssClass: "text-center",resizable: true	,sortable: false},
-			  	...commissionedResultRntcMng.crossTabColumns02(rawData)
+			  	...commissionedResultRntcMng.crossTabColumns03(rawData)
 			];
 
 			// instantiate SlickGrid and SlickDataView
@@ -538,8 +813,6 @@ var commissionedResultRntcMng = {
 			// 총 건수 초기화
 		    $('#commissionedResultRntcMng').find('#rowCnt03').text("총 0 건");
 		    
-		    // 헤더 grouping 함수 있는 경우 실행
-		    //if (commissionedResultRntcMng.createHeaderRow01) commissionedResultRntcMng.createHeaderRow01();	    
 
 			//---------------------------------------------------
 			// 그리드 이벤트 처리
@@ -572,7 +845,6 @@ var commissionedResultRntcMng = {
 			commissionedResultRntcMng.grid03.onSelectedRowsChanged.subscribe(function (e, args) {
 				var item = commissionedResultRntcMng.dataView03.getItem(args.rows[0]);
 			});
-			
 		},
 		
 		//---------------------------------------------------
@@ -597,9 +869,10 @@ var commissionedResultRntcMng = {
 		},
 		selectListCallback01 : function(responseData, resultList) {
 			// 그리드 초기화
+			var rawData = commissionedResultRntcMng.transformDataWithCrossTab01(resultList);
 			commissionedResultRntcMng.initGrid01(resultList);
 			
-			commissionedResultRntcMng.data01 = resultList;
+			commissionedResultRntcMng.data01 = rawData;
 			console.log("commissionedResultRntcMng.data01 : ",commissionedResultRntcMng.data01);
 			// stat, id, No. 설정
 			for (var i = 0; i < commissionedResultRntcMng.data01.length; i++){
@@ -617,6 +890,124 @@ var commissionedResultRntcMng = {
 			
 			// 첫번째 Row 선택
 			commissionedResultRntcMng.grid01.setActiveCell(0, 0);
+		},
+		
+		selectList02 : function(item) {
+			
+			var ajaxOption = {
+					url : contextRoot + "/commissioned/commissioned/comprehensive/resultRntcMng/selectGwonyeokDaesangList.do",
+					data : {
+						...item,
+						s_year			: $('#commissionedResultRntcMng').find("#s_year").val(),
+						s_gwajeongGb	: $('#commissionedResultRntcMng').find("#s_gwajeongGb").val(),
+						s_chasu			: $('#commissionedResultRntcMng').find("#s_hunryeonChasu").val(),
+						s_pyeonggaGb	: $('#commissionedResultRntcMng').find("#s_pyeonggaGb").val(),
+					},
+					success : commissionedResultRntcMng.selectListCallback02
+				};
+				ajaxRequest(ajaxOption);
+		},
+		selectListCallback02 : function(responseData, resultList) {
+			// 그리드 초기화
+			
+			var rawData = commissionedResultRntcMng.transformDataWithCrossTab02(resultList);
+			commissionedResultRntcMng.initGrid02(resultList);
+			
+			commissionedResultRntcMng.data02 = rawData;
+			console.log("commissionedResultRntcMng.data02 : ",commissionedResultRntcMng.data02);
+			// stat, id, No. 설정
+			for (var i = 0; i < commissionedResultRntcMng.data02.length; i++){
+				commissionedResultRntcMng.data02[i].stat 	= "R";
+				commissionedResultRntcMng.data02[i].id 		= "id_" + i;
+				commissionedResultRntcMng.data02[i].no 		= i + 1;
+				commissionedResultRntcMng.data02[i].sort 	= (commissionedResultRntcMng.data02[i].sort) ? commissionedResultRntcMng.data02[i].sort + "" : "";	// 숫자형 컬럼값 문자형으로 변환
+			}
+			commissionedResultRntcMng.dataView02.beginUpdate();
+			commissionedResultRntcMng.dataView02.setItems(commissionedResultRntcMng.data02);
+			commissionedResultRntcMng.dataView02.endUpdate();
+			
+			commissionedResultRntcMng.grid02.setFocus();
+			commissionedResultRntcMng.grid02.invalidate();
+			
+			// 첫번째 Row 선택
+			commissionedResultRntcMng.grid02.setActiveCell(0, 0);
+		},
+		
+		selectList03 : function(item) {
+			var ajaxOption = {
+					url : contextRoot + "/commissioned/commissioned/comprehensive/resultRntcMng/selectImResultList.do",
+					data : {
+						...item,
+						s_year			: $('#commissionedResultRntcMng').find("#s_year").val(),
+						s_gwajeongGb	: $('#commissionedResultRntcMng').find("#s_gwajeongGb").val(),
+						s_chasu			: $('#commissionedResultRntcMng').find("#s_hunryeonChasu").val(),
+						s_pyeonggaGb	: $('#commissionedResultRntcMng').find("#s_pyeonggaGb").val(),
+						s_gubun			: $('#commissionedResultRntcMng').find("#s_gubun").val(),
+					},
+					success : commissionedResultRntcMng.selectListCallback03
+				};
+				ajaxRequest(ajaxOption);
+		},
+		selectListCallback03 : function(responseData, resultList) {
+			// 그리드 초기화
+			
+			var rawData = commissionedResultRntcMng.transformDataWithCrossTab03(resultList);
+			
+			commissionedResultRntcMng.initGrid03(resultList);
+			
+			commissionedResultRntcMng.data03 = rawData;
+			console.log("commissionedResultRntcMng.data03 : ",commissionedResultRntcMng.data03);
+			// stat, id, No. 설정
+			for (var i = 0; i < commissionedResultRntcMng.data03.length; i++){
+				commissionedResultRntcMng.data03[i].stat	= "R";
+				commissionedResultRntcMng.data03[i].id 	= "id_" + i;
+				commissionedResultRntcMng.data03[i].no 	= i + 1;
+				commissionedResultRntcMng.data03[i].sort 	= (commissionedResultRntcMng.data03[i].sort) ? commissionedResultRntcMng.data03[i].sort + "" : "";	// 숫자형 컬럼값 문자형으로 변환
+			}
+			commissionedResultRntcMng.dataView03.beginUpdate();
+			commissionedResultRntcMng.dataView03.setItems(commissionedResultRntcMng.data03);
+			commissionedResultRntcMng.dataView03.endUpdate();
+			
+			commissionedResultRntcMng.grid03.setFocus();
+			commissionedResultRntcMng.grid03.invalidate();
+			
+			// 첫번째 Row 선택
+			commissionedResultRntcMng.grid03.setActiveCell(0, 0);
+		},
+		
+		//---------------------------------------------------
+		// 일괄적용
+		//---------------------------------------------------
+		rowApply02 : function() {
+			// 변경사항 반영
+			commissionedResultRntcMng.grid03.getEditController().commitCurrentEdit();
+			var items = commissionedResultRntcMng.grid03.data.items;
+			var selctedIdx = commissionedResultRntcMng.grid03.getSelectedRows();
+			const selectedCount = selctedIdx.length;
+			const sjechulGb = $('#commissionedResultRntcMng').find("#s_jechulGb").val();
+			const sjechulGbNm = $('#commissionedResultRntcMng').find("#s_jechulGb option:checked").text();
+			if (commissionedResultRntcMng.grid03.data.items.length == 0) {
+				warningModal.show("확인", "조회된 자료가 없습니다.");
+			} else if (selectedCount <= 0) {
+				warningModal.show("확인", "선택된 내역이 없습니다.");
+			} else if (!sjechulGb || sjechulGb.trim() === ""){
+				warningModal.show("확인", "일괄적용하고자 하는 판정구분을 선택하세요.");
+			} else {
+				const message = "선택된 " + selectedCount + "건을 일괄" + sjechulGbNm + "처리하시겠습니까?\n(일괄적용 후 반드시 저장하세요)";
+				confirmModal.show("확인", message);
+		        $("#confirmModal").find(".confirm").off("click").on("click", function() {
+		        	for (var i = 0; i < selctedIdx.length; i++) {
+						
+						const idx = selctedIdx[i];  // 선택된 인덱스 값
+						if (idx >= 0 && items[idx]) {
+						    items[idx].panjeongGb = sjechulGb;
+						    items[idx].stat = "U"; 
+						    commissionedResultRntcMng.dataView03.updateItem(items[idx].id, items[idx]);
+						}
+					}
+		        });
+			}
+			
 		},
 }
 </script>

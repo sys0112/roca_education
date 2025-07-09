@@ -56,5 +56,26 @@ public class ResultRntcMngService {
 
 		return resultMap;
 	}
+	
+	// 대대,학군단별 리스트 가져오기 
+	public ReturnHashMap selectGwonyeokDaesangList(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		
+		List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectGwonyeokDaesangList", paramMap);
 
+		resultMap.put("resultList", resultList);
+
+		return resultMap;
+	}
+		
+	// 대대,학군단별 리스트 가져오기 
+	public ReturnHashMap selectImResultList(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		
+		List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectImResultList", paramMap);
+
+		resultMap.put("resultList", resultList);
+
+		return resultMap;
+	}
 }

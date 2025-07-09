@@ -59,6 +59,14 @@ public class ResultRntcMngController {
 	    	List<Map<String, Object>> resultList = (List<Map<String, Object>>) hakgundanMap.get("resultList");
 			model.addAttribute("hakgundanList", CommonUtil.convertListToJson(resultList));
 	    }
+	    
+	    // 판정방법  리스트 가져오기(AA210)
+	    paramMap.put("daeCd", "GC110");
+	    paramMap.put("sayongYn", "Y");
+	    ReturnHashMap panjeongGbMap = commonService.selectCommonCodeList(paramMap);
+	    if (panjeongGbMap != null && panjeongGbMap.containsKey("resultList")) {
+	        model.addAttribute("panjeongGbList", CommonUtil.convertListToJson((List<Map<String, Object>>) panjeongGbMap.get("resultList")));
+	    }
 		
 		return "/commissioned/commissioned/comprehensive/resultRntcMng";
 	}
@@ -80,7 +88,7 @@ public class ResultRntcMngController {
 		
 		return resultMap;
 	}
-	
+	//  
 	@RequestMapping(value ="/commissioned/commissioned/comprehensive/resultRntcMng/selectSubjectList.do")
 	public @ResponseBody ReturnHashMap selectSubjectList(ParamMap paramMap) {
 		ReturnHashMap resultMap = new ReturnHashMap();
@@ -94,6 +102,38 @@ public class ResultRntcMngController {
 		}
 		
 		resultMap = resultRntcMngService.selectSubjectList(paramMap);
+		return resultMap;
+	}
+	
+	@RequestMapping(value ="/commissioned/commissioned/comprehensive/resultRntcMng/selectGwonyeokDaesangList.do")
+	public @ResponseBody ReturnHashMap selectGwonyeokDaesangList(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = resultRntcMngService.selectGwonyeokDaesangList(paramMap);
+		return resultMap;
+	}
+	
+	@RequestMapping(value ="/commissioned/commissioned/comprehensive/resultRntcMng/selectImResultList.do")
+	public @ResponseBody ReturnHashMap selectImResultList(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = resultRntcMngService.selectImResultList(paramMap);
 		return resultMap;
 	}
 }
