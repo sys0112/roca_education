@@ -83,7 +83,97 @@ public class ComprehensiveMngController {
 		
 		return resultMap;
 	}
+	
+	// 과목 셀렉트 박스 생성
+	@RequestMapping(value ="/assessment/cadet/grade/makeGunsaModal/selectGwamokList.do")
+	public @ResponseBody ReturnHashMap selectGwamokList(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
 
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = ComprehensiveMngService.selectGwamokList(paramMap);
+		
+		return resultMap;
+	}
+	
+	// 임관대상 상태 체크 확인
+	@RequestMapping(value ="/assessment/cadet/grade/comprehensiveMng/daesangjaCheck.do")
+	public @ResponseBody ReturnHashMap daesangjaCheck(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = ComprehensiveMngService.daesangjaCheck(paramMap);
+		
+		return resultMap;
+	}
+
+	// 훈련과제 셀렉트 박스 생성
+	@RequestMapping(value ="/assessment/cadet/grade/makeGunsaModal/selectSebuGwajeList.do")
+	public @ResponseBody ReturnHashMap selectSebuGwajeList(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = ComprehensiveMngService.selectSebuGwajeList(paramMap);
+		
+		return resultMap;
+	}
+
+	// 대상자 생성 제출
+	@RequestMapping(value ="/assessment/cadet/grade/comprehensiveMng/imgwanJechul.do")
+	public @ResponseBody ReturnHashMap imgwanJechul(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = ComprehensiveMngService.imgwanJechul(paramMap);
+		
+		return resultMap;
+	}
+	
+	// 임관 대상자 확정
+	@RequestMapping(value ="/assessment/cadet/grade/comprehensiveMng/addHwakJeong1.do")
+	public @ResponseBody ReturnHashMap addHwakJeong1(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = ComprehensiveMngService.addHwakJeong1(paramMap);
+		
+		return resultMap;
+	}
+	
 	// 대분류코드 삭제
 	@RequestMapping(value ="/assessment/cadet/grade/comprehensiveMng/deleteCode.do")
 	public @ResponseBody ReturnHashMap deleteCode(ParamMap paramMap) {

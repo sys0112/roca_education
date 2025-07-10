@@ -10,6 +10,9 @@
 	<fmt:formatDate value="${now}" pattern="yyyy-MM-dd"/>
 </c:set>
 
+<!-- 공개 모달 -->
+<jsp:include page="./popup/makeGunsa.jsp" />
+
 <div class="page-content" id="assessmentComprehensiveMng" style="padding: 0.25rem 3px 3px 3px">
 	<!--breadcrumb-->
 	<div class="page-breadcrumb d-none d-sm-flex align-items-center mb-1">
@@ -137,12 +140,13 @@
 	          <div class="col-sm-1 text-end" id="rowCnt02">총 0 건</div>
 	        </div>
 	        <!-- 그리드 02 -->
-	        <div class="row">
-	          <div class="col-sm" id="assessmentComprehensiveMng-myContainer02">
+	        <div class="row flex-grow-1">
+	          <div class="col-sm d-flex" id="assessmentComprehensiveMng-myContainer02">
 	            <div id="assessmentComprehensiveMng-myGrid02" class="slick-container alpine-theme"></div>
 	          </div>
 	        </div>
 	      </div>
+	      
 	    </div>
 	  </div>
 	</div>
@@ -355,6 +359,7 @@ var assessmentComprehensiveMng = {
 	initGridAll : function() {
 		assessmentComprehensiveMng.initGrid01();
 		assessmentComprehensiveMng.initGrid02();
+		assessmentComprehensiveMng.initGrid03();
 	},
 
 	//---------------------------------------------------
@@ -713,31 +718,37 @@ var assessmentComprehensiveMng = {
 	// Row 추가
 	//---------------------------------------------------
 	rowAdd01 : function() {
-		 console.log("대상자 추가 버튼 클릭", assessmentComprehensiveMng.grid01.data.items);
 		 
+			 var activeRow = assessmentComprehensiveMng.grid01.activeRow;
+			 console.log("대상자 추가 버튼 클릭", assessmentComprehensiveMng.grid01.data.items[activeRow]);
+			 var pgHangmokCd = assessmentComprehensiveMng.grid01.data.items[activeRow].pgHangmokCd;
+			 var pgHangmokNm = assessmentComprehensiveMng.grid01.data.items[activeRow].pgHangmokNm;
+			 var gibonYn = assessmentComprehensiveMng.grid01.data.items[activeRow].gibonYn;
 			 if (assessmentComprehensiveMng.grid01.data.items[activeRow].hwakjeongYn == "Y") {
 				warningModal.show("확인", "이미 대상자가 확정되었습니다.");
 				return;
-			} if (assessmentComprehensiveMng.grid01.activeRow === undefined || assessmentComprehensiveMng.grid01.activeRow === null) {
+			} else if (assessmentComprehensiveMng.grid01.activeRow === undefined || assessmentComprehensiveMng.grid01.activeRow === null) {
 				warningModal.show("확인", "임관종합평가 과목을 선택하세요.");
 			} else {
+				
 				 var item = {
 						    s_year:         $('#assessmentComprehensiveMng').find("#s_year").val(),
 						    s_gwajeongGb:   $('#assessmentComprehensiveMng').find("#s_gwajeongGb").val(),
 						    s_hunryeonChasu:$('#assessmentComprehensiveMng').find("#s_hunryeonChasu").val(),
-						    s_gwamokCd:     $('#assessmentComprehensiveMng').find("#s_gwamokCd").val(),
 						    s_jungdaeGb:    $('#assessmentComprehensiveMng').find("#s_jungdaeGb").val(),
-						    g_type:         'SB'
+						    pgHangmokCd:    pgHangmokCd,
+						    pgHangmokNm:    pgHangmokNm,
+						    gibonYn:        gibonYn,
 					}; 
-				    console.log(item, "성적공개 아이템 클릭12");
+				    //console.log(item, "성적공개 아이템 클릭12");
 				 
 				    // 모달 열기
-				    openModalPopup("pointMngModal");
+				    openModalPopup("makeGunsaModal");
 				    
-				    pointMngModal.setParamItem(item);
+				    makeGunsaModal.setParamItem(item);
 
 				    setTimeout(() => {
-				        $('#pointMngModal').modal('show'); // 강제 show
+				        $('#makeGunsaModal').modal('show'); // 강제 show
 				    }, 100);
 			}
 		 
@@ -884,20 +895,16 @@ var assessmentComprehensiveMng = {
 	dataSave01 : function() {
 		// 변경사항 반영
 		assessmentComprehensiveMng.grid01.getEditController().commitCurrentEdit();
-
-		var data = [];
-		if (!assessmentComprehensiveMng.checkValid01(data)) return;
 		
-		if (data.length == 0) {
-			warningModal.show("확인", "저장할 데이터가 없습니다.");
-			return;
-		}
+		 var activeRow = assessmentComprehensiveMng.grid01.activeRow;
+		 console.log("대상자 추가 버튼 클릭", assessmentComprehensiveMng.grid01.data.items[activeRow]);
+		 var item = assessmentComprehensiveMng.grid01.data.items[activeRow];
 
-		confirmModal.show("저장확인", "공통코드(대분류) 변경내역을 저장 하시겠습니까?");
+		confirmModal.show("저장확인", "임관종합평가 대상자를 확정하시겠습니까?");
 		$("#confirmModal").find(".confirm").off("click").on("click", function() {
 			var ajaxOption = {
-				url : contextRoot + "/supervisor/system/basicinfo/commonCodeMng/saveCode.do",
-				data : {"dataList": JSON.stringify(data)},
+				url : contextRoot + "/assessment/cadet/grade/comprehensiveMng/addHwakJeong1.do",
+				data : item,
 				success : assessmentComprehensiveMng.saveCallback01
 			};
 			ajaxRequest(ajaxOption);

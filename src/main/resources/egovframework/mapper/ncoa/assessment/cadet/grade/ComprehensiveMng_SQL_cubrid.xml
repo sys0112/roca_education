@@ -3,6 +3,47 @@
 
 <mapper namespace="assessment.cadet.grade.comprehensiveMng">
 
+	<select id="selectGwamokList" parameterType="map" resultType="egovMap">
+		select GG.GWAMOK_CD, GM.GWAMOK_NM
+		from AA_GAESEOLGWAMOK_M GG, AA_GWAMOK_C GM
+		where 1 = 1
+		and GG.GWAMOK_CD = GM.GWAMOK_CD
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
+		   and GG.NYEONDO = #{s_year}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+		   and GG.GWAJEONG_GB = #{s_gwajeongGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
+		   and GG.CHASU = #{s_hunryeonChasu}
+		</if>
+		;
+	</select>
+	
+	<select id="selectSebuGwajeList" parameterType="map" resultType="egovMap">
+		select A.SEBU_GWAJE_CD,  A.SEBU_GWAJE_NM
+		from AA_SEBUGWAJE_M A, AA_GWAJE_M B
+		where 1 = 1
+		and A.NYEONDO = B.NYEONDO
+		and A.GWAJEONG_GB = B.GWAJEONG_GB
+		and A.CHASU = B.CHASU
+		and A.GWAMOK_CD = B.GWAMOK_CD
+		and A.GWAJE_CD = B.GWAJE_CD
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
+		   and A.NYEONDO = #{s_year}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+		   and A.GWAJEONG_GB = #{s_gwajeongGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
+		   and A.CHASU = #{s_hunryeonChasu}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwamokCd)">
+		   and A.GWAMOK_CD = #{s_gwamokCd}
+		</if>
+		;
+	</select>
+	
 	<!-- 대분류 리스트 가져오기 -->
 	<select id="selectCodeList" parameterType="map" resultType="egovMap">
 		select A.NYEONDO
@@ -82,12 +123,205 @@
 		;
 	</select>
 	
-	<!-- 대분류코드 삭제 -->
+	<!-- 임평차수 체스 리스트 가져오기 -->
+	<select id="ipChasuMCheck" parameterType="map" resultType="int">
+		select count(*)
+			  from GC_IP_CHASU_M
+			 where NYEONDO = #{s_year}
+			   and GWAJEONG_GB = #{s_gwajeongGb}
+			   and CHASU = #{s_hunryeonChasu}
+			   and HWAKJEONG_YN = 'Y'
+			   ;
+	</select>
+	
+	<!-- 임관종합평가 대상자 리스트 가져오기 -->
+	<select id="ipDaesangMCheck" parameterType="map" resultType="int">
+		select count(*)
+			  from GC_IP_DAESANG_M
+			 where NYEONDO = #{s_year}
+			   and GWAJEONG_GB = #{s_gwajeongGb}
+			   and CHASU = #{s_hunryeonChasu}
+			   and PG_HANGMOK_CD = #{s_pgHangmokCd}
+			   and HWAKJEONG_YN = 'Y'
+			   ;
+	</select>
+	
+	<select id="daesangjaCheck" parameterType="map" resultType="int">
+		select count(*)
+			  from GC_IP_DAESANG_M
+			 where NYEONDO = #{s_year}
+			   and GWAJEONG_GB = #{s_gwajeongGb}
+			   and CHASU = #{s_hunryeonChasu}
+			   and PG_HANGMOK_CD = #{s_pgHangmokCd}
+			   ;
+	</select>
+	
+	<select id="hwakJeongCheck1" parameterType="map" resultType="int">
+		select count(*)
+	          from GC_IP_DAESANG_M Z
+	         where Z.NYEONDO = #{nyeondo}
+	           and Z.GWAJEONG_GB = #{gwajeongGb}
+	           and Z.CHASU = #{chasu}
+	           and Z.PG_HANGMOK_CD = #{pgHangmokCd}
+			   ;
+	</select>
+	
+	<select id="hwakJeongCheck2" parameterType="map" resultType="int">
+		select count(*)
+			  from GC_IP_DAESANG_M Z
+	         where Z.NYEONDO = #{nyeondo}
+	           and Z.GWAJEONG_GB = #{gwajeongGb}
+	           and Z.CHASU = #{chasu}
+	           and Z.PG_HANGMOK_CD = #{pgHangmokCd}
+	           and Z.HWAKJEONG_YN = 'N'
+	           ;
+	</select>
+	
+	<!-- 임관 대상자 삭제 -->
+	<delete id="deletegIpDaesangM" parameterType="map">
+		delete from GC_IP_DAESANG_M
+		 where NYEONDO = #{s_year}
+		   and GWAJEONG_GB = #{s_gwajeongGb}
+		   and CHASU = #{s_hunryeonChasu}
+		   and PG_HANGMOK_CD = #{s_pgHangmokCd}
+		   ;
+	</delete>	
+	
+	<!-- 임관 대상자 생성 -->
+	<insert id="insertgIpDaesangM" parameterType="map">
+		insert into GC_IP_IMSI_M
+		(
+			NYEONDO, GWAJEONG_GB, CHASU,
+			HAKBEON, PG_HANGMOK_CD,
+			HWANSAN_JEOMSU, NUJEOK_RANK, PS_DAEDAE,
+			NUJEOK_JEOMSU
+		)
+		select 	#{s_year}, #{s_gwajeongGb}, #{s_hunryeonChasu},
+			    A.HAKBEON, #{s_pgHangmokCd},
+                sum(A.HWANSAN_JEOMSU) as TOTAL_JEOMSU,
+                LPAD(DENSE_RANK() OVER(PARTITION by C.PS_DAEDAE order by sum(A.HWANSAN_JEOMSU) desc), 5, '0'),
+                C.PS_DAEDAE,
+				sum(A.HWANSAN_JEOMSU)
+			from
+				AA_SUGANG_M A,
+				DC_HAKJEOK_M B,
+				AA_HUNRYEON_DAESANG_M C
+			where
+				1 = 1
+				and A.HAKBEON = B.HAKBEON
+				and A.NYEONDO = C.NYEONDO
+				and A.GWAJEONG_GB = C.GWAJEONG_GB
+				and A.CHASU = C.CHASU
+				and A.HAKBEON = C.HAKBEON
+			    and A.NYEONDO = #{s_year}
+			    and A.GWAJEONG_GB = #{s_gwajeongGb}
+			    and A.CHASU = #{s_hunryeonChasu}
+			    and A.GWAMOK_CD = #{s_gwamokCd}
+				and A.HWANSAN_JEOMSU is not null
+				and C.IPGYO_YN = 'Y'
+				and C.IPGYO_SANGTAE in('10', '99')
+				<![CDATA[
+				and nvl(C.BIGO, 'Z') <> '1'	
+				]]>
+			group by C.PS_DAEDAE, A.HAKBEON
+			;
+			
+		insert into GC_IP_DAESANG_M
+		(
+		    NYEONDO, GWAJEONG_GB, CHASU,
+		    HAKBEON, PG_HANGMOK_CD,
+		    UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
+		    INPUT_ID, INPUT_DT, INPUT_IP,
+		    SEONJEONG_SAYU,
+		    HUNRYEON_NYEONDO, HUNRYEON_GWAJEONG,
+		    HUNRYEON_CHASU, GWAMOK_CD, PS_DAEDAE,
+		    TG_JEONSA_YN, TOP_CADET_YN, BIGO,
+		    HWAKJEONG_YN, DAESANG_YN
+		)
+		select A.NYEONDO, A.GWAJEONG_GB, A.CHASU,
+			   A.HAKBEON, PG_HANGMOK_CD,
+			   #{inputId}, SYSTIMESTAMP, #{updatePg}, #{updateIp},
+			   #{inputId}, SYSTIMESTAMP, #{updateIp},
+			   '총점 : ' || A.HWANSAN_JEOMSU,
+			   #{s_year}, #{s_gwajeongGb},
+			   #{s_hunryeonChasu}, #{s_gwamokCd}, C.PS_DAEDAE,
+			   nvl(B.TG_JEONSA_YN, 'N'), nvl(B.TOP_CADET_YN, 'N'), '',
+			   'N', 'Y'
+		  from GC_IP_IMSI_M A, DC_HAKJEOK_M B,
+		       AA_HUNRYEON_DAESANG_M C
+		 where 1 = 1
+		   and C.NYEONDO = #{s_year}
+		   and C.GWAJEONG_GB = #{s_gwajeongGb}
+		   and C.CHASU = #{s_hunryeonChasu}
+		   and C.HAKBEON = A.HAKBEON
+		   and C.HAKBEON = B.HAKBEON
+		   and A.NYEONDO = #{s_year}
+		   and A.GWAJEONG_GB = #{s_gwajeongGb}
+		   and A.CHASU = #{s_hunryeonChasu}
+		   and A.PG_HANGMOK_CD = #{s_pgHangmokCd}
+		   and A.LAST_RANK is not null
+		   ;
+	</insert>	
+	
+	
+	<!-- 임관 대상자 확정 (수정) -->
+	<update id="hwakJeongChange" parameterType="map">
+		update GC_IP_DAESANG_M
+		   set HWAKJEONG_YN = 'Y'
+	     where NYEONDO = #{nyeondo}
+	       and GWAJEONG_GB = #{gwajeongGb}
+	       and CHASU = #{chasu}
+	       and PG_HANGMOK_CD = #{pgHangmokCd}
+	       and HWAKJEONG_YN = 'N'
+		   ;
+	</update>	
+	
+	<!-- 임관 대상자 생성 -->
+	<insert id="hwakJeongInsert" parameterType="map">
+		insert into GC_IP_GWAMOK_RST_M
+		(
+		    NYEONDO, GWAJEONG_GB, CHASU,
+		    HAKBEON, PYEONGGA_GB,
+		    PG_HANGMOK_CD, PG_GWAJE_CD,
+		    UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
+		    INPUT_ID, INPUT_DT, INPUT_IP,
+		    PANJEONG_GB, BIGO, HWAKJEONG_YN, RANK
+		)
+		select A.NYEONDO, A.GWAJEONG_GB, A.CHASU,
+			   A.HAKBEON, '01',
+			   A.PG_HANGMOK_CD, '0001',
+			   #{inputId}, SYSTIMESTAMP, #{updatePg}, #{updateIp},
+			   #{inputId}, SYSTIMESTAMP, #{updateIp},
+			   case when A.PG_HANGMOK_CD in ('00001', '00002') and B.TG_JEONSA_YN = 'Y' then 'Y'
+			   	    when A.PG_HANGMOK_CD in ('00002') and B.TOP_CADET_YN = 'Y' then 'Y'
+			   		else ''
+			   end,
+			   case when A.PG_HANGMOK_CD in ('00001', '00002') and B.TG_JEONSA_YN = 'Y' then '특급전사'
+			   	    when A.PG_HANGMOK_CD in ('00002') and B.TOP_CADET_YN = 'Y' then 'Top-Cadet'
+			   		else ''
+			   end,
+			   'N',
+			   case when A.PG_HANGMOK_CD in ('00001', '00002') and B.TG_JEONSA_YN = 'Y' then 'Y'
+			   	    when A.PG_HANGMOK_CD in ('00002') and B.TOP_CADET_YN = 'Y' then 'C'
+			   		else ''
+			   end
+		  from GC_IP_DAESANG_M A, DC_HAKJEOK_M B
+	     where A.HAKBEON = B.HAKBEON
+	       and A.NYEONDO = #{nyeondo}
+	       and A.GWAJEONG_GB = #{gwajeongGb}
+	       and A.CHASU = #{chasu}
+	       and A.PG_HANGMOK_CD = #{pgHangmokCd}
+	       and A.DAESANG_YN = 'Y'
+		   ;
+	</insert>	
+	
 	<delete id="deleteCode" parameterType="map">
 		delete from CS_COMMON_C
 		where DAE_CD = #{daeCd}
 		  and SO_CD = #{soCd}
 	</delete>	
+	
+
 
 	<!-- 대분류코드 저장 -->
 	<update id="saveCode" parameterType="map">
