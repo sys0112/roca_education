@@ -8,7 +8,226 @@
 			from RA_HAKGUNDAN_M
 			where 1=1
 			and SAYONG_YN = 'Y'
-			order by SORT_NUM
+			order by SORT_NUM;
 	</select>
-
+	
+	<select id="selectImgwanList" parameterType="map" resultType="egovMap">
+		select A.NYEONDO
+		      ,A.GWAJEONG_GB
+		      ,A.HAKBEON
+		      ,A.SAGWAN_NO
+		      ,A.KNAME
+		      ,A.BIRTH_DT
+		      ,A.GISU
+		      ,A.GWONYEOK_GB
+		      ,A.HAKGUNDAN_CD
+		      ,A.HAKGUNDAN_NM
+		      ,A.DAEHAK_CD
+		      ,A.DAEHAK_NM
+		      ,A.JEOE_YN
+		      ,A.JEOE_SAYU
+		      ,A.IMPYEONG_RST
+		      ,A.IMPYEONG_GWAMOK
+		      ,A.JEOKBU_DAESANG_YN
+		      ,A.JEOKBU_RST
+		      ,A.SINWON_RST
+		      ,A.SINGEOM_RST
+		      ,A.JOLEOP_RST
+		      ,A.BYEONGGWA_CD
+		      ,A.GUNBEON
+		      ,case when length(A.GUNBEON) <![CDATA[ <> ]]> '0' then 'Y'
+		      		else 'N'
+		       end as GUNBEON_BUYEO_YN
+		      ,TO_CHAR(A.GUNBEON_DT, 'YYYYMMDDHH24MI') as GUNBEON_DT
+		      ,A.GYEOLGWA_GB
+		      ,A.MARINE_YN
+		      ,A.IMGWAN_GYEGEUP
+		      ,A.BIGO
+		      ,A.LAST_CHEORI_YN
+		      ,CRYPTO_DEC('pattern7', A.JUMIN_NO, '', 0) as JUMIN_NO
+		  from (select A.NYEONDO
+		              ,A.GWAJEONG_GB
+		              ,A.HAKBEON
+		              ,B.SAGWAN_NO
+		              ,B.KNAME
+		              ,B.BIRTH_DT
+		              ,A.GISU
+		              ,A.GWONYEOK_GB
+		              ,A.HAKGUNDAN_CD
+		              ,H.HAKGUNDAN_NM
+		              ,A.DAEHAK_CD
+		              ,A.DAEHAK_NM
+		              ,A.JEOE_YN
+		              ,A.JEOE_SAYU
+		              ,A.IMPYEONG_RST
+		              ,A.IMPYEONG_GWAMOK
+		              ,A.JEOKBU_DAESANG_YN
+		              ,A.JEOKBU_RST
+		              ,A.SINWON_RST
+		              ,A.SINGEOM_RST
+		              ,A.JOLEOP_RST
+		              ,A.BYEONGGWA_CD
+		              ,A.GUNBEON
+		              ,A.GUNBEON_DT
+		              ,A.GYEOLGWA_GB
+		              ,A.MARINE_YN
+		              ,A.IMGWAN_GYEGEUP
+		              ,A.BIGO
+		              ,A.LAST_CHEORI_YN
+		              ,B.JUMIN_NO
+		          from GC_IMGWANDAESANG_M A left outer join DC_HAKJEOK_M B on A.HAKBEON = B.HAKBEON
+		          							left outer join RA_HAKGUNDAN_M H on A.HAKGUNDAN_CD = H.HAKGUNDAN_CD
+		         where 1 = 1
+		          <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
+					and A.NYEONDO = #{s_year}
+				</if>
+				<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+					and A.GWAJEONG_GB = #{s_gwajeongGb}
+				</if>
+				<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hakgundanCd)">
+					and A.HAKGUNDAN_CD = #{s_hakgundanCd}
+				</if>
+				   and nvl(A.JEOE_YN, 'N') = 'N') A
+		 where 1 = 1
+		order by KNAME
+		        ,BIRTH_DT
+		        ,substr(CRYPTO_DEC('pattern7', A.JUMIN_NO, '', 0), 7, 7);
+	</select>
+	
+	<select id="checkImResultCount" parameterType="map" resultType="int">
+		select count(*)
+	    from GC_IMGWANDAESANG_M
+			where NYEONDO = #{s_year}
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+			and GWAJEONG_GB = #{s_gwajeongGb}
+		</if>
+		and LAST_CHEORI_YN = 'Y';
+	</select>
+	
+	<select id="checkGunbeonCount" parameterType="map" resultType="int">
+		select count(*)
+	    from GC_IMGWANDAESANG_M
+			where NYEONDO = #{s_year}
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+			and GWAJEONG_GB = #{s_gwajeongGb}
+		</if>
+		and (length(GUNBEON_DT) <![CDATA[ <= ]]>  0 or GUNBEON_DT is null);
+	</select>
+	
+	<select id="checkByeonggwaCount" parameterType="map" resultType="int">
+		select count(*)
+	    from GC_IMGWANDAESANG_M
+			where NYEONDO = #{s_year}
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+			and GWAJEONG_GB = #{s_gwajeongGb}
+		</if>
+		and length(BYEONGGWA_CD) <![CDATA[ <= ]]> 0;
+	</select>
+	
+	<select id="checkGyeolgwaCount" parameterType="map" resultType="int">
+		select count(*)
+	    from GC_IMGWANDAESANG_M
+			where NYEONDO = #{s_year}
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+			and GWAJEONG_GB = #{s_gwajeongGb}
+		</if>
+		and length(GYEOLGWA_GB) <![CDATA[ <= ]]> 0;
+	</select>
+	
+	<update id="updateImgwan" parameterType="map">
+		insert into DC_BYEONDONG_M
+		(
+		    HAKBEON, SUNBEON,
+		    UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
+		    INPUT_ID, INPUT_DT,
+		    BYEONDONG_GB, BYEONDONG_CD, HAKGUNDAN_INPUT_YN,
+		    SINCHEONG_SANGTAE, SINCHEONG_DT,
+		    BYEONDONG_DT, BYEONDONG_SAYU_CD, BYEONDONG_SAYU,
+		    HWAKIN_ID, HWAKIN_DT, BIGO,
+		    SINCHEONG_ID, SINCHEONG_BUSEO_CD,
+		    HWAKIN_BUSEO_CD,
+		    BEF_HAKJEOKSANGTAE, AFT_HAKJEOKSANGTAE,
+		    START_DT, END_DT
+		)
+		select A.HAKBEON,
+		       (select nvl(max(SUNBEON), 0) + 1
+		          from DC_BYEONDONG_M Z
+		         where Z.HAKBEON = A.HAKBEON),
+			   #{updateId}, SYSTIMESTAMP, #{updatePg}, #{updateIp},
+			   #{inputId}, SYSTIMESTAMP,
+		       '99', (select ITEM05 from CS_COMMON_C where DAE_CD = 'DC060' and SO_CD = A.GYEOLGWA_GB), 'N',
+		       '02', TO_CHAR(SYSTIMESTAMP, 'YYYYMMDD'),
+		       #{s_date}, '99', A.NYEONDO || '년도 임관결과 반영',
+		       #{inputId}, TO_CHAR(SYSTIMESTAMP, 'YYYYMMDD'), '',
+		       #{inputId}, #{buseoCd},
+		       #{buseoCd},
+		       B.HAKJEOKSANGTAE, A.GYEOLGWA_GB, #{s_date}, #{s_date}
+		  from GC_IMGWANDAESANG_M A left outer join DC_HAKJEOK_M B on A.HAKBEON = B.HAKBEON
+		 where 1 = 1
+		     <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
+				and A.NYEONDO = #{s_year}
+			</if>
+			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+				and A.GWAJEONG_GB = #{s_gwajeongGb}
+			</if>
+		   and nvl(A.JEOE_YN, 'N') = 'N';
+	
+		update DC_HAKJEOK_M TT
+		   set (HAKJEOKSANGTAE,
+		   		GUNBEON) = (select GYEOLGWA_GB, GUNBEON
+	   						   from GC_IMGWANDAESANG_M Z
+	   						   where Z.NYEONDO = #{s_year}
+							<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+								and Z.GWAJEONG_GB = #{s_gwajeongGb}
+							</if>
+	   						    and Z.HAKBEON = TT.HAKBEON
+	   						    and nvl(Z.JEOE_YN, 'N') = 'N')
+		 where 1 = 1
+		   and HAKJEOKSANGTAE = '11'
+		   and exists (select *
+		   				 from GC_IMGWANDAESANG_M Z
+					  where Z.NYEONDO = #{s_year}
+					<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+						and Z.GWAJEONG_GB = #{s_gwajeongGb}
+					</if>
+					    and Z.HAKBEON = TT.HAKBEON
+					    and nvl(Z.JEOE_YN, 'N') = 'N');
+	
+	
+		update GC_IMGWANDAESANG_M A
+		   set LAST_CHEORI_YN = 'Y'
+		 where 1 = 1
+	    <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
+			and A.NYEONDO = #{s_year}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+			and A.GWAJEONG_GB = #{s_gwajeongGb}
+		</if>
+		   and nvl(A.JEOE_YN, 'N') = 'N';
+	</update>
+	
+	<!-- 부서코드 가져오기 -->
+	<select id="selectBuseoCd" parameterType="map" resultType="egovMap">
+		SELECT BUSEO_CD
+		FROM cs_users_v1
+		WHERE USER_ID = #{updateId}
+		
+		UNION ALL
+		
+		SELECT BUSEO_CD
+		FROM cs_users_v2
+		WHERE USER_ID = #{updateId}
+		
+		UNION ALL
+		
+		SELECT BUSEO_CD
+		FROM cs_users_v3
+		WHERE USER_ID = #{updateId}
+		
+		UNION ALL
+		
+		SELECT BUSEO_CD
+		FROM cs_users_v4
+		WHERE USER_ID = #{updateId}
+	</select>
 </mapper>

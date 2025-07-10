@@ -391,16 +391,16 @@ commissionedAppointmentProcessing = {
 	//---------------------------------------------------
 	selectList01 : function() {
 		// 훈련차수
-		if ($('#commissionedAppointmentProcessing').find('#s_hunryeonChasu').val() == null || $('#commissionedAppointmentProcessing').find('#s_hunryeonChasu').val() == 0) {
-			warningModal.show("확인", "훈련차수를 선택하세요.");
-			return;
-		}
+		//if ($('#commissionedAppointmentProcessing').find('#s_hunryeonChasu').val() == null || $('#commissionedAppointmentProcessing').find('#s_hunryeonChasu').val() == 0) {
+		//	warningModal.show("확인", "훈련차수를 선택하세요.");
+		//	return;
+		//}
 		var ajaxOption = {
-				url : contextRoot + "/commissioned/commissioned/completion/processing/selectSuryoList.do",
+				url : contextRoot + "/commissioned/commissioned/commissioner/appointmentProcessing/selectImgwanList.do",
 				data : {
 					s_year			: $('#commissionedAppointmentProcessing').find("#s_year").val(),
 					s_gwajeongGb	: $('#commissionedAppointmentProcessing').find("#s_gwajeongGb").val(),
-					s_hunryeonChasu	: $('#commissionedAppointmentProcessing').find("#s_hunryeonChasu").val(),
+					s_hakgundanCd	: $('#commissionedAppointmentProcessing').find("#s_hakgundanCd").val(),
 					adminYn			: "${LoginUserVO.assessmentAdminYn}",
 					userId			: "${LoginUserVO.userId}",
 				},
@@ -445,12 +445,11 @@ commissionedAppointmentProcessing = {
 		}
 		try {
 	        var result = await $.ajax({
-	            url : contextRoot + "/commissioned/commissioned/completion/processing/checkSuryo.do",
+	            url : contextRoot + "/commissioned/commissioned/commissioner/appointmentProcessing/checkImgwan.do",
 	            data : {
 	                gwajeongGbNm : $('#commissionedAppointmentProcessing').find("#s_gwajeongGb option:checked").text(),
 	                s_year       : $('#commissionedAppointmentProcessing').find("#s_year").val(),
-	                s_gwajeongGb : $('#commissionedAppointmentProcessing').find("#s_gwajeongGb").val(),
-	                s_hunryeonChasu : $('#commissionedAppointmentProcessing').find("#s_hunryeonChasu").val(),
+	                s_gwajeongGb : $('#commissionedAppointmentProcessing').find("#s_gwajeongGb").val()
 	            },
 	            type : "post",
 	            dataType : "json"
@@ -471,12 +470,11 @@ commissionedAppointmentProcessing = {
 	            (async function() {
 	                try {
 	                    var result = await $.ajax({
-	                        url : contextRoot + "/commissioned/commissioned/completion/processing/saveSuryo.do",
+	                        url : contextRoot + "/commissioned/commissioned/commissioner/appointmentProcessing/saveImgwan.do",
 	                        data : {
 	                            gwajeongGbNm : $('#commissionedAppointmentProcessing').find("#s_gwajeongGb option:checked").text(),
 	                            s_year       : $('#commissionedAppointmentProcessing').find("#s_year").val(),
 	                            s_gwajeongGb : $('#commissionedAppointmentProcessing').find("#s_gwajeongGb").val(),
-	                            s_hunryeonChasu : $('#commissionedAppointmentProcessing').find("#s_hunryeonChasu").val(),
 	                            s_date		 : $('#commissionedAppointmentProcessing').find('#s_date').val()
 	                        },
 	                        type : "post",
@@ -508,6 +506,19 @@ commissionedAppointmentProcessing = {
 	        console.error("대상자 생성 실패:", error);
 	        dangerModal.show("오류", "대상자 생성 중 오류가 발생했습니다.");
 	    }
+	},
+	
+	//--------------------------------------------------- 
+	// Excel 저장
+	//---------------------------------------------------
+	excel01 : function() {
+		if (commissionedAppointmentProcessing.grid01.data.items.length == 0) {
+			warningModal.show("확인", "저장할 데이터가 없습니다.");
+		} else {
+						
+			exportExcelForGrid("임관종합평가 결과목록", commissionedAppointmentProcessing.grid01.getColumns(), commissionedAppointmentProcessing.dataView01.getItems(), commissionedAppointmentProcessing.menuInfo);
+		
+		}
 	},
 }
 </script>
