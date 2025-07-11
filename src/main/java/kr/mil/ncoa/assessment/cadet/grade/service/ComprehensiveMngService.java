@@ -37,6 +37,18 @@ public class ComprehensiveMngService {
 	}
 
 	// 소분류 리스트 가져오기
+	public ReturnHashMap selectCodeList2(ParamMap paramMap) {
+
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectCodeList2", paramMap);
+
+		resultMap.put("resultList", resultList);
+
+		return resultMap;
+	}
+	
+	// 소분류 리스트 가져오기
 	public ReturnHashMap selectCodeList3(ParamMap paramMap) {
 		System.out.println("selectSubmitList3service???//" + paramMap);
 		ReturnHashMap resultMap = new ReturnHashMap();
@@ -275,65 +287,135 @@ public class ComprehensiveMngService {
 		return resultMap;
 	}
 	
-	// 대상자 제출 가져오기
-		public ReturnHashMap addHwakJeong1(ParamMap paramMap) {
-			ReturnHashMap resultMap = new ReturnHashMap();
-			
-			int resultCount = 0;
-			
-			try {
-				// 사용자 IP
-				String updateIp = EgovHttpRequestHelper.getRequestIp();
-		        // 사용자 ID
-		        String inputId = SessionUtil.getUserId();
-		        String updateId = SessionUtil.getUserId();
-		        // 수정 URI
-		        String updatePg = EgovHttpRequestHelper.getRequestURI();
-		        
-				// ---------------------- 조건 1: 최종제출 여부 확인 ----------------------
-				int cnt = (int) commonDao.selectOne(SQLNAMESPACE, "hwakJeongCheck1", paramMap);
-				if (cnt > 0) {
-					resultMap.put("resultCode", "-1");
-					resultMap.put("resultMsg", "임관종합평가 대상자가 없습니다.");
-					return resultMap;
-				}
-				
-				// ---------------------- 조건 1: 최종제출 여부 확인 ----------------------
-				cnt = (int) commonDao.selectOne(SQLNAMESPACE, "hwakJeongCheck2", paramMap);
-				if (cnt > 0) {
-					resultMap.put("resultCode", "-1");
-					resultMap.put("resultMsg", "미확정된 내역이 없습니다.");
-					return resultMap;
-				}
+	// 대상자 확정 가져오기
+	public ReturnHashMap addHwakJeong1(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
 		
-		        
-				//System.out.println("📦 sendRegisterSubject paramMap2: " + paramMap);
+		int resultCount = 0;
 		
-		        // ParamMap에 값 추가
-		        paramMap.put("updateIp", updateIp);
-		        paramMap.put("inputId", inputId);
-		        paramMap.put("updateId", updateId);
-		        paramMap.put("updatePg", updatePg);
-		        
-		
-				commonDao.update(SQLNAMESPACE, "hwakJeongChange", paramMap);
-				
-				// 전송 처리
-				resultCount = commonDao.insert(SQLNAMESPACE, "hwakJeongInsert", paramMap);
-				
-				
-				if (resultCount > -1) {
-					resultMap.put("resultCode", "0");
-					resultMap.put("resultMsg" , "확정이 완료되었습니다.");
-				} else {
-					resultMap.put("resultCode", "-1");
-					resultMap.put("resultMsg" , "확정에 실패하였습니다.");
-				}
-			} catch (Exception e) {
-				log.info("insertAnnouncement error!");
-				throw new RuntimeException("확정 처리 중 오류 발생", e); // 트랜잭션 롤백 유도
+		try {
+			// 사용자 IP
+			String updateIp = EgovHttpRequestHelper.getRequestIp();
+	        // 사용자 ID
+	        String inputId = SessionUtil.getUserId();
+	        String updateId = SessionUtil.getUserId();
+	        // 수정 URI
+	        String updatePg = EgovHttpRequestHelper.getRequestURI();
+	        
+			// ---------------------- 조건 1: 최종제출 여부 확인 ----------------------
+			int cnt = (int) commonDao.selectOne(SQLNAMESPACE, "hwakJeongCheck1", paramMap);
+			if (cnt > 0) {
+				resultMap.put("resultCode", "-1");
+				resultMap.put("resultMsg", "임관종합평가 대상자가 없습니다.");
+				return resultMap;
 			}
-		
-			return resultMap;
+			
+			// ---------------------- 조건 1: 최종제출 여부 확인 ----------------------
+			cnt = (int) commonDao.selectOne(SQLNAMESPACE, "hwakJeongCheck2", paramMap);
+			if (cnt > 0) {
+				resultMap.put("resultCode", "-1");
+				resultMap.put("resultMsg", "미확정된 내역이 없습니다.");
+				return resultMap;
+			}
+	
+	        
+			//System.out.println("📦 sendRegisterSubject paramMap2: " + paramMap);
+	
+	        // ParamMap에 값 추가
+	        paramMap.put("updateIp", updateIp);
+	        paramMap.put("inputId", inputId);
+	        paramMap.put("updateId", updateId);
+	        paramMap.put("updatePg", updatePg);
+	        
+	
+			commonDao.update(SQLNAMESPACE, "hwakJeongChange", paramMap);
+			
+			// 전송 처리
+			resultCount = commonDao.insert(SQLNAMESPACE, "hwakJeongInsert", paramMap);
+			
+			
+			if (resultCount > -1) {
+				resultMap.put("resultCode", "0");
+				resultMap.put("resultMsg" , "확정이 완료되었습니다.");
+			} else {
+				resultMap.put("resultCode", "-1");
+				resultMap.put("resultMsg" , "확정에 실패하였습니다.");
+			}
+		} catch (Exception e) {
+			log.info("insertAnnouncement error!");
+			throw new RuntimeException("확정 처리 중 오류 발생", e); // 트랜잭션 롤백 유도
 		}
+	
+		return resultMap;
+	}
+	
+	// 대상자 제출 가져오기
+	public ReturnHashMap deleteHwakJeong1(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+		
+		int resultCount = 0;
+		
+		try {
+			// 사용자 IP
+			String updateIp = EgovHttpRequestHelper.getRequestIp();
+	        // 사용자 ID
+	        String inputId = SessionUtil.getUserId();
+	        String updateId = SessionUtil.getUserId();
+	        // 수정 URI
+	        String updatePg = EgovHttpRequestHelper.getRequestURI();
+	        
+			// ---------------------- 조건 1: 확정 취소 여부 확인 ----------------------
+			int cnt = (int) commonDao.selectOne(SQLNAMESPACE, "deleteHwakJeongCheck1", paramMap);
+			if (cnt > 0) {
+				resultMap.put("resultCode", "-1");
+				resultMap.put("resultMsg", "임관종합평가 대상자가 없습니다.");
+				return resultMap;
+			}
+			
+			// ---------------------- 조건 2: 확정 취소 여부 확인 ----------------------
+			cnt = (int) commonDao.selectOne(SQLNAMESPACE, "deleteHwakJeongCheck2", paramMap);
+			if (cnt > 0) {
+				resultMap.put("resultCode", "-1");
+				resultMap.put("resultMsg", "확정된 내역이 없습니다.");
+				return resultMap;
+			}
+			
+			// ---------------------- 조건 3: 확정취소 여부 확인 ----------------------
+			cnt = (int) commonDao.selectOne(SQLNAMESPACE, "deleteHwakJeongCheck3", paramMap);
+			if (cnt > 0) {
+				resultMap.put("resultCode", "-1");
+				resultMap.put("resultMsg", "이미 임관종합평가 결과가 입력되었습니다.");
+				return resultMap;
+			}
+	
+	        
+			//System.out.println("📦 sendRegisterSubject paramMap2: " + paramMap);
+	
+	        // ParamMap에 값 추가
+	        paramMap.put("updateIp", updateIp);
+	        paramMap.put("inputId", inputId);
+	        paramMap.put("updateId", updateId);
+	        paramMap.put("updatePg", updatePg);
+	        
+	
+			commonDao.update(SQLNAMESPACE, "deleteHwakJeongChange", paramMap);
+			
+			// 전송 처리
+			resultCount = commonDao.delete(SQLNAMESPACE, "deleteHwakJeongUpdate", paramMap);
+			
+			
+			if (resultCount > -1) {
+				resultMap.put("resultCode", "0");
+				resultMap.put("resultMsg" , "확정취소가 완료되었습니다.");
+			} else {
+				resultMap.put("resultCode", "-1");
+				resultMap.put("resultMsg" , "확정취소에 실패하였습니다.");
+			}
+		} catch (Exception e) {
+			log.info("insertAnnouncement error!");
+			throw new RuntimeException("확정 처리 중 오류 발생", e); // 트랜잭션 롤백 유도
+		}
+	
+		return resultMap;
+	}
 }

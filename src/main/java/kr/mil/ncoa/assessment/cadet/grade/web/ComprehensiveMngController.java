@@ -66,6 +66,24 @@ public class ComprehensiveMngController {
 		return resultMap;
 	}
 	
+	// 임관종합평가 과목 리스트 가져오기
+	@RequestMapping(value ="/assessment/cadet/grade/comprehensiveMng/selectCodeList2.do")
+	public @ResponseBody ReturnHashMap selectCodeList2(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = ComprehensiveMngService.selectCodeList2(paramMap);
+		
+		return resultMap;
+	}
+	
 	// 대대별 평가대상 리스트 가져오기
 	@RequestMapping(value ="/assessment/cadet/grade/comprehensiveMng/selectCodeList3.do")
 	public @ResponseBody ReturnHashMap selectDetailCodeList(ParamMap paramMap) {
@@ -174,6 +192,23 @@ public class ComprehensiveMngController {
 		return resultMap;
 	}
 	
+	// 임관 대상자 확정 취소
+	@RequestMapping(value ="/assessment/cadet/grade/comprehensiveMng/deleteHwakJeong1.do")
+	public @ResponseBody ReturnHashMap deleteHwakJeong1(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = ComprehensiveMngService.deleteHwakJeong1(paramMap);
+		
+		return resultMap;
+	}
 	// 대분류코드 삭제
 	@RequestMapping(value ="/assessment/cadet/grade/comprehensiveMng/deleteCode.do")
 	public @ResponseBody ReturnHashMap deleteCode(ParamMap paramMap) {

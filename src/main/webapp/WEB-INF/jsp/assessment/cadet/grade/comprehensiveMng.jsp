@@ -51,11 +51,11 @@
 	      </div>
 	
 	      <div class="col-auto">
-	        <select class="form-select form-select-sm" name="s_hunryeonGb" id="s_hunryeonGb" title="교육대 선택"></select>
+	        <select class="form-select form-select-sm" name="s_hunryeonGb" id="s_hunryeonGb" title="교육대 선택" hidden></select>
 	      </div>
 	      
 	       <div class="col-auto">
-	        <select class="form-select form-select-sm" name="s_psJungdae" id="s_psJungdae" title="중대 선택"></select>
+	        <select class="form-select form-select-sm" name="s_psJungdae" id="s_psJungdae" title="중대 선택" hidden></select>
 	      </div>
 	
 	
@@ -468,7 +468,7 @@ var assessmentComprehensiveMng = {
 		if (assessmentComprehensiveMng.grid02) assessmentComprehensiveMng.grid02.destroy();
 
 		assessmentComprehensiveMng.columns02 = [
-		  	{id: "SEQ"			,name: "No."		, field: "SEQ"			,minWidth:  80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Text},
+		  	{id: "no"			,name: "No."		, field: "no"			,minWidth:  80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Text},
 		  	{id: "sagwanNo"		,name: "후보생번호"	, field: "sagwanNo"		,minWidth: 200	,cssClass: ""			,resizable: true	,sortable: false	,editor: Slick.Editors.Text},
 		  	{id: "kname"		,name: "성명"			, field: "kname"		,minWidth: 120	,cssClass: ""			,resizable: true	,sortable: false	,editor: Slick.Editors.Text},
 		  	{id: "gisu"			,name: "기수"			, field: "gisu"			,minWidth: 120	,cssClass: ""			,resizable: true	,sortable: false	,editor: Slick.Editors.Text},
@@ -541,6 +541,8 @@ var assessmentComprehensiveMng = {
 		
 		assessmentComprehensiveMng.grid02.onClick.subscribe(function (e, args) {
 			var item = assessmentComprehensiveMng.dataView02.getItem(args.row);
+			
+			console.log("//aazz", item);
 		});
 	},
 
@@ -552,9 +554,9 @@ var assessmentComprehensiveMng = {
 		if (assessmentComprehensiveMng.grid03) assessmentComprehensiveMng.grid03.destroy();
 
 		assessmentComprehensiveMng.columns03 = [
-		  	{id: "daedaeNm"		,name: "교육대대"	, field: "daedaeNm"		,minWidth:  80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Text},
-		  	{id: "allInwon"		,name: "전체인원"	, field: "allInwon"		,minWidth: 200	,cssClass: ""			,resizable: true	,sortable: false	,editor: Slick.Editors.Text},
-		  	{id: "daesangInwon"	,name: "대상인원"	, field: "daesangInwon"	,minWidth: 120	,cssClass: ""			,resizable: true	,sortable: false	,editor: Slick.Editors.Text},
+		  	{id: "daedaeNm"		,name: "교육대대"	, field: "daedaeNm"		,minWidth:  80	,cssClass: "text-center",resizable: true	,sortable: false	},
+		  	{id: "allInwon"		,name: "전체인원"	, field: "allInwon"		,minWidth: 200	,cssClass: ""			,resizable: true	,sortable: false	},
+		  	{id: "daesangInwon"	,name: "대상인원"	, field: "daesangInwon"	,minWidth: 120	,cssClass: ""			,resizable: true	,sortable: false	},
 		];
 
 		// instantiate SlickGrid and SlickDataView
@@ -613,6 +615,12 @@ var assessmentComprehensiveMng = {
 		assessmentComprehensiveMng.grid03.onClick.subscribe(function (e, args) {
 			var item = assessmentComprehensiveMng.dataView03.getItem(args.row);
 		});
+		
+		assessmentComprehensiveMng.grid03.onSelectedRowsChanged.subscribe(function (e, args) {
+			setTimeout(function() {
+			    assessmentComprehensiveMng.selectList02();
+			}, 100);
+		});
 	},
 	
 	//---------------------------------------------------
@@ -654,34 +662,36 @@ var assessmentComprehensiveMng = {
 		assessmentComprehensiveMng.grid01.setActiveCell(0, 1);
 	},
 	
-	selectList02 : function(item) {
-		var ajaxOption = {
-				url : contextRoot + "/supervisor/system/basicinfo/commonCodeMng/selectDetailCodeList.do",
-				data : item,
-				success : assessmentComprehensiveMng.selectListCallback02
-			};
-			ajaxRequest(ajaxOption);
-	},
-	selectListCallback02 : function(responseData, resultList) {
-		// 그리드 초기화
-		assessmentComprehensiveMng.initGrid02();
-		
-		assessmentComprehensiveMng.data02 = resultList;
-		
-		// stat, id, No. 설정
-		for (var i = 0; i < assessmentComprehensiveMng.data02.length; i++){
-			assessmentComprehensiveMng.data02[i].stat 	= "R";
-			assessmentComprehensiveMng.data02[i].id 	= "id_" + i;
-			assessmentComprehensiveMng.data02[i].no 	= i + 1;
-			assessmentComprehensiveMng.data02[i].sort 	= (assessmentComprehensiveMng.data02[i].sort) ? assessmentComprehensiveMng.data02[i].sort + "" : "";	// 숫자형 컬럼값 문자형으로 변환
-		}
-		assessmentComprehensiveMng.dataView02.beginUpdate();
-		assessmentComprehensiveMng.dataView02.setItems(assessmentComprehensiveMng.data02);
-		assessmentComprehensiveMng.dataView02.endUpdate();
-		
-		assessmentComprehensiveMng.grid02.setFocus();
-		assessmentComprehensiveMng.grid02.invalidate();
-	},
+	selectList02 : function() {
+		 var activeRow = assessmentComprehensiveMng.grid01.activeRow;
+		 var item = assessmentComprehensiveMng.grid01.data.items[activeRow];
+			var ajaxOption = {
+					url : contextRoot + "/assessment/cadet/grade/comprehensiveMng/selectCodeList2.do",
+					data : item,
+					success : assessmentComprehensiveMng.selectListCallback02
+				};
+				ajaxRequest(ajaxOption);
+		},
+		selectListCallback02 : function(responseData, resultList) {
+			// 그리드 초기화
+			assessmentComprehensiveMng.initGrid02();
+			
+			assessmentComprehensiveMng.data02 = resultList;
+			
+			// stat, id, No. 설정
+			for (var i = 0; i < assessmentComprehensiveMng.data02.length; i++){
+				assessmentComprehensiveMng.data02[i].stat 	= "R";
+				assessmentComprehensiveMng.data02[i].id 	= "id_" + i;
+				assessmentComprehensiveMng.data02[i].no 	= i + 1;
+				assessmentComprehensiveMng.data02[i].sort 	= (assessmentComprehensiveMng.data02[i].sort) ? assessmentComprehensiveMng.data02[i].sort + "" : "";	// 숫자형 컬럼값 문자형으로 변환
+			}
+			assessmentComprehensiveMng.dataView02.beginUpdate();
+			assessmentComprehensiveMng.dataView02.setItems(assessmentComprehensiveMng.data02);
+			assessmentComprehensiveMng.dataView02.endUpdate();
+			
+			assessmentComprehensiveMng.grid02.setFocus();
+			assessmentComprehensiveMng.grid02.invalidate();
+		},
 	
 	selectList03 : function(item) {
 				
@@ -761,17 +771,14 @@ var assessmentComprehensiveMng = {
 
 		var activeRow = assessmentComprehensiveMng.grid01.activeRow;
 		
-		// 대분류코드 저장했는지 확인
-		if (assessmentComprehensiveMng.grid01.data.items[activeRow].stat == "C") {
-			warningModal.show("확인", "대분류를 먼저 저장 후 처리하십시오.");
-			return;
-		}
-		
 		var item = {
 				stat: "C",
 				id: "id_" + (new Date()).getTime(),
 				sayongYn: "Y",
-				daeCd: assessmentComprehensiveMng.dataView01.items[activeRow].soCd,	// 대분류코드 리스트의 코드
+				nyeondo: assessmentComprehensiveMng.dataView01.items[activeRow].nyeondo,	// 대상여부
+				gwajeongGb: assessmentComprehensiveMng.dataView01.items[activeRow].gwajeongGb,	// 대상여부
+				chasu: assessmentComprehensiveMng.dataView01.items[activeRow].chasu,	// 대상여부
+				pgHangmokCd: assessmentComprehensiveMng.dataView01.items[activeRow].pgHangmokCd,	// 대상여부
 				};
 		assessmentComprehensiveMng.dataView02.beginUpdate();
 		assessmentComprehensiveMng.dataView02.addItem(item);
@@ -786,54 +793,25 @@ var assessmentComprehensiveMng = {
 	},
 
 	//---------------------------------------------------
-	// Row 삭제
+	// 확정취소
 	//---------------------------------------------------
 	rowDelete01 : function() {
-		if (assessmentComprehensiveMng.grid01.data.items.length == 0) {
-			warningModal.show("확인", "삭제할 데이터가 없습니다.");
-		} else if (assessmentComprehensiveMng.grid01.activeRow === undefined || assessmentComprehensiveMng.grid01.activeRow === null) {
-			warningModal.show("확인", "삭제할 데이터를 선택하십시오.");
-		} else {
 			// 변경사항 반영
 			assessmentComprehensiveMng.grid01.getEditController().commitCurrentEdit();
 			
 			var activeRow = assessmentComprehensiveMng.grid01.activeRow;
+			var item = assessmentComprehensiveMng.grid01.data.items[activeRow];
 			
-			// 신규  Row이면 바로 삭제
-			if (assessmentComprehensiveMng.grid01.data.items[activeRow].stat == "C") {
-				assessmentComprehensiveMng.dataView01.deleteItem(assessmentComprehensiveMng.grid01.data.items[activeRow].id);
-				assessmentComprehensiveMng.grid01.invalidate();
-
-				// 활성 Row 데이터 detailForm에 값 표출
-				if (activeRow == assessmentComprehensiveMng.dataView01.items.length) activeRow--;
-				assessmentComprehensiveMng.grid01.scrollRowIntoView(activeRow);
-				assessmentComprehensiveMng.grid01.setActiveCell(activeRow, 0);
-				$('#assessmentComprehensiveMng').find('#detailForm').setDataToForm(assessmentComprehensiveMng.dataView01.items[activeRow]);
-				return;
-			}
-			
-			// 사용중 코드 확인
-			if (assessmentComprehensiveMng.grid01.data.items[activeRow].sayongYn == "Y") {
-				warningModal.show("확인", "사용중인 업무코드는 삭제할 수 없습니다.");
-				return;
-			}
-			
-			// 하위코드 있는지 확인
-			if (assessmentComprehensiveMng.grid02.data.items.length != 0) {
-				warningModal.show("확인", "하위코드를 먼저 삭제한 후 처리하십시오.");
-				return;
-			}
-			
-			confirmModal.show("삭제확인", "[" + assessmentComprehensiveMng.grid01.data.items[activeRow].codeNm + "] 삭제 하시겠습니까?");
+			confirmModal.show("삭제확인", "[" + assessmentComprehensiveMng.grid01.data.items[activeRow].pgHangmokNm + "]과목 임관종합평가 대상자를 확정취소하시겠습니까?");
 			$("#confirmModal").find(".confirm").off("click").on("click", function() {
 				var ajaxOption = {
-					url : contextRoot + "/supervisor/system/basicinfo/commonCodeMng/deleteCode.do",
-					data : assessmentComprehensiveMng.grid01.data.items[activeRow],
+					url : contextRoot + "/assessment/cadet/grade/comprehensiveMng/deleteHwakJeong1.do",
+					data : item,
 					success : assessmentComprehensiveMng.deleteCallback01
 				};
 				ajaxRequest(ajaxOption);
 			});
-		}
+		
 	},
 	deleteCallback01 : function(responseData) {
 		if (responseData.resultCode == "0") {
@@ -845,10 +823,18 @@ var assessmentComprehensiveMng = {
 		}
 	},
 	rowDelete02 : function() {
+		assessmentComprehensiveMng.grid01.getEditController().commitCurrentEdit();
+		var activeRow = assessmentComprehensiveMng.grid01.activeRow;
+		
+		if (assessmentComprehensiveMng.grid01.data.items[activeRow].hwakjeongYn == "Y") {
+			warningModal.show("확인", "이미 대상자가 확정되었습니다.");
+			return;
+		}
+		
 		if (assessmentComprehensiveMng.grid02.data.items.length == 0) {
-			warningModal.show("확인", "삭제할 데이터가 없습니다.");
+			warningModal.show("확인", "삭제할 자료가 없습니다.");
 		} else if (assessmentComprehensiveMng.grid02.activeRow === undefined || assessmentComprehensiveMng.grid02.activeRow === null) {
-			warningModal.show("확인", "삭제할 데이터를 선택하십시오.");
+			warningModal.show("확인", "삭제할 자료를 선택하십시오.");
 		} else {
 			// 변경사항 반영
 			assessmentComprehensiveMng.grid02.getEditController().commitCurrentEdit();
@@ -868,10 +854,10 @@ var assessmentComprehensiveMng = {
 				return;
 			}
 			
-			confirmModal.show("삭제확인", "[" + assessmentComprehensiveMng.grid02.data.items[activeRow].codeNm + "] 삭제 하시겠습니까?");
+			confirmModal.show("삭제확인", "[" + assessmentComprehensiveMng.grid02.data.items[activeRow].kname + "] 님을 임관종합평가대상자에서 삭제하시겠습니까?");
 			$("#confirmModal").find(".confirm").off("click").on("click", function() {
 				var ajaxOption = {
-					url : contextRoot + "/supervisor/system/basicinfo/commonCodeMng/deleteDetailCode.do",
+					url : contextRoot + "/assessment/cadet/grade/comprehensiveMng/deleteDetailCode.do",
 					data : assessmentComprehensiveMng.grid02.data.items[activeRow],
 					success : assessmentComprehensiveMng.deleteCallback02
 				};
@@ -922,6 +908,14 @@ var assessmentComprehensiveMng = {
 	dataSave02 : function() {
 		// 변경사항 반영
 		assessmentComprehensiveMng.grid02.getEditController().commitCurrentEdit();
+		
+		
+		var activeRow = assessmentComprehensiveMng.grid01.activeRow;
+		// 대분류코드 저장했는지 확인
+		if (assessmentComprehensiveMng.grid01.data.items[activeRow].hwakjeongYn == "Y") {
+			warningModal.show("확인", "이미 대상자가 확정되었습니다.");
+			return;
+		}
 
 		var data = [];
 		if (!assessmentComprehensiveMng.checkValid02(data)) return;
@@ -931,10 +925,10 @@ var assessmentComprehensiveMng = {
 			return;
 		}
 
-		confirmModal.show("저장확인", "공통코드(소분류) 변경내역을 저장 하시겠습니까?");
+		confirmModal.show("저장확인", "임관종합평가 대상자를 저장하시겠습니까?");
 		$("#confirmModal").find(".confirm").off("click").on("click", function() {
 			var ajaxOption = {
-				url : contextRoot + "/supervisor/system/basicinfo/commonCodeMng/saveDetailCode.do",
+				url : contextRoot + "/assessment/cadet/grade/comprehensiveMng/saveDetailCode.do",
 				data : {"dataList": JSON.stringify(data)},
 				success : assessmentComprehensiveMng.saveCallback02
 			};
@@ -1032,34 +1026,34 @@ var assessmentComprehensiveMng = {
 
 			if (items[i].stat == "C" || items[i].stat == "U") {
 				// 대분류 코드
-				if (items[i].soCd == null || items[i].soCd.trim() === "") {
-					warningModal.show("확인", "소분류 코드를 입력 하십시오.");
-					$("#warningModal").find(".confirm").off("click").on("click", function() {
-						assessmentComprehensiveMng.grid02.scrollRowIntoView(i);
-						assessmentComprehensiveMng.grid02.setActiveCell(i, 0);
-					});
-					return false;
-				}
+				//if (items[i].soCd == null || items[i].soCd.trim() === "") {
+				//	warningModal.show("확인", "소분류 코드를 입력 하십시오.");
+				//	$("#warningModal").find(".confirm").off("click").on("click", function() {
+				//		assessmentComprehensiveMng.grid02.scrollRowIntoView(i);
+				//		assessmentComprehensiveMng.grid02.setActiveCell(i, 0);
+				//	});
+				//	return false;
+				//}
 				// 입력한 소분류코드가 리스트에 존재하는지 확인
-				var count = items.reduce((acc, curr) => {
-					if (curr["soCd"] == items[i].soCd) {
-						return (acc + 1);
-					}
-					return acc;
-				}, 0);
-				if (count > 1) {
-					warningModal.show("확인", "이미 사용중인 코드입니다.");
-					return false;
-				}				
+				//var count = items.reduce((acc, curr) => {
+				//	if (curr["soCd"] == items[i].soCd) {
+				//		return (acc + 1);
+				//	}
+				//	return acc;
+				//}, 0);
+				//if (count > 1) {
+				//	warningModal.show("확인", "이미 사용중인 코드입니다.");
+				//	return false;
+				//}				
 				// 소분류 코드명
-				if (items[i].codeNm == null || items[i].codeNm.trim() === "") {
-					warningModal.show("확인", "소분류 코드명을 입력 하십시오.");
-					$("#warningModal").find(".confirm").off("click").on("click", function() {
-						assessmentComprehensiveMng.grid02.scrollRowIntoView(i);
-						assessmentComprehensiveMng.grid02.setActiveCell(i, 1);
-					});
-					return false;
-				}
+				//if (items[i].hakbeon == null || items[i].hakbeon.trim() === "") {
+				//	warningModal.show("확인", "학번을 입력 하십시오.");
+				//	$("#warningModal").find(".confirm").off("click").on("click", function() {
+				//		assessmentComprehensiveMng.grid02.scrollRowIntoView(i);
+				//		assessmentComprehensiveMng.grid02.setActiveCell(i, 1);
+				//	});
+				//	return false;
+				//}
 				data.push(items[i]);
 			}
 		}

@@ -82,7 +82,40 @@
 		order by A.PG_HANGMOK_CD
 		;
 	</select>
-	
+	<!-- 대분류 리스트 가져오기 -->
+	<select id="selectCodeList2" parameterType="map" resultType="egovMap">
+		select A.NYEONDO
+		      ,A.GWAJEONG_GB
+		      ,A.CHASU
+		      ,A.HAKBEON
+		      ,A.PG_HANGMOK_CD
+		      ,A.SEONJEONG_SAYU
+		      ,A.DAESANG_YN
+		      ,A.PS_DAEDAE
+		      ,A.TG_JEONSA_YN
+		      ,A.TOP_CADET_YN
+		      ,A.HWAKJEONG_YN
+		      ,A.HWAKJEONG_DT
+		      ,A.HWAKJEONG_ID
+		      ,B.SAGWAN_NO
+		      ,B.KNAME
+		      ,B.GISU
+		      ,B.SEX_CD
+		      ,(select CODE_NM from CS_COMMON_C Z where Z.DAE_CD = 'CS180' and Z.SO_CD = B.SEX_CD) as SEX_NM
+		      ,B.HAKGUNDAN_CD
+		      ,B.BIRTH_DT
+		      ,H.HAKGUNDAN_NM
+		  from GC_IP_DAESANG_M A left outer join DC_HAKJEOK_M B on A.HAKBEON = B.HAKBEON
+		                             left outer join RA_HAKGUNDAN_M H on B.HAKGUNDAN_CD = H.HAKGUNDAN_CD
+		 where 1 = 1
+		   and A.NYEONDO = #{nyeondo}
+		   and A.GWAJEONG_GB = #{gwajeongGb}
+		   and A.CHASU = #{chasu}
+		   and A.PG_HANGMOK_CD = #{pgHangmokCd}
+		order by KNAME, SAGWAN_NO
+		;
+	</select>
+		
 	<!-- 소분류 리스트 가져오기 -->
 	<select id="selectCodeList3" parameterType="map" resultType="egovMap">
 		select A.NYEONDO
@@ -177,6 +210,40 @@
 	           ;
 	</select>
 	
+	<select id="deleteHwakJeongCheck1" parameterType="map" resultType="int">
+		select count(*)
+	          from GC_IP_DAESANG_M Z
+	         where Z.NYEONDO = #{nyeondo}
+	           and Z.GWAJEONG_GB = #{gwajeongGb}
+	           and Z.CHASU = #{chasu}
+	           and Z.PG_HANGMOK_CD = #{pgHangmokCd}
+			   ;
+	</select>
+	
+	<select id="deleteHwakJeongCheck2" parameterType="map" resultType="int">
+		select count(*)
+			  from GC_IP_DAESANG_M Z
+	         where Z.NYEONDO = #{nyeondo}
+	           and Z.GWAJEONG_GB = #{gwajeongGb}
+	           and Z.CHASU = #{chasu}
+	           and Z.PG_HANGMOK_CD = #{pgHangmokCd}
+	           and Z.HWAKJEONG_YN = 'Y'
+	           ;
+	</select>
+	
+	<select id="deleteHwakJeongCheck3" parameterType="map" resultType="int">
+		select count(*)
+			  from GC_IP_GWAMOK_RST_M Z
+	         where Z.NYEONDO = #{nyeondo}
+	           and Z.GWAJEONG_GB = #{gwajeongGb}
+	           and Z.CHASU = #{chasu}
+	           and Z.PG_HANGMOK_CD = #{pgHangmokCd}
+	           <![CDATA[
+	           and Z.PANJEONG_GB <> ''
+	           ]]>
+	           and Z.RANK not in ('Y', 'C')
+	           ;
+	</select>
 	<!-- 임관 대상자 삭제 -->
 	<delete id="deletegIpDaesangM" parameterType="map">
 		delete from GC_IP_DAESANG_M
@@ -264,7 +331,7 @@
 	</insert>	
 	
 	
-	<!-- 임관 대상자 확정 (수정) -->
+	<!-- 임관 대상자 확정 -->
 	<update id="hwakJeongChange" parameterType="map">
 		update GC_IP_DAESANG_M
 		   set HWAKJEONG_YN = 'Y'
@@ -273,6 +340,18 @@
 	       and CHASU = #{chasu}
 	       and PG_HANGMOK_CD = #{pgHangmokCd}
 	       and HWAKJEONG_YN = 'N'
+		   ;
+	</update>	
+	
+	<!-- 임관 대상자 확정취소 -->
+	<update id="deleteHwakJeongChange" parameterType="map">
+		update GC_IP_DAESANG_M
+		   set HWAKJEONG_YN = 'N'
+	     where NYEONDO = #{nyeondo}
+	       and GWAJEONG_GB = #{gwajeongGb}
+	       and CHASU = #{chasu}
+	       and PG_HANGMOK_CD = #{pgHangmokCd}
+	       and HWAKJEONG_YN = 'Y'
 		   ;
 	</update>	
 	
@@ -314,6 +393,15 @@
 	       and A.DAESANG_YN = 'Y'
 		   ;
 	</insert>	
+	<!-- 임관 대상자 확정취소 -->
+	<delete id="deleteHwakJeongUpdate" parameterType="map">
+		delete from GC_IP_GWAMOK_RST_M
+	     where NYEONDO = #{nyeondo}
+	       and GWAJEONG_GB = #{gwajeongGb}
+	       and CHASU = #{chasu}
+	       and PG_HANGMOK_CD = #{pgHangmokCd}
+		   ;
+	</delete>	
 	
 	<delete id="deleteCode" parameterType="map">
 		delete from CS_COMMON_C
@@ -385,68 +473,31 @@
 
 	<!-- 소분류코드 삭제 -->
 	<delete id="deleteDetailCode" parameterType="map">
-		delete from CS_COMMON_C
-		where DAE_CD = #{daeCd}
-		  and SO_CD = #{soCd}
+		delete from GC_IP_DAESANG_M
+		 where NYEONDO = #{nyeondo}
+		   and GWAJEONG_GB = #{gwajeongGb}
+		   and CHASU = #{chasu}
+		   and PG_HANGMOK_CD = #{pgHangmokCd}
+		   and HAKBEON = #{hakbeon}
+		   ;
 	</delete>	
 
 	<!-- 소분류코드 저장 -->
 	<update id="saveDetailCode" parameterType="map">
 		<foreach collection="dataList" item="item" separator=" ">
-			<if test='item.stat == "C"'>
-				insert into CS_COMMON_C
-				(
-				    DAE_CD, SO_CD,
-				    UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
-				    INPUT_ID, INPUT_DT,
-				    CODE_NM, CODE_ENM, CODE_YAKEO_NM, CODE_YAKEO_ENM,
-				    CODE_NAEYEOK, SAYONG_YN, SAYONGJA_SAYONG_YN,
-				    Sort, CODE_LVL,
-				    ITEM01, ITEM02, ITEM03, ITEM04, ITEM05,
-				    ITEM06, ITEM07, ITEM08, ITEM09, ITEM10,
-				    BIGO
-				)
-				VALUES
-				(
-				    #{item.daeCd}, #{item.soCd},
-				    #{item.updateId}, SYSTIMESTAMP, #{item.updatePg}, #{item.updateIp},
-				    #{item.inputId}, SYSTIMESTAMP,
-				    #{item.codeNm}, #{item.codeEnm}, #{item.codeYakeoNm}, #{item.codeYakeoEnm},
-				    #{item.codeNaeyeok}, #{item.sayongYn}, #{item.sayongjaSayongYn},
-				    #{item.sort}, '4',
-				    #{item.item01}, #{item.item02}, #{item.item03}, #{item.item04}, #{item.item05},
-				    #{item.item06}, #{item.item07}, #{item.item08}, #{item.item09}, #{item.item10},
-				    #{item.bigo}
-				);
-			</if>
-			<if test='item.stat == "U"'>
-				update CS_COMMON_C
-				   set CODE_NM = #{item.codeNm}
-				      ,CODE_ENM = #{item.codeEnm}
-				      ,CODE_YAKEO_NM = #{item.codeYakeoNm}
-				      ,CODE_YAKEO_ENM = #{item.codeYakeoEnm}
-				      ,CODE_NAEYEOK = #{item.codeNaeyeok}
-				      ,SAYONG_YN = #{item.sayongYn}
-				      ,SAYONGJA_SAYONG_YN = #{item.sayongjaSayongYn}
-				      ,Sort = #{item.sort}
-				      ,ITEM01 = #{item.item01}
-				      ,ITEM02 = #{item.item02}
-				      ,ITEM03 = #{item.item03}
-				      ,ITEM04 = #{item.item04}
-				      ,ITEM05 = #{item.item05}
-				      ,ITEM06 = #{item.item06}
-				      ,ITEM07 = #{item.item07}
-				      ,ITEM08 = #{item.item08}
-				      ,ITEM09 = #{item.item09}
-				      ,ITEM10 = #{item.item10}
-				      ,UPDATE_ID = #{item.updateId}
-				      ,UPDATE_DT = SYSTIMESTAMP
-				      ,UPDATE_PG = #{item.updatePg}
-				      ,UPDATE_IP = #{item.updateIp}
-				      ,BIGO = #{item.bigo}
-				 where DAE_CD = #{item.daeCd}
-				   and SO_CD = #{item.soCd};
-			</if>
+			update GC_IP_DAESANG_M
+			   set UPDATE_ID = #{inputId}
+			      ,UPDATE_DT = SYSTIMESTAMP
+			      ,UPDATE_PG = #{updatePg}
+			      ,UPDATE_IP = #{updateIp}
+			      ,DAESANG_YN = #{daesangYn}
+			      ,SEONJEONG_SAYU = #{seonjeongSayu}
+			 where NYEONDO = #{nyeondo}
+			   and GWAJEONG_GB = #{gwajeongGb}
+			   and CHASU = #{chasu}
+			   and PG_HANGMOK_CD = #{pgHangmokCd}
+			   and HAKBEON = #{hakbeon}
+			   ;
 		</foreach>
 	</update>	
 </mapper>
