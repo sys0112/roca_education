@@ -65,9 +65,6 @@
 
 	<!-- 분리학군단 검색 모달 -->
 	<jsp:include page="../common/popup/searchRntcSubPopup.jsp" />
-
-	<!-- 기간변경 검색 모달 -->
-	<jsp:include page="../common/popup/seongjuckDateChangePopup.jsp" />
 	
 	<!-- 교육대대 검색 모달(소대 선택용) -->
 	<jsp:include page="../common/popup/searchBattalionPopup.jsp" />

@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+<mapper namespace="reserve.trainee.personal.info">
+
+	<!-- 학적 팝업 리스트 가져오기 -->
+	<select id="selectHakjeokList" parameterType="map" resultType="egovMap">
+			select
+				HJ.HAKBEON																				as P_HAKBEON,
+				HJ.KNAME																				as P_KNAME,
+				HJ.ENAME																				as P_ENAME,
+				HJ.CNAME																				as P_CNAME,
+				HJ.GUNBEON																				as P_GUNBEON,
+				HJ.JUMIN_NO																				as P_JUMIN_NO,
+				HJ.BIRTH_DT																				as P_BIRTH_DT,
+				HJ.SOSOK_BUDAE_NM																		as P_SOSOK_BUDAE_NM,
+				HJ.GYEGEUP_NM																			as P_GYEGEUP_NM,
+				HJ.SEX_CD																				as P_SEX_CD,
+				(select CODE_NM from CS_COMMON_C where DAE_CD = 'CS180' and SO_CD = HJ.SEX_CD ) 		as P_SEX_NM,
+				HJ.JIKCHAEK_NM																			as P_JIKCHAEK_NM,
+				HJ.BYEONGGWA_CD																			as P_BYEONGGWA_CD,
+				(select CODE_NM from CS_COMMON_C where DAE_CD = 'GC010' and SO_CD = HJ.BYEONGGWA_CD ) 	as P_BYEONGGWA_NM,
+				HJ.CHULSIN_GISU																			as P_CHULSIN_GISU,
+				HJ.GUNDAE_GB																			as P_GUNDAE_GB,
+				(select CODE_NM from CS_COMMON_C where DAE_CD = 'CS390' and SO_CD = HJ.GUNDAE_GB ) 		as P_GUNDAE_NM,
+				HJ.IMGWAN_DT																			as P_IMGWAN_DT,
+				HJ.JEONYEOK_DT																			as P_JEONYEOK_DT,
+				HJ.BIGO																					as P_BIGO
+			from
+				MA_HAKJEOK_M HJ
+			where
+			1=1
+			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_userNm)">
+				and (trim(Replace(HJ.KNAME, ' ', '')) like '%' || trim(Replace(#{s_userNm}, ' ', '')) || '%'
+					or trim(Replace(HJ.GUNBEON, ' ', '')) like '%' || trim(Replace(#{s_userNm}, ' ', '')) || '%')
+			</if>
+			;
+						
+	</select>
+	
+	<!-- 학적리스트1 가져오기 -->
+	<select id="selectHakjeokList1" parameterType="map" resultType="egovMap">
+			select HAKBEON
+			      ,KNAME
+			      ,ENAME
+			      ,CNAME
+			      ,GUNBEON
+			      ,JUMIN_NO
+			      ,BIRTH_DT
+			      ,SOSOK_BUDAE_NM
+			      ,GYEGEUP_NM
+			      ,SEX_CD
+			      ,JIKCHAEK_NM
+			      ,BYEONGGWA_CD
+			      ,CHULSIN_GISU
+			      ,GUNDAE_GB
+			      ,IMGWAN_DT
+			      ,JEONYEOK_DT
+			      ,BIGO
+			      ,GYEJWA_NO
+			      ,DELETE_CHK
+			      ,GUNMUWON_NO
+			      ,BANK_NM
+			  from MA_HAKJEOK_M
+			 where 1 = 1
+			   and HAKBEON = #{s_gunbeon}
+			   ;
+						
+	</select>
+	
+	<!-- 학적리스트2 가져오기 -->
+	<select id="selectHakjeokList2" parameterType="map" resultType="egovMap">
+			select HAKBEON
+			      ,SINCHE_RANK
+			      ,SINJANG
+			      ,CHEJUNG
+			      ,SIRYEOK_L
+			      ,SIRYEOK_R
+			      ,ANGYEONG_YN
+			      ,HYEOLAEK_TYPE
+			      ,HYEOLAEK_TYPE_RH
+			      ,OENSON_YN
+			      ,CHWIMI
+			      ,TEUKGI
+			      ,HEUBYEON_YN
+			      ,TEL
+			      ,HTEL
+			      ,EMAIL
+			      ,POST_NO
+			      ,JUSO1
+			      ,JUSO2
+			      ,BIGO
+			      ,GYEOLHON_YN
+			      ,JILBYEONG
+			      ,JONGGYO_CD
+			  from MA_SINSANG_M
+			 where 1 = 1
+			   and HAKBEON = #{s_gunbeon}
+			   ;
+						
+	</select>
+	
+	
+	<!-- 공지리스트 가져오기 -->
+	<select id="selectHakjeokList3" parameterType="map" resultType="egovMap">
+			select
+					HI.NYEONDO,
+					HI.GWAJEONG_GB,
+					(select CODE_NM from CS_COMMON_C where DAE_CD = 'MA020' and SO_CD = HI.GWAJEONG_GB) as GWAJEONG_NM,
+					HI.CHASU,
+					HI.SINBUN_GB,
+					(select CODE_NM from CS_COMMON_C where DAE_CD = 'MA030' and SO_CD = HI.SINBUN_GB) as SINBUN_NM,
+					HI.GISU,
+					HI.HUNRYEON_NM,
+					HI.START_DT,
+					HI.END_DT,
+					HI.JUSU,
+					HI.BIGO,
+					HD.HAKBEON
+				from
+					MA_HUNRYEON_ILJEONG_M HI, MA_HUNRYEON_DAESANG_M HD
+				where 1=1
+				and HI.NYEONDO = HD.NYEONDO
+				and HI.GWAJEONG_GB = HD.GWAJEONG_GB
+				and HI.CHASU = HD.CHASU
+				and HD.HAKBEON = #{s_gunbeon}
+				;
+			
+	</select>
+	
+	<update id="savetHakjeok" parameterType="map">
+		<foreach collection="dataList" item="item" separator=" ">
+
+		</foreach>
+	</update>
+	
+	
+
+</mapper>

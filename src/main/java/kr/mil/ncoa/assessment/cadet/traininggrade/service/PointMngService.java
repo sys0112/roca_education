@@ -287,8 +287,6 @@ public class PointMngService {
 	        // 수정 URI
 	        String updatePg = EgovHttpRequestHelper.getRequestURI();
 
-	        
-			//System.out.println("📦 sendRegisterSubject paramMap2: " + paramMap);
 
 	        // ParamMap에 값 추가
 	        paramMap.put("updateIp", updateIp);
