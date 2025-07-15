@@ -800,7 +800,7 @@ var reserveInfo = {
 			//	return;
 			//}
 
-			confirmModal.show("저장확인", "변경사항을 저장 하시겠습니까?");
+			confirmModal.show("저장확인", $("#reserveInfo").find("#s_kname").val() + "의 변경사항을 저장 하시겠습니까?");
 			$("#confirmModal").find(".confirm").off("click").on("click", function() {
 				(async function() {
 					try {
@@ -810,6 +810,8 @@ var reserveInfo = {
 						formData.forEach(function(item) {
 							dataObj[item.name] = item.value;
 						});
+						dataObj["s_gunbeon"] = $("#reserveInfo").find("#s_sagwanNo").val();
+						
 						var data01 = [dataObj];
 						
 	                    var result = await $.ajax({
@@ -827,7 +829,7 @@ var reserveInfo = {
 			});
 		},
 		saveCallback01 : async function(responseData) {
-			var activeRow01 = reserveInfo.grid01.activeRow;
+			//var activeRow01 = reserveInfo.grid01.activeRow;
 			
 			//const item = reserveInfo.grid01.data.items[activeRow01]
 			try {

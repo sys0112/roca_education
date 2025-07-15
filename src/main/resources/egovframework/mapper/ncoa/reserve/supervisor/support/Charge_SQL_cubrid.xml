@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+<mapper namespace="reserve.supervisor.support.charge">
+	
+	<select id="selectChargeList" parameterType="map" resultType="egovMap">
+		select
+			HD.NYEONDO,
+			HD.GWAJEONG_GB,
+			HD.CHASU,
+			HD.HAKBEON,
+			HD.GYOBEON,
+			HD.KNAME,
+			HD.GUNBEON,
+			HD.JUMIN_NO,
+			HD.BIRTH_DT,
+			HD.SOSOK_BUDAE_NM,
+			HD.GYEGEUP_NM,
+			HD.PS_GEONMUL_CD,
+			HD.PS_HOSIL_CD,
+			(select AA.GEONMUL_NM || ' '|| BB.HOSIL_NM from MA_GEONMUL_M AA, MA_HOSIL_M BB where AA.GEONMUL_CD = BB.GEONMUL_CD and BB.GEONMUL_CD = HD.PS_GEONMUL_CD and BB.HOSIL_CD = HD.PS_HOSIL_CD) as HOSIL_NM,
+			nvl(decode(length(HD.IPGYO_YN), 0, null, HD.IPGYO_YN), 'N') as IPGYO_YN,
+			HD.IPGYO_DT,
+			HD.IPGYO_SANGTAE,
+			HD.TOESO_SAYU,
+			HD.SEBU_SAYU,
+			HD.TOESO_DT,
+			HD.PS_BAN,
+			HD.PS_JO,
+			SB.HAKBEON as SB_HAKBEON,
+			SB.TOESO_YEJEONG_DT,
+			SB.SUKBAK_ILSU,
+			SB.GIBON_AMT,
+			SB.CHUGA_AMT,
+			SB.SUKBAK_AMT,
+			SB.SANJEONG_NAEYEOK,
+			SB.BIGO,
+			nvl(decode(length(SB.HWAKJEONG_YN), 0, null, SB.HWAKJEONG_YN), 'N') as HWAKJEONG_YN
+		from
+			MA_HUNRYEON_DAESANG_M HD, MA_SUKBAKBI_M SB
+		where 1=1
+		and nvl(decode(length(HD.IPGYO_YN), 0, null, HD.IPGYO_YN), 'N') = 'Y'
+		and HD.NYEONDO = SB.NYEONDO(+)
+		and HD.GWAJEONG_GB = SB.GWAJEONG_GB(+)
+		and HD.CHASU = SB.CHASU(+)
+		and HD.HAKBEON = SB.HAKBEON(+)
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
+			and HD.NYEONDO = #{s_year}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+			and HD.GWAJEONG_GB = #{s_gwajeongGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
+			and HD.CHASU = #{s_hunryeonChasu}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_geonmulCd)">
+			and HD.PS_GEONMUL_CD = #{s_geonmulCd}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_psBan)">
+			and HD.PS_BAN = #{s_psBan}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_sosokBudaeNm)">
+			and HD.SOSOK_BUDAE_NM like '%' || #{s_sosokBudaeNm} || '%'
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_name)">
+			and HD.KNAME like #{s_name}
+		</if>
+		order by HD.PS_BAN, HD.PS_JO, HD.GYOBEON, HD.KNAME
+		;
+	</select>
+	
+	<!-- 편성반 셀렉트 박스 리스트 가져오기 -->
+	<select id="selectPsBanList" parameterType="map" resultType="egovMap">
+		select BAN_CD, BAN_NM
+		from MA_GAESEOLBAN_M
+		where 1 = 1
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
+			and NYEONDO = #{s_year}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+			and GWAJEONG_GB = #{s_gwajeongGb}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_chasu)">
+			and CHASU = #{s_chasu}
+		</if>
+	</select>
+	
+	<!-- 편성반 셀렉트 박스 리스트 가져오기 -->
+	<select id="selectSGeonmulCdList" parameterType="map" resultType="egovMap">
+		select GEONMUL_CD, GEONMUL_NM
+			from MA_GEONMUL_M
+			where SAYONG_YN = 'Y'
+			;
+	</select>
+	
+	<!-- 번호 셀렉트 박스 리스트 가져오기 -->
+	<select id="getAccountInfo" parameterType="map" resultType="egovMap">
+		select ITEM01, ITEM02
+		  from CS_COMMON_C
+		 where DAE_CD = 'MA997'
+		   and SO_CD = '01'
+		   ;
+	</select>
+	
+	<!-- 교육과정별 기수 저장 -->
+	<update id="saveGwanri" parameterType="map">
+		<foreach collection="dataList" item="item" separator=" ">		
+				update CS_COMMON_C
+				   set ITEM01 = #{item.item1},
+				   	   ITEM02 = #{item.item2}
+				 where 1 = 1
+				   and DAE_CD = 'MA997'
+				   and SO_CD = '01'
+				   ;
+		</foreach>
+	</update>	
+
+</mapper>

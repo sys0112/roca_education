@@ -128,9 +128,143 @@
 			
 	</select>
 	
+	<!-- 공지리스트 가져오기 -->
+	<select id="sinsangCntCheck" parameterType="map" resultType="int">
+		<foreach collection="dataList" item="item" separator=" ">
+			select count(*)
+				from MA_SINSANG_M
+				where HAKBEON = #{item.s_gunbeon}
+				;
+		</foreach>
+	</select>
+	
 	<update id="savetHakjeok" parameterType="map">
 		<foreach collection="dataList" item="item" separator=" ">
-
+				update MA_HAKJEOK_M
+					   set KNAME = #{item.kname}
+					   	, BIRTH_DT = #{item.birthDt}
+					   	, SOSOK_BUDAE_NM = #{item.sosokBudaeNm}
+					   	, GYEGEUP_NM = #{item.gyegupNm}
+					   	, SEX_CD = #{item.sexCd}
+					   	, JIKCHAEK_NM = #{item.jikchaekNm}
+					   	, BYEONGGWA_CD = #{item.byeonggwaCd}
+					   	, CHULSIN_GISU = #{item.chulsinGisu}
+					   	, BIGO = #{item.bigo}
+					   	, GYEJWA_NO = #{item.gyejwaNo}
+					   	, BANK_NM = #{item.bankNm}
+					    , UPDATE_ID = #{item.inputId}
+					    , UPDATE_DT = SYSTIMESTAMP
+					    , UPDATE_PG = #{item.updatePg}
+					    , UPDATE_IP = #{item.updateIp}
+					 where 1=1
+					 and HAKBEON = #{item.s_gunbeon}
+					   ;
+				<if test='item.check == "0"'>
+					
+					insert into MA_SINSANG_M
+					(
+						HAKBEON,
+						UPDATE_ID,
+						UPDATE_DT,
+						UPDATE_PG,
+						UPDATE_IP,
+						INPUT_ID,
+						INPUT_DT,
+						SINCHE_RANK,
+						SINJANG,
+						CHEJUNG,
+						SIRYEOK_L,
+						SIRYEOK_R,
+						ANGYEONG_YN,
+						HYEOLAEK_TYPE,
+						HYEOLAEK_TYPE_RH,
+						OENSON_YN,
+						CHWIMI,
+						TEUKGI,
+						HEUBYEON_YN,
+						TEL,
+						HTEL,
+						EMAIL,
+						POST_NO,
+						JUSO1,
+						JUSO2,
+						BONJEOK_POST_NO,
+						BONJEOK_JUSO1,
+						BONJEOK_JUSO2,
+						BIGO,
+						GYEOLHON_YN,
+						JILBYEONG,
+						JONGGYO_CD
+					)
+					values
+					(
+					    #{item.s_gunbeon},
+					    #{item.inputId},
+					    SYSTIMESTAMP,
+					    #{item.updatePg},
+					    #{item.updateIp},
+					    #{item.inputId},
+					    SYSTIMESTAMP,
+					    #{item.sincheRank},
+					    #{item.sinjang},
+					    #{item.chejung},
+					    #{item.siryeokL},
+					    #{item.siryeokR},
+					    #{item.angyeongYn},
+					    #{item.hyeolaekType},
+					    #{item.hyeolaekTypeRh},
+					    #{item.oensonYn},
+					    #{item.chwimi},
+					    #{item.teukgi},
+					    #{item.heubyeonYn},
+					    #{item.tel},
+					    #{item.htel},
+					    #{item.email},
+					    #{item.postNo},
+					    #{item.juso1},
+					    #{item.juso2},
+					    #{item.bonjeokPostNo},
+					    #{item.bonjeokJuso1},
+					    #{item.bonjeokJuso2},
+					    #{item.bigo},
+					    #{item.gyeolhonYn},
+					    #{item.jilbyeong},
+					    #{item.jonggyoCd}
+					)
+			</if>
+			<if test='item.check == "1"'>
+					update MA_SINSANG_M
+						set SINCHE_RANK			= #{item.sincheRank}
+						 , SINJANG				= #{item.sinjang}
+						 , CHEJUNG				= #{item.chejung}
+						 , SIRYEOK_L			= #{item.siryeokL}
+						 , SIRYEOK_R			= #{item.siryeokR}
+						 , ANGYEONG_YN			= #{item.angyeongYn}
+						 , HYEOLAEK_TYPE		= #{item.hyeolaekType}
+						 , HYEOLAEK_TYPE_RH		= #{item.hyeolaekTypeRh}
+						 , OENSON_YN			= #{item.oensonYn}
+						 , CHWIMI				= #{item.chwimi}
+						 , TEUKGI				= #{item.teukgi}
+						 , HEUBYEON_YN			= #{item.heubyeonYn}
+						 , TEL					= #{item.tel}
+						 , HTEL					= #{item.htel}
+						 , EMAIL				= #{item.email}
+						 , POST_NO				= #{item.postNo}
+						 , JUSO1				= #{item.juso1}
+						 , JUSO2				= #{item.juso2}
+						 , BONJEOK_POST_NO		= #{item.bonjeokPostNo}
+						 , BONJEOK_JUSO1		= #{item.bonjeokJuso1}
+						 , BONJEOK_JUSO2		= #{item.bonjeokJuso2}
+						 , BIGO					= #{item.bigo}
+						 , GYEOLHON_YN			= #{item.gyeolhonYn}
+						 , JILBYEONG			= #{item.jilbyeong}
+						 , JONGGYO_CD			= #{item.jonggyoCd}
+						 , UPDATE_ID			= #{item.inputId}
+						 , UPDATE_DT			= SYSTIMESTAMP
+						 , UPDATE_PG			= #{item.updatePg}
+						 , UPDATE_IP			= #{item.updateIp}
+				  	where HAKBEON				= #{item.s_gunbeon}
+			</if>
 		</foreach>
 	</update>
 	

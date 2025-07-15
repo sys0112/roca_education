@@ -107,9 +107,20 @@ public class InfoService {
 					paramMapList.get(i).put("updatePg", EgovHttpRequestHelper.getRequestURI());
 				}
 				
+				
+				
 				// 저장 처리
 				Map<String, Object> paramMap = new HashMap<String, Object>();
 				paramMap.put("dataList", paramMapList);
+				
+				int cnt = (int) commonDao.selectOne(SQLNAMESPACE, "sinsangCntCheck", paramMap);
+
+				// check 값 추가 (cnt > 0 이면 1, 아니면 0)
+				paramMap.put("check", cnt > 0 ? 1 : 0);
+
+				
+				System.out.println("qwqw paramMap4: " + paramMap);
+				
 				resultCount = commonDao.update(SQLNAMESPACE, "savetHakjeok", paramMap);
 				if (resultCount > 0) {
 					resultMap.put("resultCode", "0");
