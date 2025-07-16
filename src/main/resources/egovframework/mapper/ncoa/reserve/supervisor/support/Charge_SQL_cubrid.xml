@@ -102,6 +102,59 @@
 		   ;
 	</select>
 	
+	<!-- 계산 확정 리스트 가져오기 -->
+	<select id="hwakjeonCheck1" parameterType="map" resultType="int">
+		select count(*)
+			  from MA_SUKBAKBI_M
+			 where NYEONDO = #{evalYear}
+			   and GWAJEONG_GB = #{courseType}
+			   and CHASU = #{courseName}
+			   ;
+	</select>
+	
+	<!-- 계산 확정 체크1 가져오기 -->
+	<select id="yogmCheck1" parameterType="map" resultType="int">
+		select count(*)
+			  from MA_SUKBAKBI_M
+			 where NYEONDO = #{evalYear}
+			   and GWAJEONG_GB = #{courseType}
+			   and CHASU = #{courseName}
+			   and HWAKJEONG_YN = 'Y'
+			   ;
+	</select>
+	
+	<!-- 리스트 확정 체크1 가져오기 -->
+	<select id="checkend1" parameterType="map" resultType="int">
+		select count(*)
+			  from MA_SUKBAKBI_M
+			 where 1 = 1
+			   and NYEONDO = #{s_year}
+			   and GWAJEONG_GB = #{s_gwajeongGb}
+			   and CHASU = #{s_hunryeonChasu}
+			   ;
+	</select>
+	
+	<!-- 리스트 확정 취소 -->
+	<select id="checkend2" parameterType="map" resultType="int">
+		select count(*)
+			  from MA_SUKBAKBI_M
+			 where 1 = 1
+			   and NYEONDO = #{s_year}
+			   and GWAJEONG_GB = #{s_gwajeongGb}
+			   and CHASU = #{s_hunryeonChasu}
+			   and HWAKJEONG_YN = 'Y'
+			   ;
+	</select>
+	
+	<!-- 번호 셀렉트 박스 리스트 가져오기 -->
+	<select id="getSukbakInfo" parameterType="map" resultType="egovMap">
+		select DAE_CD, SO_CD, CODE_NM, ITEM01
+		  from CS_COMMON_C
+		 where 1 = 1
+		   and DAE_CD = 'MA999'
+		   ;
+	</select>
+	
 	<!-- 교육과정별 기수 저장 -->
 	<update id="saveGwanri" parameterType="map">
 		<foreach collection="dataList" item="item" separator=" ">		
@@ -115,4 +168,165 @@
 		</foreach>
 	</update>	
 
+	<!-- 교육과정별 기수 저장 -->
+	<update id="saveSukbak" parameterType="map">
+	  <foreach collection="dataList" item="item">
+	    <foreach collection="item.item01_old" item="row" separator=";">
+	      update CS_COMMON_C
+	         set ITEM01 = #{row.item01}
+	       where DAE_CD = #{row.daeCd}
+	         and SO_CD = #{row.soCd}
+	    </foreach>
+	  </foreach>
+	</update>
+	
+	<!-- 요금 일괄생성 저장 -->
+	<delete id="deleteJipgye" parameterType="map">
+			 delete MA_SUKBAKBI_M
+				 where NYEONDO = #{evalYear}
+				   and GWAJEONG_GB = #{courseType}
+				   and CHASU = #{courseName}
+				   ;
+	</delete>
+	
+	<update id="fnJipgye" parameterType="map">
+			insert into MA_SUKBAKBI_M
+			(
+				NYEONDO, GWAJEONG_GB, CHASU, HAKBEON,
+				UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
+				INPUT_ID, INPUT_DT,
+				IPGYO_DT, TOESO_YEJEONG_DT, SUKBAK_ILSU,
+				GIBON_AMT, CHUGA_AMT, SUKBAK_AMT,
+				SANJEONG_NAEYEOK, HWAKJEONG_YN
+			)
+			select NYEONDO, GWAJEONG_GB, CHASU, HAKBEON,
+				   #{inputId}, SYSTIMESTAMP, #{updatePg}, #{updateIp},
+				   #{inputId}, SYSTIMESTAMP,
+			       IPGYO_DT, END_DT, TO_DATE(END_DT, 'YYYYMMDD') - TO_DATE(IPGYO_DT, 'YYYYMMDD') +  1,
+			       floor((select TO_NUMBER(ITEM01) from CS_COMMON_C where DAE_CD = 'MA999' and SO_CD = '01') / max(DUP_INWON) / 10) * 10 as GIBON_YOGEUM,
+			       <![CDATA[
+			       floor(sum(case when DUP_INWON > 0 then CHUGA_AMT / DUP_INWON else 0 end) / 10) * 10 as CHUGA_YOGEUM,
+			       ]]>
+			       0,
+			       TO_DATE(END_DT, 'YYYYMMDD') - TO_DATE(IPGYO_DT, 'YYYYMMDD') || '박 ' ||
+			       TO_DATE(END_DT, 'YYYYMMDD') - TO_DATE(IPGYO_DT, 'YYYYMMDD') +  1 || '일 (' ||
+			       '1인 사용일:' ||
+			       sum(case when DUP_INWON = 1 then 1 else 0 end) || '일)' as SANJEONG_NAEYEOK, 'N'
+			  from (select B.NYEONDO
+			              ,B.GWAJEONG_GB
+			              ,B.CHASU
+			              ,B.HAKBEON
+			              ,A.DT
+			              <![CDATA[
+			              ,case when B.IPGYO_DT > A.DT then 0
+			                    when nvl(B.TOESO_DT, A.ED_DAY) < A.DT then 0
+			                     ]]>
+			                    else (select count(*)
+			                            from MA_HUNRYEON_DAESANG_M Z
+			                           where Z.NYEONDO = B.NYEONDO
+			                             and Z.GWAJEONG_GB = B.GWAJEONG_GB
+			                             and Z.CHASU = B.CHASU
+			                             and Z.PS_GEONMUL_CD = B.PS_GEONMUL_CD
+			                             and Z.PS_HOSIL_CD = B.PS_HOSIL_CD
+			                             and Z.IPGYO_YN = 'Y'
+			                             and A.DT between Z.IPGYO_DT and nvl(Z.TOESO_DT, A.ED_DAY))
+			               end as DUP_INWON
+			              ,(select TO_NUMBER(ITEM01) from CS_COMMON_C where DAE_CD = 'MA999' and SO_CD = '02') as CHUGA_AMT
+			              ,B.TOESO_DT
+			              ,A.ED_DAY
+			              ,B.IPGYO_DT
+			              ,nvl(B.TOESO_DT, A.ED_DAY) as END_DT
+			          from (select TO_CHAR(ADDDATE(A.ST_DAY, LEVEL - 1), 'YYYYMMDD') as DT
+			                      ,TO_CHAR(A.ED_DAY, 'YYYYMMDD') as ED_DAY
+			                  from (select TO_DATE(min(IPGYO_DT), 'YYYYMMDD') as ST_DAY,
+			                               TO_DATE(#{exitDate}, 'YYYYMMDD') as ED_DAY
+			                          from MA_HUNRYEON_DAESANG_M HD
+			                         where 1 = 1
+			                           and NYEONDO = #{evalYear}
+			                           and GWAJEONG_GB = #{courseType}
+			                           and CHASU = #{courseName}
+			                           and IPGYO_YN = 'Y') A
+			                         <![CDATA[
+			            CONNECT by LEVEL <= DATEDIFF(ED_DAY, ST_DAY)) A
+			            			]]>
+			              ,MA_HUNRYEON_DAESANG_M B
+			         where 1 = 1
+			           and NYEONDO = #{evalYear}
+			           and GWAJEONG_GB = #{courseType}
+			           and CHASU = #{courseName}
+			           and IPGYO_YN = 'Y'
+			           <![CDATA[
+			           and A.DT >= B.IPGYO_DT) HD
+			           ]]>
+			 where 1 = 1
+			group by NYEONDO
+			        ,GWAJEONG_GB
+			        ,CHASU
+			        ,HAKBEON
+			;
+		
+			update MA_SUKBAKBI_M
+			   set SUKBAK_AMT = NVL(GIBON_AMT, 0) + NVL(CHUGA_AMT, 0)
+			 where 1 = 1
+		       and NYEONDO = #{evalYear}
+		       and GWAJEONG_GB = #{courseType}
+		       and CHASU = #{courseName}
+		       ;
+	
+	</update>
+	
+	<update id="hwakjeongYogm1" parameterType="map">
+			update MA_SUKBAKBI_M
+			   set HWAKJEONG_YN = 'Y'
+			      ,HWAKJEONG_DT = TO_CHAR(SYSDATE, 'YYYYMMDD')
+			      ,UPDATE_ID = #{inputId}
+			      ,UPDATE_DT = SYSTIMESTAMP
+			      ,UPDATE_PG = #{updatePg}
+			      ,UPDATE_IP = #{updateIp}
+			 where 1 = 1
+			   and NYEONDO = #{s_year}
+			   and GWAJEONG_GB = #{s_gwajeongGb}
+			   and CHASU = #{s_hunryeonChasu}
+			   ;
+	
+	</update>
+	
+	<update id="deleteYogm1" parameterType="map">
+	 	update MA_SUKBAKBI_M
+			   set HWAKJEONG_YN = 'N'
+			      ,HWAKJEONG_DT = ''
+			      ,UPDATE_ID = #{inputId}
+			      ,UPDATE_DT = SYSTIMESTAMP
+			      ,UPDATE_PG = #{updatePg}
+			      ,UPDATE_IP = #{updateIp}
+			 where 1 = 1
+			   and NYEONDO = #{s_year}
+			   and GWAJEONG_GB = #{s_gwajeongGb}
+			   and CHASU = #{s_hunryeonChasu}
+			   ;
+	
+	</update>
+	<!-- 리스트 수정 저장 -->
+	<update id="saveYogm1" parameterType="map">
+		<foreach collection="dataList" item="item" separator=" ">		
+				update MA_SUKBAKBI_M
+				   set GIBON_AMT = to_number(#{item.gibonAmt})
+				      ,CHUGA_AMT = to_number(#{item.chugaAmt})
+				      ,SUKBAK_AMT = to_number(#{item.gibonAmt}) + to_number(#{item.chugaAmt})
+				      ,SANJEONG_NAEYEOK = #{item.sanjeongNaeyeok}
+				      ,BIGO = #{item.bigo}
+				      ,UPDATE_ID = #{item.inputId}
+				      ,UPDATE_DT = SYSTIMESTAMP
+				      ,UPDATE_PG = #{item.updatePg}
+				      ,UPDATE_IP = #{item.updateIp}
+				 where 1 = 1
+				   and NYEONDO = #{item.nyeondo}
+				   and GWAJEONG_GB = #{item.gwajeongGb}
+				   and CHASU = #{item.chasu}
+				   and HAKBEON = #{item.hakbeon}
+				   ;
+		</foreach>
+	</update>	
+	
+	
 </mapper>

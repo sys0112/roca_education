@@ -14,6 +14,7 @@
 <!-- 공개 모달 -->
 <jsp:include page="./popup/gwanriChange.jsp" />
 <jsp:include page="./popup/homeChange.jsp" />
+<jsp:include page="./popup/ingwalCreate.jsp" />
 
 <div class="page-content gap-2" id="reserveCharge"
 	style="padding: 0.25rem 3px 3px 3px">
@@ -99,12 +100,12 @@
 						
 					  <button type="button" class="btn btn-sm btn-outline-primary" id="btnOpen1"><i class="bx bx-search"></i> 관리비계좌변경</button>
 					  <button type="button" class="btn btn-sm btn-outline-primary" id="btnOpen2"><i class="bx bx-search"></i> 숙박비기준변경</button>
-					  <button type="button" class="btn btn-sm btn-outline-primary" id="btnInsert"><i class="bx bx-search"></i> 일괄적용</button>
+					  <button type="button" class="btn btn-sm btn-outline-primary" id="btnInsert"><i class="bx bx-search"></i> 일괄생성</button>
   					  <button type="button" class="btn btn-sm btn-outline-primary" id="btnSave"><i class="bx bx-search"></i> 저장</button>
   					  <button type="button" class="btn btn-sm btn-outline-primary" id="btnHwakjeong"><i class="bx bx-search"></i> 확정</button>
 					  <button type="button" class="btn btn-sm btn-outline-primary" id="btnCancel"><i class="bx bx-search"></i> 취소</button>
 					  <!-- <button type="button" class="btn btn-sm btn-outline-primary" id="btnCreate"><i class="bx bx-search"></i> 성적집계</button> -->
-					  <button type="button" class="btn btn-sm btn-outline-primary" id="btnJechul"><i class="bx bx-search"></i> 영수증출력</button>
+					  <button type="button" class="btn btn-sm btn-outline-primary" id="btnPrint01"><i class="bx bx-search"></i> 영수증출력</button>
 					</div>
 
 				    </div>
@@ -240,9 +241,8 @@ $(document).ready(function() {
 	
 	// 과정구분 
 	$('#reserveCharge').find('#s_gwajeongGb').setCommonCodeList({
-	     daeCd  	 : 'DC010'
+	     daeCd  	 : 'MA020'
 	    ,sayongYn 	 : "Y"
-	    ,item02		 : "Y"
 	    ,callbackFunc : function() {
 	    	// 훈련명 조회
 		    $('#reserveCharge').find('#s_hunryeonChasu').setCommonCodeList({
@@ -407,6 +407,13 @@ $(document).ready(function() {
 	$('#reserveCharge').find("#btnCreate").on("click", function() {
 		reserveCharge.selectCreate();
 	});
+	$('#reserveCharge').find("#btnHwakjeong").on("click", function() {
+		reserveCharge.dataSave01();
+	});
+	// 엑셀
+	$('#reserveCharge').find("#btnPrint01").on("click", function() {
+		reserveCharge.print01();
+	});
 	$('#reserveCharge').find("#s_sagwanNo").on("keydown", function(e) {
 		// 소속 검색 실행
 		if (e.keyCode == 13) reserveCharge.searchCadet();
@@ -418,7 +425,7 @@ $(document).ready(function() {
 		reserveCharge.dataSave02();
 	});
 	$('#reserveCharge').find("#btnCancel").on("click", function() {
-		reserveCharge.cancelSave();
+		reserveCharge.dataSave03();
 	});
 	$('#reserveCharge').find("#btnJechul").on("click", function() {
 		reserveCharge.dataJechul();
@@ -579,8 +586,8 @@ var reserveCharge = {
 			  	{id: "toesoYejeongDt"	,name: "퇴실일자"	,field: "toesoYejeongDt"		,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false},
 			  	{id: "sukbakIlsu"		,name: "일수"		,field: "sukbakIlsu"			,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false},
 			  	{id: "sanjeongNaeyeok"	,name: "숙박비 산정",field: "sanjeongNaeyeok"		,minWidth: 80	,cssClass: ""			,resizable: true	,sortable: false},
-			  	{id: "gibonAmt"			,name: "기본요금"	,field: "gibonAmt"				,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false},
-			  	{id: "chugaAmt"			,name: "추가요금"	,field: "chugaAmt"				,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false},
+			  	{id: "gibonAmt"			,name: "기본요금"	,field: "gibonAmt"				,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false ,editor: Slick.Editors.Text},
+			  	{id: "chugaAmt"			,name: "추가요금"	,field: "chugaAmt"				,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false ,editor: Slick.Editors.Text},
 			  	{id: "sukbakAmt"		,name: "요금합계" 	,field: "sukbakAmt"				,maxWidth:  40	,cssClass: "text-center",resizable: false	,sortable: false},
 			  	{id: "bigo"				,name: "비고"		,field: "bigo"					,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false},
 			  	{id: "hwakjeongYn"		,name: "확정"		,field: "hwakjeongYn"			,minWidth: 120	,cssClass: ""			,resizable: true	,sortable: false},
@@ -931,12 +938,12 @@ var reserveCharge = {
 				return;
 			}
 
-			confirmModal.show("저장확인", "변경사항을 저장 하시겠습니까?");
+			confirmModal.show("저장확인", "요금산정 내역을 저장하시겠습니까?");
 			$("#confirmModal").find(".confirm").off("click").on("click", function() {
 				(async function() {
 					try {
 	                    var result = await $.ajax({
-	                    	url : contextRoot + "/assessment/cadet/traininggrade/pointMng/saveJeomsu.do",
+	                    	url : contextRoot + "/reserve/supervisor/support/charge/saveYogm1.do",
 	                        data : {"dataList": JSON.stringify(data01)},
 	                        type : "post",
 	                        dataType : "json"
@@ -956,7 +963,115 @@ var reserveCharge = {
 			try {
 		        if (responseData.resultCode == "0") {
 		            await alertModal.show("확인", responseData.resultMsg);
-		            	await reserveCharge.selectList03(item);
+		            	//await reserveCharge.selectList03(item);
+		        } else {
+		            //await dangerModal.show("확인", responseData.resultMsg);
+		        }
+		    } catch (error) {
+		    	console.error("저장 실패:", error);
+                //dangerModal.show("오류", "저장 중 오류가 발생했습니다.");
+		    }
+		},
+		
+		//---------------------------------------------------
+		// Data 확정
+		//---------------------------------------------------
+		dataSave01 : function() {
+			// 변경사항 반영
+			reserveCharge.grid01.getEditController().commitCurrentEdit();
+			//var data01 = [];
+			//if (!reserveCharge.checkValid01(data01)) return;
+			
+			//if (data01.length == 0) {
+			//	warningModal.show("확인", "저장할 데이터가 없습니다.");
+			//	return;
+			//}
+			
+
+			confirmModal.show("저장확인", "요금을 확정 처리하시겠습니까?");
+			$("#confirmModal").find(".confirm").off("click").on("click", function() {
+				(async function() {
+					try {
+	                    var result = await $.ajax({
+	                    	url : contextRoot + "/reserve/supervisor/support/charge/hwakjeongYogm1.do",
+	                        data : {
+	                        	s_year			: $('#reserveCharge').find("#s_year").val(),
+	    						s_gwajeongGb	: $('#reserveCharge').find("#s_gwajeongGb").val(),
+	    						s_hunryeonChasu	: $('#reserveCharge').find("#s_hunryeonChasu").val(),
+	                        },
+	                        type : "post",
+	                        dataType : "json"
+	                    });
+	                    await reserveCharge.saveCallback02(result);
+	                } catch (error) {
+	                    console.error("저장 실패:", error);
+	                    //dangerModal.show("오류", "저장 중 오류가 발생했습니다.");
+	                }
+				})();
+			});
+		},
+		saveCallback02 : async function(responseData) {
+			//var activeRow01 = reserveCharge.grid01.activeRow;
+			
+			//const item = reserveCharge.grid01.data.items[activeRow01]
+			try {
+		        if (responseData.resultCode == "0") {
+		            await alertModal.show("확인", responseData.resultMsg);
+		            	//await reserveCharge.selectList03(item);
+		        } else {
+		            //await dangerModal.show("확인", responseData.resultMsg);
+		        }
+		    } catch (error) {
+		    	console.error("저장 실패:", error);
+                //dangerModal.show("오류", "저장 중 오류가 발생했습니다.");
+		    }
+		},
+		
+		//---------------------------------------------------
+		// Data 확정
+		//---------------------------------------------------
+		dataSave03 : function() {
+			// 변경사항 반영
+			reserveCharge.grid01.getEditController().commitCurrentEdit();
+			//var data01 = [];
+			//if (!reserveCharge.checkValid01(data01)) return;
+			
+			//if (data01.length == 0) {
+			//	warningModal.show("확인", "저장할 데이터가 없습니다.");
+			//	return;
+			//}
+			
+
+			confirmModal.show("저장확인", "요금을 확정 취소하시겠습니까?");
+			$("#confirmModal").find(".confirm").off("click").on("click", function() {
+				(async function() {
+					try {
+	                    var result = await $.ajax({
+	                    	url : contextRoot + "/reserve/supervisor/support/charge/deleteYogm1.do",
+	                        data : {
+	                        	s_year			: $('#reserveCharge').find("#s_year").val(),
+	    						s_gwajeongGb	: $('#reserveCharge').find("#s_gwajeongGb").val(),
+	    						s_hunryeonChasu	: $('#reserveCharge').find("#s_hunryeonChasu").val(),
+	                        },
+	                        type : "post",
+	                        dataType : "json"
+	                    });
+	                    await reserveCharge.saveCallback03(result);
+	                } catch (error) {
+	                    console.error("저장 실패:", error);
+	                    //dangerModal.show("오류", "저장 중 오류가 발생했습니다.");
+	                }
+				})();
+			});
+		},
+		saveCallback03 : async function(responseData) {
+			//var activeRow01 = reserveCharge.grid01.activeRow;
+			
+			//const item = reserveCharge.grid01.data.items[activeRow01]
+			try {
+		        if (responseData.resultCode == "0") {
+		            await alertModal.show("확인", responseData.resultMsg);
+		            	//await reserveCharge.selectList03(item);
 		        } else {
 		            //await dangerModal.show("확인", responseData.resultMsg);
 		        }
@@ -1035,18 +1150,28 @@ var reserveCharge = {
 			var items = reserveCharge.grid01.data.items;
 
 			for (var i = 0; i < items.length; i++) {
-				reserveCharge.grid01.scrollRowIntoView(items.length - 1);
-				reserveCharge.grid01.setActiveCell(items.length - 1, 0);
+				//reserveCharge.grid01.scrollRowIntoView(items.length - 1);
+				//reserveCharge.grid01.setActiveCell(items.length - 1, 0);
 				
 				if (items[i].stat == "C" || items[i].stat == "U") {
 					
-					// 담당구분
-					//if (items[i].rankCd == null || items[i].rankCd === "") {
-					//warningModal.show("확인", "평가점수를 입력하세요.");
-					reserveCharge.grid01.scrollRowIntoView(i);
-					reserveCharge.grid01.setActiveCell(i, 1);
-					//return false;
-					//}
+					
+					// 기본요금 체크
+					if (isNaN(items[i].gibonAmt) || items[i].gibonAmt === "") {
+					warningModal.show("확인", "기본요금은 숫자만 입력하세요.");
+					//reserveCharge.grid01.scrollRowIntoView(i);
+					//reserveCharge.grid01.setActiveCell(i, 1);
+					return false;
+					}
+					
+					// 추가요금 체크
+					if (isNaN(items[i].chugaAmt) || items[i].chugaAmt === "") {
+					warningModal.show("확인", "추가요금은 숫자만 입력하세요.");
+					//reserveCharge.grid01.scrollRowIntoView(i);
+					//reserveCharge.grid01.setActiveCell(i, 1);
+					return false;
+					}
+					
 					
 					data01.push(items[i]);
 				}
@@ -1105,95 +1230,29 @@ var reserveCharge = {
 		//---------------------------------------------------
 		// 일괄적용 
 		//---------------------------------------------------
-		rowApply01 : function() {
+
 			
+		rowApply01: function () {
 			
-			//console.log(item, "11111111221111111");
-			// 변경사항 반영
-			//reserveCharge.grid03.getEditController().commitCurrentEdit();
-			// 변경사항 반영
-			reserveCharge.grid01.getEditController().commitCurrentEdit();
-			var activeRow01 = reserveCharge.grid01.activeRow;
-			console.log("11111111221111111");
-			const item = reserveCharge.grid01.data.items[activeRow01]
-			console.log("11111111221111111");
-			var items = reserveCharge.grid01.data.items;
-			console.log("11111111221111111");
-			var selctedIdx = reserveCharge.grid01.getSelectedRows();
-			const selectedCount = selctedIdx.length;
-			console.log("idx xxx", selectedCount);
-			const s_balue = $('#reserveCharge').find("#s_jechulGb").val();
-			const s_balueNM = $('#reserveCharge').find("#s_gijun_jeosu").val();
-			if (reserveCharge.grid01.data.items.length == 0) {
-				warningModal.show("확인", "조회된 자료가 없습니다.");
-			}
-			if (selectedCount <= 0) {
-				warningModal.show("확인", "선택된 내역이 없습니다.");
-			} else {
-				
-				const message = "선택하신 " + selectedCount + "건을 일괄 적용하시겠습니까?\n(일괄변경 후 반드시 저장버튼을 클릭하여야합니다)";
-				confirmModal.show("확인", message);
-				$("#confirmModal").find(".confirm").off("click").on("click", function() {
-		        	if (s_balue === "+") {
-		        		vGajeomJeomsu = Math.floor(item.hwansanJeomsu * 1000) / 1000;
-		        	} else if (s_balue === '-') {
-		        	    vGajeomJeomsu = Math.floor(Math.abs(item.hwansanJeomsu) * 1000) / 1000 * -1;
-		        	} else {
-		        	    vGajeomJeomsu = 0;
-		        	}
-		        	for (var i = 0; i < selctedIdx.length; i++) {
-						
-						const idx = selctedIdx[i];  // 선택된 인덱스 값
-						
-						console.log("idx xxx", idx);
-						if (idx >= 0 && items[idx]) {
-						    items[idx].hwansanJeomsu = s_balueNM;
-						    items[idx].hwansanRank = s_balue;
-						    items[idx].stat = "U"; 
-						    reserveCharge.dataView01.updateItem(items[idx].id, items[idx]);
-						}
-					}
-		        });
-		        
-			}
-			
+			 console.log("일괄생성 버튼 클릭됨");
+			 
+				  var item = {
+					    s_year:         $('#reserveCharge').find("#s_year").val(),
+					    s_gwajeongGb:   $('#reserveCharge').find("#s_gwajeongGb").val(),
+					    s_hunryeonChasu:$('#reserveCharge').find("#s_hunryeonChasu").val(),
+				}; 
+			 
+			    // 모달 열기
+			    openModalPopup("ingwalCreateModal");
+			    
+			    ingwalCreateModal.setParamItem(item);
+
+			    setTimeout(() => {
+			        $('#ingwalCreateModal').modal('show'); // 강제 show
+			    }, 100);
+			    
 		},
-		rowApply01Callback : function(responseData, resultList) {
-			
-			console.log("1111111111111111");
-			var activeRow01 = reserveCharge.grid01.activeRow;
-			const item = reserveCharge.grid01.data.items[activeRow01]
-			var items = reserveCharge.grid01.data.items;
-			var selctedIdx = reserveCharge.grid01.getSelectedRows();
-			const selectedCount = selctedIdx.length;
-			//const s_balue = $('#reserveCharge').find("#s_balue01").val();
-			const vRankJeomsu = (baejeom * resultList[0].baejeomBiyul) / 100;
-			var vRankHwansan = s_balue;
-			var vJeomsuChk = vRankJeomsu;
-			var vHwansanJeomsu = 0;
-			if (baejeom < vJeomsuChk) {
-				vHwansanJeomsu = baejeom;
-			} else {
-				vHwansanJeomsu = vJeomsuChk;
-			}
-			const message = "선택하신 " + selectedCount + "건을 일괄 적용하시겠습니까?\n(일괄변경 후 반드시 저장버튼을 클릭하여야합니다)";
-			confirmModal.show("확인", message);
-			$("#confirmModal").find(".confirm").off("click").on("click", function() {
-	        	
-	        	for (var i = 0; i < selctedIdx.length; i++) {
-					
-					const idx = selctedIdx[i];  // 선택된 인덱스 값
-					if (idx >= 0 && items[idx]) {
-					    items[idx].rankCd = s_balue;
-					    items[idx].rankJeomsu = vRankJeomsu;
-					    items[idx].rankHwanSan = vRankHwansan;
-					    items[idx].hwansanJeomsu = vHwansanJeomsu + items[idx].gajeomJeomsu;
-					    items[idx].stat = "U"; 
-					    reserveCharge.dataView03.updateItem(items[idx].id, items[idx]);
-					}
-				}
-	        });
-		},
+
 		
 		rowApply02 : function() {
 			// 변경사항 반영
@@ -1505,5 +1564,51 @@ var reserveCharge = {
 		        $('#submitRegisterTrainingModal').modal('show'); // 강제 show
 		    }, 100);
 		},
+		
+		print01: function () {
+			reserveCharge.grid01.getEditController().commitCurrentEdit();
+
+		    const data = reserveCharge.grid01.getData().getItems();
+		    const columns = reserveCharge.grid01.getColumns();
+
+		    const newWindow = window.open('', '', 'width=1000,height=800');
+
+		    let html = '';
+		    html += '<html><head><title>요금정산관리 출력</title>';
+		    html += '<style>';
+		    html += 'body { font-family: sans-serif; font-size: 12px; padding: 20px; }';
+		    html += 'table { border-collapse: collapse; width: 100%; }';
+		    html += 'th, td { border: 1px solid #000; padding: 5px; text-align: center; }';
+		    html += 'h3 { margin-bottom: 20px; }';
+		    html += '</style></head><body>';
+		    html += '<h3>요금정산관리 출력</h3>';
+		    html += '<table><thead><tr>';
+
+		    columns.forEach(col => {
+		        html += '<th>' + (col.name || '-') + '</th>';
+		    });
+
+		    html += '</tr></thead><tbody>';
+
+		    data.forEach(row => {
+		        html += '<tr>';
+		        columns.forEach(col => {
+		            let val = row[col.field];
+		            html += '<td>' + (val === null || val === undefined || val === '' ? '-' : val) + '</td>';
+		        });
+		        html += '</tr>';
+		    });
+
+		    html += '</tbody></table></body></html>';
+
+		    newWindow.document.write(html);
+		    newWindow.document.close();
+
+		    setTimeout(() => {
+		        newWindow.focus();
+		        newWindow.print();
+		        newWindow.close();
+		    }, 500);
+		}
 }
 </script>

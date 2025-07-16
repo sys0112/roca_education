@@ -33,7 +33,7 @@
         </table>
 
         <div class="d-flex justify-content-center gap-2 mt-3">
-          <button type="button" class="btn btn-primary btn-sm"><i class="bi bi-save"></i> 저장</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btnSubmit" name="btnSubmit"><i class="bi bi-save"></i> 저장</button>
           <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal"><i class="bi bi-x-circle"></i> 취소</button>
         </div>
       </div>
@@ -51,66 +51,73 @@
 <script>
 $(function() {
 	
+	let sukbakInfo = [];
 	//const count = $("#btnSubmitObjection").length;
 	//console.log("버튼 존재 여부:", count); // 1 이상이면 있음, 0이면 없음
 	
 	// 모달 팝업 열림 이벤트
-	$("#pointMngModal").on('shown.bs.modal', function() {
+	$("#homeChangeModal").on('shown.bs.modal', function() {
 	
-		
-		/* $.ajax({
+		 //숙박비기준변경
+		 $.ajax({
 		    url: contextRoot + "/reserve/supervisor/support/charge/getSukbakInfo.do",
 		    type: "post",
 		    dataType: "json",
 		    success: function (res) {
-		      console.log("계좌 정보:", res);
-		      if (res.resultList && res.resultList.length > 0) {
-		          const item = res.resultList[0];
-		          $("#bankName").val(item.item01);
-		          $("#accountNumber").val(item.item02);
-		        } else {
-		          dangerModal.show("확인", "계좌 정보를 찾을 수 없습니다.");
-		        }
-		    },
-		    error: function () {
-		      dangerModal.show("오류", "계좌 정보를 불러오는 데 실패했습니다.");
-		    }
-		  }); */
-		/* const param = pointMngModal.paramItem;
+	    	  console.log("숙박비 정보:", res);
+	    	  if (res.resultList && res.resultList.length > 0) {
+	    		homeChangeModal.sukbakInfo = res.resultList;
+	    		console.log("전역변수 정보:", sukbakInfo);  
+	    	    res.resultList.forEach(item => {
+	    	      if (item.codeNm === "기본요금") {
+	    	        $("#baseFee").val(item.item01);
+	    	      } else if (item.codeNm === "추가요금-1박당") {
+	    	        $("#extraFee").val(item.item01);
+	    	      }
+	    	    });
+	    	  } else {
+	    	    dangerModal.show("확인", "숙박비 정보를 찾을 수 없습니다.");
+	    	  }
+	    	},
+	    	error: function () {
+	    	  dangerModal.show("오류", "숙박비 정보를 불러오는 데 실패했습니다.");
+	    	}
+		  }); 
+		// const param = homeChangeModal.paramItem;
 		
-		console.log("param 상벌점", param); */
+		//console.log("param 상벌점", param); 
 		setInputFormat();
 		
 		
 		// 그리드 초기화
-		//pointMngModal.initGrid();
+		//homeChangeModal.initGrid();
 
 	});	
 	
 	// 모달 닫힘 이벤트 (modal('hide') 발생시 즉시 실행)
-	$("#pointMngModal").on('hide.bs.modal', function() {
+	$("#homeChangeModal").on('hide.bs.modal', function() {
 	});
 
     // 모달 팝업 닫힌 이후 이벤트
-    $('#pointMngModal').on('hidden.bs.modal', function() {
-    	pointMngModal.reset();
+    $('#homeChangeModal').on('hidden.bs.modal', function() {
+    	homeChangeModal.reset();
     });
 	
 	
-	$("#pointMngModal").find("#btnCancleObjection").on("click", function() {
-		pointMngModal.submitObjection(true); // '취소' 동작임을 알려주는 플래그 전달
+	$("#homeChangeModal").find("#btnCancleObjection").on("click", function() {
+		homeChangeModal.submitObjection(true); // '취소' 동작임을 알려주는 플래그 전달
 	});
 	
 	$(document).on("click", "#btnSubmit", function () {
 		console.log("처리");
-		pointMngModal.submitObjection();
+		homeChangeModal.submitObjection();
 	});
 	//---------------------------------------------------
 	// 이벤트 핸들러
 	//---------------------------------------------------
 	// 조회
-	$("#pointMngModal").find("#btnSearch").on("click", function() {
-		//pointMngModal.selectList();
+	$("#homeChangeModal").find("#btnSearch").on("click", function() {
+		//homeChangeModal.selectList();
 	});
 });
 
@@ -119,7 +126,7 @@ $(function() {
 //==================================================
 // 과목검색 모달 인스턴스 변수
 //==================================================
-var pointMngModal = {
+var homeChangeModal = {
 	//---------------------------------------------------
 	// 리턴값 저장 변수
 	//---------------------------------------------------
@@ -128,42 +135,66 @@ var pointMngModal = {
 	paramItem : null,
 
 	//---------------------------------------------------
-	// 이의제기 처리
+	// 저장 처리
 	//---------------------------------------------------
 	submitObjection: function () {
 		console.log("//mm//");
-		
-		const param = pointMngModal.paramItem;
+		//const param = homeChangeModal.paramItem;
 	    
-	 // ✅ 입력값이 없을 경우 경고 모달 띄우기
-	    const fromDate = $('#pointMngModal').find("#fromDate").val().replace(/-/g, '');
-		const toDate = $('#pointMngModal').find("#toDate").val().replace(/-/g, '');
-		if (!fromDate || !fromDate.trim()) {
-			dangerModal.show("확인", "성적 이의신청 시작일자를 입력하세요.");
-			return;
-		}else if (!fromDate || !fromDate.trim()) {
-			dangerModal.show("확인", "성적 이의신청 종료일자를 입력하세요.");
-			return;
-		}else if (fromDate > toDate){
-			dangerModal.show("확인", "성적 이의신청기간을 올바르게 입력하세요.");
-			return;
-		}
 		
-		if (param.g_type = 'SB') {
-			confirmModal.show("저장확인", "과목 성적을 공개하시겠습니까?");
+	 // ✅ 현재 입력값
+		const inputBaseFee = $("#baseFee").val()?.trim();
+		const inputExtraFee = $("#extraFee").val()?.trim();
+	
+	 // ✅ 기존 값 비교용
+		const originBaseFee = homeChangeModal.sukbakInfo.find(item => item.codeNm === "기본요금")?.item01?.trim() ?? "";
+		const originExtraFee = homeChangeModal.sukbakInfo.find(item => item.codeNm === "추가요금-1박당")?.item01?.trim() ?? "";
+	
+	 // ✅ 둘 다 동일하면 저장할 내역 없음
+		if (!inputBaseFee || !inputBaseFee.trim() && !inputExtraFee || !inputExtraFee.trim()) {
+				dangerModal.show("확인", "저장할 내역이 없습니다");
+				return;
+		}
+		if (inputBaseFee === originBaseFee && inputExtraFee === originExtraFee) {
+		    dangerModal.show("확인", "수정된 내역이 없습니다.");
+		    return;
+		}
+		  
+		confirmModal.show("저장확인", "저장 하시겠습니까?");
 			$("#confirmModal").find(".confirm").off("click").on("click", function() {
+				
+				var dataObj = {};
+				/* formData.forEach(function(item) {
+					dataObj[item.name] = item.value;
+				}); */
+				// 입력값 가져오기
+				const baseFeeVal = $("#homeChangeModal").find("#baseFee").val();
+				const extraFeeVal = $("#homeChangeModal").find("#extraFee").val();
+				
+				// 기존 sukbakInfo 복사 및 item01 값 수정
+				const updatedSukbakInfo = homeChangeModal.sukbakInfo.map(item => {
+				  const newItem = { ...item };  // 원본 훼손 방지 (deep copy)
+				  if (item.codeNm === "기본요금") {
+				    newItem.item01 = baseFeeVal;
+				  } else if (item.codeNm === "추가요금-1박당") {
+				    newItem.item01 = extraFeeVal;
+				  }
+				  return newItem;
+				});
+				
+				dataObj["item01_old"] = updatedSukbakInfo;
+				
+				var data01 = [dataObj];
+				
 				var ajaxOption = {
-					url : contextRoot + "/assessment/cadet/traininggrade/pointMng/pointMngOpen.do",
-					data : {
-						param,
-						fromDate,
-						toDate
-						},
-					success : pointMngModal.saveCallback01
+					url : contextRoot + "/reserve/supervisor/support/charge/saveSukbak.do",
+					data : {"dataList": JSON.stringify(data01)},
+					type : "post",
+	                dataType : "json",
+					success : homeChangeModal.saveCallback01
 				};
 				ajaxRequest(ajaxOption);
-			});
-		}
+			}); 
 		
 	},
 	
@@ -172,7 +203,7 @@ var pointMngModal = {
 		if (responseData.resultCode == "-1") {
 			alertModal.show("확인", responseData.resultMsg);
 			// 저장 성공이므로 재조회
-			//pointMngModal.selectList01();
+			//homeChangeModal.selectList01();
 		} else {
 			dangerModal.show("확인", "이미 공개된 성적입니다.");
 		}
@@ -192,7 +223,7 @@ var pointMngModal = {
 		var activeRow = gridCommon.activeRow + (paginationCommon._options.itemsPerPage * (paginationCommon.getCurrentPage() - 1));
 
 		// 리턴값 설정
-		pointMngModal.returnItem = {
+		homeChangeModal.returnItem = {
 			kname : gridCommon.data.items[activeRow].kname, // regusterTask 리턴값필요하여 추가
 			bigo : gridCommon.data.items[activeRow].bigo,
 			//gwamokNm : gridCommon.data.items[activeRow].gwamokNm,
@@ -205,9 +236,9 @@ var pointMngModal = {
 	// 파라미터 변수 설정
 	//---------------------------------------------------
 	setParamItem : function(item) {
-		pointMngModal.paramItem = item;
+		homeChangeModal.paramItem = item;
 
-		//console.log(pointMngModal.paramItem, "이의제기 파람");
+		//console.log(homeChangeModal.paramItem, "이의제기 파람");
 	},
 	
 	
@@ -216,8 +247,8 @@ var pointMngModal = {
 	//---------------------------------------------------
 	reset : function() {
 
-		pointMngModal.paramItem = null;
-		pointMngModal.returnItem = null;
+		homeChangeModal.paramItem = null;
+		homeChangeModal.returnItem = null;
 	}
 };
 	

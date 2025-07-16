@@ -76,7 +76,25 @@ public class ChargeController {
 		
 		return resultMap;
 	}
+	
+	// 숙박비 데이터 가져오기 
+	@RequestMapping(value ="/reserve/supervisor/support/charge/getSukbakInfo.do")
+	public @ResponseBody ReturnHashMap getSukbakInfo(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
 		
+		resultMap = ChargeService.getSukbakInfo(paramMap);
+		
+		return resultMap;
+	}
+	
 	// 요금정산 리스트 가져오기 
 	@RequestMapping(value ="/reserve/supervisor/support/charge/selectChargeList.do")
 	public @ResponseBody ReturnHashMap selectChargeList(ParamMap paramMap) {
@@ -132,6 +150,24 @@ public class ChargeController {
 		return resultMap;
 	}
 	
+	// 계산 확정 여부 리스트 가져오기 
+	@RequestMapping(value ="/reserve/supervisor/support/charge/hwakjeonCheck1.do")
+	public @ResponseBody ReturnHashMap hwakjeonCheck1(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = ChargeService.hwakjeonCheck1(paramMap);
+		
+		return resultMap;
+	}
+	
 	//관리비 계좌변경 가져오기
 	@RequestMapping(value ="/reserve/supervisor/support/charge/saveGwanri.do")
 	public @ResponseBody ReturnHashMap saveGwanri(List<Map<String, Object>> paramMapList) {
@@ -150,6 +186,102 @@ public class ChargeController {
 
 		resultMap = ChargeService.saveGwanri(paramMapList);
 
+		return resultMap;
+	}
+	
+	//숙박비 계좌변경 가져오기
+	@RequestMapping(value ="/reserve/supervisor/support/charge/saveSukbak.do")
+	public @ResponseBody ReturnHashMap saveSukbak(List<Map<String, Object>> paramMapList) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		for(Map<String, Object> paramMap : paramMapList) {
+		    System.out.println("paramMap : " + paramMap);
+		}
+
+		resultMap = ChargeService.saveSukbak(paramMapList);
+
+		return resultMap;
+	}
+	
+	//리스트 저장
+	@RequestMapping(value ="/reserve/supervisor/support/charge/saveYogm1.do")
+	public @ResponseBody ReturnHashMap saveYogm1(List<Map<String, Object>> paramMapList) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		for(Map<String, Object> paramMap : paramMapList) {
+		    System.out.println("paramMap : " + paramMap);
+		}
+
+		resultMap = ChargeService.saveYogm1(paramMapList);
+
+		return resultMap;
+	}
+	
+	@RequestMapping(value ="/reserve/supervisor/support/charge/hwakJechul.do")
+	public @ResponseBody ReturnHashMap hwakJechul(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		
+		resultMap = ChargeService.hwakJechul(paramMap);
+		
+		return resultMap;
+	}
+	
+	@RequestMapping(value ="/reserve/supervisor/support/charge/hwakjeongYogm1.do")
+	public @ResponseBody ReturnHashMap hwakjeongYogm1(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		
+		resultMap = ChargeService.hwakjeongYogm1(paramMap);
+		
+		return resultMap;
+	}
+		
+	@RequestMapping(value ="/reserve/supervisor/support/charge/deleteYogm1.do")
+	public @ResponseBody ReturnHashMap deleteYogm1(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		
+		resultMap = ChargeService.deleteYogm1(paramMap);
+		
 		return resultMap;
 	}
 
