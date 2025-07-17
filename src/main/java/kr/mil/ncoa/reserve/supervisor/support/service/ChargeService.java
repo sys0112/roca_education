@@ -68,6 +68,21 @@ public class ChargeService {
 		return resultMap;
 	}
 	
+	// 건물코드 셀렉트 박스 리스트 가져오기  
+	public ReturnHashMap selectSchengCdList(ParamMap paramMap) {
+		log.debug("selectPsBanList() paramMap: {}", paramMap);
+
+		System.out.println("qwqw paramMap57: " + paramMap);
+		
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectSchengCdList", paramMap);
+
+		resultMap.put("resultList", resultList);
+
+		return resultMap;
+	}
+	
 	// 은행 및 계좌 리스트 가져오기  
 	public ReturnHashMap getAccountInfo(ParamMap paramMap) {
 		log.debug("selectPsBanList() paramMap: {}", paramMap);
@@ -136,7 +151,7 @@ public class ChargeService {
 			//paramMap.put("check", cnt > 0 ? 1 : 0);
 
 			
-			System.out.println("qwqw paramMap4: " + paramMap);
+			
 			
 			resultCount = commonDao.update(SQLNAMESPACE, "saveGwanri", paramMap);
 			if (resultCount > 0) {

@@ -92,6 +92,27 @@
 			where SAYONG_YN = 'Y'
 			;
 	</select>
+	<!-- 층선택 셀렉트 박스 리스트 가져오기 -->
+	<select id="selectSchengCdList" parameterType="map" resultType="egovMap">
+		select NUM, NUM_NM
+			from (select 'B' || ROWNUM as NUM
+			,'B' || ROWNUM as NUM_NM
+			,ROWNUM * -1 as SORT_NO
+			from CS_COMMON_C
+			where ROWNUM between 1 and (select FLOOR_JIHA
+			from MA_GEONMUL_M where GEONMUL_CD = 
+			#{s_geonmulCd})
+			union all
+			select ROWNUM || '' as NUM
+			,ROWNUM || '' as NUM_NM
+			,ROWNUM || '' as SORT_NO
+			from CS_COMMON_C
+			where ROWNUM between 1 and (select
+			FLOOR_JISANG from MA_GEONMUL_M where GEONMUL_CD =
+			#{s_geonmulCd}))
+			order by SORT_NO
+			;
+	</select>
 	
 	<!-- 번호 셀렉트 박스 리스트 가져오기 -->
 	<select id="getAccountInfo" parameterType="map" resultType="egovMap">

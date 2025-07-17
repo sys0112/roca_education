@@ -19,12 +19,16 @@ import kr.mil.ncoa.common.service.CommonService;
 import kr.mil.ncoa.common.util.CommonUtil;
 import kr.mil.ncoa.common.vo.ParamMap;
 import kr.mil.ncoa.common.vo.ReturnHashMap;
-import kr.mil.ncoa.reserve.supervisor.support.service.*;;
+import kr.mil.ncoa.reserve.supervisor.support.service.*;
 
 @Controller
-public class FormRoomController {
-	@Resource(name = "reserveFormRoomService")
-	private FormRoomService FormRoomService;
+public class FormroomController {
+	@Resource(name = "reserveFormroomService")
+	private FormroomService FormroomService;
+	
+	@Resource(name = "reserveChargeService")
+	private ChargeService ChargeService;
+	
 	
 	@Resource(name = "CommonService")
 	private CommonService commonService;
@@ -47,13 +51,31 @@ public class FormRoomController {
 		model.addAttribute("menuInfo", CommonUtil.convertMapToJson( paramMap.getMap() ));
 		
 		// 판정구분 리스트 가져오기(RA010)
-		//paramMap.put("daeCd", "MA110");
-		//paramMap.put("sayongYn", "Y");
-		//ReturnHashMap panjeongGbMap = commonService.selectCommonCodeList(paramMap);
-		//if (panjeongGbMap != null && panjeongGbMap.containsKey("resultList")) {
-		//	model.addAttribute("panjeongGbList", CommonUtil.convertListToJson( (List<Map<String, Object>>) panjeongGbMap.get("resultList") ));
-		//}
+//		paramMap.put("daeCd", "MA110");
+//		paramMap.put("sayongYn", "Y");
+		ReturnHashMap geonmulGbMap = ChargeService.selectSGeonmulCdList(paramMap);
+		if (geonmulGbMap != null && geonmulGbMap.containsKey("resultList")) {
+			model.addAttribute("geonmulGbList", CommonUtil.convertListToJson( (List<Map<String, Object>>) geonmulGbMap.get("resultList") ));
+		}
 		
         return "reserve/supervisor/support/formroom";
     }
+	
+	// 숙소배정 폼 리스트 가져오기 
+	@RequestMapping(value ="/reserve/supervisor/support/formroom/selectForm1.do")
+	public @ResponseBody ReturnHashMap selectForm1(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = FormroomService.selectForm1(paramMap);
+		
+		return resultMap;
+	}
 }

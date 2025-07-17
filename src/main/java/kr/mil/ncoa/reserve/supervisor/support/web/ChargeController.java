@@ -150,6 +150,24 @@ public class ChargeController {
 		return resultMap;
 	}
 	
+	// 층선택 리스트 가져오기 
+	@RequestMapping(value ="/reserve/supervisor/support/charge/selectSchengCdList.do")
+	public @ResponseBody ReturnHashMap selectSchengCdList(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = ChargeService.selectSchengCdList(paramMap);
+		
+		return resultMap;
+	}
+	
 	// 계산 확정 여부 리스트 가져오기 
 	@RequestMapping(value ="/reserve/supervisor/support/charge/hwakjeonCheck1.do")
 	public @ResponseBody ReturnHashMap hwakjeonCheck1(ParamMap paramMap) {

@@ -20,12 +20,25 @@ import kr.mil.ncoa.common.vo.ReturnHashMap;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
-@Service("reserveFormRoomService")
-public class FormRoomService {
+@Service("reserveFormroomService")
+public class FormroomService {
 	
 	@Autowired
 	private CommonDao commonDao;
 	
 	private final String SQLNAMESPACE = "reserve.supervisor.support.formroom.";
+	
+	// 숙소편성 셀렉트 폼 리스트 가져오기  
+	public ReturnHashMap selectForm1(ParamMap paramMap) {
+		log.debug("selectPsBanList() paramMap: {}", paramMap);
+
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectForm1", paramMap);
+
+		resultMap.put("resultList", resultList);
+
+		return resultMap;
+	}
 
 }
