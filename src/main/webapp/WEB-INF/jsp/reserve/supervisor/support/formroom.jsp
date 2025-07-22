@@ -1350,11 +1350,13 @@ var reserveFormRoom = {
 			// 부서검색 모달 열기
 			openModalPopup("searchSuksoBaeseongModal");
 			
+			console.log("itemitem", item);
+			
 			$("#searchSuksoBaeseongModal").find(".confirm").off("click").on("click", function() {
 				if (!searchSuksoBaeseongModal.setReturnItem()) return;
 				
 				// 현재 페이지 변수
-				var activePage = reserveFormRoom.pagination01._currentPage;
+				//var activePage = reserveFormRoom.pagination01._currentPage;
 				
 				item.buseoCd = searchSuksoBaeseongModal.returnItem.buseoCd;
 				item.buseoNm = searchSuksoBaeseongModal.returnItem.buseoNm;
@@ -1362,7 +1364,7 @@ var reserveFormRoom = {
 				reserveFormRoom.dataView01.updateItem(item.id, item);
 				
 				// 현재 페이지로 이동
-				reserveFormRoom.pagination01.movePageTo(activePage);
+				//reserveFormRoom.pagination01.movePageTo(activePage);
 				
 				closeModalPopup("searchSuksoBaeseongModal");
 			});
