@@ -2,7 +2,7 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
 
 <mapper namespace="reserve.supervisor.support.formroom">
-	
+	<!-- 편성반 셀렉트 박스 리스트 가져오기 -->
 	<select id="selectForm1" parameterType="map" resultType="egovMap">
 		select count(*) as ALL_INWON
 			  <![CDATA[
@@ -23,7 +23,139 @@
 		</if>
 		;
 	</select>
-	
+	<!-- 편성반 셀렉트 박스 리스트 가져오기 -->
+	<select id="selectList1" parameterType="map" resultType="egovMap">
+		select A.GEONMUL_CD
+			  ,A.HOSIL_NM
+		      ,A.HOSIL_CD
+		      ,A.GIJUN_INWON
+		      ,A.HOSIL_GB
+		      ,B.NYEONDO
+		      ,B.GWAJEONG_GB
+		      ,B.CHASU
+		      ,B.HAKBEON
+		      ,B.KNAME
+		      ,B.GYEGEUP_NM
+		      ,B.SOSOK_BUDAE_NM
+		      ,B.HTEL
+		      ,B.IPGYO_YN
+		      ,B.IPGYO_DT
+		      ,(select CODE_NM from CS_COMMON_C where DAE_CD = 'MA040' and SO_CD = HOSIL_GB) as HOSIL_GB_NM
+		  from (select GEONMUL_CD
+		              ,HOSIL_CD
+		              ,HOSIL_NM
+		              ,HOSIL_GB
+		              ,GIJUN_INWON
+		          from MA_HOSIL_M HS
+		         where 1 = 1
+		           and SAYONG_YN = 'Y'
+		           and PYEONSEONG_YN = 'Y'
+		           <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jechulGb)">
+						and FLOOR = #{s_jechulGb}
+				   </if>
+		           ) A,
+		       (select NYEONDO, GWAJEONG_GB, CHASU, HAKBEON, PS_GEONMUL_CD, PS_HOSIL_CD,
+		               KNAME, GYEGEUP_NM, SOSOK_BUDAE_NM, HTEL, IPGYO_YN, IPGYO_DT,
+		               ROW_NUMBER() OVER(PARTITION by PS_GEONMUL_CD, PS_HOSIL_CD order by BAEJEONG_DT) as HOSIL_NO
+		          from MA_HUNRYEON_DAESANG_M
+		         where 1 = 1
+		            <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
+						and NYEONDO = #{s_year}
+					</if>
+					<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+						and GWAJEONG_GB = #{s_gwajeongGb}
+					</if>
+					<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
+						and CHASU = #{s_hunryeonChasu}
+					</if>
+					<![CDATA[
+		           and nvl(PS_GEONMUL_CD, '') <> ''
+		           and nvl(PS_HOSIL_CD, '') <> '') B
+		           ]]>
+		 where 1 = 1
+		   and A.GEONMUL_CD = B.PS_GEONMUL_CD(+)
+		   and A.HOSIL_CD = B.PS_HOSIL_CD(+)
+		order by A.GEONMUL_CD, A.HOSIL_CD
+		;
+		
+		;
+	</select>
+	<!-- 편성반 셀렉트 박스 리스트 가져오기 -->
+	<select id="selectFormData" parameterType="map" resultType="egovMap">
+			select GEONMUL_CD
+			      ,HOSIL_CD
+			      ,HOSIL_NM
+			      ,GIJUN_INWON
+			      ,GIJUN_INWON || '인' as GIJUN_INWON_NM
+			      ,HOSIL_GB
+			      ,(select GEONMUL_NM from MA_GEONMUL_M Z where Z.GEONMUL_CD = A.GEONMUL_CD) as GEONMUL_NM
+			      ,(select CODE_NM from CS_COMMON_C where DAE_CD = 'MA040' and SO_CD = HOSIL_GB) as HOSIL_GB_NM
+			  from MA_HOSIL_M A
+			 where 1 = 1
+			   and GEONMUL_CD = #{geonmulCd}
+			   and HOSIL_CD = #{hosilCd}
+			   ;
+	</select>
+	<!-- 편성반 셀렉트 박스 리스트 가져오기 -->
+	<select id="selectSincheongList1" parameterType="map" resultType="egovMap">
+			select NYEONDO
+			      ,GWAJEONG_GB
+			      ,CHASU
+			      ,HAKBEON
+			      ,KNAME
+			      ,GUNBEON
+			      ,BIRTH_DT
+			      ,SEX_CD
+			      ,SOSOK_BUDAE_NM
+			      ,GYEGEUP_NM
+			      ,IPGYO_YN
+			      ,IPGYO_DT
+			      ,(select CODE_YAKEO_NM from CS_COMMON_C where DAE_CD = 'CS180' and SO_CD = SEX_CD) as SEX_CD_NM
+			  from MA_HUNRYEON_DAESANG_M
+			 where 1 = 1
+			   and PS_GEONMUL_CD = #{geonmulCd}
+			   and PS_HOSIL_CD = #{hosilCd}
+			   and NYEONDO = #{nyeondo}
+			   and GWAJEONG_GB = #{gwajeongGb}
+			   and CHASU = #{chasu}
+			order by BAEJEONG_DT
+			;
+	</select>
+	<!-- 편성반 셀렉트 박스 리스트 가져오기 -->
+	<select id="selectSincheongList2" parameterType="map" resultType="egovMap">
+			select NYEONDO
+			      ,GWAJEONG_GB
+			      ,CHASU
+			      ,HAKBEON
+			      ,KNAME
+			      ,GUNBEON
+			      ,BIRTH_DT
+			      ,SEX_CD
+			      ,(select CODE_YAKEO_NM from CS_COMMON_C where DAE_CD = 'CS180' and SO_CD = SEX_CD) as SEX_CD_NM
+			      ,SOSOK_BUDAE_NM
+			      ,GYEGEUP_NM
+			  from MA_HUNRYEON_DAESANG_M
+			 where 1 = 1
+			   and NYEONDO = #{s_nyeondo}
+			   and GWAJEONG_GB = #{s_gwajeongGb}
+			   and CHASU = #{s_chasu}
+			   and (nvl(PS_GEONMUL_CD, '') = '' or PS_GEONMUL_CD is null)
+			   and (nvl(PS_HOSIL_CD, '') = '' or PS_HOSIL_CD is null)
+			   <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_sexCd)">
+					and SEX_CD = #{s_sexCd}
+			   </if>
+			   <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_name)">
+					and KNAME like #{s_name}
+			   </if>
+			   <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_budaeNm)">
+					and SOSOK_BUDAE_NM like = #{s_budaeNm}
+			   </if>
+			   <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gyegeupNm)">
+					and GYEGEUP_NM like = #{s_gyegeupNm}
+			   </if>
+			order by KNAME
+			;
+	</select>
 	<!-- 편성반 셀렉트 박스 리스트 가져오기 -->
 	<select id="selectPsBanList" parameterType="map" resultType="egovMap">
 		select BAN_CD, BAN_NM
@@ -267,18 +399,28 @@
 	
 	</update>
 	
-	<update id="deleteYogm1" parameterType="map">
-	 	update MA_SUKBAKBI_M
-			   set HWAKJEONG_YN = 'N'
-			      ,HWAKJEONG_DT = ''
-			      ,UPDATE_ID = #{inputId}
-			      ,UPDATE_DT = SYSTIMESTAMP
-			      ,UPDATE_PG = #{updatePg}
-			      ,UPDATE_IP = #{updateIp}
-			 where 1 = 1
-			   and NYEONDO = #{s_year}
-			   and GWAJEONG_GB = #{s_gwajeongGb}
-			   and CHASU = #{s_hunryeonChasu}
+	<update id="updateCancelBea" parameterType="map">
+	 	update MA_HUNRYEON_DAESANG_M
+			   set PS_GEONMUL_CD = '',
+			   	   PS_HOSIL_CD = '',
+			   	   BAEJEONG_DT = null
+			 where NYEONDO = #{nyeondo}
+			   and GWAJEONG_GB = #{gwajeongGb}
+			   and CHASU = #{chasu}
+			   and HAKBEON = #{hakbeon}
+			   ;
+	
+	</update>
+	
+	<update id="updateBea" parameterType="map">
+	 	update MA_HUNRYEON_DAESANG_M
+			   set PS_GEONMUL_CD = #{geonmulCd},
+			   	   PS_HOSIL_CD = #{hosilCd},
+			   	   BAEJEONG_DT = SYSTIMESTAMP
+			 where NYEONDO = #{nyeondo}
+			   and GWAJEONG_GB = #{gwajeongGb}
+			   and CHASU = #{chasu}
+			   and HAKBEON = #{hakbeon}
 			   ;
 	
 	</update>

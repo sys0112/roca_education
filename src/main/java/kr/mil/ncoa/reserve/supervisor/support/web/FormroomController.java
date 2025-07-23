@@ -33,7 +33,7 @@ public class FormroomController {
 	@Resource(name = "CommonService")
 	private CommonService commonService;
 	
-	// 요금정산 화면 
+	// 숙소배정 화면 
 	@SuppressWarnings("unchecked")
 	@RequestMapping(value ="/reserve/supervisor/support/formroom.do")
 	public String commissionedList(ParamMap paramMap, HttpServletRequest request, HttpSession session, ModelMap model) throws Exception {
@@ -61,6 +61,24 @@ public class FormroomController {
         return "reserve/supervisor/support/formroom";
     }
 	
+	// 숙소배정 리스트 가져오기 
+	@RequestMapping(value ="/reserve/supervisor/support/formroom/selectList1.do")
+	public @ResponseBody ReturnHashMap selectList1(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = FormroomService.selectList1(paramMap);
+		
+		return resultMap;
+	}
+		
 	// 숙소배정 폼 리스트 가져오기 
 	@RequestMapping(value ="/reserve/supervisor/support/formroom/selectForm1.do")
 	public @ResponseBody ReturnHashMap selectForm1(ParamMap paramMap) {
@@ -78,4 +96,102 @@ public class FormroomController {
 		
 		return resultMap;
 	}
+	
+	// 숙소배정 선택 모달 폼 리스트 가져오기 
+	@RequestMapping(value ="/reserve/supervisor/support/formroom/selectFormData.do")
+	public @ResponseBody ReturnHashMap selectFormData(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = FormroomService.selectFormData(paramMap);
+		
+		return resultMap;
+	}
+	
+	// 숙소배정 선택 모달 리스트1 가져오기 
+	@RequestMapping(value ="/reserve/supervisor/support/formroom/selectSincheongList1.do")
+	public @ResponseBody ReturnHashMap selectSincheongList1(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		System.out.println("paramMap11221: " + paramMap);
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = FormroomService.selectSincheongList1(paramMap);
+		
+		return resultMap;
+	}
+	
+	// 숙소배정 선택 모달 리스트1 가져오기 
+	@RequestMapping(value ="/reserve/supervisor/support/formroom/selectSincheongList2.do")
+	public @ResponseBody ReturnHashMap selectSincheongList2(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		System.out.println("paramMap11221: " + paramMap);
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = FormroomService.selectSincheongList2(paramMap);
+		
+		return resultMap;
+	}
+	
+	
+	// 숙소배정취소 버튼 가져오기 
+	@RequestMapping(value ="/reserve/supervisor/support/formroom/updateCancelBea.do")
+	public @ResponseBody ReturnHashMap updateCancelBea(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		
+		resultMap = FormroomService.updateCancelBea(paramMap);
+		
+		return resultMap;
+	}
+	
+	// 숙소배정 버튼 가져오기 
+	@RequestMapping(value ="/reserve/supervisor/support/formroom/updateBea.do")
+	public @ResponseBody ReturnHashMap updateBea(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		
+		resultMap = FormroomService.updateBea(paramMap);
+		
+		return resultMap;
+	}
+	
+	
+	
 }

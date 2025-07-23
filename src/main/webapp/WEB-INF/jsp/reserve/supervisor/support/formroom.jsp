@@ -786,15 +786,12 @@ var reserveFormRoom = {
 					return;
 				} */
 				var ajaxOption = {
-						url : contextRoot + "/reserve/supervisor/support/charge/selectChargeList.do",
+						url : contextRoot + "/reserve/supervisor/support/formroom/selectList1.do",
 						data : {
 							s_year			: $('#reserveFormRoom').find("#s_year").val(),
 							s_gwajeongGb	: $('#reserveFormRoom').find("#s_gwajeongGb").val(),
 							s_hunryeonChasu	: $('#reserveFormRoom').find("#s_hunryeonChasu").val(),
-							s_geonmulCd		: $('#reserveFormRoom').find("#s_geonmulCd").val(),
-							s_psBan			: $('#reserveFormRoom').find("#s_psBan").val(),
-							s_sosokBudaeNm	: $('#reserveFormRoom').find("#s_sosokBudaeNm").val(),
-							s_name			: $('#reserveFormRoom').find("#s_name").val(),
+							s_jechulGb		: $('#reserveFormRoom').find("#s_jechulGb").val(),
 							adminYn			: "${LoginUserVO.assessmentAdminYn}",
 							userId			: "${LoginUserVO.userId}",
 						},
@@ -844,23 +841,16 @@ var reserveFormRoom = {
 				ajaxRequest(ajaxOption);
 		},
 		selectListCallback02 : function(responseData, resultList) {
-			 console.log("####11", resultList);
-				
-			 if (!resultList || resultList.length === 0) return;
+			console.log("resultList : ",resultList[0]);
+			const form = $('#reserveFormRoom').find('#detailForm');
+			const item = resultList[0];
 
-			    const data = resultList[0]; // 결과 1건 가정
-
-			    // resultList에 들어온 값을 detailForm에 자동 매핑
-			    const form = document.getElementById("detailForm");
-			    if (!form) return;
-
-			    // form 안의 모든 input 요소 반복
-			    Array.from(form.elements).forEach(input => {
-			        const name = input.name;
-			        if (name && data.hasOwnProperty(name)) {
-			            input.value = data[name] ?? ""; // null/undefined 방지
-			        }
-			    });
+			// input/textarea 값 세팅
+			form.find('#allInwon').val(item.allInwon);
+			form.find('#psInwon').val(item.psInwon);
+			form.find('#miPsInwon').val(item.miPsInwon);
+			form.find('#isInwon').val(item.isInwon);
+			form.find('#miIsInwon').val(item.miIsInwon);
 		},
 		
 		selectFormList : function(item) {
@@ -1344,12 +1334,17 @@ var reserveFormRoom = {
 		},
 		
 		//---------------------------------------------------
-		// 배전인원 선택
+		// 배정인원 선택
 		//---------------------------------------------------
 		searchOrganization : function(item) {
 			// 부서검색 모달 열기
 			openModalPopup("searchSuksoBaeseongModal");
 			
+			searchSuksoBaeseongModal.setParamItem(item);
+
+		    setTimeout(() => {
+		        $('#searchSuksoBaeseongModal').modal('show'); // 강제 show
+		    }, 100);
 			console.log("itemitem", item);
 			
 			$("#searchSuksoBaeseongModal").find(".confirm").off("click").on("click", function() {
