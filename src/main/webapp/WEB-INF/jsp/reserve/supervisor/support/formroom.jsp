@@ -13,7 +13,7 @@
 
 <!-- 공개 모달 -->
 <jsp:include page="./popup/searchSuksoBaeseongPopup.jsp" />
-<jsp:include page="./popup/homeChange.jsp" />
+<jsp:include page="./popup/searchBaeseongPopup.jsp" />
 
 <div class="page-content gap-2" id="reserveFormRoom"
 	style="padding: 0.25rem 3px 3px 3px">
@@ -131,7 +131,7 @@
 						  	
 						  	<!-- <div hidden>상벌점등급 <select class="form-select form-select-sm" name="s_jechulGb" id="s_jechulGb" title="상벌점 등급" style="width: 150px;"></select>  </div> -->
 							
-						  <button type="button" class="btn btn-sm btn-outline-primary" id="btnOpen1"><i class="bx bx-search"></i> 배정처리</button>
+						  <button type="button" class="btn btn-sm btn-outline-primary" id="btnOpen1" name="btnOpen1"><i class="bx bx-search"></i> 배정처리</button>
 						  <!--  <button type="button" class="btn btn-sm btn-outline-primary" id="btnOpen2"><i class="bx bx-search"></i> 숙박비기준변경</button>
 						  <button type="button" class="btn btn-sm btn-outline-primary" id="btnInsert"><i class="bx bx-search"></i> 일괄생성</button>
 	  					  <button type="button" class="btn btn-sm btn-outline-primary" id="btnSave"><i class="bx bx-search"></i> 저장</button>
@@ -1387,30 +1387,43 @@ var reserveFormRoom = {
 		},
 		
 		//---------------------------------------------------
-		// 관리비계좌변경
+		// 배정처리 버튼
 		//---------------------------------------------------
 		selectOpen: function () {
 			
-			 console.log("성적공개 버튼 클릭됨");
-			 
-				/*  var item = {
-					    s_year:         $('#reserveFormRoom').find("#s_year").val(),
-					    s_gwajeongGb:   $('#reserveFormRoom').find("#s_gwajeongGb").val(),
-					    s_hunryeonChasu:$('#reserveFormRoom').find("#s_hunryeonChasu").val(),
-					    s_gwamokCd:     $('#reserveFormRoom').find("#s_gwamokCd").val(),
-					    s_jungdaeGb:    $('#reserveFormRoom').find("#s_jungdaeGb").val(),
-					    g_type:         'SB'
-				}; 
-			    console.log(item, "성적공개 아이템 클릭12"); */
-			 
-			    // 모달 열기
-			    openModalPopup("gwanriChangeModal");
-			    
-			    //pointMngModal.setParamItem(item);
+			var item = {
+				    s_year:         $('#reserveFormRoom').find("#s_year").val(),
+				    s_gwajeongGb:   $('#reserveFormRoom').find("#s_gwajeongGb").val(),
+				    s_hunryeonChasu:$('#reserveFormRoom').find("#s_hunryeonChasu").val(),
+				    s_geonmulCd		:$('#reserveFormRoom').find("#s_geonmulCd").val(),
+			}; 
+			
+			// 부서검색 모달 열기
+			openModalPopup("searchBaeseongModal");
+			
+			searchBaeseongModal.setParamItem(item);
 
-			    setTimeout(() => {
-			        $('#gwanriChangeModal').modal('show'); // 강제 show
-			    }, 100);
+		    setTimeout(() => {
+		        $('#searchBaeseongModal').modal('show'); // 강제 show
+		    }, 100);
+			console.log("itemitem", item);
+			
+			$("#searchBaeseongModal").find(".confirm").off("click").on("click", function() {
+				if (!searchBaeseongModal.setReturnItem()) return;
+				
+				// 현재 페이지 변수
+				//var activePage = reserveFormRoom.pagination01._currentPage;
+				
+				item.buseoCd = searchBaeseongModal.returnItem.buseoCd;
+				item.buseoNm = searchBaeseongModal.returnItem.buseoNm;
+				if (item.stat == "R") item.stat = "U";
+				reserveFormRoom.dataView01.updateItem(item.id, item);
+				
+				// 현재 페이지로 이동
+				//reserveFormRoom.pagination01.movePageTo(activePage);
+				
+				closeModalPopup("searchBaeseongModal");
+			});
 			    
 		},
 		

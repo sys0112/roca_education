@@ -24,6 +24,53 @@
 		;
 	</select>
 	<!-- 편성반 셀렉트 박스 리스트 가져오기 -->
+	<select id="selectBaejgList1" parameterType="map" resultType="egovMap">
+		select A.GEONMUL_CD
+			  ,A.HOSIL_NM
+		      ,A.HOSIL_CD
+		      ,A.GIJUN_INWON
+		      ,A.HOSIL_GB
+		      ,B.BAEJEONG_CNT
+		      ,(select CODE_NM from CS_COMMON_C where DAE_CD = 'MA040' and SO_CD = HOSIL_GB) as HOSIL_GB_NM
+		      ,'' as CHK_SEX_CD
+		  from (select GEONMUL_CD
+		              ,HOSIL_CD
+		              ,HOSIL_NM
+		              ,HOSIL_GB
+		              ,GIJUN_INWON
+		          from MA_HOSIL_M HS
+		         where 1 = 1
+		           and SAYONG_YN = 'Y'
+		           and PYEONSEONG_YN = 'Y'
+		           <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jechulGb)">
+						and FLOOR = #{s_jechulGb}
+					</if>
+		           ) A,
+		       (select NYEONDO, GWAJEONG_GB, CHASU, PS_GEONMUL_CD, PS_HOSIL_CD, count(*) as BAEJEONG_CNT
+		          from MA_HUNRYEON_DAESANG_M
+		         where 1 = 1
+		           <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
+						and NYEONDO = #{s_year}
+					</if>
+					<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+						and GWAJEONG_GB = #{s_gwajeongGb}
+					</if>
+					<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
+						and CHASU = #{s_hunryeonChasu}
+					</if>
+				   <![CDATA[
+		           and nvl(PS_GEONMUL_CD, '') <> ''
+		           and nvl(PS_HOSIL_CD, '') <> ''
+		           ]]>
+		        group by NYEONDO, GWAJEONG_GB, CHASU, PS_GEONMUL_CD, PS_HOSIL_CD) B
+		 where 1 = 1
+		   and A.GEONMUL_CD = B.PS_GEONMUL_CD(+)
+		   and A.HOSIL_CD = B.PS_HOSIL_CD(+)
+		order by A.GEONMUL_CD, A.HOSIL_CD
+		;
+
+	</select>
+	<!-- 편성반 셀렉트 박스 리스트 가져오기 -->
 	<select id="selectList1" parameterType="map" resultType="egovMap">
 		select A.GEONMUL_CD
 			  ,A.HOSIL_NM
