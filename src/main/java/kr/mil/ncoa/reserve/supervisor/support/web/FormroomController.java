@@ -53,6 +53,13 @@ public class FormroomController {
 		// 판정구분 리스트 가져오기(RA010)
 //		paramMap.put("daeCd", "MA110");
 //		paramMap.put("sayongYn", "Y");
+		// 판정방법  리스트 가져오기(AA210)
+	    paramMap.put("daeCd", "CS180");
+	    paramMap.put("sayongYn", "Y");
+	    ReturnHashMap chksexMap = commonService.selectCommonCodeList(paramMap);
+	    if (chksexMap != null && chksexMap.containsKey("resultList")) {
+	        model.addAttribute("chksexList", CommonUtil.convertListToJson((List<Map<String, Object>>) chksexMap.get("resultList")));
+	    }
 		ReturnHashMap geonmulGbMap = ChargeService.selectSGeonmulCdList(paramMap);
 		if (geonmulGbMap != null && geonmulGbMap.containsKey("resultList")) {
 			model.addAttribute("geonmulGbList", CommonUtil.convertListToJson( (List<Map<String, Object>>) geonmulGbMap.get("resultList") ));
@@ -96,7 +103,25 @@ public class FormroomController {
 		
 		return resultMap;
 	}
+	
+	// 숙소배정 리스트 가져오기 
+	@RequestMapping(value ="/reserve/supervisor/support/formroom/selectBaejgList2.do")
+	public @ResponseBody ReturnHashMap selectBaejgList2(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
 		
+		resultMap = FormroomService.selectBaejgList2(paramMap);
+		
+		return resultMap;
+	}
+	
 	// 숙소배정 폼 리스트 가져오기 
 	@RequestMapping(value ="/reserve/supervisor/support/formroom/selectForm1.do")
 	public @ResponseBody ReturnHashMap selectForm1(ParamMap paramMap) {

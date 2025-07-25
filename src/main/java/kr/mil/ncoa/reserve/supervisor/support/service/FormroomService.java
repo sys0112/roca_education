@@ -53,6 +53,19 @@ public class FormroomService {
 
 		return resultMap;
 	}
+	
+	// 숙소편성 배정처리 리스트1 가져오기  
+	public ReturnHashMap selectBaejgList2(ParamMap paramMap) {
+		log.debug("selectPsBanList() paramMap: {}", paramMap);
+
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectBaejgList2", paramMap);
+
+		resultMap.put("resultList", resultList);
+
+		return resultMap;
+	}
 		
 	// 숙소편성 셀렉트 폼 리스트 가져오기  
 	public ReturnHashMap selectForm1(ParamMap paramMap) {

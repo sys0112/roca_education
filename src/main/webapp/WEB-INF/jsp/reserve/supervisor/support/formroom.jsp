@@ -194,9 +194,11 @@ $(document).ready(function() {
 	// 그리드 SelectBox 목록 할당
 	//---------------------------------------------------
 	reserveFormRoom.geonmulGbList = ${geonmulGbList};
+	reserveFormRoom.chksexList = ${chksexList};
 	
 	console.log("건물리스트 👉 ", '${geonmulGbList}');
 	console.log("건물리스트 👉 ", reserveFormRoom.geonmulGbList);
+	console.log("성별리스트 👉 ", reserveFormRoom.chksexList);
 	
 	//---------------------------------------------------
 	// input 포맷 설정
@@ -564,6 +566,8 @@ var reserveFormRoom = {
 				code: item.geonmulCd,
 				name: item.geonmulNm
 			}));
+			
+			console.log("zzqq", geonmulOptions);
 
 			reserveFormRoom.columns01 = [
 				{id: "sayongYn"			,name: ""		,field: "sayongYn"				,minWidth: 40	,cssClass: ""			,resizable: true	,sortable: false  ,editor: Slick.Editors.Checkbox,formatter: Slick.Formatters.Checkbox},
@@ -1390,12 +1394,14 @@ var reserveFormRoom = {
 		// 배정처리 버튼
 		//---------------------------------------------------
 		selectOpen: function () {
+			//reserveFormRoom.chksexList
 			
 			var item = {
 				    s_year:         $('#reserveFormRoom').find("#s_year").val(),
 				    s_gwajeongGb:   $('#reserveFormRoom').find("#s_gwajeongGb").val(),
 				    s_hunryeonChasu:$('#reserveFormRoom').find("#s_hunryeonChasu").val(),
 				    s_geonmulCd		:$('#reserveFormRoom').find("#s_geonmulCd").val(),
+				    s_chksex        :reserveFormRoom.chksexList
 			}; 
 			
 			// 부서검색 모달 열기

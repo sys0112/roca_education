@@ -59,7 +59,7 @@
 				</div>
 				<div class="d-flex gap-1">
 				    <button type="button" class="btn btn-sm btn-outline-primary" name="btnBeaseongCancel" id="btnBeaseongCancel" >
-				      	 배정취소
+				      	 배정
 				    </button>
 				    <button type="button" class="btn btn-sm btn-outline-primary" name="btnCancel" id="btnCancel" data-bs-dismiss="modal">
 				      	 닫기
@@ -140,10 +140,81 @@ var gridCommon2;
 var columnsCommon2;
 var optionsCommon2 = {};
 
+let s_chksex = []; // 전역변수 선언
+
+function SelectEditor(args) {
+    var $input;
+    var defaultValue;
+
+    this.init = function () {
+        $input = $("<select style='width: 100%;'></select>");
+        PopulateSelect($input[0], args.column.dataSource, true);
+        $input.appendTo(args.container);
+        $input.focus();
+
+        // select2 적용
+        $input.select2({
+            placeholder: '선택',
+            allowClear: false,
+            minimumResultsForSearch: Infinity,
+            dropdownParent: $(args.container)  // 💡 모달 안에서도 select2 작동하게
+        });
+    };
+
+    this.destroy = function () {
+        $input.select2('destroy');
+        $input.remove();
+    };
+
+    this.focus = function () {
+        $input.select2('open');
+    };
+
+    this.loadValue = function (item) {
+        defaultValue = item[args.column.field];
+        $input.val(defaultValue).trigger("change");
+    };
+
+    this.serializeValue = function () {
+        return $input.val();
+    };
+
+    this.applyValue = function (item, state) {
+        item[args.column.field] = state;
+    };
+
+    this.isValueChanged = function () {
+        return $input.val() !== defaultValue;
+    };
+
+    this.validate = function () {
+        return {
+            valid: true,
+            msg: null
+        };
+    };
+
+    this.init();
+}
+function SelectFormatter(row, cell, value, columnDef, dataContext) {
+    if (!columnDef.dataSource || !Array.isArray(columnDef.dataSource)) return "";
+
+    const matched = columnDef.dataSource.find(item => item.code == value);
+    return matched ? matched.name : "";
+}
+function PopulateSelect(selectElement, data, includeEmptyOption) {
+    if (includeEmptyOption) {
+        selectElement.options.add(new Option("", ""));
+    }
+
+    data.forEach(function (item) {
+        selectElement.options.add(new Option(item.name, item.code));
+    });
+}
+
 $(function() {
 	// 모달 팝업 열림 이벤트
 	$("#searchBaeseongModal").on('shown.bs.modal', function() {
-
 			const param = searchBaeseongModal.paramItem;
 			console.log("paramp", param);
 			// 1. input 값 세팅
@@ -152,7 +223,12 @@ $(function() {
 			const $modal = $('#searchBaeseongModal');
 		    //find('#s_year').val(param.s_year);
 		    $('#s_year').val(param.s_year);
-			
+		    const paramMap = searchBaeseongModal.paramItem || {};
+		    s_chksex = paramMap.s_chksex || [];  // 전역 변수에 할당
+		    searchBaeseongModal.selectList();
+	 	   	searchBaeseongModal.selectList2();
+			searchBaeseongModal.initGrid();
+			searchBaeseongModal.initGrid2();
 	    // 과정구분 
 		$('#searchBaeseongModal').find('#s_gwajeongGb').setCommonCodeList({
 		     daeCd  	 : 'MA020'
@@ -179,6 +255,17 @@ $(function() {
 		            } 
 				});
 	   		}
+		});
+	    
+		const geonmulOptions = [];
+		$('#searchBaeseongModal').find('#dummySelectForCode').setCommonCodeList({
+		    daeCd: 'CS180',
+		    sayongYn: 'Y',
+		    callback: function(list) {
+		        list.forEach(item => {
+		            geonmulOptions.push({ code: item.code, name: item.name });
+		        });
+		    }
 		});
 	 
 	 	// 건물코드 셀렉트 박스 설정
@@ -258,6 +345,7 @@ $(function() {
 	 	$('#searchBaeseongModal').on("change", "#s_jechulGb", function () {
 	 	    console.log("→ s_jechulGb 값이 변경됨:", $(this).val());
 	 	    searchBaeseongModal.selectList();
+	 	   	//searchBaeseongModal.selectList2();
 	 	});
 		
 	 	
@@ -267,8 +355,8 @@ $(function() {
 		
 		
 		// 그리드 초기화
-		searchBaeseongModal.initGrid();
-		searchBaeseongModal.initGrid2();
+		//searchBaeseongModal.initGrid();
+		//searchBaeseongModal.initGrid2();
 		//searchBaeseongModal.initGrid2();
 		//searchBaeseongModal.selectFormList(param);
 		// 조회
@@ -328,6 +416,8 @@ var searchBaeseongModal = {
 	setParamItem : function(item) {
 		searchBaeseongModal.paramItem = item;
 	},
+	
+	
 	//---------------------------------------------------
 	// 그리드 초기화
 	//---------------------------------------------------
@@ -338,14 +428,25 @@ var searchBaeseongModal = {
 		// 헤더 높이 조절
 		optionsCommon.headerHeight = headerHeight;		// 헤더 높이 (멀티라인 헤더인 경우 headerHeight*2)
 		optionsCommon.createPreHeaderPanel = true;		// 헤더 grouping 사용하는 경우 사용되는 패널
-
+		
+		optionsCommon.editable = true;
+		
+		/* const paramMap = searchBaeseongModal.paramItem || {};
+		const s_chksex = paramMap.s_chksex || [];
+		console.log("zzaa", s_chksex); */
+	/* 	const geonmulOptions = reserveFormRoom.geonmulGbList.map(item => ({
+			code: item.geonmulCd,
+			name: item.geonmulNm
+		})); */
+		
 		columnsCommon = [
 		  	{id: "hosilNm"		,name: "배정호실"	,field: "hosilNm"	,width: 60	,resizable: false	,sortable: false	,cssClass: 'text-center'},
 		  	{id: "hosilGbNm"	,name: "호실구분"	,field: "hosilGbNm"				,resizable: true	,sortable: false},
 		  	{id: "gijunInwon"	,name: "기준인원"	,field: "gijunInwon"			,resizable: true	,sortable: false	,cssClass: 'text-center'},
 		  	{id: "baejeongCnt"	,name: "현배정인원",field: "baejeongCnt"			,resizable: true	,sortable: false	,cssClass: 'text-center'},
 		  	{id: "sayongYn"		,name: ""		,field: "sayongYn"				,minWidth: 40	,cssClass: ""			,resizable: true	,sortable: false  ,editor: Slick.Editors.Checkbox,formatter: Slick.Formatters.Checkbox},
-		  	/* {id: "chkSexCd"		,name: "배정성별" 	,field: "chkSexCd"				,maxWidth: 100	,cssClass: "text-center",resizable: false	,sortable: false  ,editor: SelectEditor ,formatter: SelectFormatter	,dataSource: geonmulOptions} */
+		  	{id: "chkSexCd"		,name: "배정성별" 	,field: "chkSexCd"				,maxWidth: 100	,cssClass: "text-center",resizable: false	,sortable: false  ,editor: SelectEditor ,formatter: SelectFormatter	,dataSource: s_chksex}
+		  	/* {id: "chkSexCd"		,name: "배정성별" 	,field: "chkSexCd"				,resizable: true	,sortable: false	,cssClass: 'text-center'} */
 		];
 
 		// instantiate SlickGrid and SlickDataView
@@ -405,14 +506,17 @@ var searchBaeseongModal = {
 		// 헤더 높이 조절
 		optionsCommon2.headerHeight = headerHeight;		// 헤더 높이 (멀티라인 헤더인 경우 headerHeight*2)
 		optionsCommon2.createPreHeaderPanel = true;		// 헤더 grouping 사용하는 경우 사용되는 패널
+		
+		optionsCommon2.editable = true;
+		optionsCommon2.forceFitColumns = true;
 
 		columnsCommon2 = [
-		  	{id: "no"			,name: "No."	,field: "no"		,width: 60	,resizable: false	,sortable: false	,cssClass: 'text-center'},
-		  	{id: "kname"		,name: "성명"		,field: "kname"					,resizable: true	,sortable: false},
-		  	{id: "sexCdNm"		,name: "성별"		,field: "sexCdNm"				,resizable: true	,sortable: false	,cssClass: 'text-center'},
+			{id: "sexCd"		,name: "성별" 	,field: "sexCd"					,minWidth: 200	,cssClass: "text-center",resizable: false	,sortable: false  ,editor: SelectEditor ,formatter: SelectFormatter	,dataSource: s_chksex},
+		  	{id: "baejeongCnt"	,name: "대상인원"	,field: "baejeongCnt"			,resizable: true	,sortable: false}, 
+		/*   	{id: "sexCdNm"		,name: "성별"		,field: "sexCdNm"				,resizable: true	,sortable: false	,cssClass: 'text-center'},
 		  	{id: "gunbeon"		,name: "군번"		,field: "gunbeon"				,resizable: true	,sortable: false	,cssClass: 'text-center'},
 		  	{id: "sosokBudaeNm"	,name: "소속부대"	,field: "sosokBudaeNm"			,resizable: true	,sortable: false	,cssClass: 'text-center'},
-		  	{id: "gyegeupNm"	,name: "계급"		,field: "gyegeupNm"				,resizable: true	,sortable: false	,cssClass: 'text-center'},
+		  	{id: "gyegeupNm"	,name: "계급"		,field: "gyegeupNm"				,resizable: true	,sortable: false	,cssClass: 'text-center'}, */
 /* 		  	{id: "ipgyoYn"		,name: "입실"		,field: "ipgyoYn"				,resizable: true	,sortable: false	,cssClass: 'text-center'},
 		  	{id: "ipgyoDt"		,name: "입실일자"	,field: "ipgyoDt"				,resizable: true	,sortable: false	,cssClass: 'text-center'}, */
 		];
@@ -540,7 +644,7 @@ var searchBaeseongModal = {
 	},
 	selectListCallback : function(responseData, resultList) {
 		// 그리드 초기화
-		searchBaeseongModal.initGrid();
+		//searchBaeseongModal.initGrid();
 		
 		var data = resultList;
 		
@@ -558,18 +662,14 @@ var searchBaeseongModal = {
 		gridCommon.setFocus();
 		gridCommon.invalidate();
 	},
-    selectList2 : function(param) {
-		console.log("sksksksk11", param.nyeondo);
+    selectList2 : function() {
+		//console.log("sksksksk11", param.nyeondo);
 		var ajaxOption = {
-				url : contextRoot + "/reserve/supervisor/support/formroom/selectSincheongList2.do",
+				url : contextRoot + "/reserve/supervisor/support/formroom/selectBaejgList2.do",
 				data : {
-					s_nyeondo		: param.nyeondo,
-					s_gwajeongGb    : param.gwajeongGb,
-					s_chasu			: param.chasu,
-					s_sexCd			: $("#searchBaeseongModal").find("#s_sexCd").val(),
-					s_name			: $("#searchBaeseongModal").find("#s_name").val(),
-					s_gyegeupNm    	: $("#searchBaeseongModal").find("#s_gyegeupNm").val(),
-					s_budaeNm    	: $("#searchBaeseongModal").find("#s_budaeNm").val()
+					s_year			: $('#searchBaeseongModal').find("#s_year").val(),
+					s_gwajeongGb	: $('#searchBaeseongModal').find("#s_gwajeongGb").val(),
+					s_hunryeonChasu	: $('#searchBaeseongModal').find("#s_hunryeonChasu").val()
 				},
 				success : searchBaeseongModal.selectListCallback2
 			};
@@ -577,7 +677,7 @@ var searchBaeseongModal = {
 	}, 
     selectListCallback2 : function(responseData, resultList) {
 		// 그리드 초기화
-		searchBaeseongModal.initGrid2();
+		//searchBaeseongModal.initGrid2();
 		
 		var data = resultList;
 		
@@ -842,8 +942,8 @@ var searchBaeseongModal = {
 	//---------------------------------------------------
 	reset : function() {
 		// 그리드 초기화
-		searchBaeseongModal.initGrid();
-		searchBaeseongModal.initGrid2();
+		//searchBaeseongModal.initGrid();
+		//searchBaeseongModal.initGrid2();
 
 		$("#searchBaeseongModal").find("input[name=s_buseoNm]").val('');
 		searchBaeseongModal.returnItem = null;
