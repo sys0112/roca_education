@@ -91,6 +91,41 @@
 		;
 
 	</select>
+	<select id="selectBaejeongq2" parameterType="map" resultType="egovMap">
+			select NYEONDO, GWAJEONG_GB, CHASU,
+				   decode(nvl(SEX_CD, ''), '', 'X', SEX_CD) as SEX_CD,
+				   count(*) as BAEJEONG_CNT
+			  from MA_HUNRYEON_DAESANG_M
+			 where 1 = 1
+			   <if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
+					and NYEONDO = #{s_year}
+				</if>
+				<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_gwajeongGb)">
+					and GWAJEONG_GB = #{s_gwajeongGb}
+				</if>
+				<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
+					and CHASU = #{s_hunryeonChasu}
+				</if>
+			group by NYEONDO, GWAJEONG_GB, CHASU, decode(nvl(SEX_CD, ''), '', 'X', SEX_CD)
+			order by SEX_CD
+			;
+	</select>
+	<select id="selectBaejeongq3" parameterType="map" resultType="egovMap">
+			select ROW_NUMBER() OVER(PARTITION by HD.SEX_CD order by HD.SEX_CD, HD.GYEGEUP_NM, HD.KNAME) as SUNBEON
+		      ,HD.NYEONDO
+		      ,HD.GWAJEONG_GB
+		      ,HD.CHASU
+		      ,HD.HAKBEON
+		      ,HD.SEX_CD
+			  from MA_HUNRYEON_DAESANG_M HD
+			 where 1 = 1
+			   and NYEONDO = #{s_year}
+			   and GWAJEONG_GB = #{s_gwajeongGb}
+			   and CHASU = #{s_hunryeonChasu}
+			   and SEX_CD = #{sexCd}
+			order by HD.SEX_CD, HD.GYEGEUP_NM, HD.KNAME
+		;
+	</select>
 	<!-- 편성반 셀렉트 박스 리스트 가져오기 -->
 	<select id="selectList1" parameterType="map" resultType="egovMap">
 		select A.GEONMUL_CD
@@ -279,12 +314,15 @@
 	</select>
 	
 	<!-- 계산 확정 리스트 가져오기 -->
-	<select id="hwakjeonCheck1" parameterType="map" resultType="int">
+	<select id="checkBaeJ1" parameterType="map" resultType="int">
 		select count(*)
-			  from MA_SUKBAKBI_M
-			 where NYEONDO = #{evalYear}
-			   and GWAJEONG_GB = #{courseType}
-			   and CHASU = #{courseName}
+			  from MA_HUNRYEON_DAESANG_M
+			 where 1 = 1
+			   and NYEONDO = #{s_year}
+			   and GWAJEONG_GB = #{s_gwajeongGb}
+			   and CHASU = #{s_hunryeonChasu}
+			   and PS_GEONMUL_CD is not null
+			   and PS_HOSIL_CD is not null
 			   ;
 	</select>
 	
@@ -492,6 +530,20 @@
 			   ;
 	
 	</update>
+	
+	<update id="updateBeajeongps" parameterType="map">
+		    UPDATE MA_HUNRYEON_DAESANG_M
+		       SET UPDATE_ID = #{UPDATE_ID}
+		         , UPDATE_DT = SYSTIMESTAMP
+		         , UPDATE_PG = #{UPDATE_PG}
+		         , UPDATE_IP = #{UPDATE_IP}
+		         , PS_GEONMUL_CD = #{PS_GEONMUL_CD}
+		         , PS_HOSIL_CD = #{PS_HOSIL_CD}
+		     WHERE NYEONDO = #{NYEONDO}
+		       AND GWAJEONG_GB = #{GWAJEONG_GB}
+		       AND CHASU = #{CHASU}
+		       AND HAKBEON = #{HAKBEON}
+		</update>
 	<!-- 리스트 수정 저장 -->
 	<update id="saveYogm1" parameterType="map">
 		<foreach collection="dataList" item="item" separator=" ">		
@@ -514,5 +566,43 @@
 		</foreach>
 	</update>	
 	
+	<!-- 배정취소 -->
+	<update id="cancelBaejeongNn" parameterType="map">
+		<foreach collection="dataList" item="item" separator=" ">		
+				update MA_HUNRYEON_DAESANG_M  
+				   set UPDATE_ID = #{item.inputId}
+				      ,UPDATE_DT = SYSTIMESTAMP
+				      ,UPDATE_PG = #{item.updatePg}
+				      ,UPDATE_IP = #{item.updateIp}
+				   	  ,PS_GEONMUL_CD = null
+				   	  ,PS_HOSIL_CD = null
+				 where 1 = 1
+				   and NYEONDO = #{item.nyeondo}
+				   and GWAJEONG_GB = #{item.gwajeongGb}
+				   and CHASU = #{item.chasu}
+				   and HAKBEON = #{item.hakbeon}
+				   ;
+		</foreach>
+	</update>	
+	
+	<!-- 입실처리 -->
+	<update id="insertBaejeongNn" parameterType="map">
+		<foreach collection="dataList" item="item" separator=" ">	
+				update MA_HUNRYEON_DAESANG_M
+				   set UPDATE_ID = #{item.inputId}
+				      ,UPDATE_DT = SYSTIMESTAMP
+				      ,UPDATE_PG = #{item.updatePg}
+				      ,UPDATE_IP = #{item.updateIp}
+				   	  ,IPGYO_YN = 'Y'
+				   	  ,IPGYO_DT = #{item.formattedDate}
+				   	  ,IPGYO_SANGTAE = '10'
+				 where 1 = 1
+				   and NYEONDO = #{item.nyeondo}
+				   and GWAJEONG_GB = #{item.gwajeongGb}
+				   and CHASU = #{item.chasu}
+				   and HAKBEON = #{item.hakbeon}
+				   ;	
+		</foreach>
+	</update>	
 	
 </mapper>

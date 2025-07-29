@@ -10,9 +10,12 @@ import javax.servlet.http.HttpSession;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.ModelMap;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 
+import egovframework.com.cmm.EgovWebUtil;
 import egovframework.com.cmm.util.EgovUserDetailsHelper;
 import egovframework.rte.psl.dataaccess.util.EgovMap;
 import kr.mil.ncoa.common.service.CommonService;
@@ -20,6 +23,8 @@ import kr.mil.ncoa.common.util.CommonUtil;
 import kr.mil.ncoa.common.vo.ParamMap;
 import kr.mil.ncoa.common.vo.ReturnHashMap;
 import kr.mil.ncoa.reserve.supervisor.support.service.*;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.core.type.TypeReference;
 
 @Controller
 public class FormroomController {
@@ -196,6 +201,25 @@ public class FormroomController {
 		return resultMap;
 	}
 	
+	// 숙소배정 선택 모달 리스트1 가져오기 
+	@RequestMapping(value ="/reserve/supervisor/support/formroom/checkBaeJ1.do")
+	public @ResponseBody ReturnHashMap checkBaeJ1(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		System.out.println("paramMap11221: " + paramMap);
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = FormroomService.checkBaeJ1(paramMap);
+		
+		return resultMap;
+	}
+
 	
 	// 숙소배정취소 버튼 가져오기 
 	@RequestMapping(value ="/reserve/supervisor/support/formroom/updateCancelBea.do")
@@ -234,6 +258,71 @@ public class FormroomController {
 		
 		return resultMap;
 	}
+	
+	//관리비 계좌변경 가져오기
+	@RequestMapping(value ="/reserve/supervisor/support/formroom/updateBeajeongps.do")
+	public @ResponseBody ReturnHashMap updateBeajeongps(List<Map<String, Object>> paramMapList) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		for(Map<String, Object> paramMap : paramMapList) {
+		    System.out.println("paramMap : " + paramMap);
+		}
+
+		resultMap = FormroomService.updateBeajeongps(paramMapList);
+
+		return resultMap;
+	}
+	
+	//배정취소
+	@RequestMapping(value ="/reserve/supervisor/support/formroom/cancelBaejeongNn.do")
+	public @ResponseBody ReturnHashMap cancelBaejeongNn(List<Map<String, Object>> paramMapList) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		for(Map<String, Object> paramMap : paramMapList) {
+		    System.out.println("paramMap : " + paramMap);
+		}
+
+		resultMap = FormroomService.cancelBaejeongNn(paramMapList);
+
+		return resultMap;
+	}
+	
+	//입실처리
+	@RequestMapping(value ="/reserve/supervisor/support/formroom/insertBaejeongNn.do")
+	public @ResponseBody ReturnHashMap insertBaejeongNn(List<Map<String, Object>> paramMapList) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		for(Map<String, Object> paramMap : paramMapList) {
+		    System.out.println("paramMap : " + paramMap);
+		}
+
+		resultMap = FormroomService.insertBaejeongNn(paramMapList);
+
+		return resultMap;
+	}
+		
+	
 	
 	
 	

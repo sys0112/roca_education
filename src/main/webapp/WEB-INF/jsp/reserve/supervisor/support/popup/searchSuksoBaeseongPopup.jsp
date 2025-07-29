@@ -112,7 +112,7 @@
 							<div class="col-12 d-flex" id="searchSuksoBaeseongModal-myContainer2" style="height: 200px;">
 								<div id="searchSuksoBaeseongModal-myGrid2" class="slick-container alpine-theme w-100" style="height: 100%;"></div>
 							</div>
-							<!-- <div id="searchSuksoBaeseongModal-pagination" class="tui-pagination"></div> -->
+							<div id="searchSuksoBaeseongModal-pagination2" class="tui-pagination"></div>
 						</div>
 					</div>
 				</div>		
@@ -142,6 +142,7 @@ var optionsCommon = {};  */
 
 var dataViewCommon2;
 var gridCommon2;
+var paginationCommon2;
 var columnsCommon2;
 var optionsCommon2 = {};
 
@@ -320,15 +321,15 @@ var searchSuksoBaeseongModal = {
 		gridCommon2.setSelectionModel(new Slick.RowSelectionModel());
 	  	
 	  	// 페이징 처리
-	   /*  paginationCommon = new tui.Pagination('#searchSuksoBaeseongModal-pagination', {
+	    paginationCommon2 = new tui.Pagination('#searchSuksoBaeseongModal-pagination2', {
 	        totalItems: 0,
 	        itemsPerPage: 10,
 	        visiblePages: 5
-	    }); */
+	    }); 
 	    dataViewCommon2.setPagingOptions({ pageSize: 10 });
-	   /*  paginationCommon.on('beforeMove', function(eventData) {
-	    	dataViewCommon.setPagingOptions({ pageNum: eventData.page - 1 });
-	    }); */
+	    paginationCommon2.on('beforeMove', function(eventData) {
+	    	dataViewCommon2.setPagingOptions({ pageNum: eventData.page - 1 });
+	    }); 
 	    
 		//---------------------------------------------------
 		// wire up model events to drive the grid
@@ -339,7 +340,7 @@ var searchSuksoBaeseongModal = {
 			
 			// 총 건수 표시
 			//$('#searchSuksoBaeseongModal').find('#rowCnt').text("총 " + args.itemCount + " 건");
-			//paginationCommon.reset(args.itemCount);
+			paginationCommon2.reset(args.itemCount);
 		});
 		
 		dataViewCommon2.onRowsChanged.subscribe(function (e, args) {

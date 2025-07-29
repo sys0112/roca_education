@@ -9,26 +9,47 @@
 				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 			</div>
 			<div class="modal-body">
-				<div class="d-flex justify-content-between align-items-center mb-2">
-				   <!-- 검색 영역 -->
-					<div class="card mb-1">
-					  <div class="card-body" style="padding: 8px; overflow-x: auto;">
-					    <div class="d-flex align-items-center flex-nowrap gap-2" style="min-width: max-content;">
-					      <label class="mb-0" style="width: 40px;">평가년도</label>
-					      <input type="number" class="form-control form-control-sm" style="width: 60px;" name="s_year" id="s_year" title="연도" />
-					
-					      <label class="mb-0" style="width: 40px;">과정구분</label>
-					      <select class="form-control form-control-sm" style="width: 60px;" name="s_gwajeongGb" id="s_gwajeongGb" title="과정구분"></select>
-					
-					      <label class="mb-0" style="width: 40px;">교육과정</label>
-					      <select class="form-control form-control-sm" style="width: 60px;" name="s_hunryeonChasu" id="s_hunryeonChasu" title="교육과정"></select>
-					
-					      <label class="mb-0" style="width: 60px;">건물코드</label>
-					      <select class="form-control form-control-sm" style="width: 60px;" name="s_geonmulCd" id="s_geonmulCd" title="건물코드"></select>
-					    </div>
-					  </div>
+				<form id="feeCalcForm">
+					<div class="d-flex justify-content-between align-items-center mb-2">
+					   검색 영역
+						<div class="card mb-1">
+						  <div class="card-body" style="padding: 8px; overflow-x: auto;">
+						    <div class="d-flex align-items-center flex-nowrap gap-2" style="min-width: max-content;">
+						      <label class="mb-0" style="width: 40px;">평가년도</label>
+						      <input type="number" class="form-control form-control-sm" style="width: 60px;" name="s_year" id="s_year" title="연도" />
+						
+						      <label class="mb-0" style="width: 40px;">과정구분</label>
+						      <select class="form-control form-control-sm" style="width: 60px;" name="s_gwajeongGb" id="s_gwajeongGb" title="과정구분"></select>
+						
+						      <label class="mb-0" style="width: 40px;">교육과정</label>
+						      <select class="form-control form-control-sm" style="width: 60px;" name="s_hunryeonChasu" id="s_hunryeonChasu" title="교육과정"></select>
+						
+						      <label class="mb-0" style="width: 60px;">건물코드</label>
+						      <select class="form-control form-control-sm" style="width: 60px;" name="s_geonmulCd" id="s_geonmulCd" title="건물코드"></select>
+						    </div>
+						  </div>
+						</div>
 					</div>
-				</div>
+				</form>
+				<!-- <form id="feeCalcForm" class="mb-2">
+				  <div class="card mb-1">
+				    <div class="card-body" style="padding: 8px; overflow-x: auto;">
+				      <div class="d-flex align-items-center flex-nowrap gap-2" style="min-width: max-content;">
+				        <label class="mb-0" style="width: 40px;">평가년도</label>
+				        <input type="number" class="form-control form-control-sm" style="width: 60px;" name="s_year" title="연도" />
+				
+				        <label class="mb-0" style="width: 40px;">과정구분</label>
+				        <select class="form-control form-control-sm" style="width: 60px;" name="s_gwajeongGb" title="과정구분"></select>
+				
+				        <label class="mb-0" style="width: 40px;">교육과정</label>
+				        <select class="form-control form-control-sm" style="width: 60px;" name="s_hunryeonChasu" title="교육과정"></select>
+				
+				        <label class="mb-0" style="width: 60px;">건물코드</label>
+				        <select class="form-control form-control-sm" style="width: 60px;" name="s_geonmulCd" title="건물코드"></select>
+				      </div>
+				    </div>
+				  </div>
+				</form> -->
 				<!-- 텍스트 영역 -->
 				<div class="d-flex justify-content-between align-items-center mb-2">
 					<div class="card mb-1">
@@ -225,8 +246,7 @@ $(function() {
 		    $('#s_year').val(param.s_year);
 		    const paramMap = searchBaeseongModal.paramItem || {};
 		    s_chksex = paramMap.s_chksex || [];  // 전역 변수에 할당
-		    searchBaeseongModal.selectList();
-	 	   	searchBaeseongModal.selectList2();
+		    
 			searchBaeseongModal.initGrid();
 			searchBaeseongModal.initGrid2();
 	    // 과정구분 
@@ -251,7 +271,12 @@ $(function() {
 	 		        		//console.log($('#s_hunryeonChasu').html());
 			                //$modal.find('#s_hunryeonChasu').val(param.s_hunryeonChasu);
 			                $('#s_hunryeonChasu').val(param.s_hunryeonChasu);
+			               /*  searchBaeseongModal.selectList();
+		 			 	   	searchBaeseongModal.selectList2();
+		 					searchBaeseongModal.initGrid();
+		 					searchBaeseongModal.initGrid2(); */ 
  		        		}, 50);
+ 	 		   		    
 		            } 
 				});
 	   		}
@@ -277,6 +302,10 @@ $(function() {
 	   	   ,callbackFunc: function () {
 	   		    //$modal.find('#s_geonmulCd').val(param.s_geonmulCd);
 	   		 	$('#s_geonmulCd').val(param.s_geonmulCd);
+	   		 /* 	searchBaeseongModal.selectList();
+		 	   	searchBaeseongModal.selectList2();
+				searchBaeseongModal.initGrid();
+				searchBaeseongModal.initGrid2(); */
 	   		}
 	   	});
 	 	
@@ -313,6 +342,8 @@ $(function() {
 		        ,s_year      : $('#searchBaeseongModal').find("#s_year").val()
 		        ,s_gwajeongGb: $('#searchBaeseongModal').find("#s_gwajeongGb").val()
 			});
+		    searchBaeseongModal.selectList();
+		 	searchBaeseongModal.selectList2();
 		    
 		});
 		
@@ -327,6 +358,8 @@ $(function() {
 		        ,s_gwajeongGb: $('#searchBaeseongModal').find("#s_gwajeongGb").val()
 			});
 			
+		    searchBaeseongModal.selectList();
+		 	searchBaeseongModal.selectList2();
 	
 		});
 		
@@ -340,12 +373,15 @@ $(function() {
 		       ,labelField 	 : 'numNm'
 		   	   ,optionLabel  : "전체"
 		   	});
+		    searchBaeseongModal.selectList();
+		 	searchBaeseongModal.selectList2();
+		 	
 	 	});
 		
 	 	$('#searchBaeseongModal').on("change", "#s_jechulGb", function () {
 	 	    console.log("→ s_jechulGb 값이 변경됨:", $(this).val());
-	 	    searchBaeseongModal.selectList();
-	 	   	//searchBaeseongModal.selectList2();
+	 	  /*   searchBaeseongModal.selectList();
+	 	   	searchBaeseongModal.selectList2(); */
 	 	});
 		
 	 	
@@ -360,8 +396,9 @@ $(function() {
 		//searchBaeseongModal.initGrid2();
 		//searchBaeseongModal.selectFormList(param);
 		// 조회
-		searchBaeseongModal.selectList(param);
+		//searchBaeseongModal.selectList(param);
 		//searchBaeseongModal.selectList2(param);
+		
 		$("#searchBaeseongModal").find("input[name=s_buseoNm]").focus();
 	});	
 	
@@ -381,7 +418,7 @@ $(function() {
 	$("#searchBaeseongModal").find("#btnSearch").on("click", function() {
 		const param = searchBaeseongModal.paramItem;
 		console.log(param, "paradddd");
-		searchBaeseongModal.selectList2(param);
+		//searchBaeseongModal.selectList2(param);
 	});
 	// 초기화
 	$("#searchBaeseongModal").find("#btnSet").on("click", function() {
@@ -560,10 +597,12 @@ var searchBaeseongModal = {
 		});
 		
 		gridCommon2.onSelectedRowsChanged.subscribe(function (e, args) {
+			/* const allRows = dataViewCommon2.getItems();
+			console.log("전체 행:", allRows); */
 			var item = dataViewCommon2.getItem(args.rows[0]);
 			searchBaeseongModal.selectedItem2 = item;
-			/* console.log("itemmm", item);
-			searchBaeseongModal.selectFormList(item); */
+			console.log("itemmm", item);
+			searchBaeseongModal.selectFormList(item);
 			setTimeout(function() {
 				//searchBaeseongModal.selectList02(item);
 			}, 100);
@@ -696,19 +735,56 @@ var searchBaeseongModal = {
 		gridCommon2.invalidate();
 	}, 
 	//---------------------------------------------------
-	// 배정 취소 버튼
+	// 배정 버튼
 	//---------------------------------------------------
 	cancelBeaseong : function() {
-		//const $modal = $('#searchBaeseongModal');
-		/* const formData = $modal.find('#feeCalcForm').serializeFormData();
-		
-		if (formData.exitDate) {
-		    formData.exitDate = formData.exitDate.replace(/-/g, '');
-		} */
+		const $modal = $('#searchBaeseongModal');
+		const formData = $modal.find('#feeCalcForm').serializeFormData();
+		const allRows = dataViewCommon2.getItems();
+		console.log("전체 행2:", allRows);
+		const allItems = dataViewCommon.getItems();
+		/* const checkedRows = allItems.filter(row => 
+		    row.sayongYn === true || 
+		    row.sayongYn === "Y" || 
+		    row.sayongYn === "true" || 
+		    row.sayongYn === 1 || 
+		    row.sayongYn === "1"
+		); */
+		const s_year = $('#searchBaeseongModal').find("#s_year").val();
+		const s_gwajeongGb = $('#searchBaeseongModal').find("#s_gwajeongGb").val();
+		const s_hunryeonChasu = $('#searchBaeseongModal').find("#s_hunryeonChasu").val();
 
-		//console.log("정제된 formData:", formData);
-		var data = searchBaeseongModal.selectedItem
-		console.log("정제된 data:", data);
+		const checkedRows = allItems
+		    .filter(row => 
+		        row.sayongYn === true || 
+		        row.sayongYn === "Y" || 
+		        row.sayongYn === "true" || 
+		        row.sayongYn === 1 || 
+		        row.sayongYn === "1"
+		    )
+		    .map(row => ({
+		        ...row,
+		        s_year,
+		        s_gwajeongGb,
+		        s_hunryeonChasu
+		    }));
+		
+		/* const mergedRows = [...allRows];
+		checkedRows.forEach(row => {
+		    mergedRows.push(row);
+		}); */
+		/* const payload = {
+				  formData: allRows,
+				  checkedRows: checkedRows
+				}; */
+		console.log("전체 행1:", checkedRows);
+		/* if (formData.exitDate) {
+		    formData.exitDate = formData.exitDate.replace(/-/g, '');
+		} 
+ */
+		//console.log("mergedRows:", mergedRows);
+		//var data = searchBaeseongModal.selectedItem
+		//console.log("정제된 data:", data);
 		
 		
 		/* if (data.ipgyoYn == "Y") {
@@ -734,10 +810,47 @@ var searchBaeseongModal = {
 			return;
 		}
 		console.log("submitRegisterTrainingForm1 : ",$modal.find('#submitRegisterTrainingForm').serializeFormData());  */
+		
+		/* confirmModal.show("저장확인", "저장 하시겠습니까?");
+		$("#confirmModal").find(".confirm").off("click").on("click", function() {
+			
+			var dataObj = {};
+			 formData.forEach(function(item) {
+				dataObj[item.name] = item.value;
+			}); 
+			// 입력값 가져오기
+			const baseFeeVal = $("#homeChangeModal").find("#baseFee").val();
+			const extraFeeVal = $("#homeChangeModal").find("#extraFee").val();
+			
+			// 기존 sukbakInfo 복사 및 item01 값 수정
+			const updatedSukbakInfo = homeChangeModal.sukbakInfo.map(item => {
+			  const newItem = { ...item };  // 원본 훼손 방지 (deep copy)
+			  if (item.codeNm === "기본요금") {
+			    newItem.item01 = baseFeeVal;
+			  } else if (item.codeNm === "추가요금-1박당") {
+			    newItem.item01 = extraFeeVal;
+			  }
+			  return newItem;
+			});
+			
+			dataObj["item01_old"] = updatedSukbakInfo;
+			
+			var data01 = [dataObj];
+			
+			var ajaxOption = {
+				url : contextRoot + "/reserve/supervisor/support/charge/saveSukbak.do",
+				data : {"dataList": JSON.stringify(data01)},
+				type : "post",
+                dataType : "json",
+				success : homeChangeModal.saveCallback01
+			};
+			ajaxRequest(ajaxOption);
+		});  */
+		
 		try {
 			// 1차 체크 요청
-			/* ajaxRequest({				
-				url: contextRoot + "/reserve/supervisor/support/charge/hwakjeonCheck1.do",
+			 ajaxRequest({				
+				url: contextRoot + "/reserve/supervisor/support/formroom/checkBaeJ1.do",
 			    data: formData,
 			    success: function(responseData) {			    	 
 			    	console.log("responseDatazz", responseData);
@@ -746,28 +859,29 @@ var searchBaeseongModal = {
 			         const cnt = responseData.resultList?.[0] ?? 0;
 
 			         if (cnt> 0) {
-			             message = "이미 요금이 계산되었습니다.\n삭제 후 재 생성하시겠습니까?\n(요금이 확정된 대상자는 제외됩니다.)";
-			         } else { */
-			        message = "교육생의 호실배정을 취소하시겠습니까?";
-			         //}
+			             //message = "이미 요금이 계산되었습니다.\n삭제 후 재 생성하시겠습니까?\n(요금이 확정된 대상자는 제외됩니다.)";
+			             message = "이미 배정된 교육생이 있습니다.\n배정내역을 취소한 후 배정하시겠습니까?";
+			         } else { 
+			        	 message = "선택한 호실로 숙소배정을 처리하시겠습니까?";
+			         }
 			         
 			        confirmModal.show("확인", message);
 			        $("#confirmModal").find(".confirm").off("click").on("click", function () {
 			        	const ajaxOption = {
-							url: contextRoot + "/reserve/supervisor/support/formroom/updateCancelBea.do",
-							data: data,
+							url: contextRoot + "/reserve/supervisor/support/formroom/updateBeajeongps.do",
+							data: {"dataList": JSON.stringify(checkedRows)},
 							type: "post",
 							dataType: "json",
 							success: searchBaeseongModal.submitRegisterTrainingCallback01
 						}; 
 			        	ajaxRequest(ajaxOption);
-						/* $("#confirmModal").modal("hide"); // 혹시 안 닫혀 있으면 닫기
+						 $("#confirmModal").modal("hide"); // 혹시 안 닫혀 있으면 닫기
 						setTimeout(async () => {
 						searchBaeseongModal.submitRegisterTrainingCallback01(result);
-						}, 100); */
+						}, 100); 
 			        });
-/* 			    }
-			});   */  
+			    }
+			});     
 		} catch (error) {
 	        console.error("복사 생성 실패:", error);
 	        dangerModal.show("오류", "복사 중 오류가 발생했습니다.");
@@ -942,8 +1056,8 @@ var searchBaeseongModal = {
 	//---------------------------------------------------
 	reset : function() {
 		// 그리드 초기화
-		//searchBaeseongModal.initGrid();
-		//searchBaeseongModal.initGrid2();
+		searchBaeseongModal.initGrid();
+		searchBaeseongModal.initGrid2();
 
 		$("#searchBaeseongModal").find("input[name=s_buseoNm]").val('');
 		searchBaeseongModal.returnItem = null;

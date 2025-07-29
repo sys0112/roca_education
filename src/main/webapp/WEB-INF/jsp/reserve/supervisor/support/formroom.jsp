@@ -583,7 +583,7 @@ var reserveFormRoom = {
 			  	{id: "sosokBudaeNm"		,name: "소속명"	,field: "sosokBudaeNm"			,minWidth: 120	,cssClass: ""			,resizable: true	,sortable: false},
 			  	{id: "htel"				,name: "휴대전화"	,field: "htel"					,minWidth: 80	,cssClass: ""			,resizable: true	,sortable: false},
 			  	{id: "ipgyoYn"			,name: "입실"		,field: "ipgyoYn"				,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false ,editor: Slick.Editors.Checkbox,formatter: Slick.Formatters.Checkbox},
-			  	{id: "ipgyoDt"			,name: "입실일자" 	,field: "ipgyoDt"				,maxWidth:  40	,cssClass: "text-center",resizable: false	,sortable: false},
+			  	{id: "ipgyoDt"			,name: "입실일자" 	,field: "ipgyoDt"				,maxWidth:  120	,cssClass: "text-center",resizable: false	,sortable: false},
 	/* 		  	{id: "toesoYejeongDt"	,name: "퇴실일자"	,field: "toesoYejeongDt"		,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false},
 			  	{id: "sukbakIlsu"		,name: "일수"		,field: "sukbakIlsu"			,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false},
 			  	{id: "sanjeongNaeyeok"	,name: "숙박비 산정",field: "sanjeongNaeyeok"		,minWidth: 80	,cssClass: ""			,resizable: true	,sortable: false},
@@ -994,9 +994,9 @@ var reserveFormRoom = {
 		},
 		
 		//---------------------------------------------------
-		// Data 확정
+		// 입실처리
 		//---------------------------------------------------
-		dataSave01 : function() {
+		/* dataSave01 : function() {
 			// 변경사항 반영
 			reserveFormRoom.grid01.getEditController().commitCurrentEdit();
 			//var data01 = [];
@@ -1045,34 +1045,118 @@ var reserveFormRoom = {
 		    	console.error("저장 실패:", error);
                 //dangerModal.show("오류", "저장 중 오류가 발생했습니다.");
 		    }
-		},
+		}, */
 		
 		//---------------------------------------------------
-		// Data 확정
+		// 입실처리
 		//---------------------------------------------------
-		dataSave03 : function() {
+		dataSave01 : function() {
 			// 변경사항 반영
 			reserveFormRoom.grid01.getEditController().commitCurrentEdit();
-			//var data01 = [];
-			//if (!reserveFormRoom.checkValid01(data01)) return;
+ 			const entryDate = $('#reserveFormRoom').find('#entryDate').val().trim();
+
+			if (entryDate === "") {
+				alertModal.show("확인", "입실일자를 입력하세요.");
+				//alert("입실일자를 입력하세요.");
+				return; // 함수 종료
+			}; 
 			
-			//if (data01.length == 0) {
-			//	warningModal.show("확인", "저장할 데이터가 없습니다.");
-			//	return;
-			//}
+			const formattedDate = entryDate.replace(/-/g, '');
+		/* 	if ($('#reserveFormRoom').find('#entryDate').val().trim() != "") {
+				alert("입실일자를 입력하세요.");
+				return; // 함수 종료
+			} */
+			// sayongYn 체크된 항목만 수집
+			var data01 = reserveFormRoom.dataView01.getItems().filter(item =>
+				item.sayongYn === true ||
+				item.sayongYn === "Y" ||
+				item.sayongYn === "true" ||
+				item.sayongYn === 1 ||
+				item.sayongYn === "1"
+			).map(item => ({
+		        ...item,
+		        formattedDate
+		    }));
+			
+			console.log(data01,"nnmmzz");
+			
+/* 		 	var data01 = [];
+			if (!reserveFormRoom.checkValid01(data01)) return;
+			 */
+			if (data01.length == 0) {
+				warningModal.show("확인", "선택된 데이터가 없습니다.");
+				return;
+			} 
 			
 
-			confirmModal.show("저장확인", "요금을 확정 취소하시겠습니까?");
+			confirmModal.show("저장확인", "교육생을 입실처리하시겠습니까?");
 			$("#confirmModal").find(".confirm").off("click").on("click", function() {
 				(async function() {
 					try {
 	                    var result = await $.ajax({
-	                    	url : contextRoot + "/reserve/supervisor/support/charge/deleteYogm1.do",
-	                        data : {
-	                        	s_year			: $('#reserveFormRoom').find("#s_year").val(),
-	    						s_gwajeongGb	: $('#reserveFormRoom').find("#s_gwajeongGb").val(),
-	    						s_hunryeonChasu	: $('#reserveFormRoom').find("#s_hunryeonChasu").val(),
-	                        },
+	                    	url : contextRoot + "/reserve/supervisor/support/formroom/insertBaejeongNn.do",
+	                        data : {"dataList": JSON.stringify(data01)},
+	                        type : "post",
+	                        dataType : "json"
+	                    });
+	                    await reserveFormRoom.saveCallback02(result);
+	                } catch (error) {
+	                    console.error("저장 실패:", error);
+	                    //dangerModal.show("오류", "저장 중 오류가 발생했습니다.");
+	                }
+				})();
+			});
+		},
+		saveCallback02 : async function(responseData) {
+			//var activeRow01 = reserveFormRoom.grid01.activeRow;
+			
+			//const item = reserveFormRoom.grid01.data.items[activeRow01]
+			try {
+		        if (responseData.resultCode == "0") {
+		            await alertModal.show("확인", responseData.resultMsg);
+		            	//await reserveFormRoom.selectList03(item);
+		        } else {
+		            //await dangerModal.show("확인", responseData.resultMsg);
+		        }
+		    } catch (error) {
+		    	console.error("저장 실패:", error);
+                //dangerModal.show("오류", "저장 중 오류가 발생했습니다.");
+		    }
+		},
+		
+		
+		//---------------------------------------------------
+		// 배정취소3
+		//---------------------------------------------------
+		dataSave03 : function() {
+			// 변경사항 반영
+			reserveFormRoom.grid01.getEditController().commitCurrentEdit();
+			
+			// sayongYn 체크된 항목만 수집
+			var data01 = reserveFormRoom.dataView01.getItems().filter(item =>
+				item.sayongYn === true ||
+				item.sayongYn === "Y" ||
+				item.sayongYn === "true" ||
+				item.sayongYn === 1 ||
+				item.sayongYn === "1"
+			);
+			
+/* 		 	var data01 = [];
+			if (!reserveFormRoom.checkValid01(data01)) return;
+			 */
+			if (data01.length == 0) {
+				warningModal.show("확인", "선택된 데이터가 없습니다.");
+				return;
+			} 
+			
+
+			confirmModal.show("저장확인", "교육생을 배정취소하시겠습니까?");
+			$("#confirmModal").find(".confirm").off("click").on("click", function() {
+				(async function() {
+					try {
+	                    var result = await $.ajax({
+	                    	url : contextRoot + "/reserve/supervisor/support/formroom/cancelBaejeongNn.do",
+	                        data : {"dataList": JSON.stringify(data01)},
 	                        type : "post",
 	                        dataType : "json"
 	                    });
@@ -1177,7 +1261,7 @@ var reserveFormRoom = {
 					
 					
 					// 기본요금 체크
-					if (isNaN(items[i].gibonAmt) || items[i].gibonAmt === "") {
+			/* 		if (isNaN(items[i].gibonAmt) || items[i].gibonAmt === "") {
 					warningModal.show("확인", "기본요금은 숫자만 입력하세요.");
 					//reserveFormRoom.grid01.scrollRowIntoView(i);
 					//reserveFormRoom.grid01.setActiveCell(i, 1);
@@ -1190,7 +1274,7 @@ var reserveFormRoom = {
 					//reserveFormRoom.grid01.scrollRowIntoView(i);
 					//reserveFormRoom.grid01.setActiveCell(i, 1);
 					return false;
-					}
+					} */
 					
 					
 					data01.push(items[i]);
