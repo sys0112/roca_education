@@ -136,9 +136,9 @@
 						 <!--  <div class="col-auto">
 						    <input type="date" class="form-control form-control-sm" id="entryDate" name="entryDate" />
 						  </div> -->
-						  <button type="button" class="btn btn-sm btn-outline-primary" id="btnInsert"><i class="bx bx-search"></i> 신규</button>
+						  <button type="button" class="btn btn-sm btn-outline-primary" id="btnAdd02"><i class="bx bx-search"></i> 신규</button>
 						  <button type="button" class="btn btn-sm btn-outline-primary" id="btnHwakjeong"><i class="bx bx-search"></i> 저장</button>
-						  <button type="button" class="btn btn-sm btn-outline-primary" id="btnCreate"><i class="bx bx-search"></i> 삭제</button>
+						  <button type="button" class="btn btn-sm btn-outline-primary" id="btnDelete02"><i class="bx bx-search"></i> 삭제</button>
 						  <!--  <button type="button" class="btn btn-sm btn-outline-primary" id="btnPrint01"><i class="bx bx-search"></i> 영수증출력</button> -->
 						</div>
 	
@@ -150,6 +150,7 @@
 					    <div class="col-sm-12 d-flex" id="reserveList-myContainer01">
 					      <div id="reserveList-myGrid01" class="slick-container alpine-theme"></div>
 					    </div>
+					    <div id="reserveList-pagination01" class="tui-pagination"></div>
 					  </div>
 				</div>
  
@@ -384,11 +385,14 @@ $(document).ready(function() {
 	$('#reserveList').find("#btnOpen2").on("click", function() {
 		reserveList.selectOpen2();
 	});
+	$('#reserveList').find("#btnAdd02").on("click", function() {
+		reserveList.rowAdd02();
+	});
 	$('#reserveList').find("#btnCreate").on("click", function() {
 		reserveList.selectCreate();
 	});
 	$('#reserveList').find("#btnHwakjeong").on("click", function() {
-		reserveList.dataSave01();
+		reserveList.dataSave02();
 	});
 	// 엑셀
 	$('#reserveList').find("#btnPrint01").on("click", function() {
@@ -401,8 +405,12 @@ $(document).ready(function() {
 	$('#reserveList').find("#btnInsert").on("click", function() {
 		reserveList.rowApply02();
 	});
-	$('#reserveList').find("#btnSave").on("click", function() {
+/* 	$('#reserveList').find("#btnSave").on("click", function() {
 		reserveList.dataSave02();
+	}); */
+	// 삭제
+	$('#reserveList').find("#btnDelete02").on("click", function() {
+		reserveList.rowDelete02();
 	});
 	$('#reserveList').find("#btnSelect04").on("click", function() {
 		reserveList.searchHakjeok();
@@ -575,7 +583,7 @@ var reserveList = {
 			  	
 			  	{id: "sosokBudaeNm"		,name: "소속부대" 	,field: "sosokBudaeNm"			,maxWidth:  120	,cssClass: "text-center",resizable: false	,sortable: false},
 			  	{id: "gyegeupNm"		,name: "계급"		,field: "gyegeupNm"				,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false},
-				{id: "naeyong"			,name: "신청내용"	,field: "naeyong"				,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false},
+				{id: "naeyong"			,name: "신청내용"	,field: "naeyong"				,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false ,editor: Slick.Editors.Text},
 			  	
 			  	/* {id: "kname"			,name: ""		,field: "kname"					,minWidth: 	80	,cssClass: "text-center",resizable: false	,sortable: false																					,columnGroup: "배정인원"	,columnGroupText: "배정인원"	,headerColspan: true	},
 			  	{id: "btnSearch"		,name: ""		,field: "btnSearch"				,minWidth: 	40	,cssClass: "text-center",resizable: false	,sortable: false									,formatter: Slick.Formatters.ButtonSearch		,columnGroup: "배정인원"	,columnGroupText: "배정인원"	,headerColspan: true	},
@@ -622,24 +630,29 @@ var reserveList = {
 		  	);
 			reserveList.grid01.registerPlugin(reserveList.resizer01);
 		  	
+			// 페이징 처리
+		    reserveList.pagination01 = new tui.Pagination('#reserveList-pagination01', {
+		        totalItems: 0,
+		        itemsPerPage: 20,
+		        visiblePages: 10
+		    });
+		    reserveList.dataView01.setPagingOptions({ pageSize: 20 });
+		    reserveList.pagination01.on('beforeMove', function(eventData) {
+				// 변경사항 반영
+				reserveList.grid01.getEditController().commitCurrentEdit();
+				reserveList.dataView01.setPagingOptions({ pageNum: eventData.page - 1 });
+		    });
+		    
 			// 총 건수 초기화
 		    $('#reserveList').find('#rowCnt01').text("총 0 건");
 		    
-
-			//---------------------------------------------------
-			// 그리드 이벤트 처리
-			//---------------------------------------------------
-			reserveList.dataView01.onRowsOrCountChanged.subscribe(function (e, args) {
+		    reserveList.dataView01.onRowsOrCountChanged.subscribe(function (e, args) {
 				reserveList.grid01.updateRowCount();
 				reserveList.grid01.render();
 				
 				// 총 건수 표시
 				$('#reserveList').find('#rowCnt01').text("총 " + args.itemCount + " 건");
-			});
-			
-			reserveList.dataView01.onRowsChanged.subscribe(function (e, args) {
-				reserveList.grid01.invalidateRows(args.rows);
-				reserveList.grid01.render();
+				reserveList.pagination01.reset(args.itemCount);
 			});
 			
 			reserveList.grid01.onSort.subscribe(function (e, args) {
@@ -647,12 +660,25 @@ var reserveList = {
 			    
 			 	// using native sort with comparer
 			    reserveList.dataView01.sort(comparer, args.sortAsc);
+			 	// 첫 페이지로 이동
+				reserveList.pagination01.movePageTo(1);
 			});
 
 			reserveList.grid01.onCellChange.subscribe(function (e, args) {
 				// 해당 Row의 stat="R" 이면 "U"로 변경
-				if (args.item.stat == "R") reserveList.dataView01.items[args.row].stat = "U";
+				var activePage = reserveList.pagination01.getCurrentPage();
+				var activeRow = reserveList.grid01.activeRow + (reserveList.pagination01._options.itemsPerPage * (reserveList.pagination01.getCurrentPage() - 1));
+				if (args.item.stat == "R") reserveList.dataView01.items[activeRow].stat = "U";
 			});
+
+			//---------------------------------------------------
+			// 그리드 이벤트 처리
+			//---------------------------------------------------
+			reserveList.dataView01.onRowsChanged.subscribe(function (e, args) {
+				reserveList.grid01.invalidateRows(args.rows);
+				reserveList.grid01.render();
+			});
+			
 			
 			reserveList.grid01.onClick.subscribe(function (e, args) {
 			});
@@ -896,8 +922,8 @@ var reserveList = {
 			form.find("input[name='gamjeomYn']").each(function() {
 				$(this).prop('checked', $(this).val() === item.gamjeomYn);
 			});
-			//$("#assessmentRegisterTaskInstructor").find("input[name='panjeongMethod'][value='" + resultList[0].panjeongMethod + "']").prop("checked", true);
-			//$("#assessmentRegisterTaskInstructor").find("#gijunBiyul").val(resultList[0].gijunBiyul);
+			//$("#reserveListInstructor").find("input[name='panjeongMethod'][value='" + resultList[0].panjeongMethod + "']").prop("checked", true);
+			//$("#reserveListInstructor").find("#gijunBiyul").val(resultList[0].gijunBiyul);
 		},
 		
 		selectList03 : function(item) {
@@ -959,12 +985,12 @@ var reserveList = {
 				return;
 			}
 
-			confirmModal.show("저장확인", "요금산정 내역을 저장하시겠습니까?");
+			confirmModal.show("저장확인", "저장하시겠습니까?");
 			$("#confirmModal").find(".confirm").off("click").on("click", function() {
 				(async function() {
 					try {
 	                    var result = await $.ajax({
-	                    	url : contextRoot + "/reserve/supervisor/support/charge/saveYogm1.do",
+	                    	url : contextRoot + "/reserve/supervisor/support/list/saveListold.do",
 	                        data : {"dataList": JSON.stringify(data01)},
 	                        type : "post",
 	                        dataType : "json"
@@ -1186,6 +1212,56 @@ var reserveList = {
 		    }
 		},
 		
+		//---------------------------------------------------
+		// Row 삭제
+		//---------------------------------------------------
+		rowDelete02 : function() {
+			if (reserveList.grid01.data.items.length == 0) {
+				warningModal.show("확인", "삭제할 데이터가 없습니다.");
+			} else if (reserveList.grid01.activeRow === undefined || reserveList.grid01.activeRow === null) {
+				warningModal.show("확인", "삭제할 데이터를 선택하십시오.");
+			} else {
+				// 변경사항 반영
+				reserveList.grid01.getEditController().commitCurrentEdit();
+				
+				var activePage = reserveList.pagination01.getCurrentPage();
+				var activeRow = reserveList.grid01.activeRow + (reserveList.pagination01._options.itemsPerPage * (reserveList.pagination01.getCurrentPage() - 1));
+				
+				// 신규  Row이면 바로 삭제
+				if (reserveList.grid01.data.items[activeRow].stat == "C") {
+					reserveList.dataView01.deleteItem(reserveList.grid01.data.items[activeRow].id);
+					reserveList.grid01.invalidate();
+					reserveList.pagination01.reset(reserveList.grid01.data.items.length);
+					reserveList.pagination01.movePageTo(activePage);
+					return;
+				}
+				
+				// 사용중 코드 확인
+				if (reserveList.grid01.data.items[activeRow].sayongYn == "Y") {
+					warningModal.show("확인", "사용중인 훈련코드는 삭제할 수 없습니다.");
+					return;
+				}
+				
+				confirmModal.show("삭제확인", "[" + reserveList.grid01.data.items[activeRow].kname + "] 삭제 하시겠습니까?");
+				$("#confirmModal").find(".confirm").off("click").on("click", function() {
+					var ajaxOption = {
+						url : contextRoot + "/reserve/supervisor/support/list/deleteReserveList.do",
+						data : reserveList.grid01.data.items[activeRow],
+						success : reserveList.deleteCallback01
+					};
+					ajaxRequest(ajaxOption);
+				});
+			}
+		},
+		deleteCallback01 : function(responseData) {
+			if (responseData.resultCode == "0") {
+				alertModal.show("확인", responseData.resultMsg);
+				// 삭제 성공이므로 재조회
+				reserveList.selectList01();
+			} else {
+				dangerModal.show("확인", responseData.resultMsg);
+			}
+		},
 		
 		
 		//---------------------------------------------------
@@ -1255,8 +1331,8 @@ var reserveList = {
 			var items = reserveList.grid01.data.items;
 
 			for (var i = 0; i < items.length; i++) {
-				//reserveList.grid01.scrollRowIntoView(items.length - 1);
-				//reserveList.grid01.setActiveCell(items.length - 1, 0);
+				reserveList.grid01.scrollRowIntoView(items.length - 1);
+				reserveList.grid01.setActiveCell(items.length - 1, 0);
 				
 				if (items[i].stat == "C" || items[i].stat == "U") {
 					
@@ -1332,6 +1408,41 @@ var reserveList = {
 			reserveList.grid03.invalidate();
 		},
 		
+		rowAdd02 : function() {
+			// grid01 변경사항 반영
+			reserveList.grid01.getEditController().commitCurrentEdit();
+
+			var activeRow = reserveList.grid01.activeRow;
+			
+			// 대분류코드 저장했는지 확인
+		/* 	if (reserveList.grid01.data.items[activeRow].stat == "C") {
+				warningModal.show("확인", "대분류를 먼저 저장 후 처리하십시오.");
+				return;
+			} */
+			
+			var item = {
+					stat: "C",
+					id: "id_" + (new Date()).getTime(),
+					sayongYn: "Y",
+					btnSearch	: "검색",		// 버튼의 텍스트로 사용할 문구 설정
+ 					nyeondo			: $("#reserveList").find("#s_year").val(),
+					gwajeongGb		: $("#reserveList").find("#s_gwajeongGb").val(),
+					chasu			: $("#reserveList").find("#s_hunryeonChasu").val(),
+					//daeCd: reserveList.dataView01.items[activeRow].soCd,	// 대분류코드 리스트의 코드
+					};
+			reserveList.dataView01.beginUpdate();
+			reserveList.dataView01.addItem(item);
+			reserveList.dataView01.endUpdate();
+
+			reserveList.grid01.setFocus();
+			reserveList.grid01.invalidate();
+			
+			// 마지막 Row로 이동
+			reserveList.grid01.scrollRowIntoView(reserveList.dataView01.items.length - 1);
+			reserveList.grid01.setActiveCell(reserveList.dataView01.items.length - 1, 0);
+		},
+
+		
 		//---------------------------------------------------
 		// 일괄적용 
 		//---------------------------------------------------
@@ -1367,7 +1478,7 @@ var reserveList = {
 			var items = reserveList.grid01.data.items;
 			var selctedIdx = reserveList.grid01.getSelectedRows();
 			const selectedCount = selctedIdx.length;
-			const s_balue = $('#reserveList').find("#s_balue02").val();
+		    const s_balue = $('#reserveList').find("#s_balue02").val();
 			const s_balueNM = $('#reserveList').find("#s_balue02 option:checked").text();
 			var vGajeomJeomsu = 0;
 			if (reserveList.grid03.data.items.length == 0) {
@@ -1376,7 +1487,7 @@ var reserveList = {
 				warningModal.show("확인", "선택된 내역이 없습니다.");
 			} else if (!s_balue || s_balue.trim() === ""){
 				warningModal.show("확인", "등급을 입력하세요.");
-			} else {
+			} else { 
 				
 				const message = "선택하신 " + selectedCount + "건을 일괄 적용하시겠습니까?\n(일괄변경 후 반드시 저장버튼을 클릭하여야합니다)";
 				confirmModal.show("확인", message);
@@ -1439,7 +1550,9 @@ var reserveList = {
 				$('#reserveList').find("#s_kname").val(returnItem.pKname); */
 				
 				item.hakbeon = searchHakjeokaModal.returnItem.pHakbeon;
-				item.gunbeon = searchHakjeokaModal.returnItem.pHakbeon;
+				item.gunbeon = searchHakjeokaModal.returnItem.pGunbeon;
+				item.sosokBudaeNm = searchHakjeokaModal.returnItem.pSosokBudaeNm;
+				item.gyegeupNm = searchHakjeokaModal.returnItem.pGyegeupNm;
 				item.kname = searchHakjeokaModal.returnItem.pKname;
 				if (item.stat == "R") item.stat = "U";
 				reserveList.dataView01.updateItem(item.id, item);

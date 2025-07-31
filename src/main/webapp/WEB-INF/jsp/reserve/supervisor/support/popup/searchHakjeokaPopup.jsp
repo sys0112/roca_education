@@ -264,6 +264,9 @@ var searchHakjeokaModal = {
 		searchHakjeokaModal.returnItem = {
 			pHakbeon 		: gridCommon.data.items[activeRow].pHakbeon,		// 과정구분
 			pKname 			: gridCommon.data.items[activeRow].pKname,	// 과정구분명
+			pSosokBudaeNm 	: gridCommon.data.items[activeRow].pSosokBudaeNm,	// 과정구분명
+			pGyegeupNm 		: gridCommon.data.items[activeRow].pGyegeupNm,	// 과정구분명
+			pGunbeon		: gridCommon.data.items[activeRow].pGunbeon,
 		};
 		
 		return true;

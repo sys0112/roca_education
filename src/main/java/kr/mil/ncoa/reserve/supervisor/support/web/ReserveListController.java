@@ -90,5 +90,44 @@ public class ReserveListController {
 		return resultMap;
 	}
 	
+	// 평가과목 삭제
+	@RequestMapping(value ="/reserve/supervisor/support/list/deleteReserveList.do")
+	public @ResponseBody ReturnHashMap deleteReserveList(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = ListService.deleteReserveList(paramMap);
+		
+		return resultMap;
+	}
+		
+	@RequestMapping(value ="/reserve/supervisor/support/list/saveListold.do")
+	public @ResponseBody ReturnHashMap saveListold(List<Map<String, Object>> paramMapList) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		for(Map<String, Object> paramMap : paramMapList) {
+		    System.out.println("paramMap : " + paramMap);
+		}
+
+		resultMap = ListService.saveListold(paramMapList);
+
+		return resultMap;
+	}
+	
+	
 
 }
