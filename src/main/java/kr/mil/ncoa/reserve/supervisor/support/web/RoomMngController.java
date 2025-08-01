@@ -30,9 +30,9 @@ public class RoomMngController {
 	@Resource(name = "reserveRoomMngService")
 	private RoomMngService RoomMngService;
 	
-//	@Resource(name = "reserveChargeService")
-//	private ChargeService ChargeService;
-//	
+	@Resource(name = "reserveChargeService")
+	private ChargeService ChargeService;
+	
 	
 	@Resource(name = "CommonService")
 	private CommonService commonService;
@@ -62,7 +62,7 @@ public class RoomMngController {
 	    if (chksexMap != null && chksexMap.containsKey("resultList")) {
 	        model.addAttribute("chksexList", CommonUtil.convertListToJson((List<Map<String, Object>>) chksexMap.get("resultList")));
 	    }
-//		ReturnHashMap geonmulGbMap = ChargeService.selectSGeonmulCdList(paramMap);
+//		ReturnHashMap geonmulGbMap = ChargeService.selectSchengCdList(paramMap);
 //		if (geonmulGbMap != null && geonmulGbMap.containsKey("resultList")) {
 //			model.addAttribute("geonmulGbList", CommonUtil.convertListToJson( (List<Map<String, Object>>) geonmulGbMap.get("resultList") ));
 //		}
@@ -106,4 +106,82 @@ public class RoomMngController {
 		
 		return resultMap;
 	}
+	
+	// 평가과목 삭제
+	@RequestMapping(value ="/reserve/supervisor/support/roomMng/deleteRoomMng.do")
+	public @ResponseBody ReturnHashMap deleteRoomMng(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = RoomMngService.deleteRoomMng(paramMap);
+		
+		return resultMap;
+	}
+	
+	// 평가과목 삭제
+	@RequestMapping(value ="/reserve/supervisor/support/roomMng/deleteRoomMng2.do")
+	public @ResponseBody ReturnHashMap deleteRoomMng2(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = RoomMngService.deleteRoomMng2(paramMap);
+		
+		return resultMap;
+	}
+	
+	
+	@RequestMapping(value ="/reserve/supervisor/support/roomMng/saveRoomMng.do")
+	public @ResponseBody ReturnHashMap saveRoomMng(List<Map<String, Object>> paramMapList) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		for(Map<String, Object> paramMap : paramMapList) {
+		    System.out.println("paramMap : " + paramMap);
+		}
+
+		resultMap = RoomMngService.saveRoomMng(paramMapList);
+
+		return resultMap;
+	}
+	
+	@RequestMapping(value ="/reserve/supervisor/support/roomMng/saveRoomMng2.do")
+	public @ResponseBody ReturnHashMap saveRoomMng2(List<Map<String, Object>> paramMapList) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		for(Map<String, Object> paramMap : paramMapList) {
+		    System.out.println("paramMap : " + paramMap);
+		}
+
+		resultMap = RoomMngService.saveRoomMng2(paramMapList);
+
+		return resultMap;
+	}
+	
 }

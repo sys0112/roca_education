@@ -160,8 +160,10 @@
 		from
 			MA_HOSIL_M
 		where 1=1
-		and GEONMUL_CD = #{geonmulCd}
-		and FLOOR = #{s_jechulGb}
+			and GEONMUL_CD = #{geonmulCd}
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jechulGb)">
+			and FLOOR = #{s_jechulGb}
+		</if>
 		;
 <!-- 		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_geonmulNm)">
 			and (GEONMUL_NM like '%'||#{s_geonmulNm}||'%' or GEONMUL_NM like '%'||#{s_geonmulNm}||'%')
@@ -324,14 +326,11 @@
 	</select>
 	
 	<!-- 리스트 확정 체크1 가져오기 -->
-	<select id="checkend1" parameterType="map" resultType="int">
-		select count(*)
-			  from MA_SUKBAKBI_M
-			 where 1 = 1
-			   and NYEONDO = #{s_year}
-			   and GWAJEONG_GB = #{s_gwajeongGb}
-			   and CHASU = #{s_hunryeonChasu}
-			   ;
+	<select id="deleteCheck1" parameterType="map" resultType="int">
+		 select count(*)
+				from MA_HOSIL_M
+				where GEONMUL_CD = #{geonmulCd}
+				;
 	</select>
 	
 	<!-- 리스트 확정 취소 -->
@@ -356,59 +355,123 @@
 	</select>	
 	
 	<!-- 평가과목 저장 -->
-	<update id="saveListold" parameterType="map">
+	<update id="saveRoomMng" parameterType="map">
 		<foreach collection="dataList" item="item" separator=" ">
 			<if test='item.stat == "C"'>
-				insert into MA_SUKSOSINCHEONG_M
+				insert into MA_GEONMUL_M
 				(
-					NYEONDO,
-					GWAJEONG_GB,
-					CHASU,
-					HAKBEON,
-					SUNBEON,
+					GEONMUL_CD,
 					UPDATE_ID,
 					UPDATE_DT,
 					UPDATE_PG,
 					UPDATE_IP,
 					INPUT_ID,
 					INPUT_DT,
-					SINCHEONG_DT,
-					NAEYONG
+					GEONMUL_NM,
+					FLOOR_JISANG,
+					FLOOR_JIHA,
+					SAYONG_YN,
+					BIGO
 				)
-				values
-				( 
-				    #{item.nyeondo},
-				    #{item.gwajeongGb},
-				    #{item.chasu},
-				    #{item.hakbeon},
-				    (select nvl(max(SUNBEON), 0) + 1 from MA_SUKSOSINCHEONG_M where NYEONDO = #{item.nyeondo} and GWAJEONG_GB = #{item.gwajeongGb} and CHASU = #{item.chasu} and HAKBEON = #{item.hakbeon}),
-				    #{item.updateId},
-				    SYSTIMESTAMP,
-				    #{item.updatePg},
-				    #{item.updateIp},
-				    #{item.inputId},
-				    SYSTIMESTAMP,
-				    TO_CHAR(SYSDATE, 'YYYYMMDD'),
-				    #{item.naeyong}
-				) ;
+				select
+				  LPAD(nvl(max(GEONMUL_CD), 0) + 1, 3, '0'),
+				  #{item.updateId},
+				  SYSTIMESTAMP,
+				  #{item.updatePg},
+				  #{item.updateIp},
+				  #{item.inputId},
+				  SYSTIMESTAMP,
+				  #{item.geonmulNm},
+				  #{item.floorJisang},
+				  #{item.floorJiha},
+				  #{item.sayongYn},
+				  #{item.bigo}
+				from MA_GEONMUL_M;
 			</if>
 
 			<if test='item.stat == "U"'>
-				update MA_SUKSOSINCHEONG_M
-				   set NAEYONG = #{item.naeyong}
-				    , UPDATE_ID = #{item.updateId}
+				update MA_GEONMUL_M
+				   set GEONMUL_NM = #{item.geonmulNm}
+				    , FLOOR_JISANG = #{item.floorJisang}
+				   	, FLOOR_JIHA = #{item.floorJiha}
+				   	, SAYONG_YN = #{item.sayongYn}
+				   	, BIGO = #{item.bigo}
+				    , UPDATE_ID = #{item.inputId}
 				    , UPDATE_DT = SYSTIMESTAMP
 				    , UPDATE_PG = #{item.updatePg}
 				    , UPDATE_IP = #{item.updateIp}
-				 where NYEONDO = #{item.nyeondo}
-					 and GWAJEONG_GB = #{item.gwajeongGb}
-					 and CHASU = #{item.chasu}
-					 and HAKBEON = #{item.hakbeon}
-					 and SUNBEON = #{item.sunbeon}
+				 where 1=1
+				 and GEONMUL_CD = #{item.geonmulCd}
 				   ;
 			</if>
 		</foreach>
 	</update>
+	
+		<!-- 평가과목 저장 -->
+	<update id="saveRoomMng2" parameterType="map">
+		<foreach collection="dataList" item="item" separator=" ">
+			<if test='item.stat == "C"'>
+				insert into MA_HOSIL_M
+				(
+					GEONMUL_CD,
+					HOSIL_CD,
+					UPDATE_ID,
+					UPDATE_DT,
+					UPDATE_PG,
+					UPDATE_IP,
+					INPUT_ID,
+					INPUT_DT,
+					FLOOR,
+					HOSU,
+					HOSIL_NM,
+					HOSIL_GB,
+					GIJUN_INWON,
+					SAYONG_YN,
+					PYEONSEONG_YN,
+					BIGO
+				)
+				values
+				(
+				    #{item.geonmulCd},
+				    #{item.hosilCd},
+				    #{item.updateId},
+				    SYSTIMESTAMP,
+				    #{item.updatePg},
+				  	#{item.updateIp},
+				  	#{item.inputId},
+				    SYSTIMESTAMP,
+				    #{item.floor},
+				    #{item.hosu},
+				    #{item.hosu},
+				    #{item.hosilGb},
+				    #{item.gijunInwon},
+				    #{item.sayongYn},
+				    #{item.pyeonseongYn},
+				    #{item.bigo}
+				);
+			</if>
+
+			<if test='item.stat == "U"'>
+				update MA_HOSIL_M
+				   set HOSU = #{item.hosu}
+				    , HOSIL_NM = #{item.hosu}
+				    , HOSIL_GB = #{item.hosilGb}
+				    , GIJUN_INWON = #{item.gijunInwon}
+				    , SAYONG_YN = #{item.sayongYn}
+				    , PYEONSEONG_YN = #{item.pyeonseongYn}
+				    , BIGO = #{item.bigo}
+				    , UPDATE_ID = #{item.inputId}
+				    , UPDATE_DT = SYSTIMESTAMP
+				    , UPDATE_PG = #{item.updatePg}
+				    , UPDATE_IP = #{item.updateIp}
+				 where 1=1
+				 and GEONMUL_CD = #{item.geonmulCd}
+				 and HOSIL_CD = #{item.hosilCd}
+				 ;
+			</if>
+		</foreach>
+	</update>
+	
 
 	<!-- 교육과정별 기수 저장 -->
 	<update id="saveSukbak" parameterType="map">
@@ -423,14 +486,18 @@
 	</update>
 	
 	<!-- 요금 일괄생성 저장 -->
-	<delete id="deleteReserveList" parameterType="map">
-			 delete from MA_SUKSOSINCHEONG_M
-				 where NYEONDO = #{nyeondo}
-				   and GWAJEONG_GB = #{gwajeongGb}
-				   and CHASU = #{chasu}
-				   and HAKBEON = #{hakbeon}
-				   and SUNBEON = #{sunbeon}
-				   ;
+	<delete id="deleteRoomMng" parameterType="map">
+			delete from MA_GEONMUL_M
+			 where GEONMUL_CD = #{geonmulCd}
+			   ;
+	</delete>
+	
+	<!-- 요금 일괄생성 저장 -->
+	<delete id="deleteRoomMng2" parameterType="map">
+			delete from MA_HOSIL_M
+			 where GEONMUL_CD = #{geonmulCd}
+			   and HOSIL_CD = #{hosilCd}
+			   ;
 	</delete>
 	
 	<update id="fnJipgye" parameterType="map">

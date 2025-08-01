@@ -69,146 +69,72 @@
 
 	
 	<!-- 리스트 영역 -->
+	<!-- 리스트 영역 -->
 	<div class="card mb-1">
 		<div class="card-body" style="padding: 8px;">
 			<div class="row">
-			   <!-- 그리드와 동기화할 폼 영역 -->
-				<!-- <div class="col-sm-12">
-					<div class="row" id="detailArea">
-							<div class="row" style="padding-right: 0px; padding-bottom: 0px;">
-								<form class="col-sm-12" name="detailForm" id="detailForm" style="padding-right: 0px;">
-									<input type="hidden" name="id" id="id" />
-									<input type="hidden" name="stat" id="stat" />
-									<input type="hidden" name="daeCd" id="daeCd" />
-									<input type="hidden" name="soCd" id="soCd" />						
-									<table class="table table-bordered border-secondary-subtle text-center align-middle">
-									  <tr>
-									    <td class="table-primary text-nowrap">입실예정인원</td>
-									    <td><input type="text" class="form-control form-control-sm text-center" name="allInwon" id="allInwon" readonly /></td>
-									
-									    <td class="table-primary text-nowrap">호실 배정인원</td>
-									    <td><input type="text" class="form-control form-control-sm text-center" name="psInwon" id="psInwon" readonly /></td>
-									
-									    <td class="table-primary text-nowrap">호실 미배정인원</td>
-									    <td><input type="text" class="form-control form-control-sm text-center" name="miPsInwon" id="miPsInwon" readonly /></td>
-									
-									    <td class="table-primary text-nowrap">입실완료 인원</td>
-									    <td><input type="text" class="form-control form-control-sm text-center" name="isInwon" id="isInwon" readonly /></td>
-									
-									    <td class="table-primary text-nowrap">미입실 인원</td>
-									    <td><input type="text" class="form-control form-control-sm text-center" name="miIsInwon" id="miIsInwon" readonly /></td>
-									  </tr>
-									</table>
-								</form>
-							</div>
+				<div class="col-sm-7">
+					<div class="row align-items-center mb-2">
+						<div class="col-sm-6 d-flex">
+							<div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
+							<div class="ms-1">숙소편성 신청</div>
 						</div>
-					</div> -->
-					<div class="col-sm-12">
-					  <div class="row align-items-center p-0 m-0 gap-0" style="padding:0; margin:0;">
-	 					 <div class="d-flex justify-content-between align-items-center w-100">
-					
-					    <!-- 상벌점 + 배점 + 등급 셀렉트 -->
-						<div class="d-flex align-items-center gap-2 mb-2">
-							  <label class="d-flex align-items-center mb-0 font-14 text-primary">
-							  <i class="bx bx-right-arrow me-1"></i>숙소편성 신청
-							
-							<!--   <i class="bx bx-play me-1 ms-1 text-success"></i>층선택
-							  <select class="form-control form-control-sm ms-2 me-2" name="s_jechulGb" id="s_jechulGb" style="width: 80px;"></select> -->
-							</label>
-						
+						<div class="col-sm-6 text-end">
+							<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnAdd02"><i class="bx bx-book-add"></i>신규</button>									
+							<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnSave02"><i class="bx bx-save"></i>저장</button>									
+							<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnDelete02"><i class="bx bx-eraser"></i>삭제</button>									
 						</div>
-						
-						<!-- 버튼 오른쪽 정렬 -->
-						<div class="d-flex justify-content-end align-items-center gap-2 mb-2">
-						  	
-						  	<!-- <div>층선택 <select class="form-select form-select-sm" name="s_jechulGb" id="s_jechulGb" title="층선택" style="width: 150px;"></select>  </div> -->
-							
-						  <!-- <button type="button" class="btn btn-sm btn-outline-primary" id="btnOpen1" name="btnOpen1"><i class="bx bx-search"></i> 배정처리</button> -->
-						  <!--  <button type="button" class="btn btn-sm btn-outline-primary" id="btnOpen2"><i class="bx bx-search"></i> 숙박비기준변경</button>
-						  <button type="button" class="btn btn-sm btn-outline-primary" id="btnInsert"><i class="bx bx-search"></i> 일괄생성</button>
-	  					  <button type="button" class="btn btn-sm btn-outline-primary" id="btnSave"><i class="bx bx-search"></i> 저장</button>
-	  					   -->
-	  					  <!-- 입실일자 -->
-						 <!--  <label class="col-auto col-form-label" style="font-weight: normal; vertical-align: middle;">
-						    <span class="text-warning" style="font-size: 6px;">●</span>
-						    입실일자
-						  </label> -->
-						 <!--  <div class="col-auto">
-						    <input type="date" class="form-control form-control-sm" id="entryDate" name="entryDate" />
-						  </div> -->
-						  <button type="button" class="btn btn-sm btn-outline-primary" id="btnAdd02"><i class="bx bx-search"></i> 신규</button>
-						  <button type="button" class="btn btn-sm btn-outline-primary" id="btnHwakjeong"><i class="bx bx-search"></i> 저장</button>
-						  <button type="button" class="btn btn-sm btn-outline-primary" id="btnDelete02"><i class="bx bx-search"></i> 삭제</button>
-						  <!--  <button type="button" class="btn btn-sm btn-outline-primary" id="btnPrint01"><i class="bx bx-search"></i> 영수증출력</button> -->
+						<div class="col-sm text-end" id="rowCnt01">총 0 건</div>
+					</div>
+					<div class="row align-items-center mb-2">
+						<div class="col-sm-12 d-flex" id="reserveRoomMng-myContainer01">
+							<div id="reserveRoomMng-myGrid01" class="slick-container alpine-theme"></div>
 						</div>
-	
-					    </div>
-					  </div>
-					
-					  <!-- 그리드 -->
-					  <div class="row align-items-center mb-0">
-					    <div class="col-sm-12 d-flex" id="reserveRoomMng-myContainer01">
-					      <div id="reserveRoomMng-myGrid01" class="slick-container alpine-theme"></div>
-					    </div>
-					    <div id="reserveRoomMng-pagination01" class="tui-pagination"></div>
-					  </div>
+						<!-- <div id="assessmentRegisterTask-pagination01" class="tui-pagination"></div> -->
+					</div>
 				</div>
- 
-			    <div class="col-sm-12">
-					  <div class="row align-items-center p-0 m-0 gap-0" style="padding:0; margin:0;">
-	 					 <div class="d-flex justify-content-between align-items-center w-100">
-					
-					    <!-- 상벌점 + 배점 + 등급 셀렉트 -->
-						<div class="d-flex align-items-center gap-2 mb-2">
-							  <label class="d-flex align-items-center mb-0 font-14 text-primary">
-							  <i class="bx bx-right-arrow me-1"></i>숙소편성 신청
-							
-							  <i class="bx bx-play me-1 ms-1 text-success"></i>층선택
-							  <select class="form-control form-control-sm ms-2 me-2" name="s_jechulGb" id="s_jechulGb" style="width: 80px;"></select>
-							</label>
-						
-						</div>
-						
-						<!-- 버튼 오른쪽 정렬 -->
-						<div class="d-flex justify-content-end align-items-center gap-2 mb-2">
-						  	
-						  	<!-- <div hidden>상벌점등급 <select class="form-select form-select-sm" name="s_jechulGb" id="s_jechulGb" title="상벌점 등급" style="width: 150px;"></select>  </div> -->
-							
-						  <!-- <button type="button" class="btn btn-sm btn-outline-primary" id="btnOpen1" name="btnOpen1"><i class="bx bx-search"></i> 배정처리</button> -->
-						  <!--  <button type="button" class="btn btn-sm btn-outline-primary" id="btnOpen2"><i class="bx bx-search"></i> 숙박비기준변경</button>
-						  <button type="button" class="btn btn-sm btn-outline-primary" id="btnInsert"><i class="bx bx-search"></i> 일괄생성</button>
-	  					  <button type="button" class="btn btn-sm btn-outline-primary" id="btnSave"><i class="bx bx-search"></i> 저장</button>
-	  					   -->
-	  					  <!-- 입실일자 -->
-						 <!--  <label class="col-auto col-form-label" style="font-weight: normal; vertical-align: middle;">
-						    <span class="text-warning" style="font-size: 6px;">●</span>
-						    입실일자
-						  </label> -->
-						 <!--  <div class="col-auto">
-						    <input type="date" class="form-control form-control-sm" id="entryDate" name="entryDate" />
-						  </div> -->
-						  <button type="button" class="btn btn-sm btn-outline-primary" id="btnAdd02"><i class="bx bx-search"></i> 신규</button>
-						  <button type="button" class="btn btn-sm btn-outline-primary" id="btnHwakjeong"><i class="bx bx-search"></i> 저장</button>
-						  <button type="button" class="btn btn-sm btn-outline-primary" id="btnDelete02"><i class="bx bx-search"></i> 삭제</button>
-						  <!--  <button type="button" class="btn btn-sm btn-outline-primary" id="btnPrint01"><i class="bx bx-search"></i> 영수증출력</button> -->
-						</div>
-	
-					    </div>
-					  </div>
-					
-					  <!-- 그리드 -->
-					  <div class="row align-items-center mb-0">
-					    <div class="col-sm-12 d-flex" id="reserveRoomMng-myContainer03" style="height: 600px;">
-					      <div id="reserveRoomMng-myGrid03" class="slick-container alpine-theme" style="height: 500px;"></div>
-					    </div>
-					    <div id="reserveRoomMng-pagination03" class="tui-pagination"></div>
-					  </div>
-				</div>
+				<div class="col-sm-5">
+					<div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
 
-<!--  -->
-			   </div> 
+					  <!-- 좌측 텍스트 -->
+					  <div class="d-flex align-items-center font-14 text-primary">
+					    <i class="bx bx-right-arrow me-1"></i>
+					    <span>숙소편성 신청</span>
+					  </div>
+					
+					  <!-- 층선택 -->
+					  <div class="d-flex align-items-center">
+					    <i class="bx bx-play text-success ms-2 me-1"></i>
+					    <span>층선택</span>
+					    <select class="form-control form-control-sm ms-2 me-2" name="s_jechulGb" id="s_jechulGb" style="width: 80px;"></select>
+					  </div>
+					
+					  <!-- 버튼 그룹 + 총 건수 -->
+					  <div class="d-flex align-items-center ms-auto gap-2">
+					    <button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnAdd03">
+					      <i class="bx bx-plus"></i> 행추가
+					    </button>
+					    <button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnDelete03">
+					      <i class="bx bx-minus"></i> 행삭제
+					    </button>
+					    <button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnSave03">
+					      <i class="bx bx-save"></i> 저장
+					    </button>
+					    <div id="rowCnt02" class="ms-2">총 0 건</div>
+					  </div>
+					
+					</div>
+
+					<div class="row align-items-center">
+						<div class="col-sm-12" id="reserveRoomMng-myContainer03">
+							<div id="reserveRoomMng-myGrid03" class="slick-container alpine-theme"></div>
+						</div>
+					</div>
+				</div>
 			</div>
 		</div>
+	</div>	
+		
 		
 	</div>
 
@@ -419,7 +345,7 @@ $(document).ready(function() {
 	$('#reserveRoomMng').find("#btnSelect01").on("click", function() {
 		reserveRoomMng.selectList01();
 		//reserveRoomMng.selectList02();
-		//reserveRoomMng.selectList03();
+		reserveRoomMng.selectList03();
 	});
 	$('#reserveRoomMng').find("#btnOpen1").on("click", function() {
 		reserveRoomMng.selectOpen();
@@ -430,11 +356,17 @@ $(document).ready(function() {
 	$('#reserveRoomMng').find("#btnAdd02").on("click", function() {
 		reserveRoomMng.rowAdd02();
 	});
+	$('#reserveRoomMng').find("#btnAdd03").on("click", function() {
+		reserveRoomMng.rowAdd03();
+	});
 	$('#reserveRoomMng').find("#btnCreate").on("click", function() {
 		reserveRoomMng.selectCreate();
 	});
-	$('#reserveRoomMng').find("#btnHwakjeong").on("click", function() {
+	$('#reserveRoomMng').find("#btnSave02").on("click", function() {
 		reserveRoomMng.dataSave02();
+	});
+	$('#reserveRoomMng').find("#btnSave03").on("click", function() {
+		reserveRoomMng.dataSave03();
 	});
 	// 엑셀
 	$('#reserveRoomMng').find("#btnPrint01").on("click", function() {
@@ -454,12 +386,15 @@ $(document).ready(function() {
 	$('#reserveRoomMng').find("#btnDelete02").on("click", function() {
 		reserveRoomMng.rowDelete02();
 	});
+	$('#reserveRoomMng').find("#btnDelete03").on("click", function() {
+		reserveRoomMng.rowDelete03();
+	});
 	$('#reserveRoomMng').find("#btnSelect04").on("click", function() {
 		reserveRoomMng.searchHakjeok();
 	});
-	$('#reserveRoomMng').find("#btnCancel").on("click", function() {
+/* 	$('#reserveRoomMng').find("#btnCancel").on("click", function() {
 		reserveRoomMng.dataSave03();
-	});
+	}); */
 	$('#reserveRoomMng').find("#btnJechul").on("click", function() {
 		reserveRoomMng.dataJechul();
 	});
@@ -510,8 +445,8 @@ var reserveRoomMng = {
 			enableColumnReorder: false,
 			forceFitColumns: true,
 			rowHeight: 30,
-			headerHeight: headerHeight * 2,		// 헤더 높이 (멀티라인 헤더인 경우 headerHeight*2)
-			createPreHeaderPanel: true,	
+			headerHeight: headerHeight,		// 헤더 높이 (멀티라인 헤더인 경우 headerHeight*2)
+			createPreHeaderPanel: true,		// 헤더 grouping 사용하는 경우 true (default: false)
 		},
 		
 		// 그리드 SelectBox 목록 저장할 변수
@@ -598,7 +533,7 @@ var reserveRoomMng = {
  		initGridAll : function() {
 			reserveRoomMng.initGrid01();
 			//reserveRoomMng.initGrid02();
-			//reserveRoomMng.initGrid03();
+			reserveRoomMng.initGrid03();
 		}, 
 		
 		//---------------------------------------------------
@@ -676,7 +611,7 @@ var reserveRoomMng = {
 			reserveRoomMng.grid01.registerPlugin(reserveRoomMng.resizer01);
 		  	
 			// 페이징 처리
-		    reserveRoomMng.pagination01 = new tui.Pagination('#reserveRoomMng-pagination01', {
+		    /* reserveRoomMng.pagination01 = new tui.Pagination('#reserveRoomMng-pagination01', {
 		        totalItems: 0,
 		        itemsPerPage: 20,
 		        visiblePages: 10
@@ -687,7 +622,7 @@ var reserveRoomMng = {
 				reserveRoomMng.grid01.getEditController().commitCurrentEdit();
 				reserveRoomMng.dataView01.setPagingOptions({ pageNum: eventData.page - 1 });
 		    });
-		    
+		     */
 			// 총 건수 초기화
 		    $('#reserveRoomMng').find('#rowCnt01').text("총 0 건");
 		    
@@ -711,8 +646,9 @@ var reserveRoomMng = {
 
 			reserveRoomMng.grid01.onCellChange.subscribe(function (e, args) {
 				// 해당 Row의 stat="R" 이면 "U"로 변경
-				var activePage = reserveRoomMng.pagination01.getCurrentPage();
-				var activeRow = reserveRoomMng.grid01.activeRow + (reserveRoomMng.pagination01._options.itemsPerPage * (reserveRoomMng.pagination01.getCurrentPage() - 1));
+				//var activePage = reserveRoomMng.pagination01.getCurrentPage();
+				//var activeRow = reserveRoomMng.grid01.activeRow + (reserveRoomMng.pagination01._options.itemsPerPage * (reserveRoomMng.pagination01.getCurrentPage() - 1));
+				var activeRow = reserveRoomMng.grid01.activeRow;
 				if (args.item.stat == "R") reserveRoomMng.dataView01.items[activeRow].stat = "U";
 			});
 
@@ -782,21 +718,22 @@ var reserveRoomMng = {
 			});
 		},
 		
+	
 		initGrid03 : function() {
 			if (reserveRoomMng.dataView03) reserveRoomMng.dataView03.destroy();
 			if (reserveRoomMng.grid03) reserveRoomMng.grid03.destroy();
 
 			reserveRoomMng.columns03 = [
-				{id: "sayongYn"		,name: ""			,field: "sayongYn"				,minWidth: 40	,cssClass: ""			,resizable: true	,sortable: false  ,editor: Slick.Editors.Checkbox,formatter: Slick.Formatters.Checkbox},
-			  	{id: "no"			,name: "No."		,field: "no"					,maxWidth:  60	,cssClass: "text-center",resizable: true	,sortable: false},
-			  	{id: "hosilCd"		,name: "코드"			,field: "hosilCd"				,maxWidth:  60	,cssClass: "text-center",resizable: true	,sortable: false},
-			  	{id: "floor"		,name: "층수"			,field: "floor"					,maxWidth:  60	,cssClass: "text-center",resizable: true	,sortable: false},
-			  	{id: "hosu"			,name: "호수"			,field: "hosu"					,maxWidth:  60	,cssClass: "text-center",resizable: true	,sortable: false},
-			  	{id: "hosilGb"		,name: "호실구분" 		,field: "hosilGb"				,maxWidth: 100	,cssClass: "text-center",resizable: false	,sortable: false  ,editor: SelectEditor ,formatter: SelectFormatter	,dataSource: reserveRoomMng.chksexList},
-			  	{id: "gijunInwon"	,name: "기준인원"		,field: "gijunInwon"			,maxWidth:  60	,cssClass: "text-center",resizable: true	,sortable: false},
-			  	{id: "sayongYn"		,name: "사용"			,field: "sayongYn"				,minWidth: 40	,cssClass: ""			,resizable: true	,sortable: false  ,editor: Slick.Editors.Checkbox,formatter: Slick.Formatters.Checkbox},
-			  	{id: "pyeonseongYn"	,name: "편성가능"		,field: "pyeonseongYn"			,minWidth: 40	,cssClass: ""			,resizable: true	,sortable: false  ,editor: Slick.Editors.Checkbox,formatter: Slick.Formatters.Checkbox},
-			  	{id: "bigo"			,name: "비고"			,field: "bigo"					,maxWidth:  60	,cssClass: "text-center",resizable: true	,sortable: false},
+				{id: "sayongYn"		,name: ""			,field: "sayongYn"				,minWidth: 40	,cssClass: ""			,resizable: true	,sortable: true ,editor: Slick.Editors.Checkbox,formatter: Slick.Formatters.Checkbox},
+			  	{id: "no"			,name: "No."		,field: "no"					,maxWidth:  60	,cssClass: "text-center",resizable: true	,sortable: true},
+			  	{id: "hosilCd"		,name: "코드"			,field: "hosilCd"				,maxWidth:  60	,cssClass: "text-center",resizable: true	,sortable: true ,editor: Slick.Editors.Text},
+			  	{id: "floor"		,name: "층수"			,field: "floor"					,maxWidth:  60	,cssClass: "text-center",resizable: true	,sortable: true ,editor: Slick.Editors.Text},
+			  	{id: "hosu"			,name: "호수"			,field: "hosu"					,maxWidth:  60	,cssClass: "text-center",resizable: true	,sortable: true ,editor: Slick.Editors.Text},
+			  	{id: "hosilGb"		,name: "호실구분" 		,field: "hosilGb"				,maxWidth: 100	,cssClass: "text-center",resizable: false	,sortable: true  ,editor: SelectEditor ,formatter: SelectFormatter	,dataSource: reserveRoomMng.chksexList},
+			  	{id: "gijunInwon"	,name: "기준인원"		,field: "gijunInwon"			,maxWidth:  60	,cssClass: "text-center",resizable: true	,sortable: true ,editor: Slick.Editors.Text},
+			  	//{id: "sayongYn"		,name: "사용"			,field: "sayongYn"				,minWidth: 40	,cssClass: ""			,resizable: true	,sortable: false  ,editor: Slick.Editors.Checkbox,formatter: Slick.Formatters.Checkbox},
+			  	{id: "pyeonseongYn"	,name: "편성가능"		,field: "pyeonseongYn"			,minWidth: 40	,cssClass: ""			,resizable: true	,sortable: false ,editor: Slick.Editors.Checkbox,formatter: Slick.Formatters.Checkbox},
+			  	{id: "bigo"			,name: "비고"			,field: "bigo"					,maxWidth:  60	,cssClass: "text-center",resizable: true	,sortable: false ,editor: Slick.Editors.Text},
 			 /*  	{id: "sDt"			,name: "일자"			,field: "sDt"			,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false  ,columnGroup: "상"	,columnGroupText: "상"	,headerColspan: true},
 			  	{id: "sBunryuNm"	,name: "분류"			,field: "sBunryuNm"		,minWidth:  100	,cssClass: "text-center",resizable: true	,sortable: false  ,columnGroup: "상"	,columnGroupText: "상"	,headerColspan: true},
 			  	{id: "sNm"			,name: "내용"			,field: "sNm"			,minWidth: 60	,cssClass: ""			,resizable: true	,sortable: false  ,columnGroup: "상"	,columnGroupText: "상"	,headerColspan: true},
@@ -809,12 +746,11 @@ var reserveRoomMng = {
 
 			// instantiate SlickGrid and SlickDataView
 			reserveRoomMng.dataView03 = new Slick.Data.DataView({ inlineFilters: true });
+			//reserveRoomMng.dataView03.setPagingOptions({ pageSize: 20 });
 			reserveRoomMng.grid03 = new Slick.Grid("#reserveRoomMng-myGrid03", reserveRoomMng.dataView03, reserveRoomMng.columns03, reserveRoomMng.options03);
 			reserveRoomMng.grid03.setSelectionModel(new Slick.RowSelectionModel());
-
 			reserveRoomMng.resizer03 = new Slick.Plugins.Resizer({
 			 	container: '#reserveRoomMng-myContainer03', // DOM element selector, can be an ID or a class name
-			
 			     // optionally define some padding and dimensions
 			     rightPadding: 0,    // defaults to 0
 			     bottomPadding: 30,  // defaults to 20
@@ -832,8 +768,9 @@ var reserveRoomMng = {
 			);
 			reserveRoomMng.grid03.registerPlugin(reserveRoomMng.resizer03);
 			
+		  	
 			// 페이징 처리
-	 	    reserveRoomMng.pagination03 = new tui.Pagination('#reserveRoomMng-pagination03', {
+		  /*   reserveRoomMng.pagination03 = new tui.Pagination('#reserveRoomMng-pagination03', {
 		        totalItems: 0,
 		        itemsPerPage: 20,
 		        visiblePages: 10
@@ -843,10 +780,10 @@ var reserveRoomMng = {
 				// 변경사항 반영
 				reserveRoomMng.grid03.getEditController().commitCurrentEdit();
 				reserveRoomMng.dataView03.setPagingOptions({ pageNum: eventData.page - 1 });
-		    });
-		     
+		    }); */
+		    
 			// 총 건수 초기화
-		    //$('#reserveRoomMng').find('#rowCnt01').text("총 0 건");
+		    $('#reserveRoomMng').find('#rowCnt01').text("총 0 건");
 		    
 		    reserveRoomMng.dataView03.onRowsOrCountChanged.subscribe(function (e, args) {
 				reserveRoomMng.grid03.updateRowCount();
@@ -854,7 +791,7 @@ var reserveRoomMng = {
 				
 				// 총 건수 표시
 				$('#reserveRoomMng').find('#rowCnt01').text("총 " + args.itemCount + " 건");
-				reserveRoomMng.pagination03.reset(args.itemCount);
+				//reserveRoomMng.pagination03.reset(args.itemCount);
 			});
 			
 			reserveRoomMng.grid03.onSort.subscribe(function (e, args) {
@@ -865,11 +802,21 @@ var reserveRoomMng = {
 			 	// 첫 페이지로 이동
 				reserveRoomMng.pagination03.movePageTo(1);
 			});
-
+		    
+/* 		    reserveRoomMng.dataView03.onRowsOrCountChanged.subscribe(function (e, args) {
+				reserveRoomMng.grid03.updateRowCount();
+				reserveRoomMng.grid03.render();
+				
+				// 총 건수 표시
+				$('#reserveRoomMng').find('#rowCnt01').text("총 " + args.itemCount + " 건");
+				//reserveRoomMng.pagination03.reset(args.itemCount);
+			}); */
+			
+			
 			reserveRoomMng.grid03.onCellChange.subscribe(function (e, args) {
 				// 해당 Row의 stat="R" 이면 "U"로 변경
-				var activePage = reserveRoomMng.pagination03.getCurrentPage();
-				var activeRow = reserveRoomMng.grid03.activeRow + (reserveRoomMng.pagination03._options.itemsPerPage * (reserveRoomMng.pagination03.getCurrentPage() - 1));
+				//var activePage = reserveRoomMng.pagination03.getCurrentPage();
+				var activeRow = reserveRoomMng.grid03.activeRow;
 				if (args.item.stat == "R") reserveRoomMng.dataView03.items[activeRow].stat = "U"; 
 			});
 			
@@ -1047,33 +994,25 @@ var reserveRoomMng = {
 		},
 		selectListCallback03 : function(responseData, resultList) {
 			
-			var activeRow01 = reserveRoomMng.grid01.activeRow;
-			
-			const item = reserveRoomMng.grid01.data.items[activeRow01]
-			
-			//reserveRoomMng.selectRankValueList02(item);
-			
-			// 그리드 초기화 
+			// 그리드 초기화
 			reserveRoomMng.initGrid03();
 			
 			reserveRoomMng.data03 = resultList;
-			
+			console.log("resultList2 : ",resultList);
 			// stat, id, No. 설정
 			for (var i = 0; i < reserveRoomMng.data03.length; i++){
 				reserveRoomMng.data03[i].stat 	= "R";
-				reserveRoomMng.data03[i].id 		= "id_" + i;
-				reserveRoomMng.data03[i].no 		= i + 1;
+				reserveRoomMng.data03[i].id 	= "id_" + i;
+				reserveRoomMng.data03[i].no 	= i + 1;
 				reserveRoomMng.data03[i].sort 	= (reserveRoomMng.data03[i].sort) ? reserveRoomMng.data03[i].sort + "" : "";	// 숫자형 컬럼값 문자형으로 변환
+				reserveRoomMng.data03[i].btnSearch= "선택";		// 버튼의 텍스트로 사용할 문구 설정
 			}
-			//reserveRoomMng.grid03.init();
 			reserveRoomMng.dataView03.beginUpdate();
 			reserveRoomMng.dataView03.setItems(reserveRoomMng.data03);
 			reserveRoomMng.dataView03.endUpdate();
-			reserveRoomMng.pagination03.reset(reserveRoomMng.data03.length);
 			
 			reserveRoomMng.grid03.setFocus();
 			reserveRoomMng.grid03.invalidate();
-			//reserveRoomMng.grid03.resizeCanvas(); 
 			
 			// 첫번째 Row 선택
 			reserveRoomMng.grid03.setActiveCell(0, 0);
@@ -1098,7 +1037,7 @@ var reserveRoomMng = {
 				(async function() {
 					try {
 	                    var result = await $.ajax({
-	                    	url : contextRoot + "/reserve/supervisor/support/list/saveListold.do",
+	                    	url : contextRoot + "/reserve/supervisor/support/roomMng/saveRoomMng.do",
 	                        data : {"dataList": JSON.stringify(data01)},
 	                        type : "post",
 	                        dataType : "json"
@@ -1265,33 +1204,22 @@ var reserveRoomMng = {
 		//---------------------------------------------------
 		dataSave03 : function() {
 			// 변경사항 반영
-			reserveRoomMng.grid01.getEditController().commitCurrentEdit();
+			reserveRoomMng.grid03.getEditController().commitCurrentEdit();
+			var data02 = [];
+			if (!reserveRoomMng.checkValid02(data02)) return;
 			
-			// sayongYn 체크된 항목만 수집
-			var data01 = reserveRoomMng.dataView01.getItems().filter(item =>
-				item.sayongYn === true ||
-				item.sayongYn === "Y" ||
-				item.sayongYn === "true" ||
-				item.sayongYn === 1 ||
-				item.sayongYn === "1"
-			);
-			
-/* 		 	var data01 = [];
-			if (!reserveRoomMng.checkValid01(data01)) return;
-			 */
-			if (data01.length == 0) {
-				warningModal.show("확인", "선택된 데이터가 없습니다.");
+			if (data02.length == 0) {
+				warningModal.show("확인", "저장할 데이터가 없습니다.");
 				return;
-			} 
-			
+			}
 
-			confirmModal.show("저장확인", "교육생을 배정취소하시겠습니까?");
+			confirmModal.show("저장확인", "저장하시겠습니까?");
 			$("#confirmModal").find(".confirm").off("click").on("click", function() {
 				(async function() {
 					try {
 	                    var result = await $.ajax({
-	                    	url : contextRoot + "/reserve/supervisor/support/formroom/cancelBaejeongNn.do",
-	                        data : {"dataList": JSON.stringify(data01)},
+	                    	url : contextRoot + "/reserve/supervisor/support/roomMng/saveRoomMng2.do",
+	                        data : {"dataList": JSON.stringify(data02)},
 	                        type : "post",
 	                        dataType : "json"
 	                    });
@@ -1304,7 +1232,7 @@ var reserveRoomMng = {
 			});
 		},
 		saveCallback03 : async function(responseData) {
-			//var activeRow01 = reserveRoomMng.grid01.activeRow;
+			var activeRow01 = reserveRoomMng.grid03.activeRow;
 			
 			//const item = reserveRoomMng.grid01.data.items[activeRow01]
 			try {
@@ -1332,28 +1260,29 @@ var reserveRoomMng = {
 				// 변경사항 반영
 				reserveRoomMng.grid01.getEditController().commitCurrentEdit();
 				
-				var activePage = reserveRoomMng.pagination01.getCurrentPage();
-				var activeRow = reserveRoomMng.grid01.activeRow + (reserveRoomMng.pagination01._options.itemsPerPage * (reserveRoomMng.pagination01.getCurrentPage() - 1));
+				//var activePage = reserveRoomMng.pagination01.getCurrentPage();
+				//var activeRow = reserveRoomMng.grid01.activeRow + (reserveRoomMng.pagination01._options.itemsPerPage * (reserveRoomMng.pagination01.getCurrentPage() - 1));
+				var activeRow = reserveRoomMng.grid01.activeRow;
 				
 				// 신규  Row이면 바로 삭제
 				if (reserveRoomMng.grid01.data.items[activeRow].stat == "C") {
 					reserveRoomMng.dataView01.deleteItem(reserveRoomMng.grid01.data.items[activeRow].id);
 					reserveRoomMng.grid01.invalidate();
-					reserveRoomMng.pagination01.reset(reserveRoomMng.grid01.data.items.length);
-					reserveRoomMng.pagination01.movePageTo(activePage);
+					//reserveRoomMng.pagination01.reset(reserveRoomMng.grid01.data.items.length);
+					//reserveRoomMng.pagination01.movePageTo(activePage);
 					return;
 				}
 				
 				// 사용중 코드 확인
-				if (reserveRoomMng.grid01.data.items[activeRow].sayongYn == "Y") {
+/* 				if (reserveRoomMng.grid01.data.items[activeRow].sayongYn == "Y") {
 					warningModal.show("확인", "사용중인 훈련코드는 삭제할 수 없습니다.");
 					return;
-				}
+				} */
 				
-				confirmModal.show("삭제확인", "[" + reserveRoomMng.grid01.data.items[activeRow].kname + "] 삭제 하시겠습니까?");
+				confirmModal.show("삭제확인", "[" + reserveRoomMng.grid01.data.items[activeRow].geonmulNm + "] 삭제 하시겠습니까?");
 				$("#confirmModal").find(".confirm").off("click").on("click", function() {
 					var ajaxOption = {
-						url : contextRoot + "/reserve/supervisor/support/list/deletereserveRoomMng.do",
+						url : contextRoot + "/reserve/supervisor/support/roomMng/deleteRoomMng.do",
 						data : reserveRoomMng.grid01.data.items[activeRow],
 						success : reserveRoomMng.deleteCallback01
 					};
@@ -1371,6 +1300,55 @@ var reserveRoomMng = {
 			}
 		},
 		
+		rowDelete03 : function() {
+			if (reserveRoomMng.grid03.data.items.length == 0) {
+				warningModal.show("확인", "삭제할 데이터가 없습니다.");
+			} else if (reserveRoomMng.grid03.activeRow === undefined || reserveRoomMng.grid03.activeRow === null) {
+				warningModal.show("확인", "삭제할 데이터를 선택하십시오.");
+			} else {
+				// 변경사항 반영
+				reserveRoomMng.grid03.getEditController().commitCurrentEdit();
+				
+				//var activePage = reserveRoomMng.pagination01.getCurrentPage();
+				//var activeRow = reserveRoomMng.grid01.activeRow + (reserveRoomMng.pagination01._options.itemsPerPage * (reserveRoomMng.pagination01.getCurrentPage() - 1));
+				var activeRow = reserveRoomMng.grid03.activeRow;
+				
+				console.log("aaattive", activeRow);
+				// 신규  Row이면 바로 삭제
+				if (reserveRoomMng.grid03.data.items[activeRow].stat == "C") {
+					reserveRoomMng.dataView03.deleteItem(reserveRoomMng.grid03.data.items[activeRow].id);
+					reserveRoomMng.grid03.invalidate();
+					//reserveRoomMng.pagination01.reset(reserveRoomMng.grid01.data.items.length);
+					//reserveRoomMng.pagination01.movePageTo(activePage);
+					return;
+				}
+				
+				// 사용중 코드 확인
+/* 				if (reserveRoomMng.grid01.data.items[activeRow].sayongYn == "Y") {
+					warningModal.show("확인", "사용중인 훈련코드는 삭제할 수 없습니다.");
+					return;
+				} */
+				
+				confirmModal.show("삭제확인", "호실을 삭제 하시겠습니까?");
+				$("#confirmModal").find(".confirm").off("click").on("click", function() {
+					var ajaxOption = {
+						url : contextRoot + "/reserve/supervisor/support/roomMng/deleteRoomMng2.do",
+						data : reserveRoomMng.grid03.data.items[activeRow],
+						success : reserveRoomMng.deleteCallback03
+					};
+					ajaxRequest(ajaxOption);
+				});
+			}
+		},
+		deleteCallback03 : function(responseData) {
+			if (responseData.resultCode == "0") {
+				alertModal.show("확인", responseData.resultMsg);
+				// 삭제 성공이므로 재조회
+				//reserveRoomMng.selectList01();
+			} else {
+				dangerModal.show("확인", responseData.resultMsg);
+			}
+		},
 		
 		//---------------------------------------------------
 		// Data 삭제
@@ -1469,6 +1447,40 @@ var reserveRoomMng = {
 			return true;
 		},
 		
+		checkValid02 : function(data02) {
+			var items = reserveRoomMng.grid03.data.items;
+
+			for (var i = 0; i < items.length; i++) {
+				reserveRoomMng.grid03.scrollRowIntoView(items.length - 1);
+				reserveRoomMng.grid03.setActiveCell(items.length - 1, 0);
+				
+				if (items[i].stat == "C" || items[i].stat == "U") {
+					
+					
+					// 기본요금 체크
+			/* 		if (isNaN(items[i].gibonAmt) || items[i].gibonAmt === "") {
+					warningModal.show("확인", "기본요금은 숫자만 입력하세요.");
+					//reserveRoomMng.grid01.scrollRowIntoView(i);
+					//reserveRoomMng.grid01.setActiveCell(i, 1);
+					return false;
+					}
+					
+					// 추가요금 체크
+					if (isNaN(items[i].chugaAmt) || items[i].chugaAmt === "") {
+					warningModal.show("확인", "추가요금은 숫자만 입력하세요.");
+					//reserveRoomMng.grid01.scrollRowIntoView(i);
+					//reserveRoomMng.grid01.setActiveCell(i, 1);
+					return false;
+					} */
+					
+					
+					data02.push(items[i]);
+				}
+			}
+			
+			return true;
+		},
+		
 		//---------------------------------------------------
 		// 셀렉트 박스 검색
 		//---------------------------------------------------
@@ -1550,6 +1562,37 @@ var reserveRoomMng = {
 			reserveRoomMng.grid01.setActiveCell(reserveRoomMng.dataView01.items.length - 1, 0);
 		},
 
+		rowAdd03 : function() {
+			// grid01 변경사항 반영
+			reserveRoomMng.grid03.getEditController().commitCurrentEdit();
+
+			var activeRow = reserveRoomMng.grid01.activeRow;
+			
+			// 대분류코드 저장했는지 확인
+		/* 	if (reserveRoomMng.grid01.data.items[activeRow].stat == "C") {
+				warningModal.show("확인", "대분류를 먼저 저장 후 처리하십시오.");
+				return;
+			} */
+			
+			var item = {
+					stat: "C",
+					id: "id_" + (new Date()).getTime(),
+					sayongYn: "Y",
+					btnSearch	: "검색",		// 버튼의 텍스트로 사용할 문구 설정
+					geonmulCd			: reserveRoomMng.grid01.data.items[activeRow].geonmulCd
+					//daeCd: reserveRoomMng.dataView01.items[activeRow].soCd,	// 대분류코드 리스트의 코드
+					};
+			reserveRoomMng.dataView03.beginUpdate();
+			reserveRoomMng.dataView03.addItem(item);
+			reserveRoomMng.dataView03.endUpdate();
+
+			reserveRoomMng.grid03.setFocus();
+			reserveRoomMng.grid03.invalidate();
+			
+			// 마지막 Row로 이동
+			reserveRoomMng.grid03.scrollRowIntoView(reserveRoomMng.dataView03.items.length - 1);
+			reserveRoomMng.grid03.setActiveCell(reserveRoomMng.dataView03.items.length - 1, 0);
+		},
 		
 		//---------------------------------------------------
 		// 일괄적용 
