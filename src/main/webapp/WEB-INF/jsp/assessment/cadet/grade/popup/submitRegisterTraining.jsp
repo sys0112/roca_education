@@ -42,7 +42,7 @@
 							<p id="sebuGwajeText" style="color: red"></p>
 							<p>위 세부과제의 성적을 제출하시겠습니까?</p>
 							<p>제출할 경우 더 이상 성적수정이 불가능하며,</p>
-							<p>사관후보생에게 성적이 공개됩니다.</p>
+							<p>부사관후보생에게 성적이 공개됩니다.</p>
 						</div>
 					</div>
 					<div class="col-sm-auto d-flex align-items-center">
