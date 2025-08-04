@@ -277,7 +277,7 @@
 		select A.NYEONDO
 		      ,A.GWAJEONG_GB
 		      ,A.CHASU
-		      ,A.JUNGDAE_CD
+		      ,B.JUNGDAE_CD
 		      ,B.GWAMOK_CD
 		      ,A.HUNRYEON_NM
 		      ,A.START_DT
@@ -314,16 +314,16 @@
 		   and A.NYEONDO = B.NYEONDO
 		   and A.GWAJEONG_GB = B.GWAJEONG_GB
 		   and A.CHASU = B.CHASU
-		   and A.JUNGDAE_CD = B.JUNGDAE_CD
-		   and A.NYEONDO = GJ.NYEONDO
-		   and A.GWAJEONG_GB = GJ.GWAJEONG_GB
-		   and A.CHASU = GJ.CHASU
-		   and A.JUNGDAE_CD = GJ.JUNGDAE_CD
+		   /*and A.JUNGDAE_CD = B.JUNGDAE_CD*/
+		   and B.NYEONDO = GJ.NYEONDO
+		   and B.GWAJEONG_GB = GJ.GWAJEONG_GB
+		   and B.CHASU = GJ.CHASU
+		   and B.JUNGDAE_CD = GJ.JUNGDAE_CD
 		   and B.GWAMOK_CD = GJ.GWAMOK_CD
-		   and A.NYEONDO = SJ.NYEONDO
-		   and A.GWAJEONG_GB = SJ.GWAJEONG_GB
-		   and A.CHASU = SJ.CHASU
-		   and A.JUNGDAE_CD = SJ.JUNGDAE_CD
+		   and B.NYEONDO = SJ.NYEONDO
+		   and B.GWAJEONG_GB = SJ.GWAJEONG_GB
+		   and B.CHASU = SJ.CHASU
+		   and B.JUNGDAE_CD = SJ.JUNGDAE_CD
 		   and B.GWAMOK_CD = SJ.GWAMOK_CD
 		   and GJ.GWAJE_CD = SJ.GWAJE_CD
 		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
@@ -336,13 +336,13 @@
 			and A.CHASU = #{s_hunryeonChasu}
 		</if>
 		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jungdaeGb)">
-			and A.JUNGDAE_CD = #{s_jungdaeGb}
+			and B.JUNGDAE_CD = #{s_jungdaeGb}
 		</if>
 		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
 			and B.GWAMOK_CD = #{g_gwamokCd}
 		</if>
 		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
-			and A.NYEONDO || A.GWAJEONG_GB || A.CHASU || A.JUNGDAE_CD <![CDATA[ <> ]]> #{g_year} || #{g_gwajeongGb} || #{g_chasu} || #{s_jungdaeGb}
+			and B.NYEONDO || B.GWAJEONG_GB || B.CHASU || B.JUNGDAE_CD <![CDATA[ <> ]]> #{g_year} || #{g_gwajeongGb} || #{g_chasu} || #{s_jungdaeGb}
 		</if>
 		and rownum &lt; 100
 		order by START_DT desc, A.NYEONDO, A.CHASU, GJ.GWAJE_NO, SJ.SEBU_GWAJE_NO
