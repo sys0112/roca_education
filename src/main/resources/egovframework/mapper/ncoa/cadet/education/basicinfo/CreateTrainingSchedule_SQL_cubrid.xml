@@ -99,7 +99,9 @@
 					CHONG_END_DT,
 					HAKNYEON,
 					W_DAEDAE_YN,
-					GISU
+					GISU,
+					FIRST_HAPGYEOK_DT,
+					FIRST_IPGYO_DT
 				)
 				values
 				(
@@ -127,7 +129,9 @@
 					replace(#{item.chongEndDt}, '-', ''),
 					#{item.haknyeon},
 					#{item.wDaedaeYn},
-					#{item.gisu}
+					#{item.gisu},
+				    replace(#{item.firstHapgyeokDt}, '-', ''),
+				    replace(#{item.firstIpgyoDt}, '-', '')
 				);
 			</if>
 			<if test='item.stat == "U"'>
@@ -152,6 +156,8 @@
 					, HAKNYEON = #{item.haknyeon}
 					, W_DAEDAE_YN = #{item.wDaedaeYn}
 					, GISU = #{item.gisu}
+					, FIRST_HAPGYEOK_DT = replace(#{item.firstHapgyeokDt}, '-', '')
+					, FIRST_IPGYO_DT = replace(#{item.firstIpgyoDt}, '-', '')
 				 where NYEONDO = #{item.nyeondo}
 				 and GWAJEONG_GB = #{item.gwajeongGb}
 				 and CHASU = #{item.chasu};
