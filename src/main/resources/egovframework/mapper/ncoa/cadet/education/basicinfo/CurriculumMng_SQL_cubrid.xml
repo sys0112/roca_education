@@ -32,7 +32,7 @@
 		delete from AA_GYOYUKGWAJEONG_M
 		 where GWAJEONG_GB = #{gwajeongGb}
 		 and GISU = #{gisu}
-		 and HUNRYEON_GWAJEONG = #{hunryeonGwajeong}
+		 and HUNRYEON_GWAJEONG = '0'
 		 and HUNRYEON_GB = #{hunryeonGb}
 		 and GWAMOK_CD = #{gwamokCd};
 		
@@ -63,17 +63,17 @@
 				)
 				values
 				(
-				    #{item.gwajeongGb}, #{item.gisu}, #{item.hunryeonGwajeong}, #{item.hunryeonGb}, #{item.gwamokCd},
+				    #{item.gwajeongGb}, #{item.gisu}, '0', #{item.hunryeonGb}, #{item.gwamokCd},
 				    #{item.updateId}, SYSTIMESTAMP, #{item.updatePg}, #{item.updateIp},
 				    #{item.inputId}, SYSTIMESTAMP,
 				    #{item.isuTime}, #{item.isuJeomsu}, #{item.bigo},
-				    (select decode(#{item.hunryeonGwajeong}, '10', 'G', '31', 'J', '32', 'Y') ||
+				    (select decode(#{item.hunryeonGwajeong}, '10', 'G', '31', 'J', '32', 'Y', 'Z') ||
 				    		LPAD(nvl(max(substr(COL_NM, 2, 2)), 0) + 1, 2, 0)
 				       from AA_GYOYUKGWAJEONG_M
 				      where 1 = 1
 				        and GWAJEONG_GB = #{item.gwajeongGb}
 				        and GISU = #{item.gisu}
-				        and HUNRYEON_GWAJEONG = #{item.hunryeonGwajeong})
+				        and HUNRYEON_GWAJEONG = '0')
 				);
 			</if>
 			<if test='item.stat == "U"'>
@@ -87,7 +87,7 @@
 				      ,UPDATE_IP = #{item.updateIp}
 				 where GWAJEONG_GB = #{item.gwajeongGb}
 				 and GISU = #{item.gisu}
-				 and HUNRYEON_GWAJEONG = #{item.hunryeonGwajeong}
+				 and HUNRYEON_GWAJEONG = '0'
 				 and HUNRYEON_GB = #{item.hunryeonGb}
 				 and GWAMOK_CD = #{item.gwamokCd};
 			</if>

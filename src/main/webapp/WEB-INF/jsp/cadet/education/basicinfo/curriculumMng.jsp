@@ -266,7 +266,7 @@ var cadetCurriculumMng = {
 		cadetCurriculumMng.columns01 = [
 		  	{id: "no"				,name: "No."		,field: "no"				,maxWidth:  60	,cssClass: "text-center",resizable: false	,sortable: false},
 		  	{id: "gwajeongGb"		,name: "*과정구분"		,field: "gwajeongGb"		,minWidth: 100	,cssClass: ""			,resizable: true	,sortable: false	,editor: SelectEditor			,formatter: SelectFormatter	,dataSource: cadetCurriculumMng.gwajeongGbList	},
-		  	{id: "hunryeonGb"		,name: "*훈련구분"		,field: "hunryeonGb"		,minWidth: 100	,cssClass: ""			,resizable: true	,sortable: false	,editor: SelectEditor			,formatter: SelectFormatter	,dataSource: cadetCurriculumMng.hunryeonGbList	},
+		  	{id: "hunryeonGb"		,name: "*교육대"		,field: "hunryeonGb"		,minWidth: 100	,cssClass: ""			,resizable: true	,sortable: false	,editor: SelectEditor			,formatter: SelectFormatter	,dataSource: cadetCurriculumMng.hunryeonGbList	},
 		  	{id: "gisu"				,name: "*기수"		,field: "gisu"				,minWidth:  80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Text	},
 		  	//{id: "hunryeonGwajeong"	,name: "*훈련과정"		,field: "hunryeonGwajeong"	,minWidth: 100	,cssClass: ""			,resizable: true	,sortable: false	,editor: SelectEditor			,formatter: SelectFormatter	,dataSource: cadetCurriculumMng.hunryeonGwajeongList	},
 		  	{id: "gwamokCd"			,name: "과목코드"		,field: "gwamokCd"			,minWidth: 	80	,cssClass: "text-center",resizable: false	,sortable: false	,editor: Slick.Editors.Text														,columnGroup: "과목"	,columnGroupText: "*과목코드 / 과목명"	,headerColspan: true	},
