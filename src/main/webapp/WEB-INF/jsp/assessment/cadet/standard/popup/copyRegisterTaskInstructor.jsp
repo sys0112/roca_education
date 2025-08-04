@@ -416,6 +416,7 @@ var copyRegisterTaskInstructorModal = {
 					s_year			: $("#copyRegisterTaskInstructorModal").find("#s_year").val(),
 					s_gwajeongGb	: $("#copyRegisterTaskInstructorModal").find("#s_gwajeongGb").val(),
 					s_hunryeonChasu	: $("#copyRegisterTaskInstructorModal").find("#s_hunryeonChasu").val(),
+					s_jungdaeGb		: $("#copyRegisterTaskInstructorModal").find("#s_jungdaeGb").val(),
 					g_year			: $("#copyRegisterTaskInstructorModal").find("#g_year").val(),
 					g_gwajeongGb	: $("#copyRegisterTaskInstructorModal").find("#g_gwajeongGb").val(),
 					g_chasu			: $("#copyRegisterTaskInstructorModal").find("#g_hunryeonChasu").val(),
