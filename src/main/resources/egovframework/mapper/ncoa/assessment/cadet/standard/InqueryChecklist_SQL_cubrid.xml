@@ -10,7 +10,8 @@
 			GG.GWAJEONG_GB,
 			GG.CHASU,
 			GG.GWAMOK_CD,
-			GM.GWAMOK_NM
+			GM.GWAMOK_NM,
+			GG.JUNGDAE_CD
 		from
 			AA_GAESEOLGWAMOK_M GG,
 			AA_GWAMOK_C GM
@@ -24,6 +25,9 @@
 		</if>
 		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
 			and GG.CHASU = #{s_hunryeonChasu}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jungdaeCd)">
+			and GG.JUNGDAE_CD = #{s_jungdaeCd}
 		</if>
 		    and nvl(GM.JEOMGEOM_YN, 'Y') = 'Y'
 		order by GM.GWAMOK_YUHYEONG, GM.GWAMOK_GB, GM.GWAMOK_NM
@@ -53,7 +57,8 @@
 			GAMJEOM_YN2,
 			PYEONGGA_NAEYONG,
 			PYEONGGA_GB,
-			GYOYUK_TIME
+			GYOYUK_TIME,
+			JUNGDAE_CD
 		from
 		((select
 			'1' as GB,
@@ -69,6 +74,7 @@
 			null as SEBU_GWAJE_NO,
 			GJ.BIGO,
 			GM.GWAMOK_NM,
+			GJ.JUNGDAE_CD,
 			'' as INPUT_METHOD,
 			'' as PYEONGGA_METHOD,
 			'' as PYEONGGA_METHOD_NM,
@@ -88,6 +94,7 @@
 			and GJ.GWAJEONG_GB = GG.GWAJEONG_GB
 			and GJ.CHASU = GG.CHASU
 			and GJ.GWAMOK_CD = GG.GWAMOK_CD
+			and GJ.JUNGDAE_CD = GG.JUNGDAE_CD
 			and GJ.GWAMOK_CD = GM.GWAMOK_CD)
 			union all
 		(select
@@ -104,6 +111,7 @@
 			Replace(SG.SEBU_GWAJE_NO, '-', '') as SEBU_GWAJE_NO,
 			GJ.BIGO,
 			GM.GWAMOK_NM,
+			GJ.JUNGDAE_CD,
 			INPUT_METHOD,
 			PYEONGGA_METHOD,
 			(select CODE_NM from CS_COMMON_C where DAE_CD = 'AA020' and SO_CD = PYEONGGA_METHOD) as PYEONGGA_METHOD_NM,
@@ -174,12 +182,14 @@
 			and GJ.GWAJEONG_GB = GG.GWAJEONG_GB
 			and GJ.CHASU = GG.CHASU
 			and GJ.GWAMOK_CD = GG.GWAMOK_CD
+			and GJ.JUNGDAE_CD = GG.JUNGDAE_CD
 			and GJ.GWAMOK_CD = GM.GWAMOK_CD)) AA
 		where 1=1
 		and NYEONDO = #{nyeondo}
 		and GWAJEONG_GB = #{gwajeongGb}
 		and CHASU = #{chasu}
 		and GWAMOK_CD = #{gwamokCd}
+		and JUNGDAE_CD = #{jungdaeCd}
 		order by NYEONDO, GWAJEONG_GB, CHASU, GWAMOK_CD, GWAJE_NO, SEBU_GWAJE_NO
 	</select>
 

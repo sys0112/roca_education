@@ -41,6 +41,12 @@
 					<select class="form-select form-select-sm" name="s_hunryeonChasu" id="s_hunryeonChasu" title="기수 선택"></select>
 				</div>
 				<div class="col-sm-auto">
+					<select class="form-select form-select-sm" name="s_hunryeonGb" id="s_hunryeonGb" title="교육대 선택"></select>
+				</div>
+				<div class="col-sm-auto">
+					<select class="form-select form-select-sm" name="s_jungdaeCd" id="s_jungdaeCd" title="중대 선택"></select>
+				</div>
+				<div class="col-sm-auto">
 					<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnSelect01"><i class="bx bx-search"></i>조회</button>									
 					<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnExcel01"><i class="bx bx-spreadsheet"></i>엑셀</button>									
 				</div>
@@ -185,6 +191,12 @@ $(document).ready(function() {
 			});
     	}
 	});
+	// 교육대
+    $('#assessmentInqueryChecklist').find('#s_hunryeonGb').setCommonCodeList({
+	     daeCd       : 'EE020'
+	    ,sayongYn	 : 'Y'
+	    ,optionLabel : "교육대 선택"
+	});
 
 	//---------------------------------------------------
 	// Form select 설정
@@ -246,6 +258,16 @@ $(document).ready(function() {
 	        ,labelField  : 'gisu'
 	        ,s_year      : $('#assessmentInqueryChecklist').find("#s_year").val()
 	        ,s_gwajeongGb: $('#assessmentInqueryChecklist').find("#s_gwajeongGb").val()
+		});
+	});
+ 	// 검색조건: 교육대 변경
+    $('#assessmentInqueryChecklist').find("#s_hunryeonGb").on("change", function(e) {
+		// 중대 select 설정
+	    $('#assessmentInqueryChecklist').find('#s_jungdaeCd').setCommonCodeList({
+	    	 daeCd       : 'EE160'
+	    	,sayongYn	 : 'Y'
+	        ,item01      : $('#assessmentInqueryChecklist').find("#s_hunryeonGb").val()
+	        ,optionLabel : "중대 선택"
 		});
 	});
 
@@ -523,12 +545,30 @@ var assessmentInqueryChecklist = {
 	// 리스트 조회
 	//---------------------------------------------------
 	selectList01 : function() {
+		// 교육대 확인
+		if ($("#assessmentInqueryChecklist").find("#s_hunryeonGb").val() ==  "") {
+			warningModal.show("확인", "교육대를 선택해 주십시오.");
+			$("#warningModal").find(".confirm").off("click").on("click", function() {
+				$('#assessmentInqueryChecklist').find('#s_hunryeonGb').focus();
+			});
+			return;
+		}
+		// 중대 확인
+		if ($("#assessmentInqueryChecklist").find("#s_jungdaeCd").val() ==  "") {
+			warningModal.show("확인", "중대를 선택해 주십시오.");
+			$("#warningModal").find(".confirm").off("click").on("click", function() {
+				$('#assessmentInqueryChecklist').find('#s_jungdaeCd').focus();
+			});
+			return;
+		}
+
 		var ajaxOption = {
 				url : contextRoot + "/assessment/cadet/standard/inqueryChecklist/selectSubjectList.do",
 				data : {
 					s_year			: $('#assessmentInqueryChecklist').find("#s_year").val(),
 					s_gwajeongGb	: $('#assessmentInqueryChecklist').find("#s_gwajeongGb").val(),
 					s_hunryeonChasu	: $('#assessmentInqueryChecklist').find("#s_hunryeonChasu").val(),
+					s_jungdaeCd		: $('#assessmentInqueryChecklist').find("#s_jungdaeCd").val(),
 				},
 				success : assessmentInqueryChecklist.selectListCallback01
 			};
