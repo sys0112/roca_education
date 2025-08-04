@@ -17,7 +17,8 @@
 			GJ.BAEJEOM,
 			GJ.BIGO,
 			GM.GWAMOK_NM,
-			GG.PANJEONG_METHOD
+			GG.PANJEONG_METHOD,
+			GJ.JUNGDAE_CD
 		from
 			AA_GWAJE_M GJ,
 			AA_GAESEOLGWAMOK_M GG,
@@ -26,6 +27,7 @@
 			and GJ.NYEONDO = GG.NYEONDO
 			and GJ.GWAJEONG_GB = GG.GWAJEONG_GB
 			and GJ.CHASU = GG.CHASU
+			and GJ.JUNGDAE_CD = GG.JUNGDAE_CD
 			and GJ.GWAMOK_CD = GG.GWAMOK_CD
 			and GJ.GWAMOK_CD = GM.GWAMOK_CD
 		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_year)">
@@ -36,6 +38,9 @@
 		</if>
 		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_hunryeonChasu)">
 			and GJ.CHASU = #{s_hunryeonChasu}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jungdaeCd)">
+			and GJ.JUNGDAE_CD = #{s_jungdaeCd}
 		</if>
 			and nvl(GM.JEOMGEOM_YN, 'Y') = 'Y'
 			and ((#{adminYn} = 'Y' and 1 = 1)
@@ -50,8 +55,9 @@
 							   and Z.GWAJEONG_GB = GG.GWAJEONG_GB
 							   and Z.CHASU = GG.CHASU
 							   and Z.GWAMOK_CD = GG.GWAMOK_CD
+							   and Z.JUNGDAE_CD = GG.JUNGDAE_CD
 							   and Z.USER_ID = #{userId})))
-		order by GM.GWAMOK_YUHYEONG, GM.GWAMOK_GB, GM.GWAMOK_NM, GJ.GWAJE_NO
+		order by GM.GWAMOK_YUHYEONG, GM.GWAMOK_GB, GM.GWAMOK_NM, GJ.GWAJE_NO, GJ.JUNGDAE_CD
 	</select>
 	
 	<!-- 세부과제 리스트 가져오기 -->
@@ -80,7 +86,8 @@
 			PYEONGGA_NAEYONG2,
 			BIGO,
 			GAMJEOM_TYPE,
-			GAMJEOM_JEOMSU as GAMJEOM_JEOMSU
+			GAMJEOM_JEOMSU as GAMJEOM_JEOMSU,
+			JUNGDAE_CD
 		from
 			AA_SEBUGWAJE_M SG
 		where 1=1
@@ -89,6 +96,7 @@
 		and CHASU = #{chasu}
 		and GWAMOK_CD = #{gwamokCd}
 		and GWAJE_CD = #{gwajeCd}
+		and JUNGDAE_CD = #{jungdaeCd}
 	</select>
 
 	<!-- 평가등급 및 기준범위 리스트 가져오기 -->
@@ -106,6 +114,7 @@
 		      ,INWON_BIYUL
 		      ,GIJUN_UP
 		      ,GIJUN_DOWN
+		      ,JUNGDAE_CD
 		  from AA_SEBUGWAJE_RANK_M
 		 where 1 = 1
 		   and NYEONDO = #{nyeondo}
@@ -114,6 +123,7 @@
 		   and GWAMOK_CD = #{gwamokCd}
 		   and GWAJE_CD = #{gwajeCd}
 		   and SEBU_GWAJE_CD = #{sebuGwajeCd}
+		   and JUNGDAE_CD = #{jungdaeCd}
 		order by RANK_CD
 	</select>
 	
@@ -126,7 +136,8 @@
 		   and CHASU = #{chasu}
 		   and GWAMOK_CD = #{gwamokCd}
 		   and GWAJE_CD = #{gwajeCd}
-		   and SEBU_GWAJE_CD = #{sebuGwajeCd};
+		   and SEBU_GWAJE_CD = #{sebuGwajeCd}
+		   and JUNGDAE_CD = #{jungdaeCd};
 		   
 		/* 세부과제 삭제 */
 		delete from AA_SEBUGWAJE_M
@@ -135,7 +146,8 @@
 		   and CHASU = #{chasu}
 		   and GWAMOK_CD = #{gwamokCd}
 		   and GWAJE_CD = #{gwajeCd}
-		   and SEBU_GWAJE_CD = #{sebuGwajeCd};
+		   and SEBU_GWAJE_CD = #{sebuGwajeCd}
+		   and JUNGDAE_CD = #{jungdaeCd};
 		   
 		delete from AA_GWAJE_GYOGWAN_M
 		 where NYEONDO = #{nyeondo}
@@ -143,7 +155,8 @@
 		   and CHASU = #{chasu}
 		   and GWAMOK_CD = #{gwamokCd}
 		   and GWAJE_CD = #{gwajeCd}
-		   and SEBU_GWAJE_CD = #{sebuGwajeCd};
+		   and SEBU_GWAJE_CD = #{sebuGwajeCd}
+		   and JUNGDAE_CD = #{jungdaeCd};
 		   
 		/* 배점 반영 */
 		update AA_GWAJE_M A
@@ -154,13 +167,15 @@
 		              and Z.GWAJEONG_GB = A.GWAJEONG_GB
 		              and Z.CHASU = A.CHASU
 		              and Z.GWAMOK_CD = A.GWAMOK_CD
-		              and Z.GWAJE_CD = A.GWAJE_CD)
+		              and Z.GWAJE_CD = A.GWAJE_CD
+		              and z.JUNGDAE_CD = A.JUNGDAE_CD)
 		 where 1 = 1
 		   and NYEONDO = #{nyeondo}
 		   and GWAJEONG_GB = #{gwajeongGb}
 		   and CHASU = #{chasu}
 		   and GWAMOK_CD = #{gwamokCd}
-		   and GWAJE_CD = #{gwajeCd};
+		   and GWAJE_CD = #{gwajeCd}
+		   and JUNGDAE_CD = #{jungdaeCd};
 	</delete>	
 
 	<!-- 세부과제 저장 -->
@@ -172,7 +187,8 @@
 		       and GWAJEONG_GB = #{gwajeongGb}
 		       and CHASU = #{chasu}
 		       and GWAMOK_CD = #{gwamokCd}
-		       and GWAJE_CD = #{gwajeCd};
+		       and GWAJE_CD = #{gwajeCd}
+		       and JUNGDAE_CD = #{jungdaeCd};
 		</selectKey>
 		
 		<if test='stat == "C"'>
@@ -191,7 +207,8 @@
 			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(gamjeomType)">
 				GAMJEOM_TYPE,
 			</if>
-				GAMJEOM_JEOMSU, BIGO
+				GAMJEOM_JEOMSU, BIGO,
+				JUNGDAE_CD
 			)
 			values
 			(
@@ -207,7 +224,8 @@
 			<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(gamjeomType)">
 			    #{gamjeomType}, 
 			</if>
-			    #{gamjeomJeomsu}, #{bigo}
+			    #{gamjeomJeomsu}, #{bigo},
+			    #{jungdaeCd}
 			);
 		</if>
 		<if test='stat == "U"'>
@@ -238,7 +256,8 @@
 			   and CHASU = #{chasu}
 			   and GWAMOK_CD = #{gwamokCd}
 			   and GWAJE_CD = #{gwajeCd}
-			   and SEBU_GWAJE_CD = #{sebuGwajeCd};
+			   and SEBU_GWAJE_CD = #{sebuGwajeCd}
+			   and JUNGDAE_CD = #{jungdaeCd};
 		</if>
 		
 		/* 배점 업데이트 */
@@ -249,13 +268,15 @@
 		   				     and Z.GWAJEONG_GB = A.GWAJEONG_GB
 		   				     and Z.CHASU = A.CHASU
 		   				     and Z.GWAMOK_CD = A.GWAMOK_CD
-		   				     and Z.GWAJE_CD = A.GWAJE_CD)
+		   				     and Z.GWAJE_CD = A.GWAJE_CD
+		   				     and Z.JUNGDAE_CD = A.JUNGDAE_CD)
 		 where 1=1
 		   and NYEONDO = #{nyeondo}
 		   and GWAJEONG_GB = #{gwajeongGb}
 		   and CHASU = #{chasu}
 		   and GWAMOK_CD = #{gwamokCd}
-		   and GWAJE_CD = #{gwajeCd};
+		   and GWAJE_CD = #{gwajeCd}
+		   and JUNGDAE_CD = #{jungdaeCd};
 
 		<foreach collection="dataList" item="item" index="index" separator=" ">
 			<if test='item.stat == "C"'>
@@ -268,7 +289,8 @@
 					UPDATE_ID, UPDATE_DT, UPDATE_PG, UPDATE_IP,
 					INPUT_ID, INPUT_DT,
 					RANK_NM, RANK_NAEYONG, BAEJEOM_BIYUL,
-					INWON_BIYUL, GIJUN_UP, GIJUN_DOWN
+					INWON_BIYUL, GIJUN_UP, GIJUN_DOWN,
+					JUNGDAE_CD
 				)
 				values
 				(
@@ -299,7 +321,8 @@
 				    #{item.updateId}, SYSTIMESTAMP, #{item.updatePg}, #{item.updateIp},
 				    #{inputId}, SYSTIMESTAMP,
 				    #{item.rankNm}, #{item.rankNaeyong}, #{item.baejeomBiyul},
-				    #{item.inwonBiyul}, #{item.gijunUp}, #{item.gijunDown}
+				    #{item.inwonBiyul}, #{item.gijunUp}, #{item.gijunDown},
+				    #{item.jungdaeCd}
 				);
 			</if>
 			<if test='item.stat == "U"'>
@@ -326,7 +349,8 @@
 				<if test='stat == "U"'>
 				   and SEBU_GWAJE_CD = #{sebuGwajeCd}
 				</if>
-				   and RANK_CD = #{item.rankCd};
+				   and RANK_CD = #{item.rankCd}
+				   and JUNGDAE_CD = #{jungdaeCd};
 			</if>
 		</foreach>
 	</update>	
@@ -341,5 +365,6 @@
 		   and GWAJE_CD = #{gwajeCd}
 		   and SEBU_GWAJE_CD = #{sebuGwajeCd}
 		   and RANK_CD = #{rankCd}
+		   and JUNGDAE_CD = #{jungdaeCd}
 	</delete>
 </mapper>

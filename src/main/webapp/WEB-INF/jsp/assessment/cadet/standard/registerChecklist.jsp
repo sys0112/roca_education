@@ -41,6 +41,12 @@
 					<select class="form-select form-select-sm" name="s_hunryeonChasu" id="s_hunryeonChasu" title="기수 선택"></select>
 				</div>
 				<div class="col-sm-auto">
+					<select class="form-select form-select-sm" name="s_hunryeonGb" id="s_hunryeonGb" title="교육대 선택"></select>
+				</div>
+				<div class="col-sm-auto">
+					<select class="form-select form-select-sm" name="s_jungdaeCd" id="s_jungdaeCd" title="중대 선택"></select>
+				</div>
+				<div class="col-sm-auto">
 					<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnSelect01"><i class="bx bx-search"></i>조회</button>									
 					<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnExcel01"><i class="bx bx-spreadsheet"></i>엑셀</button>									
 				</div>
@@ -103,12 +109,7 @@
 							<input type="hidden" name="chasu" id="chasu" />
 							<input type="hidden" name="gwamokCd" id="gwamokCd" />
 							<input type="hidden" name="gwajeCd" id="gwajeCd" />
-							<input type="hidden" name="" id="" />
-							<input type="hidden" name="" id="" />
-							<input type="hidden" name="" id="" />
-							<input type="hidden" name="" id="" />
-							<input type="hidden" name="" id="" />
-							<input type="hidden" name="" id="" />
+							<input type="hidden" name="jungdaeCd" id="jungdaeCd" />
 							<table class="table table-bordered border-secondary-subtle text-center align-middle">
 								<tr>
 									<td class="table-primary">세부과제코드</td>
@@ -256,6 +257,12 @@ $(document).ready(function() {
 			});
     	}
 	});
+	// 교육대
+    $('#assessmentRegisterChecklist').find('#s_hunryeonGb').setCommonCodeList({
+	     daeCd       : 'EE020'
+	    ,sayongYn	 : 'Y'
+	    ,optionLabel : "교육대 선택"
+	});
 
 	//---------------------------------------------------
 	// Form select 설정
@@ -304,6 +311,16 @@ $(document).ready(function() {
 	        ,labelField  : 'gisu'
 	        ,s_year      : $('#assessmentRegisterChecklist').find("#s_year").val()
 	        ,s_gwajeongGb: $('#assessmentRegisterChecklist').find("#s_gwajeongGb").val()
+		});
+	});
+ 	// 검색조건: 교육대 변경
+    $('#assessmentRegisterChecklist').find("#s_hunryeonGb").on("change", function(e) {
+		// 중대 select 설정
+	    $('#assessmentRegisterChecklist').find('#s_jungdaeCd').setCommonCodeList({
+	    	 daeCd       : 'EE160'
+	    	,sayongYn	 : 'Y'
+	        ,item01      : $('#assessmentRegisterChecklist').find("#s_hunryeonGb").val()
+	        ,optionLabel : "중대 선택"
 		});
 	});
 
@@ -810,12 +827,31 @@ var assessmentRegisterChecklist = {
 	// 리스트 조회
 	//---------------------------------------------------
 	selectList01 : function() {
+		// 교육대 확인
+		if ($("#assessmentRegisterChecklist").find("#s_hunryeonGb").val() ==  "") {
+			warningModal.show("확인", "교육대를 선택해 주십시오.");
+			$("#warningModal").find(".confirm").off("click").on("click", function() {
+				$('#assessmentRegisterChecklist').find('#s_hunryeonGb').focus();
+			});
+			return;
+		}
+		// 중대 확인
+		if ($("#assessmentRegisterChecklist").find("#s_jungdaeCd").val() ==  "") {
+			warningModal.show("확인", "중대를 선택해 주십시오.");
+			$("#warningModal").find(".confirm").off("click").on("click", function() {
+				$('#assessmentRegisterChecklist').find('#s_jungdaeCd').focus();
+			});
+			return;
+		}
+		
 		var ajaxOption = {
 				url : contextRoot + "/assessment/cadet/standard/registerChecklist/selectSubjectList.do",
 				data : {
 					s_year			: $('#assessmentRegisterChecklist').find("#s_year").val(),
 					s_gwajeongGb	: $('#assessmentRegisterChecklist').find("#s_gwajeongGb").val(),
 					s_hunryeonChasu	: $('#assessmentRegisterChecklist').find("#s_hunryeonChasu").val(),
+					s_hunryeonGb	: $('#assessmentRegisterChecklist').find("#s_hunryeonGb").val(),
+					s_jungdaeCd		: $('#assessmentRegisterChecklist').find("#s_jungdaeCd").val(),
 					adminYn			: "${LoginUserVO.assessmentAdminYn}",
 					userId			: "${LoginUserVO.userId}",
 				},
@@ -946,16 +982,17 @@ var assessmentRegisterChecklist = {
 		// 그리드01 현재 Row
 		var activeRow01 = assessmentRegisterChecklist.grid01.activeRow;
 		var item = {
-				stat		: "C",
-				id			: "id_" + (new Date()).getTime(),
-				nyeondo		: assessmentRegisterChecklist.grid01.data.items[activeRow01].nyeondo,		// 연도
-				gwajeongGb	: assessmentRegisterChecklist.grid01.data.items[activeRow01].gwajeongGb,	// 과정구분
-				chasu		: assessmentRegisterChecklist.grid01.data.items[activeRow01].chasu,			// 차수
-				gwamokCd	: assessmentRegisterChecklist.grid01.data.items[activeRow01].gwamokCd,		// 과목코드
-				gwajeCd		: assessmentRegisterChecklist.grid01.data.items[activeRow01].gwajeCd,		// 과제코드
-				sebuGwajeCd	: "자동생성",																	// 세부과제코드
-				gamjeomYn	: "N",																		// 가감점사용
-				};
+			stat		: "C",
+			id			: "id_" + (new Date()).getTime(),
+			nyeondo		: assessmentRegisterChecklist.grid01.data.items[activeRow01].nyeondo,		// 연도
+			gwajeongGb	: assessmentRegisterChecklist.grid01.data.items[activeRow01].gwajeongGb,	// 과정구분
+			chasu		: assessmentRegisterChecklist.grid01.data.items[activeRow01].chasu,			// 차수
+			gwamokCd	: assessmentRegisterChecklist.grid01.data.items[activeRow01].gwamokCd,		// 과목코드
+			gwajeCd		: assessmentRegisterChecklist.grid01.data.items[activeRow01].gwajeCd,		// 과제코드
+			sebuGwajeCd	: "자동생성",																	// 세부과제코드
+			gamjeomYn	: "N",																		// 가감점사용
+			jungdaeCd		: assessmentRegisterChecklist.grid01.data.items[activeRow01].jungdaeCd,		// 중대코드
+		};
 		assessmentRegisterChecklist.dataView02.beginUpdate();
 		assessmentRegisterChecklist.dataView02.addItem(item);
 		assessmentRegisterChecklist.dataView02.endUpdate();
@@ -990,16 +1027,17 @@ var assessmentRegisterChecklist = {
 		// 그리드01 현재 Row
 		var activeRow01 = assessmentRegisterChecklist.grid01.activeRow;
 		var item = {
-				stat			: "C",
-				id				: "id_" + (new Date()).getTime(),
-				nyeondo			: assessmentRegisterChecklist.grid01.data.items[activeRow01].nyeondo,		// 연도
-				gwajeongGb		: assessmentRegisterChecklist.grid01.data.items[activeRow01].gwajeongGb,	// 과정구분
-				chasu			: assessmentRegisterChecklist.grid01.data.items[activeRow01].chasu,			// 차수
-				gwamokCd		: assessmentRegisterChecklist.grid01.data.items[activeRow01].gwamokCd,		// 과목코드
-				gwajeCd			: assessmentRegisterChecklist.grid01.data.items[activeRow01].gwajeCd,		// 과제코드
-				rankCd			: "자동생성",																	// 등급코드
-				panjeongMethod	: assessmentRegisterChecklist.grid01.data.items[activeRow01].panjeongMethod,// 판정방법
-				};
+			stat			: "C",
+			id				: "id_" + (new Date()).getTime(),
+			nyeondo			: assessmentRegisterChecklist.grid01.data.items[activeRow01].nyeondo,		// 연도
+			gwajeongGb		: assessmentRegisterChecklist.grid01.data.items[activeRow01].gwajeongGb,	// 과정구분
+			chasu			: assessmentRegisterChecklist.grid01.data.items[activeRow01].chasu,			// 차수
+			gwamokCd		: assessmentRegisterChecklist.grid01.data.items[activeRow01].gwamokCd,		// 과목코드
+			gwajeCd			: assessmentRegisterChecklist.grid01.data.items[activeRow01].gwajeCd,		// 과제코드
+			rankCd			: "자동생성",																	// 등급코드
+			panjeongMethod	: assessmentRegisterChecklist.grid01.data.items[activeRow01].panjeongMethod,// 판정방법
+			jungdaeCd		: assessmentRegisterChecklist.grid01.data.items[activeRow01].jungdaeCd,		// 중대코드
+		};
 		assessmentRegisterChecklist.dataView03.beginUpdate();
 		assessmentRegisterChecklist.dataView03.addItem(item);
 		assessmentRegisterChecklist.dataView03.endUpdate();
