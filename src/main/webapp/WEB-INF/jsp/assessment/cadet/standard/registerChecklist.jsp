@@ -189,7 +189,7 @@
 									</td>
 								</tr>
 								<tr>
-									<td class="table-primary">평가기준<br/>(사관후보생<br/>공개용)</td>
+									<td class="table-primary">평가기준<br/>(부사관후보생<br/>공개용)</td>
 									<td colspan="7">
 										<textarea class="form-control form-control-sm" name="pyeonggaNaeyong2" id="pyeonggaNaeyong2" rows="2" onChange="assessmentRegisterChecklist.detailFormChange(this);"></textarea>
 									</td>
