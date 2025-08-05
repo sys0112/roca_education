@@ -159,7 +159,7 @@ public class EnrollCourseService {
 			XSSFWorkbook workbook = new XSSFWorkbook(opcPackage);
 			XSSFSheet worksheet = workbook.getSheetAt(0);
 			
-			for (int i=1; i<worksheet.getPhysicalNumberOfRows(); i++) {
+			for (int i=3; i<worksheet.getPhysicalNumberOfRows(); i++) {
 				XSSFRow row = worksheet.getRow(i);
 				EgovMap rowData = new EgovMap();
 				

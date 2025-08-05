@@ -13,6 +13,7 @@
 			(select CODE_NM from CS_COMMON_C where DAE_CD = 'EE040' and so_cd = JO_GB) as JO_GB_NM,
 			HUNRYEON_GWAJEONG,
 			(select CODE_NM from CS_COMMON_C where DAE_CD = 'EE010' and ITEM02 = 'Y' and so_cd = HUNRYEON_GWAJEONG) as HUNRYEON_GWAJEONG_NM,
+			(select CODE_NM from CS_COMMON_C where DAE_CD = 'EE020' and so_cd = HUNRYEON_GB) as HUNRYEON_GB_NM,
 			HUNRYEON_GB,
 			HUNRYEON_NM,
 			to_char(to_date(decode(START_DT, '00000000', null, '', null, START_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as START_DT,
@@ -87,6 +88,7 @@
 				, A.BISANG_TEL
 				, A.TEL
 				, A.GUN_GASAN_SUHYE_GIGAN
+				, A.HAKBEON
 		from AA_HUNRYEON_DAESANGJA_M A
 		where 1=1
 		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(nyeondo)">
@@ -97,6 +99,15 @@
 		</if>
 		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(chasu)">
 		and A.CHASU = #{chasu}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jungdaeCd)">
+		and A.JUNGDAE = #{s_jungdaeCd}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_sodaeCd)">
+		and A.SODAE = #{s_sodaeCd}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_name)">
+		and A.KNAME = #{s_name}
 		</if>
 	</select>
 	
@@ -172,6 +183,9 @@
 			 and GWAJEONG_GB = #{item.gwajeongGb}
 			 and CHASU = #{item.chasu}
 			 and YEONBEON = #{item.yeonbeon};
+			 
+			/* 사용자 테이블 해당인원 삭제 */
+			
 		</foreach>
 	</delete>	
 
@@ -197,7 +211,8 @@
 				    JEONYEOK_DT,
 				    GOGYO_NM, GOGYO_HAKGWA_NM, DAEHAK_NM, DAEHAK_HAKGWA_NM, LAST_HAKRYEOK,
 				    JAGYEOK_NM, BANK_NM, GYEJWA_NO, JIBEON_JUSO, POST_NO,
-				    JUSO1, JUSO2, BISANG_TEL, TEL, GUN_GASAN_SUHYE_GIGAN
+				    JUSO1, JUSO2, BISANG_TEL, TEL, GUN_GASAN_SUHYE_GIGAN,
+				    HAKBEON
 				)
 				values
 				(
@@ -217,8 +232,12 @@
 				    replace(#{item.jeonyeokDt}, '-', ''), 
 				    #{item.gogyoNm}, #{item.gogyoHakgwaNm}, #{item.daehakNm}, #{item.daehakHakgwaNm}, #{item.lastHakryeok}, 
 				    #{item.jagyeokNm}, #{item.bankNm}, replace(#{item.gyejwaNo}, '-', ''), #{item.jibeonJuso}, replace(#{item.postNo}, '-', ''), 
-				    #{item.juso1}, #{item.juso2}, replace(#{item.bisangTel}, '-', ''), replace(#{item.tel}, '-', ''), #{item.gunGasanSuhyeGigan}
+				    #{item.juso1}, #{item.juso2}, replace(#{item.bisangTel}, '-', ''), replace(#{item.tel}, '-', ''), #{item.gunGasanSuhyeGigan},
+    			    RIGHT(#{item.nyeondo}, 2)||SUBSTRING_INDEX(#{item.seonbalGisu}, '-', 1)||LPAD(SUBSTR(#{item.seonbalGisu}, INSTR(#{item.seonbalGisu},'-')+1), 2, '0')||LPAD(#{item.jungdae}, 2, '0')||LPAD(#{item.gyobeon}, 3, '0')
 				);
+				
+				/* 사용자 테이블에 추가 */
+				
 			</if>
 			<if test='item.stat == "U"'>
 				update AA_HUNRYEON_DAESANGJA_M
@@ -272,10 +291,14 @@
 				      ,BISANG_TEL = replace(#{item.bisangTel}, '-', '')
 				      ,TEL = replace(#{item.tel}, '-', '')
 				      ,GUN_GASAN_SUHYE_GIGAN = #{item.gunGasanSuhyeGigan}
+				      ,HAKBEON = RIGHT(#{item.nyeondo}, 2)||SUBSTRING_INDEX(#{item.seonbalGisu}, '-', 1)||LPAD(SUBSTR(#{item.seonbalGisu}, INSTR(#{item.seonbalGisu},'-')+1), 2, '0')||LPAD(#{item.jungdae}, 2, '0')||LPAD(#{item.gyobeon}, 3, '0')
 				 where NYEONDO = #{item.nyeondo}
 				 and GWAJEONG_GB = #{item.gwajeongGb}
 				 and CHASU = #{item.chasu}
 				 and YEONBEON = #{item.yeonbeon};
+				 
+				 /* 사용자 테이블에서 해당인원 업데이트 */
+				 
 			</if>
 		</foreach>
 	</update>	
@@ -301,13 +324,14 @@
 			    JEONYEOK_DT,
 			    GOGYO_NM, GOGYO_HAKGWA_NM, DAEHAK_NM, DAEHAK_HAKGWA_NM, LAST_HAKRYEOK,
 			    JAGYEOK_NM, BANK_NM, GYEJWA_NO, JIBEON_JUSO, POST_NO,
-			    JUSO1, JUSO2, BISANG_TEL, TEL, GUN_GASAN_SUHYE_GIGAN
+			    JUSO1, JUSO2, BISANG_TEL, TEL, GUN_GASAN_SUHYE_GIGAN,
+			    HAKBEON
 			)
 			values
 			(
 			    #{nyeondo}, #{gwajeongGb}, #{chasu}, #{item.yeonbeon},
-			    #{item.updateId}, SYSTIMESTAMP, #{item.updatePg}, #{item.updateIp},
-			    #{item.inputId}, SYSTIMESTAMP,
+			    #{updateId}, SYSTIMESTAMP, #{updatePg}, #{updateIp},
+			    #{inputId}, SYSTIMESTAMP,
 			    #{item.buyeoGunbeon}, #{item.imgwanGb}, #{item.seonbalGisu}, #{item.suheomNo}, #{item.gwonyeokNm},
 			    #{item.mojipBudae}, #{item.kname}, #{item.sexCd}, #{item.cname}, 
 			    CRYPTO_ENC('pattern7', Replace(#{item.juminNo},'-'), ''),
@@ -321,8 +345,12 @@
 			    replace(#{item.jeonyeokDt}, '-', ''), 
 			    #{item.gogyoNm}, #{item.gogyoHakgwaNm}, #{item.daehakNm}, #{item.daehakHakgwaNm}, #{item.lastHakryeok}, 
 			    #{item.jagyeokNm}, #{item.bankNm}, replace(#{item.gyejwaNo}, '-', ''), #{item.jibeonJuso}, replace(#{item.postNo}, '-', ''), 
-			    #{item.juso1}, #{item.juso2}, replace(#{item.bisangTel}, '-', ''), replace(#{item.tel}, '-', ''), #{item.gunGasanSuhyeGigan}
+			    #{item.juso1}, #{item.juso2}, replace(#{item.bisangTel}, '-', ''), replace(#{item.tel}, '-', ''), #{item.gunGasanSuhyeGigan},
+			    RIGHT(#{nyeondo}, 2)||SUBSTRING_INDEX(#{item.seonbalGisu}, '-', 1)||LPAD(SUBSTR(#{item.seonbalGisu}, INSTR(#{item.seonbalGisu},'-')+1), 2, '0')||LPAD(#{item.jungdae}, 2, '0')||LPAD(#{item.gyobeon}, 3, '0')
 			);
+			
+			/* 사용자 테이블에 추가 */
+			
 		</foreach>
 	</update>
 
