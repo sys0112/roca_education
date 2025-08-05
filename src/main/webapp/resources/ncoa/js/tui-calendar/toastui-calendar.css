@@ -649,7 +649,7 @@
 
 .toastui-calendar-see-more-container {
   display: block;
-  position: absolute;
+  position: fixed;
   z-index: 1;
 }
 

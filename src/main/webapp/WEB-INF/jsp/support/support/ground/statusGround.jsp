@@ -10,6 +10,39 @@
 	<fmt:formatDate value="${now}" pattern="yyyy-MM-dd"/>
 </c:set>
 
+<style>
+.checkbox-1  input {accent-color: #00FFFF;}
+.checkbox-2  input {accent-color: #FF8C00;}
+.checkbox-3  input {accent-color: #0000FF;}
+.checkbox-4  input {accent-color: #F5F5DC;}
+.checkbox-5  input {accent-color: #7FFF00;}
+.checkbox-6  input {accent-color: #FF7F50;}
+.checkbox-7  input {accent-color: #6495ED;}
+.checkbox-8  input {accent-color: #FFF8DC;}
+.checkbox-9  input {accent-color: #66CDAA;}
+.checkbox-10 input {accent-color: #9932CC;}
+.checkbox-11 input {accent-color: #E9967A;}
+.checkbox-12 input {accent-color: #8FBC8F;}
+.checkbox-13 input {accent-color: #00CED1;}
+.checkbox-14 input {accent-color: #FF1493;}
+.checkbox-15 input {accent-color: #00BFFF;}
+.checkbox-16 input {accent-color: #FFFAF0;}
+.checkbox-17 input {accent-color: #DCDCDC;}
+.checkbox-18 input {accent-color: #FFD700;}
+.checkbox-19 input {accent-color: #ADFF2F;}
+.checkbox-20 input {accent-color: #F0FFF0;}
+.checkbox-21 input {accent-color: #FF69B4;}
+.checkbox-22 input {accent-color: #F0E68C;}
+.checkbox-23 input {accent-color: #FFF0F5;}
+.checkbox-24 input {accent-color: #E6E6FA;}
+.checkbox-25 input {accent-color: #7CFC00;}
+.checkbox-26 input {accent-color: #FFFACD;}
+.checkbox-27 input {accent-color: #90EE90;}
+.checkbox-28 input {accent-color: #87CEFA;}
+.checkbox-29 input {accent-color: #FF00FF;}
+.checkbox-30 input {accent-color: #EE82EE;}
+</style>
+
 <!-- 훈련장 사용신청 모달(신청현황 상세보기용) -->
 <jsp:include page="./popup/writeApplyGroundPopup2.jsp" />
 
@@ -33,38 +66,50 @@
 	<!-- 달력 영역 -->
 	<div class="card mb-1">
 		<div class="card-body" style="padding: 8px;">
-			<div class="row align-items-center mt-2 mb-2">
-				<div class="col-sm-auto">
-					<select class="form-select form-select-sm" name="s_gubun" id="s_gubun">
-						<option value="month">월간</option>
-						<option value="week">주간</option>
-						<!-- <option value="day">Daily</option> -->
-					</select>
+			<div class="row">
+				<div class="col-sm-2">
+					<div class="card align-ite" style="padding: 8px;" id="groundList">
+						<div class="text-start checkbox-1">
+							<input type="checkbox" id="cb-1" value="" checked onClick="return false;">
+							<label for="cb-1">각개전투훈련장1</label>
+						</div>
+					</div>
 				</div>
-				<div class="col-sm-auto">
-					<button class="button is-rounded today noprint">Today</button>
-					<button class="button is-rounded prev noprint">
-						<img alt="prev" src="${contextRoot}/resources/ncoa/images/tui-calendar/ic-arrow-line-left.png" srcset="
-								${contextRoot}/resources/ncoa/images/tui-calendar/ic-arrow-line-left@2x.png 2x,
-								${contextRoot}/resources/ncoa/images/tui-calendar/ic-arrow-line-left@3x.png 3x">
-					</button>
-					<button class="button is-rounded next noprint">
-						<img alt="prev" src="${contextRoot}/resources/ncoa/images/tui-calendar/ic-arrow-line-right.png" srcset="
-								${contextRoot}/resources/ncoa/images/tui-calendar/ic-arrow-line-right@2x.png 2x,
-								${contextRoot}/resources/ncoa/images/tui-calendar/ic-arrow-line-right@3x.png 3x
-						">
-					</button>
-				</div>
-				<div class="col-sm-auto">
-					<select class="form-select form-select-sm" name="s_geonmulCd" id="s_geonmulCd" title="훈련장 선택"></select>
-				</div>
-				<div class="col-sm-3 text-center">
-						<div class="font-20 navbar--range"></div>
-				</div>
-			</div>
-			<div class="row align-items-center">
-				<div class="col-sm-12">
-					<div id="calendarStatusGround" style="height: calc(72vh);"></div>
+				<div class="col-sm-10">
+					<div class="row align-items-center mb-2">
+						<div class="col-sm-auto">
+							<select class="form-select form-select-sm" name="s_gubun" id="s_gubun">
+								<option value="month">월간</option>
+								<option value="week">주간</option>
+								<!-- <option value="day">Daily</option> -->
+							</select>
+						</div>
+						<div class="col-sm-auto">
+							<button class="button is-rounded today noprint">Today</button>
+							<button class="button is-rounded prev noprint">
+								<img alt="prev" src="${contextRoot}/resources/ncoa/images/tui-calendar/ic-arrow-line-left.png" srcset="
+										${contextRoot}/resources/ncoa/images/tui-calendar/ic-arrow-line-left@2x.png 2x,
+										${contextRoot}/resources/ncoa/images/tui-calendar/ic-arrow-line-left@3x.png 3x">
+							</button>
+							<button class="button is-rounded next noprint">
+								<img alt="prev" src="${contextRoot}/resources/ncoa/images/tui-calendar/ic-arrow-line-right.png" srcset="
+										${contextRoot}/resources/ncoa/images/tui-calendar/ic-arrow-line-right@2x.png 2x,
+										${contextRoot}/resources/ncoa/images/tui-calendar/ic-arrow-line-right@3x.png 3x
+								">
+							</button>
+						</div>
+						<div class="col-sm-auto d-none">
+							<select class="form-select form-select-sm" name="s_geonmulCd" id="s_geonmulCd" title="훈련장 선택"></select>
+						</div>
+						<div class="col-sm-6 text-center">
+								<div class="font-20 navbar--range"></div>
+						</div>
+					</div>
+					<div class="row align-items-center">
+						<div class="col-sm-12">
+							<div id="calendarStatusGround" style="height: calc(72vh);"></div>
+						</div>
+					</div>
 				</div>
 			</div>
 		</div>
@@ -182,6 +227,7 @@ function updateStatusGround() {
 			   s_yyyymm : text.substr(0, 7),},
 		async: false,
 		success : function(data) {
+			console.log(data.resultList);
 			var events = data.resultList.map(function(item) {
 				return {
 					id : item.sincheongNo,
@@ -189,13 +235,65 @@ function updateStatusGround() {
 					title : item.yongdo,
 					start : item.sayongStartDt + "T" + item.sayongStartTime + ":00",
 					end : item.sayongEndDt + "T" + item.sayongEndTime + ":00",
+					backgroundColor : getColor(item.ord),
 				}
 			});
 
+			// 좌측 훈련장 리스트 설정
+		    var html = ``, temp = ``, compare = ``;
+			var list = data.resultList;
+			var sortList = 	list.sort((a, b) => Number(a.ord) - Number(b.ord));	// 정렬
+			sortList.map(function(item) {
+				temp  = `<div class="text-start checkbox-\${item.ord} mt-2 mb-2">`;
+				temp += `<input type="checkbox" id="cb-\${item.ord}" value="" checked onClick="return false;">&nbsp;`;
+				temp += `<label for="cb-\${item.ord}">\${item.geonmulNm}</label>`;
+				temp += `</div>`;
+				
+				if (temp != compare) {
+					compare = temp;
+					html += compare;
+				}
+			});
+			
+			$("#supportStatuaGround").find("#groundList").html(html);
+			
 			calStatusGround.clear();
 			calStatusGround.createEvents(events);
 		}
 	});
+}
+
+function getColor(p) {
+	if (p ==  "1") return "#00FFFF";
+	if (p ==  "2") return "#FF8C00";
+	if (p ==  "3") return "#0000FF";
+	if (p ==  "4") return "#F5F5DC";
+	if (p ==  "5") return "#7FFF00";
+	if (p ==  "6") return "#FF7F50";
+	if (p ==  "7") return "#6495ED";
+	if (p ==  "8") return "#FFF8DC";
+	if (p ==  "9") return "#66CDAA";
+	if (p == "10") return "#9932CC";
+	if (p == "11") return "#E9967A";
+	if (p == "12") return "#8FBC8F";
+	if (p == "13") return "#00CED1";
+	if (p == "14") return "#FF1493";
+	if (p == "15") return "#00BFFF";
+	if (p == "16") return "#FFFAF0";
+	if (p == "17") return "#DCDCDC";
+	if (p == "18") return "#FFD700";
+	if (p == "19") return "#ADFF2F";
+	if (p == "20") return "#F0FFF0";
+	if (p == "21") return "#FF69B4";
+	if (p == "22") return "#F0E68C";
+	if (p == "23") return "#FFF0F5";
+	if (p == "24") return "#E6E6FA";
+	if (p == "25") return "#7CFC00";
+	if (p == "26") return "#FFFACD";
+	if (p == "27") return "#90EE90";
+	if (p == "28") return "#87CEFA";
+	if (p == "29") return "#FF00FF";
+	if (p == "30") return "#EE82EE";
 }
 
 var calStatusGround = new Calendar('#calendarStatusGround', {

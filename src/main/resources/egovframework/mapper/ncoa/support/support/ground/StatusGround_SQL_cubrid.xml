@@ -34,13 +34,14 @@
 		      ,A.HUNRYEON_GWAJEONG
 		      ,A.BANRYEO_SAYU
 		      ,A.TEL
+		      ,RANK() OVER (ORDER BY A.GEONMUL_CD) as ORD
 		  from ES_HUNRYEONJANG_SC_M A
 		      ,ES_GEONMUL_C B
 		 where 1 = 1
 		   and A.GEONMUL_CD = B.GEONMUL_CD
 		   and A.SAYONG_START_DT like replace(#{s_yyyymm}, '-', '')||'%'
-		   and A.GEONMUL_CD = #{s_geonmulCd}
-		order by SAYONG_START_DT
+		   <!-- and A.GEONMUL_CD = #{s_geonmulCd} -->
+		order by SAYONG_START_DT, SAYONG_START_TIME
 	</select>
 	
 	<!-- 훈련장 코드 리스트 가져오기 -->
@@ -52,7 +53,7 @@
 		   and GEONMUL_GB = '1'
 		   and SINCHEONG_YN = 'Y'
 		   and SAYONG_YN = 'Y'
-		order by GEONMUL_NM
+		order by GEONMUL_CD
 	</select>
 	
 	<!-- 훈련장 사용신청정보 가져오기 -->
