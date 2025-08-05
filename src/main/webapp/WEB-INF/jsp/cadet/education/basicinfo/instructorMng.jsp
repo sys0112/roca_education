@@ -35,10 +35,10 @@
 					<input type="number" size="4" maxlength="4" value="${SYSDATE.substring(0, 4)}" class="form-control form-control-sm" name="s_year" id="s_year" title="연도 입력" />
 				</div>
 				<div class="col-sm-auto">
-					<select class="form-select form-select-sm" name="s_gwamokGb" id="s_gwamokGb" title="과목구분 선택"></select>
+					<select class="form-select form-select-sm" name="s_gwamokGb" id="s_gwamokGb" title="구분 선택"></select>
 				</div>
 				<div class="col-sm-auto">
-					<input type="text" class="form-control form-control-sm" placeholder="과목명 입력..." name="s_name" id="s_name" title="과목명 입력" />
+					<input type="text" class="form-control form-control-sm" placeholder="과목/이름 입력..." name="s_name" id="s_name" title="과목/이름 입력" />
 				</div>
 				<div class="col-sm-auto">
 					<button type="button" class="font-14 btn btn-sm btn-outline-primary" id="btnSelect01"><i class="bx bx-search"></i>조회</button>
@@ -89,7 +89,7 @@ $(document).ready(function() {
     $('#cadetInstructorMng').find('#s_gwamokGb').setCommonCodeList({
 	     daeCd  	 : 'AA010'
 	    ,sayongYn 	 : "Y"
-	    ,optionLabel : "과목구분 선택"
+	    ,optionLabel : "구분 선택"
 	});
 
 	//---------------------------------------------------

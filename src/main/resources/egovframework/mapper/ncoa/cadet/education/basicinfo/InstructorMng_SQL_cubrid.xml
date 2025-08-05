@@ -52,7 +52,7 @@
 		   and A.GWAMOK_GB = #{s_gwamokGb}
 		</if>
 		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_name)">
-		   and trim(A.GWAMOK_NM) like #{s_name}
+		   and (trim(A.GWAMOK_NM) like '%'||#{s_name}||'%' or B.USER_NM like '%'||#{s_name}||'%')
 		</if>
 		order by GWAMOK_YUHYEONG, GWAMOK_GB, GWAMOK_NM
 	</select>
