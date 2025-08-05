@@ -13,6 +13,7 @@
 			(select CODE_NM from CS_COMMON_C where DAE_CD = 'EE040' and so_cd = JO_GB) as JO_GB_NM,
 			HUNRYEON_GWAJEONG,
 			(select CODE_NM from CS_COMMON_C where DAE_CD = 'EE010' and ITEM02 = 'Y' and so_cd = HUNRYEON_GWAJEONG) as HUNRYEON_GWAJEONG_NM,
+			(select CODE_NM from CS_COMMON_C where DAE_CD = 'EE020' and so_cd = HUNRYEON_GB) as HUNRYEON_GB_NM,
 			HUNRYEON_GB,
 			HUNRYEON_NM,
 			to_char(to_date(decode(START_DT, '00000000', null, '', null, START_DT), 'YYYYMMDD'), 'YYYY-MM-DD') as START_DT,
@@ -102,6 +103,12 @@
 		</if>
 		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(chasu)">
 		and A.CHASU = #{chasu}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_jungdaeCd)">
+		and A.JUNGDAE = #{s_jungdaeCd}
+		</if>
+		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_sodaeCd)">
+		and A.SODAE = #{s_sodaeCd}
 		</if>
 		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(s_userNm)">
 		and A.KNAME like '%'||#{s_userNm}||'%'

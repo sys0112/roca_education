@@ -39,7 +39,21 @@
 					<select class="form-select form-select-sm" name="s_gwajeongGb" id="s_gwajeongGb" title="과정구분 선택"></select>
 				</div>
 				<div class="col-sm-auto">
-					<select class="form-select form-select-sm" name="s_hunryeonGb" id="s_hunryeonGb" title="훈련구분 선택"></select>
+					<select class="form-select form-select-sm" name="s_hunryeonGb" id="s_hunryeonGb" title="교육대 선택"></select>
+				</div>
+				<div class="col-sm-auto">
+					<select class="form-select form-select-sm" name="s_jungdaeCd" id="s_jungdaeCd" title="중대 선택"></select>
+				</div>
+				<div class="col-sm-auto">
+					<select class="form-select form-select-sm" name="s_sodaeCd" id="s_sodaeCd" title="소대 선택">
+						<option value="">소대 선택</option>
+						<option value="">전체</option>
+						<option value="1">1소대</option>
+						<option value="2">2소대</option>
+						<option value="3">3소대</option>
+						<option value="4">4소대</option>
+						<option value="5">5소대</option>
+					</select>
 				</div>
 				<div class="col-sm-auto">
 					<input type="text" class="form-control form-control-sm" placeholder="후보생명 입력..." name="s_userNm" id="s_userNm" title="후보생명 입력" />
@@ -143,11 +157,18 @@ $(document).ready(function() {
 	    ,callbackFunc : function() {
 	    }
 	});
-	// 훈련구분
+	// 교육대
     $('#cadetInterviewMng').find('#s_hunryeonGb').setCommonCodeList({
 	     daeCd       : 'EE020'
 	    ,sayongYn	 : 'Y'
-	    ,optionLabel : "훈련구분 선택"
+	    ,optionLabel : "교육대 선택"
+	    ,callbackFunc : function() {
+	    	// 관리자 아닌 경우
+	    	if ("${LoginUserVO.adminYn}" != "Y") {
+	    		$('#cadetInterviewMng').find('#s_hunryeonGb').val("${LoginUserVO.buseoCd}".substr(2,1)).trigger("change");
+	    		$('#cadetInterviewMng').find('#s_hunryeonGb').attr("disabled", true);	// 비활성화
+	    	}
+	    }
 	});
 
 	//---------------------------------------------------
@@ -172,6 +193,23 @@ $(document).ready(function() {
 	$('#cadetInterviewMng').find('#s_gwajeongGb').on("change", function(e) {
 		// 전체 그리드 초기화
 		cadetInterviewMng.initGridAll();
+	});
+ 	// 검색조건: 교육대 변경
+    $('#cadetInterviewMng').find("#s_hunryeonGb").on("change", function(e) {
+		// 중대 select 설정
+	    $('#cadetInterviewMng').find('#s_jungdaeCd').setCommonCodeList({
+	    	 daeCd       : 'EE160'
+	    	,sayongYn	 : 'Y'
+	        ,item01      : $('#cadetInterviewMng').find("#s_hunryeonGb").val()
+	        ,optionLabel : "중대 선택"
+    	    ,callbackFunc : function() {
+    	    	// 관리자 아닌 경우
+    	    	if ("${LoginUserVO.adminYn}" != "Y") {
+    	    		$('#cadetInterviewMng').find('#s_jungdaeCd').val("${LoginUserVO.buseoCd}".substr(3,2).replace("0","")).trigger("change");
+    	    		$('#cadetInterviewMng').find('#s_jungdaeCd').attr("disabled", true);	// 비활성화
+    	    	}
+    	    }
+		});
 	});
 
 	// 조회
@@ -274,6 +312,7 @@ var cadetInterviewMng = {
 
 		cadetInterviewMng.columns01 = [
 		  	{id: "no"					,name: "No."		,field: "no"				,maxWidth:  40	,cssClass: "text-center",resizable: false	,sortable: false},
+		  	{id: "hunryeonGbNm"			,name: "교육대"		,field: "hunryeonGbNm"		,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false},
 		  	{id: "gisu"					,name: "기수"			,field: "gisu"				,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false},
 		  	{id: "startDt"				,name: "훈련시작일자"	,field: "startDt"			,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false},
 		  	{id: "endDt"				,name: "훈련종료일자"	,field: "endDt"				,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false},
