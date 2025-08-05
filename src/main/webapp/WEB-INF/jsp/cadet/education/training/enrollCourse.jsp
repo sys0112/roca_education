@@ -56,7 +56,7 @@
 						<option value="3">3소대</option>
 						<option value="4">4소대</option>
 						<option value="5">5소대</option>
-					</select>
+					</select> 
 				</div>
 				<div class="col-sm-auto">
 					<input type="text" class="form-control form-control-sm text-center" placeholder="이름 입력..." name="s_name" id="s_name" title="이름 입력" />
