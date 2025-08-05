@@ -51,7 +51,7 @@
 	<script src="${contextRoot}/assets/plugins/notifications/js/notifications.min.js" type="text/javascript"></script>
 
 	<!-- Toast UI -->
-	<link rel="stylesheet" href="${contextRoot}/resources/ncoa/js/tui-calendar/toastui-calendar.css" type="text/css"/>
+	<link rel="stylesheet" href="${contextRoot}/resources/ncoa/js/tui-calendar/toastui-calendar.css?ver=20250806" type="text/css"/>
 	<script src="${contextRoot}/resources/ncoa/js/tui-calendar/toastui-calendar.js" type="text/javascript"></script>
 	<link rel="stylesheet" href="${contextRoot}/resources/ncoa/js/tui-pagination/tui-pagination.css" type="text/css"/>
 	<script src="${contextRoot}/resources/ncoa/js/tui-pagination/tui-pagination.js" type="text/javascript"></script>
