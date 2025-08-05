@@ -39,7 +39,7 @@
 					<select class="form-select form-select-sm" name="s_gwajeongGb" id="s_gwajeongGb" title="과정구분 선택"></select>
 				</div>
 				<div class="col-sm-auto">
-					<select class="form-select form-select-sm" name="s_hunryeonGb" id="s_hunryeonGb" title="훈련구분 선택"></select>
+					<select class="form-select form-select-sm" name="s_hunryeonGb" id="s_hunryeonGb" title="교육대 선택"></select>
 				</div>
 				<div class="col-sm-auto">
 					<select class="form-select form-select-sm" name="s_yugeupToegyoGb" id="s_yugeupToegyoGb" title="유급/퇴교 선택"></select>
@@ -145,13 +145,13 @@ $(document).ready(function() {
     $('#cadetRemainLeaving').find('#s_hunryeonGb').setCommonCodeList({
 	     daeCd       : 'EE020'
 	    ,sayongYn	 : 'Y'
-	    ,optionLabel : "훈련구분 선택"
+	    ,optionLabel : "교육대 선택"
 	});
 	// 유급/퇴교구분
     $('#cadetRemainLeaving').find('#s_yugeupToegyoGb').setCommonCodeList({
 	     daeCd       : 'EE130'
 	    ,sayongYn	 : 'Y'
-	    ,optionLabel : "유급/퇴교 선택"
+	    ,optionLabel : "전체"
 	});
 
 	//---------------------------------------------------
@@ -340,6 +340,7 @@ var cadetRemainLeaving = {
 
 		cadetRemainLeaving.columns01 = [
 		  	{id: "no"					,name: "No."		,field: "no"				,maxWidth:  40	,cssClass: "text-center",resizable: false	,sortable: false},
+		  	{id: "hunryeonGbNm"			,name: "교육대"		,field: "hunryeonGbNm"		,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false},
 		  	{id: "gisu"					,name: "기수"			,field: "gisu"				,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false},
 		  	{id: "startDt"				,name: "훈련시작일자"	,field: "startDt"			,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false},
 		  	{id: "endDt"				,name: "훈련종료일자"	,field: "endDt"				,minWidth: 100	,cssClass: "text-center",resizable: true	,sortable: false},
@@ -442,22 +443,24 @@ var cadetRemainLeaving = {
 
 		cadetRemainLeaving.columns02 = [
 			//cadetRemainLeaving.checkboxSelector02.getColumnDefinition(),
-		  	{id: "yeonbeon"				,name: "연번"			,field: "yeonbeon"			,minWidth: 60	,cssClass: "text-center",resizable: true	,sortable: false},
-		  	{id: "seonbalGisu"			,name: "선발기수"		,field: "seonbalGisu"		,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false},
-		  	{id: "kname"				,name: "성명"			,field: "kname"				,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false},
-		  	{id: "gyoyukdae"			,name: "교육대"		,field: "gyoyukdae"			,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false},
-		  	{id: "jungdae"				,name: "중대"			,field: "jungdae"			,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false},
-		  	{id: "sodae"				,name: "소대"			,field: "sodae"				,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false},
-		  	{id: "gyobeon"				,name: "교번"			,field: "gyobeon"			,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false},
-		  	{id: "yugeupToegyoGb"		,name: "유급/퇴교"		,field: "yugeupToegyoGb"	,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: SelectEditor		,formatter: SelectFormatter	,dataSource: cadetRemainLeaving.yugeupToegyoGbList},
-		  	{id: "toegyoDt"				,name: "퇴교일자"		,field: "toegyoDt"			,minWidth:100	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Flatpickr},
-		  	{id: "toegyoType"			,name: "퇴교항목"		,field: "toegyoType"		,minWidth:130	,cssClass: "text-center",resizable: true	,sortable: false	,editor: SelectEditor		,formatter: SelectFormatter	,dataSource: cadetRemainLeaving.toegyoTypeList},
-		  	{id: "toegyoSayu"			,name: "퇴교사유"		,field: "toegyoSayu"		,minWidth:150	,cssClass: ""			,resizable: true	,sortable: false	,editor: Slick.Editors.Text},
-		  	{id: "toegyoGeungeo"		,name: "퇴교근거"		,field: "toegyoGeungeo"		,minWidth:150	,cssClass: ""			,resizable: true	,sortable: false	,editor: Slick.Editors.Text},
-		  	{id: "yugeupDt"				,name: "유급일자"		,field: "yugeupDt"			,minWidth:100	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Flatpickr},
-		  	{id: "yugeupType"			,name: "유급항목"		,field: "yugeupType"		,minWidth:130	,cssClass: "text-center",resizable: true	,sortable: false	,editor: SelectEditor		,formatter: SelectFormatter	,dataSource: cadetRemainLeaving.yugeupTypeList},
-		  	{id: "yugeupSayu"			,name: "유급사유"		,field: "yugeupSayu"		,minWidth:150	,cssClass: ""			,resizable: true	,sortable: false	,editor: Slick.Editors.Text},
-		  	{id: "yugeupGeungeo"		,name: "유급근거"		,field: "yugeupGeungeo"		,minWidth:150	,cssClass: ""			,resizable: true	,sortable: false	,editor: Slick.Editors.Text},
+		  	{id: "yeonbeon"				,name: "연번"				,field: "yeonbeon"			,minWidth: 60	,cssClass: "text-center",resizable: true	,sortable: false},
+		  	{id: "seonbalGisu"			,name: "선발기수"			,field: "seonbalGisu"		,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false},
+		  	{id: "kname"				,name: "성명"				,field: "kname"				,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false},
+		  	{id: "gyoyukdae"			,name: "교육대"			,field: "gyoyukdae"			,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false},
+		  	{id: "jungdae"				,name: "중대"				,field: "jungdae"			,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false},
+		  	{id: "sodae"				,name: "소대"				,field: "sodae"				,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false},
+		  	{id: "gyobeon"				,name: "교번"				,field: "gyobeon"			,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false},
+		  	{id: "yugeupToegyoGb"		,name: "유급/퇴교"			,field: "yugeupToegyoGb"	,minWidth: 80	,cssClass: "text-center",resizable: true	,sortable: false	,editor: SelectEditor		,formatter: SelectFormatter	,dataSource: cadetRemainLeaving.yugeupToegyoGbList},
+		  	{id: "toegyoDt"				,name: "퇴교일자"			,field: "toegyoDt"			,minWidth:100	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Flatpickr},
+		  	{id: "toegyoType"			,name: "퇴교항목"			,field: "toegyoType"		,minWidth:130	,cssClass: "text-center",resizable: true	,sortable: false	,editor: SelectEditor		,formatter: SelectFormatter	,dataSource: cadetRemainLeaving.toegyoTypeList},
+		  	{id: "toegyoSayu"			,name: "퇴교사유"			,field: "toegyoSayu"		,minWidth:150	,cssClass: ""			,resizable: true	,sortable: false	,editor: Slick.Editors.Text},
+		  	{id: "toegyoGeungeo"		,name: "퇴교근거"			,field: "toegyoGeungeo"		,minWidth:150	,cssClass: ""			,resizable: true	,sortable: false	,editor: Slick.Editors.Text},
+		  	{id: "yugeupDt"				,name: "유급일자"			,field: "yugeupDt"			,minWidth:100	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Flatpickr},
+		  	{id: "yugeupType"			,name: "유급항목"			,field: "yugeupType"		,minWidth:130	,cssClass: "text-center",resizable: true	,sortable: false	,editor: SelectEditor		,formatter: SelectFormatter	,dataSource: cadetRemainLeaving.yugeupTypeList},
+		  	{id: "yugeupSayu"			,name: "유급사유"			,field: "yugeupSayu"		,minWidth:150	,cssClass: ""			,resizable: true	,sortable: false	,editor: Slick.Editors.Text},
+		  	{id: "yugeupGeungeo"		,name: "유급근거"			,field: "yugeupGeungeo"		,minWidth:150	,cssClass: ""			,resizable: true	,sortable: false	,editor: Slick.Editors.Text},
+		  	{id: "suryo"				,name: "교육수료현황"		,field: "suryo"				,minWidth:150	,cssClass: ""			,resizable: true	,sortable: false	,editor: Slick.Editors.Text},
+		  	{id: "myeondam"				,name: "면담(클릭하여 확인)"	,field: "myeondam"			,minWidth:600	,cssClass: ""			,resizable: true	,sortable: false	,editor: Slick.Editors.LongText},
 		];
 
 		// instantiate SlickGrid and SlickDataView
