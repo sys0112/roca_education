@@ -1167,6 +1167,15 @@ var writeApplyEquipmentModal = {
 					});
 					return;
 				}
+				// 수량 500개 제한
+				if (parseInt(items[i].suryang) > 500) {
+					warningModal.show("확인", "신청수량은 500개까지 가능합니다.");
+					$("#warningModal").find(".confirm").off("click").on("click", function() {
+						writeApplyEquipmentModal.grid01.scrollRowIntoView(i);
+						writeApplyEquipmentModal.grid01.setActiveCell(i, 6);
+					});
+					return;
+				}
 				data.push(items[i]);
 			}
 		}
