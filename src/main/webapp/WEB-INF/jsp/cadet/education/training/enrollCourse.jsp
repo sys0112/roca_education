@@ -50,9 +50,12 @@
 				<div class="col-sm-auto">
 					<select class="form-select form-select-sm" name="s_sodaeCd" id="s_sodaeCd" title="소대 선택">
 						<option value="">소대 선택</option>
+						<option value="">전체</option>
 						<option value="1">1소대</option>
 						<option value="2">2소대</option>
 						<option value="3">3소대</option>
+						<option value="4">4소대</option>
+						<option value="5">5소대</option>
 					</select>
 				</div>
 				<div class="col-sm-auto">
