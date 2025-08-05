@@ -58,7 +58,7 @@
 	<div class="card mb-1">
 		<div class="card-body" style="padding: 8px;">
 			<div class="row">
-				<div class="col-sm-4">
+				<div class="col-sm-3">
 					<div class="row align-items-center mb-2">
 						<div class="col-sm-6 d-flex">
 							<div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
@@ -72,7 +72,7 @@
 						</div>
 					</div>
 				</div>
-				<div class="col-sm-8">
+				<div class="col-sm-9">
 					<div class="row align-items-center mb-2">
 						<div class="col-sm-6 d-flex">
 							<div class="font-14 text-primary"><i class="bx bx-right-arrow"></i></div>
@@ -575,8 +575,8 @@ var assessmentRegisterChecklist = {
 		assessmentRegisterChecklist.columns01 = [
 		  	{id: "no"		,name: "No."	,field: "no"		,maxWidth:  40	,cssClass: "text-center",resizable: false	,sortable: false},
 		  	{id: "gwamokNm"	,name: "과목"		,field: "gwamokNm"	,minWidth: 100	,cssClass: ""			,resizable: true	,sortable: false},
-		  	{id: "gwajeNoNm",name: "과제명"	,field: "gwajeNoNm"	,minWidth: 250	,cssClass: ""			,resizable: true	,sortable: false},
-		  	{id: "baejeom"	,name: "배점"		,field: "baejeom"	,minWidth:  60	,cssClass: "text-end"	,resizable: true	,sortable: false},
+		  	{id: "gwajeNoNm",name: "과제명"	,field: "gwajeNoNm"	,minWidth: 140	,cssClass: ""			,resizable: true	,sortable: false},
+		  	{id: "baejeom"	,name: "배점"		,field: "baejeom"	,minWidth:  40	,cssClass: "text-end"	,resizable: true	,sortable: false},
 		];
 
 		// instantiate SlickGrid and SlickDataView
