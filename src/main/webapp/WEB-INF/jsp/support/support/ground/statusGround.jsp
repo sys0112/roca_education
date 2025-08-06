@@ -12,9 +12,9 @@
 
 <style>
 .checkbox-1  input {accent-color: #00FFFF;}
-.checkbox-2  input {accent-color: #FF8C00;}
+.checkbox-2  input {accent-color: #DC143C;}
 .checkbox-3  input {accent-color: #0000FF;}
-.checkbox-4  input {accent-color: #F5F5DC;}
+.checkbox-4  input {accent-color: #BDB76B;}
 .checkbox-5  input {accent-color: #7FFF00;}
 .checkbox-6  input {accent-color: #FF7F50;}
 .checkbox-7  input {accent-color: #6495ED;}
@@ -242,7 +242,8 @@ function updateStatusGround() {
 			// 좌측 훈련장 리스트 설정
 		    var html = ``, temp = ``, compare = ``;
 			var list = data.resultList;
-			var sortList = 	list.sort((a, b) => Number(a.ord) - Number(b.ord));	// 정렬
+			var sortList = 	list.sort((a, b) => a.ord - b.ord);	// 정렬
+			console.log(sortList);
 			sortList.map(function(item) {
 				temp  = `<div class="text-start checkbox-\${item.ord} mt-2 mb-2">`;
 				temp += `<input type="checkbox" id="cb-\${item.ord}" value="" checked onClick="return false;">&nbsp;`;
@@ -265,9 +266,9 @@ function updateStatusGround() {
 
 function getColor(p) {
 	if (p ==  "1") return "#00FFFF";
-	if (p ==  "2") return "#FF8C00";
+	if (p ==  "2") return "#DC143C";
 	if (p ==  "3") return "#0000FF";
-	if (p ==  "4") return "#F5F5DC";
+	if (p ==  "4") return "#BDB76B";
 	if (p ==  "5") return "#7FFF00";
 	if (p ==  "6") return "#FF7F50";
 	if (p ==  "7") return "#6495ED";

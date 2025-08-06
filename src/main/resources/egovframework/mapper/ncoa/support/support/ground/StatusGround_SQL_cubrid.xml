@@ -6,7 +6,7 @@
 	<!-- 훈련장사용신청 리스트 가져오기 -->
 	<select id="selectApplyGroundList" parameterType="map" resultType="egovMap">
 		select A.SINCHEONG_NO
-		      ,A.GEONMUL_CD
+		      ,B.GEONMUL_CD
 		      ,B.GEONMUL_NM
 		      ,A.SINCHEONG_ID
 			  ,	coalesce (
@@ -34,13 +34,11 @@
 		      ,A.HUNRYEON_GWAJEONG
 		      ,A.BANRYEO_SAYU
 		      ,A.TEL
-		      ,RANK() OVER (ORDER BY A.GEONMUL_CD) as ORD
-		  from ES_HUNRYEONJANG_SC_M A
-		      ,ES_GEONMUL_C B
+		      ,DENSE_RANK() OVER (ORDER BY B.GEONMUL_CD) as ORD
+		  from ES_GEONMUL_C B
+		       left outer join ES_HUNRYEONJANG_SC_M A on A.GEONMUL_CD = B.GEONMUL_CD
 		 where 1 = 1
-		   and A.GEONMUL_CD = B.GEONMUL_CD
-		   and A.SAYONG_START_DT like replace(#{s_yyyymm}, '-', '')||'%'
-		   <!-- and A.GEONMUL_CD = #{s_geonmulCd} -->
+		   and (A.SAYONG_START_DT like replace('2025-08', '-', '')||'%' or A.SAYONG_START_DT is null)
 		order by SAYONG_START_DT, SAYONG_START_TIME
 	</select>
 	
