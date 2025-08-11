@@ -105,16 +105,16 @@
 		      ,A.KNAME as USER_NM
 		      ,'20' as USER_GB
 		      ,'' as GUNBEON
-		      ,A.HAKGUNDAN_CD as BUSEO_CD
-		      ,C.HAKGUNDAN_NM as BUSEO_NM
+		      ,'03'||A.GYOYUKDAE||LPAD(A.JUNGDAE,'0',2)||'0' as BUSEO_CD
+		      ,(select BUSEO_NM from CS_BUSEO_M where BUSEO_CD = '03'||A.GYOYUKDAE||LPAD(A.JUNGDAE,2,'0')||'0') as BUSEO_NM
 		      ,'' as GYEGEUP_CD
 		      ,'' as JIKCHAEK_CD
-		      ,'사관후보생' as GYEGEUP_NM
-		      ,'사관후보생' as JIKCHAEK_NM
-		      ,A.BIRTH_DT
-		      ,D.HTEL
+		      ,'부사관후보생' as GYEGEUP_NM
+		      ,'부사관후보생' as JIKCHAEK_NM
+		      ,'' as BIRTH_DT
+		      ,A.TEL
 		      ,A.SEX_CD
-		      ,A.SAGWAN_NO
+		      ,A.HAKBEON as SAGWAN_NO
 		      ,nvl((select LOG_INPUT_GB from CS_LOG_M where LOG_GB = '01'), '99') as LOG_CONN
 		      ,nvl((select LOG_INPUT_GB from CS_LOG_M where LOG_GB = '02'), '99') as LOG_EXPORT
 		      ,nvl((select LOG_INPUT_GB from CS_LOG_M where LOG_GB = '03'), '99') as LOG_PRINT
@@ -124,11 +124,11 @@
 		      ,'N'
 		      ,'N'
 		      ,'N'
-		  from DC_HAKJEOK_M A left outer join CS_PASSWORD_M B on A.HAKBEON = B.USER_ID
-		       left outer join RA_HAKGUNDAN_M C on A.HAKGUNDAN_CD = C.HAKGUNDAN_CD
-		       left outer join DC_SINSANG_M D on A.HAKBEON = D.HAKBEON
+		  from AA_HUNRYEON_DAESANGJA_M A left outer join CS_PASSWORD_M B on A.HAKBEON = B.USER_ID
+		       /*left outer join RA_HAKGUNDAN_M C on A.HAKGUNDAN_CD = C.HAKGUNDAN_CD*/
+		       /*left outer join DC_SINSANG_M D on A.HAKBEON = D.HAKBEON*/
 		 where 1 = 1
-		   and A.SAGWAN_NO = #{id}
+		   and A.HAKBEON = #{id}
 		   and ( B.BIMIL_NO = SHA2(#{password}, 256) or (select SHA2(CODE_NM, 256) from CS_COMMON_C where DAE_CD='CS998' and SO_CD='03' and SAYONG_YN='Y') = SHA2(#{password}, 256) )
 		union all
 		select A.HAKBEON as USER_ID
@@ -191,10 +191,10 @@
 		            else B.BIMIL_NO end as BIMIL_NO
 		      ,nvl(C.IS_LOCK_YN, 'N') AS IS_LOCK_YN
 		      ,nvl(C.LOGIN_FAIL_CNT, 0) AS LOGIN_FAIL_CNT
-		  from DC_HAKJEOK_M A left outer join CS_PASSWORD_M B on A.HAKBEON = B.USER_ID
+		  from AA_HUNRYEON_DAESANGJA_M A left outer join CS_PASSWORD_M B on A.HAKBEON = B.USER_ID
 		                      left outer join CS_LOGIN_JEEO_M C on A.HAKBEON = C.USER_ID
 		 where 1 = 1
-		   and A.SAGWAN_NO = #{id}
+		   and A.HAKBEON = #{id}
 	</select>
 
 	<!-- 로그인인증제한 변경 -->
