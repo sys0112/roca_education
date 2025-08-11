@@ -89,6 +89,7 @@
 				, A.TEL
 				, A.GUN_GASAN_SUHYE_GIGAN
 				, A.HAKBEON
+				, A.HAKBEON as BEF_HAKBEON
 		from AA_HUNRYEON_DAESANGJA_M A
 		where 1=1
 		<if test="@egovframework.com.cmm.util.EgovMybaitsUtil@isNotEmpty(nyeondo)">
@@ -236,8 +237,38 @@
     			    RIGHT(#{item.nyeondo}, 2)||SUBSTRING_INDEX(#{item.seonbalGisu}, '-', 1)||LPAD(SUBSTR(#{item.seonbalGisu}, INSTR(#{item.seonbalGisu},'-')+1), 2, '0')||LPAD(#{item.jungdae}, 2, '0')||LPAD(#{item.gyobeon}, 3, '0')
 				);
 				
-				/* 사용자 테이블에 추가 */
-				
+				/* 사용자 비밀번호 입력 (!생년월일@) */
+				insert into CS_PASSWORD_M(
+					USER_ID
+				  , BIMIL_NO
+				  , CHOGI_YN
+				  , CHOGI_DT
+				  , INPUT_ID
+				  , INPUT_DT
+				  , UPDATE_ID
+				  , UPDATE_DT
+				  , UPDATE_PG
+				  , UPDATE_IP
+				  , INPUT_IP
+				  , CHG_DT
+				  , CHG_WOLSU
+				  , CHG_YEJEONG_DT
+				)values(
+				   RIGHT(#{item.nyeondo}, 2)||SUBSTRING_INDEX(#{item.seonbalGisu}, '-', 1)||LPAD(SUBSTR(#{item.seonbalGisu}, INSTR(#{item.seonbalGisu},'-')+1), 2, '0')||LPAD(#{item.jungdae}, 2, '0')||LPAD(#{item.gyobeon}, 3, '0')
+				 , SHA2('!'||substr(#{item.juminNo},1,6)||'@', 256)
+				 , 'Y'
+				 , TO_CHAR(SYSDATE,'YYYYMMDD')
+				 , #{item.inputId}
+				 , SYSTIMESTAMP
+				 , #{item.updateId}
+				 , SYSTIMESTAMP
+				 , #{item.updatePg}
+				 , #{item.updateIp}
+				 , #{item.updateIp}
+			     , SYSTIMESTAMP
+			     , (select TO_NUMBER(CODE_NM) from CS_COMMON_C where DAE_CD = 'CS998' and SO_CD = '01')
+			     , TO_CHAR(ADD_MONTHS(SYSTIMESTAMP, (select TO_NUMBER(CODE_NM) from CS_COMMON_C where DAE_CD = 'CS998' and SO_CD = '01')), 'YYYYMMDD')
+				);
 			</if>
 			<if test='item.stat == "U"'>
 				update AA_HUNRYEON_DAESANGJA_M
@@ -297,7 +328,15 @@
 				 and CHASU = #{item.chasu}
 				 and YEONBEON = #{item.yeonbeon};
 				 
-				 /* 사용자 테이블에서 해당인원 업데이트 */
+				 /* 학번 변경되었으면 비밀번호 테이블에서 해당인원 ID 업데이트 */
+				 update CS_PASSWORD_M
+				    set UPDATE_ID = #{item.updateId}
+				       ,UPDATE_DT = SYSTIMESTAMP
+				       ,UPDATE_PG = #{item.updatePg}
+				       ,UPDATE_IP = #{item.updateIp}
+				       ,USER_ID = RIGHT(#{item.nyeondo}, 2)||SUBSTRING_INDEX(#{item.seonbalGisu}, '-', 1)||LPAD(SUBSTR(#{item.seonbalGisu}, INSTR(#{item.seonbalGisu},'-')+1), 2, '0')||LPAD(#{item.jungdae}, 2, '0')||LPAD(#{item.gyobeon}, 3, '0')
+				 where USER_ID = #{item.befHakbeon}
+				   and USER_ID != RIGHT(#{item.nyeondo}, 2)||SUBSTRING_INDEX(#{item.seonbalGisu}, '-', 1)||LPAD(SUBSTR(#{item.seonbalGisu}, INSTR(#{item.seonbalGisu},'-')+1), 2, '0')||LPAD(#{item.jungdae}, 2, '0')||LPAD(#{item.gyobeon}, 3, '0');
 				 
 			</if>
 		</foreach>
@@ -349,8 +388,38 @@
 			    RIGHT(#{nyeondo}, 2)||SUBSTRING_INDEX(#{item.seonbalGisu}, '-', 1)||LPAD(SUBSTR(#{item.seonbalGisu}, INSTR(#{item.seonbalGisu},'-')+1), 2, '0')||LPAD(#{item.jungdae}, 2, '0')||LPAD(#{item.gyobeon}, 3, '0')
 			);
 			
-			/* 사용자 테이블에 추가 */
-			
+				/* 사용자 비밀번호 입력 (!생년월일@) */
+				insert into CS_PASSWORD_M(
+					USER_ID
+				  , BIMIL_NO
+				  , CHOGI_YN
+				  , CHOGI_DT
+				  , INPUT_ID
+				  , INPUT_DT
+				  , UPDATE_ID
+				  , UPDATE_DT
+				  , UPDATE_PG
+				  , UPDATE_IP
+				  , INPUT_IP
+				  , CHG_DT
+				  , CHG_WOLSU
+				  , CHG_YEJEONG_DT
+				)values(
+				   RIGHT(#{nyeondo}, 2)||SUBSTRING_INDEX(#{item.seonbalGisu}, '-', 1)||LPAD(SUBSTR(#{item.seonbalGisu}, INSTR(#{item.seonbalGisu},'-')+1), 2, '0')||LPAD(#{item.jungdae}, 2, '0')||LPAD(#{item.gyobeon}, 3, '0')
+				 , SHA2('!'||substr(#{item.juminNo},1,6)||'@', 256)
+				 , 'Y'
+				 , TO_CHAR(SYSDATE,'YYYYMMDD')
+				 , #{item.inputId}
+				 , SYSTIMESTAMP
+				 , #{item.updateId}
+				 , SYSTIMESTAMP
+				 , #{item.updatePg}
+				 , #{item.updateIp}
+				 , #{item.updateIp}
+			     , SYSTIMESTAMP
+			     , (select TO_NUMBER(CODE_NM) from CS_COMMON_C where DAE_CD = 'CS998' and SO_CD = '01')
+			     , TO_CHAR(ADD_MONTHS(SYSTIMESTAMP, (select TO_NUMBER(CODE_NM) from CS_COMMON_C where DAE_CD = 'CS998' and SO_CD = '01')), 'YYYYMMDD')
+				);
 		</foreach>
 	</update>
 
