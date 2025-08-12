@@ -388,6 +388,8 @@ $.fn.setCommonCodeList = function(params) {
 				,s_psSodae	    : params.s_psSodae
 				,s_daedaeGb	    : params.s_daedaeGb
 				,s_geonmulCd	: params.s_geonmulCd
+				,adminYn	    : params.adminYn
+				,userId			: params.userId
 			}, 
 		showsLoadingImage : false,
 		success : function (responseData, resultList) {
