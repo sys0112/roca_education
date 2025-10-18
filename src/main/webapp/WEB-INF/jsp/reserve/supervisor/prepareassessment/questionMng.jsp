@@ -113,6 +113,32 @@
 	}
 </style>
 
+<!-- 메인 JSP: 서버 값 주입 -->
+<script id="chkYuhyeongData" type="application/json">
+<c:out value="${chkYuhyeong}" escapeXml="false"/>
+</script>
+<script id="chkDapanData" type="application/json">
+<c:out value="${chkDapan}" escapeXml="false"/>
+</script>
+<script id="chkNanidoData" type="application/json">
+<c:out value="${chkNanido}" escapeXml="false"/>
+</script>
+
+<script>
+// 메인에서 전역으로 파싱해 둠 (모달에서 그대로 사용)
+(function initReserveGlobals(){
+  function pick(id){ 
+    const el = document.getElementById(id);
+    try { return JSON.parse((el?.textContent || '[]').trim()); } catch(e){ return []; }
+  }
+  window.reserveGlobals = {
+    chkYuhyeong: pick('chkYuhyeongData'),
+    chkDapan   : pick('chkDapanData'),
+    chkNanido  : pick('chkNanidoData'),
+  };
+})();
+</script>
+
 <script>
 /* jshint esversion : 6 */
 //==================================================
@@ -893,9 +919,6 @@ var reserveQuestionMng = {
 		item.g_pyeonggaGb = '1';
 		item.g_pyeonggaGbNm = '';
 		item.g_munhangCd = '';
-		item.chkDapan  =reserveQuestionMng.chkDapan;
-		item.chkYuhyeong  =reserveQuestionMng.chkYuhyeong;
-		item.chkNanido  =reserveQuestionMng.chkNanido;
 		
 		console.log(item, "ㅋㅋ");
 		// 부서검색 모달 열기

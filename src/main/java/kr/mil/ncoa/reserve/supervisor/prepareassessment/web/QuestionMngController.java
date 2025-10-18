@@ -161,4 +161,43 @@ public class QuestionMngController {
 		
 		return resultMap;
 	}
+	
+	// 숙소배정 리스트 가져오기 
+	@RequestMapping(value ="/reserve/supervisor/prepareassessment/questionMng/selectMdList2.do")
+	public @ResponseBody ReturnHashMap selectMdList2(ParamMap paramMap) {
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		System.out.println("selectMdList2: " + paramMap);
+		// 사용자권한 처리
+		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+		if (!isAuthenticated) {
+			resultMap.put("resultCode", "-9999");
+			resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+			return resultMap;
+		}
+		
+		resultMap = QuestionMngService.selectMdList2(paramMap);
+		
+		return resultMap;
+	}
+	// 숙소배정 리스트 가져오기 
+		@RequestMapping(value ="/reserve/supervisor/prepareassessment/questionMng/selectMdList3.do")
+		public @ResponseBody ReturnHashMap selectMdList3(ParamMap paramMap) {
+			ReturnHashMap resultMap = new ReturnHashMap();
+
+			System.out.println("selectMdList3: " + paramMap);
+			// 사용자권한 처리
+			Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
+			if (!isAuthenticated) {
+				resultMap.put("resultCode", "-9999");
+				resultMap.put("resultMsg" , "세션이 종료되어 로그인 페이지로 이동합니다.");
+				return resultMap;
+			}
+			
+			resultMap = QuestionMngService.selectMdList3(paramMap);
+			
+			return resultMap;
+		}
+	
+	
 }

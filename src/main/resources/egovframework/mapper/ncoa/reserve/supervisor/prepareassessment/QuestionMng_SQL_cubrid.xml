@@ -252,6 +252,42 @@
 		
 	</select>
 	<!-- 편성반 셀렉트 박스 리스트 가져오기 -->
+	<select id="selectMdList2" parameterType="map" resultType="egovMap">
+		select PYEONGGA_GB
+		      ,MUNHANG_CD
+		      ,DAPAN_CD
+		      ,DAPAN_NM
+		      ,JEONGDAP_YN
+		      ,JEONGDAP_YN as JEONGDAP_YN_ORG
+		      ,DAPAN_SORT
+		      ,SAYONG_YN
+		      ,BIGO
+		  from MA_JONGHAP_DAPAN_M
+		 where 1 = 1
+		   and PYEONGGA_GB = #{g_pyeonggaGb}
+		   and MUNHANG_CD = #{g_munhangCd}
+		order by DAPAN_CD
+		;
+	</select>
+	<!-- 편성반 셀렉트 박스 리스트 가져오기 -->
+	<select id="selectMdList3" parameterType="map" resultType="egovMap">
+		select SO_CD as GWAJEONG_GB,
+			   CODE_NM as GWAJEONG_NM,
+			   case when B.GWAJEONG_GB is not null then '*' else '+' end as SAVE_GB,
+			   case when B.GWAJEONG_GB is not null then 'Y' else 'N' end as JEOKYONG_YN
+	  from CS_COMMON_C A,
+	  		  (select PYEONGGA_GB, MUNHANG_CD, GWAJEONG_GB
+	  		     from MA_JONGHAP_GROUP_M
+	  		    where 1 = 1
+	  		      and PYEONGGA_GB = #{g_pyeonggaGb}
+	  		      and MUNHANG_CD = #{g_munhangCd}) B
+	 where 1 = 1
+	   and A.DAE_CD = 'MA030'
+	   and A.SO_CD = B.GWAJEONG_GB(+)
+	order by A.SO_CD
+	;
+	</select>
+	<!-- 편성반 셀렉트 박스 리스트 가져오기 -->
 	<select id="selectFormData" parameterType="map" resultType="egovMap">
 			select GEONMUL_CD
 			      ,HOSIL_CD

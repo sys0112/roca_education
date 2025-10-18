@@ -78,4 +78,31 @@ public class QuestionMngService {
 
 		return resultMap;
 	}
+	
+	// 숙소편성 배정처리 리스트1 가져오기  
+	public ReturnHashMap selectMdList2(ParamMap paramMap) {
+		log.debug("selectPsBanList() paramMap: {}", paramMap);
+
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectMdList2", paramMap);
+
+		resultMap.put("resultList", resultList);
+
+		return resultMap;
+	}
+	
+	// 숙소편성 배정처리 리스트1 가져오기  
+	public ReturnHashMap selectMdList3(ParamMap paramMap) {
+		log.debug("selectPsBanList() paramMap: {}", paramMap);
+
+		ReturnHashMap resultMap = new ReturnHashMap();
+
+		List<EgovMap> resultList = commonDao.selectList(SQLNAMESPACE, "selectMdList3", paramMap);
+
+		resultMap.put("resultList", resultList);
+
+		return resultMap;
+	}
+	
 }

@@ -32,7 +32,10 @@
             <div class="col-12">
               <label class="form-label req">출제유형</label>
               <div class="d-flex gap-3">
-                <div id="chkYuhyeongContainer"></div>
+					<c:forEach var="item" items="${chkYuhyeong}">
+					<input type="radio" class="form-check-input" name="chkYuhyeong" id="chkYuhyeong${item.code}" value="${item.code}" />
+					<label class="form-check-label" for="chkYuhyeong${item.code}">${item.name}&nbsp;&nbsp;</label>
+					</c:forEach>
               </div>
             </div>
 
@@ -71,26 +74,29 @@
             <div class="col-12">
               <label class="form-label req">답안구분</label>
               <div class="d-flex gap-3">
-                <label class="form-check-label"><input class="form-check-input me-1" type="radio" name="ansType" value="O">객관식</label>
-                <label class="form-check-label"><input class="form-check-input me-1" type="radio" name="ansType" value="S">주관식</label>
+					<c:forEach var="item" items="${chkDapan}">
+					<input type="radio" class="form-check-input" name="chkDapan" id="chkDapan${item.code}" value="${item.code}" />
+					<label class="form-check-label" for="chkDapan${item.code}">${item.name}&nbsp;&nbsp;</label>
+					</c:forEach>
               </div>
             </div>
             <div class="col-12">
               <label class="form-label req">난이도</label>
               <div class="d-flex gap-3">
-                <label class="form-check-label"><input class="form-check-input me-1" type="radio" name="level" value="H">상</label>
-                <label class="form-check-label"><input class="form-check-input me-1" type="radio" name="level" value="M" checked>중</label>
-                <label class="form-check-label"><input class="form-check-input me-1" type="radio" name="level" value="L">하</label>
+					<c:forEach var="item" items="${chkNanido}">
+					<input type="radio" class="form-check-input" name="chkNanido" id="chkNanido${item.code}" value="${item.code}" />
+					<label class="form-check-label" for="chkNanido${item.code}">${item.name}&nbsp;&nbsp;</label>
+					</c:forEach>
               </div>
             </div>
             <div class="col-12">
               <label class="form-label req">배점</label>
-              <input class="form-control form-control-sm" type="number" value="0">
+              <input class="form-control form-control-sm" type="number" name="beajeom" id="beajeom" value="0">
             </div>
             <div class="col-12">
               <label class="form-label">사용</label>
               <div class="d-flex gap-3">
-                <label class="form-check-label"><input class="form-check-input me-1" type="radio" name="useY" id="useY" value="Y" checked>사용</label>
+                <label class="form-check-label"><input class="form-check-input me-1" type="radio" name="useY" id="useY" value="Y">사용</label>
                 <label class="form-check-label"><input class="form-check-input me-1" type="radio" name="useN" id="useN" value="N">미사용</label>
               </div>
             </div>
@@ -117,7 +123,9 @@
           </div>
           <div class="card">
             <div class="card-body p-2">
-              <div id="answerGrid" class="slick-container alpine-theme" style="height:220px;"></div>
+              	<div class="col-12 d-flex" id="searchMunhangModal-myContainer">
+					<div id="searchMunhangModal-myGrid" class="slick-container alpine-theme w-100"></div>
+				</div>
             </div>
           </div>
         </div>
@@ -141,10 +149,6 @@
         </div>
       </div>
 
-      <div class="text-danger small mt-2 lh-sm">
-        ※ 보기 추가/삭제는 좌측 “보기 리스트”에서 처리하세요.<br>
-        ※ 대상과정 적용은 우측 목록에서 선택 후 저장하세요.
-      </div>
     </div>
 
     <div class="modal-footer py-2">
@@ -173,12 +177,32 @@ $(function() {
 	// 모달 팝업 열림 이벤트
 	$("#searchMunhangModal").on('shown.bs.modal', function() {
 		
+		 const { chkYuhyeong, chkDapan, chkNanido } = window.reserveGlobals || { 
+		      chkYuhyeong:[], chkDapan:[], chkNanido:[]
+		 };
+		    
+		console.log(chkYuhyeong,chkDapan,chkNanido, "zzzㅋㅋㅋ"); 
+		
+		const param = searchMunhangModal.paramItem;
+		console.log("paramp", param);
+		
 		// 학적상태
 	    $('#searchMunhangModal').find('#gwamokGb').setCommonCodeList({
 		     daeCd       : 'MA060'
 	      	,optionLabel : '전체'
 	      	//,defaultValue: "11"
 		});
+	    setTimeout(() => {
+	    	  if (String(param.g_stat).trim() === '+') {
+	    	    $('#gwamokGb').val(param.gwamokGb).trigger('change');
+	    	    $('#pyeonggaChk').val(param.g_pyeonggaGb).trigger('change');
+	    	    $("input[name='chkDapan'][value='01']").prop("checked", true);
+	    	    $("input[name='chkNanido'][value='02']").prop("checked", true);
+	    	    $("input[name='useY'][value='Y']").prop("checked", true);
+	    	    $("#beajeom").val(5);
+	    	  }
+	    }, 200); // 옵션 로딩 걸리는 시간 맞춰 조정
+	    	
 	    $('#searchMunhangModal').find('#pyeonggaChk').setCommonCodeList({
 		     daeCd       : 'MA050'
 		    ,sayongYn	 : 'Y'
@@ -190,10 +214,18 @@ $(function() {
 	      	,optionLabel : '전체'
 	      	//,defaultValue: "11"
 		});
-		const param = searchMunhangModal.paramItem;
-		console.log("paramp", param);
+	    
+	    searchMunhangModal.selectList(param);
+	    searchMunhangModal.selectList2(param);
+	    console.log("sksk");
+	    
+	   /*  searchMunhangModal.chkYuhyeong = ${chkYuhyeong}; */
+
 		
-		searchMunhangModal.chkYuhyeong = param.chkYuhyeong;
+
+
+		
+/* 		searchMunhangModal.chkYuhyeong = param.chkYuhyeong;
 		console.log("paramps", searchMunhangModal.chkYuhyeong);
 		
 		var chkYuhyeong = searchMunhangModal.chkYuhyeong;
@@ -208,8 +240,10 @@ $(function() {
 		        </label>&nbsp;&nbsp;
 		    `;
 		});
+		
+		console.log(html, "htmlhtml");
 
-		document.getElementById('chkYuhyeongContainer').innerHTML = html;
+		document.getElementById('chkYuhyeongContainer').innerHTML = html; */
 		
 		// 1. input 값 세팅
 		setInputFormat();
@@ -221,7 +255,8 @@ $(function() {
 		//searchMunhangModal.initGrid2();
 		searchMunhangModal.selectFormList(param);
 		// 조회
-		searchMunhangModal.selectList(param);
+		
+		
 		//searchMunhangModal.selectList2(param);
 		$("#searchMunhangModal").find("input[name=s_buseoNm]").focus();
 	});	
@@ -291,13 +326,8 @@ var searchMunhangModal = {
 
 		columnsCommon = [
 		  	{id: "no"			,name: "No."	,field: "no"		,width: 60	,resizable: false	,sortable: false	,cssClass: 'text-center'},
-		  	{id: "kname"		,name: "성명"		,field: "kname"					,resizable: true	,sortable: false},
-		  	{id: "sexCdNm"		,name: "성별"		,field: "sexCdNm"				,resizable: true	,sortable: false	,cssClass: 'text-center'},
-		  	{id: "gunbeon"		,name: "군번"		,field: "gunbeon"				,resizable: true	,sortable: false	,cssClass: 'text-center'},
-		  	{id: "sosokBudaeNm"	,name: "소속부대"	,field: "sosokBudaeNm"			,resizable: true	,sortable: false	,cssClass: 'text-center'},
-		  	{id: "gyegeupNm"	,name: "계급"		,field: "gyegeupNm"				,resizable: true	,sortable: false	,cssClass: 'text-center'},
-		  	{id: "ipgyoYn"		,name: "입실"		,field: "ipgyoYn"				,resizable: true	,sortable: false	,cssClass: 'text-center'},
-		  	{id: "ipgyoDt"		,name: "입실일자"	,field: "ipgyoDt"				,resizable: true	,sortable: false	,cssClass: 'text-center'},
+		  	{id: "dapanNm"		,name: "답안내용"	,field: "dapanNm"				,resizable: true	,sortable: false},
+		  	{id: "jeongdapYn"	,name: "정답여부"	,field: "jeongdapYn"	,minWidth:  60	,resizable: true	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Checkbox	,formatter: Slick.Formatters.Checkbox},
 		];
 
 		// instantiate SlickGrid and SlickDataView
@@ -359,14 +389,8 @@ var searchMunhangModal = {
 		optionsCommon2.createPreHeaderPanel = true;		// 헤더 grouping 사용하는 경우 사용되는 패널
 
 		columnsCommon2 = [
-		  	{id: "no"			,name: "No."	,field: "no"		,width: 60	,resizable: false	,sortable: false	,cssClass: 'text-center'},
-		  	{id: "kname"		,name: "성명"		,field: "kname"					,resizable: true	,sortable: false},
-		  	{id: "sexCdNm"		,name: "성별"		,field: "sexCdNm"				,resizable: true	,sortable: false	,cssClass: 'text-center'},
-		  	{id: "gunbeon"		,name: "군번"		,field: "gunbeon"				,resizable: true	,sortable: false	,cssClass: 'text-center'},
-		  	{id: "sosokBudaeNm"	,name: "소속부대"	,field: "sosokBudaeNm"			,resizable: true	,sortable: false	,cssClass: 'text-center'},
-		  	{id: "gyegeupNm"	,name: "계급"		,field: "gyegeupNm"				,resizable: true	,sortable: false	,cssClass: 'text-center'},
-/* 		  	{id: "ipgyoYn"		,name: "입실"		,field: "ipgyoYn"				,resizable: true	,sortable: false	,cssClass: 'text-center'},
-		  	{id: "ipgyoDt"		,name: "입실일자"	,field: "ipgyoDt"				,resizable: true	,sortable: false	,cssClass: 'text-center'}, */
+		  	{id: "gwajeongNm"	,name: "과정구분"	,field: "gwajeongNm"					,resizable: true	,sortable: false},
+		  	{id: "jeokyongYn"	,name: "적용"		,field: "jeokyongYn"					,minWidth:  60	,resizable: true	,cssClass: "text-center",resizable: true	,sortable: false	,editor: Slick.Editors.Checkbox	,formatter: Slick.Formatters.Checkbox},
 		];
 
 		// instantiate SlickGrid and SlickDataView
@@ -478,7 +502,7 @@ var searchMunhangModal = {
 	selectList : function(param) {
 		console.log("sksksksk");
 		var ajaxOption = {
-				url : contextRoot + "/reserve/supervisor/support/formroom/selectSincheongList1.do",
+				url : contextRoot + "/reserve/supervisor/prepareassessment/questionMng/selectMdList2.do",
 				data : param,
 				success : searchMunhangModal.selectListCallback
 			};
@@ -507,21 +531,14 @@ var searchMunhangModal = {
     selectList2 : function(param) {
 		console.log("sksksksk11", param.nyeondo);
 		var ajaxOption = {
-				url : contextRoot + "/reserve/supervisor/support/formroom/selectSincheongList2.do",
-				data : {
-					s_nyeondo		: param.nyeondo,
-					s_gwajeongGb    : param.gwajeongGb,
-					s_chasu			: param.chasu,
-					s_sexCd			: $("#searchMunhangModal").find("#s_sexCd").val(),
-					s_name			: $("#searchMunhangModal").find("#s_name").val(),
-					s_gyegeupNm    	: $("#searchMunhangModal").find("#s_gyegeupNm").val(),
-					s_budaeNm    	: $("#searchMunhangModal").find("#s_budaeNm").val()
-				},
+				url : contextRoot + "/reserve/supervisor/prepareassessment/questionMng/selectMdList3.do",
+				data : param,
 				success : searchMunhangModal.selectListCallback2
 			};
 			ajaxRequest(ajaxOption);
 	}, 
     selectListCallback2 : function(responseData, resultList) {
+    	console.log("list3n", resultList);
 		// 그리드 초기화
 		searchMunhangModal.initGrid2();
 		
